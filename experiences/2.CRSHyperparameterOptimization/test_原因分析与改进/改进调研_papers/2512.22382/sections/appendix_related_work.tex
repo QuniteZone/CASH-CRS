@@ -1,0 +1,40 @@
+\rev{\section{Extended related work}\label{app:related-work}
+\textbf{Hyperparameter transfer in width \& depth}.
+Our work directly builds upon, extends and combines many existing parameterisation for transfer across different modalities.
+For width transfer, we directly build on the Tensor Programs \citep{yang2021featurelearning,yang2022tensorprogramsvtuning} based derivations for the $\mu$-parameterisation, and the extensions to adaptive optimisers \citep{yang2023tensorprogramsivbadaptive}.
+Although \citep{yang2023tensorprogramsivbadaptive} contains an exposition of all the theoretical tools required to derive the right parameterisation for virtually any neural network architecture, applying these tools is still a non-trivial task.
+\citet{yang2024tensor} extended similar principles to find parameterisations in depth.
+\citet{dey2025completep} adapted these principles to derive a width \& depth transfer-enabling parameterisation specifically for transformer models.
+Although \citet{dey2025completep} directly builds upon and uses virtually the same principles as \citep{yang2023tensorprogramsivbadaptive} and \citet{yang2024tensor}, they do derive the right parameterisation for a broad range of hyperparameters (initialisation scales, learning rates, AdamW weight decay, AdamW epsilon), unlike the original $\mu$P paper \citep{yang2022tensorprogramsvtuning}, and they derive a complete set of rules specifically for transformer models.
+We directly build upon and extend CompleteP \citep{dey2025completep} for width \& depth transfer part of our parameterisation, making a couple of small modifications (extending to QK-norms and fixing minor mistakes in the derived rules).
+This constitutes one part of the Complete(d) parameterisation.
+
+\textbf{Transfer in batch-size and SDE scaling rules}. For the batch-size transfer rules for the \completed parameterisation, we also directly build upon prior work on SDE transfer rules \citep{li2019stochastic}, including for Adam \citep{malladi2022sdes}.
+We extend the SDEs of \citet{malladi2022sdes} to AdamW, allowing us to propose a scaling rule for weight-decay with batch-size.
+We note that similar scaling rules for weight-decay have been recently proposed in other works \citep{wang2025how,bergsma2025power} prior to ours.
+To our knowledge, we are the first ones to motivate them theoretically with the principle of preserving the dynamics of an AdamW stochastic differential equation (SDE), integrating it with the transfer rules in batch-size for the other AdamW hyperparameters.
+
+Our rules are compatible with those proposed by those proposed in \citep{wang2025how,bergsma2025power}. \citet{wang2025how} posit how the product of weight-decay and learning rate should scale as a function of the batch-size. In particular, they suggest that the learning rate $\gamma(B)$ and the weight-decay $\lambda(B)$ should be scaled with batch-size $B$ so as to keep $\tau_\texttt{EMA}=\frac{B}{\gamma \lambda D}$ constant.
+This rule doesn't specify whether $\gamma$ or $\lambda$ should be adjusted, but only constrains their product.
+Substituting in our rules for $\gamma(B)$ and $\lambda(B)$ from \Cref{tab:param_comparison} --- which dictate that $\gamma(B) \propto \sqrt{B}$ and $\lambda(B)\propto \sqrt{B}$ --- we see that $\tau_\texttt{EMA} \propto 1$. Hence, the rules we put forward are compatible with those of in \citet{wang2025how}. They are also more specific, dictating how the learning rate and weight-decay should each be adjusted individually.
+
+\citet{compagnoni2025adaptivemethodslenssdes} also propose an AdamW SDE, and suggest the same weight-decay scaling rule, but based on different principles. Whereas we argue for preserving the dynamics of the SDE (and, hence, approximately preserving the dynamics of discrete-time AdamW) similarly to \citet{malladi2022sdes}, \citet{compagnoni2025adaptivemethodslenssdes} propose scaling rules to try and maintain an upper bound on the final training loss. Furthermore, their derived SDE is \textit{different} from ours and that of \citet{malladi2022sdes}, whereas ours is fully compatible with that of \citet{malladi2022sdes}.
+We highlight that \citet{malladi2022sdes} made a compelling case for the need for reparametrising the AdamW momenta terms that led to their SDE. This reparametrisation is missing from \citep{compagnoni2025adaptivemethodslenssdes}.
+
+\textbf{Token horizon transfer rules}. To the best of our knowledge, we are the first to propose our scaling rule in token horizon for learning rate, weight-decay, AdamW momenta and AdamW $\epsilon$ on the grounds of the proposed SDE principles.
+However, prior works have explored transfer in token horizon more broadly.
+\citep{bjorck2025scalinghorizons} demonstrate that the optimal learning rate shifts with the token horizon, and propose an empirically derived scaling rule.
+\citet{qiuscaling} observe that \textit{normalised training curves} transfer across model size and token horizon when both are scaled jointly to remain compute optimal.
+Hyperparameter transfer does not directly follow from their results, as the loss curves only transfer after normalisation by subtracting the final loss. In other words, they remove the exact quantity the behaviour of which we study in this paper.
+Nonetheless, their observations might be closely related, and their analysis through the lens of SDEs could prove to be a fruitful avenue for explaining the transfer rules across token horizons we identify in this paper.
+
+\textbf{Per-module hyperparameter selection}. Independently, \citep{ludziejewski2025decoupledrelativelearningrate} studied the benefits of setting hyperparameters differently for different parameter groups. 
+They similarly show improvements over global hyperparameters at a fixed model scale, and demonstrate improvements persist when training a larger mixture of experts model ($8\times$ compute) with each expert being the same size as the base model.
+Our analysis differs in a few places: \textbf{1)} we thoroughly investigate transfer across model scale for the same architecture with $\mu$P and $\mu$P-derived parameterisations, \textbf{2)} we investigate transfer across token horizons and batch-size,  \textbf{3)} we investigate more fine-grained hyperparameter transfer on a per-module basis, whereas \citet{ludziejewski2025decoupledrelativelearningrate} only consider separating the parameters into broad groups, and \textbf{4)} we investigate hyperparameters beyond the learning rates (weight decay, AdamW momenta, etc.), whereas \citet{ludziejewski2025decoupledrelativelearningrate} consider learning rates and parameters of their schedules.
+
+Recently, \citet{wangsharpness} motivate why per-module learning rates might be beneficial from a curvature perspective.
+They consider the relative scale for the \textbf{learning rates} for 5 sub-modules in a transformer block; more specifically, the query-key (QK) and value-output (VO) blocks; point-wise feedforward networks (FFN); normalization layers (Norm), and embedding layers (Emb).
+Following their theoretical analysis, their practical recommendation is to tune manually (informed by that theory) these ratios on a smaller scale and re-used as is for larger scales (which would still require tuning a global LR when changing the compute scale). Compared to our work, their practical approach is restricted to a far smaller set of HPs: 5 LRs in their work vs. approximately a hundred HP in our case, since we study 6 fundamental HPs (learning rate, initialization scale, Adam $\varepsilon$, $\beta_1$, $\beta_2$ and weight decay) times (number of modules plus depth). Additionally, their perspective does not stress transfer of these hyperparameters along any scaling axes, which is a core contribution in our work.
+Instead, they retune the only hyperparameter they tune multipliers for (the learning rate) at \textit{every} scale they consider, making it costly to apply it at scale.
+}
+

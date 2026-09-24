@@ -1,0 +1,37 @@
+\subsection{Assumptions}
+\label{appx:assumptions:section}
+In this paper, we assume the following:
+\begin{enumerate}
+  \item Objective function $f: \X \rightarrow \mathbb{R}$
+  is Lebesgue integrable and measurable defined over
+  the compact convex measurable subset $\X \subseteq \mathbb{R}^D$,
+  \item The probability measure $\indic{\xv \in \Xg}$
+  is Riemann integrable over $\X$,
+  \item The PDF of the probability measure $\indic{\xv \in \Xg}$
+  always exists, and
+  \item The target PDFs are identical, i.e.
+  $p(f|t_i) = p(f|t_j)$ for all task pairs,
+  while the conditional PDFs can be different, i.e.
+  $p(\xv|f, t_i) \neq p(\xv |f,t_j)$ where $t_i$ for $i \in \{1,\dots,T\}$
+  is the symbol for
+  the $i$-th task, respectively.
+\end{enumerate}
+Strictly speaking, we cannot guarantee that the PDF
+of the probability measure $\indic{\xv \in \Xg}$ always exists;
+however, we formally assume that the PDF exists by considering
+the formal derivative of the step function as the Dirac delta function.
+The fourth assumption is known as \textbf{conditional shift}~\citeappx{zhang2013domain}.
+Note that a categorical parameter with $K$ categories is handled as $\X_i = [1, K]$
+as in the TPE implementation~\citeappx{bergstra2011algorithms}
+as we do not require the continuity of $f$
+with respect to hyperparameters in our theoretical analysis,
+this definition is valid
+as long as the employed kernel
+for categorical parameters 
+treats different categories to be equally similar
+such as Aitchison kernel~\citeappx{aitchison1976multivariate}.
+In this definition, $x, x^\prime \in \X_i$
+are viewed as equivalent
+as long as $\lfloor x \rfloor  = \lfloor x^\prime \rfloor$
+and it leads to the random sampling of each category being uniform and
+the Lebesgue measure of $\X$ to be non-zero.

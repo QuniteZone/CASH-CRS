@@ -1,0 +1,24 @@
+\subsection{Task-Conditioned Acquisition Function}
+TPE~\cite{bergstra2011algorithms} first splits a set of observations
+$\D = \{(\xv_n, f(\xv_n))\}_{n=1}^N$ into $\Dl$ and $\Dg$
+at the top-$\gamma$ quantile.
+Then we build KDEs $p(\xv|\Dl)$ and $p(\xv|\Dg)$, and compute the AF via $p(\xv|\Dl)/p(\xv|\Dg)$.
+The following proposition provides the multi-task version of the AF:
+\begin{proposition}
+  Under the assumption of the conditional shift,
+  the task-conditioned $\mathrm{AF}$ is computed as$\mathrm{:}$
+  \begin{equation}
+    \begin{aligned}
+      \mathrm{EI}_{f^\gamma}[\xv | t, \Dv]
+      \rank \frac{p(\xv, t | \Dvl)}{p(\xv, t | \Dvg)}.
+    \end{aligned}
+    \label{main:methods:eq:task-conditioned-acq-fn}
+  \end{equation}
+\end{proposition}
+The conditional shift means that $p(\xv | y, t_i) = p(\xv | y, t_j)$ holds for different tasks, i.e. $t_i \neq t_j$ and it holds in our formulation due to the classification nature of the TPE model.
+We discuss more details in Appendix~\ref{appx:details-of-acq-fn:section}.
+This formulation transfers the knowledge of top domains
+and weights the knowledge from similar tasks more.
+To compute the AF, we need to model the joint PDFs
+$p(\xv, t|\Dl), p(\xv, t|\Dg)$,
+which we thus discuss in the next section.

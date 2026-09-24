@@ -1,0 +1,36 @@
+\section{Additional Results of Experiments}
+\label{appx:additional-results:section}
+Figures~\ref{appx:additional-results:fig:eaf-hpolib}
+and \ref{appx:additional-results:fig:eaf-nmt}
+show the $50\%$ empirical attainment surfaces~\citeappx{fonseca1996performance,watanabe2023pareto}
+for each method on each benchmark.
+The $50\%$ empirical attainment surface represents
+the Pareto front of the observations
+achieved by $50\%$ of independent runs and the implementation is available at \url{https://github.com/nabenabe0928/empirical-attainment-func}.
+As discussed in Section~\ref{main:experiments:section},
+we mentioned that
+our method did not yield the best HV on \texttt{Somali to English}
+and \texttt{Protein Structure}.
+According to the figures,
+validation MSE in \texttt{Protein Structure}
+and BLEU in \texttt{Somali to English}
+are underexplored by our method.
+
+In Figure~\ref{appx:additional-results:fig:dataset-dist},
+we plot the cumulative count
+of top configurations by configuration indices
+for each dataset
+and we can see that both
+\texttt{Protein Structure} and
+\texttt{Somali to English}
+have different distributions, which may imply
+the $\gamma$-set for each dataset is not close
+to that for the other datasets.
+In fact, we could find out 
+that only \texttt{Somali to English} requires
+a high number of BPE symbols compared to other datasets.
+From the results, we could conclude that
+while our method is somewhat affected by knowledge transfer
+from not similar meta-tasks,
+our method, at least, exhibits indistinguishable performance
+from that of MO-TPE in our settings.

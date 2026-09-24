@@ -1,0 +1,148 @@
+{
+  "dataset_id": "dresses-sales_23381",
+  "file_name": "dresses-sales_23381.csv",
+  "task_type": "classification",
+  "evaluation": {
+    "total_configs_tested": 8,
+    "successful": 8,
+    "failed": 0,
+    "results": {
+      "RS_best": {
+        "status": "completed",
+        "score_1": 0.617552,
+        "score_2": 0.435737,
+        "score_3": 0.485199,
+        "avg_score": 0.512829,
+        "std_score": 0.076754,
+        "training_time_s": 0.31,
+        "config_id": "RS_best",
+        "algorithm": "mlp",
+        "best_hpo_loss": 0.382448,
+        "hyperparams": {
+          "activation": "tanh",
+          "alpha": 0.0064906434173,
+          "batch_size": "auto",
+          "beta_1": 0.9,
+          "beta_2": 0.999,
+          "early_stopping": true,
+          "epsilon": 1e-08,
+          "learning_rate_init": 0.0381897576447,
+          "n_iter_no_change": 32,
+          "shuffle": "True",
+          "solver": "adam",
+          "tol": 0.0001,
+          "validation_fraction": 0.1,
+          "hidden_layer_sizes": [
+            168
+          ]
+        }
+      },
+      "BO_best": {
+        "status": "completed",
+        "score_1": 0.604167,
+        "score_2": 0.483258,
+        "score_3": 0.545982,
+        "avg_score": 0.544469,
+        "std_score": 0.049372,
+        "training_time_s": 1.13,
+        "config_id": "BO_best",
+        "algorithm": "hist_gradient_boosting",
+        "best_hpo_loss": 0.395833,
+        "hyperparams": {
+          "early_stopping": "auto",
+          "l2_regularization": 3.80554e-08,
+          "learning_rate": 0.1869882987963,
+          "loss": "absolute_error",
+          "max_iter": 451,
+          "max_leaf_nodes": 128,
+          "min_samples_leaf": 79,
+          "validation_fraction": 0.0500132067331
+        }
+      },
+      "AMG_best": {
+        "status": "completed",
+        "score_1": 0.617862,
+        "score_2": 0.465241,
+        "score_3": 0.524968,
+        "avg_score": 0.536024,
+        "std_score": 0.062796,
+        "training_time_s": 0.26,
+        "config_id": "AMG_best",
+        "algorithm": "random_forest",
+        "best_hpo_loss": 0.382138,
+        "hyperparams": {
+          "bootstrap": "False",
+          "criterion": "log_loss",
+          "max_depth": "None",
+          "max_features": 0.6457903577951,
+          "max_leaf_nodes": "None",
+          "min_impurity_decrease": 0.0,
+          "min_samples_leaf": 10,
+          "min_samples_split": 7,
+          "min_weight_fraction_leaf": 0.0,
+          "n_estimators": 74
+        }
+      },
+      "BASELINE_RandomForest": {
+        "status": "completed",
+        "score_1": 0.525102,
+        "score_2": 0.485199,
+        "score_3": 0.554367,
+        "avg_score": 0.521556,
+        "std_score": 0.028349,
+        "training_time_s": 0.45,
+        "config_id": "BASELINE_RandomForest",
+        "algorithm": "RandomForest"
+      },
+      "BASELINE_XGBoost": {
+        "status": "completed",
+        "score_1": 0.493043,
+        "score_2": 0.553896,
+        "score_3": 0.571085,
+        "avg_score": 0.539341,
+        "std_score": 0.033482,
+        "training_time_s": 0.11,
+        "config_id": "BASELINE_XGBoost",
+        "algorithm": "XGBoost"
+      },
+      "BASELINE_SVM": {
+        "status": "completed",
+        "score_1": 0.503748,
+        "score_2": 0.432279,
+        "score_3": 0.525102,
+        "avg_score": 0.487043,
+        "std_score": 0.039693,
+        "training_time_s": 0.11,
+        "config_id": "BASELINE_SVM",
+        "algorithm": "SVM"
+      },
+      "BASELINE_LogisticRegression": {
+        "status": "completed",
+        "score_1": 0.524284,
+        "score_2": 0.496994,
+        "score_3": 0.495006,
+        "avg_score": 0.505428,
+        "std_score": 0.013358,
+        "training_time_s": 0.02,
+        "config_id": "BASELINE_LogisticRegression",
+        "algorithm": "LogisticRegression"
+      },
+      "BASELINE_MLP": {
+        "status": "completed",
+        "score_1": 0.515152,
+        "score_2": 0.485199,
+        "score_3": 0.545982,
+        "avg_score": 0.515444,
+        "std_score": 0.024815,
+        "training_time_s": 0.92,
+        "config_id": "BASELINE_MLP",
+        "algorithm": "MLP"
+      }
+    },
+    "normalization": {
+      "method": "min_max",
+      "min_score_value": 0.487043,
+      "max_score_value": 0.544469
+    }
+  }
+}

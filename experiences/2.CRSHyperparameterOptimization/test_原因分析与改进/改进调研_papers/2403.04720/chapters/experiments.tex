@@ -1,0 +1,22 @@
+\section{Experiments}
+\label{sec:experiments}
+
+We select three sets of datasets for the experiment purposes. All of them contain only binary classification tasks: 
+\begin{inparaenum}[(1)]
+    \item OpenML's subset~\citep{vanschoren_openml_2013} used in~\citep{iwata_meta-learning_2020},
+    \item UCI's subset~\citep{uci} used in~\citep{jomaa_dataset2vec_2021},
+    \item Over 5000 few-shot tasks generated from metaMIMIC \citep{woznica_consolidated_2023} collected from~\href{https://physionet.org/}{physionet.org}.
+\end{inparaenum}
+Their usage is presented in Figure~\ref{img:methodology-graph}. The detailed description can be found in the Appendices~\ref{app:data} and~\ref{app:uci_data}.
+
+We train both encoders on OpenML datasets. The details of the training process are listed in Appendix~\ref{app:encoders_hp}. Full reproduction of the training encoders, as well as the following experiments, can be done with code on GitHub\footnote{\url{https://github.com/azoz01/rethinking_encoder_warmstart}}. 
+
+
+We evaluate the quality of the representations in two ways: visually using T-SNE~\citep{van2008visualizing} and quantitatively using two metrics. One of them is the accuracy in the meta-task of classification whether two samples (both in terms of rows and columns) originate from the same dataset. The other one is Caliński-Harabasz (CH) index \citep{Caliński_1974} where in the place of the cluster labels we put the label of the origin of the dataset's batch. This measures how far from each other are representations depending on the origin dataset of the batch. Having these metrics, we measure the ability of encoders to distinguish between datasets and their representations' spatial properties. Therefore, they reflect meeting the Requirement~\ref{ass:similarity}. 
+
+Next, we assess the applicability of the meta-extractors in the HPO warm-start meta-task. To achieve that we performed optimizations with encoder-based warm-start, heuristic-based warmstart, and random initialization. The gain of specific approaches was computed using Average Distance To the Minimum (ADTM) for the scaled ROC-AUC score which resulted in separate metrics for each iteration of the HPO. The experiment was performed on data from the UCI repository and metaMIMIC.  We use cross-validation concerning the selection of validation datasets. For metaMIMIC and UCI data, we use 4 folds and 5 folds respectively. Each optimization consists of 30 iterations with 10 warm-start iterations.
+
+\subsection{Experimental setup}
+\label{sec:setup}
+
+During our research on the warm-start, we focus on searching for the best HP for the elastic net~\citep{pedregosa_scikit-learn_2018} and XGBoost~\citep{chen_xgboost_2016} classifiers. For the experiment's purpose, we generate a random set of the hyperparameters of the elastic net and XGBoost, each consisting of 100 configurations. We use XGBoost only on UCI datasets, as metaMIMIC tasks would be too small for this model. The definition of the ranges and distributions of the HP are shown in Appendix~\ref{app:ho}. Then, we train and evaluate the model with every configuration of HP on each task. For encoder-based approaches as warm-start points, we select the best configuration on the 10 datasets closest in terms of distance function $\|\cdot\|_2$. For the selection of the rest of the points, we use the Tree-structured Parzen Estimator~\citep{tpe}.

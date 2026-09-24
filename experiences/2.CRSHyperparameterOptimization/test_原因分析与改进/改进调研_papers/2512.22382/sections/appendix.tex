@@ -1,0 +1,282 @@
+\tableofcontents
+\clearpage
+\section{Additional experiments \& figures}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/benchmark_comparison.pdf}
+    \captionsetup{skip=0pt}
+    \caption{Final down-stream benchmark performance for the models trained with the optimal per-module hyperparameters and the optimal global hyperparameters, both transferred with \completedp, for the 7.2B parameter/143B token training runs from \Cref{fig:all-per-module-hparam-transfer}.}
+    \label{fig:7B-eval-benchmarks}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/benchmark_delta_comparison.pdf}
+    \captionsetup{skip=0pt}
+    \caption{Final down-stream benchmark performance for the model trained with the optimal per-module hyperparameters for the 7.2B parameter/143B token training runs from \Cref{fig:all-per-module-hparam-transfer}.}
+    \label{fig:7B-eval-benchmarks-delta}
+\end{figure}
+
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/optimal_kronecker_lr_interpolation.pdf}
+    \captionsetup{skip=0pt}
+    \caption{Transfer across model scale of the optimal per-module learning rates. We interpolate between the optimal global learning rate multiplier, and the optimal per-module multipliers across models of different scales, and show that the optimal per-module multipliers \textbf{1)} consistently improve upon the global multiplier baseline, and \textbf{2)} remain close to optimal in the hyperplane spanned by the optimal global and local multipliers. \rev{Each setting is run with three independent seeds.}}
+    \label{fig:transfer-of-optimal-per-module-across-scale}
+\end{figure}
+\rev{
+\subsection{Suboptimality of learning rates identified at too small scales}
+}
+
+\rev{
+As hyperparameter transfer in width \& depth with \completedp is motivated by the asymptotic width \& depth behavior, one would expect it to start degrading at smaller scales.
+Indeed, this can be empirically observed with learning rate transfer in, e.g., \Cref{fig:completedp-global-lr-hparam-transfer}.
+Hence, there is a trade-off when optimising hyperparameters with \completedp transfer; going to smaller model sizes enables cheaper hyperparameter optimisation, but these hyperparameters could be slightly suboptimal at scale due to degraded hyperparameter transfer.
+
+We illustrate this trade-off in \Cref{fig:suboptimality-of-lr-transfer}, where we show the final loss of a larger-scale model (483M) when transferring optimal hyperparameters (global learning rate) from a smaller model with \completedp. We see that when transferring the optimal learning rate from a smaller 58M model, we incur a small transfer penalty.
+Optimising the learning rate at the 136M scale or larger seems to incur virtually no penalty.
+This suggests we might have been able to obtain more competitive per-module hyperparameters, at a substantially higher compute cost, were we to conduct our search at the 136M scale.
+We consider it an exciting direction for future work to empirically investigate at what scales hyperparameters should be optimised, and subsequently transferred, for maximum compute savings. Nonetheless, this will of course depend on the hyperparameter search method used.
+}
+
+\begin{figure}[tb]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/suboptimality_of_lr_transfer_plot.pdf}
+    \caption{
+        \rev{\textbf{Suboptimality of learning rates optimised at smaller scales.} We plot the final loss on a 483M parameter model (\textit{y-axis}) when training with the learning optimal for a smaller model (\textit{x-axis}). To optimise the (global) learning rate at each of the shown smaller scales, we conduct a grid search with the following set of candidates: $\{10^{-4}, 3.3\times, 10^{-4}, 5.6\times 10^{-4}, 10^{-3}, 3.3\times, 10^{-3}, 5.6\times 10^{-3}, 10^{-2}, 3.3\times, 10^{-2},10^{-1}, 3.3\times, 10^{-1}\}$. We use \completedp throughout.
+        At the 136M scale, the optimal learning rate is already approximately stabilised. At the 50M scale, we incur a small penalty.
+        The final losses are averages over $3$ seeds.
+        }
+    }
+    \label{fig:suboptimality-of-lr-transfer}
+\end{figure}
+
+
+
+
+\begin{figure}[!htb]
+    \centering
+    \begin{subfigure}[b]{\textwidth}
+        \centering
+        \begin{subfigure}[b]{0.49\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{figures/completep_depth_transfer_alpha_0_5.pdf}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.49\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{figures/completep_depth_transfer_alpha_1_0.pdf}
+        \end{subfigure}
+        \caption{\textbf{With} QK-norms}
+    \end{subfigure}
+    \begin{subfigure}[b]{\textwidth}
+        \centering
+        \begin{subfigure}[b]{0.49\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{figures/completep_depth_transfer_alpha_no_qk_norms_0_5.pdf}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.49\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{figures/completep_depth_transfer_alpha_no_qk_norms_1_0.pdf}
+        \end{subfigure}
+        \caption{\textbf{Without} QK-norms}
+    \end{subfigure}
+   \caption{The effect of QK-norms on hyperparameter transfer of the global learning rate across depth with two variants of \completedp with $\alpha \in \{\frac{1}{2}, 1\}$.}
+   \label{fig:completedp-transfer-no-qk-norms}
+\end{figure}
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[]{figures/token_transfer_by_batch_size__250M.pdf}
+    \caption{Learning rate transfer across token horizon when scaling up by increasing batch-size while holding training iterations constant. This scaling rule can be seen as improving the gradient signal-to-noise (SNR) ratio in the discretised AdamW SDE \citep{malladi2022sdes}, while holding all the other SDE parameters and the integration horizon fixed.}
+    \label{fig:token-horizon-transfer-by-batch-size}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \begin{subfigure}[b]{0.495\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/token_transfer_by_num_iter__50M.pdf}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.495\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/token_transfer_by_num_iter__250M.pdf}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.495\linewidth}
+        \centering
+        \includegraphics[]{figures/token_transfer_by_num_iter__500M.pdf}
+    \end{subfigure}
+    \caption{Lack of learning rate transfer across training horizons --- increasing token horizon through number of iterations with a fixed batch-size --- for different model sizes. The square-root transfer rule for the optimal learning rate identified at the smallest token horizon for each model size is plotted in \textcolor{gray}.}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[]{figures/trust_region_random_search__lr_multipliers_kronecker.pdf}
+        \caption{Hyperparameter search for the per-module learning rate multipliers parameterised with the depth-Kronecker factorisation.}
+        \label{fig:trust-region-random-search-lr-kronecker-mult}
+    \end{subfigure}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[]{figures/trust_region_random_search__lr_multipliers_uncoupled.pdf}
+        \caption{Hyperparameter search for the per-module learning rate multipliers with \textbf{fully uncoupled} multipliers. The search is initialised with the optimal HPs found in the search for optimal depth-Kronecker factorised multipliers in \Cref{fig:trust-region-random-search-lr-kronecker-mult}.}
+        \label{fig:trust-region-random-search-lr-fully-uncoupled}
+    \end{subfigure}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[]{figures/trust_region_random_search__lr_multipliers_by_module_type.pdf}
+        \caption{Hyperparameter search for the per-module learning rate multipliers \textbf{with no depth multipliers}.  he search is initialised with the projection of onto the constraint set of the optimal HPs found in the search in  \Cref{fig:trust-region-random-search-lr-kronecker-mult}.}
+        \label{fig:trust-region-random-search-lr-depth-coupled}
+    \end{subfigure}
+    \caption{Hyperparameter search results with Trust Region Random Search. Each dot indicates the final loss of a single trial, and the lines indicate the training duration (start \& end).}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[]{figures/cmaes__lr_multipliers_kronecker.pdf}
+    \caption{Hyperparameter search for the per-module learning rate multipliers parameterised with the Kronecker factorisation with CMA-ES. C.f. \Cref{fig:trust-region-random-search-lr-kronecker-mult} for the comparable Trust-region Random Search results. }
+    \label{fig:cmaes-lr-kronecker-mult}
+\end{figure}
+
+\FloatBarrier
+
+\section{Motivation of the \completedp adjustments}\label{sec:completedp-adjustments}
+Here, we give a justification for each of the modifications made in \completedp in \Cref{tab:param_comparison}.
+These modifications primarily concern scaling the infinite-width limit.
+We directly rely on the properties that $\mu$P parameterised neural networks are known to possess that were formally shown in \citep{yang2024tensor,yang2023tensorprogramsivbadaptive}.
+Concretetely, we note that when scaling with $\mu$P, all forward hidden-layer (pre-)activations are expected to have entries of size $\Theta(1)$ (as defined in \citep[Definition~N.2]{yang2021featurelearning}) and the backpropagated gradients with respect to hidden (pre-)activations are expected to have entries of size $\Theta(1/N)$. Furthermore, the (pre-)activations and the back-propagated (pre-)activation gradients are expected to approach \textit{i.i.d.} in the infinite-width limit.
+
+\subsection{QK norm multiplier weights}
+In standard implementation of QK norms, the elementwise affine operation $\mathbf{x} \mapsto \mathbf{m} \odot \mathbf{x} + \mathbf{b}$ with multipliers $\mathbf{m}$ and bias $\mathbf{b}$ is shared across the transformer heads.
+When scaling width by increasing the number of heads --- as is common in most of the relevant model scale parameterisation literature \citep{dey2025completep,yang2022tensorprogramsvtuning} --- this effectively means that these parameters are shared across the scaled width dimension $N$.  
+For instance, for a collection of query vectors $\mathbf{q} \in \mathbb{R}^{ N_\texttt{heads} \times d_\texttt{head}} $, we have that the normalised query elements
+$\hat{q}_{ij} := m_j q_{i, j} + b_j$ all share the same parameters $m_j, b_j \in \mathbb{R}$ for $i = 1, \dots, N_\texttt{heads}$, where $N_\texttt{heads} = \Theta(N)$.
+We denote by $\mathbf{q}_{:, j} $ the $\mathbb{R}^{N_\texttt{heads}}$ vector $(q_{i, j}: i = 1, \dots, N_\texttt{heads}$ ($\mathbf{\hat{q}}_{:, j}$ respectively).
+By the results of \citet{yang2021featurelearning,yang2023tensorprogramsivbadaptive}, we have that for the $\mu$P parameterisation $\mathbf{q}_{:, j}$ has entries of size $\Theta(1)$ throughout training.
+The loss gradients for any hidden (pre-)activation, are known to have entry size $\Theta(1 / N)$, and so the post-normalised query activation gradients $\frac{\partial \mathcal{L}}{\partial \mathbf{\hat{q}}_{:, j}}$ will also be of size $\Theta(1 / N)$. The backpropagated gradient with respect to the multiplier $m_j$  is:
+$$
+\sum_{i = 1}^{N_\texttt{heads}}\left[\frac{\partial \mathcal{L}}{\partial \mathbf{\hat{q}}_{:, j}}\right]_i \mathbf{q}_i = \frac{1}{N}\sum_{i = 1}^{N_\texttt{heads}}N \left[\frac{\partial \mathcal{L}}{\partial \mathbf{\hat{q}}_{:, j}}\right]_i \mathbf{q}_i,
+$$
+where the rescaled random variables $N \left[\frac{\partial \mathcal{L}}{\partial \mathbf{\hat{q}}_{:, j}}\right]_i \mathbf{q}_i$ have entry size $\Theta(1)$ as $N\to\infty$.
+Informally, in \citet{yang2021featurelearning}, the random variables $N\left[\frac{\partial \mathcal{L}}{\partial \mathbf{\hat{q}}_{:, j}}\right]_i \mathbf{q}_i$ for $i=1,\dots,N_\texttt{heads}$ were shown to approach \textit{i.i.d.} as $N\to\infty$.
+Hence the sum above has a Strong Law of Large Numbers like behaviour, converging to the mean of the entrywise limit of $N \left[\frac{\partial \mathcal{L}}{\partial \mathbf{\hat{q}}_{:, j}}\right]_i \mathbf{q}_i$.
+As such, we effectively have that the gradient with respect to the width-shared parameters is also $\Theta(1)$ with width.
+The scale of the AdamW $\epsilon$ should match the scale of the gradient \citep{yang2023tensorprogramsivbadaptive}, and so we have that the AdamW $\epsilon$ parameter for the width-shared multipliers should also be scaled as $\Theta(1)$ with width.
+A near-identical argument follows for the bias terms.
+
+
+
+
+
+\subsection{Embedding layer AdamW $\epsilon$}\label{sec:completedp-embedding-epsilon-adjustment}
+The $\Theta(1 / N)$ scaling with width $N$ for the embedding layer AdamW $\epsilon$ follows from the observation that the gradients with respect to the embedding parameters have element size $\Theta( 1/ N)$.
+To see this, note that the gradients with respect to the output of the embedding layer are $\Theta(1/N)$, whereas inputs are obviously constant with width.
+Hence, it naturally follows that AdamW $\epsilon$ should be scaled as $\Theta(1/N)$ to match the scale of the gradient \citep{yang2023tensorprogramsivbadaptive}.
+
+\subsection{Changes to the unembedding weight} The changes to the unembedding weight scaling rules are mostly a reparameterisation of the multiplier-based $\mu$P implementation in \citep{dey2025completep}.
+Namely, for AdamW, a weight multiplier $m_N^\gamma$ has the same effect throughout training (bar the finite-precision arithmetic effects) as: \textbf{1)} multiplying the initialisation variance by $m_N^{2\gamma}$, \textbf{2)} multiplying the learning rate by $m_N^{\gamma}$, \textbf{3)} and multiplying the AdamW $\epsilon$ parameter by $m_N$ \citep{yang2023tensorprogramsivbadaptive}.
+We re-parameterise with \textbf{(1)} and \textbf{(2)}, but we don't change AdamW $\epsilon$ as it appears to have been derived incorrectly in \citep{dey2025completep}.
+To see this, note that with $\mu$P (the Table 3 variant without an output layer multiplier), the gradients for the unembedding layer weights are expected to have scale $\Theta(1)$ with width $N$.
+Hence, to remain of the same scale, the output embedding weight $\epsilon$ should also have a matching scale of $\Theta(1)$ \citep{yang2023tensorprogramsivbadaptive}.
+After reparameterisation to a $m_N^{-1}$ output layer multiplier --- as is done in CompleteP --- the $\epsilon$ would also have to had to be scaled as $m_N^{-1}$ to match the reparameterised gradients.
+
+
+
+
+
+
+
+
+
+
+
+\section{Per-module hyperparameter search algorithm}\label{sec:hyperparam-search-algorithm-details}
+
+As described in \Cref{sec:optimising-per-module}, standard random search is unsuitable for the task of optimising \textit{per-module} hyperparameters.
+We make two minimal tweaks that make it into a workable method.
+We induce an exploitation bias by turning it into a trust region method: we constrain the search-space adaptively to the neighbourhood $\{\mathbf{x} \in \mathbb{R}^d: \|\mathbf{x} - \mathbf{x}^\texttt{opt}_t \|_\infty \leq r\}$ of the current best solution $\mathbf{x}^\texttt{opt}_t$ at a given iteration $t$.
+Hence, the bounds move with the best solution found so far.
+We optimise all parameter in the $\log_2$-space, and sample uniformly from within the bounding box.
+Even with this modification, however, we found that this trust-region random search quickly plateaued with a relatively high variance in the final loss values.
+Hence, to allow the algorithm to explore promising regions more thoroughly, we also decay the size of the bounding region $r$ if the loss doesn't improve after a certain number of trials.
+
+For all experiments, unless stated otherwise, we instantiate the search with the bounding box size of $1$ (meaning that at each iteration, we multiply the best solution found so far by $2^x$ with $x$ sampled uniformly from $[-1, 1]$), and decay size of the trust region $r$ by $0.7$ if no improvement is observed in $100$ trials.
+We run the algorithm asynchronously with a maximum of $100$ simultaneous trials.
+
+The goal of this paper is not to identify the \textit{best} HP optimisation strategy for this setting; we merely want to find a workable one in order to demonstrate potential for improvements from per-module HP search.
+Since the above tweaks borrow from the principles underlying many evolutionary search (ES) methods, we also wanted to directly compare to a strong ES baseline to check our method performs reasonably.
+In \Cref{fig:cmaes-lr-kronecker-mult}, we compare CMA Evolutionary Search (CMA-ES) \citep{hansen2006cma} to the Trust-region Random Search described above (c.f. \Cref{fig:trust-region-random-search-lr-kronecker-mult}).
+CMA-ES is not natively an asynchronous HP search strategy, so we make a minor modification: for a population size $P$, we wait until at least $P$ trials sampled from the current generation have finished running. At that point, there might be more than $P$ new finished trials (left-over trials from the previous generations), so we update the CMA-ES state with $P$ \textit{best} trials only.
+In this instance, Trust-region Random Search outperforms this CMA-ES variant.
+This gives credence to our search method of choice being able to identify good per-module HPs in reasonable runtime.
+We hope that future work can explore alternative strategies that might be able to severely reduce the number of trials required to find good per-module HPs.
+
+\section{Experimental details}\label{app:experimental-details}
+
+
+
+
+\subsection{Best Learning Rate (LR) annealing at different token horizons}
+We pretrain a small GPT-2 model (121M parameters). We enumerate all the non-increasing piecewise-constant LR schedule over the discrete set $\{0.0015/2.5^{k}|0\leq k\leq k_{max}\}$. We sub-divide the total training duration in $L$ intervals of $77$M tokens each. At the end of each interval, either the LR remains constant, either it is decayed by one or more steps. We chose $L=16$ and $k_{max}=4$, which yields a total of 4842 runs. For efficiency, we use the same checkpoint to warm start all runs sharing the same prefix in the LR scheduling, which cut down the computational complexity of this naive enumeration from $\mathcal{O}(L^{k_{max}+1})$ to $\mathcal{O}(L^{k_{max}})$.  Therefore, the total compute budget is kept under 7,000 A100 GPUh. For five different token horizons (155M, 310M, 621M, 932M and 1.24B) we report the best scheduling among the 4,842 tested. We report the results in~\Cref{fig:stairsLR}. We notice that the best scheduling at short horizon is never a prefix of the best scheduling at long horizon. This empirical observation is compatible with the findings of~\citet{luo2025a}: there is a tension between the optimisation bias induced by the terminal LR value (the lower the better) and the progress of optimisation which requires higher LR at start.  
+
+\subsection{Baseline global hyperparameter tuning}
+\label{sec:baseline_hp_tuning}
+To establish a baseline, we perform an extensive random hyperparameter search consisting of 2048 trials. Each trial trains a $50$M parameter model ($d_{\text{model}}=512, L=4)$ for $1.64$B tokens (33 tokens/parameter) over a discrete search space defined by:
+\begin{itemize}
+    \item LR $\in \{1\times10^{-4}, 3\times10^{-4}, 4\times10^{-4}, 1\times10^{-3}, 3\times10^{-3}, 4\times10^{-3}, 1\times10^{-2}, 2\times10^{-2}, 3\times10^{-2}, 1\times10^{-1}\}$
+    \item Adam $\epsilon \in \{1\times10^{-14}, 1\times10^{-12}, 1\times10^{-10}, 1\times10^{-8}, 3\times10^{-8}, 4\times10^{-8}, 1\times10^{-7}\}$
+    \item Adam $\beta_1 \in \{0.8, 0.85, 0.9, 0.95, 0.999\}$
+    \item Adam $\beta_2 \in \{0.9, 0.95, 0.98, 0.99, 0.999\}$
+    \item Weight Decay $\in \{1\times10^{-4}, 1\times10^{-3}, 1\times10^{-2}, 1\times10^{-1}, 2\times10^{-1}, 4\times10^{-1}\}$
+\end{itemize}
+The results and hyperparameter sensitivities from this search are visualized in \Cref{fig:baseline-num-trials-vs-ce,fig:baseline-hp-row,fig:baseline-wd-vs-lr}. The optimal configuration from this global search achieves a validation negative log-likelihood of 3.34 nats. This result is substantially higher than that achieved by our per-parameter search strategy, underscoring the advantage of discovering optimal configurations at a small scale before upscaling with principled rules like \completedp.
+\begin{figure}[!htb]
+    \centering %
+    \begin{subfigure}[b]{0.49\linewidth}
+        \centering
+        \includegraphics[]{figures/baseline_val_ce_hist.pdf}
+        \caption{Number of trials of baseline $50$M model vs. evaluation loss.}
+        \label{fig:baseline-num-trials-vs-ce}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\linewidth}
+        \centering
+        \includegraphics[]{figures/baseline_opt_hparams_row.pdf}
+        \caption{Gaussian Process fit sensitivity around optimal identified global hyperparameters.}
+        \label{fig:baseline-num-trials-vs-ce}
+    \end{subfigure}
+    
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[]{figures/baseline_hparams_row.pdf}  %
+        \caption{(Marginal) sensitivity of the baseline $50$M model for core hyperparameters. We show the 25\%-75\% quantiles for the validation losses with all hyperparameters sampled independently at random, conditioned on the shown hyperparameter being set to a certain value. }
+        \label{fig:baseline-hp-row}
+    \end{subfigure}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[]{figures/baseline_wd_heatmap.pdf}
+        \caption{Weight decay vs. learning rate for baseline $50$M model.}
+        \label{fig:baseline-wd-vs-lr}
+    \end{subfigure}
+    \caption{Summary of the global hyperparameter sweep on a 50M parameter model for the baseline.}
+\end{figure}
+
+\rev{
+\subsection{Per-module hyperparameter search and transfer (\Cref{fig:all-per-module-hparam-transfer})}
+
+\textbf{Per-module hyperparameter search} For the per-module hyperparameter search, we ran the trust-region random search as described in \Cref{sec:hyperparam-search-algorithm-details}. We ran $100$ trials (training runs) in parallel, with a total budget of $5000$ trials.
+We randomly chose a different random seed (dictating the network initialisation and data order) for each trial.
+
+We optimised AdamW learning rate, weight-decay, $\epsilon$, momenta $\alpha_1 \coloneq(1-\beta_1)$ and $\alpha_2 \coloneq(1-\beta_2)$, as well as the standard deviation for the initialisation, with one hyperparameter (multiplier) per module type.
+For module types, we treat each ‘tensor’ within a transformer block as an individual type (e.g. QK-norm multipliers, QKV weights, output projection weights, first feedforward layer weights, second feedforward layer weights, etc. would all be individual types); each tensor outside the transformer blocks are also individual module types (input embedding weight, output embedding weight, output embedding bias, output layer norm multipliers, etc. would all be individual types).
+We also optimise the per-depth transformer residual block multipliers in the depth-type Kronecker parameterisation (there are two residual multipliers in each transformer block -- one for the attention block, one for the feedforward block). Altogether, that leads to 79 hyperparameters to optimise.
+
+The hyperparameter search at small scale in \Cref{fig:all-per-module-hparam-transfer} took 6730 GPU-hours on NVIDIA A100s, although 99\% of the loss gains over the optimal global hyperparameters were realised within the first 3168 GPU-hours.
+}
+
+

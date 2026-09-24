@@ -1,0 +1,119 @@
+
+
+\input{math_commands.tex}
+
+\definecolor{palette1}{RGB}{204,57,42}
+\definecolor{palette2}{RGB}{79,155,143}
+\definecolor{palette3}{RGB}{44,97,194}
+\definecolor{palette4}{RGB}{217,116,89}
+\definecolor{palette5}{RGB}{228,197,119}
+\definecolor{palette6}{RGB}{155,106,145}
+\definecolor{palette7}{RGB}{51,110,49}
+\definecolor{palette8}{RGB}{198,5,79}
+
+\hypersetup{
+  colorlinks = true,
+  citecolor  = palette4,
+  linkcolor  = palette3,
+  urlcolor   = palette5,
+  unicode,
+  linktocpage,
+}
+\newcommand{\rev}[1]{{#1}}
+
+\colorlet{darkpalette1}{palette1!80!black}
+\colorlet{darkpalette2}{palette2!80!black}
+\colorlet{darkpalette3}{palette3!80!black}
+\colorlet{darkpalette4}{palette4!80!black}
+\colorlet{darkpalette5}{palette5!80!black}
+\colorlet{darkpalette6}{palette6!80!black}
+\colorlet{darkpalette7}{palette7!80!black}
+\colorlet{darkpalette8}{palette8!80!black}
+
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multirow}   %
+\usepackage{graphicx}
+\usepackage{booktabs} %
+\usepackage{amsmath}  %
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{url}
+\usepackage{tcolorbox}
+\usepackage{cleveref}
+
+
+
+\def\t{\texttt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\newtheorem{observation}{Observation}
+\newtheorem{example}{Example}
+\newtheorem{assumption}{Assumption}
+\newtheorem{definition}{Definition}
+
+\Crefname{theorem}{Theorem}{Theorems}
+\crefname{theorem}{theorem}{theorems}
+
+\Crefname{lemma}{Lemma}{Lemmas}
+\crefname{lemma}{lemma}{lemmas}
+
+\Crefname{remark}{Remark}{Remarks}
+\crefname{remark}{remark}{remarks}
+
+\Crefname{observation}{Observation}{Observations}
+\crefname{observation}{observation}{observations}
+
+\Crefname{example}{Example}{Examples}
+\crefname{example}{example}{examples}
+
+\Crefname{assumption}{Assumption}{Assumptions}
+\crefname{assumption}{assumption}{assumptions}
+
+\Crefname{definition}{Definition}{Definitions}
+\crefname{definition}{definition}{definitions}
+
+
+\newcommand{\BM}[1]{\todo[bordercolor=palette1!50]{\textbf{BM:} #1}}  %
+\newcommand{\MC}[1]{\todo[bordercolor=palette2!50]{\textbf{MC:} #1}}  %
+\newcommand{\LB}[1]{\todo[bordercolor=palette3!50]{\textbf{LB:} #1}}  %
+\newcommand{\PA}[1]{\todo[bordercolor=palette4!50]{\textbf{PA:} #1}}  %
+\newcommand{\JR}[1]{\todo[bordercolor=palette5!50]{\textbf{JR:} #1}}  %
+
+\newcommand{\figtodo}[1]{\todo[bordercolor=palette4]{\textbf{Add figure:} #1}}
+\newcommand{\appendixtodo}[1]{\todo[bordercolor=palette5]{\textbf{Add appendix:} #1}}
+
+\newcommand{\completedp}{{{Complete\textsuperscript{\textbf{(d)}}P} }}
+\newcommand{\completed}{{{Complete\textsuperscript{\textbf{(d)}}} }}
+\newcommand{\RedPajama}{RedPajama}
+
+\newtcolorbox{highlightbox}[1][]{
+  colback=white, %
+  colframe=palette4, %
+  colbacktitle=white, %
+  coltitle=black, %
+  boxrule=1.2pt, %
+  top=   2.2pt,
+  bottom=2.0pt,
+  left=  3.5pt,
+  right= 3.5pt,
+}
+
+
+\newcommand{\tikzcircle}[2][red,fill=red]{\tikz[baseline=-0.5ex]\draw[#1,radius=#2] (0,0) circle ;}%
+
+
+\newcommand*{\transpose}{\bgroup\@ifstar{\mathpalette\@transpose{\mkern-3.5mu}\egroup}{\mathpalette\@transpose\relax\egroup}}
+\newcommand*{\@transpose}[2]{\setbox0=\hbox{\m@th$#1#2\intercal$}\raise\dp0\box0}
+\makeatother
+
+
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+\newcommand{\rebuttalhighlight}[1]{\textcolor{palette7}{#1}}

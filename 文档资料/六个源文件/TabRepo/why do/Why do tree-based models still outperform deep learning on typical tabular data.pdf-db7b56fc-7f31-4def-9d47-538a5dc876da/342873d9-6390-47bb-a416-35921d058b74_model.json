@@ -1,0 +1,2395 @@
+[
+    [
+        {
+            "type": "title",
+            "bbox": [
+                0.209,
+                0.123,
+                0.79,
+                0.175
+            ],
+            "angle": 0,
+            "content": "Why do tree-based models still outperform deep learning on typical tabular data?"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.251,
+                0.227,
+                0.361,
+                0.242
+            ],
+            "angle": 0,
+            "content": "Léo Grinsztajn"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.245,
+                0.242,
+                0.368,
+                0.255
+            ],
+            "angle": 0,
+            "content": "Soda, Inria Saclay"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.207,
+                0.256,
+                0.406,
+                0.269
+            ],
+            "angle": 0,
+            "content": "leo.grinsztajn@inria.fr"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.475,
+                0.227,
+                0.601,
+                0.242
+            ],
+            "angle": 0,
+            "content": "Edouard Oyallon"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.445,
+                0.242,
+                0.632,
+                0.255
+            ],
+            "angle": 0,
+            "content": "MLIA, Sorbonne University"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.672,
+                0.227,
+                0.79,
+                0.242
+            ],
+            "angle": 0,
+            "content": "Gael Varoquaux"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.671,
+                0.242,
+                0.792,
+                0.256
+            ],
+            "angle": 0,
+            "content": "Soda, Inria Saclay"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.46,
+                0.305,
+                0.538,
+                0.32
+            ],
+            "angle": 0,
+            "content": "Abstract"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.23,
+                0.337,
+                0.769,
+                0.558
+            ],
+            "angle": 0,
+            "content": "While deep learning has enabled tremendous progress on text and image datasets, its superiority on tabular data is not clear. We contribute extensive benchmarks of standard and novel deep learning methods as well as tree-based models such as XGBoost and Random Forests, across a large number of datasets and hyperparameter combinations. We define a standard set of 45 datasets from varied domains with clear characteristics of tabular data and a benchmarking methodology accounting for both fitting models and finding good hyperparameters. Results show that tree-based models remain state-of-the-art on medium-sized data (\\(\\sim 10\\mathrm{K}\\) samples) even without accounting for their superior speed. To understand this gap, we conduct an empirical investigation into the differing inductive biases of tree-based models and neural networks. This leads to a series of challenges which should guide researchers aiming to build tabular-specific neural network: 1. be robust to uninformative features, 2. preserve the orientation of the data, and 3. be able to easily learn irregular functions. To stimulate research on tabular architectures, we contribute a standard benchmark and raw data for baselines: every point of a 20000 compute hours hyperparameter search for each learner."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.173,
+                0.586,
+                0.314,
+                0.601
+            ],
+            "angle": 0,
+            "content": "1 Introduction"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.617,
+                0.825,
+                0.701
+            ],
+            "angle": 0,
+            "content": "Deep learning has enabled tremendous progress for learning on image, language, or even audio datasets. On tabular data, however, the picture is muddier and ensemble models based on decision trees like XGBoost remain the go-to tool for most practitioners [Sta] and data science competitions [Kossen et al., 2021]. Indeed deep learning architectures have been crafted to create inductive biases matching invariances and spatial dependencies of the data. Finding corresponding invariances is hard in tabular data, made of heterogeneous features, small sample sizes, extreme values."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.707,
+                0.827,
+                0.903
+            ],
+            "angle": 0,
+            "content": "Creating tabular-specific deep learning architectures is a very active area of research (see section 2). One motivation is that tree-based models are not differentiable, and thus cannot be easily composed and jointly trained with other deep learning blocks. Most tabular deep learning publications claim to beat or match tree-based models, but their claims have been put into question: a simple Resnet seems to be competitive with some of these new models [Gorishniy et al., 2021], and most of these methods seem to fail on new datasets [Shwartz-Ziv and Armon, 2021]. Indeed, the lack of an established benchmark for tabular data learning provides additional degrees of freedom to researchers when evaluating their method. Furthermore, most tabular datasets available online are small compared to benchmarks in other machine learning subdomains, such as ImageNet [Ima], making evaluation noisier. These issues add up to other sources of unreplicability across machine learning, such as unequal hyperparameters tuning efforts [Lipton and Steinhardt, 2019] or failure to account for statistical uncertainty in benchmarks [Bouthillier et al., 2021]. To alleviate these concerns, we contribute a tabular data benchmark with a precise methodology for datasets inclusion and hyperparameter tuning. This enables us to evaluate recent deep learning models which have"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.173,
+                0.923,
+                0.826,
+                0.937
+            ],
+            "angle": 0,
+            "content": "36th Conference on Neural Information Processing Systems (NeurIPS 2022) Track on Datasets and Benchmarks."
+        }
+    ],
+    [
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.092,
+                0.825,
+                0.149
+            ],
+            "angle": 0,
+            "content": "not yet been independently evaluated, and to show that tree-based models remain state-of-the-art on medium-sized tabular datasets, even without accounting for the slower training of deep learning algorithms. Furthermore, we show that this performance gap is not mostly due to categorical features, and does not disappear after tuning hyperparameters."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.154,
+                0.825,
+                0.239
+            ],
+            "angle": 0,
+            "content": "Impressed by the superiority of tree-based models on tabular data, we strive to understand which inductive biases make them well-suited for these data. By transforming tabular datasets to modify the performances of different models, we uncover differing biases of tree-based models and deep learning algorithms which partly explain their different performances: neural networks struggle to learn irregular patterns of the target function, and their rotation invariance hurt their performance, in particular when handling the numerous uninformative features present in tabular data."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.243,
+                0.827,
+                0.382
+            ],
+            "angle": 0,
+            "content": "Our contributions are as follow: 1. We create a new benchmark for tabular data, with a precise methodology for choosing and preprocessing a large number of representative datasets. We share these datasets through OpenML [Vanschoren et al., 2014], which makes them easy to use. 2. We extensively compare deep learning models and tree-based models on generic tabular datasets in multiple settings, accounting for the cost of choosing hyperparameters. We also share the raw results of our random searches, which will enable researchers to cheaply test new algorithms for a fixed hyperparameter optimization budget. 3. We investigate empirically why tree-based models outperform deep learning, by finding data transformations which narrow or widen their performance gap. This highlights desirable biases for tabular data learning, which we hope will help other researchers to successfully build deep learning models for tabular data."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.388,
+                0.825,
+                0.445
+            ],
+            "angle": 0,
+            "content": "In Sec. 2 we cover related work. Sec. 3 gives a short description of our benchmark methodology, including datasets, data processing, and hyper-parameter tuning. Then, Sec. 4 shows our raw results on deep learning and tree-based models after an extensive random search. Finally, Sec. 5 provides the results of an empirical study which exhibit desirable implicit biases of tabular datasets."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.172,
+                0.468,
+                0.319,
+                0.484
+            ],
+            "angle": 0,
+            "content": "2 Related work"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.502,
+                0.827,
+                0.669
+            ],
+            "angle": 0,
+            "content": "Deep learning for tabular data As described by Borisov et al. [2021] in their review of the field, there have been various attempts to adapt deep learning to tabular data: data encoding techniques to make tabular data better suited for deep learning [Hancock and Khoshgoftaar, 2020, Yoon et al., 2020], \"hybrid methods\" to benefit from the flexibility of neural networks while keeping the inductive biases of other algorithms like tree-based models [Lay et al., 2018, Popov et al., 2020, Abutbul et al., 2020, Hehn et al., 2019, Tanno et al., 2019, Chen, 2020, Kontschieder et al., 2015, Rodriguez et al., 2019, Popov et al., 2020, Lay et al., 2018] or Factorization Machines Guo et al. [2017], tabular-specific transformers architectures Somepalli et al. [2021], Kossen et al. [2021], Arik and Pfister [2019], Huang et al. [2020], and various regularization techniques to adapt classical architectures to tabular data [Lounici et al., 2021, Shavitt and Segal, 2018, Kadra et al., 2021a, Fiedler, 2021]. In this paper, we focus on architectures directly inspired by classic deep learning models, in particular Transformers and Multi-Layer-Perceptrons (MLPs)."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.688,
+                0.827,
+                0.868
+            ],
+            "angle": 0,
+            "content": "Comparisons between neural networks and tree-based models The most comprehensive comparisons of machine learning algorithms have been published before the advent of new deep learning methods [Caruana and Niculescu-Mizil, 2006, Fernandez-Delgado et al., 2014], or on specific problems [Sakr et al., 2017, Korotcov et al., 2017, Uddin et al., 2019]. Recently, Shwartz-Ziv and Armon [2021] evaluated modern tabular-specific deep learning methods, but their goal was more to reveal that \"New deep learning architectures fail to generalize to new datasets\" than to create a comprehensive benchmark. Borisov et al. [2022] benchmarked recent algorithms in their review of deep learning for tabular data, but only on 3 datasets, and \"highlight[ed] the need for unified benchmarks\" for tabular data. Most papers introducing a new architecture for tabular data benchmark various algorithms, but with a highly variable evaluation methodology, a small number of datasets, and the evaluation can be biased toward the authors' model [Shwartz-Ziv and Armon, 2021]. The paper closest to our work is Gorishniy et al. [2021], benchmarking novel algorithms, on 11 tabular datasets. We provide a more comprehensive benchmark, with 45 datasets, split across different settings (medium-sized"
+        },
+        {
+            "type": "page_footnote",
+            "bbox": [
+                0.171,
+                0.885,
+                0.825,
+                0.913
+            ],
+            "angle": 0,
+            "content": "<sup>1</sup>Compared to our initial submission, the final version of this paper includes a simple decision tree as a baseline. In addition, it displays updated figures with minor bug fixes which do not affect our conclusions."
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.493,
+                0.936,
+                0.506,
+                0.948
+            ],
+            "angle": 0,
+            "content": "2"
+        }
+    ],
+    [
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.092,
+                0.825,
+                0.12
+            ],
+            "angle": 0,
+            "content": "/ large-size, with/without categorical features), accounting for the hyperparameter tuning cost, to establish a standard benchmark."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.134,
+                0.827,
+                0.232
+            ],
+            "angle": 0,
+            "content": "No standard benchmark for tabular data Unlike other machine learning subfields such as computer vision [Ima] or NLP [Wang et al., 2020], there are no standard benchmarks for tabular data. There exist generic machine learning benchmarks, but, to the our knowledge, none are specific to tabular data. For instance, OpenML benchmarks CC-18, CC-100, [Bischl et al., 2021] and AutoML Benchmark [Gijsbers et al., 2019] contain tabular data, but also include images and artificial datasets, which may explain why they have not been used in tabular deep learning papers. In A.6, we compare in more depth our benchmark to these previous ones."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.245,
+                0.828,
+                0.343
+            ],
+            "angle": 0,
+            "content": "Understanding the difference between neural networks and tree-based models To our knowledge, this is the first empirical investigation of why tree-based models outperform neural networks on tabular data. Some speculative explanations, however, have been offered [Klambauer et al., 2017, Borisov et al., 2021]. Kadra et al. [2021a] claims that searching across 13 regularization techniques for MLPs to find a dataset-specific combination gives state-of-the-art performances. This provides a partial explanation: MLPs are expressive enough for tabular data but may suffer from a lack of proper regularization."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.172,
+                0.36,
+                0.492,
+                0.379
+            ],
+            "angle": 0,
+            "content": "3 A benchmark for tabular learning"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.172,
+                0.39,
+                0.416,
+                0.404
+            ],
+            "angle": 0,
+            "content": "3.1 45 reference tabular datasets"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.415,
+                0.825,
+                0.445
+            ],
+            "angle": 0,
+            "content": "For our benchmark, we compiled 45 tabular datasets from various domains provided mainly by OpenGL, listed in A.1 and selected via the following criteria:"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.172,
+                0.45,
+                0.826,
+                0.478
+            ],
+            "angle": 0,
+            "content": "Heterogeneous columns. Columns should correspond to features of different nature. This excludes images or signal datasets where each column corresponds to the same signal on different sensors."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.172,
+                0.478,
+                0.822,
+                0.492
+            ],
+            "angle": 0,
+            "content": "Not high dimensional. We only keep datasets with a \\(d / n\\) ratio below 1/10, and with \\(d\\) below 500."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.172,
+                0.492,
+                0.825,
+                0.519
+            ],
+            "angle": 0,
+            "content": "Undocumented datasets We remove datasets where too little information is available. We did keep datasets with hidden column names if it was clear that the features were heterogeneous."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.172,
+                0.519,
+                0.562,
+                0.533
+            ],
+            "angle": 0,
+            "content": "I.I.D. data. We remove stream-like datasets or time series."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.172,
+                0.533,
+                0.825,
+                0.575
+            ],
+            "angle": 0,
+            "content": "Real-world data. We remove artificial datasets but keep some simulated datasets. The difference is subtle, but we try to keep simulated datasets if learning these datasets are of practical importance (like the Higgs dataset), and not just a toy example to test specific model capabilities."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.172,
+                0.575,
+                0.825,
+                0.617
+            ],
+            "angle": 0,
+            "content": "Not too small. We remove datasets with too few features \\((< 4)\\) and too few samples \\((< 3000)\\). For benchmarks on numerical features only, we remove categorical features before checking if enough features and samples are remaining."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.172,
+                0.617,
+                0.827,
+                0.727
+            ],
+            "angle": 0,
+            "content": "Not too easy. We remove datasets which are too easy. Specifically, we remove a dataset if a simple model (max of a single tree and a regression, logistic or OLS) reaches a score whose relative difference with the score of both a default Resnet (from Gorishniy et al. [2021]) and a default HistGradientBoosting model (from scikit learn) is below \\(5\\%\\). Other benchmarks use different metrics to remove too easy datasets, like removing datasets perfectly separated by a single decision classifier [Bischl et al., 2021], but this ignores varying Bayes rate across datasets. As tree ensembles are superior to simple trees and logistic regression [Fernández-Delgado et al., 2014], a close score for the simple and powerful models suggests that we are already close to the best achievable score."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.172,
+                0.727,
+                0.827,
+                0.768
+            ],
+            "angle": 0,
+            "content": "Not deterministic. We remove datasets where the target is a deterministic function of the data. This mostly means removing datasets on games like poker and chess. Indeed, we believe that these datasets are very different from most real-world tabular datasets, and should be studied separately."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.172,
+                0.783,
+                0.36,
+                0.797
+            ],
+            "angle": 0,
+            "content": "3.2 Removing side issues"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.808,
+                0.827,
+                0.838
+            ],
+            "angle": 0,
+            "content": "To keep learning tasks as homogeneous as possible and focus on challenges specific to tabular data, we exclude subproblems which would deserve their own analysis:"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.172,
+                0.842,
+                0.827,
+                0.884
+            ],
+            "angle": 0,
+            "content": "Medium-sized training set We truncate the training set to 10,000 samples for bigger datasets. This allows us to investigate the medium-sized dataset regime. We study the large-sized (50,000) regime, for which fewer datasets matching our criteria are available, in A.2."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.172,
+                0.884,
+                0.827,
+                0.914
+            ],
+            "angle": 0,
+            "content": "No missing data We remove all missing data from the datasets. Indeed, there are numerous techniques for handling missing data both for tree-based models and neural networks, with varying"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.494,
+                0.936,
+                0.505,
+                0.948
+            ],
+            "angle": 0,
+            "content": "3"
+        }
+    ],
+    [
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.092,
+                0.825,
+                0.12
+            ],
+            "angle": 0,
+            "content": "performances [Perez-Lebel et al., 2022]. In practice, we first remove columns containing many missing data, then all rows containing at least one missing entry."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.174,
+                0.12,
+                0.825,
+                0.147
+            ],
+            "angle": 0,
+            "content": "Balanced classes For classification, the target is binarised if there are several classes, by taking the two most numerous classes, and we keep half of samples in each class."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.174,
+                0.147,
+                0.807,
+                0.161
+            ],
+            "angle": 0,
+            "content": "Low cardinality categorical features We remove categorical features with more than 20 items."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.174,
+                0.161,
+                0.826,
+                0.189
+            ],
+            "angle": 0,
+            "content": "High cardinality numerical features We remove numerical features with less than 10 unique values. Numerical features with 2 unique values are converted to categorical features."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.172,
+                0.209,
+                0.673,
+                0.224
+            ],
+            "angle": 0,
+            "content": "3.3 A procedure to benchmark models with hyperparameter selection"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.235,
+                0.827,
+                0.346
+            ],
+            "angle": 0,
+            "content": "Hyperparameter tuning leads to uncontrolled variance on a benchmark [Bouthillier et al., 2021], especially with a small budget of model evaluations. We design a benchmarking procedure that jointly samples the variance of hyperparameter tuning and explores increasingly high budgets of model evaluations. It relies on random searches for hyper-parameter tuning [Bergstra et al., 2013]. We use hyperparameter search spaces from the Hyperopt-Sklearn [Komer et al., 2014] when available, from the original paper when possible, and from Gorishniy et al. [2021] for MLP, Resnet and XGBoost (see A.3). We run a random search of \\(\\approx 400\\) iterations per dataset, on CPU for tree-based models and GPU for neural networks (more details in A.3)."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.352,
+                0.825,
+                0.45
+            ],
+            "angle": 0,
+            "content": "To study performance as a function of the number \\( n \\) of random search iterations, we compute the best hyperparameter combination on the validation set on these \\( n \\) iterations (for each model and dataset), and evaluate it on the test set. We do this 15 times while shuffling the random search order at each time. This gives us bootstrap-like estimates of the expected test score of the best (on the validation set) model after each number of random search iterations. In addition, we always start the random searches with the default hyperparameters of each model. In A.7, we show that using Bayesian optimization instead of random search does not seem to change our results."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.467,
+                0.825,
+                0.523
+            ],
+            "angle": 0,
+            "content": "Resuable code and benchmark raw data The code used for all the experiments and comparisons is available at https://github.com/LeoGrin/tabular-benchmark. To help researchers to cheaply add their own algorithms to the results, we also share at the same link a data table containing results for all iterations of our 20,000 compute-hour random searches."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.172,
+                0.542,
+                0.457,
+                0.557
+            ],
+            "angle": 0,
+            "content": "3.4 Aggregating results across datasets"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.569,
+                0.827,
+                0.693
+            ],
+            "angle": 0,
+            "content": "We use the test set accuracy (classification) and R2 score (regression) to measure model performance. To aggregate results across datasets of varying difficulty, we use a metric similar to the distance to the minimum (or average distance to the minimum -ADTM- when averaged across datasets), used in Feurer et al. [2021] and introduced in Wistuba et al. [2015]. This metric consists in normalizing each test accuracy between 0 and 1 via an affine renormalization between the top-performing and worse-performing models. Instead of the worse-performing model, we use models achieving the \\(10\\%\\) (classification) or \\(50\\%\\) (regression) test error quantile. Indeed, the worse scores are achieved by outlier models and are not representative of the difficulty of the dataset. For regression tasks, we clip all negative scores (i.e below \\(50\\%\\) scores) to 0 to reduce the influence of very low scores."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.172,
+                0.712,
+                0.334,
+                0.727
+            ],
+            "angle": 0,
+            "content": "3.5 Data preparation"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.738,
+                0.825,
+                0.754
+            ],
+            "angle": 0,
+            "content": "We strive for as little manual preprocessing as possible, applying only the following transformations:"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.759,
+                0.825,
+                0.786
+            ],
+            "angle": 0,
+            "content": "Gaussianized features For neural network training, the features are Gaussianized with Scikit-learn's QuantileTransformer."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.172,
+                0.788,
+                0.827,
+                0.842
+            ],
+            "angle": 0,
+            "content": "Transformed regression targets In regression settings, target variables are log-transformed when their distributions are heavy-tailed (e.g. house prices, see A.1). In addition, we add as an hyperparameter the possibility to Gaussianize the target variable for model fit, and transform it back for evaluation (via ScikitLearn's TransformedTargetRegressor and QuantileTransformer)."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.843,
+                0.827,
+                0.871
+            ],
+            "angle": 0,
+            "content": "OneHotEncoder For models which do not handle categorical variables natively, we encode categorical features using ScikitLearn's OneHotEncoder."
+        },
+        {
+            "type": "page_footnote",
+            "bbox": [
+                0.171,
+                0.885,
+                0.825,
+                0.913
+            ],
+            "angle": 0,
+            "content": "This method is also close to the method used by Caruana and Niculescu-Mizil [2006], the difference being that the latter uses an artificial baseline (predicting the most common class) as the zero score."
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.494,
+                0.936,
+                0.505,
+                0.948
+            ],
+            "angle": 0,
+            "content": "4"
+        }
+    ],
+    [
+        {
+            "type": "title",
+            "bbox": [
+                0.171,
+                0.09,
+                0.756,
+                0.109
+            ],
+            "angle": 0,
+            "content": "4 Tree-based models still outperform deep learning on tabular data."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.172,
+                0.127,
+                0.367,
+                0.141
+            ],
+            "angle": 0,
+            "content": "4.1 Models benchmarked"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.156,
+                0.828,
+                0.199
+            ],
+            "angle": 0,
+            "content": "For tree-based models, we choose 3 state-of-the-art models used by practitioners: Scikit Learn's RandomForest, GradientBoostingTrees (GBTs) (or HistGradientBoostingTrees when using categorical features), and XGBoost [Chen and Guestrin, 2016]. We benchmark the following deep models:"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.172,
+                0.204,
+                0.826,
+                0.233
+            ],
+            "angle": 0,
+            "content": "MLP : a classical MLP from Gorishniy et al. [2021]. The only improvement beyond a simple MLP is using Pytorch's ReduceOnPlateau learning rate scheduler."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.172,
+                0.238,
+                0.825,
+                0.267
+            ],
+            "angle": 0,
+            "content": "Resnet : as in Gorishniy et al. [2021], similar to MLP with dropout, batch/layer normalization, and skip connections."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.172,
+                0.273,
+                0.826,
+                0.329
+            ],
+            "angle": 0,
+            "content": "FT_Transformer : a simple Transformer model combined with a module embedding categorical and numerical features, created in Gorishniy et al. [2021]. We choose this model because it was benchmarked in a convincing way against tree-based models and other tabular-specific models. It can thus be considered a \"best case\" for Deep learning models on tabular data."
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.174,
+                0.359,
+                0.362,
+                0.375
+            ],
+            "angle": 0,
+            "content": "Only numerical features"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.174,
+                0.375,
+                0.495,
+                0.587
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.502,
+                0.375,
+                0.822,
+                0.586
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.174,
+                0.6,
+                0.488,
+                0.615
+            ],
+            "angle": 0,
+            "content": "Both numerical and categorical features"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.174,
+                0.615,
+                0.495,
+                0.827
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.503,
+                0.615,
+                0.822,
+                0.827
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.171,
+                0.839,
+                0.828,
+                0.909
+            ],
+            "angle": 0,
+            "content": "Figure 1: Benchmark on medium-sized datasets, top only numerical features; bottom: all features. Dotted lines correspond to the score of the default hyperparameters, which is also the first random search iteration. Each value corresponds to the test score of the best model (on the validation set) after a specific number of random search iterations, averaged on 15 shuffles of the random search order. The ribbon corresponds to minimum and maximum scores on these 15 shuffles."
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.494,
+                0.936,
+                0.505,
+                0.948
+            ],
+            "angle": 0,
+            "content": "5"
+        }
+    ],
+    [
+        {
+            "type": "text",
+            "bbox": [
+                0.172,
+                0.092,
+                0.825,
+                0.149
+            ],
+            "angle": 0,
+            "content": "SAINT : a Transformer model with an embedding module and an inter-samples attention mechanism, proposed in Somepalli et al. [2021]. We include this model because it was the best performing deep model in Borisov et al. [2021], and to investigate the impact of inter-sample attention, which performs well on tabular data according to Kossen et al. [2022]."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.172,
+                0.165,
+                0.265,
+                0.179
+            ],
+            "angle": 0,
+            "content": "4.2 Results"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.19,
+                0.825,
+                0.247
+            ],
+            "angle": 0,
+            "content": "Fig. 1 give benchmark results for different types of datasets (appendix A.2 gives results as a function of computation time). We emphasize that the variance quantification in these figures should be interpreted carefully, as it is made by shuffling the order of a same random search: for a large number of random search iterations, it may not represent the actual variance after this number of step."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.261,
+                0.825,
+                0.318
+            ],
+            "angle": 0,
+            "content": "Tuning hyperparameters does not make neural networks state-of-the-art Tree-based models are superior for every random search budget, and the performance gap stays wide even after a large number of random search iterations. This does not take into account that each random search iteration is generally slower for neural networks than for tree-based models (see A.2)."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.332,
+                0.826,
+                0.403
+            ],
+            "angle": 0,
+            "content": "Categorical variables are not the main weakness of neural networks Categorical variables are often seen as a major problem for using neural networks on tabular data [Borisov et al., 2021]. Our results on numerical variables only do reveal a narrower gap between tree-based models and neural networks than including categorical variables. Still, most of this gap subsists when learning on numerical features only."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.171,
+                0.422,
+                0.807,
+                0.457
+            ],
+            "angle": 0,
+            "content": "5 Empirical investigation: why do tree-based models still outperform deep learning on tabular data?"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.172,
+                0.47,
+                0.507,
+                0.485
+            ],
+            "angle": 0,
+            "content": "5.1 Methodology: uncovering inductive biases"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.496,
+                0.826,
+                0.634
+            ],
+            "angle": 0,
+            "content": "We have seen in Sec. 4.2 that tree-based models beat neural networks across a wide range of hyperparameter choices. This hints to inherent properties of these models which explains their performances on tabular data. Indeed, the best methods on tabular data share two attributes: they are ensemble methods, bagging (Random Forest) or boosting (XGBoost, GBTs), and the weak learner used in these ensembles is a decision tree. The decisive point seems to be the tree aspect: other boosting and bagging methods with different weak learners exist but are not commonly used for tabular data. In this section, we try to understand the inductive biases of decision trees that make them well-suited for tabular data, and how they differ from the inductive biases of neural networks. This is equivalent to saying the reverse: which features of tabular data make this type of data easy to learn with tree-based methods yet more difficult with a neural network?"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.641,
+                0.825,
+                0.725
+            ],
+            "angle": 0,
+            "content": "To this aim, we apply various transformations to tabular datasets which either narrow or widen the generalization performance gap between neural networks and tree-based models, and thus help us emphasize their different inductive biases. For the sake of simplicity, we restrict our analysis to numerical variables and classification tasks on medium-sized datasets. Results are presented aggregated across datasets, and dataset-specific results are available in A.4, along with additional details on our experiments."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.172,
+                0.741,
+                0.667,
+                0.756
+            ],
+            "angle": 0,
+            "content": "5.2 Finding 1: Neural networks are biased to overly smooth solutions"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.767,
+                0.825,
+                0.85
+            ],
+            "angle": 0,
+            "content": "We transform each train set by smoothing the output with a Gaussian Kernel smoother for varying length-scale values of the kernel (more details are available in A.4). This effectively prevents models from learning irregular patterns of the target function. Fig. 2 shows model performance as a function of the length-scale of the smoothing kernel. For small lengthscales, smoothing the target function on the train set decreases markedly the accuracy of tree-based models, but barely impacts that of neural networks."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.856,
+                0.825,
+                0.913
+            ],
+            "angle": 0,
+            "content": "Such results suggest that the target functions in our datasets are not smooth, and that neural networks struggle to fit these irregular functions compared to tree-based models. This is in line with Rahaman et al. [2019], which finds that neural networks are biased toward low-frequency functions. Models based on decision trees, which learn piece-wise constant functions, do not exhibit such a bias. Our"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.494,
+                0.937,
+                0.505,
+                0.948
+            ],
+            "angle": 0,
+            "content": "6"
+        }
+    ],
+    [
+        {
+            "type": "image",
+            "bbox": [
+                0.179,
+                0.089,
+                0.526,
+                0.321
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.546,
+                0.099,
+                0.828,
+                0.306
+            ],
+            "angle": 0,
+            "content": "Figure 2: Normalized test accuracy of different models for varying smoothing of the target function on the train set. We smooth the target function through a Gaussian Kernel smoother, whose covariance matrix is the data covariance, multiplied by the (squared) lengthscale of the Gaussian kernel smoother. A lengthscale of 0 corresponds to no smoothing (the original data). All features have been Gaussianized before the smoothing through ScikitLearn's QuantileTransformer. The boxplots represent the distribution of normalized accuracies across 15 re-orderings of the random search."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.17,
+                0.351,
+                0.825,
+                0.422
+            ],
+            "angle": 0,
+            "content": "findings do not contradict papers claiming benefits from regularization for tabular data [Shavitt and Segal, 2018, Borisov et al., 2021, Kadra et al., 2021b, Lounici et al., 2021], as adequate regularization and careful optimization may allow neural networks to learn irregular patterns. In A.4, we show some examples of non-smooth patterns which neural networks fail to learn, both in toy and real-world settings."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.427,
+                0.827,
+                0.482
+            ],
+            "angle": 0,
+            "content": "Note also that our observation could also explain the benefits of the ExU activation used in the Neural-GAM paper [Agarwal et al., 2021], and of the embeddings used in Gorishniy et al. [2022]: the periodic embedding might help the model to learn the high-frequency part of the target function, and the target-aware binning might make the target function smoother."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.171,
+                0.498,
+                0.725,
+                0.513
+            ],
+            "angle": 0,
+            "content": "5.3 Finding 2: Uninformative features affect more MLP-like neural networks"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.524,
+                0.825,
+                0.566
+            ],
+            "angle": 0,
+            "content": "Tabular datasets contain many uninformative features For each dataset, we drop an increasingly large fraction of features, according to feature importance (ranked by a Random Forest). Fig. 3 shows that the classification accuracy of a GBT is not much affected by removing up to half of the features."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.572,
+                0.825,
+                0.614
+            ],
+            "angle": 0,
+            "content": "Furthermore, the test accuracy of a GBT trained on the removed features (i.e the features below a certain feature importance threshold) is very low up to \\(20\\%\\) of features removed, and quite low until \\(50\\%\\), which suggests that most of these features are uninformative, and not solely redundant."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.17,
+                0.628,
+                0.825,
+                0.71
+            ],
+            "angle": 0,
+            "content": "MLP-like architectures are not robust to uninformative features In the two experiments shown in Fig. 4, we can see that removing uninformative features (4a) reduces the performance gap between MLPs (Resnet) and the other models (FT Transformers and tree-based models), while adding uninformative features widens the gap. This shows that MLPs are less robust to uninformative features, and, given the frequency of such features in tabular datasets, partly explain the results from Sec. 4.2."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.17,
+                0.718,
+                0.825,
+                0.787
+            ],
+            "angle": 0,
+            "content": "In Fig. 4a, we also remove informative features as we remove a larger fraction of features. Our reasoning, which is backed by 4b, is that the decrease in accuracy due to the removal of these features is compensated by the removal of uninformative features, which is more helpful for MLPs than for other models (we also remove redundant features at the same time, which should not impact our models)"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.171,
+                0.803,
+                0.768,
+                0.818
+            ],
+            "angle": 0,
+            "content": "5.4 Finding 3: Data are non invariant by rotation, so should be learning procedures"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.17,
+                0.828,
+                0.827,
+                0.912
+            ],
+            "angle": 0,
+            "content": "Why are MLPs much more hindered by uninformative features, compared to other models? One answer is that this learner is rotationally invariant in the sense of Ng [2004]: the learning procedure which learns an MLP on a training set and evaluate it on a testing set is unchanged when applying a rotation (unitary matrix) to the features on both the training and testing set. On the contrary, tree-based models are not rotationally invariant, as they attend to each feature separately, and neither are FT Transformers, because of the initial FT Tokenizer, which implements a pointwise operation. A"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.494,
+                0.936,
+                0.505,
+                0.948
+            ],
+            "angle": 0,
+            "content": "7"
+        }
+    ],
+    [
+        {
+            "type": "image",
+            "bbox": [
+                0.179,
+                0.093,
+                0.531,
+                0.322
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.54,
+                0.092,
+                0.828,
+                0.313
+            ],
+            "angle": 0,
+            "content": "Figure 3: Test accuracy of a GBT for varying proportions of removed features, on our classification benchmark on numerical features. Features are removed in increasing order of feature importance (computed with a Random Forest), and the two lines correspond to the accuracy using the (most important) kept features (blue) or the (least important) removed features (red). A score of 1.0 corresponds to the best score across all models and hyperparameters on each dataset, and 0.0 correspond to random chance. These scores are averaged across 30 random search orders, and the ribbons correspond to the \\(80\\%\\) interval among the different datasets."
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.177,
+                0.344,
+                0.499,
+                0.552
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.502,
+                0.344,
+                0.822,
+                0.552
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.171,
+                0.564,
+                0.825,
+                0.634
+            ],
+            "angle": 0,
+            "content": "Figure 4: Test accuracy changes when removing (a) or adding (b) uninformative features. Features are removed in increasing order of feature importance (computed with a Random Forest). Added features are sampled from standard Gaussians uncorrelated with the target and with other features. Scores are averaged across datasets, and the ribbons correspond to the minimum and maximum score among the 30 different random search reorders (starting with the default models)."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.663,
+                0.825,
+                0.734
+            ],
+            "angle": 0,
+            "content": "theoretical link between this concept and uninformative features is provided by Ng [2004], which shows that any rotationally invariant learning procedure has a worst-case sample complexity that grows at least linearly in the number of irrelevant features. Intuitively, to remove uninformative features, a rotationally invariant algorithm has to first find the original orientation of the features, and then select the least informative ones: the information contained in the orientation of the data is lost."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.739,
+                0.827,
+                0.878
+            ],
+            "angle": 0,
+            "content": "Fig. 5a, which shows the change in test accuracy when randomly rotating our datasets, confirms that only Resnets are rotationally invariant. More striking, random rotations reverse the performance order: neural networks are now above tree-based models and Resnets above FT Transformers. This suggests that rotation invariance is not desirable: similarly to vision [?], there is a natural basis (here, the original basis) which encodes best data-biases, and which can not be recovered by models invariant to rotations which potentially mixes features with very different statistical properties. Indeed, features of a tabular data typically carry meanings individually, as expressed by column names: age, weight. The link with uninformative features is apparent in 5b: removing the least important half of the features in each dataset (before rotating), drops the performance of all models except Resnets, but the decrease is less significant than when using all features."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.884,
+                0.825,
+                0.913
+            ],
+            "angle": 0,
+            "content": "Our findings shed light on the results of Somepalli et al. [2021] and Gorishniy et al. [2022], which add an embedding layer, even for numerical features, before MLP or Transformer models. Indeed,"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.494,
+                0.936,
+                0.504,
+                0.948
+            ],
+            "angle": 0,
+            "content": "8"
+        }
+    ],
+    [
+        {
+            "type": "image",
+            "bbox": [
+                0.174,
+                0.089,
+                0.495,
+                0.289
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.497,
+                0.089,
+                0.82,
+                0.289
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.17,
+                0.312,
+                0.825,
+                0.368
+            ],
+            "angle": 0,
+            "content": "Figure 5: Normalized test accuracy of different models when randomly rotating our datasets. Here, the classification benchmark on numerical features was used. All features are Gaussianized before the random rotations. The scores are averaged across datasets, and the boxes depict the distribution across random search shuffles. Right: the features are removed before data rotation."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.408,
+                0.825,
+                0.466
+            ],
+            "angle": 0,
+            "content": "this layer breaks rotation invariance. The fact that very different types of embedding seem to improve performance suggests that the sheer presence of an embedding which breaks the invariance is a key part of these improvements. We note that a promising avenue for further research would be to find other ways to break rotation invariance which might be less computationally costly than embeddings."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.172,
+                0.498,
+                0.423,
+                0.513
+            ],
+            "angle": 0,
+            "content": "6 Discussion and conclusion"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.537,
+                0.825,
+                0.58
+            ],
+            "angle": 0,
+            "content": "**Limitation** Our study leaves open many questions for future work, such as: which other inductive biases of tree-based models explain their performances on tabular data? Our benchmarks could be extended in numerous ways:"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.18,
+                0.585,
+                0.741,
+                0.6
+            ],
+            "angle": 0,
+            "content": "- Similar analysis for different settings, such as small datasets, or very large datasets."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.18,
+                0.6,
+                0.825,
+                0.626
+            ],
+            "angle": 0,
+            "content": "- Comparing the same algorithms on a new task, multi-class classification, which is a common task for tabular datasets."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.18,
+                0.627,
+                0.825,
+                0.655
+            ],
+            "angle": 0,
+            "content": "- Investigating different metrics, especially metrics evaluating the probabilistic predictions on classification tasks [as in Caruana and Niculescu-Mizil, 2006]."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.18,
+                0.655,
+                0.825,
+                0.697
+            ],
+            "angle": 0,
+            "content": "- Study how both tree-based models and neural networks cope with specific challenges such as missing data or high-cardinality categorical features, thus extending to neural networks prior empirical work [Cerda et al., 2018, Cerda and Varoquaux, 2020, Perez-Lebel et al., 2022]."
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.18,
+                0.585,
+                0.825,
+                0.697
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.171,
+                0.703,
+                0.825,
+                0.744
+            ],
+            "angle": 0,
+            "content": "Another interesting path for future work would be to study the specific benefits of deep learning brings over tree-based models, for instance by studying the usefulness of the embeddings learnt by Neural networks for downstream tasks."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.17,
+                0.773,
+                0.827,
+                0.913
+            ],
+            "angle": 0,
+            "content": "Conclusion While each publication on learning architectures for tabular data comes to different results using a different benchmarking methodology, our systematic benchmark, going beyond the specificities of a handful of datasets and accounting for hyper-parameter choice, reveals clear trends. On such data, tree-based models more easily yield good predictions, with much less computational cost. This superiority is explained by specific features of tabular data: irregular patterns in the target function, uninformative features, and non rotationally-invariant data where linear combinations of features misrepresent the information. Beyond these conclusions, our benchmark is reusable, allowing researchers to use our methodology and datasets for new architectures, and to easily compare them to those we explored via the shared benchmark raw results. We hope that this benchmark will stimulate tabular deep-learning research and foster more thorough empirical evaluation of contributions."
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.494,
+                0.936,
+                0.504,
+                0.948
+            ],
+            "angle": 0,
+            "content": "9"
+        }
+    ],
+    [
+        {
+            "type": "title",
+            "bbox": [
+                0.173,
+                0.09,
+                0.556,
+                0.109
+            ],
+            "angle": 0,
+            "content": "Acknowledgments and Disclosure of Funding"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.172,
+                0.121,
+                0.827,
+                0.164
+            ],
+            "angle": 0,
+            "content": "GV and LG acknowledge support in part by the French Agence Nationale de la Recherche under Grant ANR-20-CHIA-0026 (LearnI). EO was supported by the Project ANR-21-CE23-0030 ADONIS and EMERG-ADONIS from Alliance SU."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.174,
+                0.183,
+                0.269,
+                0.199
+            ],
+            "angle": 0,
+            "content": "References"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.173,
+                0.206,
+                0.814,
+                0.224
+            ],
+            "angle": 0,
+            "content": "State of Data Science and Machine Learning 2021. https://www.kaggle.com/kaggle-survey-2021."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.173,
+                0.23,
+                0.829,
+                0.275
+            ],
+            "angle": 0,
+            "content": "Jannik Kossen, Neil Band, Clare Lyle, Aidan N. Gomez, Tom Rainforth, and Yarin Gal. Self-Attention Between Datapoints: Going Beyond Individual Input-Output Pairs in Deep Learning. arXiv:2106.02584 [cs, stat], June 2021."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.173,
+                0.282,
+                0.826,
+                0.313
+            ],
+            "angle": 0,
+            "content": "Yury Gorishniy, Ivan Rubachev, Valentin Khrulkov, and Artem Babenko. Revisiting Deep Learning Models for Tabular Data. arXiv:2106.11959 [cs], June 2021."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.173,
+                0.319,
+                0.827,
+                0.351
+            ],
+            "angle": 0,
+            "content": "Ravid Shwartz-Ziv and Amitai Armon. Tabular Data: Deep Learning is Not All You Need. arXiv:2106.03253 [cs], June 2021."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.173,
+                0.357,
+                0.827,
+                0.387
+            ],
+            "angle": 0,
+            "content": "ImageNet: A large-scale hierarchical image database | IEEE Conference Publication | IEEE Xplore. https://ieeexplore.ieee.org/document/5206848."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.173,
+                0.395,
+                0.827,
+                0.44
+            ],
+            "angle": 0,
+            "content": "Zachary C. Lipton and Jacob Steinhardt. Troubling Trends in Machine Learning Scholarship: Some ML papers suffer from flaws that could mislead the public and stymie future research. Queue, 17 (1):Pages 80:45–Pages 80:77, February 2019. ISSN 1542-7730. doi: 10.1145/3317287.3328534."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.173,
+                0.446,
+                0.827,
+                0.518
+            ],
+            "angle": 0,
+            "content": "Xavier Bouthillier, Pierre Delaunay, Mirko Bronzi, Assya Trofimov, Brennan Nichyporuk, Justin Szeto, Nazanin Mohammadi Sepahvand, Edward Raff, Kanika Madan, Vikram Voleti, Samira Ebrahimi Kahou, Vincent Michalski, Tal Arbel, Chris Pal, Gael Varoquaux, and Pascal Vincent. Accounting for Variance in Machine Learning Benchmarks. Proceedings of Machine Learning and Systems, 3:747-769, March 2021."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.173,
+                0.526,
+                0.826,
+                0.569
+            ],
+            "angle": 0,
+            "content": "Joaquin Vanschoren, Jan N. van Rijn, Bernd Bischl, and Luis Torgo. OpenML: Networked science in machine learning. ACM SIGKDD Explorations Newsletter, 15(2):49-60, June 2014. ISSN 1931-0145, 1931-0153. doi: 10.1145/2641190.2641198."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.173,
+                0.577,
+                0.826,
+                0.62
+            ],
+            "angle": 0,
+            "content": "Vadim Borisov, Tobias Leemann, Kathrin Seßler, Johannes Haug, Martin Pawelczyk, and Gjergji Kasneci. Deep Neural Networks and Tabular Data: A Survey. arXiv:2110.01889 [cs], October 2021."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.173,
+                0.628,
+                0.826,
+                0.659
+            ],
+            "angle": 0,
+            "content": "John T. Hancock and Taghi M. Khoshgoftaar. Survey on categorical data for neural networks. Journal of Big Data, 7(1):28, April 2020. ISSN 2196-1115. doi: 10.1186/s40537-020-00305-w."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.173,
+                0.667,
+                0.827,
+                0.723
+            ],
+            "angle": 0,
+            "content": "Jinsung Yoon, Yao Zhang, James Jordon, and Mihaela van der Schaar. VIME: Extending the Success of Self- and Semi-supervised Learning to Tabular Domain. In Advances in Neural Information Processing Systems, volume 33, pages 11033–11043. Curran Associates, Inc., 2020."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.173,
+                0.731,
+                0.826,
+                0.763
+            ],
+            "angle": 0,
+            "content": "Nathan Lay, Adam P. Harrison, Sharon Schreiber, Gitesh Dawer, and Adrian Barbu. Random Hinge Forest for Differentiable Learning. arXiv:1802.03882 [cs, stat], March 2018."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.173,
+                0.77,
+                0.826,
+                0.801
+            ],
+            "angle": 0,
+            "content": "Sergei Popov, S. Morozov, and Artem Babenko. Neural Oblivious Decision Ensembles for Deep Learning on Tabular Data. undefined, 2020."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.173,
+                0.808,
+                0.826,
+                0.838
+            ],
+            "angle": 0,
+            "content": "Ami Abutbul, Gal Elidan, Liran Katzir, and Ran El-Yaniv. DNF-Net: A Neural Architecture for Tabular Data, June 2020."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.173,
+                0.846,
+                0.826,
+                0.876
+            ],
+            "angle": 0,
+            "content": "Thomas M. Hehn, Julian F. P. Kooij, and F. Hamprecht. End-to-End Learning of Decision Trees and Forests. _undefined_, 2019."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.173,
+                0.883,
+                0.826,
+                0.914
+            ],
+            "angle": 0,
+            "content": "Ryutaro Tanno, Kai Arulkumaran, D. Alexander, A. Criminisi, and A. Nori. Adaptive Neural Trees. undefined, 2019."
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.173,
+                0.206,
+                0.829,
+                0.914
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.491,
+                0.936,
+                0.51,
+                0.948
+            ],
+            "angle": 0,
+            "content": "10"
+        }
+    ],
+    [
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.174,
+                0.091,
+                0.732,
+                0.108
+            ],
+            "angle": 0,
+            "content": "Y. Chen. Attention augmented differentiable forest for tabular data. undefined, 2020."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.174,
+                0.115,
+                0.828,
+                0.172
+            ],
+            "angle": 0,
+            "content": "Peter Kontschieder, Madalina Fiterau, Antonio Criminisi, and Samuel Rota Bulo. Deep Neural Decision Forests. In 2015 IEEE International Conference on Computer Vision (ICCV), pages 1467-1475, Santiago, Chile, December 2015. IEEE. ISBN 978-1-4673-8391-2. doi: 10.1109/ ICCV.2015.172."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.18,
+                0.826,
+                0.21
+            ],
+            "angle": 0,
+            "content": "I. D. Rodriguez, Taylor W. Killian, Sung-Hyun Son, and M. Gombolay. Interpretable Reinforcement Learning via Differentiable Decision Trees. undefined, 2019."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.218,
+                0.827,
+                0.246
+            ],
+            "angle": 0,
+            "content": "Huifeng Guo, Ruiming Tang, Yunming Ye, Zhenguo Li, and Xiuqiang He. DeepFM: A Factorization-Machine based Neural Network for CTR Prediction, March 2017."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.256,
+                0.828,
+                0.299
+            ],
+            "angle": 0,
+            "content": "Growthami Somepalli, Micah Goldblum, Avi Schwarzschild, C. Bayan Bruss, and Tom Goldstein. SAINT: Improved Neural Networks for Tabular Data via Row Attention and Contrastive Pre-Training. arXiv:2106.01342 [cs, stat], June 2021."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.308,
+                0.827,
+                0.324
+            ],
+            "angle": 0,
+            "content": "Sercan Ö Arik and Tomas Pfister. TabNet: Attentive Interpretable Tabular Learning. undefined, 2019."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.332,
+                0.825,
+                0.362
+            ],
+            "angle": 0,
+            "content": "Xin Huang, Ashish Khetan, Milan Cvitkovic, and Zohar Karnin. TabTransformer: Tabular Data Modeling Using Contextual Embeddings. arXiv:2012.06678 [cs], December 2020."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.37,
+                0.825,
+                0.4
+            ],
+            "angle": 0,
+            "content": "Karim Lounici, Katia Meziani, and Benjamin Riu. Muddling Label Regularization: Deep Learning for Tabular Datasets. arXiv:2106.04462 [cs], June 2021."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.407,
+                0.827,
+                0.437
+            ],
+            "angle": 0,
+            "content": "Ira Shavitt and Eran Segal. Regularization Learning Networks: Deep Learning for Tabular Datasets. arXiv:1805.06440 [cs, stat], October 2018."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.445,
+                0.825,
+                0.473
+            ],
+            "angle": 0,
+            "content": "Arlind Kadra, Marius Lindauer, Frank Hutter, and Josif Grabocka. Well-tuned Simple Nets Excel on Tabular Datasets, November 2021a."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.482,
+                0.827,
+                0.512
+            ],
+            "angle": 0,
+            "content": "James Fiedler. Simple Modifications to Improve Tabular Neural Networks. arXiv:2108.03214 [cs], August 2021."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.52,
+                0.827,
+                0.576
+            ],
+            "angle": 0,
+            "content": "Rich Caruana and Alexandru Niculescu-Mizil. An empirical comparison of supervised learning algorithms. In Proceedings of the 23rd International Conference on Machine Learning - ICML '06, pages 161-168, Pittsburgh, Pennsylvania, 2006. ACM Press. ISBN 978-1-59593-383-6. doi: 10.1145/1143844.1143865."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.585,
+                0.827,
+                0.628
+            ],
+            "angle": 0,
+            "content": "Manuel Fernández-Delgado, Eva Cernadas, Senén Barro, and Dinani Amorim. Do we Need Hundreds of Classifiers to Solve Real World Classification Problems? Journal of Machine Learning Research, 15(90):3133-3181, 2014. ISSN 1533-7928."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.636,
+                0.828,
+                0.707
+            ],
+            "angle": 0,
+            "content": "Sherif Sakr, Radwa Elshawi, Amjad M. Ahmed, Waqas T. Qureshi, Clinton A. Brawner, Steven J. Keteyian, Michael J. Blaha, and Mouaz H. Al-Mallah. Comparison of machine learning techniques to predict all-cause mortality using fitness data: The Henry ford exercise testing (FIT) project. BMC Medical Informatics and Decision Making, 17(1):174, December 2017. ISSN 1472-6947. doi: 10.1186/s12911-017-0566-6."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.715,
+                0.827,
+                0.759
+            ],
+            "angle": 0,
+            "content": "Alexandru Korotcov, Valery Tkachenko, Daniel P. Russo, and Sean Ekins. Comparison of Deep Learning With Multiple Machine Learning Methods and Metrics Using Diverse Drug Discovery Data Sets. https://pubs.acs.org/doi/pdf/10.1021/acs.molpharmaceut.7b00578, November 2017."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.767,
+                0.828,
+                0.811
+            ],
+            "angle": 0,
+            "content": "Shahadat Uddin, Arif Khan, Md Ekramul Hossain, and Mohammad Ali Moni. Comparing different supervised machine learning algorithms for disease prediction. BMC Medical Informatics and Decision Making, 19(1):281, December 2019. ISSN 1472-6947. doi: 10.1186/s12911-019-1004-8."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.818,
+                0.825,
+                0.86
+            ],
+            "angle": 0,
+            "content": "Vadim Borisov, Tobias Leemann, Kathrin Seßler, Johannes Haug, Martin Pawelczyk, and Gjergji Kasneci. Deep Neural Networks and Tabular Data: A Survey. arXiv:2110.01889 [cs], February 2022."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.869,
+                0.825,
+                0.913
+            ],
+            "angle": 0,
+            "content": "Alex Wang, Yada Pruksachatkun, Nikita Nangia, Amanpreet Singh, Julian Michael, Felix Hill, Omer Levy, and Samuel R. Bowman. SuperGLUE: A Stickier Benchmark for General-Purpose Language Understanding Systems, February 2020."
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.174,
+                0.091,
+                0.828,
+                0.913
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.491,
+                0.936,
+                0.508,
+                0.948
+            ],
+            "angle": 0,
+            "content": "11"
+        }
+    ],
+    [
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.174,
+                0.091,
+                0.828,
+                0.134
+            ],
+            "angle": 0,
+            "content": "Bernd Bischl, Giuseppe Casalicchio, Matthias Feurer, Pieter Gijsbers, Frank Hutter, Michel Lang, Rafael G. Mantovani, Jan N. van Rijn, and Joaquin Vanschoren. OpenML Benchmarking Suites, November 2021."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.174,
+                0.142,
+                0.828,
+                0.172
+            ],
+            "angle": 0,
+            "content": "Pieter Gijsbers, Erin LeDell, Janek Thomas, Sébastien Poirier, Bernd Bischl, and Joaquin Vanschoren. An Open Source AutoML Benchmark, July 2019."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.179,
+                0.826,
+                0.21
+            ],
+            "angle": 0,
+            "content": "Günter Klambauer, Thomas Unterthiner, Andreas Mayr, and Sepp Hochreiter. Self-Normalizing Neural Networks. arXiv:1706.02515 [cs, stat], September 2017."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.217,
+                0.827,
+                0.26
+            ],
+            "angle": 0,
+            "content": "Alexandre Perez-Lebel, Gael Varouquaux, Marine Le Morvan, Julie Josse, and Jean-Baptiste Poline. Benchmarking missing-values approaches for predictive models on health databases. GigaScience, 11:giac013, January 2022. ISSN 2047-217X. doi: 10.1093/gigascience/giac013."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.173,
+                0.267,
+                0.827,
+                0.297
+            ],
+            "angle": 0,
+            "content": "J Bergstra, D Yamins, and D.D Cox. Making a Science of Model Search: Hyperparameter Optimization in Hundreds of Dimensions for Vision Architectures. 2013."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.304,
+                0.827,
+                0.348
+            ],
+            "angle": 0,
+            "content": "Brent Komer, James Bergstra, and Chris Eliasmith. Hyperopt-Sklearn: Automatic Hyperparameter Configuration for Scikit-Learn. In Python in Science Conference, pages 32-37, Austin, Texas, 2014. doi: 10.25080/Majora-14bd3278-006."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.355,
+                0.827,
+                0.385
+            ],
+            "angle": 0,
+            "content": "Matthias Feurer, Katharina Eggensperger, Stefan Falkner, Marius Lindauer, and Frank Hutter. AutoSklearn 2.0: Hands-free AutoML via Meta-Learning, September 2021."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.173,
+                0.392,
+                0.825,
+                0.436
+            ],
+            "angle": 0,
+            "content": "Martin Wistuba, Nicolas Schilling, and Lars Schmidt-Thieme. Learning hyperparameter optimization initializations. In 2015 IEEE International Conference on Data Science and Advanced Analytics (DSAA), pages 1-10, October 2015. doi: 10.1109/DSAA.2015.7344817."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.443,
+                0.827,
+                0.487
+            ],
+            "angle": 0,
+            "content": "Tianqi Chen and Carlos Guestrin. XGBoost: A Scalable Tree Boosting System. In Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, pages 785-794, August 2016. doi: 10.1145/2939672.2939785."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.494,
+                0.826,
+                0.536
+            ],
+            "angle": 0,
+            "content": "Jannik Kossen, Neil Band, Clare Lyle, Aidan N. Gomez, Tom Rainforth, and Yarin Gal. Self-Attention Between Datapoints: Going Beyond Individual Input-Output Pairs in Deep Learning, February 2022."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.545,
+                0.827,
+                0.575
+            ],
+            "angle": 0,
+            "content": "Nasim Rahaman, Aristide Baratin, Devansh Arpit, Felix Draxler, Min Lin, Fred A. Hamprecht, Yoshua Bengio, and Aaron Courville. On the Spectral Bias of Neural Networks, May 2019."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.582,
+                0.827,
+                0.613
+            ],
+            "angle": 0,
+            "content": "Arlind Kadra, Marius Lindauer, Frank Hutter, and Josif Grabocka. Regularization is all you Need: Simple Neural Nets can Excel on Tabular Data. arXiv:2106.11189 [cs], June 2021b."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.619,
+                0.827,
+                0.661
+            ],
+            "angle": 0,
+            "content": "Rishabh Agarwal, Levi Melnick, Nicholas Frosst, Xuezhou Zhang, Ben Lengerich, Rich Caruana, and Geoffrey Hinton. Neural Additive Models: Interpretable Machine Learning with Neural Nets, October 2021."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.67,
+                0.825,
+                0.701
+            ],
+            "angle": 0,
+            "content": "Yury Gorishniy, Ivan Rubachev, and Artem Babenko. On Embeddings for Numerical Features in Tabular Deep Learning. arXiv:2203.05556 [cs], March 2022."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.708,
+                0.827,
+                0.75
+            ],
+            "angle": 0,
+            "content": "Andrew Y. Ng. Feature selection, \\(\\underline{\\mathbf{L}}_1\\) vs. \\(\\underline{\\mathbf{L}}_2\\) regularization, and rotational invariance. In Twenty-First International Conference on Machine Learning - ICML '04, page 78, Banff, Alberta, Canada, 2004. ACM Press. doi: 10.1145/1015330.1015435."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.758,
+                0.825,
+                0.789
+            ],
+            "angle": 0,
+            "content": "Patricio Cerda, Gael Varoquaux, and Balázs Kégl. Similarity encoding for learning with dirty categorical variables. Machine Learning, 107(8):1477-1494, 2018."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.795,
+                0.825,
+                0.826
+            ],
+            "angle": 0,
+            "content": "Patricio Cerda and Gael Varoquaux. Encoding high-cardinality string categorical variables. IEEE Transactions on Knowledge and Data Engineering, 2020."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.833,
+                0.827,
+                0.889
+            ],
+            "angle": 0,
+            "content": "Thais Mayumi Oshiro, Pedro Santoro Perez, and Jose Augusto Baranauskas. How Many Trees in a Random Forest? In Petra Perner, editor, Machine Learning and Data Mining in Pattern Recognition, Lecture Notes in Computer Science, pages 154-168, Berlin, Heidelberg, 2012. Springer. ISBN 978-3-642-31537-4. doi: 10.1007/978-3-642-31537-4_13."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.175,
+                0.897,
+                0.632,
+                0.913
+            ],
+            "angle": 0,
+            "content": "Lukas Biewald. Experiment Tracking with Weights and Biases, 2020."
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.173,
+                0.091,
+                0.828,
+                0.913
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.491,
+                0.936,
+                0.509,
+                0.948
+            ],
+            "angle": 0,
+            "content": "12"
+        }
+    ],
+    [
+        {
+            "type": "text",
+            "bbox": [
+                0.175,
+                0.09,
+                0.827,
+                0.203
+            ],
+            "angle": 0,
+            "content": "Pauli Virtanen, Ralf Gommers, Travis E. Oliphant, Matt Haberland, Tyler Reddy, David Cournapeau, Evgeni Burovski, PEARU Peterson, Warren Weckesser, Jonathan Bright, Stefan J. van der Walt, Matthew Brett, Joshua Wilson, K. Jarrod Millman, Nikolay Mayorov, Andrew R. J. Nelson, Eric Jones, Robert Kern, Eric Larson, C J Carey, Ilhan Polat, Yu Feng, Eric W. Moore, Jake VanderPlas, Denis Laxalde, Josef Perktold, Robert Cirmrman, Ian Henriksen, E. A. Quintero, Charles R. Harris, Anne M. Archibald, Antonio H. Ribeiro, Fabian Pedregosa, Paul van Mulbregt, and SciPy 1.0 Contributors. SciPy 1.0: Fundamental Algorithms for Scientific Computing in Python. Nature Methods, 17:261-272, 2020. doi: 10.1038/s41592-019-0686-2."
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.491,
+                0.936,
+                0.508,
+                0.948
+            ],
+            "angle": 0,
+            "content": "13"
+        }
+    ],
+    [
+        {
+            "type": "title",
+            "bbox": [
+                0.173,
+                0.09,
+                0.257,
+                0.106
+            ],
+            "angle": 0,
+            "content": "Checklist"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.212,
+                0.117,
+                0.343,
+                0.13
+            ],
+            "angle": 0,
+            "content": "1. For all authors..."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.236,
+                0.135,
+                0.825,
+                0.164
+            ],
+            "angle": 0,
+            "content": "(a) Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope? [Yes]"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.236,
+                0.165,
+                0.661,
+                0.181
+            ],
+            "angle": 0,
+            "content": "(b) Did you describe the limitations of your work? [Yes] See 6."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.236,
+                0.182,
+                0.767,
+                0.198
+            ],
+            "angle": 0,
+            "content": "(c) Did you discuss any potential negative societal impacts of your work? [N/A]"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.236,
+                0.198,
+                0.825,
+                0.226
+            ],
+            "angle": 0,
+            "content": "(d) Have you read the ethics review guidelines and ensured that your paper conforms to them? [Yes]"
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.236,
+                0.135,
+                0.825,
+                0.226
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.21,
+                0.231,
+                0.497,
+                0.245
+            ],
+            "angle": 0,
+            "content": "2. If you are including theoretical results..."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.236,
+                0.249,
+                0.737,
+                0.264
+            ],
+            "angle": 0,
+            "content": "(a) Did you state the full set of assumptions of all theoretical results? [N/A]"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.236,
+                0.266,
+                0.691,
+                0.281
+            ],
+            "angle": 0,
+            "content": "(b) Did you include complete proofs of all theoretical results? [N/A]"
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.236,
+                0.249,
+                0.737,
+                0.281
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.21,
+                0.285,
+                0.542,
+                0.3
+            ],
+            "angle": 0,
+            "content": "3. If you ran experiments (e.g. for benchmarks)..."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.236,
+                0.304,
+                0.826,
+                0.345
+            ],
+            "angle": 0,
+            "content": "(a) Did you include the code, data, and instructions needed to reproduce the main experimental results (either in the supplemental material or as a URL)? [Yes] Yes, the code link was given in 3.3 and instructions was given in A.10."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.236,
+                0.347,
+                0.825,
+                0.375
+            ],
+            "angle": 0,
+            "content": "(b) Did you specify all the training details (e.g., data splits, hyperparameters, how they were chosen)? [Yes] See section 3.3 and A.3."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.236,
+                0.378,
+                0.826,
+                0.434
+            ],
+            "angle": 0,
+            "content": "(c) Did you report error bars (e.g., with respect to the random seed after running experiments multiple times)? [Yes] For all our benchmarks and our experiments, we reshuffle our random search order several \\((>=15)\\) times, and report errors bar with respect to these shuffles (in some cases, we report errors bars with respect to datasets)."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.236,
+                0.435,
+                0.824,
+                0.464
+            ],
+            "angle": 0,
+            "content": "(d) Did you include the total amount of compute and the type of resources used (e.g., type of GPUs, internal cluster, or cloud provider)? [Yes] See A.3"
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.236,
+                0.304,
+                0.826,
+                0.464
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.21,
+                0.468,
+                0.826,
+                0.483
+            ],
+            "angle": 0,
+            "content": "4. If you are using existing assets (e.g., code, data, models) or curating/releasing new assets..."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.236,
+                0.486,
+                0.75,
+                0.501
+            ],
+            "angle": 0,
+            "content": "(a) If your work uses existing assets, did you cite the creators? [Yes] See A.1"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.236,
+                0.502,
+                0.641,
+                0.518
+            ],
+            "angle": 0,
+            "content": "(b) Did you mention the license of the assets? [Yes] See A.1"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.236,
+                0.519,
+                0.82,
+                0.546
+            ],
+            "angle": 0,
+            "content": "(c) Did you include any new assets either in the supplemental material or as a URL? [Yes] See A.1"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.236,
+                0.549,
+                0.824,
+                0.578
+            ],
+            "angle": 0,
+            "content": "(d) Did you discuss whether and how consent was obtained from people whose data you're using/curating? [N/A] We used publicly available datasets."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.236,
+                0.579,
+                0.824,
+                0.608
+            ],
+            "angle": 0,
+            "content": "(e) Did you discuss whether the data you are using/curating contains personally identifiable information or offensive content? [Yes] See A.1."
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.236,
+                0.486,
+                0.824,
+                0.608
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.21,
+                0.612,
+                0.706,
+                0.627
+            ],
+            "angle": 0,
+            "content": "5. If you used crowdsourcing or conducted research with human subjects..."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.236,
+                0.63,
+                0.826,
+                0.659
+            ],
+            "angle": 0,
+            "content": "(a) Did you include the full text of instructions given to participants and screenshots, if applicable? [N/A]"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.236,
+                0.661,
+                0.825,
+                0.689
+            ],
+            "angle": 0,
+            "content": "(b) Did you describe any potential participant risks, with links to Institutional Review Board (IRB) approvals, if applicable? [N/A]"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.236,
+                0.691,
+                0.825,
+                0.72
+            ],
+            "angle": 0,
+            "content": "(c) Did you include the estimated hourly wage paid to participants and the total amount spent on participant compensation? [N/A]"
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.236,
+                0.63,
+                0.826,
+                0.72
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.491,
+                0.936,
+                0.509,
+                0.948
+            ],
+            "angle": 0,
+            "content": "14"
+        }
+    ]
+]

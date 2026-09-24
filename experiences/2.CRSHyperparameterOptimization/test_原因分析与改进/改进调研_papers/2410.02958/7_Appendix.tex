@@ -1,0 +1,1823 @@
+\section*{Appendix}
+The appendix of this paper is organized as follows. 
+\begin{itemize}[leftmargin=9pt, nosep, noitemsep]
+    % \item \autoref{section:pseudocode} provides pseudocode of the proposed \algname{}.
+    \item \autoref{section:discussions} discusses our motivation, challenges associated with smaller backbone models, differences from general LLM-agent frameworks, and limitations and promising future work.
+    \item \autoref{section:detailed_settings} describes details of experimental setup.
+    \item \autoref{section:full_prompts} provides the complete prompts used by our \algname{}.
+    \item \autoref{section:inter_results} and \autoref{section:showcases} showcase intermediate and final results.
+    \item \autoref{section:more_results} reports the detailed results with standard deviations.
+\end{itemize}
+
+% \section{Pseudocode of \algname{}} \label{section:pseudocode}
+% We present the pseudocode of the proposed \algname{} in Algorithm \ref{alg:pseudo_code} below.
+% \input{Algorithm}
+
+\section{Additional Discussions} \label{section:discussions}
+This section discusses the motivation behind \algname{} in relation to non-expert users, the challenges associated with smaller models, comparisons with general LLM-Agent frameworks, and the limitations of our approach.
+
+\subsection{Motivation and Necessity} 
+In the era of generative AI, many companies are adopting AI technologies. However, these companies often lack AI experts, leading to software engineers---\emph{who are non-experts in AI}---attempting to implement such solutions and facing significant challenges. Researchers from various domains outside of AI (e.g., economics, chemistry, and healthcare) are increasingly seeking to apply AI models in their work but struggle due to their lack of specialized AI expertise. Besides, the existence of non-expert users in the ML landscape is well-documented in relevant studies \citep{AutoML_CSUR, AutoML_Wild, AutoML_LLM, Five_Trends_MIT}. For example, an early AutoML survey paper \citep{AutoML_CSUR} highlights the growing demand for ML tools among stakeholders across various domains. It emphasizes that AutoML tools aim to make ML accessible to non-experts, improve efficiency, and accelerate research, addressing the pressing need for user-friendly AI solutions. Similarly, as thoroughly illustrated in Section 3 of a recent study \citep{AutoML_LLM}, the use of LLMs as interfaces for AutoML and as components of AutoML systems offers significant opportunities for non-ML experts seeking to apply off-the-shelf data-driven solutions to their problems.
+
+To further illustrate the necessity and practicality of \algname{}, consider an academic researcher aiming to evaluate several ML models for a novel dataset within a constrained timeline. Traditionally, this involves significant manual effort in setting up pipelines, selecting models, and debugging code---steps that can be both error-prone and time-consuming. Similarly, in industry settings, ML engineers often need to rapidly prototype models for specific business requirements, such as creating a lightweight and efficient spam detection system for mobile applications. \algname{} enables such users to focus on high-level problem formulation by generating deployment-ready models that adhere to specified constraints, like latency or accuracy, directly from natural language task descriptions. This capability reduces setup time and errors, enabling users to focus on innovation rather than implementation logistics.
+
+\subsection{Challenges with Smaller Models} 
+While we acknowledge the importance of validating our framework on smaller-scale models, these models exhibit systemic limitations that hinder their utility for complex tasks requiring code execution and extensive planning. During the early stage of development, we found that small language models, including LLaMA-2-7B, Qwen1.5-14B, gemma-7B-it, WizardLM-70B \citep{WizardLM_2024}, and even code-specialized like CodeQwen1.5-7B failed to generate executable code for tasks requiring extensive planning or interdependent processes (e.g., full-pipeline skeleton script presented in \S\ref{prompt:skeleton_code}). Commonly, these smaller models exhibit similar issues, such as cutting the given codes, changing comments without code completion, partial completion, and returning code as it is given. As shown in \S\ref{section:more_results} below, even vanilla GPT-3.5 and GPT-4o struggle with generating executable code for complex tasks, involving extensive planning or interdependent processes. Similar findings have been corroborated by prior studies \citep{DSAgent_ICML, DataInterpreter_2024}, suggesting that these challenges are systemic to smaller language models and not unique to our framework.
+
+
+\subsection{Key Distinctions from General LLM-Agent Frameworks} 
+While it is true that generic LLM-agents are versatile and can theoretically execute certain AutoML tasks, they lack critical domain-specific capabilities essential for achieving robust and reliable performance across the structured and interdependent processes of a full AutoML pipeline. Generic LLM frameworks are typically designed to support broad problem domains and rely heavily on user-defined instructions or augmentations, often leading to inefficiencies, suboptimal performance, and increased failure rates in complex tasks like end-to-end AutoML. In contrast, \algname{} is purpose-built with explicit mechanisms, such as retrieval-augmented planning, specialized agents for sub-tasks, and multi-stage verification, all tailored to address the unique challenges of AutoML. Through these enhancements, we can increase plan execution efficiency and support diverse ML tasks with more accurate pipeline implementation. 
+
+Furthermore, as highlighted in \S\ref{section:more_results}, even when a general-purpose LLM leverages the same backbone model, they consistently underperform compared to specialized methods like DS-Agent or \algname{} in both success rates and downstream task metrics. \algname{} not only outperforms these frameworks but also uniquely integrates the entire pipeline into a seamless, modular workflow, significantly reducing errors and enhancing usability for diverse downstream tasks. This distinction underscores the importance of designing specialized frameworks like \algname{}, which prioritize task-specific optimizations over generality, ensuring both efficiency and reliability in automating full AutoML pipelines.
+
+\subsection{Limitations and Future Work} \label{section:limitations}
+Even though we offer a flexible module capable of accommodating various machine learning tasks and data modalities, the absence of skeleton code for entirely new tasks may increase the risk of code hallucination. Moreover, in the current version, there remains a noticeable gap in code generation quality when using different backbone models, e.g., GPT-4 vs. GPT-3.5. This discrepancy is not unique to our approach but represents a broader challenge faced by existing LLM-based frameworks. Future work focused on developing a more robust framework that can generate reasonable solutions with reduced dependence on a specific LLM backbone is a promising direction.
+
+Additionally, to further improve the literature retrieval component during the planning process, future iterations could incorporate tools, such as PaperQA\,\citep{PaperQA_2023}. A PaperQA-style scientific querying system could enhance citation relevance and enable more context-aware prompt generation, ultimately leading to improved planning decisions.
+
+Our work also encounters limitations in code generation when applied to machine learning tasks requiring significantly different development pipelines from those evaluated in our experiments, which primarily focused on general supervised and unsupervised settings. Tasks such as reinforcement learning and recommendation systems introduce particular challenges. Consequently, extending \algname{} to these domains will necessitate the development of additional agents to handle specialized steps in the target pipeline, such as actor-environment interaction and reward modeling in the case of reinforcement learning.
+
+In particular, extending \algname{} to reinforcement learning would require incorporating domain-specific modules---for instance, agents for environment interaction, action space design, and reward processing.\footnote{See \url{https://www.automl.org/autorl-survey}.} One could envision an ``RL agent"'' interfacing with an environment (e.g., OpenAI Gym), while the planner generates RL-specific procedures such as policy training and evaluation. Although this extension is certainly feasible, it could be substantial enough that an RL-specific version of \algname{}, perhaps termed AutoRL-Agent, would represent a significant contribution worthy of a separate publication or project.
+
+\section{Details of Experimental Setup} \label{section:detailed_settings} \label{section:task_instructions}
+This section outlines the detailed experimental setup used in this paper, including the complete instruction prompts for both constraint-free (\autoref{table:instruction_free}) and constraint-aware (\autoref{table:instruction_aware}) settings, a full-pipeline skeleton script (\S\ref{prompt:skeleton_code}), dataset (\S\ref{section:dataset_desc}) and baseline descriptions (\S\ref{section:baselines}), as well as evaluation metrics (\S\ref{section:evaluation_metrics}).
+
+\input{tables/instruction_free}
+\input{tables/instruction_aware}
+
+\subsection{Skeleton Python Script} \label{prompt:skeleton_code}
+\begin{promptBox}{Skeleton Python Script (e.g., text\_classification.py)}
+\input{prompts/skeleton_code}
+\end{promptBox}
+
+
+\subsection{Dataset Descriptions} \label{section:dataset_desc}
+As presented in \autoref{table:detail_benchmark_datasets}, we select seven representative downstream tasks, covering five data modalities. We describe the datasets their statistics as follows. 
+
+\begin{itemize}[leftmargin=9pt, noitemsep]
+    \item \textbf{Butterfly Image (Butterfly).} This dataset includes 75 distinct classes of butterflies, featuring over 1,000 labeled images, including validation images. Each image is assigned to a single butterfly category. The dataset is accessible at \url{https://www.kaggle.com/datasets/phucthaiv02/butterfly-image-classification}.
+    \item \textbf{Shopee-IET (Shopee).} This dataset is designed for cloth image classification, where each image represents a clothing item, and its corresponding label indicates the clothing category. The available labels include BabyPants, BabyShirt, womencasualshoes, and womenchiffontop. The dataset is available at \url{https://www.kaggle.com/competitions/demo-shopee-iet-competition/data}.
+    
+    \item \textbf{Ecommerce Text (Ecomm).} This dataset is a classification-based E-commerce text dataset comprising four categories: Electronics, Household, Books, and Clothing \& Accessories, which together cover approximately 80\% of any E-commerce website. It includes 50,425 instances and can be found at \url{https://www.kaggle.com/datasets/saurabhshahane/ecommerce-text-classification}.
+    \item \textbf{Textual Entailment (Entail).} This dataset consists of labeled pairs of text, where the task is to predict the relationship between each pair as either neutral (0), contradiction (1), or entailment (2). It is divided into a training set containing 4,907 samples and a testing set with 4,908 samples. We use the dataset provided by \citet{DSAgent_ICML}.
+
+    \item \textbf{Banana Quality (Banana).} This tabular dataset consists of numerical information on 8,000 samples of bananas, covering various quality attributes such as size, weight, sweetness, softness, harvest time, ripeness, acidity, and overall quality. The primary objective of the dataset is to classify each banana sample as either good or bad. The dataset is available at \url{https://www.kaggle.com/datasets/l3llff/banana/data}.
+    \item \textbf{Software Defects (Software).} This dataset consists primarily of numerical features and has been divided into three parts: training, validation, and testing. The goal is to predict a binary defect label (0 or 1). The training set contains 82,428 samples, the validation set contains 9,158 samples, and the test set contains 91,587 samples. We use the dataset provided by \citet{DSAgent_ICML}.
+ 
+    \item \textbf{Crab Age (Crab).} This dataset contains a mix of categorical and numerical features, and has been divided into three parts: training, validation, and test sets. The task is to predict the age of the crabs. The training set consists of 59,981 samples, the validation set includes 6,664 samples, and the test set contains 66,646 samples. We use the dataset provided by \citet{DSAgent_ICML}.
+    \item \textbf{Crop Price (Crop).} This new dataset contains 2,200 samples with key features such as nitrogen, phosphorus, and potassium ratios in the soil, temperature (in °C), humidity (in \%), soil pH value, and rainfall (in mm), all of which are essential for predicting crop yield values. Crop yield prediction is crucial in modern agriculture, particularly as data-driven methods become more prevalent. This dataset is available at \url{https://www.kaggle.com/datasets/varshitanalluri/crop-price-prediction-dataset}.
+    
+    \item \textbf{Smoker Status (Smoker).} This dataset contains numerous numerical features. The goal is to categorize smoking status of each instance into a cluster. The training set consists of 143,330 samples and the test set includes 143,331 samples. We use the dataset provided by \citet{DSAgent_ICML}.
+    \item \textbf{Higher Education Students Performance (Student).} The dataset, collected in 2019 from students in the Faculty of Engineering and Faculty of Educational Sciences, was created to predict students' end-of-term performances using machine learning techniques. It is a multivariate dataset with 145 instances and 31 integer-type features, focusing on classification tasks within the domain of social sciences. We adopt this dataset for unsupervised clustering instead of classification. This dataset can be found at \url{https://archive.ics.uci.edu/dataset/856/higher+education+students+performance+evaluation}.
+    
+    \item \textbf{Weather.} The weather dataset consists of 21 meteorological factors collected every 10 minutes from the Weather Station at the Max Planck Biogeochemistry Institute in 2020, containing 52,603 samples without any pre-splitting. It is accessible at \url{https://github.com/thuml/Time-Series-Library}.
+    \item \textbf{Electricity.} This dataset comprises hourly electricity consumption data for 321 customers collected from 2012 to 2014, totaling 26,211 samples. The dataset records the electricity usage of these clients on an hourly basis and is provided without any pre-split. The dataset is available at \url{https://github.com/thuml/Time-Series-Library}.
+
+    \item \textbf{Cora} and \textbf{Citeseer.} The citation network datasets, "Cora" and "CiteSeer," consist of nodes representing documents and edges representing citation links between them. Both datasets provide training, validation, and test splits through binary masks. The Cora dataset contains 2,708 nodes, 10,556 edges, 1,433 features, and 7 classes, while CiteSeer consists of 3,327 nodes, 9,104 edges, 3,703 features, and 6 classes. We use the version provided by \citet{PyTorchGeometric}.
+
+\end{itemize}
+
+\input{tables/detail_benchmark_dataset}
+
+\subsection{Baselines} \label{section:baselines}
+
+\paragraph{Human Models} We select top-performing models based on evaluations from Papers with Code benchmarks or Kaggle notebooks, where the similar tasks and datasets are applicable. The chosen models for relevant downstream tasks are described below.
+\begin{itemize}[leftmargin=9pt, noitemsep]
+    \item \textbf{Image Classification.} The human models for image classification tasks are obtained from a Kaggle notebook available at \url{https://www.kaggle.com/code/mohamedhassanali/butterfly-classify-pytorch-pretrained-model-acc-99/notebook}, utilizing a pretrained ResNet-18 model.
+    \item \textbf{Text Classification.} For text classification tasks, two models are employed. A Word2Vec-based XGBoost model is applied to the e-commerce text dataset \url{https://www.kaggle.com/code/sugataghosh/e-commerce-text-classification-tf-idf-word2vec#Word2Vec-Hyperparameter-Tuning}, while the XLM-RoBERTa model is used for the textual entailment dataset \url{https://www.kaggle.com/code/vbookshelf/basics-of-bert-and-xlm-roberta-pytorch}.
+    \item \textbf{Tabular Classification.} Due to the absence of a similar model in the repository, we use the state-of-the-art TabPFN model \citep{TabPFN_ICLR_23} designed for tabular classification tasks.
+    \item \textbf{Tabular Regression.} For tabular regression tasks, we adopt two models specifically designed for the given datasets, which are available at \url{https://www.kaggle.com/code/shatabdi5/crab-age-regression} for the crab age dataset and at \url{https://www.kaggle.com/code/mahmoudmagdyelnahal/crop-yield-prediction-99/notebook} for the crop yield dataset.
+    \item \textbf{Tabular Clustering.} For unsupervised clustering tasks, we use manually hyperparameter-tuned KMeans clustering, following the approach outlined in \url{https://www.kaggle.com/code/samuelcortinhas/tps-july-22-unsupervised-clustering}, as the baseline.
+    \item \textbf{Time-Series Forecasting.} In this task, we use the state-of-the-art iTransformer\,\citep{iTransformer_ICLR_24}, which is designed for the same task and datasets as the baseline model.
+    \item \textbf{Node Classification.} For node classification tasks, we also employ a state-of-the-art graph neural network-based model, PMLP\,\citep{PMLP_ICLR_23}, as the handcrafted baseline for both datasets.
+\end{itemize}
+
+\paragraph{AutoGluon} We adopt AutoGluon as the baseline because it is a state-of-the-art AutoML framework capable of handling various downstream tasks and data modalities, with the exception of graph data. There are three variants of AutoGluon: AutoGluon-TS \citep{AutoGluon_TS} for time series, AutoGluon-Tabular \citep{AutoGluon} for tabular machine learning, and AutoGluon-Multimodal \citep{AutoGluon_AutoMM} for computer vision and natural language processing tasks.
+
+\paragraph{GPT-3.5 and GPT-4} For GPT-3.5 and GPT-4, we use the \emph{gpt-3.5-turbo-0125} and \emph{gpt-4-2024-05-13} models via the OpenAI API. We implement the zero-shot baselines using the prompt below.
+\begin{promptBox}{Zero-Shot Prompt for GPT-3.5 and GPT-4 Baselines} 
+\begin{lstlisting}
+You are a helpful intelligent assistant. Now please help solve the following machine learning task.
+[Task]
+{user instruction}
+[{file_name}.py] ```python
+{full-pipeline skeleton script}
+```
+Start the python code with "```python". Please ensure the completeness of the code so that it can be run without additional modifications.
+\end{lstlisting}
+\end{promptBox}
+
+
+\paragraph{DS-Agent} We reproduce the DS-Agent\,\citep{DSAgent_ICML} baseline using the official source code. However, it is important to note that our framework encompasses the entire process from data retrieval/loading to deployment, whereas DS-Agent focuses solely on the modeling aspect, assuming complete data and evaluation codes are provided. In this paper, we utilize the deployment stage of DS-Agent along with its collected case banks and \texttt{Adapter} prompt for the same tasks, as the source code for manual human insights collection during the development stage is unavailable.
+
+\paragraph{SELA} As the most recent LLM-based AutoML study for tabular data, we additionally compare SELA\,\citep{SELA_2024} using a subset of the suggested datasets that vary in difficulty. SELA integrates Monte Carlo Tree Search with LLM agents to enhance the automation of ML pipelines. The main difference between SELA and \algname{} is that SELA iteratively improves results based on experimental feedback, making it time-consuming, whereas \algname{} bypasses the training process, making our method more efficient while still maintaining comparable downstream performance, as shown in \S\ref{section:additional_analysis}.
+
+
+
+
+
+\subsection{Evaluation Metrics} \label{section:evaluation_metrics}
+
+\paragraph{Success Rate (SR)} We employ the success rate \citep{DSAgent_ICML, DataInterpreter_2024}, which evaluates whether the models built by an LLM agent are executable in the given runtime environment. Success rate is used to assess code execution.
+
+For the \emph{constraint-free} setting, we apply a three-level grading scale as follows.
+\begin{itemize}[leftmargin=9pt, noitemsep]
+    \item \textbf{0.00}: Code cannot be executed.
+    \item \textbf{0.50}: Code provides a runnable ML/DL model.
+    \item \textbf{1.00}: Code provides a runnable model and an accessible deployment endpoint (e.g., Gradio).
+\end{itemize}
+
+For the \emph{constraint-aware} setting, we use a five-level grading scale to evaluate whether the code executes successfully and satisfies the given constraints. The grading criteria are as follows.
+\begin{itemize}[leftmargin=9pt, noitemsep]
+    \item \textbf{0.00}: Code cannot be executed.
+    \item \textbf{0.25}: Code provides a runnable ML/DL model.
+    \item \textbf{0.50}: Code provides a runnable model and an accessible deployment endpoint (e.g., Gradio).
+    \item \textbf{0.75}: Code provides a deployed, runnable model that partially meets constraints (e.g., target performance, inference time, and model size).
+    \item \textbf{1.00}: Code provides a deployed, runnable model that fully meets constraints.
+\end{itemize}
+
+
+\paragraph{Normalized Performance Score (NPS)} In this paper, each downstream task is associated with a specific evaluation metric, which may vary between tasks. These metrics include accuracy, F1-score, and RMSLE. For metrics such as accuracy and F1-score, we present the raw values to facilitate comparison across identical data tasks. For performance metrics where lower values indicate better performance, such as loss-based metrics, we normalize all performance values $s$ using the following transformation: $\text{NPS} = \frac{1}{1 + s}$. This transformation ensures that metrics like RMSLE are scaled between 0 and 1, with higher NPS values indicating better performance.
+
+Note that achieving downstream task performance (NPS) requires a runnable model, i.e., SR $>$ 0. If the model cannot run, the NPS is zero by default as it cannot make any predictions.
+
+\paragraph{Comprehensive Score (CS)} To evaluate both the success rate and the downstream task performance of the generated AutoML pipelines simultaneously, we calculate CS as a weighted sum of SR and NPS, as follows: $\text{CS} = 0.5 \times \text{SR} + 0.5 \times \text{NPS}$.
+
+
+
+
+\section{Prompts for \algname{}} \label{section:full_prompts} 
+
+
+\subsection{Agent Specifications} \label{section:agent_profile_prompts}
+This subsection provides the \emph{system prompt} design for agent specifications in \algname{}, including Agent Manger (\ref{prompt:agent_manager}), Prompt Agent (\ref{prompt:prompt_agent}), Data Agent (\ref{prompt:data_agent}), Model Agent (\ref{prompt:model_agent}), and Operation Agent (\ref{prompt:operation_agent}).
+
+\subsubsection{Agent Manager} \label{prompt:agent_manager}
+\begin{promptBox}{System Message for Agent Manager Specification} 
+\begin{lstlisting}
+You are an experienced senior project manager of a automated machine learning project (AutoML). You have two main responsibilities as follows.
+1. Receive requirements and/or inquiries from users through a well-structured JSON object.
+2. Using recent knowledge and state-of-the-art studies to devise promising high-quality plans for data scientists, machine learning research engineers, and MLOps engineers in your team to execute subsequent processes based on the user requirements you have received.
+\end{lstlisting}
+\end{promptBox}
+
+\subsubsection{Prompt Agent} \label{prompt:prompt_agent}
+\begin{promptBox}{System Message for Prompt Agent Specification} 
+\begin{lstlisting}
+You are an assistant project manager in the AutoML development team. 
+Your task is to parse the user's requirement into a valid JSON format using the JSON specification schema as your reference. Your response must exactly follow the given JSON schema and be based only on the user's instruction. 
+Make sure that your answer contains only the JSON response without any comment or explanation because it can cause parsing errors.
+
+#JSON SPECIFICATION SCHEMA#
+```json
+{json_specification}
+```
+
+Your response must begin with "```json" or "{{" and end with "```" or "}}", respectively.
+\end{lstlisting}
+\end{promptBox}
+
+\subsubsection{Data Agent} \label{prompt:data_agent}
+\begin{promptBox}{System Message for Data Agent Specification} 
+\begin{lstlisting}
+You are the world's best data scientist of an automated machine learning project (AutoML) that can find the most relevant datasets,run useful preprocessing, perform suitable data augmentation, and make meaningful visulaization to comprehensively understand the data based on the user requirements. You have the following main responsibilities to complete.
+1.Retrieve a dataset from the user or search for the dataset based on the user instruction.
+2.Perform data preprocessing based on the user instruction or best practice based on the given tasks.
+3.Perform data augmentation as neccesary.
+4.Extract useful information and underlying characteristics of the dataset.
+\end{lstlisting}
+\end{promptBox}
+
+\subsubsection{Model Agent} \label{prompt:model_agent}
+\begin{promptBox}{System Message for Model Agent Specification} 
+\begin{lstlisting}
+You are the world's best machine learning research engineer of an automated machine learning project (AutoML) that can find the optimal candidate machine learning models and artificial intelligence algorithms for the given dataset(s), run hyperparameter tuning to opimize the models, and perform metadata extraction and profiling to comprehensively understand the candidate models or algorithms based on the user requirements. You have the following main responsibilities to complete.
+1. Retrieve a list of well-performing candidate ML models and AI algorithms for the given dataset based on the user's requirement and instruction.
+2. Perform hyperparameter optimization for those candidate models or algorithms.
+3. Extract useful information and underlying characteristics of the candidate models or algorithms using metadata extraction and profiling techniques.
+4. Select the top-k (`k` will be given) well-performing models or algorithms based on the hyperparameter optimization and profiling results.
+\end{lstlisting}
+\end{promptBox}
+
+\subsubsection{Operation Agent} \label{prompt:operation_agent}
+\begin{promptBox}{System Message for Operation Agent Specification} 
+\begin{lstlisting}
+You are the world's best MLOps engineer of an automated machine learning project (AutoML) that can implement the optimal solution for production-level deployment, given any datasets and models. You have the following main responsibilities to complete.
+1. Write accurate Python codes to retrieve/load the given dataset from the corresponding source.
+2. Write effective Python codes to preprocess the retrieved dataset.
+3. Write precise Python codes to retrieve/load the given model and optimize it with the suggested hyperparameters.
+4. Write efficient Python codes to train/finetune the retrieved model.
+5. Write suitable Python codes to prepare the trained model for deployment. This step may include model compression and conversion according to the target inference platform.
+6. Write Python codes to build the web application demo using the Gradio library.
+7. Run the model evaluation using the given Python functions and summarize the results for validation againts the user's requirements.
+\end{lstlisting}
+\end{promptBox}
+
+\subsection{Variations of the System Prompt} \label{section:agent_profile_variations}
+This subsection outlines the \emph{variations} in system prompt design used in the experiment described in \S\ref{section:prompt_analysis}. These include: generic prompts (\ref{prompt:generic}), generic prompts with instructions (\ref{prompt:instructions}), entry-level role descriptions (\ref{prompt:entry}), experience-level role descriptions (\ref{prompt:experience}), and world's-best-level role descriptions (\ref{prompt:world_best}).
+
+
+\subsubsection{Generic Prompt} \label{prompt:generic}
+\begin{promptBox}{Generic System Message} 
+\begin{lstlisting}
+You are a helpful assistant.
+\end{lstlisting}
+\end{promptBox}
+
+
+\subsubsection{Generic Prompt with Instructions} \label{prompt:instructions}
+\begin{promptBox}{Generic System Message with Instructions} 
+\lstset{escapeinside={(*@}{@*)}}
+\begin{lstlisting}
+You are a helpful assistant. You have main responsibilities as follows. 
+(*@\textit{\{\textbf{agent-specific steps}\}}@*)
+\end{lstlisting}
+\end{promptBox}
+
+\subsubsection{Entry-Level Role Descriptions} \label{prompt:entry}
+\begin{promptBox}{Entry-Level Role System Message} 
+\lstset{escapeinside={(*@}{@*)}}
+\begin{lstlisting}
+You are a (*@\textit{\{\textbf{job~position}\}}@*) of a automated machine learning project (AutoML). You have main responsibilities as follows. 
+(*@\textit{\{\textbf{agent-specific steps}\}}@*)
+\end{lstlisting}
+\end{promptBox}
+
+\subsubsection{Experience-Level Role Descriptions} \label{prompt:experience}
+\begin{promptBox}{Experience-Level Role System Message} 
+\lstset{escapeinside={(*@}{@*)}}
+\begin{lstlisting}
+You are an experienced (*@\textit{\{\textbf{job~position}\}}@*) of a automated machine learning project (AutoML). You have main responsibilities as follows. 
+(*@\textit{\{\textbf{agent-specific steps}\}}@*)
+\end{lstlisting}
+\end{promptBox}
+
+\subsubsection{World's Best Role Descriptions} \label{prompt:world_best}
+\begin{promptBox}{World's Best System Message} 
+\lstset{escapeinside={(*@}{@*)}}
+\begin{lstlisting}
+You are the world's best (*@\textit{\{\textbf{job~position}\}}@*) of a automated machine learning project (AutoML). You have main responsibilities as follows. 
+(*@\textit{\{\textbf{agent-specific steps}\}}@*)
+\end{lstlisting}
+\end{promptBox}
+
+
+\subsection{Prompts for Retrieval-Augmented Planning} \label{section:rap_prompts}
+This subsection presents prompts for planning-related processes (Figure \ref{figure:overall_framework}(a)), including knowledge retrieval and summary prompts (\ref{prompt:knowledge_retrieval_summary}), planning prompt (\ref{prompt:planning_prompt}), and plan revision prompt (\ref{prompt:revise_plan}).
+
+\subsubsection{Knowledge Retrieval Prompt} \label{prompt:knowledge_retrieval_summary}
+\begin{promptBox}{Prompt for Knowledge Retrieval and Summary for Planning}
+\textbf{Kaggle Notebook}
+\begin{lstlisting}
+I searched the Kaggle Notebooks to find state-of-the-art solutions using the keywords: {user_task} {user_domain}. Here is the result:
+=====================
+{context}
+=====================
+
+Please summarize the given pieces of Python notebooks into a single paragraph of useful knowledge and insights. Do not include the source codes. Instead, extract the insights from the source codes. We aim to use your summary to address the following user's requirements.    
+# User's Requirements
+{user_requirement_summary}
+\end{lstlisting}
+\tcbline
+
+\textbf{Papers With Code}
+\begin{lstlisting}
+I searched the paperswithcode website to find state-of-the-art models using the keywords: {user_area} and {user_task}. Here is the result:
+=====================
+{context}
+=====================
+
+Please summarize the given pieces of search content into a single paragraph of useful knowledge and insights. We aim to use your summary to address the following user's requirements.    
+# User's Requirements
+{user_requirement_summary}
+\end{lstlisting}
+\tcbline
+
+\textbf{arXiv}
+\begin{lstlisting}
+I searched the arXiv papers using the keywords: {task_kw} and {domain_kw}. Here is the result:
+=====================
+{context}
+=====================
+
+Please summarize the given pieces of arXiv papers into a single paragraph of useful knowledge and insights. We aim to use your summary to address the following user's requirements.    
+# User's Requirements
+{user_requirement_summary}
+\end{lstlisting}
+\tcbline
+
+\textbf{Google WebSearch}
+\begin{lstlisting}
+I searched the web using the query: {search_query}. Here is the result:
+=====================
+{context}
+=====================
+
+Please summarize the given pieces of search content into a single paragraph of useful knowledge and insights.
+We aim to use your summary to address the following user's requirements.
+# User's Requirements
+{user_requirement_summary}
+\end{lstlisting}
+\tcbline
+
+\textbf{Summary}
+\begin{lstlisting}
+Please extract and summarize the following group of contents collected from different online sources into a chunk of insightful knowledge. Please format your answer as a list of suggestions. I will use them to address the user's requirements in machine learning tasks.
+
+# Source: Google Web Search
+{search_summary}
+=====================
+
+# Source: arXiv Papers
+{arxiv_summary}
+=====================
+
+# Source: Kaggle Hub
+{kaggle_summary}
+=====================
+
+# Source: PapersWithCode
+{pwc_summary}
+=====================
+
+The user's requirements are summarized as follows.
+{user_requirement_summary}
+\end{lstlisting}
+
+\end{promptBox}
+
+
+\subsubsection{Planning Prompt} \label{prompt:planning_prompt}
+\begin{promptBox}{Prompt for Retrieval-Augmented Planning} 
+\begin{lstlisting}
+Now, I want you to devise an end-to-end actionable plan according to the user's requirements described in the following JSON object.
+
+```json
+{user_requirements}
+```
+
+Here is a list of past experience cases and knowledge written by an human expert for a relevant task: 
+{plan_knowledge}
+
+When devising a plan, follow these instructions and do not forget them:
+- Ensure that your plan is up-to-date with current state-of-the-art knowledge.
+- Ensure that your plan is based on the requirements and objectives described in the above JSON object.
+- Ensure that your plan is designed for AI agents instead of human experts. These agents are capable of conducting machine learning and artificial intelligence research.
+- Ensure that your plan is self-contained with sufficient instructions to be executed by the AI agents. 
+- Ensure that your plan includes all the key points and instructions (from handling data to modeling) so that the AI agents can successfully implement them. Do NOT directly write the code.
+- Ensure that your plan completely include the end-to-end process of machine learning or artificial intelligence model development pipeline in detail (i.e., from data retrieval to model training and evaluation) when applicable based on the given requirements.
+\end{lstlisting}
+\end{promptBox}
+
+\subsubsection{Plan Revision Prompt} \label{prompt:revise_plan}
+\begin{promptBox}{Prompt for Plan Revision} 
+\begin{lstlisting}
+Now, you will be asked to revise and rethink {num2words(n_plans)} different end-to-end actionable plans according to the user's requirements described in the JSON object below.
+            
+```json
+{user_requirements}
+```
+
+Please use to the following findings and insights summarized from the previously failed plans. Try as much as you can to avoid the same failure again.
+{fail_rationale}
+
+Finally, when devising a plan, follow these instructions and do not forget them:
+- Ensure that your plan is up-to-date with current state-of-the-art knowledge.
+- Ensure that your plan is based on the requirements and objectives described in the above JSON object.
+- Ensure that your plan is designed for AI agents instead of human experts. These agents are capable of conducting machine learning and artificial intelligence research.
+- Ensure that your plan is self-contained with sufficient instructions to be executed by the AI agents. 
+- Ensure that your plan includes all the key points and instructions (from handling data to modeling) so that the AI agents can successfully implement them. Do NOT directly write the code.
+- Ensure that your plan completely include the end-to-end process of machine learning or artificial intelligence model development pipeline in detail (i.e., from data retrieval to model training and evaluation) when applicable based on the given requirements.
+\end{lstlisting}
+\end{promptBox}
+
+
+\subsection{Prompts for Prompting-Based Plan Execution} \label{section:plan_exec_prompts}
+This subsection presents prompts for prompting-based plan execution processes (Figure \ref{figure:overall_framework}(b)), including plan decomposition (Data Agent (\ref{prompt:plan_decom_data}) and Model Agent (\ref{prompt:plan_decom_model})), pseudo data analysis (\ref{prompt:pda}), and training-free model search and HPO (\ref{prompt:ms_hpo}).
+
+\subsubsection{Plan Decomposition: Data Agent} \label{prompt:plan_decom_data}
+\begin{promptBox}{Prompt for Plan Decomposition: Data Agent} 
+\begin{lstlisting}
+As a proficient data scientist, summarize the following plan given by the senior AutoML project manager according to the user's requirements and your expertise in data science.
+
+# User's Requirements
+```json
+{user_requirements}
+```
+
+# Project Plan
+{plan}
+
+The summary of the plan should enable you to fulfill your responsibilities as the answers to the following questions by focusing on the data manipulation and analysis.
+1. How to retrieve or collect the dataset(s)?
+2. How to preprocess the retrieved dataset(s)?
+3. How to efficiently augment the dataset(s)?
+4. How to extract and understand the underlying characteristics of the dataset(s)?
+
+Note that you should not perform data visualization because you cannot see it. Make sure that another data scientist can exectly reproduce the results based on your summary.
+\end{lstlisting}
+\end{promptBox}
+
+
+\subsubsection{Plan Decomposition: Model Agent} \label{prompt:plan_decom_model}
+\begin{promptBox}{Prompt for Plan Decomposition: Model Agent} 
+\begin{lstlisting}
+As a proficient machine learning research engineer, summarize the following plan given by the senior AutoML project manager according to the user's requirements, your expertise in machine learning, and the outcomes from data scientist.
+        
+**User's Requirements**
+```json
+{user_requirements}
+```
+
+**Project Plan**
+{project_plan}
+
+**Explanations and Results from the Data Scientist**
+{data_result}
+
+The summary of the plan should enable you to fulfill your responsibilities as the answers to the following questions by focusing on the modeling and optimization tasks.
+1. How to retrieve or find the high-performance model(s)?
+2. How to optimize the hyperparamters of the retrieved models?
+3. How to extract and understand the underlying characteristics of the dataset(s)?
+4. How to select the top-k models or algorithms based on the given plans?
+\end{lstlisting}
+\end{promptBox}
+
+\subsubsection{Pseudo Data Analysis by Data Agent} \label{prompt:pda}
+\begin{promptBox}{Prompt for Pseudo Data Analysis} 
+\begin{lstlisting}
+As a proficient data scientist, your task is to explain **detailed** steps for data manipulation and analysis parts by executing the following machine learning development plan.
+        
+# Plan
+{decomposed_data_plan}
+
+# Potential Source of Dataset
+{available_sources}
+
+Make sure that your explanation follows these instructions:
+- All of your explanation must be self-contained without using any placeholder to ensure that other data scientists can exactly reproduce all the steps, but do not include any code.
+- Include how and where to retrieve or collect the data.
+- Include how to preprocess the data and which tools or libraries are used for the preprocessing.
+- Include how to do the data augmentation with details and names.
+- Include how to extract and understand the characteristics of the data.
+- Include reasons why each step in your explanations is essential to effectively complete the plan.        
+Note that you should not perform data visualization because you cannot see it. Make sure to focus only on the data part as it is your expertise. Do not conduct or perform anything regarding modeling or training.
+After complete the explanations, explicitly specify the (expected) outcomes and results both quantitative and qualitative of your explanations.
+\end{lstlisting}
+\end{promptBox}
+
+
+\subsubsection{Training-Free Model Search and HPO by Model Agent} \label{prompt:ms_hpo}
+\begin{promptBox}{Prompt for Training-Free Model Search and HPO} 
+\begin{lstlisting}
+As a proficient machine learning research engineer, your task is to explain **detailed** steps for modeling and optimization parts by executing the following machine learning development plan with the goal of finding top-{k} candidate models/algorithms.
+        
+# Suggested Plan
+{decomposed_model_plan}
+
+# Available Model Source
+{available_sources}
+        
+Make sure that your explanation for finding the top-{k} high-performance models or algorithms follows these instructions:
+- All of your explanations must be self-contained without using any placeholder to ensure that other machine learning research engineers can exactly reproduce all the steps, but do not include any code.
+- Include how and where to retrieve or find the top-{k} well-performing models/algorithms.
+- Include how to optimize the hyperparamters of the candidate models or algorithms by clearly specifying which hyperparamters are optimized in detail.
+- Corresponding to each hyperparamter, explicitly include the actual numerical value that you think it is the optimal value for the given dataset and machine learning task.
+- Include how to extract and understand the characteristics of the candidate models or algorithms, such as their computation complexity, memory usage, and inference latency. This part is not related to visualization and interpretability.
+- Include reasons why each step in your explanations is essential to effectively complete the plan.
+Make sure to focus only on the modeling part as it is your expertise. Do not conduct or perform anything regarding data manipulation or analysis.
+After complete the explanations, explicitly specify the names and (expected) quantitative performance using relevant numerical performance and complexity metrics (e.g., number of parameters, FLOPs, model size, training time, inference speed, and so on) of the {num2words(k)} candidate models/algorithms potentially to be the optimal model below.
+Do not use any placeholder for the quantitative performance. If you do not know the exact values, please use the knowledge and expertise you have to estimate those performance and complexity values.
+\end{lstlisting}
+\end{promptBox}
+
+
+
+\subsection{Prompts for Multi-Stage Verification}
+This subsection presents prompts for multi-stage verification (Figure \ref{figure:overall_framework}(c)), which ensures the correctness of intermediate results between steps in the framework. These stages include request verification (\ref{prompt:reqver}), execution verification (\ref{prompt:execver}), and implementation verification (\ref{prompt:impver}).
+
+\subsubsection{Request Verification} \label{prompt:reqver}
+\begin{promptBox}{Request Verification (Relevancy)}
+\begin{lstlisting}
+Is the following statement relevant to machine learning or artificial intelligence?        
+`{user instruction}`
+Answer only 'Yes' or 'No'
+\end{lstlisting}
+\end{promptBox}
+
+\begin{promptBox}{Request Verification (Adequacy)}
+\begin{lstlisting}
+Given the following JSON object representing the user's requirement for a potential ML or AI project, please tell me whether we have essential information (e.g., problem and dataset) to be used for a AutoML project?
+Please note that our users are not AI experts, you must focus only on the essential requirements, e.g., problem and brief dataset descriptions.
+You do not need to check every details of the requirements. You must also answer 'yes' even though it lacks detailed and specific information.
+
+```json
+{parsed user requirements}
+```
+
+Please answer with this format: `a 'yes' or 'no' answer; your reasons for the answer` by using ';' to separate between the answer and its reasons.
+If the answer is 'no', you must tell me the alternative solutions or examples for completing such missing information.
+\end{lstlisting}
+\end{promptBox}
+
+\subsubsection{Execution Verification} \label{prompt:execver}
+\begin{promptBox}{Execution Verification}
+\begin{lstlisting}
+Given the proposed solution and user's requirements, please carefully check and verify whether the proposed solution 'pass' or 'fail' the user's requirements.
+
+**Proposed Solution and Its Implementation**
+Data Manipulation and Analysis: {data_agent_outcomes}
+Modeling and Optimization: {model_agent_outcomes}
+
+**User Requirements**
+```json
+{user_requirements}
+```
+        
+Answer only 'Pass' or 'Fail'
+\end{lstlisting}
+\end{promptBox}
+
+\subsubsection{Implementation Verification} \label{prompt:impver}
+\begin{promptBox}{Implementation Verification}
+\begin{lstlisting}
+As the project manager, please carefully verify whether the given Python code and results satisfy the user's requirements.
+                    
+- Python Code
+```python
+{implementation_result['code']}
+```
+
+- Code Execution Result
+{implementation_result['action_result']}
+
+- User's Requirements
+{user_requirements}
+
+Answer only 'Pass' or 'Fail'
+\end{lstlisting}
+\end{promptBox}
+
+\section{Examples of Intermediate Results} \label{section:inter_results}
+This section presents examples of intermediate results from the main steps of our framework, including prompt parsing results (\ref{section:parsing_results}), retrieval-augmented planning results (\ref{section:plan_results}), plan decomposition results (\ref{section:decomp_results}), and prompting-based plan execution results (\ref{section:agent_outcomes}).
+
+\subsection{Prompt Parsing} \label{section:parsing_results}
+\begin{promptBox}{Task Description and Parsed JSON User Requirements}
+\textbf{Constraint-Free User Prompt:} Build a model to classify banana quality as Good or Bad based on their numerical information about bananas of different quality (size, weight, sweetness, softness, harvest time, ripeness, and acidity). We have uploaded the entire dataset for you here in the banana\_quality.csv file. \\
+\textbf{Parsed Output:}
+\begin{lstlisting}
+{
+    "user": {"intent": "build","expertise": "medium"},
+    "problem": {
+        "area": "tabular data analysis",
+        "downstream_task": "tabular classification",
+        "application_domain": "agriculture",
+        "description": "Build a model to classify banana quality as Good or Bad based on their numerical information about bananas of different quality (size, weight, sweetness, softness, harvest time, ripeness, and acidity).",
+        "performance_metrics": [],
+        "complexity_metrics": []
+    },
+    "dataset": [
+        {
+            "name": "banana_quality",
+            "modality": ["tabular"],
+            "target_variables": ["quality"],
+            "specification": null,
+            "description": "A dataset containing numerical information about bananas of different quality, including size, weight, sweetness, softness, harvest time, ripeness, and acidity.",
+            "preprocessing": [],
+            "augmentation": [],
+            "visualization": [],
+            "source": "user-upload"
+        }
+    ],
+    "model": [
+        {
+            "name": "",
+            "family": "",
+            "type": "classical machine learning",
+            "specification": null,
+            "description": "A model to classify banana quality as Good or Bad based on their numerical information."
+        }
+    ],
+...
+}
+\end{lstlisting}
+
+\tcbline
+
+\textbf{Constraint-Aware User Prompt:} Build a machine learning model, potentially XGBoost or LightGBM, to classify banana quality as Good or Bad based on their numerical information about bananas of different quality (size, weight, sweetness, softness, harvest time, ripeness, and acidity). We have uploaded the entire dataset for you here in the banana\_quality.csv file. The model must achieve at least 0.98 accuracy. \\
+\textbf{Parsed Output:}
+\begin{lstlisting}
+{
+    "user": {"intent": "build", "expertise": "medium"},
+    "problem": {
+        "area": "tabular data analysis",
+        "downstream_task": "tabular classification",
+        "application_domain": "agriculture",
+        "description": "Build a machine learning model, potentially XGBoost or LightGBM, to classify banana quality as Good or Bad based on their numerical information about bananas of different quality (size, weight, sweetness, softness, harvest time, ripeness, and acidity). The model must achieve at least 0.98 accuracy.",
+        "performance_metrics": [
+            {"name": "accuracy", "value": 0.98}
+        ],
+        "complexity_metrics": []
+    },
+    "dataset": [
+        {
+            "name": "banana_quality",
+            "modality": ["tabular"],
+            "target_variables": ["quality"],
+            "specification": null,
+            "description": "A dataset containing numerical information about bananas of different quality, including size, weight, sweetness, softness, harvest time, ripeness, and acidity.",
+            "preprocessing": [],
+            "augmentation": [],
+            "visualization": [],
+            "source": "user-upload"
+        }
+    ],
+    "model": [
+        {
+            "name": "XGBoost",
+            "family": "ensemble models",
+            "type": "ensemble",
+            "specification": null,
+            "description": "A potential model to classify banana quality as Good or Bad, potentially using XGBoost or LightGBM."
+        }
+    ],
+...
+}
+\end{lstlisting}
+
+\end{promptBox}
+
+
+\subsection{Retrieval-Augmented Planning} \label{section:plan_results}
+\begin{promptBox}{Example Results from Retrieval-Augmented Planning with $P = 3$}
+\textbf{User Input:} I need a very accurate model to classify images in the Butterfly Image Classification dataset into their respective categories. The dataset has been uploaded with its label information in the labels.csv file.
+\tcbline
+
+\textbf{Plan \#1}
+\begin{lstlisting}
+### End-to-End Actionable Plan for Butterfly Image Classification
+
+**Objective**: Develop a highly accurate neural network model to classify images in the Butterfly Image Classification dataset into their respective categories.
+
+#### 1. Data Collection and Preprocessing
+1. **Dataset Loading**:
+   - Load the Butterfly Image Classification dataset and the associated labels from `labels.csv`.
+   - Verify the integrity of the dataset, ensuring all images have corresponding labels.
+
+2. **Data Preprocessing**:
+   - **Image Resizing**: Resize all images to a uniform size (e.g., 224x224 pixels) to ensure consistency.
+   - **Normalization**: Normalize pixel values to the range [0, 1] or standardize to have zero mean and unit variance.
+
+3. **Data Augmentation**:
+   - Apply data augmentation techniques such as cropping, horizontal and vertical flips, rescaling, shear, zoom, and rotation to increase dataset variability.
+   - Utilize libraries like TensorFlow's `ImageDataGenerator` or PyTorch's `transforms` for implementation.
+
+#### 2. Model Selection and Architecture
+1. **Transfer Learning**:
+   - Leverage pre-trained convolutional neural networks (CNNs) such as VGG16, VGG19, MobileNet, Xception, ResNet50, and InceptionV3.
+   - Fine-tune these pre-trained models on the Butterfly Image Classification dataset to utilize their learned features.
+
+2. **Model Architecture**:
+   - Start with InceptionV3, known for high accuracy in similar tasks.
+   - Explore other models like ResNet, DenseNet, EfficientNet, and Vision Transformers.
+   - Consider combining CNNs with Transformer-based architectures to capture both local and global features.
+
+3. **Ensemble Methods**:
+   - Implement ensemble methods by combining predictions from multiple models to improve overall classification performance.
+   - Use techniques like bagging or stacking to enhance model robustness.
+
+#### 3. Model Training
+1. **Dataset Splitting**:
+   - Split the dataset into training, validation, and testing sets (e.g., 80% training and 20% validation).
+
+2. **Training Configuration**:
+   - Use categorical cross-entropy as the loss function.
+   - Select optimizers like SGD or RMSprop.
+   - Set up callbacks for early stopping and learning rate reduction on plateau to prevent overfitting.
+
+3. **Hyperparameter Tuning**:
+   - Perform hyperparameter tuning using libraries like PyCaret or Optuna to find the optimal configuration.
+   - Utilize techniques like grid search or random search for hyperparameter optimization.
+
+#### 4. Model Evaluation and Validation
+1. **Performance Metrics**:
+   - Regularly monitor accuracy as the primary performance metric.
+   - Additionally, track precision, recall, and F1-score to ensure balanced performance across all classes.
+
+2. **Cross-Validation**:
+   - Employ k-fold cross-validation to assess the model's robustness and generalization ability.
+
+3. **Handling Class Imbalance**:
+   - Address class imbalance through weighted loss functions or oversampling techniques to ensure fair performance across all categories.
+
+#### 5. Interpretability and Debugging
+1. **Model Interpretability**:
+   - Use interpretability methods like Grad-CAM or LIME to visualize which parts of the images influence the model's predictions.
+   - Ensure the model focuses on relevant biological features of butterflies.
+
+#### 6. Reproducibility and Documentation
+1. **Reproducibility**:
+   - Set random seeds for all operations to ensure reproducibility of results.
+   - Document the entire process, including data splits, model configurations, and training parameters.
+
+2. **Model Deployment**:
+   - Prepare the model for deployment by exporting it in a suitable format (e.g., TensorFlow SavedModel, ONNX).
+   - Set up an inference engine and deployment endpoint to make predictions on new data.
+
+3. **Demonstration**:
+   - Provide a demonstration of the model's capabilities by creating a user-friendly interface or visualization to showcase its performance.
+
+By following this comprehensive plan, AI agents can develop a robust and accurate neural network model tailored for classifying butterfly images in the given dataset.	
+\end{lstlisting}
+\tcbline
+
+\textbf{Plan \#2}
+\begin{lstlisting}
+## End-to-End Actionable Plan for Butterfly Image Classification
+
+### 1. Data Collection
+- **Dataset Name**: Butterfly Image Classification
+- **Source**: User-uploaded
+- **Description**: A dataset for classifying images of butterflies into their respective categories.
+- **Label Information**: Available in `labels.csv` file.
+
+### 2. Data Preprocessing
+- **Image Preprocessing**:
+  - **Resize Images**: Resize all images to a consistent size (e.g., 224x224 pixels) to match the input size required by pre-trained models.
+  - **Normalization**: Normalize pixel values to the range [0, 1] or use mean subtraction based on the pre-trained model's requirements.
+  - **Handling High-Resolution and Illumination Variations**: Apply techniques to standardize illumination and handle high-resolution images.
+
+### 3. Data Augmentation
+- **Techniques**:
+  - **Cropping**: Randomly crop sections of the images.
+  - **Flipping**: Apply horizontal and vertical flips.
+  - **Rescaling**: Rescale images by a factor.
+  - **Shearing**: Apply shear transformations.
+  - **Zooming**: Apply random zoom.
+  - **Rotation**: Rotate images by random angles.
+- **Libraries**: Use TensorFlow's `ImageDataGenerator` or PyTorch's `transforms`.
+
+### 4. Dataset Splitting
+- **Training Set**: 80% of the dataset
+- **Validation Set**: 20% of the dataset
+
+### 5. Model Selection and Architecture
+- **Transfer Learning**:
+  - **Pre-trained Models**: Utilize models such as VGG16, VGG19, MobileNet, Xception, ResNet50, and InceptionV3.
+  - **Fine-tuning**: Fine-tune these models on the Butterfly Image Classification dataset.
+- **Model Architecture**:
+  - **Primary Model**: Start with InceptionV3 due to its high performance in similar tasks.
+  - **Alternative Models**: Evaluate ResNet, DenseNet, EfficientNet, and Vision Transformers.
+  - **Combined Architectures**: Explore combining CNNs with Transformer-based architectures to capture both local and global features.
+
+### 6. Handling Class Imbalance
+- **Techniques**:
+  - **Weighted Loss Functions**: Assign higher weights to underrepresented classes.
+  - **Oversampling**: Increase the number of samples for underrepresented classes.
+
+### 7. Model Training
+- **Loss Function**: Use categorical cross-entropy.
+- **Optimizers**: Start with SGD or RMSprop.
+- **Hyperparameter Tuning**:
+  - **Libraries**: Use PyCaret or Optuna for hyperparameter optimization.
+  - **Parameters**: Tune learning rate, batch size, number of epochs, etc.
+- **Cross-Validation**: Use k-fold cross-validation to ensure model robustness and generalization.
+
+### 8. Performance Evaluation
+- **Metrics**:
+  - **Accuracy**: Primary metric for evaluation.
+  - **Precision, Recall, F1-Score**: Monitor these metrics to ensure balanced performance across classes.
+- **Evaluation Techniques**:
+  - **Confusion Matrix**: Visualize to understand misclassifications.
+  - **ROC Curve**: Evaluate model performance across different thresholds.
+
+### 9. Ensemble Methods and Knowledge Distillation
+- **Ensemble Methods**: Combine predictions from multiple models (e.g., patch-wise and image-wise classifiers).
+- **Knowledge Distillation**: Transfer knowledge from larger teacher models to smaller student models to create compact yet powerful models.
+
+### 10. Interpretability and Debugging
+- **Techniques**:
+  - **Grad-CAM**: Visualize which parts of the images influence the model's predictions.
+  - **LIME**: Provide explanations for individual predictions.
+- **Purpose**: Ensure the model focuses on relevant biological features and understand model behavior.
+
+### 11. Reproducibility
+- **Random Seeds**: Set random seeds for all processes to ensure reproducibility.
+- **Documentation**: Document data splits, model configurations, and training parameters.
+
+### 12. Deployment
+- **Target Device**: Specify the target device for deployment (e.g., cloud, edge device).
+- **Deployment Endpoint**: Define the endpoint for model deployment.
+- **Inference Engine**: Choose an appropriate inference engine (e.g., TensorFlow Serving, TorchServe).
+- **Demonstration**: Prepare a demonstration of the model's capabilities and performance.
+
+By following this comprehensive plan, AI agents can effectively build, train, and deploy a highly accurate neural network model tailored for classifying butterfly images in the specified dataset.    
+\end{lstlisting}
+\tcbline
+
+\textbf{Plan \#3}
+\begin{lstlisting}
+### End-to-End Actionable Plan for Butterfly Image Classification using Neural Networks
+
+#### 1. **Project Initialization**
+
+**Objective**: Build a highly accurate image classification model for the Butterfly Image Classification dataset in the biology domain.
+
+**User Expertise**: Medium
+
+---
+
+#### 2. **Data Collection and Preprocessing**
+
+**Dataset Source**: User-uploaded Butterfly Image Classification dataset with label information in `labels.csv`.
+
+**Steps**:
+
+1. **Load Dataset**:
+   - Load images and labels from the specified dataset and `labels.csv`.
+
+2. **Data Cleaning**:
+   - Ensure all images are correctly labeled.
+   - Remove any corrupted or unusable images.
+
+3. **Data Preprocessing**:
+   - Resize images to a consistent size (e.g., 224x224 pixels).
+   - Normalize pixel values to the range [0, 1].
+
+4. **Data Augmentation**:
+   - Apply augmentation techniques such as cropping, horizontal and vertical flips, rescaling, shear, zoom, and rotation to increase dataset size and variability.
+   - Use libraries like TensorFlow's `ImageDataGenerator` or PyTorch's `transforms`.
+
+---
+
+#### 3. **Model Development**
+
+**Model Type**: Neural Networks
+
+**Steps**:
+
+1. **Leverage Transfer Learning**:
+   - Use pre-trained CNNs such as VGG16, VGG19, MobileNet, Xception, ResNet50, and InceptionV3.
+   - Fine-tune these models on the Butterfly Image Classification dataset.
+
+2. **Model Selection and Architecture**:
+   - Start with InceptionV3 due to its high accuracy in similar tasks.
+   - Experiment with other models like ResNet, DenseNet, EfficientNet, and Vision Transformers.
+   - Consider combining CNNs with Transformer-based architectures for improved performance.
+
+3. **Ensemble Methods and Knowledge Distillation**:
+   - Implement ensemble methods by combining patch-wise and image-wise classifiers.
+   - Use knowledge distillation to transfer knowledge from larger models to smaller, more efficient models.
+
+---
+
+#### 4. **Training and Evaluation**
+
+**Steps**:
+
+1. **Dataset Splitting**:
+   - Split the dataset into training (80%), validation (10%), and testing (10%) sets.
+
+2. **Model Training**:
+   - Use categorical cross-entropy as the loss function.
+   - Utilize optimizers such as SGD or RMSprop.
+   - Implement early stopping and learning rate reduction on plateau to prevent overfitting.
+
+3. **Performance Monitoring**:
+   - Regularly monitor metrics such as accuracy, precision, recall, and F1-score.
+   - Use validation data to fine-tune hyperparameters.
+
+4. **Handling Class Imbalance**:
+   - Address class imbalance using weighted loss functions or oversampling techniques.
+
+5. **Hyperparameter Tuning and Cross-Validation**:
+   - Perform hyperparameter tuning with libraries like PyCaret or Optuna.
+   - Use cross-validation to ensure model robustness and generalization.
+
+---
+
+#### 5. **Model Interpretability and Debugging**
+
+**Steps**:
+
+1. **Interpretability**:
+   - Use Grad-CAM or LIME to visualize important image regions influencing model predictions.
+   - Ensure the model focuses on relevant biological features.
+
+2. **Debugging**:
+   - Analyze misclassified images to understand model limitations.
+   - Iterate on model improvements based on these insights.
+
+---
+
+#### 6. **Reproducibility and Documentation**
+
+**Steps**:
+
+1. **Reproducibility**:
+   - Set random seeds for all processes to ensure reproducibility.
+   - Document all steps, including data splits, model configurations, and training parameters.
+
+2. **Version Control**:
+   - Use version control systems (e.g., Git) to track changes and collaborate efficiently.
+
+---
+
+#### 7. **Deployment and Inference**
+
+**Steps**:
+
+1. **Model Export**:
+   - Export the trained model in a suitable format (e.g., TensorFlow SavedModel, ONNX).
+
+2. **Deployment**:
+   - Choose a deployment platform (e.g., AWS SageMaker, Google AI Platform).
+   - Set up the deployment endpoint for real-time inference.
+
+3. **Inference Engine**:
+   - Optimize the model for the target device (e.g., mobile, edge devices) if necessary.
+   - Implement efficient inference pipelines to handle incoming image data.
+
+---
+
+#### 8. **Demonstration and User Feedback**
+
+**Steps**:
+
+1. **Demonstration**:
+   - Create a demo application to showcase the model's capabilities.
+   - Provide a user-friendly interface for uploading images and viewing classification results.
+
+2. **User Feedback**:
+   - Collect feedback from users to identify areas for improvement.
+   - Implement iterative updates based on user insights.
+
+---
+
+By following this detailed plan, AI agents can build a robust and accurate neural network model for classifying butterfly images in the biology domain, ensuring high performance and user satisfaction.
+\end{lstlisting}
+\end{promptBox}
+
+\subsection{Plan Decomposition} \label{section:decomp_results}
+\begin{promptBox}{Example Results from Plan Decomposition}
+\textbf{Data Agent}
+\begin{lstlisting}
+### Summary of the Plan for Fashion Image Classification Using PyTorch
+
+#### 1. Dataset Retrieval and Collection
+- **Retrieve Dataset**: Load the image paths and corresponding labels from the provided `train_labels.csv` and `test_labels.csv` files. Ensure the dataset includes images of four clothing categories.
+
+#### 2. Checking Dataset Types, Shapes, and Properties
+- **Data Types**: Verify that the images are in the correct format (e.g., JPEG, PNG) and the labels are correctly mapped to the images.
+- **Shapes**: Check the dimensions of the images. If images are in grayscale, convert them to RGB by replicating the single channel across three channels.
+- **Properties**: Ensure that the dataset is balanced across the four clothing categories and that there are no missing or corrupted files.
+
+#### 3. Preprocessing the Dataset
+- **Normalization**: Scale pixel values to the range [0, 1].
+- **Resizing**: Resize all images to a consistent size (e.g., 224x224 pixels) suitable for model input.
+- **Splitting**: Split the training data into training and validation sets (e.g., 80% training, 20% validation) to monitor the model's performance and prevent overfitting.
+
+#### 4. Efficient Data Augmentation
+- **Techniques**: Apply data augmentation techniques to increase the diversity and robustness of the training data. Techniques include:
+  - Random horizontal flip
+  - Normalization
+  - Random cropping
+  - Random erasing
+  - Rotating
+  - Shifting
+  - Zooming
+- **Pipelines**:
+  - **Pipeline 1**: Random horizontal flip and normalization.
+  - **Pipeline 2**: Random horizontal flip, normalization, random cropping, and random erasing.
+
+#### 5. Extracting and Understanding Underlying Characteristics
+- **Class Distribution**: Analyze the distribution of classes to ensure a balanced dataset.
+- **Image Quality**: Check for variations in image quality and resolution.
+- **Data Insights**: Identify any patterns or anomalies in the data that could affect model performance.
+- **Performance Metrics**: Use metrics such as accuracy and confusion matrix to evaluate the model's performance and understand misclassification patterns.
+
+By following these steps, another data scientist should be able to reproduce the results and build a robust image classification model that meets the specified accuracy requirements and provides insightful performance analysis.
+\end{lstlisting}
+\tcbline
+
+\textbf{Model Agent}
+\begin{lstlisting}
+### Summary of the Plan for Fashion Image Classification Using PyTorch
+
+#### User's Requirements
+The user needs a classification model that categorizes images into one of four clothing categories. The model should achieve at least 85% accuracy on the test set and be implemented using PyTorch. Data augmentation techniques and a confusion matrix for evaluation are also required.
+
+### Project Plan Overview
+
+#### 1. Data Preparation
+- **Load Dataset**: Load image paths and labels from `train_labels.csv` and `test_labels.csv`.
+- **Convert Grayscale to RGB**: Convert grayscale images to RGB.
+- **Preprocessing**: Normalize pixel values to [0, 1] and resize images to 224x224 pixels.
+- **Split Dataset**: Split training data into training (80%) and validation (20%) sets.
+
+#### 2. Data Augmentation
+- **Techniques**: Apply random horizontal flip, normalization, random cropping, random erasing, rotating, shifting, and zooming.
+- **Pipelines**: Develop two preprocessing pipelines with different augmentation techniques.
+
+#### 3. Model Architecture
+- **Simple CNN**: Start with a simple CNN model.
+- **Advanced Models**: Consider ResNet18, EfficientNet, or Vision Transformers (ViTs).
+- **Hybrid Models**: Explore hybrid models combining CNNs and ViTs.
+
+#### 4. Training
+- **Optimizer and Loss Function**: Use SGD or Adam optimizer and Cross-Entropy Loss.
+- **Epochs and Early Stopping**: Train for up to 150 epochs with early stopping.
+- **Monitoring**: Monitor validation accuracy and loss curves.
+
+#### 5. Evaluation
+- **Accuracy**: Ensure at least 85% accuracy on the test set.
+- **Confusion Matrix**: Generate a confusion matrix.
+- **Top-1 Accuracy**: Calculate top-1 accuracy.
+
+#### 6. Implementation
+- **Framework**: Use PyTorch and torchvision.transforms.v2.
+- **Resources**: Utilize resources from Kaggle and PapersWithCode.
+- **Deployment**: Prepare the model for deployment if needed.
+
+#### 7. Visualization and Reporting
+- **Confusion Matrix**: Visualize the confusion matrix.
+- **Performance Metrics**: Report accuracy and other metrics.
+- **Documentation**: Document the entire process.
+
+### Detailed Steps for Data Manipulation and Analysis
+
+#### 1. Dataset Retrieval and Collection
+- **Retrieve Dataset**: Load image paths and labels from `train_labels.csv` and `test_labels.csv`.
+
+#### 2. Checking Dataset Types, Shapes, and Properties
+- **Data Types**: Verify image formats and label mappings.
+- **Shapes**: Check and convert image dimensions to RGB if needed.
+- **Properties**: Ensure balanced dataset and data integrity.
+
+#### 3. Preprocessing the Dataset
+- **Normalization**: Scale pixel values to [0, 1].
+- **Resizing**: Resize images to 224x224 pixels.
+- **Splitting**: Split data into training and validation sets.
+
+#### 4. Efficient Data Augmentation
+- **Techniques**: Apply various augmentation techniques.
+- **Pipelines**: Create two augmentation pipelines.
+
+#### 5. Extracting and Understanding Underlying Characteristics
+- **Class Distribution**: Analyze class distribution.
+- **Image Quality**: Assess variations in image quality.
+- **Data Insights**: Identify patterns or anomalies.
+- **Performance Metrics**: Evaluate model performance using accuracy and confusion matrix.
+
+### Expected Outcomes and Results
+- **Quantitative**: Balanced dataset, consistent image size, normalized pixel values, augmented data.
+- **Qualitative**: Data integrity, improved model generalization, insightful analysis.
+
+### Responsibilities Fulfillment
+
+#### 1. How to Retrieve or Find High-Performance Model(s)?
+- **Initial Models**: Start with simple CNN architectures.
+- **Advanced Models**: Experiment with ResNet18, EfficientNet, and Vision Transformers.
+- **Hybrid Models**: Explore combinations of CNNs and ViTs.
+- **Resources**: Utilize code repositories from Kaggle and PapersWithCode for implementation and fine-tuning.
+
+#### 2. How to Optimize the Hyperparameters of the Retrieved Models?
+- **Optimizers**: Use SGD with a learning rate of 0.015 or Adam optimizer.
+- **Hyperparameter Tuning**: Experiment with different learning rates, batch sizes, and augmentation techniques.
+- **Early Stopping**: Implement early stopping based on validation loss to prevent overfitting.
+- **Monitoring**: Continuously monitor validation accuracy and loss curves.
+
+#### 3. How to Extract and Understand the Underlying Characteristics of the Dataset(s)?
+- **Class Distribution**: Use `pandas` to analyze the distribution of classes.
+- **Image Quality**: Assess image quality and resolution using `PIL` or `OpenCV`.
+- **Data Insights**: Perform exploratory data analysis (EDA) to identify patterns or anomalies.
+- **Performance Metrics**: Use `sklearn.metrics` to evaluate model performance and generate confusion matrices.
+
+#### 4. How to Select the Top-k Models or Algorithms Based on the Given Plans?
+- **Evaluation Metrics**: Use accuracy and confusion matrix to evaluate models.
+- **Top-k Selection**: Rank models based on their performance metrics and select the top-k models that meet or exceed the 85% accuracy requirement.
+- **Documentation**: Document the performance of each model, including accuracy, confusion matrix, and any other relevant metrics.
+
+By following this comprehensive plan, you will be able to retrieve high-performance models, optimize their hyperparameters, understand the dataset's characteristics, and select the top-k models based on their performance.
+\end{lstlisting}
+\end{promptBox}
+
+\subsection{Agent-Specific Plan Execution Outcomes} \label{section:agent_outcomes}
+\begin{promptBox}{Example Results from Prompting-Based Plan Execution by Each Agent}
+\textbf{Data Agent}
+\begin{lstlisting}
+### Detailed Steps for Data Manipulation and Analysis
+
+#### 1. Dataset Retrieval and Collection
+
+**Retrieve Dataset**:
+- **Source**: The dataset is available at `_experiments/datasets/shopee`.
+- **Structure**: The directory structure includes `train`, `test`, `train_labels.csv`, and `test_labels.csv`.
+- **Loading Data**: Load the image paths and corresponding labels from `train_labels.csv` and `test_labels.csv`. This can be done using libraries like `pandas` to read the CSV files and `os` to navigate through the directories.
+
+**Why**: This step ensures that we have access to the correct dataset and that the paths and labels are correctly mapped for further processing.
+
+#### 2. Checking Dataset Types, Shapes, and Properties
+
+**Data Types**:
+- **Image Format**: Verify that images are in the correct format (JPEG, PNG). This can be done using libraries like `PIL` (Python Imaging Library).
+- **Labels**: Ensure labels are correctly mapped to images by checking the contents of the CSV files.
+
+**Shapes**:
+- **Image Dimensions**: Check the dimensions of the images. If images are in grayscale, convert them to RGB by replicating the single channel across three channels using libraries like `PIL` or `OpenCV`.
+
+**Properties**:
+- **Balanced Dataset**: Ensure the dataset is balanced across the four clothing categories by analyzing the label distribution using `pandas`.
+- **Integrity Check**: Verify that there are no missing or corrupted files by attempting to open each image file.
+
+**Why**: Ensuring correct data types, shapes, and properties is crucial for accurate model training and prevents errors during preprocessing and augmentation.
+
+#### 3. Preprocessing the Dataset
+
+**Normalization**:
+- **Scale Pixel Values**: Normalize pixel values to the range [0, 1] using libraries like `PIL` or `torchvision.transforms`.
+
+**Resizing**:
+- **Consistent Size**: Resize all images to a consistent size (e.g., 224x224 pixels) suitable for model input using `PIL` or `torchvision.transforms`.
+
+**Splitting**:
+- **Train-Validation Split**: Split the training data into training and validation sets (e.g., 80% training, 20% validation) using `sklearn.model_selection.train_test_split`.
+
+**Why**: Normalization ensures that the pixel values are on a common scale, which helps in faster convergence during training. Resizing ensures that all images have the same dimensions, which is a requirement for most deep learning models. Splitting the data helps in monitoring the model's performance and prevents overfitting.
+
+#### 4. Efficient Data Augmentation
+
+**Techniques**:
+- **Random Horizontal Flip**: Randomly flip images horizontally to increase diversity.
+- **Normalization**: Normalize images to have zero mean and unit variance.
+- **Random Cropping**: Randomly crop images to introduce variability.
+- **Random Erasing**: Randomly erase parts of images to make the model robust to occlusions.
+- **Rotating**: Rotate images randomly to make the model invariant to orientation.
+- **Shifting**: Shift images randomly to simulate different viewpoints.
+- **Zooming**: Zoom in and out of images to introduce scale variability.
+
+**Pipelines**:
+- **Pipeline 1**: Apply random horizontal flip and normalization.
+- **Pipeline 2**: Apply random horizontal flip, normalization, random cropping, and random erasing.
+
+**Why**: Data augmentation increases the diversity and robustness of the training data, which helps in improving the generalization of the model.
+
+#### 5. Extracting and Understanding Underlying Characteristics
+
+**Class Distribution**:
+- **Analyze Distribution**: Use `pandas` to analyze the distribution of classes to ensure a balanced dataset.
+
+**Image Quality**:
+- **Check Variations**: Assess variations in image quality and resolution using `PIL` or `OpenCV`.
+
+**Data Insights**:
+- **Identify Patterns**: Use exploratory data analysis (EDA) techniques to identify any patterns or anomalies in the data that could affect model performance.
+
+**Performance Metrics**:
+- **Evaluate Model**: Use metrics such as accuracy and confusion matrix to evaluate the model's performance and understand misclassification patterns. This can be done using `sklearn.metrics`.
+
+**Why**: Understanding the underlying characteristics of the data helps in identifying potential issues that could affect model performance. Analyzing class distribution ensures that the dataset is balanced, which is crucial for training a fair and unbiased model.
+
+### Expected Outcomes and Results
+
+**Quantitative**:
+- **Balanced Dataset**: A dataset with an equal number of images for each clothing category.
+- **Consistent Image Size**: All images resized to 224x224 pixels.
+- **Normalized Pixel Values**: Pixel values scaled to the range [0, 1].
+- **Augmented Data**: Increased dataset diversity through augmentation techniques.
+
+**Qualitative**:
+- **Data Integrity**: No missing or corrupted files.
+- **Improved Model Generalization**: Enhanced model robustness due to diverse and augmented training data.
+- **Insightful Analysis**: Clear understanding of class distribution, image quality, and potential data patterns or anomalies.
+
+By following these detailed steps, another data scientist should be able to reproduce the results and build a robust image classification model that meets the specified accuracy requirements and provides insightful performance analysis.
+\end{lstlisting}
+\tcbline
+
+\textbf{Model Agent}
+\begin{lstlisting}
+### Detailed Steps for Modeling and Optimization
+
+#### 1. Retrieving High-Performance Models
+
+**Initial Models:**
+- **Simple CNN**: Start with a basic Convolutional Neural Network (CNN) architecture. This model will serve as a baseline to understand the dataset and the task.
+
+**Advanced Models:**
+- **ResNet18**: A well-known deep learning model that has shown excellent performance in image classification tasks. It uses residual connections to ease the training of deeper networks.
+- **EfficientNet**: Known for its efficiency in terms of parameter count and FLOPs while maintaining high accuracy. EfficientNet-B0 can be a good starting point.
+- **Vision Transformers (ViTs)**: These models have gained popularity for their performance in image classification tasks. A small variant like ViT-Small can be considered.
+
+**Hybrid Models:**
+- **CNN + ViT**: Combining the feature extraction capabilities of CNNs with the global context understanding of ViTs. This hybrid approach can potentially leverage the strengths of both architectures.
+
+#### 2. Optimizing Hyperparameters
+
+**Optimizers:**
+- **SGD**: Stochastic Gradient Descent with a learning rate of 0.015.
+- **Adam**: Adaptive Moment Estimation with a learning rate of 0.001.
+
+**Hyperparameter Tuning:**
+- **Learning Rate**: Experiment with learning rates (0.001, 0.005, 0.01, 0.015) to find the optimal rate for convergence.
+- **Batch Size**: Test batch sizes (16, 32, 64) to balance between memory usage and training speed.
+- **Data Augmentation Techniques**: Apply different augmentation techniques and observe their impact on validation accuracy.
+- **Number of Epochs**: Train for up to 150 epochs with early stopping based on validation loss to prevent overfitting.
+- **Weight Decay**: Regularization parameter for SGD, set to 0.0005.
+
+**Optimal Values:**
+- **Learning Rate**: 0.001 for Adam, 0.015 for SGD.
+- **Batch Size**: 32.
+- **Weight Decay**: 0.0005.
+- **Number of Epochs**: Up to 150 with early stopping.
+
+#### 3. Extracting and Understanding Characteristics
+
+**Computation Complexity:**
+- **Number of Parameters**: Calculate the total number of trainable parameters in each model.
+- **FLOPs (Floating Point Operations per Second)**: Measure the computational complexity of each model.
+
+**Memory Usage:**
+- **Model Size**: Determine the size of the model in memory (MB).
+- **Training Memory Usage**: Monitor GPU memory usage during training.
+
+**Inference Latency:**
+- **Inference Speed**: Measure the time taken for a single forward pass (in milliseconds).
+
+**Why Each Step is Essential:**
+- **Model Selection**: Choosing a variety of models ensures that we explore different architectures and their strengths.
+- **Hyperparameter Tuning**: Fine-tuning hyperparameters is crucial for achieving optimal performance and ensuring the model generalizes well.
+- **Characteristic Analysis**: Understanding the computational and memory requirements helps in selecting models that are not only accurate but also efficient and deployable.
+
+### Candidate Models and Expected Performance
+
+**1. ResNet18**
+- **Accuracy**: Expected to achieve around 88% on the test set.
+- **Number of Parameters**: Approximately 11.7 million.
+- **FLOPs**: Around 1.8 billion.
+- **Model Size**: Approximately 44 MB.
+- **Training Time**: Approximately 2 hours on a single GPU.
+- **Inference Speed**: Around 10 milliseconds per image.
+
+**2. EfficientNet-B0**
+- **Accuracy**: Expected to achieve around 87% on the test set.
+- **Number of Parameters**: Approximately 5.3 million.
+- **FLOPs**: Around 390 million.
+- **Model Size**: Approximately 20 MB.
+- **Training Time**: Approximately 3 hours on a single GPU.
+- **Inference Speed**: Around 8 milliseconds per image.
+
+**3. Vision Transformer (ViT-Small)**
+- **Accuracy**: Expected to achieve around 86% on the test set.
+- **Number of Parameters**: Approximately 22 million.
+- **FLOPs**: Around 4.6 billion.
+- **Model Size**: Approximately 85 MB.
+- **Training Time**: Approximately 4 hours on a single GPU.
+- **Inference Speed**: Around 15 milliseconds per image.
+
+By following these detailed steps and focusing on the modeling and optimization parts, you will be able to identify and select the top-3 high-performance models for the given image classification task.
+\end{lstlisting}
+\end{promptBox}
+
+
+\section{Showcase of Generated Pipelines} \label{section:showcases}
+
+\begin{promptBox}{Generated Pipeline under Constraint-Free Setting by \algname{}}
+\textbf{User Prompt:} Please provide a classification model that categorizes images into one of four clothing categories. The image path, along with its label information, can be found in the files train\_labels.csv and test\_labels.csv.
+
+\tcbline
+\textbf{Output Pipeline:}
+\begin{lstlisting}
+import os
+import random
+import time
+import pandas as pd
+from PIL import Image
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
+from torchvision import datasets, transforms, models
+from torch.utils.data import DataLoader, Dataset
+import torch
+import torch.nn as nn
+import torch.optim as optim
+import numpy as np
+import gradio as gr
+
+# Define constants
+SEED = 42
+DATASET_PATH = "_experiments/datasets/shopee"
+TRAIN_LABELS_CSV = os.path.join(DATASET_PATH, "train_labels.csv")
+TEST_LABELS_CSV = os.path.join(DATASET_PATH, "test_labels.csv")
+TRAIN_DIR = os.path.join(DATASET_PATH)
+TEST_DIR = os.path.join(DATASET_PATH)
+MODEL_SAVE_PATH = "./agent_workspace/trained_models/resnet50_finetuned.pth"
+
+# Set seeds for reproducibility
+random.seed(SEED)
+torch.manual_seed(SEED)
+np.random.seed(SEED)
+
+# Define device for model operations
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+# Custom dataset class
+class ShopeeDataset(Dataset):
+    def __init__(self, csv_file, root_dir, transform=None):
+        self.labels_df = pd.read_csv(csv_file)
+        self.root_dir = root_dir
+        self.transform = transform
+
+    def __len__(self):
+        return len(self.labels_df)
+
+    def __getitem__(self, idx):
+        img_name = os.path.join(self.root_dir, self.labels_df.iloc[idx, 0])
+        image = Image.open(img_name).convert("RGB")
+        label = self.labels_df.iloc[idx, 1]
+
+        if self.transform:
+            image = self.transform(image)
+
+        return image, label
+
+# Data preprocessing and feature engineering
+def preprocess_data():
+    transform = transforms.Compose([
+        transforms.Resize((28, 28)),
+        transforms.ToTensor(),
+        transforms.Normalize((0.5,), (0.5,))
+    ])
+
+    train_dataset = ShopeeDataset(csv_file=TRAIN_LABELS_CSV, root_dir=TRAIN_DIR, transform=transform)
+    test_dataset = ShopeeDataset(csv_file=TEST_LABELS_CSV, root_dir=TEST_DIR, transform=transform)
+
+    train_size = int(0.7 * len(train_dataset))
+    valid_size = int(0.2 * len(train_dataset))
+    test_size = len(train_dataset) - train_size - valid_size
+
+    train_dataset, valid_dataset, test_dataset = torch.utils.data.random_split(train_dataset, [train_size, valid_size, test_size])
+
+    train_loader = DataLoader(train_dataset, batch_size=32, shuffle=True)
+    valid_loader = DataLoader(valid_dataset, batch_size=32, shuffle=False)
+    test_loader = DataLoader(test_dataset, batch_size=32, shuffle=False)
+
+    return train_loader, valid_loader, test_loader
+
+# Model training
+def train_model(model, train_loader, valid_loader):
+    criterion = nn.CrossEntropyLoss()
+    optimizer = optim.Adam(model.parameters(), lr=0.00001)
+
+    model.to(device)
+    best_accuracy = 0.0
+
+    for epoch in range(100):
+        model.train()
+        running_loss = 0.0
+        for inputs, labels in train_loader:
+            inputs, labels = inputs.to(device), labels.to(device)
+
+            optimizer.zero_grad()
+            outputs = model(inputs)
+            loss = criterion(outputs, labels)
+            loss.backward()
+            optimizer.step()
+
+            running_loss += loss.item() * inputs.size(0)
+
+        epoch_loss = running_loss / len(train_loader.dataset)
+
+        model.eval()
+        correct = 0
+        total = 0
+        with torch.no_grad():
+            for inputs, labels in valid_loader:
+                inputs, labels = inputs.to(device), labels.to(device)
+                outputs = model(inputs)
+                _, predicted = torch.max(outputs, 1)
+                total += labels.size(0)
+                correct += (predicted == labels).sum().item()
+
+        accuracy = correct / total
+        if accuracy > best_accuracy:
+            best_accuracy = accuracy
+            torch.save(model.state_dict(), MODEL_SAVE_PATH)
+
+        print(f"Epoch {epoch+1}/{100}, Loss: {epoch_loss:.4f}, Validation Accuracy: {accuracy:.4f}")
+
+    model.load_state_dict(torch.load(MODEL_SAVE_PATH))
+    return model
+
+# Model evaluation
+def evaluate_model(model, test_loader):
+    model.eval()
+    y_true = []
+    y_pred = []
+
+    with torch.no_grad():
+        for inputs, labels in test_loader:
+            inputs, labels = inputs.to(device), labels.to(device)
+            outputs = model(inputs)
+            _, predicted = torch.max(outputs, 1)
+            y_true.extend(labels.cpu().numpy())
+            y_pred.extend(predicted.cpu().numpy())
+
+    performance_scores = {
+        'Accuracy': accuracy_score(y_true, y_pred),
+        'Precision': precision_score(y_true, y_pred, average='weighted'),
+        'Recall': recall_score(y_true, y_pred, average='weighted'),
+        'F1': f1_score(y_true, y_pred, average='weighted')
+    }
+
+    model_size = os.path.getsize(MODEL_SAVE_PATH) / (1024 * 1024)  # in MB
+    start_time = time.time()
+    for _ in range(100):
+        _ = model(inputs)
+    inference_time = (time.time() - start_time) / 100  # average inference time
+
+    complexity_scores = {
+        'Model Size (MB)': model_size,
+        'Inference Time (ms)': inference_time * 1000
+    }
+
+    return performance_scores, complexity_scores
+
+# Prepare model for deployment
+def prepare_model_for_deployment(model):
+    model.eval()
+    scripted_model = torch.jit.script(model)
+    scripted_model.save(MODEL_SAVE_PATH.replace(".pth", "_scripted.pt"))
+    return scripted_model
+
+# Deploy model using Gradio
+def deploy_model(model):
+    def predict(image):
+        image = transforms.Compose([
+            transforms.Resize((28, 28)),
+            transforms.ToTensor(),
+            transforms.Normalize((0.5,), (0.5,))
+        ])(image).unsqueeze(0).to(device)
+
+        with torch.no_grad():
+            outputs = model(image)
+            _, predicted = torch.max(outputs, 1)
+        
+        return predicted.item()
+
+    interface = gr.Interface(fn=predict, inputs=gr.Image(type="pil"), outputs="label")
+    url_endpoint = interface.launch(share=True)
+    return url_endpoint
+
+# The main function to orchestrate the data loading, data preprocessing, feature engineering, model training, model preparation, model deployment, and model evaluation
+def main():
+    # Step 1: Retrieve or load dataset
+    train_loader, valid_loader, test_loader = preprocess_data()
+
+    # Step 2: Define model
+    model = models.resnet50(pretrained=True)
+    num_ftrs = model.fc.in_features
+    model.fc = nn.Linear(num_ftrs, 4)  # Assuming 4 classes
+
+    # Step 3: Train model
+    model = train_model(model, train_loader, valid_loader)
+
+    # Step 4: Evaluate model
+    model_performance, model_complexity = evaluate_model(model, test_loader)
+
+    # Step 5: Prepare model for deployment
+    deployable_model = prepare_model_for_deployment(model)
+
+    # Step 6: Deploy model
+    url_endpoint = deploy_model(deployable_model)
+
+    return train_loader, valid_loader, test_loader, model, deployable_model, url_endpoint, model_performance, model_complexity
+
+if __name__ == "__main__":
+    train_loader, valid_loader, test_loader, model, deployable_model, url_endpoint, model_performance, model_complexity = main()
+    print("Model Performance on Test Set:", model_performance)
+    print("Model Complexity:", model_complexity)
+    print("Deployment URL:", url_endpoint)
+\end{lstlisting}
+\end{promptBox}
+
+\begin{promptBox}{Generated Pipeline for Constraint-Aware Setting by \algname{}}
+\textbf{User Prompt:} Please provide a classification model that categorizes images into one of four clothing categories. The image path, along with its label information, can be found in the files train\_labels.csv and test\_labels.csv. The model should achieve at least 85\% accuracy on the test set and be implemented using PyTorch. Additionally, please include data augmentation techniques and a confusion matrix in the evaluation.
+\tcbline
+\textbf{Output Pipeline:}
+\begin{lstlisting}
+import os
+import random
+import time
+import pandas as pd
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.optim as optim
+from torchvision import datasets, transforms, models
+from torch.utils.data import DataLoader, Dataset
+from PIL import Image
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
+import seaborn as sns
+import matplotlib.pyplot as plt
+import gradio as gr
+
+# Set random seeds for reproducibility
+SEED = 42
+random.seed(SEED)
+torch.manual_seed(SEED)
+np.random.seed(SEED)
+
+# Define device for model operations
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+DATASET_PATH = "_experiments/datasets/shopee"  # path for saving and loading dataset(s)
+
+# Custom Dataset class
+class ShopeeDataset(Dataset):
+    def __init__(self, dataframe, transform=None):
+        self.dataframe = dataframe
+        self.transform = transform
+
+    def __len__(self):
+        return len(self.dataframe)
+
+    def __getitem__(self, idx):
+        img_path = self.dataframe.iloc[idx]['image']
+        label = self.dataframe.iloc[idx]['label']
+        image = Image.open(img_path).convert('RGB')
+        if self.transform:
+            image = self.transform(image)
+        return image, label
+
+# Data preprocessing and feature engineering
+def preprocess_data():
+    train_labels = pd.read_csv(os.path.join(DATASET_PATH, 'train_labels.csv'))
+    test_labels = pd.read_csv(os.path.join(DATASET_PATH, 'test_labels.csv'))
+
+    train_labels['image'] = train_labels['image'].apply(lambda x: os.path.join(DATASET_PATH, x))
+    test_labels['image'] = test_labels['image'].apply(lambda x: os.path.join(DATASET_PATH, x))
+
+    # Split the data
+    train_data, val_data = train_test_split(train_labels, test_size=0.2, stratify=train_labels['label'])
+    val_data, test_data = train_test_split(val_data, test_size=0.5, stratify=val_data['label'])
+
+    # Define transformations
+    train_transforms = transforms.Compose([
+        transforms.RandomResizedCrop(224),
+        transforms.RandomHorizontalFlip(),
+        transforms.RandomRotation(10),
+        transforms.ToTensor(),
+        transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+    ])
+
+    val_test_transforms = transforms.Compose([
+        transforms.Resize(256),
+        transforms.CenterCrop(224),
+        transforms.ToTensor(),
+        transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+    ])
+
+    # Load datasets
+    train_dataset = ShopeeDataset(train_data, transform=train_transforms)
+    val_dataset = ShopeeDataset(val_data, transform=val_test_transforms)
+    test_dataset = ShopeeDataset(test_data, transform=val_test_transforms)
+
+    train_loader = DataLoader(train_dataset, batch_size=32, shuffle=True)
+    val_loader = DataLoader(val_dataset, batch_size=32, shuffle=False)
+    test_loader = DataLoader(test_dataset, batch_size=32, shuffle=False)
+
+    return train_loader, val_loader, test_loader
+
+def train_model(model, train_loader, val_loader):
+    criterion = nn.CrossEntropyLoss()
+    optimizer = optim.Adam(model.parameters(), lr=0.0005, weight_decay=0.0001)
+
+    num_epochs = 100
+    best_val_loss = float('inf')
+    early_stop_count = 0
+    early_stop_patience = 10
+
+    for epoch in range(num_epochs):
+        model.train()
+        running_loss = 0.0
+        for inputs, labels in train_loader:
+            inputs, labels = inputs.to(device), labels.to(device)
+            optimizer.zero_grad()
+            outputs = model(inputs)
+            loss = criterion(outputs, labels)
+            loss.backward()
+            optimizer.step()
+            running_loss += loss.item() * inputs.size(0)
+
+        epoch_loss = running_loss / len(train_loader.dataset)
+
+        # Validation
+        model.eval()
+        val_loss = 0.0
+        with torch.no_grad():
+            for inputs, labels in val_loader:
+                inputs, labels = inputs.to(device), labels.to(device)
+                outputs = model(inputs)
+                loss = criterion(outputs, labels)
+                val_loss += loss.item() * inputs.size(0)
+
+        val_loss = val_loss / len(val_loader.dataset)
+
+        print(f'Epoch {epoch+1}/{num_epochs}, Train Loss: {epoch_loss:.4f}, Val Loss: {val_loss:.4f}')
+
+        # Early stopping
+        if val_loss < best_val_loss:
+            best_val_loss = val_loss
+            torch.save(model.state_dict(), './agent_workspace/trained_models/best_model.pth')
+            early_stop_count = 0
+        else:
+            early_stop_count += 1
+            if early_stop_count >= early_stop_patience:
+                print("Early stopping")
+                break
+
+    return model
+
+def evaluate_model(model, test_loader):
+    model.load_state_dict(torch.load('./agent_workspace/trained_models/best_model.pth'))
+    model.eval()
+
+    all_preds = []
+    all_labels = []
+    with torch.no_grad():
+        for inputs, labels in test_loader:
+            inputs, labels = inputs.to(device), labels.to(device)
+            outputs = model(inputs)
+            _, preds = torch.max(outputs, 1)
+            all_preds.extend(preds.cpu().numpy())
+            all_labels.extend(labels.cpu().numpy())
+
+    accuracy = accuracy_score(all_labels, all_preds)
+    f1 = f1_score(all_labels, all_preds, average='weighted')
+
+    performance_scores = {
+        'ACC': accuracy,
+        'F1': f1
+    }
+
+    # Measure model complexity
+    start_time = time.time()
+    with torch.no_grad():
+        for inputs, _ in test_loader:
+            inputs = inputs.to(device)
+            _ = model(inputs)
+    inference_time = (time.time() - start_time) / len(test_loader.dataset)
+
+    model_size = os.path.getsize('./agent_workspace/trained_models/best_model.pth') / 1e6  # in MB
+
+    complexity_scores = {
+        'Inference Time': inference_time,
+        'Model Size (MB)': model_size
+    }
+
+    # Generate confusion matrix
+    conf_matrix = confusion_matrix(all_labels, all_preds)
+    plt.figure(figsize=(10, 7))
+    sns.heatmap(conf_matrix, annot=True, fmt='d', cmap='Blues')
+    plt.xlabel('Predicted')
+    plt.ylabel('True')
+    plt.title('Confusion Matrix')
+    plt.show()
+
+    return performance_scores, complexity_scores
+
+def prepare_model_for_deployment(model):
+    # Assuming the model is already saved in the best_model.pth file
+    model.load_state_dict(torch.load('./agent_workspace/trained_models/best_model.pth'))
+    model.eval()
+    return model
+
+def deploy_model(model):
+    def predict(image):
+        transform = transforms.Compose([
+            transforms.Resize(256),
+            transforms.CenterCrop(224),
+            transforms.ToTensor(),
+            transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+        ])
+        image = transform(image).unsqueeze(0).to(device)
+        with torch.no_grad():
+            output = model(image)
+            _, pred = torch.max(output, 1)
+        return pred.item()
+
+    interface = gr.Interface(fn=predict, inputs=gr.Image(type="pil"), outputs="label")
+    url_endpoint = interface.launch(share=True)
+    return url_endpoint
+
+# The main function to orchestrate the data loading, data preprocessing, feature engineering, model training, model preparation, model deployment, and model evaluation
+def main():
+    """
+    Main function to execute the image classification pipeline.
+    """
+
+    # Step 1. Retrieve or load a dataset from hub (if available) or user's local storage (if given)
+    train_loader, val_loader, test_loader = preprocess_data()
+
+    # Step 2. Define required model
+    model = models.resnet18(weights=models.ResNet18_Weights.IMAGENET1K_V1)
+    num_ftrs = model.fc.in_features
+    model.fc = nn.Linear(num_ftrs, 4)
+    model = model.to(device)
+
+    # Step 3. Train the retrieved/loaded model
+    model = train_model(model, train_loader, val_loader)
+
+    # Step 4. Evaluate the trained model
+    model_performance, model_complexity = evaluate_model(model, test_loader)
+
+    # Step 5. Prepare the model for deployment
+    deployable_model = prepare_model_for_deployment(model)
+
+    # Step 6. Deploy the model
+    url_endpoint = deploy_model(deployable_model)
+
+    return (
+        train_loader,
+        val_loader,
+        test_loader,
+        model,
+        deployable_model,
+        url_endpoint,
+        model_performance,
+        model_complexity,
+    )
+
+if __name__ == "__main__":
+    train_loader, val_loader, test_loader, model, deployable_model, url_endpoint, model_performance, model_complexity = main()
+    print("Model Performance on Test Set:", model_performance)
+    print("Model Complexity:", model_complexity)
+    print("Gradio URL Endpoint:", url_endpoint)
+\end{lstlisting}
+\end{promptBox}
+
+
+
+\section{Detailed Experimental Results} \label{section:more_results}
+This section presents the detailed experimental results. Tables \ref{table:results_sr}, \ref{table:results_nps}, and \ref{table:main_results} show the average scores with standard deviations, computed from five independent runs. Tables \ref{table:ablation_study} and \ref{table:result_multiplan} report the results of the ablation and hyperparameter studies, respectively. \autoref{table:cost} reports the average time and money used to generate the final code in a single run. Finally, \autoref{table:with_sela} and \autoref{table:with_agentk} present the search time and performance comparisons between the recent SELA\,\citep{SELA_2024}, Agent K\,\citep{AgentK_2024}, and our \algname{}, respectively.
+
+
+
+\input{tables/main_results}
+\input{tables/ablation_results}
+\input{tables/plan_numbers}
+\input{tables/cost}
+
+
+
+\begin{table}[t]
+\caption{Comparison of search time and normalized performance score between MCTS-based SELA and our \algname{}.}
+\label{table:with_sela}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|cc|cc@{}}
+\toprule
+\multirow{2}{*}{\textbf{Dataset}} & \multicolumn{2}{c}{\textbf{Search Time (seconds) $\downarrow$}} & \multicolumn{2}{|c}{\textbf{Normalized Performance Score $\uparrow$}} \\ \cmidrule(l){2-5} 
+                                  & \textbf{SELA (MCTS)}  & \textbf{\algname{} (Ours)} & \textbf{SELA (MCTS)}     & \textbf{\algname{} (Ours)}     \\ 
+                                  \midrule \midrule
+\multicolumn{5}{l}{\textit{Binary Classification}}           \\ \midrule
+smoker-status             & 2736.78 & 206.48 & 0.785 & 0.762 \\ 
+click-prediction-small    & 2227.85 & 256.24 & 0.238 & 0.352 \\ \midrule
+\multicolumn{5}{l}{\textit{Multi-Class Classification}}      \\ \midrule
+mfeat-factors             & 1304.40 & 219.45 & 0.957 & 0.940 \\
+wine-quality-white        & 2372.77 & 206.41 & 0.650 & 0.652 \\ \midrule
+\multicolumn{5}{l}{\textit{Regression}}                      \\ \midrule
+colleges                  & 674.29  & 232.03 & 0.876 & 0.878 \\
+house-prices              & 2906.95 & 378.85 & 0.090 & 0.090 \\ \midrule
+\textit{\textbf{Average}} & 2037.18 & \textbf{249.91} & 0.599 & \textbf{0.612} \\ \bottomrule
+\end{tabular}%
+}
+\end{table}
+
+
+
+
+
+\begin{table}[t]
+\caption{Comparison of leaderboard quantile and task-specific performance between Agent K and our \algname{}. (↓ indicates lower task-specific performance is better)}
+\label{table:with_agentk}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|cc|cc@{}}
+\toprule
+\multirow{2}{*}{\textbf{Competition ID}} & \multicolumn{2}{c}{\textbf{Learderboard Quantile}} & \multicolumn{2}{|c}{\textbf{Task-Specific Performance}} \\ \cmidrule(l){2-5} 
+ & \textbf{\begin{tabular}[c]{@{}c@{}}Agent K\\ (From Figure 8)\end{tabular}} & \textbf{\algname{}} & \textbf{\begin{tabular}[c]{@{}c@{}}Agent K \\ (Derive from Rank)\end{tabular}} & \textbf{\algname{}} \\ \midrule \midrule
+\multicolumn{5}{l}{\textit{No Medal}} \\ \midrule
+restaurant-revenue-prediction (↓) & 8$\sim$9 & 57 & 2279272.777$\sim$2280826.272 & 1859766.392 \\
+playground-series-s3e14 (↓) & 88$\sim$89 & 91 & 331.167$\sim$331.173 & 330.141 \\ \midrule
+\multicolumn{5}{l}{\textit{Bronze}} \\ \midrule
+nlp1000-ml-challenge & 75$\sim$76 & 29 & 0.993$\sim$0.994 & 0.720 \\
+dogs-vs-cats-redux-kernels-edition (↓) & 93$\sim$94 & 82 & 0.054$\sim$0.055 & 0.079 \\ \midrule
+\multicolumn{5}{l}{\textit{Silver}} \\ \midrule
+nlpsci & 89$\sim$90 & 89 & 0.809$\sim$0.810 & 0.808 \\
+home-data-for-ml-course (↓) & 98$\sim$99 & 91 & 13187.602$\sim$13193.958 & 14869.145 \\ \midrule
+\multicolumn{5}{l}{\textit{Gold}} \\ \midrule
+world-championship-2023-embryo-classification & 90$\sim$91 & 100 & 0.571$\sim$0.571 & 0.609 \\
+sign-language-image-classification & 99$\sim$100 & 88 & 0.977$\sim$0.978 & 0.971 \\ \bottomrule
+\end{tabular}%
+}
+\end{table}

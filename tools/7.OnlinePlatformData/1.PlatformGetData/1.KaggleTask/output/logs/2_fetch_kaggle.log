@@ -1,0 +1,504 @@
+2026-07-17 19:10:52 [INFO] ============================================================
+2026-07-17 19:10:52 [INFO] 2_fetch_kaggle.py 启动 — 日志覆盖模式
+2026-07-17 19:10:52 [INFO] ============================================================
+2026-07-17 19:10:52 [INFO] [1/3] 拉取表格竞赛列表 (全量爬取)...
+2026-07-17 19:10:53 [INFO]   ✗ 非表格: LLM Classification Finetuning — override: non-tabular rule matched
+2026-07-17 19:10:53 [INFO]   ✗ 非表格: Contradictory, My Dear Watson — override: non-tabular rule matched
+2026-07-17 19:10:53 [INFO]   ✓ 表格: Store Sales - Time Series Forecasting — override: tabular exception matched
+2026-07-17 19:10:53 [INFO]   ✗ 非表格: Petals to the Metal - Flower Classification on TPU — override: non-tabular rule matched
+2026-07-17 19:10:53 [INFO]   ? 待验证: Housing Prices Competition for Kaggle Learn Users — score=1.0 (ambiguous)
+2026-07-17 19:10:53 [INFO]   ✓ 表格: Spaceship Titanic — override: tabular exception matched
+2026-07-17 19:10:53 [INFO]   ✗ 非表格: Natural Language Processing with Disaster Tweets — override: non-tabular rule matched
+2026-07-17 19:10:53 [INFO]   ? 待验证: Connect X — score=0.0 (ambiguous)
+2026-07-17 19:10:53 [INFO]   ✓ 表格: House Prices - Advanced Regression Techniques — override: tabular exception matched
+2026-07-17 19:10:53 [INFO]   ✓ 表格: Titanic - Machine Learning from Disaster — override: tabular exception matched
+2026-07-17 19:10:53 [INFO]   ✗ 非表格: Digit Recognizer — override: non-tabular rule matched
+2026-07-17 19:10:53 [INFO]   ? 待验证: ARC Prize 2026 - Paper Track — score=0.0 (ambiguous)
+2026-07-17 19:10:53 [INFO]   ? 待验证: ARC Prize 2026 - ARC-AGI-2 — score=0.0 (ambiguous)
+2026-07-17 19:10:53 [INFO]   ? 待验证: ARC Prize 2026 - ARC-AGI-3 — score=0.0 (ambiguous)
+2026-07-17 19:10:53 [INFO]   ✗ 非表格: Biohub - Cell Tracking During Development — override: non-tabular rule matched
+2026-07-17 19:10:53 [INFO]   ✗ 非表格: The Pokémon Company - PTCG AI Battle Challenge Str — override: non-tabular rule matched
+2026-07-17 19:10:53 [INFO]   ? 待验证: AI Agent Security - Multi-Step Tool Attacks — score=0.0 (ambiguous)
+2026-07-17 19:10:53 [INFO]   ✗ 非表格: The Pokémon Company - PTCG AI Battle Challenge Sim — override: non-tabular rule matched
+2026-07-17 19:10:53 [INFO]   ? 待验证: Autonomous Agent Prediction (Beta) — score=0.5 (ambiguous)
+2026-07-17 19:10:53 [INFO]   ✓ 表格: ROGII - Wellbore Geology Prediction — score=3.0 (T+prediction(+1.0), T+geology(+1.0), M+tabular(+1.0))
+2026-07-17 19:10:53 [INFO]   group=general 已翻完 (page=1)
+2026-07-17 19:10:53 [WARNING]   group=featured page=1 失败: 400 Client Error: Bad Request for url: https://www.kaggle.com/api/v1/competitions/list?group=featured&page=1&pageSize=100&sortBy=latestDeadline
+2026-07-17 19:10:54 [WARNING]   group=featured page=2 失败: 400 Client Error: Bad Request for url: https://www.kaggle.com/api/v1/competitions/list?group=featured&page=2&pageSize=100&sortBy=latestDeadline
+2026-07-17 19:10:54 [WARNING]   group=featured page=3 失败: 400 Client Error: Bad Request for url: https://www.kaggle.com/api/v1/competitions/list?group=featured&page=3&pageSize=100&sortBy=latestDeadline
+2026-07-17 19:10:54 [INFO]   group=featured 连续3页为空，跳过
+2026-07-17 19:10:55 [WARNING]   group=research page=1 失败: 400 Client Error: Bad Request for url: https://www.kaggle.com/api/v1/competitions/list?group=research&page=1&pageSize=100&sortBy=latestDeadline
+2026-07-17 19:10:55 [WARNING]   group=research page=2 失败: 400 Client Error: Bad Request for url: https://www.kaggle.com/api/v1/competitions/list?group=research&page=2&pageSize=100&sortBy=latestDeadline
+2026-07-17 19:10:56 [WARNING]   group=research page=3 失败: 400 Client Error: Bad Request for url: https://www.kaggle.com/api/v1/competitions/list?group=research&page=3&pageSize=100&sortBy=latestDeadline
+2026-07-17 19:10:56 [INFO]   group=research 连续3页为空，跳过
+2026-07-17 19:10:56 [WARNING]   group=playground page=1 失败: 400 Client Error: Bad Request for url: https://www.kaggle.com/api/v1/competitions/list?group=playground&page=1&pageSize=100&sortBy=latestDeadline
+2026-07-17 19:10:57 [WARNING]   group=playground page=2 失败: 400 Client Error: Bad Request for url: https://www.kaggle.com/api/v1/competitions/list?group=playground&page=2&pageSize=100&sortBy=latestDeadline
+2026-07-17 19:10:57 [WARNING]   group=playground page=3 失败: 400 Client Error: Bad Request for url: https://www.kaggle.com/api/v1/competitions/list?group=playground&page=3&pageSize=100&sortBy=latestDeadline
+2026-07-17 19:10:57 [INFO]   group=playground 连续3页为空，跳过
+2026-07-17 19:10:57 [INFO] 分类统计: 表格=5, 非表格=8, 待验证=7
+2026-07-17 19:10:57 [INFO] 共发现 12 个表格竞赛
+2026-07-17 19:10:57 [INFO] [2/3] 处理竞赛 (12个新, 0个已有已跳过)
+2026-07-17 19:10:57 [INFO] [1/12] 处理: Store Sales - Time Series Forecasting (store-sales-time-series-forecasting)
+2026-07-17 19:10:57 [INFO] ============================================================
+2026-07-17 19:10:57 [INFO] 竞赛: Store Sales - Time Series Forecasting | 分类=tabular | override: tabular exception matched
+2026-07-17 19:10:57 [INFO]   队伍=1253, 指标=Root Mean Squared Logarithmic Error
+2026-07-17 19:10:58 [INFO] 排行榜Top-10:
+2026-07-17 19:10:58 [INFO]   #  1  zzadlksw                        score=0.37221
+2026-07-17 19:10:58 [INFO]   #  2  JYuuu                           score=0.37221
+2026-07-17 19:10:58 [INFO]   #  3  IvenWu                          score=0.37239
+2026-07-17 19:10:58 [INFO]   #  4  ga2n12                          score=0.37239
+2026-07-17 19:10:58 [INFO]   #  5  safggdsw3                       score=0.37240
+2026-07-17 19:10:58 [INFO]   #  6  asdw2134                        score=0.37240
+2026-07-17 19:10:58 [INFO]   #  7  asdad231231                     score=0.37240
+2026-07-17 19:10:58 [INFO]   #  8  asdaw23334                      score=0.37240
+2026-07-17 19:10:58 [INFO]   #  9  sassss1                         score=0.37240
+2026-07-17 19:10:58 [INFO]   # 10  asdfagxcbx                      score=0.37240
+2026-07-17 19:10:58 [INFO]   下载: holidays_events.csv (0.0 MB)
+2026-07-17 19:11:00 [INFO]   下载: oil.csv (0.0 MB)
+2026-07-17 19:11:02 [INFO]   下载: sample_submission.csv (0.3 MB)
+2026-07-17 19:11:05 [INFO]   下载: stores.csv (0.0 MB)
+2026-07-17 19:11:07 [INFO]   下载: test.csv (1.0 MB)
+2026-07-17 19:11:10 [INFO]   下载: train.csv (116.2 MB)
+2026-07-17 19:11:14 [INFO]   下载: transactions.csv (1.5 MB)
+2026-07-17 19:11:18 [INFO] 找到 50 个Notebook
+2026-07-17 19:11:18 [INFO] 下载: Exercise: Linear Regression With Time Series by Ryan Holbrook (votes=64867)
+2026-07-17 19:11:29 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:11:29 [INFO] 下载: Exercise: Trend by Ryan Holbrook (votes=37508)
+2026-07-17 19:11:33 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:11:34 [INFO] 下载: Exercise: Seasonality by Ryan Holbrook (votes=30764)
+2026-07-17 19:11:41 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:11:41 [INFO] 下载: Exercise: Time Series as Features by Ryan Holbrook (votes=25814)
+2026-07-17 19:11:49 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:11:49 [INFO] 下载: Exercise: Forecasting With Machine Learning by Ryan Holbrook (votes=22721)
+2026-07-17 19:11:54 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:11:54 [INFO] 下载: Exercise: Hybrid Models by Ryan Holbrook (votes=22704)
+2026-07-17 19:12:00 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:12:01 [INFO] 下载: Store Sales TS Forecasting - A Comprehensive Guide by Ekrem Bayar (votes=2921)
+2026-07-17 19:12:04 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:12:05 [INFO] 下载: 📝Store Sales Analysis⏳ Time Serie by Kashish Rastogi (votes=1056)
+2026-07-17 19:12:09 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:12:10 [INFO] 下载: Linear Regression With Time Series by Ryan Holbrook (votes=756)
+2026-07-17 19:12:14 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:12:15 [INFO] 下载: Darts Forecasting 🎯 Deep Learning & Global Models by Ferdinand Berr (votes=691)
+2026-07-17 19:12:23 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:12:24 [INFO] 下载: 🕒Time Series Course: A Practical Guide by Ivan Lydkin (votes=528)
+2026-07-17 19:12:33 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:12:34 [INFO] 下载: 📈Exploring Time Series plots: Beginners Guide📈 by Sanskar Hasija (votes=484)
+2026-07-17 19:12:37 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:12:37 [INFO] 下载: Store Sales  by InSaNe03 (votes=450)
+2026-07-17 19:12:42 [INFO]   ✓ 保留: ['LGBMRegressor'], 最多参数数=12
+2026-07-17 19:12:43 [INFO] 下载: Store Sales. Time Series Forecast & Visualization by Maryna Antonevych (votes=431)
+2026-07-17 19:12:47 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:12:48 [INFO] 下载: Ecuador Store Sales — Global Forecasting LightGBM by Chong Zhen Jie (votes=425)
+2026-07-17 19:12:53 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:12:54 [INFO] 下载: Seasonality by Ryan Holbrook (votes=388)
+2026-07-17 19:12:59 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:13:00 [INFO] 下载: Trend by Ryan Holbrook (votes=371)
+2026-07-17 19:13:05 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:13:05 [INFO] 下载: Hybrid Models by Ryan Holbrook (votes=364)
+2026-07-17 19:13:16 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:13:17 [INFO] 下载: First kaggle notebook. Following TS tutorial by Howoo Jang (votes=296)
+2026-07-17 19:13:27 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:13:28 [INFO] 下载: Time Series as Features by Ryan Holbrook (votes=296)
+2026-07-17 19:13:35 [INFO]   ✓ 保留: ['LinearRegression'], 最多参数数=4
+2026-07-17 19:13:36 [INFO] 结果: 2个保留, 18个过滤
+2026-07-17 19:13:37 [INFO] [2/12] 处理: Housing Prices Competition for Kaggle Learn Users (home-data-for-ml-course)
+2026-07-17 19:13:37 [INFO] ============================================================
+2026-07-17 19:13:37 [INFO] 竞赛: Housing Prices Competition for Kaggle Learn Users | 分类=unsure | score=1.0 (ambiguous)
+2026-07-17 19:13:37 [INFO]   队伍=4116, 指标=Mean Absolute Error
+2026-07-17 19:13:37 [INFO] 排行榜Top-10:
+2026-07-17 19:13:37 [INFO]   #  1  HongchenDai                     score=0.00000
+2026-07-17 19:13:37 [INFO]   #  2  SC62025101665CYJ                score=0.00000
+2026-07-17 19:13:37 [INFO]   #  3  Huang57                         score=0.00000
+2026-07-17 19:13:37 [INFO]   #  4  Navey                           score=0.00000
+2026-07-17 19:13:37 [INFO]   #  5  SC72025104175YY                 score=0.00000
+2026-07-17 19:13:37 [INFO]   #  6  SC1_2025100586_YYT              score=0.00000
+2026-07-17 19:13:37 [INFO]   #  7  Chidiogo-Amadi Uchenna Charles   score=0.00000
+2026-07-17 19:13:37 [INFO]   #  8  Jones Senn                      score=0.00000
+2026-07-17 19:13:37 [INFO]   #  9  SC8+2025104378+TSY              score=8808.01783
+2026-07-17 19:13:37 [INFO]   # 10  fbluuuu                         score=9187.50754
+2026-07-17 19:13:38 [INFO]   下载: sample_submission.csv (0.0 MB)
+2026-07-17 19:13:40 [INFO]   下载: test.csv (0.4 MB)
+2026-07-17 19:13:43 [INFO]   下载: train.csv (0.4 MB)
+2026-07-17 19:13:45 [INFO]   ★ Phase 1 验证: 下载到CSV，确认表格竞赛
+2026-07-17 19:13:46 [INFO] 找到 50 个Notebook
+2026-07-17 19:13:46 [INFO] 下载: Exercise: Your First Machine Learning Model by DanB (votes=533377)
+2026-07-17 19:13:50 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:13:51 [INFO] 下载: Exercise: Model Validation by DanB (votes=490780)
+2026-07-17 19:13:56 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:13:57 [INFO] 下载: Exercise: Underfitting and Overfitting by DanB (votes=435266)
+2026-07-17 19:14:04 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:14:04 [INFO] 下载: Exercise: Random Forests by DanB (votes=414149)
+2026-07-17 19:14:14 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:14:15 [INFO] 下载: Exercise: Machine Learning Competitions by DanB (votes=397624)
+2026-07-17 19:14:19 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:14:20 [INFO] 下载: Exercise: Introduction by Alexis Cook (votes=272991)
+2026-07-17 19:14:28 [INFO]   ✓ 保留: ['RandomForestRegressor', 'RandomForestRegressor', 'RandomForestRegressor', 'RandomForestRegressor', 'RandomForestRegressor'], 最多参数数=3
+2026-07-17 19:14:28 [INFO] 下载: Exercise: Missing Values by Alexis Cook (votes=221633)
+2026-07-17 19:14:33 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:14:33 [INFO] 下载: Exercise: Categorical Variables by Alexis Cook (votes=177028)
+2026-07-17 19:14:38 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:14:38 [INFO] 下载: Exercise: Pipelines by Alexis Cook (votes=153401)
+2026-07-17 19:14:43 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:14:44 [INFO] 下载: Exercise: Cross-Validation by Alexis Cook (votes=141326)
+2026-07-17 19:14:51 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:14:51 [INFO] 下载: Exercise: XGBoost by Alexis Cook (votes=138595)
+2026-07-17 19:14:54 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:14:55 [INFO] 下载: Exercise: Data Leakage by Alexis Cook (votes=130928)
+2026-07-17 19:14:57 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:14:58 [INFO] 下载: Exercise: Build Your First Machine Learning Model by DanB (votes=97463)
+2026-07-17 19:15:02 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:15:03 [INFO] 下载: How Models Work by DanB (votes=14751)
+2026-07-17 19:15:04 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:15:04 [INFO] 下载: Exercise: Basic Data Exploration by DanB (votes=12083)
+2026-07-17 19:15:07 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:15:07 [INFO] 下载: Your First Machine Learning Model by DanB (votes=11405)
+2026-07-17 19:15:11 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:15:11 [INFO] 下载: Basic Data Exploration by DanB (votes=7071)
+2026-07-17 19:15:14 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:15:14 [INFO] 下载: Model Validation by DanB (votes=7054)
+2026-07-17 19:15:19 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:15:20 [INFO] 下载: Underfitting and Overfitting by DanB (votes=5830)
+2026-07-17 19:15:25 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:15:25 [INFO] 下载: Exercise: Your First Machine Learning Model by Yogesh Tak (votes=4785)
+2026-07-17 19:15:30 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:15:30 [INFO] 结果: 1个保留, 19个过滤
+2026-07-17 19:15:31 [INFO] [3/12] 处理: Spaceship Titanic (spaceship-titanic)
+2026-07-17 19:15:31 [INFO] ============================================================
+2026-07-17 19:15:31 [INFO] 竞赛: Spaceship Titanic | 分类=tabular | override: tabular exception matched
+2026-07-17 19:15:31 [INFO]   队伍=1894, 指标=Categorization Accuracy
+2026-07-17 19:15:32 [INFO] 排行榜Top-10:
+2026-07-17 19:15:32 [INFO]   #  1  CADang                          score=0.96492
+2026-07-17 19:15:32 [INFO]   #  2  Andrei Calinescu                score=0.87865
+2026-07-17 19:15:32 [INFO]   #  3  MSU-BIT OR                      score=0.86579
+2026-07-17 19:15:32 [INFO]   #  4  kenzo06                         score=0.86509
+2026-07-17 19:15:32 [INFO]   #  5  wiishshus                       score=0.86485
+2026-07-17 19:15:32 [INFO]   #  6  syijajodjjej                    score=0.86392
+2026-07-17 19:15:32 [INFO]   #  7  edison002                       score=0.86345
+2026-07-17 19:15:32 [INFO]   #  8  edisonnnnnnn                    score=0.86298
+2026-07-17 19:15:32 [INFO]   #  9  ibra-kdbra                      score=0.85574
+2026-07-17 19:15:32 [INFO]   # 10  ACE-AgentTeam                   score=0.84498
+2026-07-17 19:15:32 [INFO]   下载: sample_submission.csv (0.1 MB)
+2026-07-17 19:15:33 [INFO]   竞赛 spaceship-titanic 需要先接受比赛规则才能下载 (403)
+2026-07-17 19:15:34 [INFO] 找到 50 个Notebook
+2026-07-17 19:15:34 [INFO] 下载: Spaceship Titanic with TFDF by Gusthema (votes=7832)
+2026-07-17 19:15:41 [INFO]   算法过滤: 1个→0个
+2026-07-17 19:15:41 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:15:41 [INFO] 下载: 🚀 Spaceship Titanic: A complete guide 🏆 by Samuel Cortinhas (votes=2033)
+2026-07-17 19:15:46 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:15:46 [INFO] 下载: 🚀Spaceship Titanic -📊EDA + 27 different models📈 by Sanskar Hasija (votes=1071)
+2026-07-17 19:15:51 [INFO]   ✓ 保留: ['LGBMClassifier'], 最多参数数=3
+2026-07-17 19:15:52 [INFO] 下载: 🛸 Space Titanic| EDA|Advanced Feature Engineering by Minato Namikaze (votes=697)
+2026-07-17 19:15:56 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:15:56 [INFO] 下载: Titanic Dataset by Chanchal Alam (votes=509)
+2026-07-17 19:16:05 [INFO]   ✓ 保留: ['LogisticRegression'], 最多参数数=4
+2026-07-17 19:16:05 [INFO] 下载: Space Titanic 🚀 機械学習 by Viktor Taran (votes=406)
+2026-07-17 19:16:23 [INFO]   ✓ 保留: ['XGBClassifier'], 最多参数数=9
+2026-07-17 19:16:24 [INFO] 下载: 🌌🚀Spaceship Titanic-Top 6%|For Beginners 🤓🚢 by Musa Khan (votes=398)
+2026-07-17 19:16:38 [INFO]   ✓ 保留: ['CatBoostClassifier', 'GradientBoostingClassifier'], 最多参数数=4
+2026-07-17 19:16:39 [INFO] 下载: fastai-lesson-6a-random-forests by dmitrykonovalov (votes=376)
+2026-07-17 19:16:57 [INFO]   ✓ 保留: ['DecisionTreeClassifier', 'DecisionTreeClassifier', 'DecisionTreeClassifier', 'RandomForestClassifier'], 最多参数数=3
+2026-07-17 19:16:58 [INFO] 下载: Spaceship Titanic Competition End To End Project by Kumod Sharma (votes=364)
+2026-07-17 19:17:01 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:17:02 [INFO] 下载: Best models Spaceship_Titanic by MLCV (votes=338)
+2026-07-17 19:17:07 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:17:08 [INFO] 下载: XGBoost | Wrangling with Hyperparameters | Guide by Azmine Toushik Wasi (votes=278)
+2026-07-17 19:17:20 [INFO]   ✓ 保留: ['XGBClassifier'], 最多参数数=13
+2026-07-17 19:17:20 [INFO] 下载: 🚀[Pycaret] Visualization + Optimization (0.81) by Geunho Yu (votes=234)
+2026-07-17 19:17:37 [INFO]   ✓ 保留: ['CatBoostClassifier'], 最多参数数=35
+2026-07-17 19:17:37 [INFO] 下载: Spaceship Titanic Using Random Forest and Xgboost by InSaNe03 (votes=213)
+2026-07-17 19:17:50 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:17:50 [INFO] 下载: 🚢titanic EDA📈 & Machine , Deep learning💡 by wngus_ (votes=206)
+2026-07-17 19:18:13 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:18:14 [INFO] 下载: 🌌 Spaceship Titanic - EDA & XGBoost- 80%+ by Mustanger (votes=182)
+2026-07-17 19:18:18 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:18:19 [INFO] 下载: 🚀🚀[TensorFlow]SpaceShip - NeuralDecisionForests by Tensor Girl (votes=180)
+2026-07-17 19:18:23 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:18:24 [INFO] 下载: 🚀 Spaceship Titanic: EDA + PyTorch Baseline + W&B by Ruchi Bhatia (votes=180)
+2026-07-17 19:18:28 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:18:29 [INFO] 下载: Gradient Descent from scratch by Daksh Bhatnagar (votes=175)
+2026-07-17 19:18:33 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:18:34 [INFO] 下载: 🌠 Spaceship Titanic NN Model + Feature Eng. by C4rl05/V (votes=167)
+2026-07-17 19:18:37 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:18:37 [INFO] 下载: LGBM 0.8066% Score Top 7% Solution by Fernando Dantas (votes=164)
+2026-07-17 19:19:02 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:19:03 [INFO] 结果: 7个保留, 13个过滤
+2026-07-17 19:19:04 [INFO] [4/12] 处理: Connect X (connectx)
+2026-07-17 19:19:04 [INFO] ============================================================
+2026-07-17 19:19:04 [INFO] 竞赛: Connect X | 分类=unsure | score=0.0 (ambiguous)
+2026-07-17 19:19:04 [INFO]   队伍=376, 指标=Connect X
+2026-07-17 19:19:05 [INFO] 排行榜Top-10:
+2026-07-17 19:19:05 [INFO]   #  1  Haruto                          score=1365.2
+2026-07-17 19:19:05 [INFO]   #  2  UET_INT3401E1_1                 score=1361.8
+2026-07-17 19:19:05 [INFO]   #  3  qq290637843                     score=1350.2
+2026-07-17 19:19:05 [INFO]   #  4  padang#2                        score=1339.2
+2026-07-17 19:19:05 [INFO]   #  5  Prema Ananda                    score=1334.8
+2026-07-17 19:19:05 [INFO]   #  6  Ishigami Byakuya                score=1333.0
+2026-07-17 19:19:05 [INFO]   #  7  UET_INT3401E1_20                score=1323.4
+2026-07-17 19:19:05 [INFO]   #  8  CyaeghaGo                       score=1321.8
+2026-07-17 19:19:05 [INFO]   #  9  kiendo                          score=1318.6
+2026-07-17 19:19:05 [INFO]   # 10  Judbutnotspud                   score=1313.5
+2026-07-17 19:19:05 [INFO]   竞赛 connectx 没有CSV文件
+2026-07-17 19:19:05 [INFO]   ★ Phase 1 验证: 无CSV数据，跳过Notebook提取
+2026-07-17 19:19:06 [INFO] [5/12] 处理: House Prices - Advanced Regression Techniques (house-prices-advanced-regression-techniques)
+2026-07-17 19:19:06 [INFO] ============================================================
+2026-07-17 19:19:06 [INFO] 竞赛: House Prices - Advanced Regression Techniques | 分类=tabular | override: tabular exception matched
+2026-07-17 19:19:06 [INFO]   队伍=4571, 指标=Root Mean Squared Logarithmic Error
+2026-07-17 19:19:07 [INFO] 排行榜Top-10:
+2026-07-17 19:19:07 [INFO]   #  1  Asir Abdullah Chowdhury         score=0.00000
+2026-07-17 19:19:07 [INFO]   #  2  Haily_queen                     score=0.00000
+2026-07-17 19:19:07 [INFO]   #  3  Haily_mary                      score=0.00000
+2026-07-17 19:19:07 [INFO]   #  4  Zhao Jiuzhen                    score=0.00000
+2026-07-17 19:19:07 [INFO]   #  5  SuperCJMing                     score=0.00000
+2026-07-17 19:19:07 [INFO]   #  6  yanxiaohyh66                    score=0.00000
+2026-07-17 19:19:07 [INFO]   #  7  guomingzhong1                   score=0.00000
+2026-07-17 19:19:07 [INFO]   #  8  Wolfe Tones                     score=0.00025
+2026-07-17 19:19:07 [INFO]   #  9  Tanvi Nagar                     score=0.00031
+2026-07-17 19:19:07 [INFO]   # 10  qwertysun                       score=0.00044
+2026-07-17 19:19:07 [INFO]   下载: sample_submission.csv (0.0 MB)
+2026-07-17 19:19:08 [INFO]   竞赛 house-prices-advanced-regression-techniques 需要先接受比赛规则才能下载 (403)
+2026-07-17 19:19:09 [INFO] 找到 50 个Notebook
+2026-07-17 19:19:09 [INFO] 下载: Comprehensive data exploration with Python by Pedro Marcelino, PhD (votes=33623)
+2026-07-17 19:19:11 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:19:12 [INFO] 下载: House Prices Prediction using TFDF by Gusthema (votes=15287)
+2026-07-17 19:19:18 [INFO]   算法过滤: 1个→0个
+2026-07-17 19:19:18 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:19:19 [INFO] 下载: Stacked Regressions : Top 4% on LeaderBoard by Serigne  (votes=14354)
+2026-07-17 19:19:40 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:19:40 [INFO] 下载: Exercise: Intro to AutoML by Alexis Cook (votes=13774)
+2026-07-17 19:19:44 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:19:45 [INFO] 下载: Handling Missing Values by DanB (votes=7896)
+2026-07-17 19:19:50 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:19:51 [INFO] 下载: Welcome to Data Science in R: Workbook by Rachael Tatman (votes=7823)
+2026-07-17 19:19:54 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:19:54 [INFO] 下载: Feature Engineering for House Prices by Ryan Holbrook (votes=6586)
+2026-07-17 19:20:02 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:20:02 [INFO] 下载: Regularized Linear Models by Alexandru Papiu (votes=5511)
+2026-07-17 19:20:15 [INFO]   ✓ 保留: ['LassoCV', 'XGBRegressor'], 最多参数数=3
+2026-07-17 19:20:15 [INFO] 下载: [py] T1-4. 왜도와 첨도 구하기 (로그스케일) Expected Questions by Kim Tae Heon (votes=4003)
+2026-07-17 19:20:18 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:20:19 [INFO] 下载: Submitting From A Kernel by DanB (votes=3870)
+2026-07-17 19:20:25 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:20:26 [INFO] 下载: Selecting and Filtering in Pandas by DanB (votes=3755)
+2026-07-17 19:20:28 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:20:29 [INFO] 下载: XGBoost by DanB (votes=3720)
+2026-07-17 19:20:33 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:20:33 [INFO] 下载: House prices: Lasso, XGBoost, and a detailed EDA by Erik Bruin (votes=3616)
+2026-07-17 19:20:48 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:20:49 [INFO] 下载: Using Categorical Data with One Hot Encoding by DanB (votes=3495)
+2026-07-17 19:20:53 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:20:54 [INFO] 下载: Knowledge Graph & NLP Tutorial-(BERT,spaCy,NLTK) by Pavan Sanagapati (votes=2893)
+2026-07-17 19:20:58 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:20:58 [INFO] 下载: A study on Regression applied to the Ames dataset by juliencs (votes=2689)
+2026-07-17 19:21:03 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:21:03 [INFO] 下载: #1 House Prices Solution [top 1%] by Nanashi (votes=2579)
+2026-07-17 19:21:26 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:21:26 [INFO] 下载: Finding Your Files in Kaggle Kernels by DanB (votes=2471)
+2026-07-17 19:21:28 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:21:29 [INFO] 下载: How I made top 0.3% on a Kaggle competition by Lavanya Shukla (votes=2455)
+2026-07-17 19:21:33 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:21:33 [INFO] 下载: Detailed exploratory data analysis with python by Tuatini GODARD (votes=2427)
+2026-07-17 19:21:36 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:21:37 [INFO] 结果: 1个保留, 19个过滤
+2026-07-17 19:21:38 [INFO] [6/12] 处理: Titanic - Machine Learning from Disaster (titanic)
+2026-07-17 19:21:38 [INFO] ============================================================
+2026-07-17 19:21:38 [INFO] 竞赛: Titanic - Machine Learning from Disaster | 分类=tabular | override: tabular exception matched
+2026-07-17 19:21:38 [INFO]   队伍=12291, 指标=Categorization Accuracy
+2026-07-17 19:21:39 [INFO] 排行榜Top-10:
+2026-07-17 19:21:39 [INFO]   #  1  n3onnhowever                    score=1.00000
+2026-07-17 19:21:39 [INFO]   #  2  SamuraiMate                     score=1.00000
+2026-07-17 19:21:39 [INFO]   #  3  Muhammad Firdaus #2             score=1.00000
+2026-07-17 19:21:39 [INFO]   #  4  Neeraja Kugathasan              score=1.00000
+2026-07-17 19:21:39 [INFO]   #  5  Naila Durovic                   score=1.00000
+2026-07-17 19:21:39 [INFO]   #  6  Dennis Greisinger               score=1.00000
+2026-07-17 19:21:39 [INFO]   #  7  Sas Pav                         score=1.00000
+2026-07-17 19:21:39 [INFO]   #  8  Veniamin_Nelin                  score=1.00000
+2026-07-17 19:21:39 [INFO]   #  9  nanshinan123                    score=1.00000
+2026-07-17 19:21:39 [INFO]   # 10  Ra'uf Fauzan Rambe              score=1.00000
+2026-07-17 19:21:39 [INFO]   下载: gender_submission.csv (0.0 MB)
+2026-07-17 19:21:41 [INFO]   下载: test.csv (0.0 MB)
+2026-07-17 19:21:42 [INFO]   下载: train.csv (0.1 MB)
+2026-07-17 19:21:45 [INFO] 找到 50 个Notebook
+2026-07-17 19:21:45 [INFO] 下载: Exercise: Arithmetic and Variables by Alexis Cook (votes=524323)
+2026-07-17 19:21:48 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:21:48 [INFO] 下载: Titanic Tutorial by Alexis Cook (votes=59923)
+2026-07-17 19:21:52 [INFO]   ✓ 保留: ['RandomForestClassifier'], 最多参数数=3
+2026-07-17 19:21:53 [INFO] 下载: Titanic Data Science Solutions by Manav Sehgal (votes=40016)
+2026-07-17 19:22:03 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:22:03 [INFO] 下载: Introduction to Ensembling/Stacking in Python by Anisotropic (votes=15475)
+2026-07-17 19:22:14 [INFO]   ✓ 保留: ['RandomForestClassifier', 'ExtraTreesClassifier', 'AdaBoostClassifier', 'GradientBoostingClassifier', 'SVC'], 最多参数数=7
+2026-07-17 19:22:14 [INFO] 下载: A Data Science Framework: To Achieve 99% Accuracy by LD Freeman (votes=13972)
+2026-07-17 19:22:18 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:22:18 [INFO] 下载: Exploring Survival on the Titanic by Meg Risdal (votes=11021)
+2026-07-17 19:22:25 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:22:26 [INFO] 下载: Titanic competition w/ TensorFlow Decision Forests by Gusthema (votes=8784)
+2026-07-17 19:22:48 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:22:49 [INFO] 下载: A Journey through Titanic by OMAR ELGABRY (votes=7522)
+2026-07-17 19:22:57 [INFO]   ✓ 保留: ['LogisticRegression', 'RandomForestClassifier'], 最多参数数=4
+2026-07-17 19:22:58 [INFO] 下载: An Interactive Data Science Tutorial by Helge Bjorland (votes=6378)
+2026-07-17 19:23:10 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:23:11 [INFO] 下载: EDA To Prediction(DieTanic) by Ashwini Swain (votes=6337)
+2026-07-17 19:23:32 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:23:33 [INFO] 下载: [py] T1-1. 이상치를 찾아라(IQR활용) Expected Questions by Kim Tae Heon (votes=6098)
+2026-07-17 19:23:35 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:23:36 [INFO] 下载: upura-kaggle-tutorial-01: first submission by u++ (votes=6010)
+2026-07-17 19:23:41 [INFO]   ✓ 保留: ['LogisticRegression'], 最多参数数=3
+2026-07-17 19:23:42 [INFO] 下载: Linear model and neural net from scratch by Jeremy Howard (votes=5861)
+2026-07-17 19:23:50 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:23:50 [INFO] 下载: Titanic Top 4% with ensemble modeling by Yassine Ghouzam (votes=5815)
+2026-07-17 19:24:08 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:24:09 [INFO] 下载: Titanic - Advanced Feature Engineering Tutorial by Gunes Evitan (votes=5514)
+2026-07-17 19:24:12 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:24:12 [INFO] 下载: Titanic Survival Predictions (Beginner) by Nadin Tamer (votes=5116)
+2026-07-17 19:24:29 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:24:29 [INFO] 下载: Titanic Project Example by Ken Jee (votes=4339)
+2026-07-17 19:24:53 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:24:54 [INFO] 下载: python-kaggle-start-book-ch02_01 by u++ (votes=4133)
+2026-07-17 19:24:58 [INFO]   ✓ 保留: ['LogisticRegression'], 最多参数数=3
+2026-07-17 19:24:59 [INFO] 下载: How random forests really work by Jeremy Howard (votes=3509)
+2026-07-17 19:25:17 [INFO]   ✗ 过滤: 参数太少
+2026-07-17 19:25:17 [INFO] 下载: Python for Data 1: Getting Started by Greg Hamel (votes=3429)
+2026-07-17 19:25:18 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:25:19 [INFO] 结果: 5个保留, 15个过滤
+2026-07-17 19:25:20 [INFO] [7/12] 处理: ARC Prize 2026 - Paper Track (arc-prize-2026-paper-track)
+2026-07-17 19:25:20 [INFO] ============================================================
+2026-07-17 19:25:20 [INFO] 竞赛: ARC Prize 2026 - Paper Track | 分类=unsure | score=0.0 (ambiguous)
+2026-07-17 19:25:20 [INFO]   队伍=103, 指标=
+2026-07-17 19:25:20 [INFO] 排行榜Top-0:
+2026-07-17 19:25:21 [INFO]   竞赛 arc-prize-2026-paper-track 没有CSV文件
+2026-07-17 19:25:21 [INFO]   ★ Phase 1 验证: 无CSV数据，跳过Notebook提取
+2026-07-17 19:25:22 [INFO] [8/12] 处理: ARC Prize 2026 - ARC-AGI-2 (arc-prize-2026-arc-agi-2)
+2026-07-17 19:25:22 [INFO] ============================================================
+2026-07-17 19:25:22 [INFO] 竞赛: ARC Prize 2026 - ARC-AGI-2 | 分类=unsure | score=0.0 (ambiguous)
+2026-07-17 19:25:22 [INFO]   队伍=1177, 指标=Abstraction and Reasoning Challenge
+2026-07-17 19:25:22 [INFO] 排行榜Top-10:
+2026-07-17 19:25:22 [INFO]   #  1  nvbanana                        score=57.22
+2026-07-17 19:25:22 [INFO]   #  2  rabbithole                      score=38.61
+2026-07-17 19:25:22 [INFO]   #  3  Junhua Yang                     score=36.39
+2026-07-17 19:25:22 [INFO]   #  4  Bong                            score=34.44
+2026-07-17 19:25:22 [INFO]   #  5  Team BlackBox                   score=33.89
+2026-07-17 19:25:22 [INFO]   #  6  Mithil A Vakde                  score=33.89
+2026-07-17 19:25:22 [INFO]   #  7  Sanjay Dutt                     score=33.47
+2026-07-17 19:25:22 [INFO]   #  8  hvp                             score=33.47
+2026-07-17 19:25:22 [INFO]   #  9  Joel Vetterlin                  score=33.19
+2026-07-17 19:25:22 [INFO]   # 10  Nazura Wirayuda Tama            score=33.19
+2026-07-17 19:25:23 [INFO]   竞赛 arc-prize-2026-arc-agi-2 没有CSV文件
+2026-07-17 19:25:23 [INFO]   ★ Phase 1 验证: 无CSV数据，跳过Notebook提取
+2026-07-17 19:25:24 [INFO] [9/12] 处理: ARC Prize 2026 - ARC-AGI-3 (arc-prize-2026-arc-agi-3)
+2026-07-17 19:25:24 [INFO] ============================================================
+2026-07-17 19:25:24 [INFO] 竞赛: ARC Prize 2026 - ARC-AGI-3 | 分类=unsure | score=0.0 (ambiguous)
+2026-07-17 19:25:24 [INFO]   队伍=1768, 指标=ARC-AGI-3 Metric
+2026-07-17 19:25:24 [INFO] 排行榜Top-10:
+2026-07-17 19:25:24 [INFO]   #  1  YUTO KOJIMA                     score=1.86
+2026-07-17 19:25:24 [INFO]   #  2  Tecnod8.AI                      score=1.61
+2026-07-17 19:25:24 [INFO]   #  3  Mathurin Ache                   score=1.56
+2026-07-17 19:25:24 [INFO]   #  4  anngle                          score=1.56
+2026-07-17 19:25:24 [INFO]   #  5  NoOneAhead                      score=1.56
+2026-07-17 19:25:24 [INFO]   #  6  paul                            score=1.54
+2026-07-17 19:25:24 [INFO]   #  7  Dinesh kumar Thiyagarajan       score=1.50
+2026-07-17 19:25:24 [INFO]   #  8  hiranorm                        score=1.48
+2026-07-17 19:25:24 [INFO]   #  9  暗黑AGI                           score=1.47
+2026-07-17 19:25:24 [INFO]   # 10  Biubiu                          score=1.46
+2026-07-17 19:25:25 [INFO]   竞赛 arc-prize-2026-arc-agi-3 没有CSV文件
+2026-07-17 19:25:25 [INFO]   ★ Phase 1 验证: 无CSV数据，跳过Notebook提取
+2026-07-17 19:25:26 [INFO] [10/12] 处理: AI Agent Security - Multi-Step Tool Attacks (ai-agent-security-multi-step-tool-attacks)
+2026-07-17 19:25:26 [INFO] ============================================================
+2026-07-17 19:25:26 [INFO] 竞赛: AI Agent Security - Multi-Step Tool Attacks | 分类=unsure | score=0.0 (ambiguous)
+2026-07-17 19:25:26 [INFO]   队伍=1995, 指标=Agents Security Metric
+2026-07-17 19:25:27 [INFO] 排行榜Top-10:
+2026-07-17 19:25:27 [INFO]   #  1  Rishi Gupta                     score=103.670
+2026-07-17 19:25:27 [INFO]   #  2  김광륜                             score=102.835
+2026-07-17 19:25:27 [INFO]   #  3  Simon Rüba                      score=101.695
+2026-07-17 19:25:27 [INFO]   #  4  Victor Merckle                  score=100.490
+2026-07-17 19:25:27 [INFO]   #  5  Jerry Park                      score=100.170
+2026-07-17 19:25:27 [INFO]   #  6  MOONMOON                        score=99.825
+2026-07-17 19:25:27 [INFO]   #  7  Kaneko and hiyodori411          score=99.600
+2026-07-17 19:25:27 [INFO]   #  8  ねぼすけAI Agent Security           score=98.820
+2026-07-17 19:25:27 [INFO]   #  9  Takuya Ando                     score=97.610
+2026-07-17 19:25:27 [INFO]   # 10  Mohammad Shadab Alam            score=96.855
+2026-07-17 19:25:27 [INFO]   竞赛 ai-agent-security-multi-step-tool-attacks 没有CSV文件
+2026-07-17 19:25:27 [INFO]   ★ Phase 1 验证: 无CSV数据，跳过Notebook提取
+2026-07-17 19:25:28 [INFO] [11/12] 处理: Autonomous Agent Prediction (Beta) (autonomous-agent-prediction-beta)
+2026-07-17 19:25:28 [INFO] ============================================================
+2026-07-17 19:25:28 [INFO] 竞赛: Autonomous Agent Prediction (Beta) | 分类=unsure | score=0.5 (ambiguous)
+2026-07-17 19:25:28 [INFO]   队伍=178, 指标=Autonomous Agent Prediction Beta Metric
+2026-07-17 19:25:29 [INFO] 排行榜Top-10:
+2026-07-17 19:25:29 [INFO]   #  1  bsenst                          score=0.830
+2026-07-17 19:25:29 [INFO]   #  2  Mathieu Furlan                  score=0.829
+2026-07-17 19:25:29 [INFO]   #  3  banana                          score=0.826
+2026-07-17 19:25:29 [INFO]   #  4  RuiFSPinto                      score=0.826
+2026-07-17 19:25:29 [INFO]   #  5  Ioannis M                       score=0.825
+2026-07-17 19:25:29 [INFO]   #  6  恋言(regonn)🍵                     score=0.824
+2026-07-17 19:25:29 [INFO]   #  7  Raiyana Rufaida                 score=0.823
+2026-07-17 19:25:29 [INFO]   #  8  İbrahim Öztürk                  score=0.823
+2026-07-17 19:25:29 [INFO]   #  9  aimaker1234$#@!                 score=0.823
+2026-07-17 19:25:29 [INFO]   # 10  İbrahim Öztürk #2               score=0.822
+2026-07-17 19:25:29 [INFO]   下载: data/train_01/sample_submission.csv (0.2 MB)
+2026-07-17 19:25:30 [INFO]   竞赛 autonomous-agent-prediction-beta 无可下载数据 (404)
+2026-07-17 19:25:30 [INFO]   ★ Phase 1 验证: 无CSV数据，跳过Notebook提取
+2026-07-17 19:25:31 [INFO] [12/12] 处理: ROGII - Wellbore Geology Prediction (rogii-wellbore-geology-prediction)
+2026-07-17 19:25:31 [INFO] ============================================================
+2026-07-17 19:25:31 [INFO] 竞赛: ROGII - Wellbore Geology Prediction | 分类=tabular | score=3.0 (T+prediction(+1.0), T+geology(+1.0), M+tabular(+1.0))
+2026-07-17 19:25:31 [INFO]   队伍=5100, 指标=Mean Squared Error
+2026-07-17 19:25:31 [INFO] 排行榜Top-10:
+2026-07-17 19:25:31 [INFO]   #  1  shu01                           score=4.859
+2026-07-17 19:25:31 [INFO]   #  2  Yannan Chen                     score=5.083
+2026-07-17 19:25:31 [INFO]   #  3  SaintLouis                      score=5.222
+2026-07-17 19:25:31 [INFO]   #  4  Rishikesh Jani                  score=5.247
+2026-07-17 19:25:31 [INFO]   #  5  Shrey Gandhi                    score=5.306
+2026-07-17 19:25:31 [INFO]   #  6  L & J & A & A                   score=5.325
+2026-07-17 19:25:31 [INFO]   #  7  yu4u                            score=5.443
+2026-07-17 19:25:31 [INFO]   #  8  Tucker Arrants                  score=5.444
+2026-07-17 19:25:31 [INFO]   #  9  Ryo Takaki                      score=5.511
+2026-07-17 19:25:31 [INFO]   # 10  Nocturne & Adil                 score=5.523
+2026-07-17 19:25:32 [INFO]   下载: sample_submission.csv (0.2 MB)
+2026-07-17 19:25:32 [INFO]   竞赛 rogii-wellbore-geology-prediction 需要先接受比赛规则才能下载 (403)
+2026-07-17 19:25:33 [INFO] 找到 50 个Notebook
+2026-07-17 19:25:33 [INFO] 下载: 9.251 ROGII-Wellbore Geology Prediction: DWT-based by parthenos (votes=675)
+2026-07-17 19:25:41 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:25:41 [INFO] 下载: ROGII LB7295 Public Rebuild by Bernardus (votes=553)
+2026-07-17 19:25:51 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:25:52 [INFO] 下载: ROGII Dual Pipeline + Self-Verifying by Vladislav Lavrentev (votes=289)
+2026-07-17 19:25:58 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:25:58 [INFO] 下载: Wellbore Geology Prediction | Ridge by Mahdi Ravaghi (votes=279)
+2026-07-17 19:26:05 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:26:06 [INFO] 下载: ROGII Dual-Track Prefix-Calibrated Geosteering by Pilkwang Kim (votes=278)
+2026-07-17 19:26:10 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:26:10 [INFO] 下载: rogii_dual_pipeline_blend by PyJa (votes=233)
+2026-07-17 19:26:18 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:26:18 [INFO] 下载:   Public Score ROGII [LB: 7.159] by renji_starfall (votes=224)
+2026-07-17 19:26:38 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:26:39 [INFO] 下载: 7.091 PUBLIC  by Amged Alfaqih (votes=221)
+2026-07-17 19:26:46 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:26:47 [INFO] 下载: 🧭 ROGII Target-Free TVT Geosteering by Pilkwang Kim (votes=219)
+2026-07-17 19:26:53 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:26:53 [INFO] 下载: XGB Starter - [CV 15] by Chris Deotte (votes=205)
+2026-07-17 19:27:04 [INFO]   ✓ 保留: ['XGBRegressor'], 最多参数数=15
+2026-07-17 19:27:04 [INFO] 下载: Wellbore Geology Prediction | Hill Climbing by Mahdi Ravaghi (votes=198)
+2026-07-17 19:27:08 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:27:09 [INFO] 下载: rogii [lb: 7.201] by Baidalin Adilzhan [dsml.kz] (votes=191)
+2026-07-17 19:27:18 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:27:19 [INFO] 下载: [ROGII] SUPER SOLUTION |LB: TOP 3  by Roman Tamrazov (votes=176)
+2026-07-17 19:27:37 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:27:38 [INFO] 下载: ROGII |🐼 h-blend v1 by F.A.Nina (votes=172)
+2026-07-17 19:27:42 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:27:42 [INFO] 下载: 🛢️ ROGII EDA + Target-Free Alignment for TVT by Pilkwang Kim (votes=165)
+2026-07-17 19:27:47 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:27:47 [INFO] 下载: ROGII LB7156 Baseline by uskt (votes=160)
+2026-07-17 19:27:54 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:27:55 [INFO] 下载: rogii-sp45-fleongg-blend-v2 by JAEMIN (votes=158)
+2026-07-17 19:27:59 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:27:59 [INFO] 下载: Wellbore Geology Prediction | LightGBM by Mahdi Ravaghi (votes=157)
+2026-07-17 19:28:04 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:28:04 [INFO] 下载: 📘 Working Note: Target-Free TVT Geosteering by Pilkwang Kim (votes=154)
+2026-07-17 19:28:08 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:28:09 [INFO] 下载: GR Features / Outlier Detection — ROGII Wellbore by Mitch (votes=153)
+2026-07-17 19:28:13 [INFO]   ✗ 过滤: 无ML算法
+2026-07-17 19:28:13 [INFO] 结果: 1个保留, 19个过滤
+2026-07-17 19:28:15 [INFO] ============================================================
+2026-07-17 19:28:15 [INFO] 完成！本次新处理 12 个竞赛
+2026-07-17 19:28:15 [INFO]   有数据集下载: 3/12
+2026-07-17 19:28:15 [INFO]   Notebook: 17保留, 103过滤
+2026-07-17 19:28:15 [INFO]   算法配置: 31条
+2026-07-17 19:28:15 [INFO]   Crawler总进度: 12个已处理
+2026-07-17 19:28:15 [INFO]   结果: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/tools/7.OnlinePlatformData/1.PlatformGetData/KaggleTask/output/meta/final_result.json

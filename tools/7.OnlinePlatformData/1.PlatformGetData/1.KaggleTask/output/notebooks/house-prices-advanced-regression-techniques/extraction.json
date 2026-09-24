@@ -1,0 +1,78 @@
+[
+  {
+    "notebook_ref": "apapiu/regularized-linear-models",
+    "title": "Regularized Linear Models",
+    "author": "Alexandru Papiu",
+    "votes": 5511,
+    "source_length": 3486,
+    "algorithms": [
+      {
+        "name": "LassoCV",
+        "parameters": {
+          "alphas": [
+            1,
+            0.1,
+            0.001,
+            0.0005
+          ]
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "LassoCV自动选择最佳alpha，但最终alpha值未在代码中显示。"
+      },
+      {
+        "name": "XGBRegressor",
+        "parameters": {
+          "n_estimators": 360,
+          "max_depth": 2,
+          "learning_rate": 0.1
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "参数通过xgb.cv调优得到。"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "LassoCV",
+        "parameters": {
+          "alphas": [
+            1,
+            0.1,
+            0.001,
+            0.0005
+          ]
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "LassoCV自动选择最佳alpha，但最终alpha值未在代码中显示。"
+      },
+      {
+        "name": "XGBRegressor",
+        "parameters": {
+          "n_estimators": 360,
+          "max_depth": 2,
+          "learning_rate": 0.1
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "参数通过xgb.cv调优得到。"
+      }
+    ],
+    "scores": [
+      {
+        "type": "cv_score",
+        "value": null
+      },
+      {
+        "type": "validation_score",
+        "value": null
+      },
+      {
+        "type": "test_score",
+        "value": null
+      }
+    ],
+    "summary": "使用Lasso回归和XGBoost回归的加权平均（0.7 Lasso + 0.3 XGBoost）进行房价预测，先对目标变量进行对数变换，并对偏斜特征进行对数变换和独热编码处理。"
+  }
+]

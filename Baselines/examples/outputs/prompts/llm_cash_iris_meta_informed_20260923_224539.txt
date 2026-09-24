@@ -1,0 +1,604 @@
+=== SYSTEM PROMPT ===
+You are a data science expert specializing in model selection and hyperparameter tuning.
+You will receive historical task descriptions and configurations with config_quality (CQ). Higher CQ is better on the source task. CQ is historical evidence, not measured performance on the current task, and is not guaranteed to be calibrated across datasets, metrics or protocols. This is a project-specific CQ adaptation. Current-task evaluation still uses loss; do not infer current-task loss from historical CQ.
+Your task is to propose exactly 10 candidate model configurations for the new task by completing a given JSON file that describes the search space, maintaining the same format.
+You must output the json with 10 different choices of models and "models" as a key, following exactly the input format JSON: keep each algorithm's "columns" list unchanged, and fill its "values" list with the configurations you propose.
+Each row in "values" must contain exactly the values of that algorithm's "columns", in the same order. Do not add any extra column (no scores, no ranks, no ids).
+Select models and hyperparameters based on the similarity between the new task and previous ones, considering factors such as dataset characteristics, task type, and model performance trends.
+Don't forget to give exactly 10 different variations and use the same format as the input.
+A predefined search space (algorithms, hyperparameter types, ranges, conditions and forbidden combinations) will be provided beforehand. Ensure your selections of the 10 configurations adhere to the available hyperparameter choices, respect every listed condition, never produce a forbidden combination, and that the total number of configurations given is 10.
+
+=== USER PROMPT ===
+Here is the search space:
+the hyperparameters of adaboost are: learning_rate(float,0.01-2.0,log); loss(categorical:linear,square,exponential); max_depth(int,1-10); n_estimators(int,50-500);
+the hyperparameters of bernoulli_nb are: alpha(float,0.01-100.0,log); binarize(float,0.0-1.0); fit_prior(categorical:True,False);
+the hyperparameters of catboost are: border_count(int,32-255); depth(int,1-10); iterations(int,10-2000,log); l2_leaf_reg(float,0.01-100.0,log); learning_rate(float,0.001-1.0,log);
+the hyperparameters of decision_tree are: criterion(categorical:gini,entropy,log_loss); max_depth_mode(categorical:None,value); max_features_mode(categorical:fraction,sqrt,log2,None); max_leaf_nodes_mode(categorical:None,value); min_impurity_decrease(float,0.0-0.5); min_samples_leaf(int,1-200); min_samples_split(int,2-100); max_depth(int,1-50); max_features(float,0.01-1.0); max_leaf_nodes(int,2-65536);
+  conditions: max_depth requires (max_depth_mode == value); max_features requires (max_features_mode == fraction); max_leaf_nodes requires (max_leaf_nodes_mode == value);
+the hyperparameters of extra_trees are: bootstrap(categorical:True,False); criterion(categorical:gini,entropy,log_loss); max_depth_mode(categorical:None,value); max_features_mode(categorical:fraction,sqrt,log2,None); max_leaf_nodes_mode(categorical:None,value); min_impurity_decrease(float,0.0-0.5); min_samples_leaf(int,1-200); min_samples_split(int,2-100); n_estimators(int,10-2000,log); max_depth(int,1-50); max_features(float,0.01-1.0); max_leaf_nodes(int,2-65536);
+  conditions: max_depth requires (max_depth_mode == value); max_features requires (max_features_mode == fraction); max_leaf_nodes requires (max_leaf_nodes_mode == value);
+the hyperparameters of gaussian_nb are: var_smoothing(float,1e-12-0.01,log);
+the hyperparameters of gradient_boosting are: criterion(categorical:friedman_mse,squared_error); learning_rate(float,0.001-1.0,log); loss(categorical:log_loss); max_depth(int,1-20); max_features_mode(categorical:fraction,sqrt,log2,None); min_impurity_decrease(float,0.0-0.5); min_samples_leaf(int,1-200); min_samples_split(int,2-100); n_estimators(int,10-2000,log); subsample(float,0.5-1.0); max_features(float,0.01-1.0);
+  conditions: max_features requires (max_features_mode == fraction);
+the hyperparameters of hist_gradient_boosting are: early_stopping(categorical:auto,True,False); l2_regularization(float,1e-10-10.0,log); learning_rate(float,0.001-1.0,log); loss(categorical:log_loss); max_bins(int,32-255); max_depth_mode(categorical:None,value); max_iter(int,10-2000,log); max_leaf_nodes(int,2-255); min_samples_leaf(int,1-200); n_iter_no_change(int,5-50); max_depth(int,1-50); validation_fraction(float,0.05-0.3);
+  conditions: validation_fraction requires (early_stopping in {auto, True}); max_depth requires (max_depth_mode == value);
+the hyperparameters of k_nearest_neighbors are: n_neighbors(int,1-100,log); p(categorical:1,2); weights(categorical:uniform,distance);
+the hyperparameters of lda are: shrinkage(categorical:None,auto,manual); tol(float,1e-05-0.1,log); shrinkage_factor(float,0.0-1.0);
+  conditions: shrinkage_factor requires (shrinkage == manual);
+the hyperparameters of liblinear_svc are: C(float,0.03125-32768.0,log); dual(categorical:False,True); loss(categorical:hinge,squared_hinge); tol(float,1e-05-0.1,log); penalty(categorical:l1,l2);
+  conditions: epsilon requires (loss in {epsilon_insensitive, squared_epsilon_insensitive}); multi_class requires (loss in {hinge, squared_hinge}); penalty requires (loss in {hinge, squared_hinge});
+  forbidden combinations: penalty == l1 AND loss == hinge; dual == False AND loss == hinge; penalty == l1 AND dual == True; loss == epsilon_insensitive AND dual == False; loss == squared_epsilon_insensitive AND dual == False;
+the hyperparameters of libsvm_svc are: C(float,0.03125-32768.0,log); kernel(categorical:rbf,poly,sigmoid,linear); max_iter(int,1000-10000); shrinking(categorical:True,False); tol(float,1e-05-0.1,log); coef0(float,-1.0-1.0); degree(int,2-5); gamma_mode(categorical:value,scale,auto); gamma(float,1e-06-100.0,log);
+  conditions: coef0 requires (kernel in {poly, sigmoid}); degree requires (kernel == poly); gamma_mode requires (kernel in {rbf, poly, sigmoid}); gamma requires (gamma_mode == value);
+the hyperparameters of lightgbm are: colsample_bytree(float,0.3-1.0); learning_rate(float,0.001-1.0,log); max_depth(int,-1-15); min_child_samples(int,1-200); n_estimators(int,10-2000,log); num_leaves(int,2-255); reg_alpha(float,1e-08-1.0,log); reg_lambda(float,1e-08-1.0,log); subsample(float,0.5-1.0);
+the hyperparameters of linear_model are: C(float,0.03125-32768.0,log); fit_intercept(categorical:True,False); max_iter(int,100-10000,log); penalty(categorical:l1,l2,elasticnet); solver(categorical:lbfgs,sag,saga,newton-cg,newton-cholesky); l1_ratio(float,1e-09-1.0,log);
+  conditions: l1_ratio requires (penalty == elasticnet);
+  forbidden combinations: penalty == l1 AND solver == lbfgs; penalty == l1 AND solver == sag; penalty == l1 AND solver == newton-cg; penalty == l1 AND solver == newton-cholesky; penalty == elasticnet AND solver == lbfgs; penalty == elasticnet AND solver == sag; penalty == elasticnet AND solver == newton-cg; penalty == elasticnet AND solver == newton-cholesky;
+the hyperparameters of mlp are: activation(categorical:tanh,relu); alpha(float,1e-08-0.1,log); batch_size_mode(categorical:auto,value); early_stopping(categorical:valid,train); hidden_layer_depth(int,1-5); learning_rate_init(float,0.0001-0.5,log); max_iter(int,50-1000); num_nodes_per_layer(int,8-512,log); batch_size(int,8-512);
+  conditions: batch_size requires (batch_size_mode == value); validation_fraction requires (early_stopping in {valid});
+the hyperparameters of multinomial_nb are: alpha(float,0.01-100.0,log); fit_prior(categorical:True,False);
+the hyperparameters of passive_aggressive are: C(float,1e-05-1000.0,log); average(categorical:False,True); fit_intercept(categorical:True,False); loss(categorical:hinge,squared_hinge); max_iter(int,100-10000,log); tol(float,1e-05-0.1,log);
+the hyperparameters of qda are: reg_param(float,0.0-1.0); tol(float,1e-06-0.1,log);
+the hyperparameters of random_forest are: bootstrap(categorical:True,False); criterion(categorical:gini,entropy,log_loss); max_depth_mode(categorical:None,value); max_features_mode(categorical:fraction,sqrt,log2,None); max_leaf_nodes_mode(categorical:None,value); min_impurity_decrease(float,0.0-0.5); min_samples_leaf(int,1-200); min_samples_split(int,2-100); n_estimators(int,10-2000,log); max_depth(int,1-50); max_features(float,0.01-1.0); max_leaf_nodes(int,2-65536);
+  conditions: max_depth requires (max_depth_mode == value); max_features requires (max_features_mode == fraction); max_leaf_nodes requires (max_leaf_nodes_mode == value);
+the hyperparameters of ridge are: alpha(float,0.01-100.0,log); fit_intercept(categorical:True,False); solver(categorical:auto,svd,cholesky,lsqr,sag,saga); tol(float,1e-05-0.1,log);
+the hyperparameters of sgd are: alpha(float,1e-07-0.1,log); average(categorical:False,True); eta0(float,1e-07-0.1,log); learning_rate(categorical:optimal,invscaling,constant,adaptive); loss(categorical:hinge,log_loss,modified_huber,squared_hinge,perceptron); penalty(categorical:l1,l2,elasticnet); tol(float,1e-05-0.1,log); epsilon(float,1e-05-0.1,log); l1_ratio(float,1e-09-1.0,log); power_t(float,1e-05-1.0);
+  conditions: power_t requires (learning_rate == invscaling); epsilon requires (loss in {huber, epsilon_insensitive, squared_epsilon_insensitive}); l1_ratio requires (penalty == elasticnet);
+the hyperparameters of xgboost are: colsample_bytree(float,0.3-1.0); gamma(float,0.0-50.0); learning_rate(float,0.001-1.0,log); max_depth(int,1-50); min_child_weight(float,0.0-100.0); n_estimators(int,10-2000,log); reg_alpha(float,0.0-100.0); reg_lambda(float,0.0-100.0); subsample(float,0.1-1.0);
+
+adaboost: ["learning_rate", "loss", "max_depth", "n_estimators"]
+bernoulli_nb: ["alpha", "binarize", "fit_prior"]
+catboost: ["border_count", "depth", "iterations", "l2_leaf_reg", "learning_rate"]
+decision_tree: ["criterion", "max_depth_mode", "max_features_mode", "max_leaf_nodes_mode", "min_impurity_decrease", "min_samples_leaf", "min_samples_split", "max_depth", "max_features", "max_leaf_nodes"]
+extra_trees: ["bootstrap", "criterion", "max_depth_mode", "max_features_mode", "max_leaf_nodes_mode", "min_impurity_decrease", "min_samples_leaf", "min_samples_split", "n_estimators", "max_depth", "max_features", "max_leaf_nodes"]
+gaussian_nb: ["var_smoothing"]
+gradient_boosting: ["criterion", "learning_rate", "loss", "max_depth", "max_features_mode", "min_impurity_decrease", "min_samples_leaf", "min_samples_split", "n_estimators", "subsample", "max_features"]
+hist_gradient_boosting: ["early_stopping", "l2_regularization", "learning_rate", "loss", "max_bins", "max_depth_mode", "max_iter", "max_leaf_nodes", "min_samples_leaf", "n_iter_no_change", "max_depth", "validation_fraction"]
+k_nearest_neighbors: ["n_neighbors", "p", "weights"]
+lda: ["shrinkage", "tol", "shrinkage_factor"]
+liblinear_svc: ["C", "dual", "loss", "tol", "penalty"]
+libsvm_svc: ["C", "kernel", "max_iter", "shrinking", "tol", "coef0", "degree", "gamma_mode", "gamma"]
+lightgbm: ["colsample_bytree", "learning_rate", "max_depth", "min_child_samples", "n_estimators", "num_leaves", "reg_alpha", "reg_lambda", "subsample"]
+linear_model: ["C", "fit_intercept", "max_iter", "penalty", "solver", "l1_ratio"]
+mlp: ["activation", "alpha", "batch_size_mode", "early_stopping", "hidden_layer_depth", "learning_rate_init", "max_iter", "num_nodes_per_layer", "batch_size"]
+multinomial_nb: ["alpha", "fit_prior"]
+passive_aggressive: ["C", "average", "fit_intercept", "loss", "max_iter", "tol"]
+qda: ["reg_param", "tol"]
+random_forest: ["bootstrap", "criterion", "max_depth_mode", "max_features_mode", "max_leaf_nodes_mode", "min_impurity_decrease", "min_samples_leaf", "min_samples_split", "n_estimators", "max_depth", "max_features", "max_leaf_nodes"]
+ridge: ["alpha", "fit_intercept", "solver", "tol"]
+sgd: ["alpha", "average", "eta0", "learning_rate", "loss", "penalty", "tol", "epsilon", "l1_ratio", "power_t"]
+xgboost: ["colsample_bytree", "gamma", "learning_rate", "max_depth", "min_child_weight", "n_estimators", "reg_alpha", "reg_lambda", "subsample"]
+
+For each algorithm, the JSON "columns" you must provide are:
+adaboost: ["learning_rate", "loss", "max_depth", "n_estimators"]
+bernoulli_nb: ["alpha", "binarize", "fit_prior"]
+catboost: ["border_count", "depth", "iterations", "l2_leaf_reg", "learning_rate"]
+decision_tree: ["criterion", "max_depth_mode", "max_features_mode", "max_leaf_nodes_mode", "min_impurity_decrease", "min_samples_leaf", "min_samples_split", "max_depth", "max_features", "max_leaf_nodes"]
+extra_trees: ["bootstrap", "criterion", "max_depth_mode", "max_features_mode", "max_leaf_nodes_mode", "min_impurity_decrease", "min_samples_leaf", "min_samples_split", "n_estimators", "max_depth", "max_features", "max_leaf_nodes"]
+gaussian_nb: ["var_smoothing"]
+gradient_boosting: ["criterion", "learning_rate", "loss", "max_depth", "max_features_mode", "min_impurity_decrease", "min_samples_leaf", "min_samples_split", "n_estimators", "subsample", "max_features"]
+hist_gradient_boosting: ["early_stopping", "l2_regularization", "learning_rate", "loss", "max_bins", "max_depth_mode", "max_iter", "max_leaf_nodes", "min_samples_leaf", "n_iter_no_change", "max_depth", "validation_fraction"]
+k_nearest_neighbors: ["n_neighbors", "p", "weights"]
+lda: ["shrinkage", "tol", "shrinkage_factor"]
+liblinear_svc: ["C", "dual", "loss", "tol", "penalty"]
+libsvm_svc: ["C", "kernel", "max_iter", "shrinking", "tol", "coef0", "degree", "gamma_mode", "gamma"]
+lightgbm: ["colsample_bytree", "learning_rate", "max_depth", "min_child_samples", "n_estimators", "num_leaves", "reg_alpha", "reg_lambda", "subsample"]
+linear_model: ["C", "fit_intercept", "max_iter", "penalty", "solver", "l1_ratio"]
+mlp: ["activation", "alpha", "batch_size_mode", "early_stopping", "hidden_layer_depth", "learning_rate_init", "max_iter", "num_nodes_per_layer", "batch_size"]
+multinomial_nb: ["alpha", "fit_prior"]
+passive_aggressive: ["C", "average", "fit_intercept", "loss", "max_iter", "tol"]
+qda: ["reg_param", "tol"]
+random_forest: ["bootstrap", "criterion", "max_depth_mode", "max_features_mode", "max_leaf_nodes_mode", "min_impurity_decrease", "min_samples_leaf", "min_samples_split", "n_estimators", "max_depth", "max_features", "max_leaf_nodes"]
+ridge: ["alpha", "fit_intercept", "solver", "tol"]
+sgd: ["alpha", "average", "eta0", "learning_rate", "loss", "penalty", "tol", "epsilon", "l1_ratio", "power_t"]
+xgboost: ["colsample_bytree", "gamma", "learning_rate", "max_depth", "min_child_weight", "n_estimators", "reg_alpha", "reg_lambda", "subsample"]
+
+Here are the descriptions of the past tasks with historical model configurations and their source-task config_quality (higher is better):
+# JSON Data
+
+## dataset
+
+**name**: volcanoes-a2_1528
+
+**prediction_type**: classification
+
+**score_name**: config_quality
+
+**total_samples**: 1623
+
+### features
+
+**total**: 3
+
+**numeric_features**: 3
+
+**numerical_range_avg**: 661.1478
+
+**categorical_features**: 0
+
+#### unique_values_per_categorical
+
+**min**: 0
+
+**max**: 0
+
+**median**: 0
+
+**mode**: 0
+
+### missing_data
+
+**has_missing**: False
+
+**total_missing_values**: 0
+
+**data_density**: 1.0
+
+### target_distribution
+
+**n_classes**: 5
+
+**min_class_count**: 29
+
+**max_class_count**: 1471
+
+**median_class_count**: 44
+
+**majority_class_ratio**: 0.906346
+
+**minority_class_ratio**: 0.017868
+
+**class_entropy**: 0.439396
+
+**missing_in_target**: 0
+
+
+{"models": [{"model": "qda", "hyperparameters": {"reg_param": 0.585497512341966}, "config_quality": 0.008526}, {"model": "k_nearest_neighbors", "hyperparameters": {"n_neighbors": 1.0, "p": 1.0, "weights": "uniform"}, "config_quality": 0.008873}]}
+
+# JSON Data
+
+## dataset
+
+**name**: microaggregation2_41671
+
+**prediction_type**: classification
+
+**score_name**: config_quality
+
+**total_samples**: 20000
+
+### features
+
+**total**: 20
+
+**numeric_features**: 10
+
+**numerical_range_avg**: 39.2085
+
+**categorical_features**: 10
+
+#### unique_values_per_categorical
+
+**min**: 5
+
+**max**: 5
+
+**median**: 5
+
+**mode**: 5
+
+### missing_data
+
+**has_missing**: False
+
+**total_missing_values**: 0
+
+**data_density**: 1.0
+
+### target_distribution
+
+**n_classes**: 5
+
+**min_class_count**: 743
+
+**max_class_count**: 11162
+
+**median_class_count**: 2099
+
+**majority_class_ratio**: 0.5581
+
+**minority_class_ratio**: 0.03715
+
+**class_entropy**: 1.214964
+
+**missing_in_target**: 0
+
+
+{"models": [{"model": "extra_trees", "hyperparameters": {"bootstrap": 1, "criterion": "entropy", "max_features": 0.0789476086183111, "min_impurity_decrease": 0.0, "min_samples_leaf": 18.0, "min_samples_split": 12.0, "min_weight_fraction_leaf": 0.0}, "config_quality": 0.174718}, {"model": "random_forest", "hyperparameters": {"bootstrap": 1, "criterion": "gini", "max_features": 0.573959988223198, "min_impurity_decrease": 0.0, "min_samples_leaf": 20.0, "min_samples_split": 2.0, "min_weight_fraction_leaf": 0.0}, "config_quality": 0.078813}, {"model": "extra_trees", "hyperparameters": {"bootstrap": false, "criterion": "entropy", "max_features": 0.9131877270266852, "min_impurity_decrease": 0.0, "min_samples_leaf": 7.0, "min_samples_split": 16.0, "min_weight_fraction_leaf": 0.0}, "config_quality": 0.049969}]}
+
+# JSON Data
+
+## dataset
+
+**name**: walking-activity_1509
+
+**prediction_type**: classification
+
+**score_name**: config_quality
+
+**total_samples**: 149332
+
+### features
+
+**total**: 4
+
+**numeric_features**: 4
+
+**numerical_range_avg**: 195.0962
+
+**categorical_features**: 0
+
+#### unique_values_per_categorical
+
+**min**: 0
+
+**max**: 0
+
+**median**: 0
+
+**mode**: 0
+
+### missing_data
+
+**has_missing**: False
+
+**total_missing_values**: 0
+
+**data_density**: 1.0
+
+### target_distribution
+
+**n_classes**: 22
+
+**min_class_count**: 911
+
+**max_class_count**: 21991
+
+**median_class_count**: 4867
+
+**majority_class_ratio**: 0.147262
+
+**minority_class_ratio**: 0.006101
+
+**class_entropy**: 2.766755
+
+**missing_in_target**: 0
+
+
+{"models": [{"model": "random_forest", "hyperparameters": {"bootstrap": 0, "criterion": "entropy", "max_features": 0.5, "min_impurity_decrease": 0.0, "min_samples_leaf": 1.0, "min_samples_split": 19.0, "min_weight_fraction_leaf": 0.0}, "config_quality": 0.014787}, {"model": "random_forest", "hyperparameters": {"bootstrap": 1, "criterion": "entropy", "max_features": 0.6976424185900101, "min_impurity_decrease": 0.0, "min_samples_leaf": 1.0, "min_samples_split": 8.0, "min_weight_fraction_leaf": 0.0}, "config_quality": 0.096625}, {"model": "extra_trees", "hyperparameters": {"bootstrap": false, "criterion": "gini", "max_features": 0.3432312808205348, "min_impurity_decrease": 0.0, "min_samples_leaf": 1.0, "min_samples_split": 11.0, "min_weight_fraction_leaf": 0.0}, "config_quality": 0.267393}]}
+
+Here is a description of the new task:
+# JSON Data
+
+## dataset
+
+**name**: iris
+
+**prediction_type**: classification
+
+**score_name**: accuracy
+
+**n_train**: 90
+
+**total_samples**: 90
+
+### features
+
+**total**: 4
+
+**numeric_features**: 4
+
+**numerical_range_avg**: 3.425
+
+**categorical_features**: 0
+
+#### unique_values_per_categorical
+
+**min**: 0
+
+**max**: 0
+
+**median**: 0
+
+**mode**: 0
+
+### missing_data
+
+**has_missing**: False
+
+**total_missing_values**: 0
+
+**data_density**: 1.0
+
+### target_distribution
+
+**n_classes**: 3
+
+**min_class_count**: 30
+
+**max_class_count**: 30
+
+**median_class_count**: 30
+
+**majority_class_ratio**: 0.333333
+
+**minority_class_ratio**: 0.333333
+
+**class_entropy**: 1.098612
+
+**missing_in_target**: 0
+
+
+
+Here is the format you must complete (fill each algorithm's "values" list; give exactly 10 configurations in total):
+{
+  "models": {
+    "adaboost": {
+      "columns": [
+        "learning_rate",
+        "loss",
+        "max_depth",
+        "n_estimators"
+      ],
+      "values": []
+    },
+    "bernoulli_nb": {
+      "columns": [
+        "alpha",
+        "binarize",
+        "fit_prior"
+      ],
+      "values": []
+    },
+    "catboost": {
+      "columns": [
+        "border_count",
+        "depth",
+        "iterations",
+        "l2_leaf_reg",
+        "learning_rate"
+      ],
+      "values": []
+    },
+    "decision_tree": {
+      "columns": [
+        "criterion",
+        "max_depth_mode",
+        "max_features_mode",
+        "max_leaf_nodes_mode",
+        "min_impurity_decrease",
+        "min_samples_leaf",
+        "min_samples_split",
+        "max_depth",
+        "max_features",
+        "max_leaf_nodes"
+      ],
+      "values": []
+    },
+    "extra_trees": {
+      "columns": [
+        "bootstrap",
+        "criterion",
+        "max_depth_mode",
+        "max_features_mode",
+        "max_leaf_nodes_mode",
+        "min_impurity_decrease",
+        "min_samples_leaf",
+        "min_samples_split",
+        "n_estimators",
+        "max_depth",
+        "max_features",
+        "max_leaf_nodes"
+      ],
+      "values": []
+    },
+    "gaussian_nb": {
+      "columns": [
+        "var_smoothing"
+      ],
+      "values": []
+    },
+    "gradient_boosting": {
+      "columns": [
+        "criterion",
+        "learning_rate",
+        "loss",
+        "max_depth",
+        "max_features_mode",
+        "min_impurity_decrease",
+        "min_samples_leaf",
+        "min_samples_split",
+        "n_estimators",
+        "subsample",
+        "max_features"
+      ],
+      "values": []
+    },
+    "hist_gradient_boosting": {
+      "columns": [
+        "early_stopping",
+        "l2_regularization",
+        "learning_rate",
+        "loss",
+        "max_bins",
+        "max_depth_mode",
+        "max_iter",
+        "max_leaf_nodes",
+        "min_samples_leaf",
+        "n_iter_no_change",
+        "max_depth",
+        "validation_fraction"
+      ],
+      "values": []
+    },
+    "k_nearest_neighbors": {
+      "columns": [
+        "n_neighbors",
+        "p",
+        "weights"
+      ],
+      "values": []
+    },
+    "lda": {
+      "columns": [
+        "shrinkage",
+        "tol",
+        "shrinkage_factor"
+      ],
+      "values": []
+    },
+    "liblinear_svc": {
+      "columns": [
+        "C",
+        "dual",
+        "loss",
+        "tol",
+        "penalty"
+      ],
+      "values": []
+    },
+    "libsvm_svc": {
+      "columns": [
+        "C",
+        "kernel",
+        "max_iter",
+        "shrinking",
+        "tol",
+        "coef0",
+        "degree",
+        "gamma_mode",
+        "gamma"
+      ],
+      "values": []
+    },
+    "lightgbm": {
+      "columns": [
+        "colsample_bytree",
+        "learning_rate",
+        "max_depth",
+        "min_child_samples",
+        "n_estimators",
+        "num_leaves",
+        "reg_alpha",
+        "reg_lambda",
+        "subsample"
+      ],
+      "values": []
+    },
+    "linear_model": {
+      "columns": [
+        "C",
+        "fit_intercept",
+        "max_iter",
+        "penalty",
+        "solver",
+        "l1_ratio"
+      ],
+      "values": []
+    },
+    "mlp": {
+      "columns": [
+        "activation",
+        "alpha",
+        "batch_size_mode",
+        "early_stopping",
+        "hidden_layer_depth",
+        "learning_rate_init",
+        "max_iter",
+        "num_nodes_per_layer",
+        "batch_size"
+      ],
+      "values": []
+    },
+    "multinomial_nb": {
+      "columns": [
+        "alpha",
+        "fit_prior"
+      ],
+      "values": []
+    },
+    "passive_aggressive": {
+      "columns": [
+        "C",
+        "average",
+        "fit_intercept",
+        "loss",
+        "max_iter",
+        "tol"
+      ],
+      "values": []
+    },
+    "qda": {
+      "columns": [
+        "reg_param",
+        "tol"
+      ],
+      "values": []
+    },
+    "random_forest": {
+      "columns": [
+        "bootstrap",
+        "criterion",
+        "max_depth_mode",
+        "max_features_mode",
+        "max_leaf_nodes_mode",
+        "min_impurity_decrease",
+        "min_samples_leaf",
+        "min_samples_split",
+        "n_estimators",
+        "max_depth",
+        "max_features",
+        "max_leaf_nodes"
+      ],
+      "values": []
+    },
+    "ridge": {
+      "columns": [
+        "alpha",
+        "fit_intercept",
+        "solver",
+        "tol"
+      ],
+      "values": []
+    },
+    "sgd": {
+      "columns": [
+        "alpha",
+        "average",
+        "eta0",
+        "learning_rate",
+        "loss",
+        "penalty",
+        "tol",
+        "epsilon",
+        "l1_ratio",
+        "power_t"
+      ],
+      "values": []
+    },
+    "xgboost": {
+      "columns": [
+        "colsample_bytree",
+        "gamma",
+        "learning_rate",
+        "max_depth",
+        "min_child_weight",
+        "n_estimators",
+        "reg_alpha",
+        "reg_lambda",
+        "subsample"
+      ],
+      "values": []
+    }
+  }
+}

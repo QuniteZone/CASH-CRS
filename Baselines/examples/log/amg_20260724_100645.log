@@ -1,0 +1,58 @@
+2026-07-24 10:06:45 [INFO] ============================================================
+2026-07-24 10:06:45 [INFO] AMG Baseline: iris | 25 iterations | accuracy
+2026-07-24 10:06:45 [INFO] ============================================================
+2026-07-24 10:06:45 [INFO] LLM: gpt-4o-mini | Base: https://api.openai-proxy.org/v1
+2026-07-24 10:06:45 [INFO] ============================================================
+2026-07-24 10:06:45 [INFO] Loading CSV dataset: /home/qinguozhong/acmis_qgz/PythonProjects/45.TS_CASH/Baselines/examples/iris.csv
+2026-07-24 10:06:45 [INFO] Loaded CSV: /home/qinguozhong/acmis_qgz/PythonProjects/45.TS_CASH/Baselines/examples/iris.csv  shape=(150, 6)
+2026-07-24 10:06:45 [INFO] Dropping columns: ['species']
+2026-07-24 10:06:45 [INFO] Target col not specified, auto-selected last column: 'target'
+2026-07-24 10:06:45 [INFO] Task type: classification
+2026-07-24 10:06:45 [INFO] Classification target: 3 classes, 150 samples
+2026-07-24 10:06:45 [INFO] Numeric features (4) — imputation + IQR clip
+2026-07-24 10:06:45 [INFO] Split -> X_train=(105, 4) X_test=(45, 4)  task=classification
+2026-07-24 10:06:45 [INFO] Building search space (task_type=classification) ...
+2026-07-24 10:06:46 [INFO] Search space: 148 hyperparameters across 22 choices
+2026-07-24 10:06:46 [INFO] Initializing HPO method: AMG (max_iter=25)
+2026-07-24 10:06:46 [INFO] AMG prompt built (task_type=classification, models described in prompt)
+2026-07-24 10:06:46 [INFO] Starting optimization loop: iris | AMG | accuracy | classification
+2026-07-24 10:07:06 [INFO] Training xgboost                   | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:09 [INFO] Training random_forest             | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:12 [INFO] Training lightgbm                  | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:13 [INFO] Training catboost                  | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:17 [INFO] Training adaboost                  | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:19 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-24 10:07:19 [INFO] Training k_nearest_neighbors       | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:21 [INFO] Training mlp                       | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:23 [INFO] Training liblinear_svc             | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:26 [INFO] Training decision_tree             | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:28 [INFO] Training gaussian_nb               | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:28 [INFO]     Iter  10/25  | best loss=0.0667 | time=42.5s
+2026-07-24 10:07:30 [INFO] Training gradient_boosting         | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:32 [INFO] Training bernoulli_nb              | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:34 [INFO] Training extra_trees               | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:36 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-24 10:07:36 [INFO] Training libsvm_svc                | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:38 [INFO] Training passive_aggressive        | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:40 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-24 10:07:40 [INFO] Training lda                       | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:42 [INFO] Training multinomial_nb            | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:44 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-24 10:07:44 [INFO] Training sgd                       | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:46 [INFO] Training hist_gradient_boosting    | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:48 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-24 10:07:48 [INFO] Training liblinear_svc             | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:48 [INFO]     Iter  20/25  | best loss=0.0222 | time=62.8s
+2026-07-24 10:07:50 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-24 10:07:50 [INFO] Training libsvm_svc                | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:52 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-24 10:07:52 [INFO] Training libsvm_svc                | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:54 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-24 10:07:54 [INFO] Training liblinear_svc             | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:56 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-24 10:07:56 [INFO] Training linear_model              | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:58 [INFO] Training qda                       | X_train=(105, 4) | seed=42 | task=classification
+2026-07-24 10:07:58 [INFO] Saving results (25 trials) ...
+2026-07-24 10:07:58 [INFO] Results saved: /home/qinguozhong/acmis_qgz/PythonProjects/45.TS_CASH/Baselines/examples/outputs/amg_iris_e6bd1641d39a_20260724_100758.csv.gz  (25 trials)
+2026-07-24 10:07:58 [INFO] Done ─ elapsed: total=73.2s  data=0.1s  opt=72.6s
+2026-07-24 10:07:58 [INFO] Results: /home/qinguozhong/acmis_qgz/PythonProjects/45.TS_CASH/Baselines/examples/outputs/amg_iris_e6bd1641d39a_20260724_100758.csv.gz

@@ -1,0 +1,41 @@
+\subsection{Validation of Modifications}
+
+To see the effect of the task kernel,
+we conduct an experiment using the ellipsoid function
+$f(\xv | c) \coloneqq f(x_1, \dots, x_4 | c) = \sum_{d = 1}^4 5^{d - 1} (x_d - c)^2$
+defined on $[-5, 5]^4$.
+Along with the original TPE, we optimized $f(\xv | c = 0)$
+by meta-learning TPE using the randomly sampled $100$ observations from
+$f(\xv | c_\star)$ where $c^\star \in [0, 1, \dots, 4]$
+(each run uses only one of $[0, 1, \dots, 4]$) as metadata.
+Furthermore, we also evaluated na\"ive meta-learning TPE
+that considers $k_t(t_i, t_j) = 1/T$ for all pairs of tasks.
+All control parameter settings followed Section~\ref{main:experiments:section}
+except we evaluated $200$ configurations.
+
+In Figure~\ref{appx:case-I:fig:similarity-vs-convergence},
+we present the result.
+The top figure shows the performance curve
+and the bottom figure shows the weight ($k_t(t_1, t_2) \in [0, 1]$)
+on the meta-task.
+As seen in the figure, the performance rank is proportional to
+the task similarity in the early stage of the optimizations,
+and thus meta-learning TPE on the dissimilar tasks performed poorly in the beginning.
+However, as the number of evaluations increases,
+the performance curves of dissimilar meta-tasks
+quickly approach that of TPE after $30$ evaluations
+where $\lfloor \log_{\eta}|\Dl_1| \rfloor$ first becomes non-zero
+for $\eta = 2.5$.
+We can also see the task weight is also ordered
+by the similarity between the target task and the meta-task.
+Thanks to this effect, on the dissimilar tasks (purple, blue lines), our method starts to recover
+the performance of TPE from that point (see the first inset figure)
+and our method showed closer performance to the original TPE compared to the na\"ive meta-learning TPE
+(see the second inset figure).
+This result demonstrates the robustness of our method
+to the knowledge transfer from dissimilar meta-tasks.
+For similar tasks (light green, orange lines), our method accelerates at the early stage
+and slowly converges to the performance of TPE.
+Notice that since we use random search for the metadata and the observations are from the meta-learning TPE sampler, which is obviously a non-i.i.d sampler due to the iterative update nature, the top-$\gamma$-quantile in observations obtained from our method is concentrated in a subset of the true top-$\gamma$-quantile as stated in Theorem~\ref{main:methods:theorem:gamma-set-converges}.
+It implies that the weight for meta-task is expected to
+decrease over time even if the target task is identical to meta-tasks.

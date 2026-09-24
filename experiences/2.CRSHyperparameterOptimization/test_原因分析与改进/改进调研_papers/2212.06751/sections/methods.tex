@@ -1,0 +1,153 @@
+\section{Meta-Learning for TPE}
+\label{main:meta-learning-tpe:section}
+In this section, we briefly explain
+the TPE formulation and then describe
+the formulation of the AF for the meta-learning setting.
+Note that our method can be easily extended
+to MO settings using a rank metric
+$R: \mathbb{R}^m \rightarrow \mathbb{R}$ of
+an objective vector $\fv \in \mathbb{R}^m$,
+and thus we discuss our formulation for the single-objective setting
+for simplicity;
+see Appendix~\ref{appx:generalization-tpe:section} for the theoretical discussion of the extension to MO settings.
+
+%Then we propose the task-conditioned AF for the meta-learning TPE using the $\gamma$-set similarity in Figure~\ref{main:background:fig:similarity-conceptual} (see Appendix~\ref{main:background:section} for the formal definition).
+Throughout this paper, we denote metadata
+as $\Dv \coloneqq \{\D_m\}_{m=1}^T$,
+where $T \in \mathbb{N}$ is the number of tasks and $\D_m$ is the set of observations on the $m$-th task
+with size $N_m \coloneqq |\D_m|$.
+We use the notion of the $\gamma$-set,
+which is, roughly speaking, a set of top-$\gamma$ quantile configurations
+as visualized in Figure~\ref{main:background:fig:similarity-conceptual};
+for more theoretical details, see Appendix~\ref{appx:preliminaries:section}.
+Furthermore, we define $\Xg_m$ as the $\gamma$-set of the $m$-th task.
+For example, the red regions and the blue regions in Figure~\ref{main:background:fig:similarity-conceptual} correspond to $\Xg_1$ and $\Xg_2$.
+
+\input{sections/methods/acq-func.tex}
+\input{sections/methods/task-similarity.tex}
+
+% \subsection{When does the meta-learning fail?}
+% In this section, we discuss when the proposed similarity measure
+% fails and how to handle with those issues.
+
+\begin{algorithm}[tb]
+  \caption{Task kernel (after the modifications)}
+  \label{main:methods:alg:task-similarity}
+  \begin{algorithmic}[1]
+    \Statex{$\eta$ (controls the dimension reduction amount), $S$ (Sample size of Monte-Carlo sampling)}
+    \Statex{$l_m(\xv) \coloneqq p(\xv|\Dl_m)$ for $m = 1, \dots, T$}
+    \For{$d = 1, \dots, D$}\Comment{Dimension reduction}
+    \State{Calculate the average HPI $\bar{\mathbb{V}}_d$
+      based on Eq.~(\ref{appx:high-dim:eq:anova})
+    }
+    \EndFor
+    \LineComment{Pick dimensions from higher $\bar{\mathbb{V}}_d$}
+    \State{Build $\mathcal{S}$ with the top-$\lfloor \log_\eta |\Dl_1| \rfloor$ dimensions}
+    \State{Re-build $p^{\mathrm{DR}}_m(\xv|\Dl_m)$ based on Eq.~(\ref{main:high-dim:eq:reduced-kde})}
+    \For{$m= 2, \dots, T$}
+    \LineComment{Use $S$ samples for Monte-Carlo sampling}
+    \State{Calculate $\dtv$ in Eq.~(\ref{main:methods:eq:total-variation})
+      with $l^{\mathrm{DR}}_1, l^{\mathrm{DR}}_m$
+    }
+    \State{Calculate $k_t(t_1, t_m)$ based on Eq.~(\ref{main:methods:eq:task-similarity})}
+    \EndFor
+    \State{\textbf{return} $k_t$}
+  \end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[tb]
+  \caption{Meta-learning TPE}
+  \label{main:methods:alg:meta-tpe}
+  \begin{algorithmic}[1]
+    \State{$N_{\mathrm{init}}$ (the number of initial samples),
+      $N_s$ (the number of candidates for each iteration),
+      $\gamma$ (the quantile to split $\D_{\cdot}$),
+      $\epsilon$ (the ratio of random sampling), $\D_m$ (metadata)}
+    \State{$\D_1 \leftarrow \emptyset, \D_{\mathrm{init}} \leftarrow \emptyset$}
+    \For{$m = 2, \dots, T$} \Comment{\textcolor{cyan}{Create a warm-start set}}
+    \label{main:methods:line:start-of-warm-start}
+    \State{Add the top $\lceil N_{\mathrm{init}} / (T - 1) \rceil$ in $\D_m$ to $\D_{\mathrm{init}}$}
+    \LineComment{Build KDEs for meta-tasks}
+    \State{Sort $\D_m$ and build KDEs $p(\xv|\Dl_m), p(\xv|\Dg_m)$}
+    \EndFor
+    \For{$n = 1, \dots, N_{\mathrm{init}}$} \Comment{\textcolor{cyan}{Initialization by warm-start}}
+    \State{Randomly pick $\xv$ from $\D_{\mathrm{init}}$}
+    \State{Pop $\xv$ from $\D_{\mathrm{init}}$}
+    \State{$\D_1 \leftarrow \D_1 \cup \{(\xv, f_1(\xv))\}$}
+    \EndFor
+    \label{main:methods:line:end-of-warm-start}
+    \While{Budget is left}
+    \State{$\mathcal{S} = \emptyset$}
+    \State{Sort $\D_1$ and build KDEs $p(\xv|\Dl_1), p(\xv|\Dg_1)$}
+    \For{$m = 1, \dots, T$}
+    \State{$\{\xv_j\}_{j=1}^{N_s} \sim p(\xv | \Dl_m), \mathcal{S} \leftarrow \mathcal{S} \cup \{\xv_j\}_{j=1}^{N_s}$}
+    \EndFor
+    \State{\textcolor{cyan}{
+        Calculate the task kernel $k_t$ by Algorithm~\ref{main:methods:alg:task-similarity}
+      }}
+    \If{$r \leq \epsilon$}\Comment{$r \sim \mathcal{U}(0, 1)$, \textcolor{cyan}{$\epsilon$-greedy algorithm}}
+    \label{main:methods:line:eps-greedy}
+    \State{Randomly sample $\xv$ and set $\xopt \leftarrow \xv$}
+    \Else
+    \State{Pick $\xopt \in \argmax_{\xv \in \mathcal{S}} \mathrm{EI}_{f^\gamma}[\xv|t_1,\Dv]$}
+    \Comment{Eq.~(\ref{main:methods:eq:task-conditioned-acq-fn})}
+    \EndIf
+    \State{$\D_1 \leftarrow \D_1 \cup \{(\xopt, f_1(\xopt))\}$}
+    \EndWhile
+  \end{algorithmic}
+  \label{main:methods:alg:meta-learn-tpe}
+\end{algorithm}
+
+\subsection{When Does Our Meta-Learning Fail?}
+\label{main:when-does-method-fail:section}
+In this section,
+we discuss the drawbacks of our meta-learning method
+and provide solutions for them.
+
+\input{sections/methods/eps-greedy.tex}
+
+\begin{figure*}
+  \centering
+  \includegraphics[width=0.92\textwidth]{figs/similarity-vs-convergence.pdf}
+  \vspace{-2mm}
+  \caption{
+    The comparison of the convergence of TPE and meta-learning TPE
+    based on the task similarity.
+    $c^\star = 0$ is identical to the target task
+    and tasks become dissimilar as $c^\star$ becomes larger.
+    \textbf{Top}: each line except the black line is the performance curves
+    of meta-learning TPE on differently similar tasks (orange is similar and purple is dissimilar).
+    Dotted lines with $\star$ markers are for
+    meta-learning TPE
+    and solid lines with $\blacksquare$ markers are for
+    na\"ive meta-learning TPE.
+    Weak-color bands show the standard error of the objective function value
+    over $50$ independent runs.
+    \textbf{Bottom}:
+    the medians of the task weight on the meta-task (higher is similar).
+  }
+  \vspace{-2mm}
+  \label{appx:case-I:fig:similarity-vs-convergence}
+\end{figure*}
+
+\input{sections/methods/high-dim.tex}
+
+\input{sections/methods/algo.tex}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/hv2d-hpolib.pdf}
+  \caption{
+    The normalized HV over time on four
+    joint neural architecture search and hyperparameter optimization benchmarks (HPOlib)
+    from HPOBench.
+    Each method was run with $20$ different random seeds
+    and the weak-color bands present standard error.
+    The small inset figures in each figure
+    are the magnified gray areas.
+    See Appendix~\ref{appx:additional-results:section} for the Pareto fronts achieved by $50\%$~\protect\cite{watanabe2023pareto} of the runs.
+  }
+  \label{main:experiments:fig:hv-hpolib}
+\end{figure*}
+
+\input{sections/methods/validation.tex}

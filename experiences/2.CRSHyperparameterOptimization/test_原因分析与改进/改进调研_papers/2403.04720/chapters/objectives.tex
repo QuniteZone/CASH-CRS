@@ -1,0 +1,14 @@
+\section{Considered approaches}
+
+Next to the Dataset2Vec, we use \textit{liltab}-based encoder which meets Requirement \ref{ass:similarity}. Both work on heterogeneous data, which is crucial when working with tabular data. Their performance is contrasted with two baseline methods independent of dataset representations.
+
+\subsection{Encoders}
+Dataset2Vec (D2V) is an encoder of the whole dataset proposed in~\citep{jomaa_dataset2vec_2021}. It is one of the approaches to encoding heterogeneous tabular data that uses neural networks instead of statistical measures. 
+It is a DeepSet-based  method~\citep{zaheer_deep_2017} composed of feed-forward neural networks. It extracts interdependencies between features and targets and joint distributions inside the data in a three-step process which results in fixed-size encoding.
+In addition to D2V, we propose the encoder based on~\citep{iwata_meta-learning_2020}.  
+The crucial feature of Iwata's architecture is the ability to perform predictions on heterogeneous tabular data in the few-shot setting. 
+It is obtained by using an inference network as an encoder for the support set. In our package \textit{liltab}, we implemented both the original architecture from~\citep{iwata_meta-learning_2020} and the modified inference network as an encoder. For training purposes, we used a contrastive learning approach. For a more detailed description, see Appendix~\ref{app:liltab}.
+
+\subsection{Baselines}
+
+As baselines for the usability of encoder-based representations, we use two methods: BO without warm-start and warm-start based on the ranks of HP configurations. We define ranks by the number of tasks in which the HP configuration was the best. When calculating ranks we only treat the given configuration as the best one for the specific task when it is strictly the best among all considered settings i.e. there is only a single best task.

@@ -1,0 +1,314 @@
+[
+  {
+    "notebook_ref": "alexisbcook/titanic-tutorial",
+    "title": "Titanic Tutorial",
+    "author": "Alexis Cook",
+    "votes": 59923,
+    "source_length": 1690,
+    "algorithms": [
+      {
+        "name": "RandomForestClassifier",
+        "parameters": {
+          "n_estimators": 100,
+          "max_depth": 5,
+          "random_state": 1
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用默认参数，仅指定了n_estimators、max_depth和random_state，未进行交叉验证"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "RandomForestClassifier",
+        "parameters": {
+          "n_estimators": 100,
+          "max_depth": 5,
+          "random_state": 1
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用默认参数，仅指定了n_estimators、max_depth和random_state，未进行交叉验证"
+      }
+    ],
+    "scores": [],
+    "summary": "使用随机森林分类器，基于Pclass、Sex、SibSp和Parch特征，对泰坦尼克号生存情况进行预测并生成提交文件"
+  },
+  {
+    "notebook_ref": "arthurtok/introduction-to-ensembling-stacking-in-python",
+    "title": "Introduction to Ensembling/Stacking in Python",
+    "author": "Anisotropic",
+    "votes": 15475,
+    "source_length": 16332,
+    "algorithms": [
+      {
+        "name": "RandomForestClassifier",
+        "parameters": {
+          "n_estimators": 500,
+          "max_depth": 6,
+          "min_samples_leaf": 2,
+          "max_features": "sqrt",
+          "n_jobs": -1,
+          "warm_start": true,
+          "verbose": 0
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "基模型之一，用于生成OOF预测，参数手动设定"
+      },
+      {
+        "name": "ExtraTreesClassifier",
+        "parameters": {
+          "n_estimators": 500,
+          "max_depth": 8,
+          "min_samples_leaf": 2,
+          "n_jobs": -1,
+          "verbose": 0
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "基模型之一，用于生成OOF预测"
+      },
+      {
+        "name": "AdaBoostClassifier",
+        "parameters": {
+          "n_estimators": 500,
+          "learning_rate": 0.75
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "基模型之一，用于生成OOF预测"
+      },
+      {
+        "name": "GradientBoostingClassifier",
+        "parameters": {
+          "n_estimators": 500,
+          "max_depth": 5,
+          "min_samples_leaf": 2,
+          "verbose": 0
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "基模型之一，用于生成OOF预测"
+      },
+      {
+        "name": "SVC",
+        "parameters": {
+          "kernel": "linear",
+          "C": 0.025
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "基模型之一，用于生成OOF预测"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "RandomForestClassifier",
+        "parameters": {
+          "n_estimators": 500,
+          "max_depth": 6,
+          "min_samples_leaf": 2,
+          "max_features": "sqrt",
+          "n_jobs": -1,
+          "warm_start": true,
+          "verbose": 0
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "基模型之一，用于生成OOF预测，参数手动设定"
+      },
+      {
+        "name": "ExtraTreesClassifier",
+        "parameters": {
+          "n_estimators": 500,
+          "max_depth": 8,
+          "min_samples_leaf": 2,
+          "n_jobs": -1,
+          "verbose": 0
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "基模型之一，用于生成OOF预测"
+      },
+      {
+        "name": "AdaBoostClassifier",
+        "parameters": {
+          "n_estimators": 500,
+          "learning_rate": 0.75
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "基模型之一，用于生成OOF预测"
+      },
+      {
+        "name": "GradientBoostingClassifier",
+        "parameters": {
+          "n_estimators": 500,
+          "max_depth": 5,
+          "min_samples_leaf": 2,
+          "verbose": 0
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "基模型之一，用于生成OOF预测"
+      },
+      {
+        "name": "SVC",
+        "parameters": {
+          "kernel": "linear",
+          "C": 0.025
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "基模型之一，用于生成OOF预测"
+      }
+    ],
+    "scores": [
+      {
+        "type": "cv_score",
+        "value": null
+      },
+      {
+        "type": "validation_score",
+        "value": null
+      },
+      {
+        "type": "test_score",
+        "value": null
+      }
+    ],
+    "summary": "使用随机森林、极端随机树、AdaBoost、梯度提升和SVM五个基模型进行特征工程和交叉验证OOF预测，为后续stacking集成生成新特征"
+  },
+  {
+    "notebook_ref": "omarelgabry/a-journey-through-titanic",
+    "title": "A Journey through Titanic",
+    "author": "OMAR ELGABRY",
+    "votes": 7522,
+    "source_length": 10717,
+    "algorithms": [
+      {
+        "name": "LogisticRegression",
+        "parameters": {
+          "C": 1.0,
+          "penalty": "l2",
+          "solver": "lbfgs",
+          "max_iter": 100
+        },
+        "is_main_model": false,
+        "cv_score": null,
+        "notes": "默认参数，未进行调参"
+      },
+      {
+        "name": "RandomForestClassifier",
+        "parameters": {
+          "n_estimators": 100,
+          "max_depth": null,
+          "min_samples_split": 2,
+          "min_samples_leaf": 1
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "最终预测使用该模型，未进行交叉验证"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "LogisticRegression",
+        "parameters": {
+          "C": 1.0,
+          "penalty": "l2",
+          "solver": "lbfgs",
+          "max_iter": 100
+        },
+        "is_main_model": false,
+        "cv_score": null,
+        "notes": "默认参数，未进行调参"
+      },
+      {
+        "name": "RandomForestClassifier",
+        "parameters": {
+          "n_estimators": 100,
+          "max_depth": null,
+          "min_samples_split": 2,
+          "min_samples_leaf": 1
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "最终预测使用该模型，未进行交叉验证"
+      }
+    ],
+    "scores": [],
+    "summary": "使用逻辑回归和随机森林模型对泰坦尼克号数据集进行生存预测，最终选用随机森林（n_estimators=100）作为主要模型进行预测提交。"
+  },
+  {
+    "notebook_ref": "sishihara/upura-kaggle-tutorial-01-first-submission",
+    "title": "upura-kaggle-tutorial-01: first submission",
+    "author": "u++",
+    "votes": 6010,
+    "source_length": 1403,
+    "algorithms": [
+      {
+        "name": "LogisticRegression",
+        "parameters": {
+          "penalty": "l2",
+          "solver": "sag",
+          "random_state": 0
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用LogisticRegression作为基线模型，采用L2正则化，sag求解器，随机种子0。"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "LogisticRegression",
+        "parameters": {
+          "penalty": "l2",
+          "solver": "sag",
+          "random_state": 0
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用LogisticRegression作为基线模型，采用L2正则化，sag求解器，随机种子0。"
+      }
+    ],
+    "scores": [],
+    "summary": "使用逻辑回归模型对泰坦尼克号生存预测进行基准建模，特征工程包括填充缺失值、编码分类变量等，最后生成提交文件。"
+  },
+  {
+    "notebook_ref": "sishihara/python-kaggle-start-book-ch02-01",
+    "title": "python-kaggle-start-book-ch02_01",
+    "author": "u++",
+    "votes": 4133,
+    "source_length": 1434,
+    "algorithms": [
+      {
+        "name": "LogisticRegression",
+        "parameters": {
+          "penalty": "l2",
+          "solver": "sag",
+          "random_state": 0
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用逻辑回归模型，参数为penalty='l2', solver='sag', random_state=0，直接训练后预测测试集并生成提交文件。"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "LogisticRegression",
+        "parameters": {
+          "penalty": "l2",
+          "solver": "sag",
+          "random_state": 0
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用逻辑回归模型，参数为penalty='l2', solver='sag', random_state=0，直接训练后预测测试集并生成提交文件。"
+      }
+    ],
+    "scores": [],
+    "summary": "使用逻辑回归模型对Titanic数据集进行生存预测，进行了基本的特征工程（性别、登船港口、票价、年龄缺失值处理，删除无关列），训练后直接预测测试集并生成提交结果。"
+  }
+]

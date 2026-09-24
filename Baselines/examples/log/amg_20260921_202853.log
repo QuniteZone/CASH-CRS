@@ -1,0 +1,25 @@
+2026-09-21 20:28:53 [INFO] ============================================================
+2026-09-21 20:28:53 [INFO] AMG Baseline: iris | 1 iterations | accuracy
+2026-09-21 20:28:53 [INFO] ============================================================
+2026-09-21 20:28:53 [INFO] LLM: deepseek-flash | Base: https://api.deepseek.com
+2026-09-21 20:28:53 [INFO] ============================================================
+2026-09-21 20:28:53 [INFO] Loading CSV dataset: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Baselines/examples/iris.csv
+2026-09-21 20:28:53 [INFO] Loaded CSV: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Baselines/examples/iris.csv  shape=(150, 6)
+2026-09-21 20:28:53 [INFO] Dropping columns: ['species']
+2026-09-21 20:28:53 [INFO] Target col not specified, auto-selected last column: 'target'
+2026-09-21 20:28:53 [INFO] Task type: classification
+2026-09-21 20:28:53 [INFO] Classification target: 3 classes, 150 samples
+2026-09-21 20:28:53 [INFO] Numeric features (4) — imputation + IQR clip
+2026-09-21 20:28:53 [INFO] Split -> X_train=(105, 4) X_test=(45, 4)  task=classification
+2026-09-21 20:28:53 [INFO] Building search space (task_type=classification) ...
+2026-09-21 20:28:53 [INFO] Search space: 148 hyperparameters across 22 choices
+2026-09-21 20:28:53 [INFO] Initializing HPO method: AMG (max_iter=1)
+2026-09-21 20:28:54 [INFO] AMG prompt built (task_type=classification, 22 algorithms from search_space.py, prompt_chars=7519)
+2026-09-21 20:28:54 [INFO] Starting optimization loop: iris | AMG | accuracy | classification
+2026-09-21 20:29:18 [INFO] AMG[iter=1] llm_ok=1/1 parse_fail=0 alias_miss=0 build_fail=0 random_fallback=0/1 (rate=0.000)
+2026-09-21 20:29:18 [INFO] Training libsvm_svc                | X_train=(105, 4) | seed=42 | task=classification
+2026-09-21 20:29:18 [INFO] AMG cumulative stats: ask=1 llm_call_fail=0 parse_fail=0 alias_miss=0 build_ok=1 build_fail=0 random_fallback=0 (rate=0.000)
+2026-09-21 20:29:18 [INFO] Saving results (1 trials) ...
+2026-09-21 20:29:18 [INFO] Results saved: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/outputs/amg_iris_05f3dcfa1dea_20260921_202918.csv.gz  (1 trials)
+2026-09-21 20:29:18 [INFO] Done ─ elapsed: total=25.6s  data=0.0s  opt=24.7s
+2026-09-21 20:29:18 [INFO] Results: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/outputs/amg_iris_05f3dcfa1dea_20260921_202918.csv.gz

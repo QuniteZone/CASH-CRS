@@ -1,0 +1,74 @@
+\documentclass[runningheads]{llncs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb} % define this before the line numbering.
+\usepackage{tabularx}
+% \usepackage{ruler}
+\usepackage{color}
+\usepackage{url}
+\usepackage{algorithm}
+\usepackage{hyperref}       % hyperlinks
+\usepackage{algorithmic}
+\usepackage{times}
+\usepackage{cite} 
+\usepackage{epigraph}
+\usepackage[width=122mm,left=12mm,paperwidth=146mm,height=193mm,top=12mm,paperheight=217mm]{geometry}
+
+\renewcommand{\algorithmicrequire}{\textbf{Inputs:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\newcommand{\td}[1]{{[\begin{color}{red} TODO: #1\end{color}]}}
+\newcommand{\ii}[1]{{[\begin{color}{blue} Ilija: #1\end{color}]}}
+\newcommand{\JS}[1]{{[\begin{color}{blue} Jiashi: #1\end{color}]}}
+\newcommand{\bs}[1]{\ensuremath{\boldsymbol{#1}}}
+\newcommand{\tsup}{\textsuperscript}
+\newcommand{\mn}{HTS}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\DeclareMathOperator* {\argmax}{arg\, max}
+\let\labelitemi\labelitemii
+
+
+\begin{document}
+\pagestyle{headings}
+\mainmatter
+\def\ECCV16SubNumber{20}  % Insert your submission number here
+
+\title{Hyperparameter Transfer Learning through Surrogate Alignment for Efficient Deep Neural Network Training}
+
+\titlerunning{Hyperparameter Transfer Learning through Surrogate Alignment}
+\authorrunning{Ilija Ilievski, Jiashi Feng}
+
+\author{Ilija Ilievski, Jiashi Feng\\
+\texttt{\small ilija.ilievski@u.nus.edu, elefjia@nus.edu.sg}}
+
+\institute{National University of Singapore}
+
+\maketitle
+
+\begin{abstract}
+Recently, several optimization methods have been successfully applied to the hyperparameter optimization of deep neural networks (DNNs).
+The methods work by modeling the joint distribution of hyperparameter values and corresponding error.
+Those methods become less practical when applied to modern DNNs whose training may take a few days and thus one cannot collect sufficient observations to accurately model the distribution.
+To address this challenging issue, we propose a method that learns to transfer optimal hyperparameter values for a small source dataset to hyperparameter values with comparable performance on a dataset of interest.
+As opposed to existing transfer learning methods, our proposed method does not use hand-designed features.
+Instead, it uses surrogates to model the hyperparameter-error distributions of the two datasets and trains a neural network to learn the  transfer function.
+Extensive experiments on three CV benchmark datasets clearly demonstrate the efficiency of our method.
+
+\keywords{Hyperparameter Optimization, Transfer Learning, Deep Learning, Image Classification}
+\end{abstract}
+\input{intro}
+\input{related_work}
+\input{model}
+\input{experiments}
+
+\section{Conclusion}\label{sec:conclusion}
+We presented \mn, a method for transferring hyperparameter configurations between datasets.
+The proposed method efficiently learns to map the top-performing hyperparameter configurations on a source dataset to hyperparameter configurations with comparable relative performance on a target dataset.
+The resulting transfer function can be used to transfer the top-performing configurations, but it can also be used to initialize any hyperparameter optimization method and significantly speed up its convergence.
+In the future, we plan to evaluate our method on transferring hyperparameter configurations between a broader set of datasets.
+
+\bibliographystyle{splncs}
+\bibliography{egbib}
+\vspace{9em}
+\pagebreak
+\input{supplementary}
+
+\end{document}

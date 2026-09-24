@@ -1,0 +1,137 @@
+{
+  "dataset_id": "boston_531",
+  "file_name": "boston_531.csv",
+  "task_type": "regression",
+  "evaluation": {
+    "total_configs_tested": 8,
+    "successful": 8,
+    "failed": 0,
+    "results": {
+      "RS_best": {
+        "status": "completed",
+        "score_1": 0.699418,
+        "score_2": 0.635672,
+        "score_3": 0.7086,
+        "avg_score": 0.68123,
+        "std_score": 0.032432,
+        "training_time_s": 3.79,
+        "config_id": "RS_best",
+        "algorithm": "gradient_boosting",
+        "best_hpo_loss": 8.058174,
+        "hyperparams": {
+          "criterion": "friedman_mse",
+          "learning_rate": 0.0774855229349,
+          "loss": "absolute_error",
+          "max_depth": 10,
+          "max_features": 0.3315954924526,
+          "min_samples_leaf": 1,
+          "min_samples_split": 14,
+          "n_estimators": 320,
+          "subsample": 0.7687167033443
+        }
+      },
+      "BO_best": {
+        "status": "completed",
+        "score_1": 0.703898,
+        "score_2": 0.656348,
+        "score_3": 0.66158,
+        "avg_score": 0.673942,
+        "std_score": 0.02129,
+        "training_time_s": 0.94,
+        "config_id": "BO_best",
+        "algorithm": "adaboost",
+        "best_hpo_loss": 5.7928,
+        "hyperparams": {
+          "algorithm": "SAMME",
+          "learning_rate": 1.3560317117796,
+          "max_depth": 7,
+          "n_estimators": 85
+        }
+      },
+      "AMG_best": {
+        "status": "completed",
+        "score_1": 0.665672,
+        "score_2": 0.620399,
+        "score_3": 0.682994,
+        "avg_score": 0.656355,
+        "std_score": 0.02639,
+        "training_time_s": 2.12,
+        "config_id": "AMG_best",
+        "algorithm": "random_forest",
+        "best_hpo_loss": 7.334705,
+        "hyperparams": {
+          "bootstrap": "False",
+          "criterion": "squared_error",
+          "max_depth": "None",
+          "max_features": 0.6693311787027,
+          "max_leaf_nodes": "None",
+          "min_impurity_decrease": 0.0,
+          "min_samples_leaf": 1,
+          "min_samples_split": 17,
+          "min_weight_fraction_leaf": 0.0,
+          "n_estimators": 493
+        }
+      },
+      "BASELINE_RandomForest": {
+        "status": "completed",
+        "score_1": 0.676479,
+        "score_2": 0.615258,
+        "score_3": 0.690644,
+        "avg_score": 0.660794,
+        "std_score": 0.032714,
+        "training_time_s": 0.59,
+        "config_id": "BASELINE_RandomForest",
+        "algorithm": "RandomForest"
+      },
+      "BASELINE_XGBoost": {
+        "status": "completed",
+        "score_1": 0.703182,
+        "score_2": 0.650742,
+        "score_3": 0.656823,
+        "avg_score": 0.670249,
+        "std_score": 0.023419,
+        "training_time_s": 0.22,
+        "config_id": "BASELINE_XGBoost",
+        "algorithm": "XGBoost"
+      },
+      "BASELINE_SVM": {
+        "status": "completed",
+        "score_1": 0.563165,
+        "score_2": 0.485297,
+        "score_3": 0.559388,
+        "avg_score": 0.53595,
+        "std_score": 0.03585,
+        "training_time_s": 0.03,
+        "config_id": "BASELINE_SVM",
+        "algorithm": "SVM"
+      },
+      "BASELINE_LogisticRegression": {
+        "status": "completed",
+        "score_1": 0.490222,
+        "score_2": 0.39205,
+        "score_3": 0.43755,
+        "avg_score": 0.439941,
+        "std_score": 0.040114,
+        "training_time_s": 0.01,
+        "config_id": "BASELINE_LogisticRegression",
+        "algorithm": "LogisticRegression"
+      },
+      "BASELINE_MLP": {
+        "status": "completed",
+        "score_1": 0.508632,
+        "score_2": 0.370569,
+        "score_3": 0.498276,
+        "avg_score": 0.459159,
+        "std_score": 0.062785,
+        "training_time_s": 0.53,
+        "config_id": "BASELINE_MLP",
+        "algorithm": "MLP"
+      }
+    },
+    "normalization": {
+      "method": "min_max",
+      "min_score_value": 0.439941,
+      "max_score_value": 0.68123
+    }
+  }
+}

@@ -1,0 +1,56 @@
+% TODO: \cite ---> \cite
+
+\section{Related Work}
+\label{main:related-work:section}
+In the context of BO,
+MO optimization is handled either by
+reducing MO to a single-objective problem (scalarization)
+or employing an AF that measures
+utility of a new configuration in the objective space.
+ParEGO~\cite{knowles2006parego}
+is an example of scalarization that enjoys
+a convergence guarantee to the Pareto front.
+SMS-EGO~\cite{ponweiser2008multiobjective} uses a lower-confidence bound
+of each objective to calculate hypervolume (HV) improvement,
+and EHVI~\cite{emmerich2011hypervolume}
+uses expected HV improvement.
+PESMO~\cite{hernandez2016predictive} and MESMO~\cite{wang2017max}
+are the extensions for MO settings of predictive entropy search and
+max-value entropy search.
+While those methods rely on GP, MO-TPE
+uses KDE and was shown to outperform the aforementioned methods in expensive MO-HPO
+settings~\cite{ozaki2020multiobjective,ozaki2022multiobjective}.
+
+The evolutionary algorithm (EA) community also studies MO actively. MOEAs
+use either surrogate-assisted EAs (SAEA)~\cite{chugh2016surrogate,guo2018heterogeneous,pan2018classification}
+or non-SAEA methods.
+Non-SAEA methods, such as
+NSGA-II~\cite{deb2002fast}
+and MOEA/D~\cite{zhang2007moea},
+typically require thousands of evaluations to converge~\cite{ozaki2020multiobjective},
+and thus SAEAs are currently more dominant in the EA domain.
+Since SAEAs combine an EA with a cheap-to-evaluate surrogate,
+SAEAs are essentially similar to BO, as they can be seen as using EAs to optimize a particular AF in BO.
+
+Meta-learning~\cite{vanschoren2019meta} is a popular method to accelerate optimization and most of them can be classified into either of the following five types in the context of HPO:
+\begin{enumerate}
+  \vspace{-1mm}
+  \item initialization (or warm-starting) using promising configurations in meta-tasks~\cite{feurer2015initializing,nomura2021warm},
+  \vspace{-1mm}
+  \item search space reduction~\cite{wistuba2015hyperparameter,perrone2019learning},
+  \vspace{-1mm}
+  \item learning an AF~\cite{Volpp2020Meta-Learning},
+  \vspace{-1mm}
+  \item linear combination of models trained on each task~\cite{wistuba2016two,feurer2018practical}, and
+  \vspace{-1mm}
+  \item training of a model jointly with meta-tasks~\cite{swersky2013multi,springenberg2016bayesian,perrone2018scalable,salinas2020quantile}.
+  \vspace{-1mm}
+\end{enumerate}
+Warm-starting helps especially at the early stage of optimizations but does not use knowledge from the metadata afterward.
+Search space reduction could be applied to any method, but cannot identify the best configurations if the target task's optimum is outside of the optima for the meta-train tasks.
+The learning of AFs applies an expensive reinforcement learning step and is specific to GP-based methods.
+The linear combination is empirically demonstrated to outperform
+most meta-learning BO methods~\cite{feurer2018practical} including the search space reduction.
+The joint model trains a model on both observations and metadata.
+Although the linear combination of models (Type 4) is simple yet empirically strong, no meta-learning scheme for TPE has been developed so far.
+For this reason, we introduce a meta-learning method via a joint model (Type 5) inspired by Type 4.

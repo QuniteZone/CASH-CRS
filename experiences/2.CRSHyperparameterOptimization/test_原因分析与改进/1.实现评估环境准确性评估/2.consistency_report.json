@@ -1,0 +1,281 @@
+{
+  "meta": {
+    "description": "performance_score 一致性对比报告（从检查点生成）",
+    "generated_at": "2026-06-05T13:50:32"
+  },
+  "summary": {
+    "total_sampled": 556,
+    "total_reevaluated": 510,
+    "failed": 46
+  },
+  "consistency": {
+    "mean_original_score": -72.6972,
+    "mean_reeval_score": -80.469638,
+    "mean_score_diff": -7.772437,
+    "std_score_diff": 162.561306,
+    "max_score_diff": 443.395399,
+    "min_score_diff": -3541.882653,
+    "correlation": 0.9978
+  },
+  "by_source": {
+    "ExploringOneMillion": {
+      "count": 51,
+      "mean_diff": 0.046617,
+      "std_diff": 0.19745
+    },
+    "AutoSklearn": {
+      "count": 17,
+      "mean_diff": 0.37886,
+      "std_diff": 0.418173
+    },
+    "PMLB": {
+      "count": 222,
+      "mean_diff": 0.102914,
+      "std_diff": 0.241729
+    },
+    "TabRepo": {
+      "count": 42,
+      "mean_diff": -95.012161,
+      "std_diff": 559.101684
+    },
+    "WhyBenchmark": {
+      "count": 31,
+      "mean_diff": -0.199814,
+      "std_diff": 0.593045
+    },
+    "HPOBench": {
+      "count": 147,
+      "mean_diff": 0.007461,
+      "std_diff": 0.091547
+    }
+  },
+  "by_metric": {
+    "accuracy": {
+      "count": 435,
+      "mean_diff": 0.062271,
+      "std_diff": 0.203199
+    },
+    "average_precision": {
+      "count": 1,
+      "mean_diff": 1.0,
+      "std_diff": 0.0
+    },
+    "f1": {
+      "count": 11,
+      "mean_diff": 0.242799,
+      "std_diff": 0.340775
+    },
+    "neg_log_loss": {
+      "count": 21,
+      "mean_diff": -0.524957,
+      "std_diff": 1.149207
+    },
+    "neg_rmse": {
+      "count": 9,
+      "mean_diff": -442.15777,
+      "std_diff": 1142.539041
+    },
+    "precision": {
+      "count": 1,
+      "mean_diff": 0.701727,
+      "std_diff": 0.0
+    },
+    "r2": {
+      "count": 17,
+      "mean_diff": -0.355283,
+      "std_diff": 0.761481
+    },
+    "recall": {
+      "count": 3,
+      "mean_diff": 0.382404,
+      "std_diff": 0.485739
+    },
+    "roc_auc": {
+      "count": 12,
+      "mean_diff": -0.005562,
+      "std_diff": 0.060691
+    }
+  },
+  "top_diffs": [
+    {
+      "config_id": "tabr_ce7b724fda1c161b",
+      "dataset": "MIP-2016-regression_43071",
+      "algorithm": "LinearModel",
+      "original_score": -24274.525706321776,
+      "reeval_score": -27816.408359,
+      "score_diff": -3541.882653,
+      "matching_metric": "neg_rmse"
+    },
+    {
+      "config_id": "tabr_6635b84895170ab4",
+      "dataset": "Allstate_Claims_Severity_42571",
+      "algorithm": "ExtraTrees",
+      "original_score": -1984.9459915364039,
+      "reeval_score": -2860.469633,
+      "score_diff": -875.523641,
+      "matching_metric": "neg_rmse"
+    },
+    {
+      "config_id": "tabr_3da7143843932775",
+      "dataset": "OnlineNewsPopularity_42724",
+      "algorithm": "ExtraTrees",
+      "original_score": -11082.390734747722,
+      "reeval_score": -10638.995336,
+      "score_diff": 443.395399,
+      "matching_metric": "neg_rmse"
+    },
+    {
+      "config_id": "tabr_4b6d2fa135a14b0c",
+      "dataset": "CIFAR_10_40927",
+      "algorithm": "KNeighbors",
+      "original_score": -2.6659404267293314,
+      "reeval_score": -8.012781,
+      "score_diff": -5.346841,
+      "matching_metric": "neg_log_loss"
+    },
+    {
+      "config_id": "tabr_5fb0f5d9e73ca6aa",
+      "dataset": "Mercedes_Benz_Greener_Manufacturing_42570",
+      "algorithm": "NeuralNetFastAI",
+      "original_score": -9.395594387816667,
+      "reeval_score": -13.231895,
+      "score_diff": -3.836301,
+      "matching_metric": "neg_rmse"
+    },
+    {
+      "config_id": "why_15c13495bf12fead",
+      "dataset": "medical_charges_42720",
+      "algorithm": "Resnet",
+      "original_score": 0.9791494260605632,
+      "reeval_score": -1.406032,
+      "score_diff": -2.385181,
+      "matching_metric": "r2"
+    },
+    {
+      "config_id": "why_042172b23f6f81b4",
+      "dataset": "diamonds_42225",
+      "algorithm": "MLP",
+      "original_score": 0.9406929745919176,
+      "reeval_score": -0.971764,
+      "score_diff": -1.912457,
+      "matching_metric": "r2"
+    },
+    {
+      "config_id": "tabr_ade0e67f4199b007",
+      "dataset": "Fashion-MNIST_40996",
+      "algorithm": "NeuralNetTorch",
+      "original_score": -0.7467223923111423,
+      "reeval_score": -2.313364,
+      "score_diff": -1.566642,
+      "matching_metric": "neg_log_loss"
+    },
+    {
+      "config_id": "why_8d0dbd5f472d3c9a",
+      "dataset": "Allstate_Claims_Severity_42571",
+      "algorithm": "FT Transformer",
+      "original_score": 0.4789465947872889,
+      "reeval_score": -1.014136,
+      "score_diff": -1.493083,
+      "matching_metric": "r2"
+    },
+    {
+      "config_id": "tabr_0f83c2d4a6fdd544",
+      "dataset": "nyc-taxi-green-dec-2016_42729",
+      "algorithm": "KNeighbors",
+      "original_score": -1.959369227037137,
+      "reeval_score": -3.365354,
+      "score_diff": -1.405985,
+      "matching_metric": "neg_rmse"
+    },
+    {
+      "config_id": "tabr_7700f3debdbfdea6",
+      "dataset": "one-hundred-plants-margin_1491",
+      "algorithm": "KNeighbors",
+      "original_score": -0.9753954377786015,
+      "reeval_score": -2.021042,
+      "score_diff": -1.045647,
+      "matching_metric": "neg_log_loss"
+    },
+    {
+      "config_id": "askl_f3c82155b43b40d3",
+      "dataset": "mofn-3-7-10_40680",
+      "algorithm": "qda",
+      "original_score": 0.0,
+      "reeval_score": 1.0,
+      "score_diff": 1.0,
+      "matching_metric": "average_precision"
+    },
+    {
+      "config_id": "pmlb_0c02893702c4de2d",
+      "dataset": "kr-vs-kp_3",
+      "algorithm": "GradientBoostingClassifier",
+      "original_score": 0.0414171656687,
+      "reeval_score": 0.994271,
+      "score_diff": 0.952854,
+      "matching_metric": "accuracy"
+    },
+    {
+      "config_id": "askl_344747fb8485ce36",
+      "dataset": "porto-seguro_42206",
+      "algorithm": "passive_aggressive",
+      "original_score": 0.0362744948299299,
+      "reeval_score": 0.957167,
+      "score_diff": 0.920893,
+      "matching_metric": "accuracy"
+    },
+    {
+      "config_id": "askl_90a7e5166a7df912",
+      "dataset": "letter_6",
+      "algorithm": "libsvm_svc",
+      "original_score": 0.0302791684013861,
+      "reeval_score": 0.949962,
+      "score_diff": 0.919683,
+      "matching_metric": "f1"
+    },
+    {
+      "config_id": "askl_88c7dfe145615453",
+      "dataset": "spambase_44",
+      "algorithm": "gradient_boosting",
+      "original_score": 0.0474576271186441,
+      "reeval_score": 0.953131,
+      "score_diff": 0.905673,
+      "matching_metric": "recall"
+    },
+    {
+      "config_id": "pmlb_87b2d03d83f57555",
+      "dataset": "collins_40971",
+      "algorithm": "GradientBoostingClassifier",
+      "original_score": 0.981443298969,
+      "reeval_score": 0.083333,
+      "score_diff": -0.89811,
+      "matching_metric": "accuracy"
+    },
+    {
+      "config_id": "e1m_be84de42b0feee20",
+      "dataset": "pendigits_32",
+      "algorithm": "mlp",
+      "original_score": 0.0960698689956331,
+      "reeval_score": 0.94,
+      "score_diff": 0.84393,
+      "matching_metric": "accuracy"
+    },
+    {
+      "config_id": "tabr_f9d30f2bc102dadc",
+      "dataset": "GTSRB-HOG02_41988",
+      "algorithm": "XGBoost",
+      "original_score": -0.7335628367416224,
+      "reeval_score": -1.559131,
+      "score_diff": -0.825568,
+      "matching_metric": "neg_log_loss"
+    },
+    {
+      "config_id": "pmlb_edd08d39e90d5367",
+      "dataset": "kr-vs-kp_3",
+      "algorithm": "RandomForestClassifier",
+      "original_score": 0.162282577702,
+      "reeval_score": 0.911458,
+      "score_diff": 0.749175,
+      "matching_metric": "accuracy"
+    }
+  ]
+}

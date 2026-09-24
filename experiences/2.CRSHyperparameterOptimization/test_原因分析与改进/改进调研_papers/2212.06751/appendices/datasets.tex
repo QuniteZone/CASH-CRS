@@ -1,0 +1,89 @@
+\addtolength{\tabcolsep}{-5pt}
+\begin{table}
+  \begin{center}
+    \caption{
+      The search space of HPOlib.
+      All tasks have the same search space by default.
+      Each benchmark has performance metrics of $62208$
+      possible configurations with $4$ random seeds.
+    }
+    \vspace{-2mm}
+    \label{appendix:details-of-experiments:tab:hpolib}
+    \begin{tabular}{ll}
+      \toprule
+      Hyperparameter          & Choices                                         \\
+      \midrule
+      Number of units 1       & \{$2^4, 2^5, 2^6, 2^7, 2^8, 2^9$\}              \\
+      Number of units 2       & \{$2^4, 2^5, 2^6, 2^7, 2^8, 2^9$\}              \\
+      Dropout rate 1          & \{$0.0,0.3,0.6$\}                               \\
+      Dropout rate 2          & \{$0.0,0.3,0.6$\}                               \\
+      Activation function 1   & \{ReLU$,$ tanh\}                                \\
+      Activation function 2   & \{ReLU$,$ tanh\}                                \\
+      Batch size              & \{$2^3, 2^4, 2^5, 2^6$\}                        \\
+      Learning rate scheduler & \{cosine$,$ constant\}                          \\
+      Initial learning rate   & \{$5$e-$4,1$e-$3,5$e-$3,1$e-$2,5$e-$2,1$e-$1$\} \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+\end{table}
+
+\begin{table}
+  \begin{center}
+    \caption{
+      The search space of NMT-Bench.
+      To make the search spaces for all tasks identical,
+      we reduced the choices of ``Number of layers''
+      in the ``Swahili to English'' dataset.
+      Each benchmark has performance metrics of $648$
+      possible configurations with $1$ random seed.
+    }
+    \vspace{-2mm}
+    \label{appendix:details-of-experiments:tab:nmt-bench}
+        \begin{tabular}{ll}
+          \toprule
+          Hyperparameter                           & Choices                            \\
+          \midrule
+          Number of BPE symbols ($\times 10^3$)    & \{$2^0, 2^1, 2^2, 2^3, 2^4, 2^5$\} \\
+          Number of layers                         & \{$1,2,4$\}                        \\
+          Embedding size                           & \{$2^8, 2^9, 2^{10}$\}             \\
+          Number of hidden units in each layer     & \{$2^{10}, 2^{11}$\}               \\
+          Number of heads in self-attention        & \{$2^3, 2^4$\}                     \\
+          Initial learning rate ($\times 10^{-4}$) & \{$3, 6, 10$\}                     \\
+          \bottomrule
+        \end{tabular}
+  \end{center}
+\end{table}
+\addtolength{\tabcolsep}{5pt}
+
+\subsection{Dataset Description}
+In the experiments, we used the following tabular benchmarks:
+\begin{enumerate}
+  \item HPOlib (Slice Localization,
+  Naval Propulsion,
+  Parkinsons Telemonitoring,
+  Protein Structure)~\citeappx{klein2019tabular}, and
+  \item NMT-Bench (Somali to English, Swahili to English, Tagalog to English)~\citeappx{zhang2020reproducible}.
+\end{enumerate}
+The search spaces for each benchmark are presented in
+Tables~\ref{appendix:details-of-experiments:tab:hpolib},
+\ref{appendix:details-of-experiments:tab:nmt-bench}.
+
+HPOlib is an HPO tabular benchmark for neural networks on regression tasks.
+This benchmark has four regression tasks
+and provides the number of parameters, runtime,
+and training and validation mean squared error (MSE) for each configuration.
+In the experiments, we optimized validation MSE and runtime.
+
+NMT-Bench is an HPO tabular benchmark for neural machine translation (NMT)
+and we optimize hyperparameters of transformer.
+This benchmark provides three tasks:
+NMT for Somali to English, Swahili to English, and Tagalog to English.
+Since the original search space of ``Swahili to English'' is slightly different from
+the others, we reduced its search space to be identical to the others.
+In the experiments, we optimized
+translation accuracy (BLEU)~\citeappx{papineni2002bleu}
+and decoding speed.
+Note that as mentioned in Footnote 7 in the original paper~\citeappx{zhang2020reproducible},
+some hyperparameters do not have both BLEU and decoding speed
+due to training failures;
+therefore, we pad the worst possible values for such cases.

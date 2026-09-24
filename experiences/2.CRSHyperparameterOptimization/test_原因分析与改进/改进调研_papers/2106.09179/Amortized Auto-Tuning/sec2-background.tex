@@ -1,0 +1,168 @@
+\begin{table*}[h!]
+  \centering
+  \begin{tabular}{c|c|cccc|ccc} 
+    \toprule
+        \multirow{2}{*}{\textbf{Category}} & \multirow{2}{*}{\textbf{Method}} & \multicolumn{4}{c|}{\textbf{Cost-Efficiency}} & \multicolumn{3}{c}{\textbf{Flexibility}} \\
+        & & \textbf{E1} & \textbf{E2} & \textbf{E3} & \textbf{E4} & \textbf{F1} & \textbf{F2} & \textbf{F3} \\
+    \midrule 
+    \midrule
+        \multirow{3}{*}{\shortstack{Single-task\\ single-fidelity BO}} & \texttt{DNGO} \cite{snoek2015scalable} &  &  &  & \cmark & \cmark & \cmark & \\
+        & \texttt{GPBO} \cite{snoek2012practical} &  &  & \cmark & \cmark & \cmark & \cmark &  \\
+        & \texttt{ROAR} \cite{hutter2011sequential} &  &  & \cmark & \cmark & \cmark & \cmark &  \\
+    \midrule
+        \multirow{9}{*}{\shortstack{Multi-fidelity\\ BO}} & \texttt{Fabolas} \cite{klein2017fast} & & \cmark & \cmark & \cmark & \cmark & \cmark & \\
+        & \texttt{TSE} \cite{hu2019multi} &  & \cmark & \cmark & \cmark & \cmark & \cmark & \\
+        & \texttt{MF-GP-UCB} \cite{kandasamy2016gaussian} &  & \cmark & \cmark & \cmark & \cmark & \cmark & \\ 
+        & \texttt{BOCA} \cite{kandasamy2017multi} & & \cmark & \cmark & \cmark & \cmark & \cmark & \\
+        & \texttt{BOIL} \cite{nguyen2019bayesian} & & \cmark & \cmark & \cmark & \cmark & \cmark & \\
+        & \texttt{MF-MES} \cite{takeno2020multi} & & \cmark & \cmark & \cmark & \cmark & \cmark & \\
+        & \texttt{MF-PES} \cite{zhang2017information} & & \cmark & \cmark & \cmark & \cmark & \cmark & \\
+        & \texttt{DNN-MFBO} \cite{li2020multi} & & \cmark & \cmark & \cmark & \cmark & \cmark & \\
+        & \texttt{taKG} \cite{wu2020practical} & & \cmark & \cmark & \cmark & \cmark & \cmark & \\
+    \midrule
+        \multirow{3}{*}{\shortstack{Learning curve\\ modeling}} & \texttt{Freeze-Thaw} \cite{swersky2014freeze} &  & \cmark & \cmark & \cmark & \cmark & \cmark & \\
+        & \texttt{LC Pred} \cite{domhan2015speeding} &  & \cmark & \cmark & \cmark & \cmark & \cmark & \\ 
+         & \texttt{BO-BOS} \cite{dai2019bayesian} &  & \cmark & \cmark & \cmark & \cmark & \cmark & \\ 
+    \midrule
+        \multirow{4}{*}{\shortstack{Bandit-based\\ approach}} & \texttt{Hyperband} \cite{li2017hyperband} & & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
+        & \texttt{BOHB} \cite{falkner2018bohb} &  & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
+        & \texttt{MFES-HB} \cite{li2020mfes} &  & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
+        & \texttt{ABLR-HB} \cite{valkov2018simple} & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
+    \midrule 
+        \multirow{9}{*}{\shortstack{Multi-task\\ BO}} & \texttt{MTBO} \cite{swersky2013multi} & \cmark &  & \cmark & \cmark & \cmark & \cmark & \cmark \\
+        & \texttt{BOHAMIANN} \cite{springenberg2016bayesian} & \cmark &  &  & \cmark & \cmark & \cmark & \cmark \\
+        & \texttt{ABLR} \cite{perrone2018scalable} & \cmark &  &  & \cmark & \cmark & \cmark &  \\
+        & \texttt{GCP} \cite{salinas2020quantile} & \cmark &  &  & \cmark & \cmark & \cmark & \\
+        & \texttt{RGPE} \cite{feurer2018scalable} & \cmark &  &  & \cmark & \cmark & \cmark & \\
+        & \texttt{FSBO} \cite{wistuba2021few} & \cmark & & & \cmark & \cmark & \cmark & \\
+        & \texttt{Policy Search} \cite{letham2019bayesian} & \cmark &  &  & \cmark & \cmark & \cmark & \\
+        & \texttt{DMFBS} \cite{jomaa2021hyperparameter} & \cmark &  &  & \cmark & \cmark &  & \cmark \\
+        & \texttt{distGP} \cite{law2018hyperparameter} & \cmark &  &  & \cmark &  &  & \cmark \\
+    \midrule
+        \multirow{4}{*}{\shortstack{Warm-starting\\ method}} & \texttt{Siamese-BHO} \cite{kim2017learning} & \cmark &  &  & \cmark & \cmark &  & \cmark \\
+        & \texttt{MI-SMBO} \cite{feurer2014using} & \cmark & & & \cmark & \cmark & & \cmark \\
+        & \texttt{wsKG} \cite{poloczek2016warm} & \cmark &  &  & \cmark & \cmark & \cmark & \\
+        & \texttt{Box BO} \cite{perrone2019learning} & \cmark &  &  & \cmark & \cmark & \cmark &  \\
+    \midrule
+        \multirow{4}{*}{\shortstack{Recommendation\\ method}} & \texttt{SCoT} \cite{bardenet2013collaborative} & \cmark &  &  & \cmark & \cmark & \cmark &  \\
+        & \texttt{PMF} \cite{fusi2018probabilistic} & \cmark &  &  & \cmark & \cmark & \cmark & \\
+        & \texttt{Data Grouping} \cite{xue2019transferable} & \cmark &  &  &  &  &  & \cmark \\
+        & \texttt{OBOE} \cite{yang2019oboe} & \cmark &  &  &  &  &  & \cmark \\
+    \midrule
+        \multirow{4}{*}{\shortstack{Domain-specific\\ method}} & \texttt{task2vec} \cite{achille2019task2vec} & \cmark &  &  &  &  &  & \cmark \\
+        & \texttt{DSTL} \cite{cui2018large} & \cmark &  &  &  &  &  & \cmark \\
+        & \texttt{HyperSTAR} \cite{Mittal_2020_CVPR} & \cmark &  &  &  &  &  & \cmark \\
+        & \texttt{TNP} \cite{wei2019transferable} & \cmark &  &  & \cmark &  &  &  \\
+    \midrule 
+        \multirow{2}{*}{\shortstack{Multi-task\\ multi-fidelity BO}} & \multirow{2}{*}{\texttt{AT2} [Ours]} & \multirow{2}{*}{\cmark} & \multirow{2}{*}{\cmark} & \multirow{2}{*}{\cmark} & \multirow{2}{*}{\cmark} & \multirow{2}{*}{\cmark} & \multirow{2}{*}{\cmark} & \multirow{2}{*}{\cmark} \\
+        & & & & & & & & \\
+    \bottomrule 
+  \end{tabular}
+  \caption{Cost-efficiency (\textbf{E}) and flexibility (\textbf{F}) of hyperparameter tuning methods. \textbf{E1}: transferable; \textbf{E2}: low-fidelity; \textbf{E3}: cost-aware; \textbf{E4}: sequential; \textbf{F1}: modality-agnostic; \textbf{F2}: self-contained; \textbf{F3}: cold-start friendly. Section~\ref{sec:2.2} explains the details.}
+  \label{tab:full_existing} 
+\end{table*}
+
+% \caption{Evaluation of hyperparameter tuning methods based on cost-efficiency (\textbf{E}) and flexibility (\textbf{F}). \textbf{E1}: transferable; \textbf{E2}: low-fidelity; \textbf{E3}: cost-aware; \textbf{E4}: sequential; \textbf{F1}: modality-agnostic; \textbf{F2}: self-contained; \textbf{F3}: cold-start friendly. The details of these criteria are explained in Section~\ref{sec:2.2}.}
+
+
+\section{Background \& Motivation} \label{sec:2}
+
+\subsection{Preliminaries} \label{sec:2.1}
+
+Consider a black-box function $f:\mathcal{X} \rightarrow \mathbb{R}$ where the input space $\mathcal{X}$ is defined as the Cartesian product of a task space $\mathcal{T}$, a configuration space $\mathcal{C}$, and a fidelity space $\mathcal{E}$, i.e., $\mathcal{X} = \mathcal{T} \times \mathcal{C} \times \mathcal{E}$. 
+The fidelity space can only be queried in incremental order. 
+That is, at each iteration, we can make a (typically expensive) function evaluation and obatin a noisy observation $y = f(x) + \epsilon$ (where $\epsilon$ is drawn from some noise distribution) for an input $x = (t,c,e) \in \mathcal{X}$, only if we have already queried $(t,c,e')$ for all $e' < e$.
+Consequently, to acquire an observation for a higher fidelity value, we incur a larger computational cost in terms of more query iterations.
+
+Suppose for a set of \textit{past} tasks $\{t_i\}_{i=1}^T$, we have collected some subset of associated observations $\{y_i\}_{i=1}^N$ via querying the input space.
+Given a \textit{new} task $t^*$, we would like to propose an optimization strategy that aims to identify $x^* = (t^*, c^*, e^*)$ using as little computation as possible with the help of knowledge transfer from past observations. 
+Here, $c^*$ and $e^*$ are where $f$ achieves its maximum on $t^*$, i.e., $(c^*, e^*) = \arg\max_{c\in\mathcal{C},\, e\in\mathcal{E}} f((t^*, c, e))$.
+
+In this paper, we focus on this setup for hyperparameter transfer optimization, where $t\in\mathcal{T}$ is a single tuning instance, $c\in\mathcal{C}$ is a hyperparameter configuration, $e\in\mathcal{E}$ is an epoch value, and $f(x)$ is the associated validation accuracy.
+Following \cite{yang2019oboe, li2017hyperband}, we treat $\mathcal{C}$ as a finite discrete set of pre-selected configurations.
+On a new task $t^*$, we evaluate an optimization strategy via two metrics: given iteration budget $Q$, we want to minimize the \textit{simple regret} $R_Q = f(x^*) - \max_{q=1,\dots,Q} f(x_q)$ of queried points $x_q = (t^*, c_q, e_q)$, and maximize the \textit{final performance} $F_Q = \max_{e\in\mathcal{E}} f((t^*, c_Q^*, e))$ of the predicted optimal configuration $c^*_Q$.
+
+
+\begin{figure*}[t!]
+    \centering
+    \includegraphics[width=\textwidth]{figure/motivation.pdf}
+    \caption{An example illustrating the advantages of leveraging low-fidelity observations for cost-efficient hyperparameter transfer optimization, shown on the \textrm{HyperRec} database (Section~\ref{sec:3.1}).
+    Each method is allowed an iteration budget four times the max-fidelity ($\text{E}_{\max}$). The results are averaged across five train-test task pairs. Lower is better. The shaded regions represent one standard error of each method. Our proposed \texttt{AT2} method conducts knowledge transfer based on cheap-to-get low-fidelity information and consistently outperforms the other baselines in both metrics.}
+    \label{fig:motivation}
+\end{figure*}
+
+\subsection{Limitations of Existing Work} \label{sec:2.2}
+
+
+% \begin{table*}[t!]
+%   \centering
+%   \begin{tabular}{c|c|cccc|ccc} 
+%     \toprule
+%         \multirow{2}{*}{\textbf{Category}} & \multirow{2}{*}{\textbf{Method}} & \multicolumn{4}{c|}{\textbf{Cost-Efficiency}} & \multicolumn{3}{c}{\textbf{Flexibility}} \\
+%         & & \textbf{E1} & \textbf{E2} & \textbf{E3} & \textbf{E4} & \textbf{F1} & \textbf{F2} & \textbf{F3} \\
+%     \midrule
+%     \midrule
+%         Single-task single-fidelity BO & \texttt{DNGO} \cite{snoek2015scalable} &  &  &  & \cmark & \cmark & \cmark & \\
+%         Multi-fidelity BO & \texttt{Fabolas} \cite{klein2017fast} & & \cmark & \cmark & \cmark & \cmark & \cmark & \\
+%         \multirow{2}{*}{Bandit-based approach} & \texttt{Hyperband} \cite{li2017hyperband} & & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
+%         & \texttt{ABLR-HB} \cite{valkov2018simple} & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
+%         \multirow{2}{*}{Multi-task BO} & \texttt{MTBO} \cite{swersky2013multi} & \cmark &  & \cmark & \cmark & \cmark & \cmark & \cmark \\
+%         & \texttt{ABLR} \cite{perrone2018scalable} & \cmark &  &  & \cmark & \cmark & \cmark &  \\
+%         Recommendation method & \texttt{OBOE} \cite{yang2019oboe} & \cmark &  &  &  &  &  & \cmark \\
+%         Domain-specific method & \texttt{HyperSTAR} \cite{Mittal_2020_CVPR} & \cmark &  &  &  &  &  & \cmark \\
+%         Multi-task multi-fidelity BO & \texttt{AT2} [Ours] & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
+%     \bottomrule
+%   \end{tabular}
+%   \caption{Evaluation of hyperparameter tuning methods based on cost-efficiency (\textbf{E}) and flexibility (\textbf{F}). We detail the criteria in Section~\ref{sec:2.2} and present the full table with additional methods \cite{snoek2012practical, hutter2011sequential, hu2019multi, kandasamy2016gaussian, kandasamy2017multi, nguyen2019bayesian, takeno2020multi, zhang2017information, li2020multi, wu2020practical, swersky2014freeze, domhan2015speeding, dai2019bayesian, falkner2018bohb, li2020mfes, springenberg2016bayesian, salinas2020quantile, feurer2018scalable, wistuba2021few, letham2019bayesian, jomaa2021hyperparameter, law2018hyperparameter, kim2017learning, feurer2014using, poloczek2016warm, perrone2019learning, bardenet2013collaborative, fusi2018probabilistic, xue2019transferable, achille2019task2vec, cui2018large, wei2019transferable} in Appendix~\ref{app:1}.}
+%   \label{tab:existing}
+% \end{table*}
+
+Besides the performance metrics introduced above, we further assess the cost-efficiency (\textbf{E}) and flexibility (\textbf{F}) of hyperparameter tuning methods with the following criteria.
+
+\begin{description}
+    \item [\textbf{E1}:] (\textit{Transferable}) The method should leverage the observations of existing tasks and perform knowledge transfer to speed up the tuning process of any new tasks.
+    \item [\textbf{E2}:] (\textit{Low-fidelity}) The method should utilize low-fidelity information instead of just max-fidelity performance.
+    \item [\textbf{E3}:] (\textit{Cost-aware}) The method should respond to different computational costs involved in querying for observations of different tasks or fidelities.
+    \item [\textbf{E4}:] (\textit{Sequential}) The method should actively adapt to any observations received while tuning new tasks and carry out feedback-driven sequential tuning.
+    \item [\textbf{F1}:] (\textit{Modality-agnostic}) The method should be modality-free and broadly applicable to various data types.
+    \item [\textbf{F2}:] (\textit{Self-contained}) The method should operate on any new tasks without relying on auxiliary information such as extracted metadata or pre-computed representations.
+    \item [\textbf{F3}:] (\textit{Cold-start friendly}) The method should work well under cold start situations and not require any observations on new tasks in order to execute.
+\end{description}
+
+To this end, we summarize results of an evaluation on $40$ existing hyperparameter recommendation methods in Table~\ref{tab:full_existing}.
+In general, widely-adopted Bayesian optimization (BO) methods \cite{mockus1978application} define a surrogate model
+(e.g., Gaussian process \cite{kandasamy2020tuning, snoek2012practical}, neural networks \cite{snoek2015scalable}, or random forests \cite{hutter2011sequential}) on the target black-box function and deploy an acquisition function (e.g., GP-UCB \cite{auer2002using, srinivas2010gaussian} or GP-EI \cite{jones1998efficient}) to determine future query points. However, vanilla BO methods focus on single-task single-fidelity tuning and require preliminary observations for proper initialization.
+
+One line of extension is multi-fidelity BO methods \cite{hu2019multi, kandasamy2016gaussian, klein2017fast}, which apply cheap approximations to the target function. 
+Some bandit-based \cite{falkner2018bohb, li2017hyperband, li2020mfes} and learning curve modeling \cite{domhan2015speeding, swersky2014freeze} approaches also examine the multi-fidelity information for early stopping.
+Hence, they do a better job at leveraging low-fidelity information for single-task tuning and allocate resources more effectively.
+
+In another direction, multi-task BO methods aim to transfer knowledge between multiple optimization problems via methods such as multi-output GPs \cite{feurer2018scalable, swersky2013multi}, Bayesian deep learning \cite{springenberg2016bayesian, wistuba2021few}, and Bayesian linear regression \cite{perrone2018scalable}.
+However, these methods typically operate on the final (max-fidelity) performance and treat all queries as having equal cost.
+Even when equipped with the optimization histories of previous tasks, these methods often spend some budget on obtaining initial max-fidelity observations on new tasks so as to measure inter-task similarity before carrying out knowledge transfer.
+As we will show in the example below, this procedure is unnecessary and, often, unexpectedly costly.
+
+Towards a similar goal, some approaches view hyperparameter transfer learning from a warm-start \cite{feurer2014using, kim2017learning, perrone2019learning, poloczek2016warm} or recommendation \cite{bardenet2013collaborative, fusi2018probabilistic, xue2019transferable, yang2019oboe} perspective and typically rely on pre-computed task-dependent metadata or representations.
+A few prediction-only methods \cite{achille2019task2vec, cui2018large, Mittal_2020_CVPR, wei2019transferable} have been proposed for specific domains but satisfy neither the sequential tuning nor modality-agnostic criteria.
+
+On account of the analysis above, we draw merits from both multi-task and multi-fidelity BO methods and present an \underline{A}mor\underline{T}ized \underline{A}uto-\underline{T}uning (\texttt{AT2}) method, which fulfills each of the cost-efficiency and flexibility criteria. 
+In particular, \texttt{AT2} performs sequential, modality-free tuning of validation accuracy and transfers knowledge from existing to new tasks effectively, even under cold start scenarios, based on cheap-to-obtain low-fidelity observations (instead of auxiliary or full-fidelity information). 
+Nevertheless, it is a non-trivial task to consider the multi-fidelity information in the transfer setting. For instance, the additional structure given by the multi-fidelity observations from previous tasks demands careful attention. Additionally, in this setting we must forecast the max-fidelity performance of hyperparameters based on their corresponding low-fidelity observations.
+
+
+\subsection{Motivating Example} \label{sec:2.3}
+
+To illustrate the challenges involved in multi-task multi-fidelity tunning, we implement a motivating example where \texttt{AT2} is compared against two multi-task baselines under the cold start situation: \texttt{ABLR} \cite{perrone2018scalable}, which ignores multi-fidelity information, and \texttt{ABLR-HB} \cite{valkov2018simple}, which processes multi-fidelity information via the \texttt{Hyperband} \cite{li2017hyperband} regime.
+Here, we utilize a real-world hyperparameter tuning database, \textrm{HyperRec} (which will be introduced in detail in Section~\ref{sec:3.1}), and report the results averaged over five train-test task pairs based on the two metrics ($R_Q$, $F_Q$) discussed in Section~\ref{sec:2.1}.
+For $F_Q$, we use the \textit{final performance ranking} of the configuration with the highest predicted mean instead of the raw score for a clearer presentation. All three methods are trained with their respective default settings and given an iteration budget four times the max fidelity (i.e., $Q = 4 \times \text{E}_{\max} = 300$).
+
+As shown in Figure~\ref{fig:motivation}, since \texttt{ABLR} uses max-fidelity observations from the test task, its final performance ranking suffers initially and improves only after making several max-fidelity queries.
+Meanwhile, when \texttt{ABLR} is still waiting for its first max-fidelity feedback, \texttt{AT2} and \texttt{ABLR-HB} are able to update their predictions immediately after receiving low-fidelity feedback and quickly recognize promising hyperparameter configurations. This phenomenon renders the cost of max-fidelity initialization in \texttt{ABLR} unnecessary and illustrates the advantage of low-fidelity tuning.
+
+On the other hand, although \texttt{Hyperband} is ideal for the parallel tuning setting when substantial computational resources are accessible, it begins by selecting a large batch of configurations and thus uses excessive computation in the low-fidelity region given the same iteration budget (in terms of total computation, disregarding parallelism).
+As a result, in our sequential setting, \texttt{ABLR-HB} only achieves a lower simple regret than \texttt{ABLR} at around the $80$th iteration.
+Moreover, \texttt{ABLR-HB}'s predicted final performance ranking declines after the $50$th iteration.
+Since \texttt{ABLR-HB} treats the fidelity as a contextual variable, when more multi-fidelity observations become available on the test task, the extrapolation performance begins to suffer, as it becomes difficult to identify an informative subset of training observations and forecast full-fidelity performance.
+Eventually, \texttt{ABLR} outperforms \texttt{ABLR-HB} in both metrics after initializing on enough full-fidelity observations.
+
+Unlike \texttt{ABLR-HB}, which leaves the task of multi-fidelity tuning to \texttt{Hyperband}, our proposed \texttt{AT2} method sequentially selects queries for increased cost-efficiency. It quantifies inter-task dependencies based on low-fidelity information and converges to a high-ranking configuration thanks to careful forecasting of validation accuracies. In addition, \texttt{AT2} also balances exploration and exploitation well and achieves a lower simple regret than \texttt{ABLR} from the beginning. To this end, we focus on developing a multi-task multi-fidelity BO framework and discuss \texttt{AT2} in detail, in the next section.

@@ -1,0 +1,12 @@
+Hyperparameter tuning can dramatically impact training stability and final performance of large-scale models.
+Recent works on neural network \textit{parameterisations}, such as $\mu$P,
+have enabled transfer of optimal global hyperparameters across model sizes.
+These works propose an empirical practice of search for optimal \textit{global} base hyperparameters at a small model size, and transfer to a large size.
+We extend these works in two key ways.
+To handle scaling along most important scaling axes, we propose the \textbf{\completed} Parameterisation that unifies scaling in width \& depth --- using an adaptation of \textit{CompleteP}~\citep{dey2025completep} --- as well as in \textit{batch-size} and \textit{training duration}.
+Secondly, with our parameterisation, we investigate per-module hyperparameter optimisation and transfer.
+We characterise the empirical challenges of navigating the high-dimensional hyperparameter landscape, and propose practical guidelines for tackling this optimisation problem.
+We demonstrate that, with the right parameterisation, hyperparameter transfer holds even in the per-module hyperparameter regime.
+Our study covers an extensive range of optimisation hyperparameters of modern models: learning rates, AdamW parameters, weight decay, initialisation scales, and residual block multipliers.
+Our experiments demonstrate significant training speed improvements in Large Language Models with the transferred per-module hyperparameters.
+

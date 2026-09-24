@@ -1,0 +1,70 @@
+\section{Investigating transfer of per-module hyperparameters}
+Equipped with the tools for hyperparameter transfer described in the preceding section, in this section we investigate 1) how much there is to gain from per-parameter hyperparameter optimisation, and 2) how well do per-module hyperparameters transfer.
+
+\subsection{Optimising per-module hyperparameters}\label{sec:optimising-per-module}
+
+To show improvements and transfer of per-module hyperparameters, we need a good way to optimise them at a fixed scale. Although there is ample literature on hyperparameter optimisation in deep learning \citep{snoek2012practical,maclaurin15gradient,lorraine20optimizingmillions}, optimising HPs on a per-module basis introduces many new difficulties. Below, we highlight why many standard approaches fail in the per-parameter optimisation setting.
+
+
+\textbf{Per-module hyperparameter loss landscape} In \Cref{fig:2d-lr-loss-boundaries}, we plot slices through the per-module learning rate (LR) loss landscape --- i.e. the landscape of the mapping from LRs to the final loss.
+We observe that, fortuitously, it's pretty close to being invex (stationary points are global minima), and hence might be tractable even despite its high dimensionality.
+Several other aspects, however, render it challenging for common HP optimisation methods: \textbf{1)} The values of per-module learning rates at which training becomes unstable are module-dependent, and can differ by multiple orders of magnitude. \textbf{2)} The boundary at which training becomes unstable has a complex shape, with nontrivial interactions among different modules, implying it's difficult to predict with simple predictive models (e.g. linear models or Gaussian Processes \citep{williams2006gaussian}). Our observation is similar to that made by \citet{sohldickstein2024boundary} --- who observed the stable regime boundary is a fractal --- but we also note a lack of an emergent simple structure at the macro scale.
+This means common hyperparameter optimisation strategies, like random search or standard Bayesian Optimisation, struggle in this regime.
+For instance, random search lacks any locality bias; we observe that without careful manual tuning of the search boundaries, either all runs will fail due to unstable training, or the boundaries will fail to include the actual optimum. 
+Commonly, Bayesian Optimisation relies on Gaussian Process (GP) models to guide search.
+However, GPs may struggle on highly non-stationary data~\citep{snoek2014input,rana2017high} with a fixed kernel. We did observe such irregularities in the per-module HP to loss landscape, which resulted in many failures when using BO.
+\begin{figure}[t]
+    \centering
+    \includegraphics[]{figures/2d_lr_loss_landscapes.pdf}
+    \captionsetup{skip=0pt}
+    \caption{The boundary for stable training has a complex shape. Each plot shows the final training loss for different combination of learning rates for the modules indicated, while fixing the remaining learning rates to the optimal “global” value. MLP weights refer to the MLP in the attention layer. If unstable training results in NaNs, the last stable training loss is reported.}
+    \label{fig:2d-lr-loss-boundaries}
+\end{figure}
+\rev{Many of these difficulties can be alleviated by more robust ‘trust region’ methods} --- approaches that optimise in neighbourhoods of previous good solutions. We describe a simple trust-region random search variant that we use for our experiments in \Cref{sec:hyperparam-search-algorithm-details}.
+
+
+\textbf{Parameterising per-module hyperparameters} We adopt a depth–type Kronecker parameterisation of per-module hyperparameters that is compatible with Complete$^{(d)}$P transfer across width and depth. Let $m \in \mathcal{M}$ index module type within a Transformer block (QKV weights, attention projections, MLP weights and biases, layer norm and QK-norm multipliers), and let $\ell\in{1,\dots,L}$ index the depth. \rev{For a hyperparameter $\zeta_{g, \ell}\in{\eta,\lambda, (1-\beta_1), (1-\beta_2), \epsilon}$ for module $m$ at depth $\ell$:
+}
+\begin{align}    
+\rev{
+    \log\zeta_{m,\ell}(T,N,L,B)=
+    \underbrace{\log \zeta_{m}^\t{{type}}}_{\text{type}}
+    +\underbrace{\log\zeta_{\ell}^\t{depth}(L)}_{\text{depth}}+
+    \underbrace{\log \t{SDE}(T,B)}_{\text{SDE batch/horizon}}+\underbrace{\log \t{CP}_{m}(N,L)}_{\text{CompleteP}^\ast}
+}
+\end{align}
+\rev{where $\t{SDE}(T;B)$ carries all training-horizon $T$ and batch-size $B$ dependence via the AdamW SDE transfer rules, $\t{CP}_{g}(N,L)$ is the \completedp scaling rule adjustment in width and depth (\Cref{tab:param_comparison}), and $\zeta^\t{type}_{m}$, $\zeta^\t{depth}_{\ell}$ for $m \in \mathcal{M}, \ell \in L$ are dimensionless, time-invariant multipliers that we optimise at a given width and depth.
+This factorisation reduces the number of free multipliers from $|\mathcal{M}|L$ to $|\mathcal{M}|+L$.
+We optimise the hyperparameter multipliers in log-space using trust-region random search (\Cref{sec:hyperparam-search-algorithm-details}).
+For the learning rate, the above multiplier post-multiplies the learning rate from the cosine schedule.}
+When transferring the depth multipliers $\zeta^\t{depth}_\ell (L)$ to a larger depth $L^\prime$, we interpolate them linearly with respect to $\frac{\ell}{L}$.
+This is reasonable, as the depth-SDE ($\alpha =\frac{1}{2}$) or depth-ODE limits ($\alpha \in (\frac{1}{2}, 1]$) should still exist if the base hyperparameters $\zeta^\t{depth}_{\lfloor tL\rfloor}(L)$ vary continuously with sufficient regularity across depth $t\in [0, 1]$. In this sense, the finite-depth multipliers can be seen as a discretisation of the continuous limit HPs: To transfer to a large depth we simply linearly interpolate all HPs in depth.
+
+\subsection{Per-module hyperparameters matter}
+
+
+\textbf{Depth multipliers matter} We ablated away the effect of the learning rate per-depth multipliers, by instead considering only a search over learning rate multipliers for each layer \textit{role}:
+Within each residual block, every parameter group gets an independent learning rate, which is shared \textit{across} different residual blocks; similarly, each parameter group in the embedding and unembedding layers gets its own value.
+We initiate this search from a projection of the best per-module hyperparameters onto this linear subspace.
+In \Cref{fig:trust-region-random-search-lr-depth-coupled}, we observe that the search value, although still substantially better than the best global learning rate, is worse than the one that includes per-depth multipliers.
+Hence, while \textbf{the majority of the gain comes from different module types within residual blocks getting different learning rates}, there is still notable benefit to per-depth multipliers. 
+
+\textbf{How restrictive is the depth-Kronecker factorisation?} To check how much performance we're leaving on the table with the depth-Kronecker factorisation constraint, we continue searching for fully uncoupled per-layer learning rates from the optimal Kronecker-factorised ones. The search results are shown in \Cref{fig:trust-region-random-search-lr-fully-uncoupled}.
+Crucially, we observe virtually no improvement over the Kronecker-factorised ones.
+While this is not conclusive evidence that the optimal per-module learning rates are depth-Kronecker factored -- the fully uncoupled search-space is much higher-dimensional and more difficult to navigate, and its likely we didn't find the optimum -- these runs imply that most of the benefits of per-module HP optimisation can be captured by Kronecker factorised learning rates.
+
+
+\subsection{Optimal per-module hyperparameters transfer with scale}
+
+Demonstrating upsides of per-module HP optimisation would be of little practical use if the HPs have to be tuned at the target model scale.
+In this section, we show that the improvements \textit{do} persist across different model scales. Firstly, we demonstrate transfer in \textit{model size}. \Cref{fig:transfer-of-optimal-per-module-across-scale} illustrates that the optimal per-module learning rates transfer as we scale up both width and depth.
+Although we cannot easily visualise how the per-parameter HP loss landscape shifts as we vary model size (like was shown in \Cref{fig:completedp-global-lr-hparam-transfer}) due to its high-dimensional nature, we instead show the final training losses for a slice (a hyperplane) going through both the scaled-up optimal per-module learning rates and the optimal global learning rate.
+We observe that this landscape appears stable with model size, suggesting that the optimal per-module LRs do transfer with width and depth.
+
+
+
+\textbf{Transferring all per-module HPs across the compute optimal horizon.}
+We also investigate what improvements are possible when transferring per-module HPs to a compute-optimal model at the 1B parameter scale.
+Here, we jointly optimise the per-module learning rate, weight-decay, AdamW $\beta_1, \beta_2, \epsilon$ and initialisation scale, and the residual block multipliers.
+We continue the search from the optimal per-module learning rates identified with search in~\Cref{fig:trust-region-random-search-lr-kronecker-mult} at the 50M parameter \& 1.6B token scale. In~\Cref{fig:all-per-module-hparam-transfer}, we show that when transferred to the 1.3B \& 26B token scale ($420\times$ compute) the optimal per-module HPs lead to a $27\%$ speed-up to reach equivalent loss over the optimal global HP baseline.
+

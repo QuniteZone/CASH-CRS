@@ -1,0 +1,54 @@
+\section{Introduction}
+% Main Idea: Significance of AutoML
+%%%%%%% Successes of Data-Driven Solutions ==> Needs of Human Experts & Time Consumption ==> Emergence of AutoML for AI Democratization and Off-the-shelf ML ==> Limitations of Commercial AutoML Systems and Code-based AutoML Libraries
+Automated machine learning\,(AutoML) has significantly reduced the need for technical expertise and human labors in developing effective data-driven solutions by automating each process in the AI development pipeline \citep{automl3, automl1, automl2}, such as feature engineering, model selection, and hyperparameter optimization\,(HPO). However, current AutoML systems\,\citep{AMLB} often necessitate programming expertise to configure complex tools and resources, potentially creating barriers for a larger pool of users with limited skills and knowledge, such as domain experts\,(\citet{AutoML_Wild}; \S\ref{section:discussions}).
+
+% Main Idea: Potential of LLM for AutoML
+%%%%%%% Recent Surge in using/applying LLM as Tools for API Calling, Complex Problem Sovling, and Data Science "related tasks" (i.e., not entire pipeline) --> Their Limitations (of the related LLM papers), especially for Full-Pipeline AutoML (what are the research gaps here?) 
+To make AutoML frameworks more accessible to non-expert users, many recent studies\,\citep{trirat2021generating, Prompt2Model_2023, TrainerAgent_2023, CAAFE_2023, AgentHPO_2024, AutoML_GPT_2023, HuggingGPT_NeurIPS, MLCopilot_2024, DataInterpreter_2024, DSAgent_ICML, AutoMMLab_AAAI, SELA_2024} have suggested to use natural language interfaces with large language models\,(LLM) for machine learning\,(ML) and data science\,(DS) tasks. Nevertheless, these previous LLM-based AutoML frameworks only considered a limited number of tasks due to their restricted designs, either only for a process in the pipeline (e.g., feature engineering\,\citep{CAAFE_2023, FE_LLM_2024, FELIX_ECML_24}, HPO\,\citep{LLAMBO_ICLR, AgentHPO_2024, MLCopilot_2024}, and model selection\,\citep{AutoML_GPT_2023, HuggingGPT_NeurIPS}) or for a specific group of downstream tasks (e.g., natural language processing\,\citep{Prompt2Model_2023} and computer vision\,\citep{AutoMMLab_AAAI}). In addition, most methods overlook the inherent capability of LLMs to search for promising models by performing actual training of the candidate models during the search process, making it prohibitively costly and slow.
+
+% In addition, most methods require training candidate models during the search process, overlooking the inherent capability of LLMs, which is very time-consuming.
+% Prev. Comment: sjhwang: What does this mean? need more explanations May 22, 2024 6:30 PM
+
+
+% Main Idea: Significance of Our Work
+%%%%%%% Highlight the importance of the gaps --> Our Proposal of LLM for AutoML to bridge the above gaps --> Challenges in briding these gaps (what we are going to address in this paper) 
+For an AutoML framework to be truly practical, it should perform end-to-end AutoML, considering both the \textbf{data aspects} (retrieval, preprocessing, and feature engineering) and \textbf{model aspects} (selection, HPO, and deployment). This is because a process in one aspect can affect subsequent processes in the other, potentially leading to suboptimal solutions when combining results from different frameworks. Meanwhile, the AutoML framework should be computationally efficient, using strategies to minimize the computational overhead during search. However, there are two main challenges in building such a framework.
+
+\vspace*{-0.25cm}
+% contribution: multi-agent + multi-planing + role-specific plan decomposition + rag + prompting
+\paragraph{High Complexity of Planning Tasks} The planning of the entire AutoML pipeline introduces extra complexities compared to task- or problem-specific planning, primarily due to the inter-dependencies among the steps in the pipeline. For example, types of retrieved datasets affects how to design preprocessing steps and neural networks. Then, the designed network affects which particular hyper-parameters need to be optimized depending on the given downstream task. Such inter-step dependencies result in the enlarged search space since it should consider all possible combinations of inter-related steps. Besides, enabling the framework to operate across various downstream tasks exacerbates these challenges, as each has task-specific requirements.
+
+\vspace*{-0.3cm}
+% contribution: guided code generation w/ task-adaptive template
+\paragraph{Challenges in Accurate Implementations} To develop a modular and extendable framework that effectively handles diverse ML tasks, it is crucial to enhance the flexibility of the LLM agent in its code generation ability, such as by decoupling the template code from the code for specific datasets. However, using LLMs to autonomously generate complete ML pipelines may lead to hallucination issues, including code incompletion, incorrect or missing dependencies, and potential undiscovered bugs \citep{MetaGPT_ICLR}. Furthermore, LLMs often struggle with code generation when prompted with ambiguous task descriptions. Thus, we need accurate analysis of the requirements, and a code-generation platform that can adaptively generate code based on disambiguated requirements.
+
+
+% Main Idea: Convey our solution
+%%%%%%% Overview of our solution to address the challenges (+ concept figure, probably with a comparison to existing work?) --> highlight the outcomes of our solution in briding the research gaps with better results (?)
+To address these challenges, we propose a novel multi-agent framework, \algname{}, for full-pipeline AutoML from data and model search to evaluation, with strategies to tackle the complexity of the planning problem as well as accurate implementation of code. As illustrated in \autoref{figure:concept_figure}, \algname{} accepts a user's task description and coordinates multiple specialized agents to collaboratively identify an optimal ML pipeline, ultimately delivering a deployment-ready model and its inference endpoint as the output.
+
+% Main Idea: Paper Contributions
+%%%%%%% from the proposed solution --> summary of the main contributions
+Specifically, to tackle the complex planning problem, we introduce a new \emph{retrieval-augmented planning} strategy equipped with role-specific decomposition and prompting-based execution. This strategy produces multiple plans based on retrieved knowledge for a given task description, facilitating the exploration of promising plans. Moreover, it enables LLM agents to discern global (pipeline-level) and local (process-level) relationships among steps through plan decomposition, which helps them focus on their immediate sub-tasks while aligning with the user's goal. The retrieval-augmented component also simplifies extending LLMs to various downstream tasks using relevant knowledge. The prompting-based execution enhances search efficiency by exploiting LLMs' in-context learning capabilities without any further training, which could introduce additional cost. To enhance the accuracy of the implementation, we adopt structure-based prompt parsing that extracts ML-relevant requirements from the user's description and \emph{multi-stage verification} that provides feedback between each step in the framework to ensure the quality of instructions when guiding the LLM for code generation. These modules aim to improve the correctness and clarity of the task description for code implementation. Our \textbf{contributions} are as follows.
+\begin{itemize}[leftmargin=9pt, nosep, noitemsep]
+    \item We propose a novel multi-agent LLM framework for AutoML, designed to automate the entire AI development pipeline. To the best of our knowledge, this is the first attempt to employ LLMs in a task-agnostic AutoML framework that spans from data retrieval to model deployment.
+    
+    \item We address the challenges due to the complexity of the planning problem in full-pipeline AutoML by introducing retrieval-augmented planning with role-specific plan decomposition and prompting-based plan execution, enhancing the flexibility and efficiency of the search process.
+    
+    \item To enhance the accuracy of our full-pipeline implementation, we integrate structure-based prompt parsing and multi-stage verification to ensure the quality of resulting solutions and instructions prior to actual code implementation, thereby improving overall performance.
+    % Prev. Comment: sjhwang: what is this? May 22, 2024 6:35 PM
+    
+    \item We demonstrate the superiority of the proposed \algname{} framework through extensive experiments on seven downstream tasks using fourteen datasets.% across five application domains.
+
+    \item We have made the source code available at \url{https://github.com/deepauto-ai/automl-agent}.
+\end{itemize}
+
+ 
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/concept_figure.pdf}
+    \vspace*{-0.55cm}
+    \caption{\algname{} receives user's instructions and delivers optimized deployable models.} \label{figure:concept_figure}
+    \vspace*{-0.4cm}    
+\end{figure}

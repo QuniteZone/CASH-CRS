@@ -1,0 +1,34 @@
+2026-07-23 22:19:47 [INFO] ============================================================
+2026-07-23 22:19:47 [INFO] AMG Baseline: iris | 10 iterations | accuracy
+2026-07-23 22:19:47 [INFO] ============================================================
+2026-07-23 22:19:47 [INFO] LLM: gpt-4o-mini | Base: https://api.openai-proxy.org/v1
+2026-07-23 22:19:47 [INFO] ============================================================
+2026-07-23 22:19:47 [INFO] Loading CSV dataset: /home/qinguozhong/acmis_qgz/PythonProjects/45.TS_CASH/Baselines/examples/iris.csv
+2026-07-23 22:19:47 [INFO] Loaded CSV: /home/qinguozhong/acmis_qgz/PythonProjects/45.TS_CASH/Baselines/examples/iris.csv  shape=(150, 6)
+2026-07-23 22:19:47 [INFO] Dropping columns: ['species']
+2026-07-23 22:19:47 [INFO] Target col not specified, auto-selected last column: 'target'
+2026-07-23 22:19:47 [INFO] Task type: classification
+2026-07-23 22:19:47 [INFO] Classification target: 3 classes, 150 samples
+2026-07-23 22:19:47 [INFO] Numeric features (4) — imputation + IQR clip
+2026-07-23 22:19:47 [INFO] Split -> X_train=(105, 4) X_test=(45, 4)  task=classification
+2026-07-23 22:19:47 [INFO] Building search space (task_type=classification) ...
+2026-07-23 22:19:48 [INFO] Search space: 148 hyperparameters across 22 choices
+2026-07-23 22:19:48 [INFO] Initializing HPO method: AMG (max_iter=10)
+2026-07-23 22:19:48 [INFO] AMG prompt built (task_type=classification, models described in prompt)
+2026-07-23 22:19:48 [INFO] Starting optimization loop: iris | AMG | accuracy | classification
+2026-07-23 22:19:51 [INFO] Training random_forest             | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:19:55 [INFO] Training xgboost                   | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:19:57 [INFO] Training decision_tree             | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:20:01 [INFO] Training lightgbm                  | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:20:03 [INFO] Training adaboost                  | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:20:06 [INFO] Training gradient_boosting         | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:20:08 [INFO] Training k_nearest_neighbors       | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:20:10 [INFO] Fixing forbidden clause: liblinear_svc__loss=hinge -> default=squared_hinge
+2026-07-23 22:20:10 [INFO] Training liblinear_svc             | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:20:13 [INFO] Training bernoulli_nb              | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:20:15 [INFO] Training mlp                       | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:20:15 [INFO]     Iter  10/10  | best loss=0.0667 | time=27.8s
+2026-07-23 22:20:15 [INFO] Saving results (10 trials) ...
+2026-07-23 22:20:15 [INFO] Results saved: /home/qinguozhong/acmis_qgz/PythonProjects/45.TS_CASH/Baselines/outputs/amg_iris_9e52642af865_20260723_222015.csv.gz  (10 trials)
+2026-07-23 22:20:15 [INFO] Done ─ elapsed: total=28.0s  data=0.0s  opt=27.4s
+2026-07-23 22:20:15 [INFO] Results: /home/qinguozhong/acmis_qgz/PythonProjects/45.TS_CASH/Baselines/outputs/amg_iris_9e52642af865_20260723_222015.csv.gz

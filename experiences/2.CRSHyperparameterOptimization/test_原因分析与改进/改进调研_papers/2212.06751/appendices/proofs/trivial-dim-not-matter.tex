@@ -1,0 +1,95 @@
+\subsection{Proof of Proposition \ref{main:methods:proposition:trivial-dims-not-matter}}
+\label{appendix:proofs:subsection:proof-of-trivial-dims-not-matter}
+We first define $\mu_{\X}$ as the the Lebesgue measure on $\X$,
+$\mu_{d}$ as the Lebesgue measure on $\X_d$,
+and $\mu_{-d}$ as the Lebesgue measure on $\X_{-d}$.
+Then we formally define the trivial dimensions:
+\begin{definition}[Trivial dimension]
+  Given a quantile $\gamma \in (0, 1]$
+  and a measure space $(\X_d, \B_d \cap \X_d, \mu_d)$,
+  the $d$-th dimension is trivial if
+  $\prob[\xv \in \Xg | \xv_{-d}] \in \{0, 1\}$
+  where $\xv_{-d}$ is $\xv$ without the $d$-th dimension and
+  $\X_d$ is the domain of the $d$-th dimension.
+\end{definition}
+The definition implies the $d$-th dimension
+is trivial if and only if the binary function
+$b(\xv | \Xg, \xv_{-d}) \coloneqq \indic{\xv \in \Xg | \xv_{-d}}$
+ does not change
+almost everywhere ($\mu_d$-a.e.) due to the variation in the $d$-th dimension
+when the other dimensions are fixed
+where we define $b(\xv | \Xg, \xv_{-d})$ as $b(\xv | \Xg)$ such that
+each element, except for the $d$-th dimension,
+of $\xv$ is fixed to $\xv_{-d}$.
+Note that trivial dimension
+is a stronger concept than
+less important dimension in f-ANOVA.
+More specifically, f-ANOVA computes the marginal variance
+of each dimension
+and judges important dimensions based on the variance;
+however, zero variance, which implies the dimension is
+not important, does not guarantee that such a dimension
+is trivial.
+For example, $f(x, y) = \mathrm{sign}(x) \sin y$ leads
+to zero variance in both dimensions, but both dimensions
+obviously change the function values.
+
+Then we prove Proposition~\ref{main:methods:proposition:trivial-dims-not-matter}.
+\begin{proof}
+  From the definition of the trivial dimension,
+  the following holds almost surely for $x_d \in \X_d$ when we assume the $d$-th dimension
+  is trivial$\mathrm{:}$
+  \begin{equation}
+  \begin{aligned}
+    \int_{\xv_{-d} \in \X_{-d}} b(\xv|\Xg, \xv_{-d})\mu_{-d}(d\xv_{-d})
+    =
+    \frac{\mu_{\X}(\Xg)}{\mu_d(\X_d)}\biggl\vert_{x_d} ~\mu_d\text{-}a.e.,
+  \end{aligned}
+  \end{equation}
+  where $\mid_{x_d}$ means that the $d$-th dimension in $\xv$ is $x_d$.
+  Additionally, as the $d$-th dimension of two tasks
+  are trivial, we obtain the following for $\forall \xv_{-d} \in \X_{-d}\mathrm{:}$
+  \begin{equation}
+  \begin{aligned}
+    b(\xv | \Xg_1 \cap \Xg_2, \xv_{-d}) &= \min(b(\xv | \Xg_1, \xv_{-d}), b(\xv | \Xg_2, \xv_{-d})),\\
+    b(\xv | \Xg_1 \cup \Xg_2, \xv_{-d}) &= \max(b(\xv | \Xg_1, \xv_{-d}), b(\xv | \Xg_2, \xv_{-d})) \\
+  \end{aligned}
+  \end{equation}
+  where $\Xg_1, \Xg_2$ are the $\gamma$-sets of tasks 1, 2.
+  As both $b(\xv | \Xg_1, \xv_{-d}), b(\xv | \Xg_2, \xv_{-d})$
+  are also almost everywhere $0$ or $1$ ($\mu_d$-a.e.),
+  $b(\xv | \Xg_1 \cup \Xg_2, \xv_{-d}), b(\xv | \Xg_1 \cap \Xg_2, \xv_{-d})$
+  are almost everywhere $0$ or $1$.
+  Therefore, we obtain$\mathrm{:}$
+  \begin{equation}
+  \begin{aligned}
+    &\int_{\xv_{-d} \in \X_{-d}} b(\xv | \Xg_1 \cap \Xg_2, \xv_{-d})\mu_{-d}(d\xv_{-d}) \\
+    &~~~~~=
+    \frac{\mu_{\X}(\Xg_1 \cap \Xg_2)}{\mu_{d}(\X_d)}\biggl\vert_{x_d} ~\mu_d\text{-}a.e., \\
+    &\int_{\xv_{-d} \in \X_{-d}} b(\xv | \Xg_1 \cup \Xg_2, \xv_{-d})\mu_{-d}(d\xv_{-d}) \\
+    &~~~~~=
+    \frac{\mu_{\X}(\Xg_1 \cup \Xg_2)}{\mu_{d}(\X_d)}\biggl\vert_{x_d}~\mu_d\text{-}a.e.. \\
+  \end{aligned}
+  \label{appx:proofs:eq:intersec-union-is-const}
+  \end{equation}
+  Using these results, the following holds$\mathrm{:}$
+  \begin{equation}
+  \begin{aligned}
+    s(\Xg_1, \Xg_2) &= 
+    \frac{\mu_{\X}(\Xg_1 \cap \Xg_2)}{\mu_{\X}(\Xg_1 \cup \Xg_2)} \\
+    &= \frac{
+      \int_{\xv_{-d} \in \X_{-d}} b(\xv | \Xg_1 \cap \Xg_2, \xv_{-d})\mu_{-d}(d\xv_{-d})
+    }{
+      \int_{\xv_{-d} \in \X_{-d}} b(\xv | \Xg_1 \cup \Xg_2, \xv_{-d})\mu_{-d}(d\xv_{-d})
+    }\\
+    &= \frac{
+      \int_{\xv \in \X} b(\xv | \Xg_1 \cap \Xg_2)\mu_{\X}(d\xv)
+    }{
+      \int_{\xv \in \X} b(\xv | \Xg_1 \cup \Xg_2)\mu_{\X}(d\xv)
+    }
+  \end{aligned}
+  \end{equation}
+  where the last transformation
+  used $\mathrm{Eq.~(\ref{appx:proofs:eq:intersec-union-is-const})}$
+  and this completes the proof.
+\end{proof}

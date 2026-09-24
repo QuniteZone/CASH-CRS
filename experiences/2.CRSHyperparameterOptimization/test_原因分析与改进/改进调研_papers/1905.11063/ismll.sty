@@ -1,0 +1,468 @@
+% ismll.sty -- common styles for ISMLL
+% ----------------------------------------------------------------------
+\ProvidesPackage{ismll}[2018/03/02 ISMLL Package]
+
+\newif\ifismll@styles
+\newif\ifismll@slides
+\newif\ifismll@lecture
+\newif\ifismll@math
+\newif\ifismll@alg
+\newif\ifismll@tables
+\newif\ifismll@lists
+\newif\ifismll@bib
+\newif\ifismll@diag
+\newif\ifismll@legacy
+
+\DeclareOption{styles}{\ismll@stylestrue}
+\DeclareOption{slides}{\ismll@slidestrue}    % default: on in beamer
+\DeclareOption{lecture}{\ismll@lecturetrue}  % default: off
+\DeclareOption{math}{\ismll@mathtrue}
+\DeclareOption{alg}{\ismll@algtrue}
+\DeclareOption{tables}{\ismll@tablestrue}
+\DeclareOption{lists}{\ismll@liststrue}
+\DeclareOption{bib}{\ismll@bibtrue}
+\DeclareOption{diag}{\ismll@diagtrue}
+\DeclareOption{legacy}{\ismll@legacy}        % default: on
+
+\DeclareOption{styles=off}{\ismll@stylesfalse}
+\DeclareOption{slides=off}{\ismll@slidesfalse}    % default: on in beamer
+\DeclareOption{lecture=off}{\ismll@lecturefalse}  % default: off
+\DeclareOption{math=off}{\ismll@mathfalse}
+\DeclareOption{alg=off}{\ismll@algfalse}
+\DeclareOption{tables=off}{\ismll@tablesfalse}
+\DeclareOption{lists=off}{\ismll@listsfalse}
+\DeclareOption{bib=off}{\ismll@bibfalse}
+\DeclareOption{diag=off}{\ismll@diagfalse}
+\DeclareOption{legacy=off}{\ismll@legacyfalse}        % default: on
+
+\ExecuteOptions{styles,math,alg,tables,lists,bib,diag}
+\@ifclassloaded{beamer}{\ExecuteOptions{slides}}{}
+\ProcessOptions\relax
+
+%% 1. styles
+\ifismll@styles
+\usepackage{etoolbox}
+\preto\@classoptionslist{english,}   %% English will be default language [https://tex.stackexchange.com/questions/147243/a-class-with-default-language-settings]
+\usepackage{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{import}
+\RequirePackage[official]{eurosym}
+\DeclareUnicodeCharacter{20AC}{\EUR{}}
+
+\usepackage{rotating}
+\usepackage{calc}
+
+\newcommand\commentout[1]{}
+\fi
+
+%% 2. slides
+\ifismll@slides
+% 2a. slides: style
+% \usetheme[compress]{ISMLL}
+\usepackage[compress]{ismll-document/beamerthemeISMLL}
+\beamertemplatenavigationsymbolsempty
+\usepackage[absolute,overlay]{textpos}
+\setlength{\TPHorizModule}{\textwidth}
+\setlength{\TPVertModule}{\textheight}
+
+\date{}
+\institute[Information Systems and Machine Learning Lab (ISMLL), University of Hildesheim, Germany]{
+	Information Systems and Machine Learning Lab (ISMLL)\\
+        Institute for Computer Science \\
+	University of Hildesheim, Germany
+}
+
+% 2b. slides: colors
+\newcommand\red[1]{{\color{red}{#1}}}        %% also for symbols in mathmode.
+\newcommand\green[1]{{\color{green3}{#1}}}   %% also for symbols in mathmode.
+\newcommand\blue[1]{{\color{blue}{#1}}}      %% also for symbols in mathmode.
+\newcommand\defdum[1]{{\color{red}{\textbf{#1}}}}
+\newcommand\defdumb[1]{{\color{blue}{\textbf{#1}}}}
+\setbeamercolor{postit}{fg=black,bg=yellow}
+
+\definecolor{red2}{rgb}{1,0.5,0.5}
+\definecolor{green2}{rgb}{0.5,1,0.5}
+\definecolor{blue2}{rgb}{0.5,0.5,1}
+\definecolor{green3}{rgb}{0,0.75,0}
+\definecolor{lightred}{rgb}{1.0,0.8,0.8}
+\definecolor{lightgreen}{rgb}{0.8,1.0,0.8}
+
+% 2c. slides: figures
+% TODO: rework. where is it still used?
+\newcommand\exampledir{}  % was: \newcommand\exampledir{svms}
+\newcommand{\includefig}[3][]{%
+  \begin{center}
+  \includegraphics[#1]{fig/\exampledir/#2}
+  \end{center}
+  \ifthenelse{\equal{#3}{}}{}{\hfill\mbox{\tiny [source: #3]}}
+}
+
+\newcommand\providesource[1]{\begin{textblock}{0.95}(0.8,0.98){\scriptsize #1
+
+}\end{textblock}}
+
+% 2d. slides: notes
+\newcommand\please[1]{\begin{textblock}{0.95}(0.025,0.99){\scriptsize #1
+
+}\end{textblock}}
+\newcommand\pleasenote[1]{\begin{textblock}{0.95}(0.025,0.99){\scriptsize Note: #1
+
+}\end{textblock}}
+\newcommand\pleasenoteb[1]{\begin{textblock}{0.95}(0.025,0.97){\scriptsize Note: #1
+
+}\end{textblock}}
+
+% 2e. slides: references
+\newcommand\referencesslide{
+\begin{frame}[t]\frametitle{References}
+% \bibliographystyle{alpha}
+\bibliographystyle{plainnat}
+\tiny
+\bibliography{ISMLL}
+\end{frame}
+}
+
+% 2f. slides: uncover an underbrace [only for math]
+\ifismll@math
+\newcommand\underbraceUncover[3]{{
+\color{normal text.fg!0!normal text.bg}
+\only<#1>{\color{normal text.fg}}
+\underbrace{\usebeamercolor[fg]{text}#2}_{#3}
+}}
+\fi
+\fi
+
+%% 3. lecture
+\ifismll@lecture
+\newcommand\lecturetitlepage{
+\begin{frame}\titlepage
+\end{frame}
+\begin{frame}\frametitle{Outline}
+  \tableofcontents
+\end{frame}
+\addtocounter{framenumber}{-2}
+}
+
+\newcommand\lecturetitlepagewithsyllabus{
+\begin{frame}\titlepage
+\end{frame}
+\addtocounter{framenumber}{-1}
+\include{syllabus}
+\addtocounter{framenumber}{-1}
+\begin{frame}\frametitle{Outline}
+  \tableofcontents
+\end{frame}
+\addtocounter{framenumber}{-1}
+}
+\fi
+
+%% 4. math
+\ifismll@math
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{bbm}
+\usepackage[makeroom]{cancel}
+
+% 4a. math: general
+\newcommand\R{{\mathbb R}}
+\newcommand\N{{\mathbb N}}
+\newcommand\Z{{\mathbb Z}}
+
+\newcommand\ind{\mathbb{I}}
+\newcommand\Pot{\mathcal{P}}
+\DeclareMathOperator*{\img}{img}   % was: \newcommand\img{\mathop{\mathrm{img}}}
+\DeclareMathOperator*{\dom}{dom} 
+
+\DeclareMathOperator*{\argmax}{arg\,max} 
+\DeclareMathOperator*{\argmin}{arg\,min} 
+\DeclareMathOperator{\sign}{\operatorname{sign}}
+\newcommand\deriv[2]{\frac{\partial #1}{\partial #2}}
+
+% 4b. vectors & matrices:
+\newcommand\vect[1]{\left(\begin{array}{c}#1\end{array}\right)}
+\newcommand\mat[2]{\left(\begin{array}{#1}#2\end{array}\right)}
+%% \newcommand\mat[2]{\left(\begin{array}{\rpt{#1}{c}}#2\end{array}\right)}
+
+\DeclareMathOperator*{\diag}{diag} 
+
+% 4c. math: statistics
+\newcommand\EE{{\mathbb{E}}}
+\newcommand\VV{{\mathbb{V}}}
+\DeclareMathOperator{\Normal}{{\cal N}}
+\newcommand\GP{\text{GP}}
+
+% 4d. math: ML
+\newcommand\D{{\cal D}}
+\newcommand\train{^{\text{train}}}
+\newcommand\test{^{\text{test}}}
+\newcommand\val{^{\text{val}}}
+\DeclareMathOperator{\err}{err}
+\DeclareMathOperator{\risk}{risk}
+\DeclareMathOperator{\X}{{\cal X}}
+\DeclareMathOperator{\Y}{{\cal Y}}
+\DeclareMathOperator{\RSS}{\operatorname{RSS}}
+
+% 4e. math: types of "theorems":
+%%\theoremstyle{plain} TODO 2018-08-31 lst: throws an error. find out why and fix. do we need it at all?
+%\newtheorem{lemma}{Lemma}
+%\newtheorem{theorem}{Theorem}
+%\theoremstyle{definition}
+%\newtheorem{definition}{Definition}
+%\newtheorem{example}{Example}
+
+% 4f: math: ":=" with correct spacing
+% bug: does not work inside tikz
+%      https://tex.stackexchange.com/questions/427611/pdflatex-hangs-on-centercolon-plus-tikz
+% \DeclareMathSymbol{:}{{:}}{operators}{"3A} % no space around : in math mode; used for index ranges 1:N.
+% \mathtoolsset{centercolon}    % typeset := with correct spacing and alignment
+
+% 4x. math: misc
+\DeclareMathOperator{\simil}{\operatorname{sim}}
+\DeclareMathOperator{\vol}{\operatorname{vol}}
+\fi
+
+%% 5. alg
+\ifismll@alg
+% 5a. alg: algorithms
+\usepackage{listings}
+\lstdefinestyle{ismll}{tabsize=4, basicstyle=\small\sffamily, columns=flexible, numbers=left,
+  numbersep=5pt, numberstyle=\tiny, stepnumber=1, firstline=1, mathescape=True}
+% \lstset{tabsize=4}
+% \lstset{basicstyle=\small\sffamily}
+% \lstset{columns=flexible}
+% \lstset{numbers=left,numbersep=5pt,numberstyle=\tiny,stepnumber=1,firstline=1}
+%%% \lstset{language=Java}
+% \lstset{mathescape=True}
+\lstset{style=ismll}
+
+% 5b. LaTeX pseudocode
+\lstdefinestyle{latex}{language=TeX, mathescape=false}
+
+% 5c. alg: highlight boxes in algorithms
+\usepackage{tikz}
+\usetikzlibrary{arrows,shapes}
+\tikzset{%
+  remember picture with id/.style={%
+    remember picture,
+    overlay,
+    save picture id=#1,
+  },
+  save picture id/.code={%
+    \edef\pgf@temp{#1}%
+    \immediate\write\pgfutil@auxout{%
+      \noexpand\savepointas{\pgf@temp}{\pgfpictureid}}%
+  },
+  if picture id/.code args={#1#2#3}{%
+    \@ifundefined{save@pt@#1}{%
+      \pgfkeysalso{#3}%
+    }{
+      \pgfkeysalso{#2}%
+    }
+  },
+  onslide/.code args={<#1>#2}{%
+    \only<#1>{\pgfkeysalso{#2}}%
+  },
+  alt/.code args={<#1>#2#3}{%
+    \alt<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}%
+  },
+}
+
+\def\savepointas#1#2{%
+  \expandafter\gdef\csname save@pt@#1\endcsname{#2}%
+}
+
+\def\tmk@labeldef#1,#2\@nil{%
+  \def\tmk@label{#1}%
+  \def\tmk@def{#2}%
+}
+
+\tikzdeclarecoordinatesystem{pic}{%
+  \pgfutil@in@,{#1}%
+  \ifpgfutil@in@%
+    \tmk@labeldef#1\@nil
+  \else
+    \tmk@labeldef#1,\pgfpointorigin\@nil
+  \fi
+  \@ifundefined{save@pt@\tmk@label}{%
+    \tikz@scan@one@point\pgfutil@firstofone\tmk@def
+  }{%
+  \pgfsys@getposition{\csname save@pt@\tmk@label\endcsname}\save@orig@pic%
+  \pgfsys@getposition{\pgfpictureid}\save@this@pic%
+  \pgf@process{\pgfpointorigin\save@this@pic}%
+  \pgf@xa=\pgf@x
+  \pgf@ya=\pgf@y
+  \pgf@process{\pgfpointorigin\save@orig@pic}%
+  \advance\pgf@x by -\pgf@xa
+  \advance\pgf@y by -\pgf@ya
+  }%
+}
+\newcommand\tikzmark[2][]{%
+\tikz[remember picture with id=#2] #1;}
+
+\ifismll@slides
+\newcommand<>{\boxto}[2][1.4]{%
+\only#3{\tikz[remember picture,overlay]
+\fill[fill=mybrown,rectangle,rounded corners]
+(pic cs:#2) ++(#1,-.25) rectangle (-.2,0.4)
+%% (pic cs:#1) ++(1.4,-.25) rectangle (-.2,0.4)
+;}%
+}
+\fi
+\fi
+
+%% 6. tables
+%\ifismll@tables
+%\usepackage{colortbl}
+%
+%\definecolor{highlight}{rgb}{1.0,0.8,0}
+%\newcommand{\headerrow}{\rowcolor{highlight}}
+%
+%\newcolumntype{Y}{>{\raggedright\arraybackslash}X} 
+%\newcolumntype{h}{>{\columncolor{highlight}}}
+%
+%%% colored and skew table headers
+%\newcommand\tskew[1]{\begin{rotate}{60}#1\end{rotate}}
+%\definecolor{highlight}{rgb}{1.0,0.8,0}
+%\definecolor{lightgreen}{rgb}{0.6,0.9,0.6}
+%\newcommand\thead[1]{\multicolumn{1}{>{\columncolor{highlight}}c}{#1}}
+%\newcommand\theat[1]{\multicolumn{1}{>{\columncolor{lightgreen}}r}{#1}}
+%\fi
+
+%% 7. lists (and other structure)
+\ifismll@lists
+% 7a. lists: letlist
+\newcounter{letlistcounter}
+\newenvironment{letlist}[1]{ 
+  \begin{list}{\ifnumcomp{\value{letlistcounter}}{=}{1}{#1}{}}%
+  {\usecounter{letlistcounter}%
+   \setlength\itemsep{0pt}%
+   \setlength\parsep{0pt}%
+   \setlength\topsep{0pt}%
+   \setlength\labelwidth{\widthof{#1}}%
+   % \setlength\itemindent{\widthof{#1}}%
+   \setlength\itemindent{0pt}%
+   \setlength\leftmargin{\widthof{#1 }}%
+}
+}{
+  \end{list}
+}
+% \newenvironment{letlis}{ 
+%   \begin{itemize}
+%    \setlength\itemsep{0pt}%
+%    \setlength\parsep{0pt}%
+%    \setlength\topsep{0pt}%
+%    % \setlength\labelwidth{10cm}%
+%    \setlength\itemindent{-10pt}%
+%    \setlength\leftmargin{1.2cm}
+% }{
+%   \end{itemize}
+% }
+
+% 7b. lists: indented new line
+\newcommand\nlindent[1]{\\ \hspace*{0cm}\phantom{#1}}
+
+% 7c. lists: spacing between items [only on slides]
+\ifismll@slides
+\usepackage{xpatch}
+
+\newlength{\myitemsep}
+\setlength\myitemsep{2ex}
+\newlength{\myitemsepii}
+\setlength\myitemsepii{1ex}
+\newlength{\myitemsepiii}
+\setlength\myitemsepiii{0.5ex}
+\xpatchcmd{\itemize}
+  {\def\makelabel}
+  {\ifnum\@itemdepth=1\relax
+     \setlength\itemsep{\myitemsep}% separation for first level
+   \else
+     \ifnum\@itemdepth=2\relax
+       \setlength\itemsep{\myitemsepii}% separation for second level
+     \else
+       \ifnum\@itemdepth=3\relax
+         \setlength\itemsep{\myitemsepiii}% separation for third level
+   \fi\fi\fi\def\makelabel
+  }
+ {}
+ {}
+
+\newenvironment{itemizetight}{%
+  \setlength\myitemsep{0pt}
+  \setlength\myitemsepii{0pt}
+  \setlength\myitemsepiii{0pt}
+  \begin{itemize}%
+}{%
+  \end{itemize}%
+}
+\fi
+\fi
+
+%% 8. bib
+%\ifismll@bib
+%\usepackage[authoryear,square]{natbib}
+
+% 8b. biblatex (does not work with outdated opensuse 12.1)
+%\usepackage[style=authoryear, backend=biber, isbn=false, url=false, doi=false]{biblatex}
+%\addbibresource{ba.bib}
+%\setlength{\bibhang}{1em}% reset indentation in bibliographies in beamer; see http://mrunix.de/forums/showthread.php?t=67284
+%\setlength{\bibitemsep}{4pt}
+%\renewcommand{\labelnamepunct}{\addcolon\addspace}
+%\renewcommand{\bibfont}{\normalfont\scriptsize}
+%\DeclareFieldFormat
+%  [article,inbook,incollection,inproceedings,patent,thesis,unpublished]
+%  {title}{\mkbibemph{#1}}
+
+%\fi
+
+%% 9. diag
+\ifismll@diag
+\usepackage{tikz}
+\usetikzlibrary{arrows,shapes}
+\fi
+
+%% X. legacy
+\ifismll@legacy
+% Xa. algorithm:
+%\usepackage{algorithm}
+%\usepackage[noend]{algpseudocode}
+% \usepackage{bar}
+
+% Xb. verbatim
+\usepackage{verbatim}
+
+% Xc. repeat
+%% see http://tex.stackexchange.com/questions/37393/repeating-simple-text
+%%\usepackage{forloop}% http://ctan.org/pkg/forloop
+%%\newcounter{loopcntr}
+%%\newcommand{\rpt}[2][1]{%
+%%  \forloop{loopcntr}{0}{\value{loopcntr}<#1}{#2}%
+%%}
+%% does not work in an argument of array.
+
+% Xd. nofigure (BN lecture)
+\newenvironment{nofigure}{%
+  \refstepcounter{figure}
+  \renewcommand\caption[1]{\Large\figurename~\thefigure: ##1\par}
+}{%
+}
+% Xe. includefigb (ML lecture 0)
+\newcommand{\includefigb}[3][]{%
+%%  \begin{figure}
+  \begin{center}
+  #3\includegraphics[#1]{fig/\exampledir/#2}
+  \end{center}
+%%  \ifthenelse{\equal{#3}{}}{}{\caption{#3}}
+%%  \end{figure}
+}
+% Xf. dropreference (not used at all?)
+\newcommand\dropreference[1]{\vfill{\tiny [#1]
+
+}}
+
+% Xx. misc
+\DeclareMathOperator{\cov}{\operatorname{cov}}
+\newcommand\normal{{\cal N}}  % normal distribution
+\fi
+
+\endinput

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "cash-research"
+version = "1.0.0"
+description = "CASH (Combined Algorithm Selection and Hyperparameter) 问题研究"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "pyyaml",
+    "openml",
+    "matplotlib",
+    "openai",
+]
+
+[tool.setuptools.packages.find]
+include = [
+    "Config*",
+    "DATA*",
+    "Utils*",
+    "MetaFeatures*",
+    "pipelines*",
+]
+
+[tool.setuptools.package-data]
+"DATA" = ["**/*.csv", "**/*.json", "**/*.pkl", "**/*.db"]
+"Config" = ["*.yaml"]

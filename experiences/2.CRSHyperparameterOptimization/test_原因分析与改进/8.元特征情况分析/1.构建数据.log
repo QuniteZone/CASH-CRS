@@ -1,0 +1,52 @@
+[日志文件] /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/test_原因分析与改进/8.元特征情况分析/1.构建数据.log
+source_dir:/home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/DATA/SourceDatasets
+phase2_dir:/home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations
+phase3_dir:/home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase3_evaluations
+元特征缓存: 423 个数据集, 168 维特征
+
+基线算法: ['BASELINE_LogisticRegression', 'BASELINE_MLP', 'BASELINE_RandomForest', 'BASELINE_SVM', 'BASELINE_XGBoost']
+有基线得分的数据集: 48
+
+第二阶段推荐文件数: 48
+有 s_sim 的 target: 48, 共计 1200 条
+有 selected_datasets 的 target: 48, 共计 1440 条候选记录
+
+未配置多视图（views），跳过视图相似度计算
+  target_dataset_id              config_id                          source_dataset     S_sim        algorithm  ...  BASELINE_RandomForest  BASELINE_SVM  BASELINE_XGBoost  best_base  score_gain
+0      2dplanes_215  tabr_64f1bcfcf90fe9b3                           abalone_42726 -0.078325  NeuralNetFastAI  ...               0.763042      0.754682          0.768059   0.768059   -0.007694
+1      2dplanes_215  tabr_af66aa4777258e43                           abalone_42726 -0.078325  NeuralNetFastAI  ...               0.763042      0.754682          0.768059   0.768059   -0.002978
+2      2dplanes_215  tabr_ae47c11e2da4b14a                          OVA_Ovary_1166 -0.085743         LightGBM  ...               0.763042      0.754682          0.768059   0.768059   -0.122025
+3      2dplanes_215  tabr_fb8860b1f272f054                          OVA_Ovary_1166 -0.085743         LightGBM  ...               0.763042      0.754682          0.768059   0.768059   -0.161877
+4      2dplanes_215  tabr_80cf4920b291c312                                pc2_1069 -0.082992  NeuralNetFastAI  ...               0.763042      0.754682          0.768059   0.768059   -0.005473
+5      2dplanes_215  askl_9a8893b5c1ed32b6                       volcanoes-b5_1535 -0.062987    decision_tree  ...               0.763042      0.754682          0.768059   0.768059   -0.372740
+6      2dplanes_215  tabr_b9e068062a2c0cde                    ozone-level-8hr_1487 -0.085820  NeuralNetFastAI  ...               0.763042      0.754682          0.768059   0.768059   -0.007166
+7      2dplanes_215  tabr_47177fba3b7d0950             Amazon_employee_access_4135 -0.076386         CatBoost  ...               0.763042      0.754682          0.768059   0.768059    0.002192
+8      2dplanes_215  tabr_30c3c8823ed46edb                                pc2_1069 -0.082992  NeuralNetFastAI  ...               0.763042      0.754682          0.768059   0.768059   -0.000497
+9      2dplanes_215  tabr_a381fbd1bb82ce28  climate-model-simulation-crashes_40994 -0.077748  NeuralNetFastAI  ...               0.763042      0.754682          0.768059   0.768059   -0.007044
+
+[10 rows x 521 columns]
+第三阶段数据: 1192 条记录, 48 个数据集, 285 个配置
+总列数: 521 (504 维元特征(src+tgt+diff), +1 维视图相似度 + 其他字段)
+
+已构建 9 个复合评估特征:
+  first_OLS_All_Features: 均值=0.092624, 标准差=0.082865
+  first_Ridge_1: 均值=0.092680, 标准差=0.082809
+  first_Ridge_150: 均值=0.092831, 标准差=0.081702
+  first_Ridge_Pair: 均值=0.092680, 标准差=0.082809
+  first_Ridge_Struct_38: 均值=0.094843, 标准差=0.048630
+  first_Stacking_Feature: 均值=0.094096, 标准差=0.066680
+  first_Ridge_10: 均值=0.094036, 标准差=0.071601
+  first_Ridge_100: 均值=0.094397, 标准差=0.060518
+  first_Ridge_1000: 均值=0.094552, 标准差=0.041560
+已保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/test_原因分析与改进/8.元特征情况分析/phase3_with_meta_features.csv
+文件大小: 9.9 MB
+
+============================================================
+数据完整性验证
+============================================================
+有 source_dataset 的记录: 1192 / 1192 (100.0%)
+唯一 source_dataset 数量: 138
+source_dataset 不在 meta_cache 中的记录数: 0
+同 (target,source) 组合内 diff_nr_inst 不一致的组数: 0 (应为0)
+每 target_dataset 有 source 的记录数: 均值=24.8, 范围=[23, 25]
+验证完成

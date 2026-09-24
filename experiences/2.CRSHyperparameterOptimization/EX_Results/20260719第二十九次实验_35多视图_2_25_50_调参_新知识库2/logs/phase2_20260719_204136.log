@@ -1,0 +1,476 @@
+2026-07-19 20:41:36 
+[*] 日志文件: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/logs/phase2_20260719_204136.log
+
+2026-07-19 20:41:36 ======================================================================
+2026-07-19 20:41:36   Phase2: CRS 推荐（两阶段架构）
+2026-07-19 20:41:36 ======================================================================
+2026-07-19 20:41:37 [*] 测试集: 50 个
+2026-07-19 20:41:37 [*] 两阶段架构: Phase1 top_k_sim=20, Phase2 top_k_config=25, n_push=2
+2026-07-19 20:41:37 [*] 留一法: 启用（每测试集仅排除自身及其同系列）
+2026-07-19 20:41:37 [✓] 使用归一化元特征缓存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/DATA/raw_sources/data/Meta_Features_Norm_Cache_20260629_041033.json
+2026-07-19 20:41:37 
+[*] 正在加载知识库...
+2026-07-19 20:41:39     算法类型 (49): ['gradient_boosting', 'passive_aggressive', 'mlp', 'qda', 'random_forest', 'extra_trees', 'decision_tree', 'adaboost', 'k_nearest_neighbors', 'gaussian_nb', 'bernoulli_nb', 'lda', 'sgd', 'libsvm_svc', 'XGBClassifier', 'SVC', 'GradientBoostingClassifier', 'RandomForestClassifier', 'DecisionTreeClassifier', 'PassiveAggressiveClassifier', 'ExtraTreesClassifier', 'LogisticRegression', 'AdaBoostClassifier', 'BernoulliNB', 'KNeighborsClassifier', 'LinearSVC', 'MultinomialNB', 'xgb', 'rf', 'svm', 'lr', 'nn', 'LinearModel', 'NeuralNetFastAI', 'NeuralNetTorch', 'KNeighbors', 'ExtraTrees', 'CatBoost', 'LightGBM', 'RandomForest', 'XGBoost', 'FTTransformer', 'TabPFN', 'MLP', 'HistGradientBoostingTree', 'Resnet', 'GradientBoostingTree', 'SAINT', 'FT Transformer']
+2026-07-19 20:41:39 [*] 并行 workers: 32
+2026-07-19 20:41:39 [*] 待处理数据集: 50 个 (跳过 0 个)
+2026-07-19 20:41:41     留一法: 排除系列 '2dplanes'
+2026-07-19 20:41:41   ▶ 2dplanes_215.csv
+2026-07-19 20:41:41     特征提取: 0s , 特征数量 168
+2026-07-19 20:41:42     多视图相似度: 352 个候选数据集, 1.09s
+2026-07-19 20:41:42     留一法: 排除系列 'Airlines_DepDelay'
+2026-07-19 20:41:42   ▶ Airlines_DepDelay_10M_42728.csv
+2026-07-19 20:41:42     特征提取: 0s , 特征数量 168
+2026-07-19 20:41:43     多视图相似度: 352 个候选数据集, 1.08s
+2026-07-19 20:41:43     留一法: 排除系列 'Airlines_DepDelay'
+2026-07-19 20:41:43   ▶ Airlines_DepDelay_1M_42721.csv
+2026-07-19 20:41:43     特征提取: 0s , 特征数量 168
+2026-07-19 20:41:44     留一法: 排除系列 'Mercedes_Benz_Greener_Manufacturing'
+2026-07-19 20:41:44   ▶ Mercedes_Benz_Greener_Manufacturing_42570.csv
+2026-07-19 20:41:44     特征提取: 0s , 特征数量 168
+2026-07-19 20:41:44     多视图相似度: 352 个候选数据集, 1.04s
+2026-07-19 20:41:45     多视图相似度: 352 个候选数据集, 1.05s
+2026-07-19 20:41:45     留一法: 排除系列 'MiamiHousing'
+2026-07-19 20:41:45   ▶ MiamiHousing2016_43093.csv
+2026-07-19 20:41:45     特征提取: 0s , 特征数量 168
+2026-07-19 20:41:46     多视图相似度: 352 个候选数据集, 0.64s
+2026-07-19 20:41:47     留一法: 排除系列 'QSAR-TID'
+2026-07-19 20:41:47   ▶ QSAR-TID-10980_3277.csv
+2026-07-19 20:41:47     特征提取: 0s , 特征数量 168
+2026-07-19 20:41:48     多视图相似度: 351 个候选数据集, 1.11s
+2026-07-19 20:41:48     留一法: 排除系列 'SAT11-HAND-runtime-regression'
+2026-07-19 20:41:48   ▶ SAT11-HAND-runtime-regression_41980.csv
+2026-07-19 20:41:48     特征提取: 0s , 特征数量 168
+2026-07-19 20:41:49     多视图相似度: 352 个候选数据集, 1.08s
+2026-07-19 20:41:49     留一法: 排除系列 'SPECTF'
+2026-07-19 20:41:49   ▶ SPECTF_337.csv
+2026-07-19 20:41:49     特征提取: 0s , 特征数量 168
+2026-07-19 20:41:51     多视图相似度: 352 个候选数据集, 1.07s
+2026-07-19 20:41:51     留一法: 排除系列 'Santander_transaction_value'
+2026-07-19 20:41:51   ▶ Santander_transaction_value_42572.csv
+2026-07-19 20:41:51     特征提取: 0s , 特征数量 168
+2026-07-19 20:41:52     多视图相似度: 352 个候选数据集, 1.05s
+2026-07-19 20:41:52     留一法: 排除系列 'Yolanda'
+2026-07-19 20:41:52   ▶ Yolanda_42705.csv
+2026-07-19 20:41:52     特征提取: 0s , 特征数量 168
+2026-07-19 20:41:53     多视图相似度: 352 个候选数据集, 1.05s
+2026-07-19 20:41:53     留一法: 排除系列 'anneal'
+2026-07-19 20:41:53   ▶ anneal_2.csv
+2026-07-19 20:41:53     特征提取: 0s , 特征数量 168
+2026-07-19 20:41:54     多视图相似度: 353 个候选数据集, 1.09s
+2026-07-19 20:41:55     留一法: 排除系列 'arsenic-female-bladder'
+2026-07-19 20:41:55   ▶ arsenic-female-bladder_533.csv
+2026-07-19 20:41:55     特征提取: 0s , 特征数量 168
+2026-07-19 20:41:55     多视图相似度: 352 个候选数据集, 0.67s
+2026-07-19 20:41:56     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.1572, 2.2252], 0.00s)2026-07-19 20:41:56     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.6093, 2.6974], 0.00s)2026-07-19 20:41:56     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.2764, 2.1171], 0.00s)
+2026-07-19 20:41:56     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.5842, 2.4967], 0.00s)
+2026-07-19 20:41:56     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [0.9344, 2.6837], 0.00s)
+2026-07-19 20:41:56     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [0.6796, 1.2918], 0.00s)
+2026-07-19 20:41:56     Phase 1: 351 个候选数据集 → 取 top-20 个 (sim 范围 [0.2884, 1.6199], 0.00s)
+2026-07-19 20:41:56     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.1867, 1.8497], 0.00s)
+2026-07-19 20:41:56     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [0.6933, 1.4083], 0.00s)
+
+2026-07-19 20:41:56     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [0.9155, 2.2252], 0.00s)
+2026-07-19 20:41:56     留一法: 排除系列 'black_friday'
+2026-07-19 20:41:56     Phase 2: 20/20 数据集有兼容配置, 135525 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+
+2026-07-19 20:41:56     Phase 2: 20/20 数据集有兼容配置, 103437 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:41:56     Phase 2: 20/20 数据集有兼容配置, 20932 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)2026-07-19 20:41:56   ▶ black_friday_41540.csv
+2026-07-19 20:41:56     Phase 2: 20/20 数据集有兼容配置, 116272 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:41:56     Phase 2: 20/20 数据集有兼容配置, 112243 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+
+2026-07-19 20:41:56     特征提取: 0s , 特征数量 168
+2026-07-19 20:41:56     Phase 2: 20/20 数据集有兼容配置, 183073 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:41:56     Phase 2: 20/20 数据集有兼容配置, 195834 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.02s)
+2026-07-19 20:41:56     Phase 2: 20/20 数据集有兼容配置, 189321 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.02s)
+2026-07-19 20:41:56     Phase 2: 20/20 数据集有兼容配置, 114212 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)2026-07-19 20:41:56     Phase 1: 353 个候选数据集 → 取 top-20 个 (sim 范围 [0.6056, 1.0481], 0.00s)
+
+2026-07-19 20:41:56     Phase 2: 20/20 数据集有兼容配置, 204325 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.03s)
+2026-07-19 20:41:56     Phase 2: 20/20 数据集有兼容配置, 489240 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:41:56     构建输出: 25 个推荐配置, 0.03s
+2026-07-19 20:41:56     构建输出: 25 个推荐配置, 0.03s
+2026-07-19 20:41:56     构建输出: 25 个推荐配置, 0.03s
+2026-07-19 20:41:56     构建输出: 25 个推荐配置, 0.04s
+2026-07-19 20:41:56     构建输出: 25 个推荐配置, 0.04s2026-07-19 20:41:56     构建输出: 25 个推荐配置, 0.03s
+
+2026-07-19 20:41:56     构建输出: 25 个推荐配置, 0.03s
+2026-07-19 20:41:56     构建输出: 25 个推荐配置, 0.03s
+2026-07-19 20:41:56     构建输出: 25 个推荐配置, 0.13s
+2026-07-19 20:41:56     构建输出: 25 个推荐配置, 0.27s
+2026-07-19 20:41:56     构建输出: 25 个推荐配置, 0.27s
+2026-07-19 20:41:56     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.4903, 2.4573], 0.00s)
+2026-07-19 20:41:56     Phase 2: 20/20 数据集有兼容配置, 287855 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:41:57     构建输出: 25 个推荐配置, 0.27s
+2026-07-19 20:41:57     基线: +8, 总计候选: 33
+2026-07-19 20:41:57     基线: +8, 总计候选: 33
+2026-07-19 20:41:57     基线: +8, 总计候选: 33
+2026-07-19 20:41:57     基线: +8, 总计候选: 33
+2026-07-19 20:41:57     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/QSAR-TID-10980_3277_recommendation.json
+2026-07-19 20:41:57     基线: +8, 总计候选: 33
+2026-07-19 20:41:57     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/Airlines_DepDelay_1M_42721_recommendation.json
+2026-07-19 20:41:57     基线: +8, 总计候选: 33
+2026-07-19 20:41:57     多视图相似度: 352 个候选数据集, 1.07s
+2026-07-19 20:41:57     基线: +8, 总计候选: 33
+2026-07-19 20:41:57     基线: +8, 总计候选: 33
+2026-07-19 20:41:57     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/Yolanda_42705_recommendation.json
+2026-07-19 20:41:57     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/SPECTF_337_recommendation.json
+2026-07-19 20:41:57     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/Airlines_DepDelay_10M_42728_recommendation.json
+2026-07-19 20:41:57     留一法: 排除系列 'boston'
+2026-07-19 20:41:57   ▶ boston_531.csv
+2026-07-19 20:41:57     特征提取: 0s , 特征数量 168
+2026-07-19 20:41:57     基线: +8, 总计候选: 33
+2026-07-19 20:41:57     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/MiamiHousing2016_43093_recommendation.json
+2026-07-19 20:41:57     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/Santander_transaction_value_42572_recommendation.json
+2026-07-19 20:41:57     基线: +8, 总计候选: 33
+2026-07-19 20:41:57     基线: +8, 总计候选: 33
+2026-07-19 20:41:57     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/Mercedes_Benz_Greener_Manufacturing_42570_recommendation.json
+2026-07-19 20:41:57     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/anneal_2_recommendation.json
+2026-07-19 20:41:57     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/SAT11-HAND-runtime-regression_41980_recommendation.json
+2026-07-19 20:41:57     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/2dplanes_215_recommendation.json
+2026-07-19 20:41:57     基线: +8, 总计候选: 33
+2026-07-19 20:41:57     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/arsenic-female-bladder_533_recommendation.json
+2026-07-19 20:41:58   进度: 10/50 (OK 10, fail 0) | 已耗时 19s | 预估剩余 76s
+2026-07-19 20:41:58     多视图相似度: 352 个候选数据集, 1.02s
+2026-07-19 20:41:58     留一法: 排除系列 'car-evaluation'
+2026-07-19 20:41:58   ▶ car-evaluation_40664.csv
+2026-07-19 20:41:58     特征提取: 0s , 特征数量 168
+2026-07-19 20:41:58     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [0.8682, 1.7468], 0.00s)
+2026-07-19 20:41:58     Phase 2: 20/20 数据集有兼容配置, 129841 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:41:58     构建输出: 25 个推荐配置, 0.01s
+2026-07-19 20:41:59     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.1643, 1.7911], 0.00s)
+2026-07-19 20:41:59     Phase 2: 20/20 数据集有兼容配置, 178482 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:41:59     构建输出: 25 个推荐配置, 0.10s
+2026-07-19 20:41:59     多视图相似度: 352 个候选数据集, 1.10s
+2026-07-19 20:42:00     基线: +8, 总计候选: 33
+2026-07-19 20:42:00     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/black_friday_41540_recommendation.json
+2026-07-19 20:42:00     留一法: 排除系列 'clean'
+2026-07-19 20:42:00   ▶ clean1_40665.csv
+2026-07-19 20:42:00     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:00     基线: +8, 总计候选: 33
+2026-07-19 20:42:01     多视图相似度: 351 个候选数据集, 1.05s
+2026-07-19 20:42:01     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/boston_531_recommendation.json
+2026-07-19 20:42:01     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [0.5172, 1.7971], 0.00s)
+2026-07-19 20:42:01     Phase 2: 20/20 数据集有兼容配置, 392079 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:42:01     留一法: 排除系列 'cloud'
+2026-07-19 20:42:01   ▶ cloud_210.csv
+2026-07-19 20:42:01     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:01     构建输出: 25 个推荐配置, 0.51s
+2026-07-19 20:42:02     Phase 1: 351 个候选数据集 → 取 top-20 个 (sim 范围 [0.4748, 1.8949], 0.00s)
+2026-07-19 20:42:02     Phase 2: 20/20 数据集有兼容配置, 126150 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:02     构建输出: 25 个推荐配置, 0.04s
+2026-07-19 20:42:02     多视图相似度: 352 个候选数据集, 1.10s
+2026-07-19 20:42:02     留一法: 排除系列 'colleges_usnews'
+2026-07-19 20:42:02   ▶ colleges_usnews_538.csv
+2026-07-19 20:42:02     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:02     基线: +8, 总计候选: 33
+2026-07-19 20:42:02     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/car-evaluation_40664_recommendation.json
+2026-07-19 20:42:03     基线: +8, 总计候选: 33
+2026-07-19 20:42:03     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/clean1_40665_recommendation.json
+2026-07-19 20:42:03     多视图相似度: 352 个候选数据集, 1.08s
+2026-07-19 20:42:04     留一法: 排除系列 'collins'
+2026-07-19 20:42:04   ▶ collins_40971.csv
+2026-07-19 20:42:04     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:04     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [0.7968, 1.3031], 0.00s)
+2026-07-19 20:42:04     Phase 2: 20/20 数据集有兼容配置, 151236 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:42:05     多视图相似度: 352 个候选数据集, 1.07s
+2026-07-19 20:42:05     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.2145, 2.0191], 0.00s)
+2026-07-19 20:42:05     Phase 2: 20/20 数据集有兼容配置, 317494 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:42:05     构建输出: 25 个推荐配置, 0.03s
+2026-07-19 20:42:05     留一法: 排除系列 'cpu_small'
+2026-07-19 20:42:05   ▶ cpu_small_735.csv
+2026-07-19 20:42:05     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:05     构建输出: 25 个推荐配置, 1.42s
+2026-07-19 20:42:06     基线: +8, 总计候选: 33
+2026-07-19 20:42:06     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/colleges_usnews_538_recommendation.json
+2026-07-19 20:42:06     基线: +8, 总计候选: 33
+2026-07-19 20:42:06     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.2850, 2.1310], 0.00s)
+2026-07-19 20:42:06     Phase 2: 20/20 数据集有兼容配置, 348155 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:42:06     多视图相似度: 352 个候选数据集, 1.08s
+2026-07-19 20:42:06     留一法: 排除系列 'delays_zurich_transport'
+2026-07-19 20:42:06   ▶ delays_zurich_transport_42495.csv
+2026-07-19 20:42:06     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:06     构建输出: 25 个推荐配置, 0.32s
+2026-07-19 20:42:06     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/cloud_210_recommendation.json
+2026-07-19 20:42:07     基线: +8, 总计候选: 33
+2026-07-19 20:42:07     多视图相似度: 353 个候选数据集, 1.14s
+2026-07-19 20:42:07     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/collins_40971_recommendation.json
+2026-07-19 20:42:07     留一法: 排除系列 'diamonds'
+2026-07-19 20:42:07   ▶ diamonds_42225.csv
+2026-07-19 20:42:07     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:08     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.4639, 2.4778], 0.00s)
+2026-07-19 20:42:08     Phase 2: 20/20 数据集有兼容配置, 159822 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:08     构建输出: 25 个推荐配置, 0.16s
+2026-07-19 20:42:08     多视图相似度: 352 个候选数据集, 1.04s
+2026-07-19 20:42:09     基线: +8, 总计候选: 33
+2026-07-19 20:42:09     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/cpu_small_735_recommendation.json
+2026-07-19 20:42:09     留一法: 排除系列 'dis'
+2026-07-19 20:42:09   ▶ dis_40713.csv
+2026-07-19 20:42:09     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:09     Phase 1: 353 个候选数据集 → 取 top-20 个 (sim 范围 [1.0178, 2.0499], 0.00s)
+2026-07-19 20:42:09     Phase 2: 20/20 数据集有兼容配置, 225771 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:42:09     构建输出: 25 个推荐配置, 0.03s
+2026-07-19 20:42:09   进度: 20/50 (OK 20, fail 0) | 已耗时 31s | 预估剩余 46s
+2026-07-19 20:42:10     多视图相似度: 352 个候选数据集, 1.05s
+2026-07-19 20:42:10     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.4918, 3.2085], 0.00s)
+2026-07-19 20:42:10     Phase 2: 20/20 数据集有兼容配置, 76110 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:10     构建输出: 25 个推荐配置, 0.03s
+2026-07-19 20:42:10     基线: +8, 总计候选: 33
+2026-07-19 20:42:10     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/delays_zurich_transport_42495_recommendation.json
+2026-07-19 20:42:10     留一法: 排除系列 'fri'
+2026-07-19 20:42:10   ▶ fri_c1_1000_50_837.csv
+2026-07-19 20:42:10     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:11     基线: +8, 总计候选: 33
+2026-07-19 20:42:11     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/diamonds_42225_recommendation.json
+2026-07-19 20:42:11     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [0.7463, 2.1775], 0.00s)
+2026-07-19 20:42:11     Phase 2: 20/20 数据集有兼容配置, 331094 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:42:11     多视图相似度: 343 个候选数据集, 1.19s
+2026-07-19 20:42:11     构建输出: 25 个推荐配置, 0.19s
+2026-07-19 20:42:11     留一法: 排除系列 'haberman'
+2026-07-19 20:42:11   ▶ haberman_43.csv
+2026-07-19 20:42:11     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:12     基线: +8, 总计候选: 33
+2026-07-19 20:42:12     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/dis_40713_recommendation.json
+2026-07-19 20:42:12     多视图相似度: 352 个候选数据集, 1.13s
+2026-07-19 20:42:13     留一法: 排除系列 'house_prices_nominal'
+2026-07-19 20:42:13   ▶ house_prices_nominal_42563.csv
+2026-07-19 20:42:13     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:13     Phase 1: 343 个候选数据集 → 取 top-20 个 (sim 范围 [1.0747, 2.4102], 0.00s)
+2026-07-19 20:42:13     Phase 2: 20/20 数据集有兼容配置, 74065 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:13     构建输出: 25 个推荐配置, 0.02s
+2026-07-19 20:42:14     多视图相似度: 352 个候选数据集, 1.13s
+2026-07-19 20:42:14     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.2311, 2.7093], 0.00s)
+2026-07-19 20:42:14     Phase 2: 20/20 数据集有兼容配置, 30416 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:14     构建输出: 25 个推荐配置, 0.09s
+2026-07-19 20:42:14     基线: +8, 总计候选: 33
+2026-07-19 20:42:14     留一法: 排除系列 'house_sales'
+2026-07-19 20:42:14   ▶ house_sales_42731.csv
+2026-07-19 20:42:14     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:14     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/fri_c1_1000_50_837_recommendation.json
+2026-07-19 20:42:15     基线: +8, 总计候选: 33
+2026-07-19 20:42:15     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/haberman_43_recommendation.json
+2026-07-19 20:42:15     多视图相似度: 352 个候选数据集, 1.14s
+2026-07-19 20:42:15     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [0.7950, 1.3505], 0.00s)
+2026-07-19 20:42:15     Phase 2: 20/20 数据集有兼容配置, 150323 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:15     构建输出: 25 个推荐配置, 0.02s
+2026-07-19 20:42:16     留一法: 排除系列 'hypothyroid'
+2026-07-19 20:42:16   ▶ hypothyroid_57.csv
+2026-07-19 20:42:16     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:16     基线: +8, 总计候选: 33
+2026-07-19 20:42:17     多视图相似度: 352 个候选数据集, 1.06s
+2026-07-19 20:42:17     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/house_prices_nominal_42563_recommendation.json
+2026-07-19 20:42:17     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.0319, 2.1171], 0.00s)
+2026-07-19 20:42:17     Phase 2: 20/20 数据集有兼容配置, 221292 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:17     构建输出: 25 个推荐配置, 0.13s
+2026-07-19 20:42:17     留一法: 排除系列 'ionosphere'
+2026-07-19 20:42:17   ▶ ionosphere_59.csv
+2026-07-19 20:42:17     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:18     基线: +8, 总计候选: 33
+2026-07-19 20:42:18     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/house_sales_42731_recommendation.json
+2026-07-19 20:42:18     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [0.6243, 2.2488], 0.00s)
+2026-07-19 20:42:18     Phase 2: 20/20 数据集有兼容配置, 236814 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:42:18     构建输出: 25 个推荐配置, 0.02s
+2026-07-19 20:42:18     多视图相似度: 352 个候选数据集, 1.11s
+2026-07-19 20:42:18     留一法: 排除系列 'kdd_el_nino-small'
+2026-07-19 20:42:18   ▶ kdd_el_nino-small_839.csv
+2026-07-19 20:42:18     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:19     基线: +8, 总计候选: 33
+2026-07-19 20:42:19     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/hypothyroid_57_recommendation.json
+2026-07-19 20:42:20     多视图相似度: 352 个候选数据集, 1.11s
+2026-07-19 20:42:20     留一法: 排除系列 'kin8nm'
+2026-07-19 20:42:20   ▶ kin8nm_189.csv
+2026-07-19 20:42:20     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:20     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [0.7462, 2.1656], 0.00s)
+2026-07-19 20:42:20     Phase 2: 20/20 数据集有兼容配置, 158831 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:42:20     构建输出: 25 个推荐配置, 0.14s
+2026-07-19 20:42:21     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.4732, 2.7775], 0.00s)
+2026-07-19 20:42:21     多视图相似度: 352 个候选数据集, 1.13s
+2026-07-19 20:42:21     Phase 2: 20/20 数据集有兼容配置, 89788 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:21     构建输出: 25 个推荐配置, 0.02s
+2026-07-19 20:42:21     基线: +8, 总计候选: 33
+2026-07-19 20:42:21     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/ionosphere_59_recommendation.json
+2026-07-19 20:42:21     留一法: 排除系列 'led'
+2026-07-19 20:42:21   ▶ led7_40678.csv
+2026-07-19 20:42:21     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:22     基线: +8, 总计候选: 33
+2026-07-19 20:42:22     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/kdd_el_nino-small_839_recommendation.json
+2026-07-19 20:42:22   进度: 30/50 (OK 30, fail 0) | 已耗时 43s | 预估剩余 29s
+2026-07-19 20:42:22     多视图相似度: 351 个候选数据集, 1.12s
+2026-07-19 20:42:23     留一法: 排除系列 'libras_move'2026-07-19 20:42:23     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.3718, 2.4811], 0.00s)
+
+2026-07-19 20:42:23   ▶ libras_move_299.csv
+2026-07-19 20:42:23     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:23     Phase 2: 20/20 数据集有兼容配置, 116592 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:23     多视图相似度: 352 个候选数据集, 0.01s
+2026-07-19 20:42:23     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [0.6972, 1.7609], 0.00s)
+2026-07-19 20:42:23     Phase 2: 20/20 数据集有兼容配置, 124321 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:23     构建输出: 25 个推荐配置, 0.03s
+2026-07-19 20:42:23     构建输出: 25 个推荐配置, 0.03s
+2026-07-19 20:42:24     基线: +8, 总计候选: 33
+2026-07-19 20:42:24     基线: +8, 总计候选: 33
+2026-07-19 20:42:24     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/kin8nm_189_recommendation.json
+2026-07-19 20:42:24     Phase 1: 351 个候选数据集 → 取 top-20 个 (sim 范围 [0.2932, 1.3518], 0.00s)
+2026-07-19 20:42:24     Phase 2: 20/20 数据集有兼容配置, 169340 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:42:24     留一法: 排除系列 'liver-disorders'
+2026-07-19 20:42:24   ▶ liver-disorders_8.csv
+2026-07-19 20:42:24     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:24     多视图相似度: 352 个候选数据集, 0.01s
+2026-07-19 20:42:24     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.0241, 1.6278], 0.00s)
+2026-07-19 20:42:24     Phase 2: 20/20 数据集有兼容配置, 95380 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:24     构建输出: 25 个推荐配置, 0.38s
+2026-07-19 20:42:24     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/libras_move_299_recommendation.json
+2026-07-19 20:42:25     构建输出: 25 个推荐配置, 0.56s
+2026-07-19 20:42:25     基线: +8, 总计候选: 33
+2026-07-19 20:42:25     留一法: 排除系列 'lymph'
+2026-07-19 20:42:25   ▶ lymph_10.csv
+2026-07-19 20:42:25     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:25     多视图相似度: 352 个候选数据集, 0.01s
+2026-07-19 20:42:25     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [0.8429, 1.3174], 0.00s)
+2026-07-19 20:42:25     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/led7_40678_recommendation.json
+2026-07-19 20:42:25     Phase 2: 20/20 数据集有兼容配置, 211522 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:42:26     构建输出: 25 个推荐配置, 0.24s
+2026-07-19 20:42:26     基线: +8, 总计候选: 33
+2026-07-19 20:42:26     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/liver-disorders_8_recommendation.json
+2026-07-19 20:42:27     基线: +8, 总计候选: 33
+2026-07-19 20:42:27     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/lymph_10_recommendation.json
+2026-07-19 20:42:27     留一法: 排除系列 'meta'
+2026-07-19 20:42:27   ▶ meta_566.csv
+2026-07-19 20:42:27     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:27     多视图相似度: 352 个候选数据集, 0.01s
+2026-07-19 20:42:27     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.1133, 2.1767], 0.00s)
+2026-07-19 20:42:27     Phase 2: 20/20 数据集有兼容配置, 190900 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:42:27     构建输出: 25 个推荐配置, 0.03s
+2026-07-19 20:42:28     基线: +8, 总计候选: 33
+2026-07-19 20:42:28     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/meta_566_recommendation.json
+2026-07-19 20:42:29     留一法: 排除系列 'mfeat-morphological'
+2026-07-19 20:42:29   ▶ mfeat-morphological_18.csv
+2026-07-19 20:42:29     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:29     多视图相似度: 352 个候选数据集, 0.01s
+2026-07-19 20:42:29     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.1396, 1.6358], 0.00s)
+2026-07-19 20:42:29     Phase 2: 20/20 数据集有兼容配置, 258417 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:42:29     构建输出: 25 个推荐配置, 0.04s
+2026-07-19 20:42:30     基线: +8, 总计候选: 33
+2026-07-19 20:42:30     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/mfeat-morphological_18_recommendation.json
+2026-07-19 20:42:30     留一法: 排除系列 'no'
+2026-07-19 20:42:30   ▶ no2_547.csv
+2026-07-19 20:42:30     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:30     多视图相似度: 352 个候选数据集, 0.01s
+2026-07-19 20:42:30     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.3369, 2.0472], 0.00s)
+2026-07-19 20:42:30     Phase 2: 20/20 数据集有兼容配置, 90687 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:30     构建输出: 25 个推荐配置, 0.10s
+2026-07-19 20:42:31     基线: +8, 总计候选: 33
+2026-07-19 20:42:32     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/no2_547_recommendation.json
+2026-07-19 20:42:32     留一法: 排除系列 'no'
+2026-07-19 20:42:32   ▶ no2_886.csv
+2026-07-19 20:42:32     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:32     多视图相似度: 352 个候选数据集, 0.01s
+2026-07-19 20:42:32     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.3624, 2.3473], 0.00s)
+2026-07-19 20:42:32     Phase 2: 20/20 数据集有兼容配置, 46286 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:32     构建输出: 25 个推荐配置, 0.09s
+2026-07-19 20:42:33     基线: +8, 总计候选: 33
+2026-07-19 20:42:33     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/no2_886_recommendation.json
+2026-07-19 20:42:33     留一法: 排除系列 'puma8NH'
+2026-07-19 20:42:33   ▶ puma8NH_225.csv
+2026-07-19 20:42:33     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:33     多视图相似度: 352 个候选数据集, 0.01s
+2026-07-19 20:42:33     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.3799, 3.0156], 0.00s)
+2026-07-19 20:42:33     Phase 2: 20/20 数据集有兼容配置, 117901 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:34     构建输出: 25 个推荐配置, 0.05s
+2026-07-19 20:42:35     基线: +8, 总计候选: 33
+2026-07-19 20:42:35     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/puma8NH_225_recommendation.json
+2026-07-19 20:42:35     留一法: 排除系列 'puma8NH'
+2026-07-19 20:42:35   ▶ puma8NH_816.csv
+2026-07-19 20:42:35     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:35     多视图相似度: 352 个候选数据集, 0.01s
+2026-07-19 20:42:35     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.7575, 2.5520], 0.00s)
+2026-07-19 20:42:35     Phase 2: 20/20 数据集有兼容配置, 128262 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:35     构建输出: 25 个推荐配置, 0.22s
+2026-07-19 20:42:36   进度: 40/50 (OK 40, fail 0) | 已耗时 57s | 预估剩余 14s
+2026-07-19 20:42:36     留一法: 排除系列 'quake'
+2026-07-19 20:42:36   ▶ quake_209.csv
+2026-07-19 20:42:36     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:36     多视图相似度: 352 个候选数据集, 0.01s
+2026-07-19 20:42:36     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.1531, 2.1677], 0.00s)
+2026-07-19 20:42:36     Phase 2: 20/20 数据集有兼容配置, 294628 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:42:36     基线: +8, 总计候选: 33
+2026-07-19 20:42:36     构建输出: 25 个推荐配置, 0.03s
+2026-07-19 20:42:37     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/puma8NH_816_recommendation.json
+2026-07-19 20:42:38     基线: +8, 总计候选: 33
+2026-07-19 20:42:38     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/quake_209_recommendation.json
+2026-07-19 20:42:38     留一法: 排除系列 'seattlecrime'
+2026-07-19 20:42:38   ▶ seattlecrime6_42496.csv
+2026-07-19 20:42:38     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:38     多视图相似度: 353 个候选数据集, 0.01s
+2026-07-19 20:42:38     Phase 1: 353 个候选数据集 → 取 top-20 个 (sim 范围 [1.4294, 2.6327], 0.00s)
+2026-07-19 20:42:38     Phase 2: 20/20 数据集有兼容配置, 81775 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:38     构建输出: 25 个推荐配置, 0.02s
+2026-07-19 20:42:39     基线: +8, 总计候选: 33
+2026-07-19 20:42:39     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/seattlecrime6_42496_recommendation.json
+2026-07-19 20:42:39     留一法: 排除系列 'sleep'
+2026-07-19 20:42:39   ▶ sleep_205.csv
+2026-07-19 20:42:39     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:39     多视图相似度: 353 个候选数据集, 0.01s
+2026-07-19 20:42:39     Phase 1: 353 个候选数据集 → 取 top-20 个 (sim 范围 [0.3777, 1.7916], 0.00s)
+2026-07-19 20:42:39     Phase 2: 20/20 数据集有兼容配置, 317933 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:42:40     构建输出: 25 个推荐配置, 0.45s
+2026-07-19 20:42:41     留一法: 排除系列 'space_ga'
+2026-07-19 20:42:41   ▶ space_ga_737.csv
+2026-07-19 20:42:41     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:41     多视图相似度: 351 个候选数据集, 0.01s
+2026-07-19 20:42:41     Phase 1: 351 个候选数据集 → 取 top-20 个 (sim 范围 [1.5371, 2.3310], 0.00s)
+2026-07-19 20:42:41     Phase 2: 20/20 数据集有兼容配置, 59818 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:41     构建输出: 25 个推荐配置, 0.03s
+2026-07-19 20:42:41     基线: +8, 总计候选: 33
+2026-07-19 20:42:41     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/sleep_205_recommendation.json
+2026-07-19 20:42:42     基线: +8, 总计候选: 33
+2026-07-19 20:42:42     留一法: 排除系列 'splice'
+2026-07-19 20:42:42   ▶ splice_46.csv
+2026-07-19 20:42:42     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:42     多视图相似度: 352 个候选数据集, 0.01s
+2026-07-19 20:42:42     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.0077, 1.4831], 0.00s)
+2026-07-19 20:42:42     Phase 2: 20/20 数据集有兼容配置, 253819 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-19 20:42:42     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/space_ga_737_recommendation.json
+2026-07-19 20:42:42     构建输出: 25 个推荐配置, 0.14s
+2026-07-19 20:42:44     留一法: 排除系列 'tecator'
+2026-07-19 20:42:44   ▶ tecator_505.csv
+2026-07-19 20:42:44     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:44     多视图相似度: 352 个候选数据集, 0.01s
+2026-07-19 20:42:44     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [0.7198, 1.7973], 0.00s)
+2026-07-19 20:42:44     Phase 2: 20/20 数据集有兼容配置, 149033 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:44     构建输出: 25 个推荐配置, 0.03s
+2026-07-19 20:42:44     基线: +8, 总计候选: 33
+2026-07-19 20:42:44     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/splice_46_recommendation.json
+2026-07-19 20:42:45     基线: +8, 总计候选: 33
+2026-07-19 20:42:45     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/tecator_505_recommendation.json
+2026-07-19 20:42:45     留一法: 排除系列 'wine'
+2026-07-19 20:42:45   ▶ wine_43259.csv
+2026-07-19 20:42:45     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:45     多视图相似度: 352 个候选数据集, 0.01s
+2026-07-19 20:42:45     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.6164, 2.7319], 0.00s)
+2026-07-19 20:42:45     Phase 2: 20/20 数据集有兼容配置, 75800 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:45     构建输出: 25 个推荐配置, 0.02s
+2026-07-19 20:42:46     基线: +8, 总计候选: 33
+2026-07-19 20:42:47     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/wine_43259_recommendation.json
+2026-07-19 20:42:47     留一法: 排除系列 'wine_quality'
+2026-07-19 20:42:47   ▶ wine_quality_287.csv
+2026-07-19 20:42:47     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:47     多视图相似度: 352 个候选数据集, 0.01s
+2026-07-19 20:42:47     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [1.5423, 2.3430], 0.00s)
+2026-07-19 20:42:47     Phase 2: 20/20 数据集有兼容配置, 62952 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:47     构建输出: 25 个推荐配置, 0.03s
+2026-07-19 20:42:48     基线: +8, 总计候选: 33
+2026-07-19 20:42:48     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/wine_quality_287_recommendation.json
+2026-07-19 20:42:48     留一法: 排除系列 'yprop'
+2026-07-19 20:42:48   ▶ yprop_4_1_416.csv
+2026-07-19 20:42:48     特征提取: 0s , 特征数量 168
+2026-07-19 20:42:48     多视图相似度: 352 个候选数据集, 0.01s
+2026-07-19 20:42:48     Phase 1: 352 个候选数据集 → 取 top-20 个 (sim 范围 [0.4055, 0.8382], 0.00s)
+2026-07-19 20:42:48     Phase 2: 20/20 数据集有兼容配置, 105824 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-19 20:42:48     构建输出: 25 个推荐配置, 0.03s
+2026-07-19 20:42:50     基线: +8, 总计候选: 33
+2026-07-19 20:42:50     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260719第二十九次实验_35多视图_2_25_50_调参_新知识库2/phase2_recommendations/yprop_4_1_416_recommendation.json
+2026-07-19 20:42:50   进度: 50/50 (OK 50, fail 0) | 已耗时 71s | 预估剩余 0s
+2026-07-19 20:42:50 
+======================================================================
+2026-07-19 20:42:50   Phase2 完成
+2026-07-19 20:42:50   成功: 50, 跳过: 0, 失败: 0
+2026-07-19 20:42:50   总耗时: 72s (1.2 分钟)
+2026-07-19 20:42:50 ======================================================================

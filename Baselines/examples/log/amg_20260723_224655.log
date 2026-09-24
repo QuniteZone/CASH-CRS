@@ -1,0 +1,71 @@
+2026-07-23 22:46:55 [INFO] ============================================================
+2026-07-23 22:46:55 [INFO] AMG Baseline: iris | 25 iterations | accuracy
+2026-07-23 22:46:55 [INFO] ============================================================
+2026-07-23 22:46:55 [INFO] LLM: gpt-4o-mini | Base: https://api.openai-proxy.org/v1
+2026-07-23 22:46:55 [INFO] ============================================================
+2026-07-23 22:46:55 [INFO] Loading CSV dataset: /home/qinguozhong/acmis_qgz/PythonProjects/45.TS_CASH/Baselines/examples/iris.csv
+2026-07-23 22:46:55 [INFO] Loaded CSV: /home/qinguozhong/acmis_qgz/PythonProjects/45.TS_CASH/Baselines/examples/iris.csv  shape=(150, 6)
+2026-07-23 22:46:55 [INFO] Dropping columns: ['species']
+2026-07-23 22:46:55 [INFO] Target col not specified, auto-selected last column: 'target'
+2026-07-23 22:46:55 [INFO] Task type: classification
+2026-07-23 22:46:55 [INFO] Classification target: 3 classes, 150 samples
+2026-07-23 22:46:55 [INFO] Numeric features (4) — imputation + IQR clip
+2026-07-23 22:46:55 [INFO] Split -> X_train=(105, 4) X_test=(45, 4)  task=classification
+2026-07-23 22:46:55 [INFO] Building search space (task_type=classification) ...
+2026-07-23 22:46:55 [INFO] Search space: 148 hyperparameters across 22 choices
+2026-07-23 22:46:55 [INFO] Initializing HPO method: AMG (max_iter=25)
+2026-07-23 22:46:55 [INFO] AMG prompt built (task_type=classification, models described in prompt)
+2026-07-23 22:46:55 [INFO] Starting optimization loop: iris | AMG | accuracy | classification
+2026-07-23 22:46:58 [INFO] Training random_forest             | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:01 [INFO] Training xgboost                   | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:04 [INFO] Training gradient_boosting         | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:07 [INFO] Training adaboost                  | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:09 [INFO] Training lightgbm                  | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:11 [WARNING] LLM config invalid for k_nearest_neighbors, will use random fallback
+2026-07-23 22:47:11 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-23 22:47:11 [INFO] Training k_nearest_neighbors       | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:14 [INFO] Training catboost                  | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:17 [INFO] Training decision_tree             | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:18 [INFO] Training bernoulli_nb              | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:21 [INFO] Training mlp                       | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:21 [INFO]     Iter  10/25  | best loss=0.0667 | time=25.7s
+2026-07-23 22:47:23 [WARNING] LLM config invalid for libsvm_svc, will use random fallback
+2026-07-23 22:47:23 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-23 22:47:23 [INFO] Training libsvm_svc                | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:25 [INFO] Training gaussian_nb               | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:27 [INFO] Training extra_trees               | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:29 [WARNING] LLM config invalid for liblinear_svc, will use random fallback
+2026-07-23 22:47:29 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-23 22:47:29 [INFO] Training liblinear_svc             | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:31 [WARNING] LLM config invalid for lda, will use random fallback
+2026-07-23 22:47:31 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-23 22:47:31 [INFO] Training lda                       | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:33 [INFO] Training passive_aggressive        | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:34 [INFO] Training multinomial_nb            | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:37 [INFO] Training hist_gradient_boosting    | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:40 [WARNING] LLM config invalid for sgd, will use random fallback
+2026-07-23 22:47:40 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-23 22:47:40 [INFO] Training sgd                       | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:42 [WARNING] LLM config invalid for libsvm_svc, will use random fallback
+2026-07-23 22:47:42 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-23 22:47:42 [INFO] Training libsvm_svc                | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:42 [INFO]     Iter  20/25  | best loss=0.0222 | time=47.5s
+2026-07-23 22:47:45 [WARNING] LLM config invalid for libsvm_svc, will use random fallback
+2026-07-23 22:47:45 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-23 22:47:45 [INFO] Training libsvm_svc                | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:47 [WARNING] LLM config invalid for libsvm_svc, will use random fallback
+2026-07-23 22:47:47 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-23 22:47:47 [INFO] Training libsvm_svc                | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:49 [WARNING] LLM config invalid for liblinear_svc, will use random fallback
+2026-07-23 22:47:49 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-23 22:47:49 [INFO] Training liblinear_svc             | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:52 [WARNING] LLM config invalid for libsvm_svc, will use random fallback
+2026-07-23 22:47:52 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-23 22:47:52 [INFO] Training libsvm_svc                | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:55 [WARNING] LLM config invalid for libsvm_svc, will use random fallback
+2026-07-23 22:47:55 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-23 22:47:55 [INFO] Training libsvm_svc                | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:47:55 [INFO] Saving results (25 trials) ...
+2026-07-23 22:47:55 [INFO] Results saved: /home/qinguozhong/acmis_qgz/PythonProjects/45.TS_CASH/Baselines/examples/outputs/amg_iris_e6bd1641d39a_20260723_224755.csv.gz  (25 trials)
+2026-07-23 22:47:55 [INFO] Done ─ elapsed: total=59.9s  data=0.0s  opt=59.2s
+2026-07-23 22:47:55 [INFO] Results: /home/qinguozhong/acmis_qgz/PythonProjects/45.TS_CASH/Baselines/examples/outputs/amg_iris_e6bd1641d39a_20260723_224755.csv.gz

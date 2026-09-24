@@ -1,0 +1,18 @@
+\section{Related Work}\label{sec:related}
+
+All previous approaches to knowledge transfer for hyperparameter optimization methods depend on hand-crafted features to capture the dataset specific properties. 
+In the following, we briefly describe such methods and compare them with our proposed method. 
+
+Yogatama and Mann~\cite{yogatama2014efficient} describe a Bayesian optimization method that maps the validation errors for a set of hyperparameter values on multiple datasets to a common space by scaling the errors with the per-dataset mean and standard deviation.
+Their approach is based on the assumption that different datasets produce similar validation errors aside from the location and the scale of the error. 
+We argue that the relationship between the validation errors on different datasets is much more complex and cannot be captured solely by the per-dataset deviations.
+In contrast, our proposed method provides a transfer function that maps the validation errors on different datasets and thus can be used by any hyperparameter optimization method.  
+
+Feurer et al.~\cite{feurer2015initializing} use dataset metafeatures to compute a dataset distance metric which is then used to transfer high-performing hyperparameter values from ``close'' datasets.
+The proposed method is complex and relies on as many as $46$ metafeatures.
+Each metafeature carries an assumption about the datasets properties, which may not hold in practice. 
+Different from their method, our proposed method learns the dataset properties directly from the performance of the model through training a small neural network.
+
+Both of the above methods employ hand-crafted features to transfer the knowledge gained from hyperparameter optimization on a source dataset to a target dataset.
+The \mn~method, learns a function that is able to map hyperparameter values from a source dataset to hyperparameter values offering comparable performance on a target dataset.
+To the best of our knowledge, \mn~is the first method to directly learn the parameters of the transfer function that maps hyperparameters across different datasets.

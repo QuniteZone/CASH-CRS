@@ -1,0 +1,6 @@
+{
+  "ref": "dansbecker/exercise-build-your-first-machine-learning-model",
+  "title": "Exercise: Build Your First Machine Learning Model",
+  "author": "DanB",
+  "source": "# Code you have previously used to load data\nimport pandas as pd\n\n# Path of the file to read\niowa_file_path = '../input/home-data-for-ml-course/train.csv'\n\nhome_data = pd.read_csv(iowa_file_path)\n\n# Set up code checking\nfrom learntools.core import binder\nbinder.bind(globals())\nfrom learntools.machine_learning.ex3 import *\n\nprint(\"Setup Complete\")\n# print the list of columns in the dataset to find the name of the prediction target\n\n#y = _\n\nstep_1.check()\n# The lines below will show you a hint or the solution.\n# step_1.hint() \n# step_1.solution()\n\n# Create the list of features below\n# feature_names = ___\n\n# select data corresponding to features in feature_names\n#X = _\n\nstep_2.check()\n# step_2.hint()\n# step_2.solution()\n# Review data\n# print description or statistics from X\n#print(_)\n\n# print the top few lines\n#print(_)\n\n# from _ import _\n#specify the model. \n#For model reproducibility, set a numeric value for random_state when specifying the model\niowa_model = _\n\n# Fit the model\n_\n\nstep_3.check()\n# step_3.hint()\n# step_3.solution()\npredictions = _\nprint(predictions)\nstep_4.check()\n# step_4.hint()\n# step_4.solution()"
+}

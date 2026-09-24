@@ -1,0 +1,66 @@
+[
+  {
+    "notebook_ref": "cdeotte/xgb-starter-cv-15",
+    "title": "XGB Starter - [CV 15]",
+    "author": "Chris Deotte",
+    "votes": 205,
+    "source_length": 15053,
+    "algorithms": [
+      {
+        "name": "XGBRegressor",
+        "parameters": {
+          "n_estimators": 450,
+          "learning_rate": 0.035,
+          "max_depth": 5,
+          "min_child_weight": 20,
+          "subsample": 0.85,
+          "colsample_bytree": 0.85,
+          "reg_lambda": 4.0,
+          "reg_alpha": 0.05,
+          "objective": "reg:squarederror",
+          "eval_metric": "rmse",
+          "tree_method": "hist",
+          "max_bin": 256,
+          "random_state": 42,
+          "n_jobs": -1,
+          "device": "cuda"
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用XGBRegressor对TVT残差进行预测，5折交叉验证，结合基线（last_known_tvt）得到最终预测"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "XGBRegressor",
+        "parameters": {
+          "n_estimators": 450,
+          "learning_rate": 0.035,
+          "max_depth": 5,
+          "min_child_weight": 20,
+          "subsample": 0.85,
+          "colsample_bytree": 0.85,
+          "reg_lambda": 4.0,
+          "reg_alpha": 0.05,
+          "objective": "reg:squarederror",
+          "eval_metric": "rmse",
+          "tree_method": "hist",
+          "max_bin": 256,
+          "random_state": 42,
+          "n_jobs": -1,
+          "device": "cuda"
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用XGBRegressor对TVT残差进行预测，5折交叉验证，结合基线（last_known_tvt）得到最终预测"
+      }
+    ],
+    "scores": [
+      {
+        "type": "cv_score",
+        "value": null
+      }
+    ],
+    "summary": "基于XGBRegressor，利用工程特征（如MD、GR、斜率、类型井等）预测TVT残差，再与基线相加得到最终TVT预测，采用5折交叉验证确保鲁棒性"
+  }
+]

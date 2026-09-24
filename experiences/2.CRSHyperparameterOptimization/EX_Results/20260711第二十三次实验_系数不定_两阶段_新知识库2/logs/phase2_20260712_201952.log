@@ -1,0 +1,506 @@
+2026-07-12 20:19:52 
+[*] 日志文件: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/logs/phase2_20260712_201952.log
+
+2026-07-12 20:19:52 ======================================================================
+2026-07-12 20:19:52   Phase2: CRS 推荐（两阶段架构）
+2026-07-12 20:19:52 ======================================================================
+2026-07-12 20:19:52 [*] 测试集: 48 个
+2026-07-12 20:19:52 [*] 两阶段架构: Phase1 top_k_sim=30, Phase2 top_k_config=25, n_push=2
+2026-07-12 20:19:52 [*] 留一法: 启用（每测试集仅排除自身及其同系列）
+2026-07-12 20:19:52 [✓] 使用归一化元特征缓存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/DATA/raw_sources/data/Meta_Features_Norm_Cache_20260629_041033.json
+2026-07-12 20:19:52 
+[*] 正在加载知识库...
+2026-07-12 20:19:53     算法类型 (49): ['gradient_boosting', 'passive_aggressive', 'mlp', 'qda', 'random_forest', 'extra_trees', 'decision_tree', 'adaboost', 'k_nearest_neighbors', 'gaussian_nb', 'bernoulli_nb', 'lda', 'sgd', 'libsvm_svc', 'XGBClassifier', 'SVC', 'GradientBoostingClassifier', 'RandomForestClassifier', 'DecisionTreeClassifier', 'PassiveAggressiveClassifier', 'ExtraTreesClassifier', 'LogisticRegression', 'AdaBoostClassifier', 'BernoulliNB', 'KNeighborsClassifier', 'LinearSVC', 'MultinomialNB', 'xgb', 'rf', 'svm', 'lr', 'nn', 'LinearModel', 'NeuralNetFastAI', 'NeuralNetTorch', 'KNeighbors', 'ExtraTrees', 'CatBoost', 'LightGBM', 'RandomForest', 'XGBoost', 'FTTransformer', 'TabPFN', 'MLP', 'HistGradientBoostingTree', 'Resnet', 'GradientBoostingTree', 'SAINT', 'FT Transformer']
+2026-07-12 20:19:53 [*] 并行 workers: 24
+2026-07-12 20:19:53 [*] 待处理数据集: 48 个 (跳过 0 个)
+2026-07-12 20:19:55     留一法: 排除系列 '2dplanes'
+2026-07-12 20:19:55   ▶ 2dplanes_215.csv
+2026-07-12 20:19:55     特征提取: 0s , 特征数量 168
+2026-07-12 20:19:55     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:19:55     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:19:55     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [-0.0229, -0.0956], 0.00s)
+2026-07-12 20:19:55     Phase 2: 30/30 数据集有兼容配置, 192114 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:19:55     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:19:56     留一法: 排除系列 'Airlines_DepDelay'
+2026-07-12 20:19:56   ▶ Airlines_DepDelay_10M_42728.csv
+2026-07-12 20:19:56     特征提取: 0s , 特征数量 168
+2026-07-12 20:19:56     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:19:56     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:19:56     基线: +8, 总计候选: 33
+2026-07-12 20:19:56     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/2dplanes_215_recommendation.json
+2026-07-12 20:19:57     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0706, -0.0151], 0.00s)
+2026-07-12 20:19:57     Phase 2: 30/30 数据集有兼容配置, 214968 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:19:57     构建输出: 25 个推荐配置, 0.03s
+2026-07-12 20:19:57     留一法: 排除系列 'Airlines_DepDelay'
+2026-07-12 20:19:57   ▶ Airlines_DepDelay_1M_42721.csv
+2026-07-12 20:19:57     特征提取: 0s , 特征数量 168
+2026-07-12 20:19:57     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:19:57     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:19:58     基线: +8, 总计候选: 33
+2026-07-12 20:19:58     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0897, -0.0024], 0.00s)
+2026-07-12 20:19:58     Phase 2: 30/30 数据集有兼容配置, 336927 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:19:58     构建输出: 25 个推荐配置, 0.03s
+2026-07-12 20:19:58     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/Airlines_DepDelay_10M_42728_recommendation.json
+2026-07-12 20:19:59     留一法: 排除系列 'Mercedes_Benz_Greener_Manufacturing'
+2026-07-12 20:19:59   ▶ Mercedes_Benz_Greener_Manufacturing_42570.csv
+2026-07-12 20:19:59     特征提取: 0s , 特征数量 168
+2026-07-12 20:19:59     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:19:59     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:19:59     基线: +8, 总计候选: 33
+2026-07-12 20:19:59     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/Airlines_DepDelay_1M_42721_recommendation.json
+2026-07-12 20:19:59     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0903, -0.0267], 0.00s)
+2026-07-12 20:19:59     Phase 2: 30/30 数据集有兼容配置, 146831 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:19:59     构建输出: 25 个推荐配置, 0.03s
+2026-07-12 20:20:00     留一法: 排除系列 'MiamiHousing'
+2026-07-12 20:20:00   ▶ MiamiHousing2016_43093.csv
+2026-07-12 20:20:00     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:00     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:00     加权线性差分: 352 个候选数据集, 0.03s
+2026-07-12 20:20:00     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0337, -0.0616], 0.00s)
+2026-07-12 20:20:00     Phase 2: 30/30 数据集有兼容配置, 113863 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-12 20:20:00     构建输出: 25 个推荐配置, 0.01s
+2026-07-12 20:20:00     基线: +8, 总计候选: 33
+2026-07-12 20:20:00     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/Mercedes_Benz_Greener_Manufacturing_42570_recommendation.json
+2026-07-12 20:20:01     留一法: 排除系列 'QSAR-TID'
+2026-07-12 20:20:01   ▶ QSAR-TID-10980_3277.csv
+2026-07-12 20:20:01     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:01     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:01     加权线性差分: 351 个候选数据集, 0.03s
+2026-07-12 20:20:01     基线: +8, 总计候选: 33
+2026-07-12 20:20:01     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/MiamiHousing2016_43093_recommendation.json
+2026-07-12 20:20:01     Phase 1: 351 个候选数据集 → 取 top-30 个 (sim 范围 [0.0621, -0.0229], 0.00s)
+2026-07-12 20:20:01     Phase 2: 30/30 数据集有兼容配置, 87563 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-12 20:20:01     构建输出: 25 个推荐配置, 0.01s
+2026-07-12 20:20:02     基线: +8, 总计候选: 33
+2026-07-12 20:20:02     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/QSAR-TID-10980_3277_recommendation.json
+2026-07-12 20:20:02     留一法: 排除系列 'SAT11-HAND-runtime-regression'
+2026-07-12 20:20:02   ▶ SAT11-HAND-runtime-regression_41980.csv
+2026-07-12 20:20:02     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:02     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:02     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:03     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0398, -0.0425], 0.00s)
+2026-07-12 20:20:03     Phase 2: 30/30 数据集有兼容配置, 304347 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:03     构建输出: 25 个推荐配置, 0.09s
+2026-07-12 20:20:03     留一法: 排除系列 'SPECTF'
+2026-07-12 20:20:03   ▶ SPECTF_337.csv
+2026-07-12 20:20:03     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:03     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:03     加权线性差分: 352 个候选数据集, 0.03s
+2026-07-12 20:20:04     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [-0.0237, -0.0742], 0.00s)
+2026-07-12 20:20:04     Phase 2: 30/30 数据集有兼容配置, 199028 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-12 20:20:04     构建输出: 25 个推荐配置, 0.01s
+2026-07-12 20:20:04     基线: +8, 总计候选: 33
+2026-07-12 20:20:04     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/SAT11-HAND-runtime-regression_41980_recommendation.json
+2026-07-12 20:20:04     基线: +8, 总计候选: 33
+2026-07-12 20:20:04     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/SPECTF_337_recommendation.json
+2026-07-12 20:20:05     留一法: 排除系列 'Santander_transaction_value'
+2026-07-12 20:20:05   ▶ Santander_transaction_value_42572.csv
+2026-07-12 20:20:05     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:05     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:05     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:05     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0281, -0.0388], 0.00s)
+2026-07-12 20:20:05     Phase 2: 30/30 数据集有兼容配置, 239806 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:05     构建输出: 25 个推荐配置, 0.03s
+2026-07-12 20:20:06     留一法: 排除系列 'Yolanda'
+2026-07-12 20:20:06   ▶ Yolanda_42705.csv
+2026-07-12 20:20:06     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:06     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:06     加权线性差分: 352 个候选数据集, 0.03s
+2026-07-12 20:20:06     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0379, -0.0799], 0.00s)
+2026-07-12 20:20:06     Phase 2: 30/30 数据集有兼容配置, 368398 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:06     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:06     基线: +8, 总计候选: 33
+2026-07-12 20:20:06     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/Santander_transaction_value_42572_recommendation.json
+2026-07-12 20:20:07     留一法: 排除系列 'arsenic-female-bladder'
+2026-07-12 20:20:07   ▶ arsenic-female-bladder_533.csv
+2026-07-12 20:20:07     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:07     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:07     基线: +8, 总计候选: 33
+2026-07-12 20:20:07     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:07     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/Yolanda_42705_recommendation.json
+2026-07-12 20:20:07   进度: 10/48 (OK 10, fail 0) | 已耗时 15s | 预估剩余 55s
+2026-07-12 20:20:08     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [-0.0170, -0.0877], 0.00s)
+2026-07-12 20:20:08     Phase 2: 30/30 数据集有兼容配置, 180258 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-12 20:20:08     构建输出: 25 个推荐配置, 0.23s
+2026-07-12 20:20:08     留一法: 排除系列 'black_friday'
+2026-07-12 20:20:08   ▶ black_friday_41540.csv
+2026-07-12 20:20:08     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:08     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:08     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:09     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0885, -0.0406], 0.00s)
+2026-07-12 20:20:09     Phase 2: 30/30 数据集有兼容配置, 220403 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:09     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:09     基线: +8, 总计候选: 33
+2026-07-12 20:20:09     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/arsenic-female-bladder_533_recommendation.json
+2026-07-12 20:20:09     留一法: 排除系列 'boston'
+2026-07-12 20:20:09   ▶ boston_531.csv
+2026-07-12 20:20:09     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:09     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:09     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:10     基线: +8, 总计候选: 33
+2026-07-12 20:20:10     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/black_friday_41540_recommendation.json
+2026-07-12 20:20:10     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0627, -0.0093], 0.00s)
+2026-07-12 20:20:10     Phase 2: 30/30 数据集有兼容配置, 170597 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:10     构建输出: 25 个推荐配置, 0.01s
+2026-07-12 20:20:11     留一法: 排除系列 'car-evaluation'
+2026-07-12 20:20:11   ▶ car-evaluation_40664.csv
+2026-07-12 20:20:11     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:11     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:11     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:11     基线: +8, 总计候选: 33
+2026-07-12 20:20:11     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/boston_531_recommendation.json
+2026-07-12 20:20:11     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0585, -0.0175], 0.00s)
+2026-07-12 20:20:11     Phase 2: 30/30 数据集有兼容配置, 300064 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:11     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:12     留一法: 排除系列 'clean'
+2026-07-12 20:20:12   ▶ clean1_40665.csv
+2026-07-12 20:20:12     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:12     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:12     加权线性差分: 351 个候选数据集, 0.05s
+2026-07-12 20:20:12     基线: +8, 总计候选: 33
+2026-07-12 20:20:12     Phase 1: 351 个候选数据集 → 取 top-30 个 (sim 范围 [-0.0110, -0.0928], 0.00s)
+2026-07-12 20:20:12     Phase 2: 30/30 数据集有兼容配置, 217746 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:12     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:12     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/car-evaluation_40664_recommendation.json
+2026-07-12 20:20:13     留一法: 排除系列 'cloud'
+2026-07-12 20:20:13   ▶ cloud_210.csv
+2026-07-12 20:20:13     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:13     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:13     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:13     基线: +8, 总计候选: 33
+2026-07-12 20:20:13     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/clean1_40665_recommendation.json
+2026-07-12 20:20:13     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0536, -0.0032], 0.00s)
+2026-07-12 20:20:13     Phase 2: 30/30 数据集有兼容配置, 216978 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:13     构建输出: 25 个推荐配置, 0.03s
+2026-07-12 20:20:14     留一法: 排除系列 'colleges_usnews'
+2026-07-12 20:20:14   ▶ colleges_usnews_538.csv
+2026-07-12 20:20:14     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:14     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:14     加权线性差分: 352 个候选数据集, 0.03s
+2026-07-12 20:20:14     基线: +8, 总计候选: 33
+2026-07-12 20:20:14     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0278, -0.0361], 0.00s)
+2026-07-12 20:20:14     Phase 2: 30/30 数据集有兼容配置, 187311 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:14     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:15     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/cloud_210_recommendation.json
+2026-07-12 20:20:15     留一法: 排除系列 'collins'
+2026-07-12 20:20:15   ▶ collins_40971.csv
+2026-07-12 20:20:15     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:15     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:15     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:16     基线: +8, 总计候选: 33
+2026-07-12 20:20:16     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0476, -0.0494], 0.00s)
+2026-07-12 20:20:16     Phase 2: 30/30 数据集有兼容配置, 302546 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:16     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:16     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/colleges_usnews_538_recommendation.json
+2026-07-12 20:20:16     留一法: 排除系列 'delays_zurich_transport'
+2026-07-12 20:20:16   ▶ delays_zurich_transport_42495.csv
+2026-07-12 20:20:16     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:16     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:16     加权线性差分: 353 个候选数据集, 0.06s
+2026-07-12 20:20:17     基线: +8, 总计候选: 33
+2026-07-12 20:20:17     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/collins_40971_recommendation.json
+2026-07-12 20:20:17     Phase 1: 353 个候选数据集 → 取 top-30 个 (sim 范围 [0.0564, -0.0774], 0.00s)
+2026-07-12 20:20:17     Phase 2: 30/30 数据集有兼容配置, 203616 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:17     构建输出: 25 个推荐配置, 0.01s
+2026-07-12 20:20:18     留一法: 排除系列 'diamonds'
+2026-07-12 20:20:18   ▶ diamonds_42225.csv
+2026-07-12 20:20:18     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:18     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:18     加权线性差分: 352 个候选数据集, 0.06s
+2026-07-12 20:20:18     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0185, -0.0517], 0.00s)
+2026-07-12 20:20:18     Phase 2: 30/30 数据集有兼容配置, 211498 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:18     构建输出: 25 个推荐配置, 0.01s
+2026-07-12 20:20:18     基线: +8, 总计候选: 33
+2026-07-12 20:20:18     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/delays_zurich_transport_42495_recommendation.json
+2026-07-12 20:20:19     留一法: 排除系列 'dis'
+2026-07-12 20:20:19   ▶ dis_40713.csv
+2026-07-12 20:20:19     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:19     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:19     加权线性差分: 352 个候选数据集, 0.06s
+2026-07-12 20:20:19     基线: +8, 总计候选: 33
+2026-07-12 20:20:19     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/diamonds_42225_recommendation.json
+2026-07-12 20:20:19   进度: 20/48 (OK 20, fail 0) | 已耗时 26s | 预估剩余 37s
+2026-07-12 20:20:19     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0566, 0.0153], 0.00s)
+2026-07-12 20:20:19     Phase 2: 30/30 数据集有兼容配置, 170774 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:19     构建输出: 25 个推荐配置, 0.03s
+2026-07-12 20:20:20     留一法: 排除系列 'fri'
+2026-07-12 20:20:20   ▶ fri_c1_1000_50_837.csv
+2026-07-12 20:20:20     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:20     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:20     加权线性差分: 343 个候选数据集, 0.06s
+2026-07-12 20:20:20     基线: +8, 总计候选: 33
+2026-07-12 20:20:20     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/dis_40713_recommendation.json
+2026-07-12 20:20:21     Phase 1: 343 个候选数据集 → 取 top-30 个 (sim 范围 [0.0252, -0.0524], 0.00s)
+2026-07-12 20:20:21     Phase 2: 30/30 数据集有兼容配置, 345335 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:21     构建输出: 25 个推荐配置, 0.03s
+2026-07-12 20:20:21     留一法: 排除系列 'haberman'
+2026-07-12 20:20:21   ▶ haberman_43.csv
+2026-07-12 20:20:21     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:21     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:21     加权线性差分: 352 个候选数据集, 0.06s
+2026-07-12 20:20:22     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0343, -0.0309], 0.00s)
+2026-07-12 20:20:22     基线: +8, 总计候选: 33
+2026-07-12 20:20:22     Phase 2: 30/30 数据集有兼容配置, 302404 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:22     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:22     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/fri_c1_1000_50_837_recommendation.json
+2026-07-12 20:20:23     留一法: 排除系列 'house_prices_nominal'
+2026-07-12 20:20:23   ▶ house_prices_nominal_42563.csv
+2026-07-12 20:20:23     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:23     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:23     加权线性差分: 352 个候选数据集, 0.06s
+2026-07-12 20:20:23     基线: +8, 总计候选: 33
+2026-07-12 20:20:23     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/haberman_43_recommendation.json
+2026-07-12 20:20:23     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0615, -0.0369], 0.00s)
+2026-07-12 20:20:23     Phase 2: 30/30 数据集有兼容配置, 73581 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-12 20:20:23     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:24     留一法: 排除系列 'house_sales'
+2026-07-12 20:20:24   ▶ house_sales_42731.csv
+2026-07-12 20:20:24     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:24     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:24     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:24     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0484, -0.0814], 0.00s)
+2026-07-12 20:20:24     Phase 2: 30/30 数据集有兼容配置, 129087 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-12 20:20:24     构建输出: 25 个推荐配置, 0.02s2026-07-12 20:20:24     基线: +8, 总计候选: 33
+
+2026-07-12 20:20:24     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/house_prices_nominal_42563_recommendation.json
+2026-07-12 20:20:25     基线: +8, 总计候选: 33
+2026-07-12 20:20:25     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/house_sales_42731_recommendation.json
+2026-07-12 20:20:25     留一法: 排除系列 'hypothyroid'
+2026-07-12 20:20:25   ▶ hypothyroid_57.csv
+2026-07-12 20:20:25     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:25     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:25     加权线性差分: 352 个候选数据集, 0.03s
+2026-07-12 20:20:25     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0799, 0.0299], 0.00s)
+2026-07-12 20:20:25     Phase 2: 30/30 数据集有兼容配置, 236923 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-12 20:20:25     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:25     基线: +8, 总计候选: 33
+2026-07-12 20:20:26     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/hypothyroid_57_recommendation.json
+2026-07-12 20:20:26     留一法: 排除系列 'ionosphere'
+2026-07-12 20:20:26   ▶ ionosphere_59.csv
+2026-07-12 20:20:26     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:26     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:26     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:26     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0209, -0.0336], 0.00s)
+2026-07-12 20:20:26     Phase 2: 30/30 数据集有兼容配置, 263266 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:26     构建输出: 25 个推荐配置, 0.05s
+2026-07-12 20:20:27     基线: +8, 总计候选: 33
+2026-07-12 20:20:28     留一法: 排除系列 'kdd_el_nino-small'
+2026-07-12 20:20:28   ▶ kdd_el_nino-small_839.csv
+2026-07-12 20:20:28     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:28     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:28     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:28     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0089, -0.0574], 0.00s)
+2026-07-12 20:20:28     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/ionosphere_59_recommendation.json
+2026-07-12 20:20:28     Phase 2: 30/30 数据集有兼容配置, 213146 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:28     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:29     基线: +8, 总计候选: 33
+2026-07-12 20:20:29     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/kdd_el_nino-small_839_recommendation.json
+2026-07-12 20:20:29     留一法: 排除系列 'kin8nm'
+2026-07-12 20:20:29   ▶ kin8nm_189.csv
+2026-07-12 20:20:29     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:29     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:29     加权线性差分: 352 个候选数据集, 0.03s
+2026-07-12 20:20:29     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0504, -0.0635], 0.00s)
+2026-07-12 20:20:29     Phase 2: 30/30 数据集有兼容配置, 187665 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-12 20:20:29     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:30     基线: +8, 总计候选: 33
+2026-07-12 20:20:30     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/kin8nm_189_recommendation.json
+2026-07-12 20:20:30     留一法: 排除系列 'led'
+2026-07-12 20:20:30   ▶ led7_40678.csv
+2026-07-12 20:20:30     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:30     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:30     加权线性差分: 351 个候选数据集, 0.05s
+2026-07-12 20:20:30     Phase 1: 351 个候选数据集 → 取 top-30 个 (sim 范围 [0.0475, -0.0475], 0.00s)
+2026-07-12 20:20:30     Phase 2: 30/30 数据集有兼容配置, 136181 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-12 20:20:31     构建输出: 25 个推荐配置, 0.09s
+2026-07-12 20:20:32     基线: +8, 总计候选: 33
+2026-07-12 20:20:32     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/led7_40678_recommendation.json
+2026-07-12 20:20:32     留一法: 排除系列 'libras_move'
+2026-07-12 20:20:32   ▶ libras_move_299.csv
+2026-07-12 20:20:32     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:32     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:32     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:32     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0271, -0.0821], 0.00s)
+2026-07-12 20:20:32     Phase 2: 30/30 数据集有兼容配置, 220424 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:32     构建输出: 25 个推荐配置, 0.01s
+2026-07-12 20:20:33   进度: 30/48 (OK 30, fail 0) | 已耗时 40s | 预估剩余 24s
+2026-07-12 20:20:33     基线: +8, 总计候选: 33
+2026-07-12 20:20:33     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/libras_move_299_recommendation.json
+2026-07-12 20:20:33     留一法: 排除系列 'liver-disorders'
+2026-07-12 20:20:33   ▶ liver-disorders_8.csv
+2026-07-12 20:20:33     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:33     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:33     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:33     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0048, -0.0606], 0.00s)
+2026-07-12 20:20:33     Phase 2: 30/30 数据集有兼容配置, 320850 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:33     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:34     基线: +8, 总计候选: 33
+2026-07-12 20:20:34     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/liver-disorders_8_recommendation.json
+2026-07-12 20:20:35     留一法: 排除系列 'lymph'
+2026-07-12 20:20:35   ▶ lymph_10.csv
+2026-07-12 20:20:35     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:35     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:35     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:35     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0635, -0.0366], 0.00s)
+2026-07-12 20:20:35     Phase 2: 30/30 数据集有兼容配置, 84719 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-12 20:20:35     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:36     基线: +8, 总计候选: 33
+2026-07-12 20:20:36     留一法: 排除系列 'meta'
+2026-07-12 20:20:36   ▶ meta_566.csv
+2026-07-12 20:20:36     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:36     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:36     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/lymph_10_recommendation.json
+2026-07-12 20:20:36     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:36     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.1208, 0.0153], 0.00s)
+2026-07-12 20:20:36     Phase 2: 30/30 数据集有兼容配置, 330282 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:36     构建输出: 25 个推荐配置, 0.03s
+2026-07-12 20:20:37     基线: +8, 总计候选: 33
+2026-07-12 20:20:37     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/meta_566_recommendation.json
+2026-07-12 20:20:37     留一法: 排除系列 'mfeat-morphological'
+2026-07-12 20:20:37   ▶ mfeat-morphological_18.csv
+2026-07-12 20:20:37     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:37     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:37     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:37     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0180, -0.0838], 0.00s)
+2026-07-12 20:20:37     Phase 2: 30/30 数据集有兼容配置, 220811 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:37     构建输出: 25 个推荐配置, 0.03s
+2026-07-12 20:20:38     基线: +8, 总计候选: 33
+2026-07-12 20:20:38     留一法: 排除系列 'no'
+2026-07-12 20:20:38   ▶ no2_547.csv
+2026-07-12 20:20:38     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:38     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:38     加权线性差分: 352 个候选数据集, 0.03s
+2026-07-12 20:20:38     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0411, -0.0421], 0.00s)
+2026-07-12 20:20:38     Phase 2: 30/30 数据集有兼容配置, 258426 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-12 20:20:38     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:38     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/mfeat-morphological_18_recommendation.json
+2026-07-12 20:20:39     基线: +8, 总计候选: 33
+2026-07-12 20:20:39     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/no2_547_recommendation.json
+2026-07-12 20:20:39     留一法: 排除系列 'no'
+2026-07-12 20:20:39   ▶ no2_886.csv
+2026-07-12 20:20:39     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:39     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:39     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:39     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0260, -0.0212], 0.00s)
+2026-07-12 20:20:39     Phase 2: 30/30 数据集有兼容配置, 202146 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:39     构建输出: 25 个推荐配置, 0.03s
+2026-07-12 20:20:40     基线: +8, 总计候选: 33
+2026-07-12 20:20:40     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/no2_886_recommendation.json
+2026-07-12 20:20:41     留一法: 排除系列 'puma8NH'
+2026-07-12 20:20:41   ▶ puma8NH_225.csv
+2026-07-12 20:20:41     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:41     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:41     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:41     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0306, -0.0681], 0.00s)
+2026-07-12 20:20:41     Phase 2: 30/30 数据集有兼容配置, 266582 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:41     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:41     基线: +8, 总计候选: 33
+2026-07-12 20:20:42     留一法: 排除系列 'puma8NH'
+2026-07-12 20:20:42   ▶ puma8NH_816.csv
+2026-07-12 20:20:42     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:42     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:42     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/puma8NH_225_recommendation.json
+2026-07-12 20:20:42     加权线性差分: 352 个候选数据集, 0.03s
+2026-07-12 20:20:42     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0223, -0.0544], 0.00s)
+2026-07-12 20:20:42     Phase 2: 30/30 数据集有兼容配置, 342428 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-12 20:20:42     构建输出: 25 个推荐配置, 0.04s
+2026-07-12 20:20:42     基线: +8, 总计候选: 33
+2026-07-12 20:20:42     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/puma8NH_816_recommendation.json
+2026-07-12 20:20:43     留一法: 排除系列 'quake'
+2026-07-12 20:20:43   ▶ quake_209.csv
+2026-07-12 20:20:43     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:43     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:43     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:43     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [-0.0099, -0.1101], 0.00s)
+2026-07-12 20:20:43     Phase 2: 30/30 数据集有兼容配置, 283382 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:43     构建输出: 25 个推荐配置, 0.03s
+2026-07-12 20:20:44     基线: +8, 总计候选: 33
+2026-07-12 20:20:44     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/quake_209_recommendation.json
+2026-07-12 20:20:44     留一法: 排除系列 'seattlecrime'
+2026-07-12 20:20:44   ▶ seattlecrime6_42496.csv
+2026-07-12 20:20:44     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:44     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:44     加权线性差分: 353 个候选数据集, 0.03s
+2026-07-12 20:20:44     Phase 1: 353 个候选数据集 → 取 top-30 个 (sim 范围 [0.0388, -0.0253], 0.00s)
+2026-07-12 20:20:44     Phase 2: 30/30 数据集有兼容配置, 227925 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-12 20:20:44     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:45     基线: +8, 总计候选: 33
+2026-07-12 20:20:45     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/seattlecrime6_42496_recommendation.json
+2026-07-12 20:20:45   进度: 40/48 (OK 40, fail 0) | 已耗时 52s | 预估剩余 10s
+2026-07-12 20:20:45     留一法: 排除系列 'sleep'
+2026-07-12 20:20:45   ▶ sleep_205.csv
+2026-07-12 20:20:45     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:45     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:45     加权线性差分: 353 个候选数据集, 0.05s
+2026-07-12 20:20:45     Phase 1: 353 个候选数据集 → 取 top-30 个 (sim 范围 [0.0381, -0.1330], 0.00s)
+2026-07-12 20:20:45     Phase 2: 30/30 数据集有兼容配置, 221792 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-12 20:20:45     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:46     基线: +8, 总计候选: 33
+2026-07-12 20:20:46     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/sleep_205_recommendation.json
+2026-07-12 20:20:47     留一法: 排除系列 'space_ga'
+2026-07-12 20:20:47   ▶ space_ga_737.csv
+2026-07-12 20:20:47     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:47     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:47     加权线性差分: 351 个候选数据集, 0.05s
+2026-07-12 20:20:47     Phase 1: 351 个候选数据集 → 取 top-30 个 (sim 范围 [-0.0167, -0.0897], 0.00s)
+2026-07-12 20:20:47     Phase 2: 30/30 数据集有兼容配置, 173086 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-12 20:20:47     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:48     基线: +8, 总计候选: 33
+2026-07-12 20:20:48     留一法: 排除系列 'splice'
+2026-07-12 20:20:48   ▶ splice_46.csv
+2026-07-12 20:20:48     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:48     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:48     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:48     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0080, -0.0525], 0.00s)
+2026-07-12 20:20:48     Phase 2: 30/30 数据集有兼容配置, 384870 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:48     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:48     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/space_ga_737_recommendation.json
+2026-07-12 20:20:49     基线: +8, 总计候选: 33
+2026-07-12 20:20:49     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/splice_46_recommendation.json
+2026-07-12 20:20:49     留一法: 排除系列 'tecator'
+2026-07-12 20:20:49   ▶ tecator_505.csv
+2026-07-12 20:20:49     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:49     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:49     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:49     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0466, -0.0114], 0.00s)
+2026-07-12 20:20:49     Phase 2: 30/30 数据集有兼容配置, 218740 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:49     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:50     基线: +8, 总计候选: 33
+2026-07-12 20:20:50     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/tecator_505_recommendation.json
+2026-07-12 20:20:50     留一法: 排除系列 'wine'
+2026-07-12 20:20:50   ▶ wine_43259.csv
+2026-07-12 20:20:50     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:50     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:50     加权线性差分: 352 个候选数据集, 0.03s
+2026-07-12 20:20:50     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0267, -0.1021], 0.00s)
+2026-07-12 20:20:50     Phase 2: 30/30 数据集有兼容配置, 326043 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-12 20:20:50     构建输出: 25 个推荐配置, 0.06s
+2026-07-12 20:20:51     基线: +8, 总计候选: 33
+2026-07-12 20:20:51     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/wine_43259_recommendation.json
+2026-07-12 20:20:51     留一法: 排除系列 'wine_quality'
+2026-07-12 20:20:51   ▶ wine_quality_287.csv
+2026-07-12 20:20:51     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:51     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:51     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:52     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [0.0338, -0.0307], 0.00s)
+2026-07-12 20:20:52     Phase 2: 30/30 数据集有兼容配置, 172079 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.00s)
+2026-07-12 20:20:52     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:52     基线: +8, 总计候选: 33
+2026-07-12 20:20:52     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/wine_quality_287_recommendation.json
+2026-07-12 20:20:53     留一法: 排除系列 'yprop'
+2026-07-12 20:20:53   ▶ yprop_4_1_416.csv
+2026-07-12 20:20:53     特征提取: 0s , 特征数量 168
+2026-07-12 20:20:53     加载模型 'model_weight_coeff': 168 个系数, intercept=0.046253
+2026-07-12 20:20:53     加权线性差分: 352 个候选数据集, 0.05s
+2026-07-12 20:20:53     Phase 1: 352 个候选数据集 → 取 top-30 个 (sim 范围 [-0.0114, -0.1021], 0.00s)
+2026-07-12 20:20:53     Phase 2: 30/30 数据集有兼容配置, 223144 条兼容记录 → 同源约束 n_push=2 → 选出 25 个配置 (0.01s)
+2026-07-12 20:20:53     构建输出: 25 个推荐配置, 0.02s
+2026-07-12 20:20:53     基线: +8, 总计候选: 33
+2026-07-12 20:20:54     [✓] 保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260711第二十三次实验_系数不定_两阶段_新知识库2/phase2_recommendations/yprop_4_1_416_recommendation.json
+2026-07-12 20:20:54   进度: 48/48 (OK 48, fail 0) | 已耗时 61s | 预估剩余 0s
+2026-07-12 20:20:54 
+======================================================================
+2026-07-12 20:20:54   Phase2 完成
+2026-07-12 20:20:54   成功: 48, 跳过: 0, 失败: 0
+2026-07-12 20:20:54   总耗时: 61s (1.0 分钟)
+2026-07-12 20:20:54 ======================================================================

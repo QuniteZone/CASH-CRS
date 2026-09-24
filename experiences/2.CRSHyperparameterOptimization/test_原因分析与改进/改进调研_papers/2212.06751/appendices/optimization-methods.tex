@@ -1,0 +1,116 @@
+\subsection{Details of Optimization Methods}
+
+\subsubsection{Baseline Methods}
+In the experiments, we used the following:
+\begin{enumerate}
+  \item MO-TPE~\citeappx{ozaki2022multiobjective},
+  \item Random search~\citeappx{bergstra2012random},
+  \item TST-R~\citeappx{wistuba2016two}, and
+  \item RGPE~\citeappx{feurer2018practical}.
+\end{enumerate}
+Note that since TST-R and RGPE are introduced
+as meta-learning methods for single-objective optimization problems,
+we extended them to MO settings using either ParEGO~\citeappx{knowles2006parego}
+or EHVI~\citeappx{emmerich2011hypervolume}.
+Since both extensions require only ranking loss between configurations,
+we defined the ranking of each configuration using
+the non-dominated rank and crowding distance
+as in NSGA-II~\citeappx{deb2002fast}.
+Although TST-R and RGPE implementations were provided in \url{https://github.com/automl/transfer-hpo-framework},
+since the implementations are based on SMAC3~\footnote{
+  SMAC3: \url{https://github.com/automl/SMAC3}
+}, which does not support EHVI,
+we re-implemented RGPE and TST-R using BoTorch~\footnote{
+  BoTorch: \url{https://github.com/pytorch/botorch}
+}.
+Our BoTorch implementations are also available in \url{https://github.com/nabenabe0928/meta-learn-tpe}.
+We chose $\gamma = 0.1$ for MO-TPE by following the original paper~\citeappx{ozaki2020multiobjective}
+and modified the tie-break method from HSSP to crowding distance
+as TST-R and RGPE also use crowding distance for tie-breaking in our experiments.
+Furthermore, we employed multivariate kernel to improve the performance of TPE~\citeappx{falkner2018bohb}.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/hv2d-hpolib-ablation.pdf}
+  \caption{
+    The ablation study of $\eta$ in our method by the normalized HV over time on four
+    joint neural architecture search and hyperparameter optimization benchmarks (HPOlib)
+    from HPOBench.
+    Each method was run with $20$ different random seeds
+    and the weak-color bands present standard error.
+  }
+  \label{appx:experiments:fig:hv-hpolib-ablation}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/hv2d-nmt-ablation.pdf}
+  \caption{
+    The ablation study of $\eta$ in our method by the normalized HV over time on NMT-Bench.
+    Each method was run with $20$ different random seeds
+    and the weak-color bands present standard error.
+  }
+  \label{appx:experiments:fig:hv-nmt-ablation}
+\end{figure*}
+
+\subsubsection{Settings of Meta-Learning TPE}
+As seen in Algorithm~\ref{main:methods:alg:meta-tpe},
+meta-learning TPE has several control parameters:
+\begin{enumerate}
+  \item (TPE) the number of initial samples $N_{\mathrm{init}}$,
+  \item (TPE) the number of candidates for each iteration $N_s$,
+  \item (TPE) the quantile for the observation split $\gamma$,
+  \item (New) dimension reduction factor $\eta$,
+  \item (New) sample size of Monte-Carlo sampling for the task similarity approximation $S$, and
+  \item (New) the ratio of random sampling in the $\epsilon$-greedy algorithm $\epsilon$.
+\end{enumerate}
+Note that (TPE) means the parameters already existed from the original version
+and (New) means the parameters added in our proposition.
+Since the original TPE paper~\citeappx{bergstra2011algorithms,bergstra2013making}
+uses $5\%$ of total evaluations for the initialization
+and $100$ candidates for each iteration,
+we set $N_{\mathrm{init}} = 5$
+and $\epsilon = 0.05$ in our experiments
+and used $N_s = 100$.
+$\gamma = 0.1$ followed the original MO-TPE~\citeappx{ozaki2020multiobjective}.
+For the other parameters, we used $S = 1000$ and $\eta = 5/2$.
+Note that when $S = 1000$, it does not take a second to compute the similarity even with $N_m = 10^4$
+due to the time complexity of $O(S\max_{m \in \{1,\dots,T\}} N_m)$.
+The ablation study of $\eta$ is available in the next section.
+Furthermore, we employed multivariate kernel as in
+prior works~\citeappx{falkner2018bohb,watanabe2023ctpe}
+and used crowding distance to tie-break non-dominated rank
+as mentioned in the previous section.
+
+\subsubsection{Ablation Study of $\eta$}
+Figures~\ref{appx:experiments:fig:hv-hpolib-ablation} and \ref{appx:experiments:fig:hv-nmt-ablation}
+show the ablation study of our method.
+Intuitively, when $\eta$ is low, more dimensions will be used and the similarity decay will be quicker, and thus low $\eta$ is supposed to be disadvantageous for similar task transfer.
+However, our method exhibits almost indistinguishable performance except for \texttt{Parkinsons Telemonitoring} with $\eta=1.5$.
+It implies that our method is robust to the choice of the control parameter $\eta$.
+
+\begin{figure*}
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/ntasks-analysis.pdf}
+  \caption{
+    The effect of the number of tasks (\textbf{Top left}: $c=0$, \textbf{Top right}: $c=1$, \textbf{Bottom left}: $c=2$, \textbf{Bottom right}: $c=3$. A smaller $c$ implies that the target task and the meta-tasks are more similar.) on the performance of meta-learning TPE.
+    $T$ is the number of meta-tasks to use and $T = 0$ is the vanilla TPE.
+    Each setting was run with 20 different random seeds and the weak-color bands present standard error.
+  }
+  \label{appx:experiments:fig:ntasks-analysis}
+\end{figure*}
+
+\subsubsection{Effect of Number of Tasks}
+To see the effect of the number of tasks, we tested our meta-learning TPE with different numbers of meta-tasks on different similarities of the target function.
+In this experiment, we used the $10D$ ellipsoid function $f(\xv | c) =\sum_{d=1}^{10} 5^{d - 1}(x_d - c)^2$ defined on $[-5,5]^{10}$ and used $f(\xv | c = 0)$ as the target task.
+Since the contributions that meta-learning can make depend on the meta-tasks to use, we fixed a meta-task and used the same meta-task for all the meta-tasks.
+For example, when we use $4$ meta-tasks, we first fixed $c$ to a certain value, e.g. $c=1$, and then we used $c = 1$ for all four tasks.
+In this way, we can avoid the similarity difference between different numbers of meta-tasks.
+We collected $100$ random observations from each meta-task and used exactly the same setting as in Section~\ref*{main:experiments:section}.
+Note that the number of initial configurations $N_{\mathrm{init}} = 10$ is $5\%$ of the maximum number of observations.
+
+Figure~\ref{appx:experiments:fig:ntasks-analysis} shows the results of $c \in \{0,1,2,3\}$.
+For all the settings, the performance did not change largely as long as we use the meta-learning.
+Although the performance of meta-learning TPE almost recovered that of the vanilla TPE as the number of observations increased, meta-learning TPE was outperformed by the vanilla TPE in the early stage of the optimizations when meta-tasks are dissimilar to the target task.
+Note that since we used $D = 10$ instead of $D = 4$, the true task similarity is analytically smaller even with the same $c$ and it explains why our method works poorly for $c = 1, 2$ compared to $D = 4$ provided in Figure~\ref{appx:case-I:fig:similarity-vs-convergence}.
+

@@ -1,0 +1,194 @@
+# ===================================================================
+# CASH 项目全局配置
+# ===================================================================
+# 此文件集中管理所有配置项，替代散落在各处的硬编码常量。
+# 路径支持相对路径（相对于项目根目录）。
+# 敏感信息使用 ${ENV_VAR} 占位符，由环境变量注入。
+# ===================================================================
+# 注意：experiences 子目录中的实验配置已合并至此文件。
+# 旧文件 experiences/*/config/default.yaml 不再维护，请勿创建重复配置。
+# ===================================================================
+
+# ── 项目 / 实验信息 ──
+experiment:
+  name: "CASH Research - CRS Hyperparameter Optimization"
+  version: "3.0"
+  description: "网格搜索确定最优(α, β, γ)"
+
+# ── 目录路径 ──
+paths:
+  data_dir: "DATA"
+  source_datasets_dir: "DATA/SourceDatasets"
+  storage_dir: "DATA/Storage"
+  meta_features_dir: "MetaFeatures"
+  sqlite_db: "DATA/Storage/cash_kb.db"
+  faiss_index: "DATA/Storage/faiss_index/cash_kb.index"
+  parquet_store: "DATA/Storage/parquet_store"
+  meta_cache: "DATA/raw_sources/data/Meta_Features_Cache_20260629_024012.json"
+  meta_norm_cache: "DATA/raw_sources/data/Meta_Features_Norm_Cache_20260629_041033.json"
+  raw_sources_data: "DATA/raw_sources/data"
+  kb_index: "DATA/Storage/kb_index.pkl"
+  model_weight_coeff: "Config/model_weight_coeff.json"
+
+
+  # ── CRS 实验路径(相对于项目根目录) ──
+  Experimental_HPO_Results_OutPut: "experiences/2.CRSHyperparameterOptimization/EX_Results"
+  OutPut_Filename: "20260719第三十一次实验_35多视图_2_50_100_调参_新知识库2"
+  EX_Cache: "cache" #元数据缓存（均存入上述Results_OutPut目录下）
+  test_sets: "test_sets.json" #均存入上述Results_OutPut目录下
+  weight_groups: "weight_groups.json" #均存入上述Results_OutPut目录下
+  pipeline_status: "pipeline_status.json" #均存入上述Results_OutPut目录下
+  phase2_dir: "phase2_recommendations" #均存入上述Results_OutPut目录下
+  phase3_dir: "phase3_evaluations" #均存入上述Results_OutPut目录下
+  phase4_dir: "phase4_results" #均存入上述Results_OutPut目录下
+  log_dir: "logs" #均存入上述Results_OutPut目录下
+
+# ── LLM 配置 ──
+llm:
+  api_key: "${CASH_LLM_API_KEY}"
+  api_base: "https://api.openai-proxy.org/v1"
+  model: "gpt-5-mini-2025-08-07"
+  max_tokens: 16000
+  temperature: 0.5
+
+
+
+# ── 数据集配置 ──
+datasets:
+  #是否启动难度因素评估
+  difficulty_evaluation:
+    enabled: true
+    EVmodel_config:
+      n_repeats: 3 #每个模型评估三次，取平均值
+      n_jobs: 2
+      seeds: [42, 7, 15]
+      test_size: 0.2
+      timeout_minutes: 20 
+      parallel_workers: 64
+      device: "cpu"
+      max_rows: 10000
+      max_cols: 300
+      random_samples: 3
+      XGBoost:
+        n_estimators: 100
+        max_depth: 6
+        learning_rate: 0.1
+        random_state: 42
+      RandomForest:
+        n_estimators: 100
+        max_depth: 10
+        random_state: 42
+  source_dir: "DATA/SourceDatasets"
+  total_count: 423
+  test_count: 100 # 测试集数量，常规是100，当大于total_count时，则全部数据作为测试集
+  random_seed: 42
+
+# ── 并行处理配置 ──
+processing:
+  n_workers: 24  # 元特征提取/归一化并行 Worker 数
+
+# ── 元特征归一化配置 ──
+normalization:
+  lower_percentile: 1     # 去极值下限百分位
+  upper_percentile: 99    # 去极值上限百分位
+  clip_min: 0.0
+  clip_max: 1.0
+
+
+meta_features:
+  # weights: [0.15,0.25,0.10,0.10,0.25,0.15]  #未调参 比较优秀
+  weights: [0.5147,0.5068,-0.9821,1.4397,1.9147,-0.9397]  #调参  值越大，重要性越高
+  # 六个视图的权重，依次是landmark、信息论（information_theoretic）、复杂度（complexity）、模型结构（model_structure）、简单统计（simple_statistical）、统计分布（statistical_distribution）
+  exp_decay_weight: 0.05 # 指数衰减权重
+  feature_views:
+    feature_nums: 35
+    landmark_view:
+      feature: elite_nn_p3, linear_discr_p3, naive_bayes_p3, decision_tree_p3, random_node_p2
+    information_theoretic_views:
+      feature: mut_inf_mean, mut_inf_min, mut_inf_median, joint_ent_max, joint_ent_median, target_ent
+    complexity_views:
+      feature: complexity_4, complexity_7, complexity_8, complexity_13, complexity_14
+    model_structure_views:
+      feature: tree_depth_mean, tree_depth_sd, tree_depth_min, tree_depth_max, nodes_mean, nodes_sd
+    simple_statistical_views:
+      feature: nr_attr, log_nr_attr, nr_num, ratio_bin, attr_to_inst
+    statistical_distribution_views:
+      feature: skewness_sd, mean_min, sd_sd, var_min, cor_median, cov_mean, cov_sd, cov_median
+
+
+# ── 元特征维度精简配置 ──
+# enabled: false → 使用全部特征（加权线性差分仅使用 model_weight_coeff 中有权重的特征）
+feature_selection:
+  enabled: false
+
+# # ── CRS 检索配置 ──
+# crs:
+#   default_weights:
+#     alpha: 0.6
+#     beta: 0.2
+#     gamma: 0.2
+
+retrieval:
+  top_k_sim: 40          # Phase 1: 按相似度检索最相似的多少个数据集
+  top_k_config: 50       # Phase 2: 最终推荐多少个配置给下游
+  n_push: 2              # Phase 2: 单个源数据集最多入选几个配置
+  algorithm_n_push: 2    # 最终推荐的top_k_config中，同算法最多入选几个配置
+  leave_one_out: true  # 是否开启 Leave-One-Out 评估 留一法评估
+  kb_scan_limit: 20000  # 简单检索模式（非全库扫描）的记录数上限 目前没有实际使用
+
+# # ── CRS 权重网格搜索配置 ──
+# crs_weights:
+#   no_weight: "gamma" #这个取值为alpha、beta、gamma，当取值为谁时，谁即不考虑，在权重组合中值为0，不考虑
+#   alpha: { min: 0.0, max: 1.0, step: 0.05 }
+#   beta:  { min: 0.0, max: 1.0, step: 0.05 }
+#   # gamma = 1 - alpha - beta, 约束 alpha + beta + gamma = 1
+
+# ── 基线算法 ──
+baseline:
+  default_algorithms: ["RandomForest", "XGBoost", "SVM", "LogisticRegression", "MLP"]
+  algorithm_configs:
+    XGBoost:
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.1
+      random_state: 42
+    RandomForest:
+      n_estimators: 100
+      max_depth: 10
+      random_state: 42
+    SVM:
+      C: 1.0
+      kernel: rbf
+      random_state: 42
+    LogisticRegression:
+      C: 1.0
+      max_iter: 1000
+      random_state: 42
+    MLP:
+      hidden_layer_sizes: [100]
+      max_iter: 300
+      random_state: 42
+  random_samples: 3
+
+# ── 模型评估配置 ──
+evaluation:
+  n_repeats: 3
+  n_jobs: 2
+  seeds: [42, 7, 15]
+  test_size: 0.2
+  timeout_minutes: 25
+  parallel_workers: 32
+  device: "cpu"
+  max_rows: 10000
+  max_cols: 300
+  random_samples: 3
+
+
+# ── 评分配置 ──
+scoring:
+  primary_metric: "AvgRealPerf@5"
+  metrics: ["AvgRealPerf@1", "AvgRealPerf@3", "AvgRealPerf@5", "AvgRealPerf@10",
+            "BestRealPerf@1", "BestRealPerf@3", "BestRealPerf@5", "BestRealPerf@10"]
+  normalization: "min_max"
+
+

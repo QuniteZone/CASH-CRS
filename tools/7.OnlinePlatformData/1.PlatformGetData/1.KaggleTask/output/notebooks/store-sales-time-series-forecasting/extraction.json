@@ -1,0 +1,98 @@
+[
+  {
+    "notebook_ref": "hardikgarg03/store-sales",
+    "title": "Store Sales ",
+    "author": "InSaNe03",
+    "votes": 450,
+    "source_length": 4827,
+    "algorithms": [
+      {
+        "name": "LGBMRegressor",
+        "parameters": {
+          "task": "train",
+          "boosting_type": "gbdt",
+          "objective": "regression",
+          "metric": [
+            "l1",
+            "l2"
+          ],
+          "learning_rate": 0.1,
+          "feature_fraction": 0.9,
+          "bagging_fraction": 0.7,
+          "bagging_freq": 10,
+          "verbose": 0,
+          "max_depth": 50,
+          "num_leaves": 128,
+          "max_bin": 512
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用LGBMRegressor进行时间序列预测，训练集和验证集按时间分割，未进行交叉验证。"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "LGBMRegressor",
+        "parameters": {
+          "task": "train",
+          "boosting_type": "gbdt",
+          "objective": "regression",
+          "metric": [
+            "l1",
+            "l2"
+          ],
+          "learning_rate": 0.1,
+          "feature_fraction": 0.9,
+          "bagging_fraction": 0.7,
+          "bagging_freq": 10,
+          "verbose": 0,
+          "max_depth": 50,
+          "num_leaves": 128,
+          "max_bin": 512
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用LGBMRegressor进行时间序列预测，训练集和验证集按时间分割，未进行交叉验证。"
+      }
+    ],
+    "scores": [],
+    "summary": "基于LightGBM回归模型，利用滞后特征（含指数加权移动平均）和日期/店铺等类别特征，对商店销售数据进行时间序列预测。"
+  },
+  {
+    "notebook_ref": "ryanholbrook/time-series-as-features",
+    "title": "Time Series as Features",
+    "author": "Ryan Holbrook",
+    "votes": 296,
+    "source_length": 5170,
+    "algorithms": [
+      {
+        "name": "LinearRegression",
+        "parameters": {
+          "fit_intercept": true,
+          "normalize": false,
+          "copy_X": true,
+          "n_jobs": null
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用默认参数，基于滞后特征（包括目标变量和搜索词）进行时间序列预测"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "LinearRegression",
+        "parameters": {
+          "fit_intercept": true,
+          "normalize": false,
+          "copy_X": true,
+          "n_jobs": null
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用默认参数，基于滞后特征（包括目标变量和搜索词）进行时间序列预测"
+      }
+    ],
+    "scores": [],
+    "summary": "使用线性回归模型，基于目标变量的滞后特征以及相关搜索词的滞后特征进行时间序列预测"
+  }
+]

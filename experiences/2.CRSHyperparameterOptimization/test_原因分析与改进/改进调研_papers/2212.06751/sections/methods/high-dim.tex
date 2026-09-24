@@ -1,0 +1,96 @@
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.48\textwidth]{figs/high-dim-conceptual.pdf}
+  \caption{
+    The conceptual visualization where the top-$10\%$ domain
+    for each dimension becomes larger when the importance
+    of each dimension is same and there is no interaction between dimensions.
+    The thick black lines are the edges of each domain
+    and the red lines are the important domains for each dimension.
+    The red lines become longer as the dimensionality becomes higher and it implies that the marginal $\gamma$-set PDF approaches the uniform PDF as $D$ goes to $\infty$.
+  }
+  \label{appx:case-II:fig:high-dim-conceptual}
+\end{figure}
+
+\subsubsection{Case II: Search Space Dimension $D$ Is High}
+When the dimensionality $D$ is high, the approximation of the $\gamma$-set similarity
+is easily biased.
+In Figure~\ref{appx:case-II:fig:high-dim-conceptual},
+we provide a concrete example,
+where we consider $f(\xv) = \|R\xv\|_1$.
+Note that $\xv \in [-1/2, 1/2]^D$
+and $R \in \mathbb{R}^{D\times D}$ is the rotation matrix in this example.
+The $\gamma$-set of this example is $\Xg = [-\gamma^{1/D}/2, \gamma^{1/D}/2]$.
+As $\lim_{D\rightarrow \infty}\gamma^{1/D} = 1$,
+which can be seen from the fact that the red lines become longer in 2D case,
+the marginal $\gamma$-set PDF $p_d(x_d|\Dl) \coloneqq \int_{\xv_{-d} \in \X_{-d}} p(\xv|\Dl) d\xv_{-d}$ for each dimension (roughly speaking, the red lines for each dimension in Figure~\ref{appx:case-II:fig:high-dim-conceptual} show the region where the marginal $\gamma$-set PDF exhibits high density) approaches the uniform PDF in this example.
+However, the marginal $\gamma$-set PDF for each dimension
+will not converge to the uniform PDF when
+we have only a few observations.
+In fact, it is empirically known that
+the effective dimension
+$D_e$ in HPO is typically much lower than $D$~\cite{bergstra2012random}.
+This could imply that the marginal $\gamma$-set PDF for most dimensions
+go to the uniform PDF
+and only a fraction of dimensions have non-uniform PDF.
+In such cases, the following holds:
+\begin{proposition}
+  If some dimensions are trivial on two tasks,
+  the $\gamma$-set similarity between those tasks
+  is identical irrespective of
+  with or without those dimensions.
+  \label{main:methods:proposition:trivial-dims-not-matter}
+\end{proposition}
+Roughly speaking, a trivial dimension is a dimension that does not contribute to $f(\xv)$ at all.
+The formal definition of the trivial dimensions and the proof are provided in Appendix~\ref{appendix:proofs:subsection:proof-of-trivial-dims-not-matter}.
+As HP selection does not change the $\gamma$-set similarity under such circumstances,
+we would like to employ a dimension reduction method
+and we choose an HPI-based dimension reduction.
+The reason behind this choice is that 
+HPO often has categorical parameters
+and other methods, such as principle component analysis and  
+singular value decomposition,
+mix up categorical and numerical parameters.
+In this paper, we use PED-ANOVA \cite{watanabe2023ped},
+which computes HPI for each dimension via Pearson divergence between the marginal $\gamma$-set PDF
+and the uniform PDF.
+
+Algorithm~\ref{main:methods:alg:task-similarity}
+includes the pseudocode of the dimension reduction.
+We first compute HPIs in Eq.~(16) by \citewithname{Watanabe}{watanabe2023ped} for each dimension and
+take the average of HPI:
+\begin{equation}
+\begin{aligned}
+  \mathbb{V}_{d,m} &\coloneqq \gamma^2
+  \mathbb{E}_{x_d \sim \X_d}\biggl[
+    \biggl(
+      \frac{p_d(x_d | \Dl_m)}{u(\X_d)} - 1
+    \biggr)^2
+  \biggr], \\
+  \bar{\mathbb{V}}_d &\coloneqq
+  \frac{1}{T}\sum_{m=1}^T \mathbb{V}_{d,m} \\
+\end{aligned}
+\label{appx:high-dim:eq:anova}
+\end{equation}
+where $u(\X_d)$ is the uniform PDF defined on $\X_d$.
+Then we pick the top-$\lfloor \log_\eta |\Dl_1| \rfloor$ dimensions
+with respect to $\bar{\mathbb{V}}_d$
+and define the set of dimensions $\mathcal{I} \in 2^{\{1,\dots,D\}}$.
+While we compute the original KDE via:
+\begin{equation}
+\begin{aligned}
+  p(\xv | \D^\prime) = \frac{1}{N}\sum_{n=1}^N
+  \prod_{d=1}^D k_d(x_d, x_{d,n})
+\end{aligned}
+\end{equation}
+where
+$\D^\prime \coloneqq \{(x_{1,n}, x_{2,n},\dots, x_{D,n}, f(\xv_n))\}_{n=1}^N$
+and $k_d$ is the kernel function for the $d$-th dimension,
+we compute the reduced PDF via:
+\begin{equation}
+\begin{aligned}
+  p^{\mathrm{DR}}(\xv | \D^\prime) = \frac{1}{N}\sum_{n=1}^N
+  \prod_{d \in \mathcal{I}} k_d(x_d, x_{d,n}).
+  \label{main:high-dim:eq:reduced-kde}
+\end{aligned}
+\end{equation}

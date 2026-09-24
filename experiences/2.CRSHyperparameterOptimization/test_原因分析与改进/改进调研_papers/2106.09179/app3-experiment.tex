@@ -1,0 +1,14 @@
+\section{Experiment Details} \label{app:3}
+
+We compare the proposed \texttt{AT2} method against seven hyperparameter transfer learning baselines, based on our offline-computed database \textrm{HyperRec} and another real-world database \textrm{LCBench} \cite{zimmer2020auto}.
+The hyperparameters are chosen from a grid search: $\{\numprint{1000}, \numprint{2000}, \numprint{5000}\}$ for the number of inducing points, $\{100, 200, 500\}$ for the number of epochs, $\{0.005, 0.01, 0.02\}$ for the learning rate, and $\{0.25, 0.5, 1\}$ for $\eta$ in the Max-Trial-GP-UCB acquisition function.
+Figure~\ref{fig:experiment_std} shows the quantitative performance of \texttt{AT2} and other baselines with one standard error. 
+We perform our experiments on an AWS P2 instance with one K80 GPU. It takes around one hour for \texttt{AT2} to finish training and to run $100$ queries on one train-test task pair. 
+The detailed experiment setup is explained in Section~\ref{sec:4}.
+
+\begin{figure*}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/experiment_square.pdf}
+    \caption{Performance of methods on \textrm{HyperRec} and \textrm{LCBench}. The results based on two metrics (simple regret and final performance ranking) are averaged across five train-test task pairs for each database. Lower is better. The predicted final performance rankings are smoothed with a hamming window of $10$ iterations. The shaded regions represent one standard error of each method. Our proposed \texttt{AT2} method consistently achieves lower simple regrets and final performance rankings.}
+    \label{fig:experiment_std}
+\end{figure*}

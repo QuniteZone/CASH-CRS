@@ -1,0 +1,572 @@
+[
+  {
+    "notebook_ref": "dansbecker/exercise-your-first-machine-learning-model",
+    "title": "Exercise: Your First Machine Learning Model",
+    "author": "DanB",
+    "votes": 533377,
+    "source_length": 1256,
+    "algorithms": [],
+    "algorithms_all": [],
+    "scores": [],
+    "summary": "该代码是Kaggle入门教程中的填空练习，仅涉及数据加载和特征选择，未实际训练任何机器学习模型。"
+  },
+  {
+    "notebook_ref": "dansbecker/exercise-model-validation",
+    "title": "Exercise: Model Validation",
+    "author": "DanB",
+    "votes": 490780,
+    "source_length": 1820,
+    "algorithms": [],
+    "algorithms_all": [],
+    "scores": [],
+    "summary": "教程练习，未完成模型训练与评估。"
+  },
+  {
+    "notebook_ref": "dansbecker/exercise-underfitting-and-overfitting",
+    "title": "Exercise: Underfitting and Overfitting",
+    "author": "DanB",
+    "votes": 435266,
+    "source_length": 2036,
+    "algorithms": [
+      {
+        "name": "DecisionTreeRegressor",
+        "parameters": {
+          "random_state": 1
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "初始DecisionTreeRegressor模型，未进行调参，仅使用默认参数并设置random_state=1"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "DecisionTreeRegressor",
+        "parameters": {
+          "random_state": 1
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "初始DecisionTreeRegressor模型，未进行调参，仅使用默认参数并设置random_state=1"
+      }
+    ],
+    "scores": [
+      {
+        "type": "validation_score",
+        "value": null
+      }
+    ],
+    "summary": "使用DecisionTreeRegressor对房价进行回归预测，未调参，直接训练并验证"
+  },
+  {
+    "notebook_ref": "dansbecker/exercise-random-forests",
+    "title": "Exercise: Random Forests",
+    "author": "DanB",
+    "votes": 414149,
+    "source_length": 1938,
+    "algorithms": [
+      {
+        "name": "DecisionTreeRegressor",
+        "parameters": {
+          "random_state": 1
+        },
+        "is_main_model": false,
+        "cv_score": null,
+        "notes": "初始决策树模型，未指定max_leaf_nodes"
+      },
+      {
+        "name": "DecisionTreeRegressor",
+        "parameters": {
+          "max_leaf_nodes": 100,
+          "random_state": 1
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "调优后的决策树模型，使用最佳max_leaf_nodes值"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "DecisionTreeRegressor",
+        "parameters": {
+          "random_state": 1
+        },
+        "is_main_model": false,
+        "cv_score": null,
+        "notes": "初始决策树模型，未指定max_leaf_nodes"
+      },
+      {
+        "name": "DecisionTreeRegressor",
+        "parameters": {
+          "max_leaf_nodes": 100,
+          "random_state": 1
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "调优后的决策树模型，使用最佳max_leaf_nodes值"
+      }
+    ],
+    "scores": [
+      {
+        "type": "validation_score",
+        "value": null
+      }
+    ],
+    "summary": "使用决策树回归模型预测房价，通过验证集调整max_leaf_nodes参数以降低MAE，并尝试随机森林（未完成训练）。"
+  },
+  {
+    "notebook_ref": "dansbecker/exercise-machine-learning-competitions",
+    "title": "Exercise: Machine Learning Competitions",
+    "author": "DanB",
+    "votes": 397624,
+    "source_length": 2319,
+    "algorithms": [
+      {
+        "name": "RandomForestRegressor",
+        "parameters": {
+          "random_state": 1
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用默认参数，仅设置随机种子"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "RandomForestRegressor",
+        "parameters": {
+          "random_state": 1
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用默认参数，仅设置随机种子"
+      }
+    ],
+    "scores": [
+      {
+        "type": "validation_score",
+        "value": null
+      }
+    ],
+    "summary": "使用随机森林回归模型对房价进行预测，仅设置随机种子，未进行超参数调优"
+  },
+  {
+    "notebook_ref": "alexisbcook/exercise-introduction",
+    "title": "Exercise: Introduction",
+    "author": "Alexis Cook",
+    "votes": 272991,
+    "source_length": 2580,
+    "algorithms": [
+      {
+        "name": "RandomForestRegressor",
+        "parameters": {
+          "n_estimators": 50,
+          "random_state": 0
+        },
+        "is_main_model": false,
+        "cv_score": null,
+        "notes": "模型1"
+      },
+      {
+        "name": "RandomForestRegressor",
+        "parameters": {
+          "n_estimators": 100,
+          "random_state": 0
+        },
+        "is_main_model": false,
+        "cv_score": null,
+        "notes": "模型2"
+      },
+      {
+        "name": "RandomForestRegressor",
+        "parameters": {
+          "n_estimators": 100,
+          "criterion": "absolute_error",
+          "random_state": 0
+        },
+        "is_main_model": false,
+        "cv_score": null,
+        "notes": "模型3"
+      },
+      {
+        "name": "RandomForestRegressor",
+        "parameters": {
+          "n_estimators": 200,
+          "min_samples_split": 20,
+          "random_state": 0
+        },
+        "is_main_model": false,
+        "cv_score": null,
+        "notes": "模型4"
+      },
+      {
+        "name": "RandomForestRegressor",
+        "parameters": {
+          "n_estimators": 100,
+          "max_depth": 7,
+          "random_state": 0
+        },
+        "is_main_model": false,
+        "cv_score": null,
+        "notes": "模型5"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "RandomForestRegressor",
+        "parameters": {
+          "n_estimators": 50,
+          "random_state": 0
+        },
+        "is_main_model": false,
+        "cv_score": null,
+        "notes": "模型1"
+      },
+      {
+        "name": "RandomForestRegressor",
+        "parameters": {
+          "n_estimators": 100,
+          "random_state": 0
+        },
+        "is_main_model": false,
+        "cv_score": null,
+        "notes": "模型2"
+      },
+      {
+        "name": "RandomForestRegressor",
+        "parameters": {
+          "n_estimators": 100,
+          "criterion": "absolute_error",
+          "random_state": 0
+        },
+        "is_main_model": false,
+        "cv_score": null,
+        "notes": "模型3"
+      },
+      {
+        "name": "RandomForestRegressor",
+        "parameters": {
+          "n_estimators": 200,
+          "min_samples_split": 20,
+          "random_state": 0
+        },
+        "is_main_model": false,
+        "cv_score": null,
+        "notes": "模型4"
+      },
+      {
+        "name": "RandomForestRegressor",
+        "parameters": {
+          "n_estimators": 100,
+          "max_depth": 7,
+          "random_state": 0
+        },
+        "is_main_model": false,
+        "cv_score": null,
+        "notes": "模型5"
+      }
+    ],
+    "scores": [
+      {
+        "type": "validation_score",
+        "value": null
+      }
+    ],
+    "summary": "使用随机森林回归器，比较不同参数组合的验证集MAE，选择最佳模型进行测试集预测并生成提交文件。"
+  },
+  {
+    "notebook_ref": "alexisbcook/exercise-missing-values",
+    "title": "Exercise: Missing Values",
+    "author": "Alexis Cook",
+    "votes": 221633,
+    "source_length": 4331,
+    "algorithms": [
+      {
+        "name": "RandomForestRegressor",
+        "parameters": {
+          "n_estimators": 100,
+          "random_state": 0
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用默认参数，无调参，仅设置了n_estimators和random_state"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "RandomForestRegressor",
+        "parameters": {
+          "n_estimators": 100,
+          "random_state": 0
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用默认参数，无调参，仅设置了n_estimators和random_state"
+      }
+    ],
+    "scores": [
+      {
+        "type": "validation_score",
+        "value": null
+      }
+    ],
+    "summary": "使用随机森林回归模型，通过简单插补法处理缺失值，在验证集上评估MAE"
+  },
+  {
+    "notebook_ref": "alexisbcook/exercise-categorical-variables",
+    "title": "Exercise: Categorical Variables",
+    "author": "Alexis Cook",
+    "votes": 177028,
+    "source_length": 5382,
+    "algorithms": [],
+    "algorithms_all": [],
+    "scores": [],
+    "summary": "该代码是Kaggle中级机器学习课程练习，主要涉及数据预处理（缺失值处理、分类变量编码），使用RandomForestRegressor作为评估预处理效果的基准模型，并未训练最终模型或进行模型调优。"
+  },
+  {
+    "notebook_ref": "alexisbcook/exercise-pipelines",
+    "title": "Exercise: Pipelines",
+    "author": "Alexis Cook",
+    "votes": 153401,
+    "source_length": 4511,
+    "algorithms": [
+      {
+        "name": "RandomForestRegressor",
+        "parameters": {
+          "n_estimators": 100,
+          "random_state": 0
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用随机森林回归模型，n_estimators=100，random_state=0，进行了预处理管道（数值填充常数，类别填充众数并独热编码）。"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "RandomForestRegressor",
+        "parameters": {
+          "n_estimators": 100,
+          "random_state": 0
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用随机森林回归模型，n_estimators=100，random_state=0，进行了预处理管道（数值填充常数，类别填充众数并独热编码）。"
+      }
+    ],
+    "scores": [
+      {
+        "type": "validation_score",
+        "value": null
+      }
+    ],
+    "summary": "使用随机森林回归模型，通过管道集成预处理（数值特征填充常数，类别特征填充众数并独热编码），在验证集上评估MAE。"
+  },
+  {
+    "notebook_ref": "alexisbcook/exercise-cross-validation",
+    "title": "Exercise: Cross-Validation",
+    "author": "Alexis Cook",
+    "votes": 141326,
+    "source_length": 2388,
+    "algorithms": [
+      {
+        "name": "RandomForestRegressor",
+        "parameters": {
+          "n_estimators": 50,
+          "random_state": 0
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用简单插补的流水线，5折交叉验证评估MAE"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "RandomForestRegressor",
+        "parameters": {
+          "n_estimators": 50,
+          "random_state": 0
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用简单插补的流水线，5折交叉验证评估MAE"
+      }
+    ],
+    "scores": [
+      {
+        "type": "cv_score",
+        "value": null
+      }
+    ],
+    "summary": "使用随机森林回归器，通过简单插补处理缺失值，进行5折交叉验证评估MAE"
+  },
+  {
+    "notebook_ref": "alexisbcook/exercise-xgboost",
+    "title": "Exercise: XGBoost",
+    "author": "Alexis Cook",
+    "votes": 138595,
+    "source_length": 3384,
+    "algorithms": [],
+    "algorithms_all": [],
+    "scores": [],
+    "summary": ""
+  },
+  {
+    "notebook_ref": "alexisbcook/exercise-data-leakage",
+    "title": "Exercise: Data Leakage",
+    "author": "Alexis Cook",
+    "votes": 130928,
+    "source_length": 582,
+    "algorithms": [],
+    "algorithms_all": [],
+    "scores": [],
+    "summary": "该代码仅为机器学习练习的答案检查部分，未实际训练任何模型。"
+  },
+  {
+    "notebook_ref": "dansbecker/exercise-build-your-first-machine-learning-model",
+    "title": "Exercise: Build Your First Machine Learning Model",
+    "author": "DanB",
+    "votes": 97463,
+    "source_length": 1131,
+    "algorithms": [],
+    "algorithms_all": [],
+    "scores": [],
+    "summary": "代码仅为教程练习，未实际训练机器学习模型。"
+  },
+  {
+    "notebook_ref": "dansbecker/how-models-work",
+    "title": "How Models Work",
+    "author": "DanB",
+    "votes": 14751,
+    "source_length": 0,
+    "algorithms": [],
+    "algorithms_all": [],
+    "scores": [],
+    "summary": "代码为空或太短"
+  },
+  {
+    "notebook_ref": "dansbecker/exercise-basic-data-exploration",
+    "title": "Exercise: Basic Data Exploration",
+    "author": "DanB",
+    "votes": 12083,
+    "source_length": 779,
+    "algorithms": [],
+    "algorithms_all": [],
+    "scores": [],
+    "summary": "该代码仅为数据探索和练习，未训练任何机器学习模型。"
+  },
+  {
+    "notebook_ref": "dansbecker/your-first-machine-learning-model",
+    "title": "Your First Machine Learning Model",
+    "author": "DanB",
+    "votes": 11405,
+    "source_length": 1186,
+    "algorithms": [
+      {
+        "name": "DecisionTreeRegressor",
+        "parameters": {
+          "random_state": 1
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "简单决策树回归模型，未进行超参数调优，直接使用默认参数（random_state=1除外）。"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "DecisionTreeRegressor",
+        "parameters": {
+          "random_state": 1
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "简单决策树回归模型，未进行超参数调优，直接使用默认参数（random_state=1除外）。"
+      }
+    ],
+    "scores": [],
+    "summary": "使用决策树回归对墨尔本房价数据进行预测，仅指定random_state，未进行交叉验证或评估。"
+  },
+  {
+    "notebook_ref": "dansbecker/basic-data-exploration",
+    "title": "Basic Data Exploration",
+    "author": "DanB",
+    "votes": 7071,
+    "source_length": 330,
+    "algorithms": [],
+    "algorithms_all": [],
+    "scores": [],
+    "summary": "仅进行了数据读取和描述性统计，未训练任何模型。"
+  },
+  {
+    "notebook_ref": "dansbecker/model-validation",
+    "title": "Model Validation",
+    "author": "DanB",
+    "votes": 7054,
+    "source_length": 1450,
+    "algorithms": [
+      {
+        "name": "DecisionTreeRegressor",
+        "parameters": {},
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用默认参数，未进行调参。在训练集上拟合，在验证集上评估。"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "DecisionTreeRegressor",
+        "parameters": {},
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用默认参数，未进行调参。在训练集上拟合，在验证集上评估。"
+      }
+    ],
+    "scores": [
+      {
+        "type": "validation_score",
+        "value": null
+      }
+    ],
+    "summary": "使用决策树回归模型预测墨尔本房价，基于默认参数，在验证集上计算平均绝对误差。"
+  },
+  {
+    "notebook_ref": "dansbecker/underfitting-and-overfitting",
+    "title": "Underfitting and Overfitting",
+    "author": "DanB",
+    "votes": 5830,
+    "source_length": 1367,
+    "algorithms": [],
+    "algorithms_all": [],
+    "scores": [],
+    "summary": "这是一个教程练习，通过遍历不同max_leaf_nodes的决策树回归模型比较验证集MAE，未训练最终模型。"
+  },
+  {
+    "notebook_ref": "yogeshtak/exercise-your-first-machine-learning-model",
+    "title": "Exercise: Your First Machine Learning Model",
+    "author": "Yogesh Tak",
+    "votes": 4785,
+    "source_length": 1388,
+    "algorithms": [
+      {
+        "name": "DecisionTreeRegressor",
+        "parameters": {
+          "random_state": 1
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用默认参数，未进行调参，仅设置了随机种子"
+      }
+    ],
+    "algorithms_all": [
+      {
+        "name": "DecisionTreeRegressor",
+        "parameters": {
+          "random_state": 1
+        },
+        "is_main_model": true,
+        "cv_score": null,
+        "notes": "使用默认参数，未进行调参，仅设置了随机种子"
+      }
+    ],
+    "scores": [],
+    "summary": "使用决策树回归模型，基于特征LotArea、YearBuilt、1stFlrSF、2ndFlrSF、FullBath、BedroomAbvGr、TotRmsAbvGrd，对房价SalePrice进行预测，未进行交叉验证或超参数调优"
+  }
+]

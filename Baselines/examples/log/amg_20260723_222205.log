@@ -1,0 +1,61 @@
+2026-07-23 22:22:05 [INFO] ============================================================
+2026-07-23 22:22:06 [INFO] AMG Baseline: iris | 25 iterations | accuracy
+2026-07-23 22:22:06 [INFO] ============================================================
+2026-07-23 22:22:06 [INFO] LLM: gpt-4o-mini | Base: https://api.openai-proxy.org/v1
+2026-07-23 22:22:06 [INFO] ============================================================
+2026-07-23 22:22:06 [INFO] Loading CSV dataset: /home/qinguozhong/acmis_qgz/PythonProjects/45.TS_CASH/Baselines/examples/iris.csv
+2026-07-23 22:22:06 [INFO] Loaded CSV: /home/qinguozhong/acmis_qgz/PythonProjects/45.TS_CASH/Baselines/examples/iris.csv  shape=(150, 6)
+2026-07-23 22:22:06 [INFO] Dropping columns: ['species']
+2026-07-23 22:22:06 [INFO] Target col not specified, auto-selected last column: 'target'
+2026-07-23 22:22:06 [INFO] Task type: classification
+2026-07-23 22:22:06 [INFO] Classification target: 3 classes, 150 samples
+2026-07-23 22:22:06 [INFO] Numeric features (4) — imputation + IQR clip
+2026-07-23 22:22:06 [INFO] Split -> X_train=(105, 4) X_test=(45, 4)  task=classification
+2026-07-23 22:22:06 [INFO] Building search space (task_type=classification) ...
+2026-07-23 22:22:06 [INFO] Search space: 148 hyperparameters across 22 choices
+2026-07-23 22:22:06 [INFO] Initializing HPO method: AMG (max_iter=25)
+2026-07-23 22:22:06 [INFO] AMG prompt built (task_type=classification, models described in prompt)
+2026-07-23 22:22:06 [INFO] Starting optimization loop: iris | AMG | accuracy | classification
+2026-07-23 22:22:11 [INFO] Training xgboost                   | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:22:14 [INFO] Training random_forest             | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:22:17 [INFO] Training gradient_boosting         | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:22:19 [INFO] Training adaboost                  | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:22:21 [INFO] Training k_nearest_neighbors       | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:22:24 [INFO] Training lightgbm                  | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:22:26 [INFO] Training decision_tree             | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:22:29 [INFO] Training catboost                  | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:22:32 [INFO] Training mlp                       | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:22:35 [INFO] Training bernoulli_nb              | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:22:35 [INFO]     Iter  10/25  | best loss=0.0667 | time=29.1s
+2026-07-23 22:22:37 [INFO] Training libsvm_svc                | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:22:41 [INFO] Training extra_trees               | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:22:43 [INFO] Fixing forbidden clause: liblinear_svc__loss=hinge -> default=squared_hinge
+2026-07-23 22:22:43 [INFO] Training liblinear_svc             | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:22:45 [INFO] Training gaussian_nb               | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:22:47 [WARNING] _make_gpt_config failed for lda: Hyperparameter is inactive but has a value set as 0.5.
+lda__shrinkage_factor, Type: UniformFloat, Range: [0.0, 1.0], Default: 0.5
+2026-07-23 22:22:47 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-23 22:22:47 [INFO] Training lda                       | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:22:49 [INFO] Training passive_aggressive        | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:22:52 [INFO] Training multinomial_nb            | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:22:55 [WARNING] _make_gpt_config failed for sgd: Hyperparameter is inactive but has a value set as 0.49055566760289954.
+sgd__l1_ratio, Type: UniformFloat, Range: [1e-09, 1.0], Default: 0.15, on log-scale
+2026-07-23 22:22:55 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-23 22:22:55 [INFO] Training sgd                       | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:22:58 [WARNING] _make_gpt_config failed for hist_gradient_boosting: Hyperparameter is active but has no value set.
+hist_gradient_boosting__validation_fraction, Type: UniformFloat, Range: [0.05, 0.3], Default: 0.1
+2026-07-23 22:22:58 [WARNING] LLM hyperparams incompatible, using random sample
+2026-07-23 22:22:58 [INFO] Training hist_gradient_boosting    | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:23:01 [INFO] Training libsvm_svc                | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:23:01 [INFO]     Iter  20/25  | best loss=0.0222 | time=55.2s
+2026-07-23 22:23:03 [INFO] Fixing forbidden clause: liblinear_svc__loss=hinge -> default=squared_hinge
+2026-07-23 22:23:03 [INFO] Training liblinear_svc             | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:23:06 [INFO] Training libsvm_svc                | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:23:09 [INFO] Fixing forbidden clause: liblinear_svc__loss=hinge -> default=squared_hinge
+2026-07-23 22:23:09 [INFO] Training liblinear_svc             | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:23:11 [INFO] Training libsvm_svc                | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:23:14 [INFO] Training libsvm_svc                | X_train=(105, 4) | seed=42 | task=classification
+2026-07-23 22:23:14 [INFO] Saving results (25 trials) ...
+2026-07-23 22:23:15 [INFO] Results saved: /home/qinguozhong/acmis_qgz/PythonProjects/45.TS_CASH/Baselines/examples/outputs/amg_iris_e6bd1641d39a_20260723_222314.csv.gz  (25 trials)
+2026-07-23 22:23:15 [INFO] Done ─ elapsed: total=69.3s  data=0.0s  opt=68.4s
+2026-07-23 22:23:15 [INFO] Results: /home/qinguozhong/acmis_qgz/PythonProjects/45.TS_CASH/Baselines/examples/outputs/amg_iris_e6bd1641d39a_20260723_222314.csv.gz

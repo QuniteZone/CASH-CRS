@@ -1,0 +1,25 @@
+\section{Introduction}
+
+The meta-learning for tabular data poses a unique challenge for the machine learning community as there is no universal way to compare two datasets. Yet, such data remains ubiquitous across various domains~\citep{davenport_potential_2019,alanazi_using_2022}. To resolve this issue, new methods for data representation were developed~\citep {vanschoren_meta-learning_2018,jomaa_dataset2vec_2021}.
+
+\vspace{0.2cm}
+
+\noindent \textbf{Problem motivation.} So far existing approaches to datasets' representation rely primarily on handcrafted meta-features which are often based on statistical measures, information theory, or landmarkers~\citep{rivolli_meta-features_2022}. The emergence of encoders tailored to heterogeneous datasets solved this problem by limiting the need for manually chosen meta-features since they only require a loss function that formalizes the desired properties of the representations. One of the first encoder-based approaches was Dataset2Vec~\citep{jomaa_dataset2vec_2021} which introduced:
+
+\begin{assumption}
+\label{ass:similarity}
+Ensuring close representations for batches of observations within the same dataset while maintaining distinct representations for observations across different datasets. 
+\end{assumption}
+
+\noindent By imposing this condition, the authors assume that the resulting representations will reflect the internal complex structure of the data. 
+This is, however, not explicit whether such representations are useful in meta-learning tasks, like Bayesian Optimization (BO).
+
+\vspace{0.2cm}
+\noindent
+\textbf{Contributions.} In this work, we:
+\begin{inparaenum}[(1)]
+    \item conducted a comprehensive analysis of encoder-based representations using two distinct sets of datasets on the BO warm-start problem,
+    \item proposed new dataset encoder which is rooted in Requirement \ref{ass:similarity} and inspired by the few-shot architecture introduced in~\citep{iwata_meta-learning_2020}.  
+\end{inparaenum}
+
+The validation of encoder-based representations' applicability in meta-tasks highlights the nuanced challenges in representation learning. \textbf{Merely adhering to Requirement~\ref{ass:similarity} through encoder-based representations proves to be inadequate for broader meta-learning.}

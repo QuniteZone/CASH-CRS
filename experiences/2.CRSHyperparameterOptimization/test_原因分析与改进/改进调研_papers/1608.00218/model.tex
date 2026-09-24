@@ -1,0 +1,76 @@
+\section{Hyperparameter Transfer using Surrogates}\label{sec:model}
+We now describe our  method~\textendash~Hyperparameter Transfer using Surrogates (\mn)~\textendash~for knowledge transfer between hyperparameter optimizations on different datasets. 
+
+\vspace{-1em}
+\subsection{Problem Setup}
+Consider a deep learning algorithm $\mathcal{A}$ with $k$ configurable hyperparameters collectively denoted as $\bs{x}=\begin{bmatrix}x_1,\ldots,x_k\end{bmatrix}$.
+Assume the values of the hyperparameters are constrained to the domain $\mathcal{X}$. 
+Hyperparameter optimization aims to find the best hyperparameter configuration $\bs{x}^{*}$ to minimize the validation error of the algorithm $\mathcal{A}$ which is trained with $\bs{x}^{*}$ as its hyperparameter values.
+The training and evaluation of $\mathcal{A}$ using the hyperparameter set $\bs{x}$ is considered as evaluation of an expensive function $f:\mathcal{X}\to\mathcal{R}$ that maps a hyperparameter set to a validation error.
+We search for $\bs{x}^{*}$ by minimizing the function $f$ with respect to $\bs{x}$.
+We focus on learning to transfer the hyperparameter sets that perform well when $\mathcal{A}$ is applied on a source dataset $D_{S}$ to hyperparameter sets that perform well when the same algorithm $\mathcal{A}$ is applied on a target dataset $D_{T}$. 
+
+\vspace{-1em}
+\subsection{Method Description}
+We define $\Omega_{S}$ as the set of $n$ pairs of hyperparameter configurations and the corresponding validation errors, $\Omega_S \triangleq \{(\bs{x}_i, f_{S}(\bs{x}_i))\}_{i=1}^n$, of the algorithm $\mathcal{A}$ on a source dataset $D_{S}$.
+Similarly, we define $\Omega_{T}$ as the set of $(\bs{x},f_{T}(\bs{x}))$ pairs, where $f_{T}(\bs{x})$ is the validation error of the same algorithm $\mathcal{A}$ evaluated on another dataset $D_{T}$ (we call this dataset as the target dataset).
+
+Our goal is to use the best hyperparameter sets from $D_{S}$ to obtain the lowest validation errors on $D_{T}$ as well.
+However, the same hyperparameter sets that yielded the lowest validation errors on $D_{S}$ will not necessarily give the lowest validation errors on $D_{T}$ due to the domain shift between the two datasets.
+To address this problem, we propose a hyperparameter transfer learning algorithm that automatically adapts the hyperparameter values from one dataset to another.
+More concretely, we first define a hyperparameter transfer function $g:\mathcal{X}\to\mathcal{X}$ that maps the hyperparameter configuration $\bs{x}$ to another one $\hat{\bs{x}}$ such that the validation error on the target dataset has a high positive correlation with the validation error on the source dataset.
+We parameterize the function $g$ by a small neural network with learnable parameters $\theta$ that can be estimated through minimizing the following  objective function:
+\begin{equation}\label{eq:mapf}
+   \min_\theta \mathcal{J}_{\theta} \triangleq 1 - {\rm corr}(f_{S}(\bs{x}), f_{T}(\hat{\bs{x}})), \text{ where } \hat{\bs{x}} = g(\bs{x};\theta) %\text{~and~} {\rm corr(\cdot, \cdot) \text{~is spearman's correlation}}.
+\end{equation}
+% Here $\mathrm{corr}(\cdot, \cdot )$ calculates the statistical correlation among two arrays of variables. 
+
+A problem with the above (straightforward) approach is the insufficiency of training data for optimizing the neural network $g(\theta)$ since both $\Omega_{S}$ and $\Omega_{T}$ have a small number of elements and populating them with new pairs is very expensive.
+We circumvent the problem by substituting $f_{S}$ and $f_{T}$ in Equation~\eqref{eq:mapf} with their surrogate models $S_{S}$ and $S_{T}$ (we use RBF to build the surrogates and  details are deferred to the supplementary material). 
+We fit $S_{S}$ using $\Omega_{S}$ and before fitting $S_{T}$ we populate $\Omega_{T}$ by evaluating $m$ Latin hypercube samples (LHS) of $\mathcal{X}$.\footnote{The value of $m$ is a meta-parameter and usually is set between $k$ and $2k$, where $k$ is the number of hyperparameters being optimized.}
+Another practical problem is the difficulty of backpropagation through the correlation of the two surrogate functions.
+For this, we construct two arrays of $10{,}000$ LHS samples of $\mathcal{X}$ and sort one array according to the value of the sample when evaluated on $S_{S}$ and the other array when evaluated on $S_{T}$.
+As a consequence, the $S_{S}$ and $S_{T}$ values of the two sorted arrays has high positive correlation so they are apt substitute for the correlation function. 
+Now, the objective function can be simplified to a function that aims to reduce the mean squared distance of hyperparameter values with a same rank in these two arrays.
+Accordingly, the neural network training set $\mathcal{M}$ contains LHS samples evaluated on $S_{S}$ as inputs and the LHS samples with same ranked $S_{T}$ values as desired outputs.
+
+% Finally, we define the objective function as:
+% \begin{equation}\label{eq:mapf}
+%          \mathcal{J}_{\theta} = \min_{\theta}\{1 - {\rm corr}(S_{S}(\bs{x}), S_{T}(\hat{\bs{x}}))\}, \quad \hat{\bs{x}} = g(\bs{x}), \text{ i.e.\ the neural network output}
+% \end{equation}
+
+
+\vspace{-1.5em}
+\begin{algorithm}
+   \caption{Hyperparameter Transfer using Surrogates (\mn)}
+   \begin{algorithmic}[1]
+      \REQUIRE 
+   $\Omega_{S}$ \COMMENT{Set of $n$ pairs of hyperparameters and their evaluation on the source dataset $D_{S}$}\\
+      $m$ \COMMENT{Number of Latin hypercube samples (LHS) from $\mathcal{X}$ to initialize $\Omega_{T}$};\\
+       $r$ \COMMENT{Transfer step-size};\\
+       $t_{\max}$ \COMMENT{Number of evaluations allowed on the target dataset $D_{T}$};\\
+      \ENSURE
+   $\Omega_{T}$ \COMMENT{Set of $t_{\max}$ pairs of hyperparameters and their evaluations on the target dataset};\\ 
+      $g$ \COMMENT{Function that maps $\bs{x}$ s.t.\ $f_{T}(g(\bs{x}))$ has high positive correlation with $f_{S}(\bs{x})$} \\
+      \STATE Use $\Omega_{S}$ to approximate the evaluation of a hyperparameter set on the source dataset, $f_{S}$, with a surrogate model $S_{S}$. 
+      \STATE Set $\Omega_{T} = \{(\bs{x}_i, f_{T}(\bs{x}_i))\}_{i=1}^m$, where $\bs{x}_{i}$ are $m$ LHS samples from $\mathcal{X}$.
+      \STATE Set $t=m$
+      \WHILE{$t\leq t_{\max}$}
+         \STATE Use $\Omega_{T}$ to approximate the evaluation of a hyperparameter set on the target dataset, $f_{T}$, with a surrogate model $S_{T}$.
+         \STATE Set $\mathcal{M}$ as a training set containing LHS samples of $\mathcal{X}$ evaluated on $S_{S}$ as inputs and LHS samples with same ranked $S_{T}$ as desired outputs.
+         \STATE Learn a function $g$ by training a neural network on $\mathcal{M}$.
+         \STATE After convergence of the neural network, sample $r$ hyperparameter sets from $\Omega_{S}$ with lowest validation errors and set $\Omega_{T}=\Omega_{T} \cup \{(\hat{\bs{x}}_i, f_{T}(\hat{\bs{x}}_i))\}_{i=1}^r$.
+         \STATE Set $t=t+r$
+      \ENDWHILE
+      \STATE Return the set $\Omega_{T}$ and the latest function $g$.
+	\end{algorithmic}
+	\label{alg:hts}
+\end{algorithm}
+\vspace{-1.5em}
+
+After convergence of the neural network,\footnote{The convergence time is negligible compared to the duration of one hyperparameter evaluation, the former is in order of seconds while the latter is in order of hours or longer.} we use $g$ to map the $r$ top performing hyperparameter sets from $\Omega_{S}$ and evaluate them using $f_{T}$.\footnote{The value of $r$ is a meta-parameter and can be regarded as the step-size of the transfer learning method. In all our experiments, we set $r$ to $5$.}
+We add the $r$ pairs of hyperparameter sets and validation errors $(\hat{\bs{x}}, f_{t}(\hat{\bs{x}}))$ to $\Omega_{T}$ and update the surrogate model $S_{T}$.
+We continue by training a new neural network using the updated surrogate model. 
+We repeat the cycle until we exhaust the available budget of hyperparameter evaluations on $D_{T}$.
+A formal algorithm description is given in Algorithm~\ref{alg:hts}.
+We give implementation details, discussions on method variations, and analysis of $m$ and $r$ in the supplementary.

@@ -1,0 +1,37 @@
+\subsection{Task Similarity}
+\label{appx:details-of-task-similarity:section}
+Since the $\gamma$-set similarity is intractable due to the 
+unavailability of the true $\gamma$-set $\Xg$,
+we describe how to estimate the $\gamma$-set similarity.
+First, we define the measure space $(\Omega, \mathcal{F}, \mu_{\Omega})$ such that
+$\Omega \coloneqq \prod_{k=1}^\infty \X$, $\mathcal{F}$ is the minimum
+$\sigma$-algebra on the cylinder set of $\Bx$, and
+$\mu_\Omega$ is the Lebesgue measure on $\Omega$
+and define the Borel body over $\X$ as $\B_{\X} \coloneqq \B_D \cap \X$.
+Then, we prove the following theorem:
+\begin{theorem}
+  Given a measure space $(\Omega, \mathcal{F}_{\Omega}, \mu_{\Omega})$ for convergence,
+  a measure space $(\X, \B_{\X}, \mu)$ for the probability measure $\prob$,
+  and a strongly-consistent estimator
+  of the $\gamma$-set $\mathrm{PDF}$
+  $p\mathrm{:}~ \X \rightarrow \Rgeq$,
+  then the following approximation
+  almost surely converges to the $\gamma$-set similarity:
+  \begin{equation}
+  \begin{aligned}
+    \hat{s}(\Dl_i, \Dl_j) \coloneqq \frac{1 - \dtv(p_i, p_j)}{1 + \dtv(p_i, p_j)}
+    \stackrel{a.s.}{\rightarrow} s(\Xg_i, \Xg_j)
+  \end{aligned}
+  \end{equation}
+  where $\stackrel{a.s.}{\rightarrow}$ implies almost sure convergence
+  with respect to the measure space $(\Omega, \mathcal{F}_{\Omega}, \mu_{\Omega})$
+  and $\dtv$ is the total variation distance:
+  \begin{equation}
+  \begin{aligned}
+    \dtv(p_i, p_j) \coloneqq \frac{1}{2} \int_{\xv \in \X} |p(\xv | \Dl_i) - p(\xv|\Dl_j)| \mu(d\xv).
+  \end{aligned}
+  \label{appx:methods:eq:total-variation}
+  \end{equation}
+  \label{main:methods:theorem:convergence-of-gamma-similarity}
+\end{theorem}
+The proof is provided in Appendix~\ref{appx:proof-of-similarity-convergence:section}.

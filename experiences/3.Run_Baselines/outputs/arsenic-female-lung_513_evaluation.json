@@ -1,0 +1,134 @@
+{
+  "dataset_id": "arsenic-female-lung_513",
+  "file_name": "arsenic-female-lung_513.csv",
+  "task_type": "regression",
+  "evaluation": {
+    "total_configs_tested": 8,
+    "successful": 8,
+    "failed": 0,
+    "results": {
+      "RS_best": {
+        "status": "completed",
+        "score_1": 0.848511,
+        "score_2": 0.803239,
+        "score_3": 0.774204,
+        "avg_score": 0.808651,
+        "std_score": 0.030576,
+        "training_time_s": 3.79,
+        "config_id": "RS_best",
+        "algorithm": "catboost",
+        "best_hpo_loss": 18.841502,
+        "hyperparams": {
+          "border_count": 46,
+          "depth": 3,
+          "iterations": 296,
+          "l2_leaf_reg": 4.1120871628792,
+          "learning_rate": 0.1476876502365
+        }
+      },
+      "BO_best": {
+        "status": "completed",
+        "score_1": 0.82324,
+        "score_2": 0.832711,
+        "score_3": 0.798025,
+        "avg_score": 0.817992,
+        "std_score": 0.014639,
+        "training_time_s": 5.77,
+        "config_id": "BO_best",
+        "algorithm": "catboost",
+        "best_hpo_loss": 28.857137,
+        "hyperparams": {
+          "border_count": 222,
+          "depth": 4,
+          "iterations": 457,
+          "l2_leaf_reg": 2.1289235805034,
+          "learning_rate": 0.0283184040604
+        }
+      },
+      "AMG_best": {
+        "status": "completed",
+        "score_1": 0.46512,
+        "score_2": 0.673662,
+        "score_3": 0.470056,
+        "avg_score": 0.536279,
+        "std_score": 0.097165,
+        "training_time_s": 0.51,
+        "config_id": "AMG_best",
+        "algorithm": "random_forest",
+        "best_hpo_loss": 346.243949,
+        "hyperparams": {
+          "bootstrap": "False",
+          "criterion": "entropy",
+          "max_depth": "None",
+          "max_features": 0.3175456576553,
+          "max_leaf_nodes": "None",
+          "min_impurity_decrease": 0.0,
+          "min_samples_leaf": 5,
+          "min_samples_split": 20,
+          "min_weight_fraction_leaf": 0.0,
+          "n_estimators": 365
+        }
+      },
+      "BASELINE_RandomForest": {
+        "status": "completed",
+        "score_1": 0.717537,
+        "score_2": 0.801242,
+        "score_3": 0.748998,
+        "avg_score": 0.755926,
+        "std_score": 0.034522,
+        "training_time_s": 0.28,
+        "config_id": "BASELINE_RandomForest",
+        "algorithm": "RandomForest"
+      },
+      "BASELINE_XGBoost": {
+        "status": "completed",
+        "score_1": 0.435201,
+        "score_2": 0.69891,
+        "score_3": 0.715872,
+        "avg_score": 0.616661,
+        "std_score": 0.128498,
+        "training_time_s": 0.09,
+        "config_id": "BASELINE_XGBoost",
+        "algorithm": "XGBoost"
+      },
+      "BASELINE_SVM": {
+        "status": "completed",
+        "score_1": 0.185051,
+        "score_2": 0.501472,
+        "score_3": 0.219463,
+        "avg_score": 0.301995,
+        "std_score": 0.141749,
+        "training_time_s": 0.03,
+        "config_id": "BASELINE_SVM",
+        "algorithm": "SVM"
+      },
+      "BASELINE_LogisticRegression": {
+        "status": "completed",
+        "score_1": 0.0,
+        "score_2": 0.0,
+        "score_3": 0.000517,
+        "avg_score": 0.000172,
+        "std_score": 0.000244,
+        "training_time_s": 0.01,
+        "config_id": "BASELINE_LogisticRegression",
+        "algorithm": "LogisticRegression"
+      },
+      "BASELINE_MLP": {
+        "status": "completed",
+        "score_1": 0.155445,
+        "score_2": 0.307094,
+        "score_3": 0.255759,
+        "avg_score": 0.239433,
+        "std_score": 0.062978,
+        "training_time_s": 0.7,
+        "config_id": "BASELINE_MLP",
+        "algorithm": "MLP"
+      }
+    },
+    "normalization": {
+      "method": "min_max",
+      "min_score_value": 0.000172,
+      "max_score_value": 0.817992
+    }
+  }
+}

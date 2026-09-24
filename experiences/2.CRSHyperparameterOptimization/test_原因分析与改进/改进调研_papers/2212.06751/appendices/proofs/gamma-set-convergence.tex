@@ -1,0 +1,141 @@
+\subsection{Proof of Theorem~\ref{main:methods:theorem:gamma-set-converges}}
+\label{appendix:proofs:subsection:proof-of-gamma-set-convergence}
+\begin{theorem}
+  If we use the $\epsilon$-greedy policy ($\epsilon \in (0, 1)$) for $\mathrm{TPE}$ to choose
+  the next candidate $\xv$ for a noise-free objective function $f(\xv)$
+  defined on search space $\X$ with at most a countable number of configurations,
+  and we use a $\mathrm{KDE}$ whose distribution converges to the empirical distribution as
+  the number of samples goes to infinity,
+  then a set of the top-$\gamma$-quantile observations $\Dl_1$ is almost surely
+  a subset of $\Xg$.
+  \label{appendix:proofs:theorem:tpe-with-eps-greedy-converges-to-gamma-set}
+\end{theorem}
+
+\begin{proof}
+  First, we define a function defined on at most countable set
+  as $f_k(\xv) \coloneqq f(k\lfloor \xv / k \rfloor)$
+  so that we can still define the $\mathrm{PDF}$ $p(\xv|f)$ on $\X$.
+  In this proof, we assume $\X = [0,1]^D$ and
+  we choose the next configuration from $\X_{(k)} \coloneqq \{0,1/k,\dots,(k-1)/k,1\}^D$.
+  We first prove the finite case and 
+  then take $k \rightarrow \infty$ to prove the countable case.
+  First, we list the facts that
+  are immediately drawn from the assumptions$\mathrm{:}$
+  \begin{enumerate}
+    \item The $\mathrm{KDE}$ with a set of control parameters $\alphav_N$
+    at the $N$-th iteration converges to the empirical distribution, i.e.
+    \begin{equation}
+    \begin{aligned}
+      \lim_{N \rightarrow \infty} \frac{1}{N} \sum_{n^\prime=1}^N k(\xv, \xv_{n^\prime} | \alphav_N)
+      \rightarrow
+      \lim_{N \rightarrow \infty} \frac{1}{N} \sum_{n^\prime=1}^N \delta(\xv, \xv_{n^\prime}), 
+    \end{aligned}
+    \end{equation}
+    \item Due to the random part in the $\epsilon$-greedy policy, we almost surely covers
+    all possible configurations $\xv \in \X_{(k)}$ with a sufficiently large number of samples,
+    \item $\forall \xv \in \Dl_N, p(\xv|\Dl_N) > 0$,
+    \item $\forall \epsilon^\prime > 0, \exists N > 0, \forall \xv \notin \Dl_N, p(\xv|\Dl_N) < \epsilon^\prime$,
+    \item $\forall \xv \in \Dg_N, p(\xv|\Dg_N) > 0$, and
+    \item $\forall \epsilon^\prime > 0, \exists N > 0, \forall \xv \notin \Dg_N, p(\xv|\Dg_N) < \epsilon^\prime$.
+  \end{enumerate}
+  Since $\forall \epsilon^\prime > 0, \exists N > 0, \Dl_N \stackrel{a.s.}{\subseteq} \X_{(k)}^{\gamma + \epsilon^\prime}$
+  holds from the weak law of large numbers if $\epsilon = 1$,
+  the main strategy of this proof is to show
+  ``\textbf{the probability of drawing $\xv \in \Xg_{(k)}$ is higher than $\gamma$ as $N$ goes to infinity}''.
+  We use the following fact in the $\mathrm{AF}$
+  of the $\mathrm{TPE}$ formulation~\citeappx{watanabe2022ctpe,watanabe2023ctpe}$\mathrm{:}$
+  \begin{equation}
+  \begin{aligned}
+    \mathrm{EI}_{f^\gamma}[\xv] \propto \mathrm{PI}_{f^\gamma}[\xv]
+    = \frac{\gamma p(\xv|\Dl)}{\gamma p(\xv|\Dl) + (1 - \gamma) p(\xv | \Dg)}.
+  \end{aligned}
+  \end{equation}
+  Since we use the $\epsilon$-greedy algorithm,
+  $\lim_{N \rightarrow \infty} p(\xv | \Dl_N) \stackrel{a.s.}{\geq} \epsilon / (k + 1)^D$
+  and 
+  $\lim_{N \rightarrow \infty} p(\xv | \Dg_N) \stackrel{a.s.}{\geq} \epsilon / (k + 1)^D$
+  hold for all $\xv \in \X_{(k)}$.
+  It implies that $p(\xv | \Dl_N)$ and $p(\xv | \Dg_N)$
+  dominate each other if $\xv \notin \Dg_N$ or $\xv \notin \Dl_N$,
+  respectively.
+  Therefore, when we take a sufficiently large $N$,
+  the following holds$\mathrm{:}$
+  \begin{enumerate}
+    \item $\forall \epsilon^\prime, \exists N > 0, 
+    \forall \xv \notin \Dg_N, |\mathrm{PI}_{f^\gamma}[\xv] - 1 | < \epsilon^\prime$, and
+    \item $\forall \epsilon^\prime, \exists N > 0, 
+    \forall \xv \notin \Dl_N, \mathrm{PI}_{f^\gamma}[\xv] < \epsilon^\prime$.
+  \end{enumerate}
+  Notice that we cannot determine $\mathrm{PI}_{f^\gamma}[\xv]$
+  for $\xv \in \Dl_N \cap \Dg_N$
+  and we assume that a sufficiently large $N$ allows $\mathrm{TPE}$ to
+  cover all possible configurations at least once.
+  For this reason, the greedy algorithm always picks a configuration
+  $\xv \in \Dl_N$.
+  Since $\Dl_N$ is determined based on the objective function $f_k$
+  and all possible configurations are covered
+  due to the random policy,
+  either of the following is satisfied$\mathrm{:}$
+  \begin{enumerate}
+    \item $\Dl_N \subseteq \X_{(k)}^{\gamma^\prime}$ such that $\gamma^\prime \leq \gamma$, or
+    \item $\X_{(k)}^\gamma \subseteq \Dl_N$.
+  \end{enumerate}
+  For the first case, we obtain $\xv \in \Xg_{(k)}$ with the probability of $1$
+  and we obtain $\xv \in \Xg_{(k)}$ with the probability of
+  $\gamma (k+1)^D /|\set{\Dl_N}| > \gamma$ for the second case.
+  Since the random policy obviously picks a configuration $\xv \in \Xg_{(k)}$
+  with the probability of $\gamma$,
+  the probability of drawing $\xv \in \Xg_{(k)}$ is larger than
+  $\epsilon \gamma + (1 - \epsilon) \min(1, \gamma (k+1)^D/|\set{\Dl_N}|) > \gamma$;
+  therefore, it concludes that
+  $\Dl_N \stackrel{a.s.}{\subseteq} \Xg_{(k)}$ and 
+  this completes the proof for the finite case.
+  The countable case is completed by $n \rightarrow \infty$.
+\end{proof}
+
+Using this lemma, we prove the theorem of interest, i.e.
+Theorem~\ref{main:methods:theorem:gamma-set-converges}.
+\begin{proof}
+  Let $\{\D_m\}_{m=1}^T$
+  with $|\D_1| = N$ be $\Dv_N$
+  and the splits of $\Dv_N$
+  be $\Dvl_N$ and $\Dvg_N$.
+  We also define the observations of the target task with
+  the size of $N$ as $\D_N$ for the simplicity.
+  Notice that we assume that $N$ is sufficiently large
+  to cover all possible configurations as in the proof of
+  $\mathrm{Theorem~\ref{appendix:proofs:theorem:tpe-with-eps-greedy-converges-to-gamma-set}}$. 
+  Due to the fact that
+  the limit of the joint $\mathrm{PDF}$
+  converges to the original $\mathrm{PDF}$, i.e.
+  $\lim_{N \rightarrow \infty} p(\xv,t|\Dvl_N) = p(\xv | \Dl_N)$
+  and $\lim_{N \rightarrow \infty} p(\xv,t|\Dvg_N) = p(\xv | \Dg_N)$,
+  the following holds$\mathrm{:}$
+  \begin{equation*}
+  \begin{aligned}
+    &\mathrm{Property}~(1).\\
+    &~~~~~\exists N > 0, \forall \xv \in \Dl_N, p(\xv,t|\Dvl_N) > 0, \\
+    &\mathrm{Property}~(2).\\
+    &~~~~~\forall \epsilon^\prime > 0, \exists N > 0, \forall \xv \in \Dl_N \setminus \Dg_N, 
+    p(\xv,t|\Dvg_N) < \epsilon^\prime, \\
+    &\mathrm{Property}~(3).\\
+    &~~~~~\exists N > 0, \forall \xv \in \Dg_N, p(\xv,t|\Dvg_N) > 0, \\
+    &\mathrm{Property}~(4).\\
+    &~~~~~\forall \epsilon^\prime > 0, \exists N > 0, \forall \xv \in \Dg_N \setminus \Dl_N, 
+    p(\xv,t|\Dvl_N) < \epsilon^\prime. \\
+  \end{aligned}
+  \end{equation*}
+  From $\mathrm{Properties~(1)}$ and $\mathrm{(2)}$,
+  the $\mathrm{AF}$ converges to $1$
+  if $\xv \in \Dl_N\setminus\Dg_N, N \rightarrow \infty$.
+  From $\mathrm{Properties~(3)}$ and $\mathrm{(4)}$,
+  the $\mathrm{AF}$ converges to 0
+  if $\xv \in \Dg_N\setminus \Dl_N, N \rightarrow \infty$.  
+  Furthermore,
+  the $\mathrm{AF}$ may take non-zero
+  if $\forall \xv \in \Dl_N \cap \Dg_N$.
+  Since those conditions are the same for
+  $\mathrm{Theorem~\ref{appendix:proofs:theorem:tpe-with-eps-greedy-converges-to-gamma-set}}$,
+  the same discussion applies to this theorem,
+  and thus this completes the proof.
+\end{proof}

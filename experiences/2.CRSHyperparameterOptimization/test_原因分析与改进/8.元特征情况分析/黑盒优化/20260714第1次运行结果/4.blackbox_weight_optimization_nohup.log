@@ -1,0 +1,75 @@
+[18:33:54 [+0s]] ======================================================================
+[18:33:54 [+0s]]   端到端黑箱优化 — CRS 相似度权重（真实评估版）
+[18:33:54 [+0s]]   方法: cma, 最大迭代: 10, K: 5
+[18:33:54 [+0s]]   目标数据集: 100
+[18:33:54 [+0s]]   日志: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/test_原因分析与改进/8.元特征情况分析/4.blackbox_weight_optimization.log
+[18:33:54 [+0s]] ======================================================================
+[18:33:54 [+0s]] 
+[Step 1] 加载配置
+[18:33:54 [+0s]] 
+[Step 2] 选取测试数据集
+[18:33:54 [+0s]]   加载已有测试集: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/test_原因分析与改进/8.元特征情况分析/黑箱优化_真实评估/test_sets.json (共 100 个, 使用前 100 个)
+[18:33:54 [+0s]] 
+[Step 3] 加载数据 + 预计算
+[18:33:54 [+0s]] 
+[加载 KB 索引]
+[18:33:55 [+1s]]   KB: 353 数据集, 3,610,673 记录, 49 算法
+[18:33:55 [+1s]] 
+[加载元特征缓存]
+[18:33:55 [+1s]]   缓存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/DATA/raw_sources/data/Meta_Features_Norm_Cache_20260629_041033.json
+[18:33:55 [+1s]] 
+[加载模型权重]
+[18:33:55 [+1s]]   模型: first_Ridge_1
+[18:33:55 [+1s]]   特征数: 168, intercept: 0.031492
+[18:33:55 [+1s]]   KB 查询已就绪
+[18:33:55 [+1s]] 
+[预提取 target 元特征]
+[18:33:55 [+1s]]   20/100...
+[18:33:55 [+1s]]   40/100...
+[18:33:55 [+1s]]   60/100...
+[18:33:55 [+1s]]   80/100...
+[18:33:55 [+1s]]   100/100...
+[18:33:55 [+1s]]   成功: 100 / 100
+[18:33:55 [+1s]] 
+[预处理 target CSV 数据]
+  downsampled rows: 10000000 → 10000 (0.1%)
+  downsampled rows: 1000000 → 10000 (1.0%)
+  downsampled rows: 50000 → 10000 (20.0%)
+  downsampled rows: 70000 → 10000 (14.3%)
+  PCA降维: 784 → 300 (保留方差 95.7%)
+  PCA降维: 376 → 300 (保留方差 100.0%)
+  downsampled rows: 13932 → 10000 (71.8%)
+  PCA降维: 10935 → 300 (保留方差 80.9%)
+  PCA降维: 10935 → 300 (保留方差 80.9%)
+  downsampled rows: 400000 → 10000 (2.5%)
+  downsampled rows: 48842 → 10000 (20.5%)
+  downsampled rows: 166821 → 10000 (6.0%)
+  downsampled rows: 5100000 → 10000 (0.2%)
+  PCA降维: 1636 → 300 (保留方差 67.1%)
+  downsampled rows: 53940 → 10000 (18.5%)
+  downsampled rows: 45312 → 10000 (22.1%)
+  downsampled rows: 40768 → 10000 (24.5%)
+  PCA降维: 1617 → 300 (保留方差 87.3%)
+  downsampled rows: 22784 → 10000 (43.9%)
+  downsampled rows: 28056 → 10000 (35.6%)
+  downsampled rows: 20000 → 10000 (50.0%)
+  downsampled rows: 163065 → 10000 (6.1%)
+  downsampled rows: 70000 → 10000 (14.3%)
+  PCA降维: 784 → 300 (保留方差 95.4%)
+  downsampled rows: 12960 → 10000 (77.2%)
+  downsampled rows: 40768 → 10000 (24.5%)
+  downsampled rows: 96320 → 10000 (10.4%)
+  downsampled rows: 52358 → 10000 (19.1%)
+  downsampled rows: 21263 → 10000 (47.0%)
+  downsampled rows: 10176 → 10000 (98.3%)
+  downsampled rows: 150930 → 10000 (6.6%)
+[18:36:02 [+128s]]   成功预处理: 100 个 target
+[18:36:02 [+128s]]   内存占用: 171 MB
+[18:36:02 [+128s]] 
+[构建 diff 矩阵]
+[18:36:03 [+128s]]   100 targets × 353 KB × 168 特征, 45.2 MB
+[18:36:03 [+128s]] 
+[Step 4] 初始化评估缓存
+[18:36:03 [+128s]]   缓存加载: 8078 条记录
+[18:36:03 [+128s]] 
+[Step 5] 计算基线（当前权重）

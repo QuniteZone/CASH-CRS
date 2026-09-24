@@ -1,0 +1,53 @@
+\begin{figure}[!h]
+ \includegraphics[width=\linewidth]{figures/figure1.pdf}
+ \captionsetup{skip=0pt}
+ \caption{
+    \textbf{(Left):} We optimise hyperparameters at a small 50M parameters/1.6B tokens scale (learning rate, initialisation scale, Adam $\varepsilon, \beta_1, \beta_2$ and weight decay) with an evolutionary strategy.
+    These hyperparameters (HPs) can be either optimised {\color{palette1}\textit{globally}} with a shared value across the entire model, or {\color{palette3}\textit{per-module}} (with 13 module types, some additionally tuned per depth).
+    \textbf{(Middle):} The per-module approach leads to better results at the 50M scale -- optimal global HPs require $2.3\times$ longer training to achieve same performance.
+    \textbf{(Right):} Crucially, our new parameterisation, \completedp, enables a \textit{direct} transfer (without any subsequent tuning) to a $\sim\!600\times$ larger FLOP budget.
+    While this is true for the global HPs, this is \textit{also} the case for our granular per-module HP setup, which at large scale result in a $1.32\times$ speed-up and improved benchmark performance  (see \Cref{fig:7B-eval-benchmarks}).
+}
+ \label{fig:all-per-module-hparam-transfer}
+\end{figure}
+
+\section{Introduction}
+The remarkable success of large transformer-based models \citep{vaswani2017attention} has been driven by scaling up model size and data \citep{kaplan2020scalinglawsneurallanguage}. However, to get the most out of these large-scale training runs, or to even successfully complete them at all, a multitude of hyperparameters (HPs), such as learning rates, weight decay, or initialization scales, must be carefully set.
+
+\textbf{Parameterisation.} To mitigate this HP tuning cost, recent works have introduced principled \textit{parameterisations} --- such as the $\mu$-parameterisation ($\mu$P) \citep{yang2022tensorprogramsvtuning} --- that enable the \textit{transfer} of hyperparameters from smaller, cheaper-to-train models to their large-scale counterparts. Effectively, these parameterisations automatically adapt an HP for any tensor, depending on its type and the change in width. This process has been extended to handle changes in depth with Depth-$\mu$P \citep{yang2024tensor} and further investigated for width and depth transfer in transformers with CompleteP~\citep{dey2025completep}.
+These methods have been demonstrated to successfully transfer optimal \textit{global} hyperparameters like the learning rate.
+However, two questions remain open:
+
+
+\textbf{Per-module HPs}:
+\textit{Can tuning HPs on a per-module basis give significant gains, and do the per-module HPs empirically transfer with the right parameterisation?}
+Given the significant performance improvements from well-optimised global HPs, it is natural to consider optimising them on a finer-grained scale as well.
+When scaling up a model with $\mu$P, Depth-$\mu$P or CompleteP, different tensors will receive different HPs depending on their architectural role – for instance, the learning rates for the embedding layers have to be scaled differently from those for the hidden weights. 
+It is therefore reasonable to expect that different modules, or tensors, could benefit from independent hyperparameter tuning.
+Put differently, there is little reason to believe the optimal per-module HPs should all collapse to the same value at \textit{some} base width at which we optimise them.
+
+\textbf{Scaling modalities}: 
+\textit{How should we parameterise training for scaling beyond just model size?}
+$\mu$P and extensions are only derived for transfer in model width \& depth. However, model size is only \textit{one} of the scaling axes utilised for training better models. Scaling data and batch-size (the latter often being necessary to facilitate training on a larger corpus) is also critical, but the HP transfer will not hold along these axes if relying solely on $\mu$P (\Cref{sec:hp-transfer-batch-size,sec:hp-transfer-tokens}).
+
+In this work, we systematically investigate the \emph{transfer} of per-module hyperparameters across various scaling modalities.
+Per-module hyperparameters introduce a scaling challenge: tuning per-module HPs basis creates an explosion of the dimensionality of the search space, making it truly intractable at a large scale.
+We demonstrate that a practical methodology of optimising at the small-scale, and using an HP-transfer-enabling parameterisations works.
+We perform the expensive, high-dimensional search for optimal per-module HPs on a small proxy model, and demonstrate the transfer of the optimal HPs to a large target model. Our contributions are:
+
+
+\begin{itemize}[leftmargin=.2cm,itemsep=.0cm,topsep=0cm,parsep=2pt]
+    \item \textbf{\completedp for width \& depth transfer}. We refine the CompleteP parameterisation from \citet{dey2025completep}, extending it to modern Transformer components like Query-Key Normalisation \citep{henry2020querykeynormalizationtransformers}. We further identify and rectify minor issues in the original formulation. We illustrate the resulting parameterisation permits robust hyperparameter transfer for all theoretically-motivated variants of depth scaling ($\alpha 
+    \in \left[\frac{1}{2}, 1\right]$).
+    \item \textbf{\completedp for transfer in new scaling axes}.
+    We systematically study transfer beyond model size, including in token horizon and batch size.
+    We unify our adaptation to CompleteP with batch-size and token horizon scaling rules.
+    For batch-size scaling, we adapt the SDE reparameterisation in \citep{malladi2022sdes} to AdamW, extending the prescription to scaling of \textit{weight-decay}.
+    We further propose a new SDE-inspired scaling rule for transfer in the token horizon.
+    \item \textbf{Per-module HP transfer.} We empirically demonstrate that \textit{hyperparameter transfer holds for per-module hyperparameters} with the right parameterisation.
+    Optimising per-module hyperparameters at a small scale yields significant training speed-ups that persist after transfer to a larger scale. 
+    \item \textbf{A practical recipe to find per-module HPs.} We empirically characterise the per-module hyperparameter optimisation landscape.
+    We highlight its challenging nature, marked by sharp ``cliffs'' where training diverges. These characteristics make it highly inefficient to use random search and can prove challenging for default Bayesian Optimisation. We show that the landscape is close to ``invex'', and that \textit{local} search strategies work well.
+\end{itemize}
+
+

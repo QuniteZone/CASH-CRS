@@ -1,0 +1,85 @@
+2026-07-17 19:28:16 [INFO] ============================================================
+2026-07-17 19:28:16 [INFO] 3_evaluate_configs.py 启动 — 日志覆盖模式
+2026-07-17 19:28:16 [INFO] ============================================================
+2026-07-17 19:28:16 [INFO] ============================================================
+2026-07-17 19:28:16 [INFO] Kaggle配置质量评估
+2026-07-17 19:28:16 [INFO] ============================================================
+2026-07-17 19:28:16 [INFO] [步骤1] 收集Kaggle配置...
+2026-07-17 19:28:16 [INFO] 找到 6 个 extraction.json 文件
+2026-07-17 19:28:16 [INFO] 收集到 22 个Kaggle配置（来自 6 个竞赛）
+2026-07-17 19:28:16 [INFO]   有数据集的竞赛: 3/6
+2026-07-17 19:28:16 [INFO] 去重后: 22 → 20 个配置
+2026-07-17 19:28:16 [INFO] 算法分布: {'RandomForestClassifier': 4, 'RandomForestRegressor': 3, 'XGBRegressor': 2, 'GradientBoostingClassifier': 2, 'LogisticRegression': 2, 'XGBClassifier': 2, 'ExtraTreesClassifier': 1, 'LGBMRegressor': 1, 'LinearRegression': 1, 'LGBMClassifier': 1, 'CatBoostClassifier': 1}
+2026-07-17 19:28:16 [INFO] 配置清单: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/tools/7.OnlinePlatformData/1.PlatformGetData/KaggleTask/output/meta/config_list.json
+2026-07-17 19:28:16 [INFO] [步骤2] 对 3 个有数据集的竞赛进行评估...
+2026-07-17 19:28:16 [INFO] 竞赛 rogii-wellbore-geology-prediction 无可用数据，跳过评估
+2026-07-17 19:28:16 [INFO] ============================================================
+2026-07-17 19:28:16 [INFO] 竞赛: titanic (7 个配置)
+2026-07-17 19:28:16 [INFO]   test.csv 不含目标列 'Survived'，仅使用 train.csv (891行)
+2026-07-17 19:28:16 [INFO]   样本: 891, 特征: 10, 目标列: Survived, 任务类型: classification
+2026-07-17 19:28:16 [INFO]   预处理完成: X形状=(891, 10), y唯一值=2
+2026-07-17 19:28:16 [INFO]   --- 基线 (5个) ---
+2026-07-17 19:28:17 [INFO]     BASELINE_XGBOOST: completed (score=0.823144)
+2026-07-17 19:28:18 [INFO]     BASELINE_RF: completed (score=0.817691)
+2026-07-17 19:28:18 [INFO]     BASELINE_SVM: completed (score=0.817554)
+2026-07-17 19:28:20 [INFO]     BASELINE_LR: completed (score=0.798745)
+2026-07-17 19:28:20 [INFO]     BASELINE_MLP: completed (score=0.798331)
+2026-07-17 19:28:20 [INFO]   最佳基线: 0.823144
+2026-07-17 19:28:20 [INFO]   --- Kaggle配置 (7个) ---
+2026-07-17 19:28:21 [INFO]     KAGGLE_titanic_alexisbcook_titanic-tutorial: completed (score=0.804345)
+2026-07-17 19:28:25 [INFO]     KAGGLE_titanic_arthurtok_introduction-to-ensembling-stacking-in-python: completed (score=0.804913)
+2026-07-17 19:28:28 [INFO]     KAGGLE_titanic_arthurtok_introduction-to-ensembling-stacking-in-python: completed (score=0.800034)
+2026-07-17 19:28:30 [INFO]     KAGGLE_titanic_arthurtok_introduction-to-ensembling-stacking-in-python: completed (score=0.825044)
+2026-07-17 19:28:30 [INFO]     KAGGLE_titanic_omarelgabry_a-journey-through-titanic: completed (score=0.798745)
+2026-07-17 19:28:30 [INFO]     KAGGLE_titanic_omarelgabry_a-journey-through-titanic: completed (score=0.828386)
+2026-07-17 19:28:30 [INFO]     KAGGLE_titanic_sishihara_upura-kaggle-tutorial-01-first-submission: completed (score=0.798745)
+2026-07-17 19:28:30 [INFO] ============================================================
+2026-07-17 19:28:30 [INFO] 竞赛: store-sales-time-series-forecasting (2 个配置)
+2026-07-17 19:28:30 [INFO]   train 是ZIP压缩文件，尝试解压读取
+2026-07-17 19:28:33 [INFO]   test.csv 不含目标列 'sales'，仅使用 train.csv (3000888行)
+2026-07-17 19:28:33 [INFO]   样本: 3000888, 特征: 4, 目标列: sales, 任务类型: regression
+2026-07-17 19:28:33 [INFO]   预处理完成: X形状=(10000, 4), y唯一值=2841
+2026-07-17 19:28:33 [INFO]   --- 基线 (5个) ---
+2026-07-17 19:28:34 [INFO]     BASELINE_XGBOOST_REG: completed (score=0.659786)
+2026-07-17 19:28:36 [INFO]     BASELINE_RF_REG: completed (score=0.631281)
+2026-07-17 19:28:46 [INFO]     BASELINE_SVM_REG: completed (score=0.336484)
+2026-07-17 19:28:46 [INFO]     BASELINE_LR_REG: completed (score=0.158975)
+2026-07-17 19:29:23 [INFO]     BASELINE_MLP_REG: completed (score=0.223815)
+2026-07-17 19:29:23 [INFO]   最佳基线: 0.659786
+2026-07-17 19:29:23 [INFO]   --- Kaggle配置 (2个) ---
+2026-07-17 19:29:24 [INFO]     KAGGLE_store-sales-time-series-forecasting_hardikgarg03_store-sales: completed (score=0.60389)
+2026-07-17 19:29:24 [INFO]     KAGGLE_store-sales-time-series-forecasting_ryanholbrook_time-series-as-features: completed (score=0.158975)
+2026-07-17 19:29:24 [INFO] ============================================================
+2026-07-17 19:29:24 [INFO] 竞赛: home-data-for-ml-course (3 个配置)
+2026-07-17 19:29:24 [INFO]   test.csv 不含目标列 'SalePrice'，仅使用 train.csv (1460行)
+2026-07-17 19:29:24 [INFO]   样本: 1460, 特征: 79, 目标列: SalePrice, 任务类型: regression
+2026-07-17 19:29:24 [INFO]   预处理完成: X形状=(1460, 79), y唯一值=663
+2026-07-17 19:29:24 [INFO]   --- 基线 (5个) ---
+2026-07-17 19:29:26 [INFO]     BASELINE_XGBOOST_REG: completed (score=0.752319)
+2026-07-17 19:29:27 [INFO]     BASELINE_RF_REG: completed (score=0.712171)
+2026-07-17 19:29:28 [INFO]     BASELINE_SVM_REG: completed (score=0.042932)
+2026-07-17 19:29:28 [INFO]     BASELINE_LR_REG: completed (score=0.66299)
+2026-07-17 19:29:38 [INFO]     BASELINE_MLP_REG: completed (score=0.438586)
+2026-07-17 19:29:38 [INFO]   最佳基线: 0.752319
+2026-07-17 19:29:38 [INFO]   --- Kaggle配置 (3个) ---
+2026-07-17 19:30:08 [INFO]     KAGGLE_home-data-for-ml-course_alexisbcook_exercise-introduction: completed (score=0.720383)
+2026-07-17 19:30:13 [INFO]     KAGGLE_home-data-for-ml-course_alexisbcook_exercise-introduction: completed (score=0.71151)
+2026-07-17 19:30:15 [INFO]     KAGGLE_home-data-for-ml-course_alexisbcook_exercise-introduction: completed (score=0.707211)
+2026-07-17 19:30:15 [INFO] 竞赛 spaceship-titanic 无可用数据，跳过评估
+2026-07-17 19:30:15 [INFO] 竞赛 house-prices-advanced-regression-techniques 无可用数据，跳过评估
+2026-07-17 19:30:15 [INFO] 评估完成，共 27 条结果
+2026-07-17 19:30:15 [INFO] [步骤3] 保存结果...
+2026-07-17 19:30:15 [INFO] 评估结果: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/tools/7.OnlinePlatformData/1.PlatformGetData/KaggleTask/output/eval/eval_results.json (27条)
+2026-07-17 19:30:15 [INFO] [步骤5] 生成质量报告...
+2026-07-17 19:30:15 [INFO] 质量报告: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/tools/7.OnlinePlatformData/1.PlatformGetData/KaggleTask/output/eval/quality_report.json
+2026-07-17 19:30:15 [INFO] 
+2026-07-17 19:30:15 [INFO] ============================================================
+2026-07-17 19:30:15 [INFO] 质量评估摘要
+2026-07-17 19:30:15 [INFO] ============================================================
+2026-07-17 19:30:15 [INFO] 总评估次数: 27
+2026-07-17 19:30:15 [INFO] 成功率: 基线 15/15, Kaggle 12/12
+2026-07-17 19:30:15 [INFO] 超过基线的配置数: 2
+2026-07-17 19:30:15 [INFO] 基线得分均值=0.5783
+2026-07-17 19:30:15 [INFO] Kaggle得分均值=0.7135
+2026-07-17 19:30:15 [INFO] 总耗时: 119.6 秒
+2026-07-17 19:30:15 [INFO] 结果: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/tools/7.OnlinePlatformData/1.PlatformGetData/KaggleTask/output/eval

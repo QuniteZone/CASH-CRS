@@ -1,0 +1,853 @@
+{
+  "experiment": "CASH Research - CRS Hyperparameter Optimization",
+  "generated_at": "2026-06-28T18:56:04",
+  "total_datasets": 423,
+  "test_count": 100,
+  "random_seed": 42,
+  "strata_stats": {
+    "classification_large": {
+      "total": 92,
+      "test_count": 15,
+      "train_count": 77,
+      "ratio": 0.163
+    },
+    "classification_medium": {
+      "total": 142,
+      "test_count": 29,
+      "train_count": 113,
+      "ratio": 0.2042
+    },
+    "classification_small": {
+      "total": 117,
+      "test_count": 25,
+      "train_count": 92,
+      "ratio": 0.2137
+    },
+    "regression_large": {
+      "total": 27,
+      "test_count": 10,
+      "train_count": 17,
+      "ratio": 0.3704
+    },
+    "regression_medium": {
+      "total": 26,
+      "test_count": 12,
+      "train_count": 14,
+      "ratio": 0.4615
+    },
+    "regression_small": {
+      "total": 18,
+      "test_count": 8,
+      "train_count": 10,
+      "ratio": 0.4444
+    },
+    "unknown_large": {
+      "total": 1,
+      "test_count": 1,
+      "train_count": 0,
+      "ratio": 1.0
+    }
+  },
+  "test_sets": [
+    {
+      "file_name": "Buzzinsocialmedia_Twitter_4549.csv",
+      "task_type": "regression",
+      "target_col": "Annotation",
+      "n_samples": 583250,
+      "n_features": 77,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "GAMETES_Epistasis_3-Way_20atts_0.2H_EDM-1_1_40648.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 1600,
+      "n_features": 20,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "GAMETES_Heterogeneity_20atts_1600_Het_0.4_0.2_75_EDM-2_001_40650.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 1600,
+      "n_features": 20,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "KDDCup09_appetency_1111.csv",
+      "task_type": "classification",
+      "target_col": "APPETENCY",
+      "n_samples": 50000,
+      "n_features": 230,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "Kuzushiji-MNIST_41982.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 70000,
+      "n_features": 784,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "MIP-2016-regression_43071.csv",
+      "task_type": "regression",
+      "target_col": "PAR10",
+      "n_samples": 1090,
+      "n_features": 144,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "Mercedes_Benz_Greener_Manufacturing_42570.csv",
+      "task_type": "regression",
+      "target_col": "y",
+      "n_samples": 4209,
+      "n_features": 376,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "MiamiHousing2016_43093.csv",
+      "task_type": "regression",
+      "target_col": "SALE_PRC",
+      "n_samples": 13932,
+      "n_features": 16,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "Moneyball_41021.csv",
+      "task_type": "regression",
+      "target_col": "RS",
+      "n_samples": 1232,
+      "n_features": 14,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "OVA_Kidney_1134.csv",
+      "task_type": "classification",
+      "target_col": "Tissue",
+      "n_samples": 1545,
+      "n_features": 10935,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "OVA_Prostate_1146.csv",
+      "task_type": "classification",
+      "target_col": "Tissue",
+      "n_samples": 1545,
+      "n_features": 10935,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "SPECTF_337.csv",
+      "task_type": "classification",
+      "target_col": "OVERALL_DIAGNOSIS",
+      "n_samples": 349,
+      "n_features": 44,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "Titanic_40704.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 2201,
+      "n_features": 3,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "Yolanda_42705.csv",
+      "task_type": "regression",
+      "target_col": "101",
+      "n_samples": 400000,
+      "n_features": 100,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "abalone_1557.csv",
+      "task_type": "classification",
+      "target_col": "Class",
+      "n_samples": 4177,
+      "n_features": 8,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "abalone_42726.csv",
+      "task_type": "regression",
+      "target_col": "Class_number_of_rings",
+      "n_samples": 4177,
+      "n_features": 8,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "adult_179.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 48842,
+      "n_features": 14,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "allrep_40708.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 3772,
+      "n_features": 29,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "analcatdata_asbestos_459.csv",
+      "task_type": "classification",
+      "target_col": "Task",
+      "n_samples": 83,
+      "n_features": 3,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "analcatdata_cyyoung8092_465.csv",
+      "task_type": "classification",
+      "target_col": "Cy_Young",
+      "n_samples": 97,
+      "n_features": 10,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "analcatdata_cyyoung9302_479.csv",
+      "task_type": "classification",
+      "target_col": "Cy_Young",
+      "n_samples": 92,
+      "n_features": 9,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "analcatdata_dmft_469.csv",
+      "task_type": "classification",
+      "target_col": "Prevention",
+      "n_samples": 797,
+      "n_features": 4,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "analcatdata_happiness_40709.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 60,
+      "n_features": 3,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "analcatdata_supreme_504.csv",
+      "task_type": "regression",
+      "target_col": "Log_exposure",
+      "n_samples": 4052,
+      "n_features": 7,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "anneal_2.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 898,
+      "n_features": 38,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "arsenic-female-bladder_949.csv",
+      "task_type": "classification",
+      "target_col": "binaryClass",
+      "n_samples": 559,
+      "n_features": 4,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "arsenic-female-lung_513.csv",
+      "task_type": "regression",
+      "target_col": "events",
+      "n_samples": 559,
+      "n_features": 4,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "arsenic-female-lung_950.csv",
+      "task_type": "classification",
+      "target_col": "binaryClass",
+      "n_samples": 559,
+      "n_features": 4,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "black_friday_41540.csv",
+      "task_type": "regression",
+      "target_col": "Purchase",
+      "n_samples": 166821,
+      "n_features": 9,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "boston_531.csv",
+      "task_type": "regression",
+      "target_col": "MEDV",
+      "n_samples": 506,
+      "n_features": 13,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "breast_45669.csv",
+      "task_type": "classification",
+      "target_col": "y",
+      "n_samples": 5100000,
+      "n_features": 77,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "car-evaluation_40664.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 1728,
+      "n_features": 21,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "christine_41142.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 5418,
+      "n_features": 1636,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "churn_40701.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 5000,
+      "n_features": 20,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "clean1_40665.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 476,
+      "n_features": 168,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "cleveland_194.csv",
+      "task_type": "regression",
+      "target_col": "num",
+      "n_samples": 303,
+      "n_features": 13,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "cloud_210.csv",
+      "task_type": "regression",
+      "target_col": "TE",
+      "n_samples": 108,
+      "n_features": 5,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "collins_40971.csv",
+      "task_type": "classification",
+      "target_col": "Corp.Genre",
+      "n_samples": 1000,
+      "n_features": 19,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "confidence_468.csv",
+      "task_type": "classification",
+      "target_col": "ITEM",
+      "n_samples": 72,
+      "n_features": 3,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "cpu_small_227.csv",
+      "task_type": "regression",
+      "target_col": "usr",
+      "n_samples": 8192,
+      "n_features": 12,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "cpu_small_735.csv",
+      "task_type": "classification",
+      "target_col": "binaryClass",
+      "n_samples": 8192,
+      "n_features": 12,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "delays_zurich_transport_42495.csv",
+      "task_type": "regression",
+      "target_col": "delay",
+      "n_samples": 27327,
+      "n_features": 17,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "delta_elevators_819.csv",
+      "task_type": "classification",
+      "target_col": "binaryClass",
+      "n_samples": 9517,
+      "n_features": 6,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "diamonds_42225.csv",
+      "task_type": "regression",
+      "target_col": "price",
+      "n_samples": 53940,
+      "n_features": 9,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "dis_40713.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 3772,
+      "n_features": 29,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "dresses-sales_23381.csv",
+      "task_type": "classification",
+      "target_col": "Class",
+      "n_samples": 500,
+      "n_features": 12,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "electricity_151.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 45312,
+      "n_features": 8,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "fried_901.csv",
+      "task_type": "classification",
+      "target_col": "binaryClass",
+      "n_samples": 40768,
+      "n_features": 10,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "haberman_43.csv",
+      "task_type": "classification",
+      "target_col": "Survival_status",
+      "n_samples": 306,
+      "n_features": 3,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "hayes-roth_329.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 160,
+      "n_features": 4,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "heart-c_49.csv",
+      "task_type": "classification",
+      "target_col": "num",
+      "n_samples": 303,
+      "n_features": 13,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "heloc_45023.csv",
+      "task_type": "classification",
+      "target_col": "RiskPerformance",
+      "n_samples": 10000,
+      "n_features": 22,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "hill-valley_1479.csv",
+      "task_type": "classification",
+      "target_col": "Class",
+      "n_samples": 1212,
+      "n_features": 100,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "hiva_agnostic_1039.csv",
+      "task_type": "classification",
+      "target_col": "label",
+      "n_samples": 4229,
+      "n_features": 1617,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "house_16H_821.csv",
+      "task_type": "classification",
+      "target_col": "binaryClass",
+      "n_samples": 22784,
+      "n_features": 16,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "house_prices_nominal_42563.csv",
+      "task_type": "regression",
+      "target_col": "SalePrice",
+      "n_samples": 1460,
+      "n_features": 79,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "house_sales_42731.csv",
+      "task_type": "regression",
+      "target_col": "price",
+      "n_samples": 21613,
+      "n_features": 21,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "ionosphere_59.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 351,
+      "n_features": 34,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "kc1_1067.csv",
+      "task_type": "classification",
+      "target_col": "defects",
+      "n_samples": 2109,
+      "n_features": 21,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "kdd_el_nino-small_839.csv",
+      "task_type": "classification",
+      "target_col": "binaryClass",
+      "n_samples": 782,
+      "n_features": 8,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "kin8nm_189.csv",
+      "task_type": "regression",
+      "target_col": "y",
+      "n_samples": 8192,
+      "n_features": 8,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "kropt_184.csv",
+      "task_type": "classification",
+      "target_col": "game",
+      "n_samples": 28056,
+      "n_features": 6,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "labor_4.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 57,
+      "n_features": 16,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "led7_40678.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 3200,
+      "n_features": 7,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "letter_6.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 20000,
+      "n_features": 16,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "lymph_10.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 148,
+      "n_features": 18,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "mfeat-morphological_18.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 2000,
+      "n_features": 6,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "mfeat-zernike_22.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 2000,
+      "n_features": 47,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "mnist_784_554.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 70000,
+      "n_features": 784,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "mushroom_43923.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 12960,
+      "n_features": 8,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "musk_1116.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 6598,
+      "n_features": 167,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "mv_881.csv",
+      "task_type": "classification",
+      "target_col": "binaryClass",
+      "n_samples": 40768,
+      "n_features": 10,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "no2_547.csv",
+      "task_type": "regression",
+      "target_col": "no2_concentration",
+      "n_samples": 500,
+      "n_features": 7,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "no2_886.csv",
+      "task_type": "classification",
+      "target_col": "binaryClass",
+      "n_samples": 500,
+      "n_features": 7,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "numerai28.6_23517.csv",
+      "task_type": "classification",
+      "target_col": "attribute_21",
+      "n_samples": 96320,
+      "n_features": 21,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "nyc-taxi-green-dec-2016_42729.csv",
+      "task_type": "regression",
+      "target_col": "tip_amount",
+      "n_samples": 581835,
+      "n_features": 18,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "one-hundred-plants-margin_1491.csv",
+      "task_type": "classification",
+      "target_col": "Class",
+      "n_samples": 1600,
+      "n_features": 64,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "parity5_40714.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 32,
+      "n_features": 5,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "parity5_plus_5_40706.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 1124,
+      "n_features": 10,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "pbcseq_802.csv",
+      "task_type": "classification",
+      "target_col": "binaryClass",
+      "n_samples": 1945,
+      "n_features": 18,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "pc1_1068.csv",
+      "task_type": "classification",
+      "target_col": "defects",
+      "n_samples": 1109,
+      "n_features": 21,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "postoperative-patient-data_34.csv",
+      "task_type": "classification",
+      "target_col": "decision",
+      "n_samples": 90,
+      "n_features": 8,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "prnn_crabs_446.csv",
+      "task_type": "classification",
+      "target_col": "sp",
+      "n_samples": 200,
+      "n_features": 7,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "puma8NH_225.csv",
+      "task_type": "regression",
+      "target_col": "thetadd3",
+      "n_samples": 8192,
+      "n_features": 8,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "quake_209.csv",
+      "task_type": "regression",
+      "target_col": "richter",
+      "n_samples": 2178,
+      "n_features": 3,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "quake_550.csv",
+      "task_type": "regression",
+      "target_col": "col_4",
+      "n_samples": 2178,
+      "n_features": 3,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "rmftsa_ladata_666.csv",
+      "task_type": "regression",
+      "target_col": "Respiratory_Mortality",
+      "n_samples": 508,
+      "n_features": 10,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "rmftsa_ladata_717.csv",
+      "task_type": "classification",
+      "target_col": "binaryClass",
+      "n_samples": 508,
+      "n_features": 10,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "seattlecrime6_42496.csv",
+      "task_type": "regression",
+      "target_col": "Reported_Time",
+      "n_samples": 52358,
+      "n_features": 7,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "sensory_546.csv",
+      "task_type": "regression",
+      "target_col": "Score",
+      "n_samples": 576,
+      "n_features": 11,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "sleep_205.csv",
+      "task_type": "regression",
+      "target_col": "danger_index",
+      "n_samples": 62,
+      "n_features": 7,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "space_ga_737.csv",
+      "task_type": "classification",
+      "target_col": "binaryClass",
+      "n_samples": 3107,
+      "n_features": 6,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "splice_46.csv",
+      "task_type": "classification",
+      "target_col": "Class",
+      "n_samples": 3190,
+      "n_features": 60,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "superconduct_43174.csv",
+      "task_type": "regression",
+      "target_col": "critical_temp",
+      "n_samples": 21263,
+      "n_features": 81,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "thyroid-ann_40497.csv",
+      "task_type": "classification",
+      "target_col": "Class",
+      "n_samples": 3772,
+      "n_features": 21,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "tokyo1_40705.csv",
+      "task_type": "classification",
+      "target_col": "class",
+      "n_samples": 959,
+      "n_features": 44,
+      "size_bucket": "small"
+    },
+    {
+      "file_name": "volcanoes-b1_1531.csv",
+      "task_type": "classification",
+      "target_col": "Class",
+      "n_samples": 10176,
+      "n_features": 3,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "wine_43259.csv",
+      "task_type": "unknown",
+      "target_col": "winery",
+      "n_samples": 150935,
+      "n_features": 9,
+      "size_bucket": "large"
+    },
+    {
+      "file_name": "wine_quality_287.csv",
+      "task_type": "regression",
+      "target_col": "quality",
+      "n_samples": 6497,
+      "n_features": 11,
+      "size_bucket": "medium"
+    },
+    {
+      "file_name": "yeast_181.csv",
+      "task_type": "classification",
+      "target_col": "class_protein_localization",
+      "n_samples": 1484,
+      "n_features": 8,
+      "size_bucket": "medium"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "dataset_id": "Titanic_40704",
+  "file_name": "Titanic_40704.csv",
+  "task_type": "classification",
+  "evaluation": {
+    "total_configs_tested": 8,
+    "successful": 8,
+    "failed": 0,
+    "results": {
+      "RS_best": {
+        "status": "completed",
+        "score_1": 0.698179,
+        "score_2": 0.732889,
+        "score_3": 0.723092,
+        "avg_score": 0.718053,
+        "std_score": 0.014611,
+        "training_time_s": 0.24,
+        "config_id": "RS_best",
+        "algorithm": "xgboost",
+        "best_hpo_loss": 0.438017,
+        "hyperparams": {
+          "colsample_bytree": 0.7633189897722,
+          "gamma": 4.2854037263572,
+          "learning_rate": 0.1823441702947,
+          "max_depth": 13,
+          "min_child_weight": 2,
+          "n_estimators": 332,
+          "reg_alpha": 0.0001522984805,
+          "reg_lambda": 0.2424910405678,
+          "subsample": 0.6411011163363
+        }
+      },
+      "BO_best": {
+        "status": "completed",
+        "score_1": 0.702027,
+        "score_2": 0.714367,
+        "score_3": 0.682353,
+        "avg_score": 0.699582,
+        "std_score": 0.013183,
+        "training_time_s": 0.05,
+        "config_id": "BO_best",
+        "algorithm": "passive_aggressive",
+        "best_hpo_loss": 0.4,
+        "hyperparams": {
+          "C": 0.0002924419322,
+          "average": "False",
+          "fit_intercept": "False",
+          "loss": "hinge",
+          "max_iter": 301,
+          "tol": 0.063405102702
+        }
+      },
+      "AMG_best": {
+        "status": "completed",
+        "score_1": 0.698179,
+        "score_2": 0.710597,
+        "score_3": 0.718373,
+        "avg_score": 0.70905,
+        "std_score": 0.008316,
+        "training_time_s": 1.26,
+        "config_id": "AMG_best",
+        "algorithm": "random_forest",
+        "best_hpo_loss": 0.438017,
+        "hyperparams": {
+          "bootstrap": "True",
+          "criterion": "squared_error",
+          "max_depth": "None",
+          "max_features": 0.4920781865356,
+          "max_leaf_nodes": "None",
+          "min_impurity_decrease": 0.0,
+          "min_samples_leaf": 13,
+          "min_samples_split": 4,
+          "min_weight_fraction_leaf": 0.0,
+          "n_estimators": 334
+        }
+      },
+      "BASELINE_RandomForest": {
+        "status": "completed",
+        "score_1": 0.695734,
+        "score_2": 0.729906,
+        "score_3": 0.720959,
+        "avg_score": 0.715533,
+        "std_score": 0.014469,
+        "training_time_s": 0.41,
+        "config_id": "BASELINE_RandomForest",
+        "algorithm": "RandomForest"
+      },
+      "BASELINE_XGBoost": {
+        "status": "completed",
+        "score_1": 0.695734,
+        "score_2": 0.729906,
+        "score_3": 0.720959,
+        "avg_score": 0.715533,
+        "std_score": 0.014469,
+        "training_time_s": 0.09,
+        "config_id": "BASELINE_XGBoost",
+        "algorithm": "XGBoost"
+      },
+      "BASELINE_SVM": {
+        "status": "completed",
+        "score_1": 0.698179,
+        "score_2": 0.743215,
+        "score_3": 0.723092,
+        "avg_score": 0.721495,
+        "std_score": 0.018421,
+        "training_time_s": 0.78,
+        "config_id": "BASELINE_SVM",
+        "algorithm": "SVM"
+      },
+      "BASELINE_LogisticRegression": {
+        "status": "completed",
+        "score_1": 0.690888,
+        "score_2": 0.725903,
+        "score_3": 0.723092,
+        "avg_score": 0.713294,
+        "std_score": 0.015885,
+        "training_time_s": 0.02,
+        "config_id": "BASELINE_LogisticRegression",
+        "algorithm": "LogisticRegression"
+      },
+      "BASELINE_MLP": {
+        "status": "completed",
+        "score_1": 0.698179,
+        "score_2": 0.743215,
+        "score_3": 0.723092,
+        "avg_score": 0.721495,
+        "std_score": 0.018421,
+        "training_time_s": 1.53,
+        "config_id": "BASELINE_MLP",
+        "algorithm": "MLP"
+      }
+    },
+    "normalization": {
+      "method": "min_max",
+      "min_score_value": 0.699582,
+      "max_score_value": 0.721495
+    }
+  }
+}

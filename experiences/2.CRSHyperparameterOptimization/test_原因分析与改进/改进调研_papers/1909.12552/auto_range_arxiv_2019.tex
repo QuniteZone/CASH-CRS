@@ -1,0 +1,796 @@
+\documentclass{article}
+
+
+ \usepackage[final, nonatbib]{neurips_2019}
+
+
+
+
+\usepackage[utf8]{inputenc} %
+\usepackage[T1]{fontenc}    %
+\usepackage{hyperref}       %
+\usepackage{url}            %
+\usepackage{booktabs}       %
+\usepackage{amsfonts}       %
+\usepackage{nicefrac}       %
+\usepackage{microtype}      %
+\usepackage{amsmath,amssymb,stmaryrd,color}
+
+\usepackage{wrapfig}
+\usepackage{subcaption}
+\usepackage{caption}
+
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{bm}
+\usepackage{enumerate}
+\usepackage{mathtools}
+\usepackage{color}
+\usepackage{amssymb}
+\usepackage{color}
+\usepackage{comment}
+\usepackage{enumitem}
+
+
+\usepackage[colorinlistoftodos,prependcaption,textsize=tiny]{todonotes}
+
+
+\def\fro{{\scriptscriptstyle \mathrm{F}}}
+\def\triple{{|\!|\!|}}
+\def\ab{{\mathbf a}}
+\def\pb{{\mathbf p}}
+\def\cb{{\mathbf c}}
+\def\rb{{\mathbf r}}
+\def\xb{{\mathbf x}}
+\def\tb{{\mathbf t}}
+\def\zb{{\mathbf z}}
+\def\bb{{\mathbf b}}
+\def\qb{{\mathbf q}}
+\def\wb{{\mathbf w}}
+\def\fb{{\mathbf f}}
+\def\hb{{\mathbf h}}
+\def\db{{\mathbf d}}
+\def\sbb{{\mathbf s}}
+\def\lb{{\mathbf l}}
+\def\eb{{\mathbf e}}
+\def\ub{{\mathbf u}}
+\def\vb{{\mathbf v}}
+\def\gb{{\mathbf g}}
+\def\yb{{\mathbf y}}
+\def\kb{{\mathbf k}}
+\def\mb{{\mathbf m}}
+\def\sigmab{{\boldsymbol\sigma}}
+\def\xib{{\boldsymbol\xi}}
+\def\zetab{{\boldsymbol\zeta}}
+\def\taub{{\boldsymbol\tau}}
+\def\rhob{{\boldsymbol\rho}}
+\def\pib {{\boldsymbol\pi}}
+\def\kappab{{\boldsymbol\kappa}}
+\def\gammab{{\boldsymbol\gamma}}
+\def\alphab{{\boldsymbol\alpha}}
+\def\betab{{\boldsymbol\beta}}
+\def\etab{{\boldsymbol\eta}}
+\def\deltab{{\boldsymbol\delta}}
+\def\Deltab{{\boldsymbol\Delta}}
+\def\thetab{{\boldsymbol\theta}}
+\def\lambdab{{\boldsymbol\lambda}}
+\def\mub{{\boldsymbol\mu}}
+\def\nub{{\boldsymbol\nu}}
+\def\omegab{{\boldsymbol\omega}}
+\def\varepsilonb{{\boldsymbol\varepsilon}}
+\def\phib{{\boldsymbol\phi}}
+\def\psib{{\boldsymbol\psi}}
+\def\iotab{{\boldsymbol\iota}}
+\def\oneb{{\mathbf 1}}
+\def\zerob{{\mathbf 0}}
+
+\def\Xb{{\mathbf X}}
+\def\Lb{{\mathbf L}}
+\def\Eb{{\mathbf E}}
+\def\Yb{{\mathbf Y}}
+\def\Hb{{\mathbf H}}
+\def\Rb{{\mathbf R}}
+\def\Wb{{\mathbf W}}
+\def\Vb{{\mathbf V}}
+\def\Ib{{\mathbf I}}
+\def\Ab{{\mathbf A}}
+\def\Gb{{\mathbf G}}
+\def\Bb{{\mathbf B}}
+\def\Cb{{\mathbf C}}
+\def\Qb{{\mathbf Q}}
+\def\Db{{\mathbf D}}
+\def\Sb{{\mathbf S}}
+\def\Ub{{\mathbf U}}
+\def\Mb{{\mathbf M}}
+\def\Kb{{\mathbf K}}
+\def\Zb{{\mathbf Z}}
+\def\Pb{{\mathbf P}}
+\def\Pib{{\boldsymbol\Pi}}
+\def\Sigmab{{\boldsymbol\Sigma}}
+\def\Lambdab{{\boldsymbol\Lambda}}
+\def\Thetab{{\boldsymbol\Theta}}
+\def\Gammab{{\boldsymbol\Gamma}}
+\def\Phib{{\boldsymbol\Phi}}
+\def\Psib{{\boldsymbol\Psi}}
+\def\Real{{\mathbb{R}}}
+\def\Integer{{\mathbb{N}}}
+\newcommand{\SET}[1]{\{1,\cdots,#1\}}
+\newcommand{\SETT}[2]{\{#1,\cdots,#2\}}
+
+\def\Gcal{\mathcal{G}}
+\def\Ocal{\mathcal{O}}
+\def\Rcal{\mathcal{R}}
+\def\Bcal{\mathcal{B}}
+\def\Hcal{\mathcal{H}}
+\def\Vcal{\mathcal{V}}
+\def\Wcal{\mathcal{W}}
+\def\Ccal{\mathcal{C}}
+\def\Ncal{\mathcal{N}}
+\def\Kcal{\mathcal{K}}
+\def\Ical{\mathcal{I}}
+\def\Acal{\mathcal{A}}
+\def\Dcal{\mathcal{D}}
+\def\Ecal{\mathcal{E}}
+\def\Fcal{\mathcal{F}}
+\def\Zcal{\mathcal{Z}}
+\def\Pcal{\mathcal{P}}
+\def\Tcal{\mathcal{T}}
+\def\Mcal{\mathcal{M}}
+\def\Scal{\mathcal{S}}
+\def\Xcal{\mathcal{X}}
+\def\Lcal{\mathcal{L}}
+\def\Ucal{\mathcal{U}}
+\def\Ycal{\mathcal{Y}}
+\def\Qcal{\mathcal{Q}}
+\def\dom{{\mathrm{dom}}}
+\def\diag{{\mathrm{diag}}}
+\def\Diag{{\mathrm{Diag}}}
+\def\rank{{\mathrm{rank}}}
+\def\vec{{\mathrm{vec}}}
+\def\sign{{\mathrm{sign}}}
+\def\trace{{\mathrm{Tr}}}
+\def\sym{{\mathrm{sym}}}
+\def\asym{{\mathrm{skew}}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\font\dsrom=dsrom10 scaled 1200
+\newcommand{\indicator}[1]{\textrm{\dsrom{1}}_{#1}}
+\def\Exp{{\mathbb{E}}}
+\def\Pr{{\mathbb{P}}}
+
+\def\defin{\triangleq}
+\newcommand{\NOTE}[1]{{\color{red} #1}}
+
+
+\newcommand{\rodolphe}[1]{{\color{red}\textbf{Rodolphe}: #1}}
+
+\title{Learning search spaces for Bayesian optimization:\\Another view of hyperparameter transfer learning}
+
+
+\author{
+  Valerio Perrone, Huibin Shen, Matthias Seeger, C\'{e}dric Archambeau, Rodolphe Jenatton\thanks{Work done while affiliated with Amazon; now at Google Brain, Berlin, \texttt{rjenatton@google.com}} \\
+  Amazon\\
+  Berlin, Germany\\
+  \texttt{ \{vperrone, huibishe, matthis, cedrica\}@amazon.com} \\     
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Bayesian optimization (BO) is a successful methodology to optimize black-box functions that are expensive to evaluate. While traditional methods optimize each black-box function in isolation, there has been recent interest in speeding up BO by transferring knowledge across multiple related black-box functions. In this work, we introduce a method to automatically design the BO {\em search space} by relying on evaluations of previous black-box functions. We depart from the common practice of defining a set of arbitrary search ranges a priori %
+by considering search space geometries that are learned from historical data. This simple, yet effective strategy can be used to endow many existing BO methods with transfer learning properties. Despite its simplicity, we show that our approach considerably boosts BO by reducing the size of the search space, thus accelerating the optimization of a variety of black-box optimization problems. In particular, the proposed approach combined with random search results in a parameter-free, easy-to-implement, robust hyperparameter optimization strategy. We hope it will constitute a natural baseline for further research attempting to warm-start BO.
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+
+Tuning the hyperparameters (HPs) of machine leaning (ML) models and in particular deep neural networks is critical to achieve good predictive performance. Unfortunately, the mapping of the HPs to the prediction error is in general a black-box in the sense that neither its analytical form nor its gradients are available. Moreover, every (noisy) evaluation of this black-box is time-consuming as it requires retraining the model from scratch. Bayesian optimization (BO) provides a principled approach to this problem: an acquisition function, which takes as input a cheap probabilistic surrogate model of the target black-box function, repeatedly scores promising HP configurations by performing an explore-exploit trade-off \cite{Mockus1978, Jones1998, Shahriari2016}. The surrogate model is built from the set of black-box function evaluations observed so far. For example, a popular approach is to impose a Gaussian process (GP) prior on the unobserved target black-box function $f(\xb)$. Based on a set of evaluations $\{f(\xb^i)\}_{i=1}^n$, possibly perturbed by Gaussian noise, one can compute the posterior GP, characterized by a posterior mean and a posterior (co)variance function. The next query points are selected by optimizing an acquisition function, such as the expected improvement \cite{Mockus1978}, which is analytically tractable given these two quantities. While BO takes the human out of the loop in ML by automating HP optimization (HPO), it still requires the user to define a suitable search space a priori. Defining a default search space for a particular ML problem is difficult and left to human experts.
+
+In this work, we automatically design the BO search space, which is a critical input to any BO procedure applied to HPO, based on historical data. The proposed approach relies on the observation that HPO problems occurring in  ML are often related (for example, tuning the HPs of an ML model trained on different data sets~\cite{Swersky2013, Bardenet2013, Yogatama2014, Schilling2016,  Fusi2017, Perrone2018, Feurer2018, Law2018}). Moreover, our method learns a suitable \textit{search space} in a universal fashion: it can endow \emph{any} BO algorithm with transfer learning capabilities. For instance, we demonstrate this feature with three widely used HPO algorithms -- random search~\cite{Bergstra2011}, SMAC~\cite{Hutter2011} and hyperband~\cite{Li2018}. %
+Further, we investigate the use of novel geometrical representations of the search spaces, departing from the traditional 
+rectangular boxes.
+In particular, we show that an ellipsoidal representation is not only simple to compute and manipulate, but leads to faster black-box optimization, especially as the dimension of the search space increases.
+
+ \section{Related work and contributions}\label{sec:related_work}
+ 
+Previous work has implemented BO transfer learning in many different ways. For instance, the problem can be framed as a multi-task learning problem, where each run of BO corresponds to a task. Tasks can be modelled jointly or as being conditionally independent with a multi-output GP~\cite{Swersky2013}, a Bayesian neural network~\cite{Springenberg2016}, a multi-layer perceptron with Bayesian linear regression heads~\cite{Snoek2015, Perrone2018}, possibly together with some embedding~\cite{Law2018}, or a weighted combination of GPs~\cite{Schilling2016, Feurer2018}. Alternatively, several authors attempted to rely on manually defined meta-features %
+in order to measure the similarity between BO problems~\cite{Bardenet2013, Yogatama2014, Schilling2016}. If these problems further come in a specific ordering (e.g., because of successive releases of an ML model), the successive surrogate models can be fit to the residuals relative to predictions of the previous learned surrogate model~\cite{Golovin2017, Poloczek2016}. In particular, if GP surrogates are used, the new GP is centered around the predictive mean of the previously learned GP surrogate. Finally, rather than fitting a surrogate model to all past data, some transfer can be achieved by warm-starting BO with the solutions to the previous BO problems~\cite{Feurer2015, Wistuba2015a}. 
+
+The work most closely related to ours is~\cite{Wistuba2015}, where the search space is pruned during BO, removing unpromising regions based on information from related BO problems. Similarity scores between BO problems are computed from data set meta-features. While we also aim to restrict the BO search space, our
+approach is different in many ways. First, we do not require meta-features, which in practice can be hard to obtain and need careful manual design. Second, our procedure works completely offline, as a preprocessing step, and does not require feedback from the black-box function
+ being optimized. Third, it is parameter-free and model-free. By contrast, \cite{Wistuba2015} rely on a GP model and have to select a radius
+ and the fraction of the space to prune. %
+Finally, \cite{Wistuba2015}  use a discretization step to prune the search space, which may not scale 
+well as its dimension increases. 
+The generality of our approach is such that \cite{Wistuba2015} could be used on top of our proposed method (while the converse is not true).
+
+Another line of research has developed search space expansion strategies for BO.
+Those approaches are less dependent on the initial search space provided by the users, incrementally \textit{expanding} it during BO~\cite{Shahriari2016a,Nguyen2018}. None of this research has considered transfer learning.
+A related idea to learn hyperparameter importance has been explored in \cite{Rijn2018}, where a post-hoc functional ANOVA analysis is used to learn priors over the hyperparameter space. Again, such techniques could be used together with our approach, which would define the initial search space in a data driven manner. 
+
+
+
+Our contributions are: (1) We introduce a simple and generic class of methods that design compact search spaces from historical data, making it possible to endow any BO method with transfer learning properties, (2) we explore and demonstrate the value of new geometrical representations of search spaces beyond the rectangular boxes traditionally employed, and (3) we show over a broad set of transfer learning experiments that our approach consistently boosts the performance of the optimizers it is paired with. When combined with random search, the resulting simple and parameter-free optimization strategy constitutes a strong baseline, which we hope will be adopted in future research.
+
+\section{Black-box function optimization on a reduced search space}\label{sec:problem_statement}
+
+Consider $T+1$ black-box functions $\{f_t(\cdot)\}_{t=0}^T$, defined on a common search space $\Xcal \subseteq \Real^p$. The functions are expensive-to-evaluate, possibly non-convex, and accessible only through their values,
+without gradient information.
+In loose terms, the functions $\{f_t(\cdot)\}_{t=0}^T$ are assumed \textit{related}, corresponding for instance to the evaluations of a given ML model over $T+1$ data sets (in which case $\Xcal$ is the set of feasible HPs of this model).
+Our goal is to minimize $f_0$:
+\begin{equation}\label{eq:initial_problem}
+\min_{\xb \in \Xcal} f_0(\xb).
+\end{equation}
+However, for $t \geq 1$, we have access to $n_t$ noisy evaluations of the function $f_t$, which we denote by $\Dcal_t =\{ (\xb_{i,t}, y_{i,t})\}_{i=1}^{n_t}$.
+In this work, we consider methods that take the previous evaluations $\{ \Dcal_t \}_{t=1}^T$ as inputs, and output a search space $\hat{\Xcal} \subseteq \Xcal$, so that we solve the following problem instead of~(\ref{eq:initial_problem}):
+\begin{equation}\label{eq:problem_with_estimated_search_space}
+\min_{\xb \in \hat{\Xcal}} f_0(\xb).
+\end{equation}
+The local minima of (\ref{eq:problem_with_estimated_search_space}) are a subset of the local minima of (\ref{eq:initial_problem}).
+Since $\hat{\Xcal}$ is more compact (formally defined later), BO methods will find those minima faster, i.e., with fewer function evaluations.
+Hence, we aim to design $\hat{\Xcal}$ such that it contains a ``good'' set of local minima, close to the global ones of $\Xcal$.
+
+\section{Data-driven search space design via transfer learning}\label{sec:methodology}
+
+
+\paragraph{Notations and preliminaries.}We define $(\xb_t^\star, y_t^\star)$ as the element in $\Dcal_t$ that reaches the smallest (i.e., best) evaluation for the black-box $t$, i.e.,  $(\xb_t^\star, y_t^\star) = \argmin_{(\xb_t,y_t) \in \Dcal_t} y_t$. For any two vectors $\ub$ and $\wb$ in $\Real^p$, $\ub \leq \wb$ stands for the element-wise inequalities $u_j \leq w_j$ for $j \in \{1,\dots, p\}$. We also denote by $|\ub|$ the vector with entries $|u_j|$ for $j \in \{1,\dots, p\}$.  For a collection $\{\wb_t\}_{t=1}^T$ of $T$ vectors in $\Real^p$, we denote by $\min \{\wb_t\}_{t=1}^T$, respectively $\max \{\wb_t\}_{t=1}^T$, the $p$-dimensional vector resulting from the element-wise minimum, respectively maximum, over the $T$ vectors.
+Finally, for any symmetric matrix $\Ab \in \Real^{p\times p}$, $\Ab \succ \zerob$ indicates that $\Ab$ is positive definite. 
+
+We assume that the original search space $\Xcal$ is defined by axis-aligned ranges that can be thought of as a bounding box: $\Xcal  = \{ \xb \in \Real^p |\ \lb_0 \leq \xb \leq \ub_0\}$ where $\lb_0$ and $\ub_0$ are the initial vectors of lower and upper bounds. Search spaces represented as boxes are commonly used in popular BO packages such as \texttt{Spearmint}~\cite{Snoek2012}, \texttt{GPyOpt}~\cite{Gpyopt2016}, \texttt{GPflowOpt}~\cite{Knudde2017} , \texttt{Dragonfly}~\cite{Kandasamy2019} and \texttt{Ax}~\cite{Facebook2019}.
+
+The methodology we develop applies to numerical parameters (either integer or continuous). If the problems under consideration exhibit categorical parameters (we have such examples in our experiments, Section~\ref{sec:experiments}), we let $\Xcal=\Xcal_\text{cat} \times \Xcal_\text{num}$. Our methodology then applies to $\Xcal_\text{num}$ only, keeping $\Xcal_\text{cat}$ unchanged. Hence, in the remainder the dimension $p$ refers to the dimension of $\Xcal_\text{num}$.
+
+\subsection{Search space estimation as an optimization problem}
+
+The reduced search space $\hat{\Xcal}$ we would like to learn is defined by a parameter vector $\thetab \in \Real^k$. To estimate $\hat{\Xcal}$, we consider the following constrained optimization problem:
+\begin{equation}\label{eq:generic_problem}
+\min_{
+\thetab \in \Real^k
+}
+\Qcal\big(\thetab)
+\ \ \text{such that for}\ \ t \geq 1,\ \xb_t^\star \in \hat{\Xcal}(\thetab),
+\end{equation}
+where $\Qcal(\thetab)$ is some measure of volume of $\hat{\Xcal}(\thetab)$; concrete examples are given in Sections~\ref{sec:example_box} and~\ref{sec:example_ellipsoid}. In solving (\ref{eq:generic_problem}), we find a search space $\hat{\Xcal}(\thetab)$ that contains all solutions $\{\xb_t^\star\}_{t=1}^T$ to previously solved black-box optimization problems, while at the same time minimizing $\Qcal(\thetab)$. Note that $\hat{\Xcal}(\thetab)$ can only get larger (as measured by $\Qcal(\thetab)$) as more related black-box optimization problems are considered. %
+Moreover, formulation~(\ref{eq:generic_problem}) does not explicitly use the $y_t^\star$'s and never compares them across tasks. As a result, unlike previous work such as~\cite{Yogatama2014, Feurer2018}, we need not normalize the tasks (e.g., whitening).
+
+\subsection{Search space as a low-volume bounding box}\label{sec:example_box}
+
+The first instantiation of~(\ref{eq:generic_problem}) is a search space defined by a bounding box (or hyperrectangle), which is parameterized by the lower and upper bounds $\lb$ and $\ub$. More formally, $\hat{\Xcal}(\thetab) = \{ \xb \in \Real^p |\ \lb \leq \xb \leq \ub\}$ and $\thetab = (\lb, \ub)$, with $k=2 p$. A tight bounding box containing all $\{ \xb_t^\star \}_{t=1}^T$ can be obtained as the solution to the following constrained minimization problem:
+\begin{equation}\label{eq:generic_problem_box}
+\min_{
+ \lb \in \Real^p,\  \ub \in \Real^p
+}
+\frac{1}{2} \| \ub - \lb \|_2^2
+\ \ \text{such that for}\ \ t \geq 1,\ \lb \leq \xb_t^\star \leq \ub
+\end{equation}
+where the compactness of the search space is enforced by a squared $\ell_2$ term that penalizes large ranges in each dimension. This problem has a simple closed-form solution $\thetab^*_b = (\lb^*, \ub^*)$, where
+\begin{equation}\label{eq:solution_box}
+   \lb^* = \min\{\xb_t^\star\}_{t=1}^T \quad\text{and}\quad \ub^* = \max\{\xb_t^\star\}_{t=1}^T.
+\end{equation}
+These solutions are simple and intuitive: while the initial lower and upper bounds $\lb_0$ and $\ub_0$ may define overly wide ranges, the new ranges of $\hat{\Xcal}(\thetab^*_b)$ are the smallest ranges containing all the related solutions $\{\xb_t^\star\}_{t=1}^T$. The resulting search space $\hat{\Xcal}(\thetab^*_b)$ defines a new, tight bounding box that can directly be used with any optimizer operating on the original $\Xcal$. Despite the simplicity of the definition of $\hat{\Xcal}(\thetab^*_b)$, we show in Section~\ref{sec:experiments} that this approach constitutes a surprisingly strong baseline, even when combined with random search only. We will generalize the optimization problem~(\ref{eq:generic_problem_box}) in Section~\ref{sec:outliers} to obtain solutions that account for outliers contained $\{\xb_t^\star\}_{t=1}^T$ and, as a result, produce an even tighter search space. %
+
+\subsection{Search space as a low-volume ellipsoid}\label{sec:example_ellipsoid}
+
+The second instantiation of~(\ref{eq:generic_problem}) is a search space defined by a hyperellipsoid (i.e., affine transformations of a unit $\ell_2$ ball), which is parameterized by a symmetric positive definite matrix $\Ab\in\Real^{p\times p}$ and an offset vector $\bb\in\Real^p$. More formally, $\hat{\Xcal}(\thetab) = \{ \xb \in \Real^p |\ \| \Ab \xb + \bb \|_2 \leq 1\}$ and $\thetab = (\Ab, \bb)$, with $k = p (p+3)/2$. %
+Using the classical L\"owner-John formulation~\cite{John1948}, the lowest volume ellipsoid covering all points $\{ \xb_t^\star \}_{t=1}^T$ is  the solution to the following problem (see Section 8.4 in~\cite{Boyd2004}):
+\begin{equation}\label{eq:lower_john}
+\min_{
+ \Ab \in \Real^{p \times p},\ \Ab \succ \zerob,\  \bb \in \Real^p
+ }
+\log\det( \Ab^{-1})
+\ \ \text{such that for}\ \ t \geq 1,\ \| \Ab \xb_t^\star + \bb \|_2 \leq 1,
+\end{equation}
+where the $T$ norm constraints enforce $\xb_t^\star \in \hat{\Xcal}(\thetab)$, while the minimized objective is a strictly increasing function of the volume of the ellipsoid $\propto 1/\sqrt{\det( \Ab)}$~\cite{Groetschel2012}. This problem is convex, admits a unique solution $\thetab^*_e = (\Ab^*,\bb^*)$, and can be solved efficiently by interior-points algorithms~\cite{Sun2004}. In our experiments, we use \texttt{CVXPY}~\cite{Diamond2014}.
+
+Intuitively, an ellipsoid should be more suitable than a hyperrectangle when the points $\{\xb_t^\star\}_{t=1}^T$ we want to cover do not cluster in the corners of the box. In Section~\ref{sec:experiments}, a variety of real-world ML problems suggest that the distribution of the solutions $\{\xb_t^\star\}_{t=1}^T$ 
+supports this hypothesis. We will also generalize the optimization problem~(\ref{eq:lower_john}) in Section~\ref{sec:outliers} to obtain solutions that account for outliers contained in $\{\xb_t^\star\}_{t=1}^T$.
+
+\subsection{Optimizing over ellipsoidal search spaces}
+
+We cannot directly plug ellipsoidal search spaces into standard HPO procedures. Algorithm~\ref{alg:sampling} details how to adapt random search, and as a consequence also methods like hyperband~\cite{Li2018}, to an ellipsoidal search space. In a nutshell, we use rejection sampling to guarantee uniform sampling in $\Xcal \cap \hat{\Xcal}(\thetab^*_e)$: we first sample uniformly in the $p$-dimensional ball, then apply the inverse mapping of the ellipsoid~\cite{Gammell2014}, and finally check whether the sample belongs to $\Xcal$. The last step is important as not all points in the ellipsoid may be valid points in $\Xcal$. For example, a HP might be restricted to only take positive values. However, after fitting the ellipsoid, some small amount of its volume might include negative values. %
+Finally, ellipsoidal search spaces cannot directly be used with more complex, model-based BO engines, such as GPs. They would require resorting to constrained BO modelling~\cite{Gramacy2010,Gardner2014,Garrido-Merchan2016}, e.g., to optimize the acquisition function over the ellipsoid, which would add significant complexity to the procedure. Hence, we defer this investigation to future work.%
+\begin{algorithm}
+  \caption{Rejection sampling algorithm to uniformly sample in an ellipsoidal search space}\label{alg:sampling}
+  \begin{algorithmic}[1]
+    \Procedure{EllipsoidRandomSampling}{$\thetab^*_e, \Xcal$}\Comment{\small$\thetab^*_e$ is the solution from Section~\ref{sec:example_ellipsoid} }
+      \State $\Ab^*, \bb^* \gets \thetab^*_e$ and $\texttt{IS\_FEASIBLE} \gets \texttt{FALSE}$
+      \While{not \texttt{IS\_FEASIBLE}}
+        \State $\zb \sim \Ncal(\zerob, \Ib)$, with $\zb\in\Real^p$, and $r \sim \Ucal(0,1)$
+        \State $\tb \gets \frac{r^{1/p}}{\| \zb\|_2}  \zb$\Comment{$\tb$ is uniformly distributed in the unit $\ell_2$ ball~\cite{Harman2010}}
+        \State $\xb \gets (\Ab^*)^{-1} (\tb - \bb^*)$ \Comment{$\xb$ is uniformly distributed in the ellipsoid $\hat{\Xcal}(\thetab^*_e)$~\cite{Gammell2014}}
+        \If{$\xb \in \Xcal$} \Comment{We check if $\xb$ is valid since we may not have $\hat{\Xcal}(\thetab^*_e) \subseteq \Xcal$}
+        \State  $\texttt{IS\_FEASIBLE} \gets \texttt{TRUE}$
+        \EndIf
+      \EndWhile\label{}
+      \State \textbf{return} $\xb$
+    \EndProcedure
+  \end{algorithmic}
+\end{algorithm}
+
+\section{Handling outliers in the historical data}\label{sec:outliers}
+
+The search space chosen by our method is the smallest hyperrectangle or hyperellipsoid enclosing a set of solutions $\{\xb_t^\star\}_{t=1}^T$ found by optimizing related black-box optimization problems. 
+In order to exploit as much information as possible,
+ a large number of related problems may be considered. However, the learned search space volume might increase as a result, which will make black-box optimization algorithms, such as BO, less effective. For example, if some of these problems depart significantly from the other black-box optimization problems, their contribution to the volume increase might be disproportionate and discarding them will be beneficial. In this section, we extend of our methodology to exclude such outliers automatically.
+
+We allow for some $\xb_t^\star$ to violate feasibility, but penalize such violations by way of slack variables. To exclude outliers from the hyperrectangle,  problem (\ref{eq:generic_problem_box}) is modified as follows:
+\begin{equation}\label{eq:generic_problem_box_slack}
+\min_{
+\substack{
+ \lb \in \Real^p,\  \ub \in \Real^p,\ \xi_t^- \geq 0,\ \xi_t^+ \geq 0\\
+\text{for}\ t \geq 1,\ \lb -\xi_t^- |\lb_0| \leq \xb_t^\star \leq \ub + \xi_t^+ |\ub_0|
+}
+} \frac{\lambda_b}{2} \| \ub - \lb \|_2^2 + \frac{1}{2T} \sum_{t=1}^T (\xi_t^- + \xi_t^+) ,
+\end{equation}
+where $\lambda_b \geq 0$ is a regularization parameter, and $\{\xi_t^-\}_{t=1}^T$ and $\{\xi_t^+\}_{t=1}^T$ the slack variables associated respectively to $\lb$ and $\ub$, which we make scale-free by using $|\lb_0|$ and $|\ub_0|$. Slack variables can also be used to exclude outliers from an ellipsoidal search region~\cite{Knorr2001,Sun2004} by rewriting (\ref{eq:lower_john}) as follows:
+\begin{equation}\label{eq:lower_john_slack}
+\min_{
+\substack{
+ \Ab \in \Real^{p \times p},\ \Ab \succ \zerob,\  \bb \in \Real^p,\ \xi_t \geq 0\\
+\text{for}\ t \geq 1,\ \| \Ab \xb_t^\star + \bb \|_2 \leq 1 + \xi_t
+}
+} \lambda_e \log\det( \Ab^{-1}) + \frac{1}{T} \sum_{t=1}^T \xi_t.
+\end{equation}
+where $\lambda_e \geq 0$ is a regularization parameter and $\{\xi_t\}_{t=1}^T$ the slack variables . Note that the original formulations (\ref{eq:generic_problem_box}) and (\ref{eq:lower_john}) are recovered when $\lambda_b$ or $\lambda_e$ tend to zero, as the optimal solution is then found when all the slack variables are equal to zero. By contrast, when $\lambda_b$ or $\lambda_e$ get larger, more solutions in the set $\{\xb_t^\star\}_{t=1}^T$ are ignored, leading to a tighter search space.
+
+To set $\lambda_b$ and $\lambda_e$, we proceed in two steps. First, we compute the optimal solution $\Qcal(\theta^*)$ of the original problem, namely (\ref{eq:generic_problem_box}) and (\ref{eq:lower_john}) for the bounding box and ellipsoid, respectively. $\Qcal(\theta^*)$ captures the scale of the problem at hand. Then, we look at $\lambda = s / \Qcal(\theta^*)$ for $s$ in a small, scale-free, grid of values and select the smallest value of $\lambda$ that leads to no more than $(1-\nu) \times T$ solutions from $\{\xb_t^\star\}_{t=1}^T$ (by checking the number of active, i.e., strictly positive, slack variables in (\ref{eq:generic_problem_box_slack}) and (\ref{eq:lower_john_slack})). We therefore turn the selection of the abstract regularization parameter $\lambda$ to the more interpretable choice of $\nu$ as a fraction of outliers. In our experiments, we purely determined those values on the toy SGD synthetic setting (Section~\ref{sec:toy-sgd}), and then applied it as a default to the real-world problems with no extra tuning (this led to $\nu_b =0.5$ and $\nu_e=0.1$).
+
+
+
+
+
+\section{Experiments}\label{sec:experiments}
+
+Our experiments are guided by three key messages. First, our method can be combined with a large number of HPO algorithms. Hence, we obtain a modular design for HPO (and BO) which is convenient when building ML systems. Second, 
+by introducing parametric assumptions (with the box and the ellipsoid),  
+we show empirically that our approach is more robust to low-data regimes compared to model-based approaches. Third, our simple method
+induces transfer learning
+ by reducing the search space of BO. The method compares favorably to more complex alternative models for transfer learning proposed in the literature, thus setting a competitive baseline for future research.
+
+In the experiments, we consider combinations of search space definitions and HPO algorithms. $\texttt{Box}$ and $\texttt{Ellipsoid}$ refer to learned hyperrectangular (Section~\ref{sec:example_box}) and hyperellipsoidal search spaces (Section~\ref{sec:example_ellipsoid}). When none of these prefixes are used, we defined the search space using manually specified bounding boxes (see Subsections~\ref{sec:toy-sgd}--\ref{sec:nn} for the specifics). We further consider a diverse set of HPO algorithms: random search, Hyperband \cite{Li2018}, GP-based BO, GP-based BO with input warping \cite{Snoek2014a}, random forest-based BO \cite{Hutter2011}, and adaptive bayesian linear regression-based BO \cite{Perrone2018}, which are denoted respectively by $\texttt{Random}$, $\texttt{HB}$, $\texttt{GP}$, $\texttt{GP warping}$, $\texttt{SMAC}$, and $\texttt{ABLR}$. We assessed the transfer learning capabilities in a leave-one-task-out fashion, meaning that we leave out one of the black-box optimization problems and then aggregate the results. Each curve and shaded area in the plots respectively corresponds to the mean metric and standard error obtained over 10 independent replications times the number of leave-one-task-out runs. To report the results and ease comparisons of tasks, we normalize the performance curves of each model by the best value obtained by random search, inspired by~\cite{Golovin2017,Valkov2018}. Consequently, each random search performance curve ends up at 1 (or 0 when the metric is log transformed).
+
+
+
+\subsection{Tuning SGD for ridge regression} \label{sec:toy-sgd}
+
+We consider the problem of tuning the parameters of stochastic gradient descent (SGD) when optimizing a set of 30 synthetic ridge regression problems with 81 input dimensions and 81 observations. The setting is inspired by~\cite{Valkov2018} and is described in the Supplement. The HPO problem consists in tuning 3 HPs: learning rate in the range of $(0.001, 1.0)$, momentum in the range of $(0.3, 0.999)$ and regularization parameter in the range of $(0.001, 10.0)$. Figure~\ref{fig:sgd} shows that the convergence to a good local minimum of conventional BO algorithms, such as $\texttt{Random}$, $\texttt{GP}$, and $\texttt{SMAC}$, is significantly boosted when the search space is learned ($\texttt{Box}$) from related problems. It is also interesting to note that all perform similarly once the search space is learned. The results for $\texttt{GP warping}$ combined with \texttt{Box} are also similar, where the \texttt{Box}  improves over \texttt{GP warping} but not as much as in the \texttt{GP} case due to significant performance gain with warping. We show the results in Supplement~\ref{supp:sgd}.
+
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.35\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{sgd_ALL.pdf}
+\subcaption[second caption]{}\label{fig:sgd}
+\end{minipage}%
+\begin{minipage}{0.35\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{sgd_no_decay_hyperband.pdf}
+\subcaption[third caption]{}\label{fig:sgd-hb}
+\end{minipage}
+\caption{Tuning SGD for ridge regression. (a) Comparison of BO algorithms with $\texttt{Box}$ transfer learning counterparts. (b) Comparison of resource-aware BO with transfer learning counterparts $\texttt{Box}$ and $\texttt{Ellipsoid}$. Note that $\texttt{HB}$ with transfer outperforms all methods shown in (a). }
+\vskip -0.1in
+\label{fig:sgd_all}
+\end{figure}
+
+
+
+
+The transfer learning methodology can be combined with resource-based BO algorithms, such as Hyperband~\cite{Li2018}. We defined a unit of resource as three SGD updates (following~\cite{Valkov2018}). By design, the more resources, the better the performance. Figure~\ref{fig:sgd-hb} shows that both the $\texttt{Box}$ and $\texttt{Ellipsoid}$-based transfer benefit $\texttt{HB}$. Furthermore, $\texttt{HB}$ with transfer is competitive with all other conventional BO algorithms, including model-based ones when comparing the RMSE across Figure~\ref{fig:sgd} and Figure~\ref{fig:sgd-hb}.%
+
+We then studied the impact of introducing the slack variables to exclude outliers. One example of a learned $\texttt{Ellipsoid}$ search space found for the 3 HPs of SGD on one of the ridge regression tasks is illustrated in Figure~\ref{fig:3d-search-space}, together with its slack counterpart. The slack extension provides a more compact search space by discarding the outlier with learning rate value $\approx$ 0.06. A similar result was obtained with the $\texttt{Box}$-based learned search space (see Supplement~\ref{supp:sgd}).%
+
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.35\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{ellipsoid3d.png}
+\subcaption[second caption]{}\label{figure-1d-a}
+\end{minipage}%
+\begin{minipage}{0.35\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{ellipsoid3d_slack.png}
+\subcaption[third caption]{}\label{figure-1d-c}
+\end{minipage}
+\caption{Visualization of the learned $\texttt{Ellipsoid}$ search space (a) without and (b) with slack variables. The blue dots are the observed evaluations and the orange dots are the samples drawn from the learned \texttt{Ellipsoid}. The slack-extension successfully excludes the outlier learning rate.}
+\vskip -0.1in
+\label{fig:3d-search-space}
+\end{figure}
+
+
+\subsection{Tuning binary classifiers over multiple OpenML data sets} \label{sec:openml}
+
+We consider HPO for three popular binary classification algorithms: random forest (RF; 5 HPs), support vector machine (SVM; 4 HPs), and extreme gradient boosting (XGBoost; 10 HPs). Here, each problem consists of tuning one of these algorithms on a different data set. We leveraged OpenML~\cite{Vanschoren2014}, which provides evaluation data for many ML algorithm and data set pairs. Following~\cite{Perrone2018}, we selected the 30 most-evaluated data sets for each algorithm. %
+The default search ranges were defined by the minimum and maximum hyperparameter value used by each algorithm when trained on any of the data sets. Results are shown in Figure~\ref{fig:openml}. The $\texttt{Box}$ variants consistently outperform their non-transfer counterparts in terms of convergence speed, and $\texttt{Box Random}$ performs en par with $\texttt{Box SMAC}$ and $\texttt{Box GP}$. In this experiment, we also compared to $\texttt{GP}$ with input warping \cite{Snoek2014a}, which exhibited a comparable boost when used in conjunction with the $\texttt{Box}$ search space, slightly outperforming all other methods. Finally, $\texttt{Ellipsoid Random}$ slightly outperforms $\texttt{Box Random}$.
+Next, we compare $\texttt{Ellipsoid Random}$ and $\texttt{Box Random}$ with two different transfer learning extensions of GP-based HPO, derived from \cite{Feurer2015}. Each black-box optimization problem is described by meta-features computed on the data set.\footnote{
+  Four features: data set size; number of features; class imbalance; Naive Bayes
+  landmark feature.}
+In $\texttt{GP warm start}$, the closest problem (among the 29 left out) in terms of $\ell_1$ distance of meta-features is selected, and its $k$ best evaluations are used to warm start the GP surrogate. Results are given in Figure~\ref{fig:context_gp_topK}. Our simple search space transfer learning techniques outperform these GP-based extensions for all $k$. 
+We also considered $\texttt{GP warm start T=29}$, which transfers the $k$ best evaluations from all the 29 left out problems, appending the meta-feature vector to the hyperparameter configuration as input to the GP (see Figure~\ref{fig:context_gp_29tasks} in Supplement~\ref{supp:openml}). Results were qualitatively very similar, but the cubic scaling of GP surrogates renders $\texttt{GP warm start T=29}$ unattractive for a large $T$ and/or $k$. In contrast, our transfer learning techniques are model-free. %
+
+In the next experiment, we combine our $\texttt{Box}$ search space with these GP-based transfer techniques. In all methods, we use 256 random samples from each problem $t$: $n_t$ go to $\texttt{Box}$, the remaining $256-n_t$ to $\texttt{GP warm start}$. The results are given in Figure~\ref{fig:boxGPL1}. It is clear that the \texttt{Box} improves plain $\texttt{GP warm start}$ regardless of $n_t$.
+We also ran experiments with $\texttt{GP warm start T=29 (n=*)}$ and \texttt{ABLR (n=*)} \cite{Perrone2018}, a transfer HPO method which scales linearly in the total number of evaluations (as opposed to GP, which scales cubically). In all cases, $\texttt{Box Random}$ is significantly outperformed by some $\texttt{Box GP}$ or $\texttt{Box ABLR}$ variant, demonstrating that additional gains are achievable by using some of the data from the related problems to tighten the search space (see Figure \ref{fig:boxGPcontext} and Figure~\ref{fig:boxABLR} in Supplement~\ref{supp:openml}).
+Next, we studied the effect of the number $n_t$ of samples from each problem on $\texttt{Ellipsoid Random}$. Results are reported in Figure~\ref{fig:vary_n}. We found that with a small number ($n_t=8$) of samples per problem, learning the search space already provided sizable gains. 
+We also studied the effects of the number of related problems.\footnote{
+   For each of the 30 target problems, we pick $k<29$ of the remaining ones at random,
+   independently in each random repetition. We transfer $n_t=256$ samples per problem.}
+Results are given in Figure~\ref{fig:vary_tasks}. We see that our transfer learning by reducing the search space performs well even if only 3 previous problems are available, while transfering from 9 problems yields most of the improvements. The results for $\texttt{Box Random}$ are similar (see Figure~\ref{figure-varyn-box}-~\ref{figure-bt} in Supplement~\ref{supp:openml}). 
+
+Finally, we benchmark our slack variable extensions of $\texttt{Box}$ and $\texttt{Ellipsoid}$ from Section~\ref{sec:outliers}. As the number of related problems grows, the volume of the smallest box or ellipsoid enclosing all minima may be overly large due to some outlier solutions. For example, we observed that the optimal learning rate $\eta$ of XGBoost is typically $\leq 0.3$, except $\eta\approx 1$ for one data set. Our slack extensions are able to neutralize such outliers, reducing the learned search space and improving the performance (see Figure~\ref{figure-xgboost-a}  and Figure~\ref{figure-xgboost-b} in Supplement~\ref{supp:openml} for more details).
+
+
+
+
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.33\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{openML_ALL.pdf}
+\subcaption[second caption]{}\label{fig:openml}
+\end{minipage}%
+\begin{minipage}{0.33\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{openml_L1GP.pdf}
+\subcaption[third caption]{}\label{fig:context_gp_topK}
+\end{minipage}
+\begin{minipage}{0.33\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{box_GP_L1.pdf}
+\subcaption[third caption]{}\label{fig:boxGPL1}
+\end{minipage}
+\caption{OpenML. (a) Performance of BO algorithms and their transfer learning counterparts. (b) Compares $\texttt{GP warm-start}$ with $\texttt{Box + Random}$ and $\texttt{Ellipsoid + Random}$. (c) Shows that $\texttt{Box + GP warm-start}$ outperforms plain $\texttt{GP warm-start}$.}
+\vskip -0.1in
+\label{fig:openml_all}
+\end{figure}
+
+
+
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.35\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{openml_ellipsoid_varyn_full.pdf}
+\subcaption[second caption]{}\label{fig:vary_n}
+\end{minipage}%
+\begin{minipage}{0.35\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{vary_tasks_ellipsoid.pdf}
+\subcaption[second caption]{}\label{fig:vary_tasks}
+\end{minipage}%
+\caption{OpenML. (a) Sample size complexity and (b) robustness to the number of related problems for \texttt{Ellipsoid Random}.}
+\vskip -0.1in
+\end{figure}
+
+
+
+
+
+
+
+
+
+\subsection{Tuning neural networks across multiple data sets} \label{sec:nn}
+
+The last set of experiments we conduct consist of tuning the HPs of a 2-layer feed-forward neural network on 4 data sets \cite{Klein2019}, namely \{\texttt{slice localization, protein structure, naval propulsion, parkinsons telemonitoring}\}. The search space for this neural network contains the initial learning rate, batch size, learning rate schedule, as well as layer-specific widths, dropout rates and activation functions, thus in total 9 HPs. All the HPs are discretized and there are in total 62208 HP configurations which have been trained with ADAM with 100 epochs on the 4 data sets, optimizing the mean squared error. For each HP configuration, the learning curves (both on training and validation set) and the final test metric are saved and provided publicly by the authors \cite{Klein2019}. As a result, we avoided re-evaluating the HPs, which significantly reduced our experiment time.
+
+
+Each black-box optimization problem consists of tuning the neural network parameters over 1 data set after using 256 evaluations randomly chosen from the remaining 3 data sets to learn the search space. The default search space ranges are provided in \cite{Klein2019}. We compared plain \texttt{Random}, \texttt{SMAC}, and \texttt{GP} to their variants based on $\texttt{Box}$. The results are illustrated in Figure~\ref{fig:nn}, where significant improvements can be observed. $\texttt{Ellipsoid Random}$ also outperforms classic BO baselines such as \texttt{GP} and \texttt{SMAC}. Finally, Figure~\ref{fig:nn-hb} demonstrates that \texttt{HB} can be further sped up by our transfer learning extensions.
+
+These results also indicate that good solutions are typically found in the interior of the search space. To see how much accuracy could potentially be lost compared to methods that search over the entire search space, we re-ran the OpenML and neural network experiments using 16 times as many iterations (see Figure~\ref{figure-openml_moreit} and Figure~\ref{figure-nn_more_it} in Supplement~\ref{sec:more_it}). Empirical evidence shows that excluding the best solution is not a concern in practice, and that restricting the search space leads to considerably faster convergence.
+
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.35\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{neural_network_ALL.pdf}
+\subcaption[second caption]{}\label{fig:nn}
+\end{minipage}%
+\begin{minipage}{0.35\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{neural_network_hb.pdf}
+\subcaption[third caption]{}\label{fig:nn-hb}
+\end{minipage}
+\caption{Feedforward neural network. (a) Performance of BO algorithms and their transfer learning counterparts. (b) Comparison with resource-based BO.}
+\vskip -0.1in
+\label{fig:nn_all}
+\end{figure}
+
+
+
+
+\section{Conclusions}
+We presented a novel, modular approach to induce transfer learning in BO. Rather than designing a specialized multi-task model, our simple method automatically crafts promising search spaces based on previously run experiments. Over an extensive set of benchmarks, we showed that our approach significantly speeds up the optimization, and can be seamlessly combined with a wide range of existing BO techniques. Beyond those we used in our experiments, we can further mention recent resource-aware optimizers~\cite{Baker2017, Falkner2018}, evolutionary-based techniques~\cite{Hansen2016,Real2018} and virtually any core improvement of BO, be it related to the acquisition function~\cite{Wilson2018} or efficient parallelism~\cite{Kandasamy2017,Wang2017}. 
+
+The proposed method could be extended in a model-based fashion, allowing us to \textit{simultaneously} search for the best HP configurations $\xb_t$'s for each data set, together with compact spaces containing all of these configurations. 
+When evaluation data from a large number of tasks is available, heterogeneity in their minima may be better captured by employing a mixture of boxes or ellipsoids.
+
+
+
+\bibliographystyle{abbrv}
+\bibliography{MainBibliography}
+
+
+\clearpage
+\appendix
+
+\section*{Supplementary material}
+
+
+\section{Tuning SGD for ridge regression}
+\label{supp:sgd}
+
+The problem we consider in the toy SGD example is the following: denoting the squared loss by $\ell_i(\ub) = \frac{1}{2}(\thetab_i^\top \ub - \tau_i)^2$, we focus on solving
+\begin{align}
+\min_{\ub \in \Real^p}  L(\ub) = \sum_{i=1}^n\{ \ell_i(\ub) + r ||\ub||^2\}
+\end{align}
+with the stochastic gradient (SGD) update rule at step $k$:
+
+\begin{align}
+&\vb\! =\! {\gamma} \vb + \eta \nabla L_i(\!\ub^{(k)}\!) \\
+& \ub^{(k+1)}\! =\! \ub^{(k)} -  \vb
+\end{align}
+
+where $\thetab_i \in \Real^p$ and $\tau_i \in \Real$ refer to input and target of the regression problem while we use the momentum $\gamma\in[0.3, 0.999]$ together with the learning rate parametrization $\eta \in [0.001, 1.0]$ and $r \in [0.001, 10]$. The data $(\thetab_i, \tau_i)$'s are otherwise generated like in~\cite{Valkov2018}. 
+
+The complete results for this setting are presented in Figure~\ref{fig:sgd_all}. The \texttt{Box} and \texttt{Ellipsoid} approaches can significantly boost the baseline methods: $\texttt{Random}$, $\texttt{GP}$, $\texttt{GP warping}$ and $\texttt{SMAC}$.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.4\textwidth]{sgd_ALL.pdf}
+\caption{Tuning SGD for ridge regression. Comparison of BO algorithms with $\texttt{Box}$ transfer learning counterparts.}
+\label{fig:sgd_all}
+\end{figure}
+
+We next studied the impact of introducing slack variables in the $\texttt{Box}$ approach to exclude outliers. An example of a learned $\texttt{Box}$ search space for the 3 hyperparameters of SGD on one of the ridge regressions is illustrated in Figure~\ref{fig:3d-search-space}, together with its slack counterpart. The slack extension effectively provides a more compact search space by leaving out the outlier learning rate value ($\sim$ 0.06). A similar result was obtained with the $\texttt{Ellipsoid}$-based learned search space.
+
+\begin{figure}[h]
+\centering
+\begin{minipage}{0.43\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{box3d.png}
+\subcaption[third caption]{}\label{supp-figure-1a}
+\end{minipage}
+\begin{minipage}{0.43\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{box3d_slack.png}
+\subcaption[third caption]{}\label{supp-figure-1b}
+\end{minipage}
+\caption{Visualization of the learned $\texttt{Box}$ search space (a) without and (b) with slack variables. The blue dots are the observed evaluations and the orange dots are the samples drawn from the learned \texttt{Box}. The slack-extension successfully exclude the outlier values for the learning rate.}
+\vskip -0.1in
+\label{fig:3d-search-space}
+\end{figure}
+
+\section{Tuning binary classifiers over multiple OpenML data sets}
+\label{supp:openml}
+
+We first give more details on the experimental setup and then discuss some additional results not included in the main text. We follow the protocol and data collection from~\cite{Perrone2018}, which we describe below to provide a self-contained description.
+
+\subsection{Experiment setup}
+In the OpenML~\cite{Vanschoren2014} experiments, we considered the optimization of the hyperparameters of the following three algorithms:
+\begin{itemize}
+\item Support vector machine (SVM, \texttt{flow\_id} 5891),
+\item Extreme gradient boosting (XGBoost, \texttt{flow\_id} 6767). 
+\item Random forest (RF. \texttt{flow\_id} 6794).
+\end{itemize}
+
+Note that some hyperparameters can be log scaled. In Section~\ref{sec:log}, we show an additional set of results for the log scaled search spaces.
+\subsubsection{Support vector machine}
+The SVM tuning task consists of the following 4 hyperparameters: 
+\begin{itemize}
+\item cost (float, min: 0.000986, max: 998.492437; can be log-scaled),
+\item degree (int, min: 2.0, max: 5.0),
+\item gamma (float, min: 0.000988, max: 913.373845; can be log-scaled),
+\item kernel (string, [linear, polynomial, radial, sigmoid]).
+\end{itemize}
+This tuning task exhibits conditional relationships with respect to the choice of the kernel.\footnote{For details, see the API from \texttt{www.rdocumentation.org/packages/e1071/versions/1.6-8/topics/svm}}
+
+For this \texttt{flow\_id}, we considered the 30 most evaluated data sets whose \texttt{task\_ids} are: 10101, 145878, 146064, 14951, 34536, 34537, 3485, 3492, 3493, 3494, 37, 3889, 3891, 3899, 3902, 3903, 3913, 3918, 3950, 6566, 9889, 9914, 9946, 9952, 9967, 9971, 9976, 9978, 9980, 9983.
+\subsubsection{XGBoost}
+The XGBoost tuning task consists of 10  hyperparameters: 
+\begin{itemize}
+\item alpha (float, min: 0.000985, max: 1009.209690; can be log-scaled),
+\item booster (string, ['gbtree', 'gblinear']), 
+\item colsample\_bylevel (float, min: 0.046776, max: 0.998424),
+\item colsample\_bytree (float, min: 0.062528, max: 0.999640),
+\item eta (float, min: 0.000979, max: 0.995686),
+\item lambda (float, min: 0.000978, max: 999.020893; can be log-scaled)
+\item max\_depth (int, min: 1, max: 15; can be log-scaled),
+\item min\_child\_weight (float, min: 1.012169, max: 127.041806; can be log-scaled),
+\item nrounds (int, min: 3, max: 5000; can be log-scaled),
+\item subsample (float, min: 0.100215, max: 0.999830). 
+\end{itemize}
+This tuning task exhibits conditional relationships with respect to the choice of the booster.\footnote{For details, see the API from \texttt{www.rdocumentation.org/packages/xgboost/versions/0.6-4}}
+
+For this \texttt{flow\_id}, we considered the 30 most evaluated data sets whose \texttt{task\_ids} are: 10093, 10101, 125923, 145847, 145857, 145862, 145872, 145878, 145953, 145972, 145976, 145979, 146064, 14951, 31, 3485, 3492, 3493, 37, 3896, 3903, 3913, 3917, 3918, 3, 49, 9914, 9946, 9952, 9967.
+
+\subsubsection{Random forest}
+The random forest tuning task consists of the following 5 hyperparameters: 
+
+\begin{itemize}
+\item mtry (int, min: 1, max: 36),
+\item num\_tree (int, min: 1, max: 2000; can be log-scaled),
+\item replace (string, [true, false]),
+\item respect\_unordered\_factors (string, [true, false]),
+\item sample\_fraction (float, 0.1, 0.99999)
+\end{itemize}
+
+For this \texttt{flow\_id}, we considered the 30 most evaluated data sets whose \texttt{task\_ids} are: 125923, 145804, 145836, 145839, 145855, 145862, 145878, 145972, 145976, 146065, 31, 3492, 3493, 37, 3896, 3902, 3913, 3917, 3918, 3950, 3, 49, 9914, 9952, 9957, 9967, 9970, 9971, 9978, 9983.
+
+\subsection{Results}
+We first considered \texttt{GP warm-start T=29}, which transfers the $k$ best evaluations from each of the 29 left-out problems, appending the meta-feature vector to the hyperparameter configuration as input to the GP. The results are shown in Figure \ref{fig:context_gp_29tasks}. It is clear that \texttt{Box} and \texttt{Ellipsoid} combined with random already outperform this transfer learning baseline.
+
+We also ran experiments with \texttt{Box + GP warm-start T=29 (n=*)} and \texttt{Box + ABLR (n=*)} [28], where $n$ evaluations from each related problem are used to find the bounding box, and $256 - n$ are used for GP and ABLR. In all cases, both \texttt{Box + Random} and the vanilla transfer learning approaches are significantly outperformed by \texttt{Box + GP warm-start} (in Figure~\ref{fig:boxGPcontext}) and \texttt{Box + ABLR} (in Figure~\ref{fig:boxABLR}). This demonstrates that alternative transfer learning algorithms can benefit from additional speed-ups when a subset of the available evaluations from the related problems are used to tighten the search space.
+ 
+\begin{figure}[h]
+\centering
+\begin{minipage}{0.33\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{openml_contextGP_29.pdf}
+\subcaption[third caption]{}\label{fig:context_gp_29tasks}
+\end{minipage}%
+\begin{minipage}{0.33\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{box_GP_context.pdf}
+\subcaption[third caption]{}\label{fig:boxGPcontext}
+\end{minipage}
+\begin{minipage}{0.33\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{box_ABLR.pdf}
+\subcaption[second caption]{}\label{fig:boxABLR}
+\end{minipage}
+\caption{OpenML. (a) Performance of \texttt{GP warm-start T=29} vs. our approaches. (b) \texttt{Box + GP warm-start T=29} vs. \texttt{GP warm-start T=29}. (c) \texttt{Box + ABLR} vs. \texttt{ABLR}.}
+\vskip -0.1in
+\label{fig:openml_all}
+\end{figure}
+
+
+Next, we studied the effect of the number $n$ of samples from each problem on \texttt{Box + Random}.
+Results are reported in Figure~\ref{figure-varyn-box}. We found that with a small number ($n = 8$) of samples per problem,
+learning the search space already provides sizable gains. We also studied the effects of the number
+of source problems. Results are given in Figure~\ref{figure-bt}. By reducing the
+search space, our transfer learning approach performs well even if only 3 previous problems are available, while transferring from 9
+problems yields most of the improvements. The results for \texttt{Ellipsoid + Random} are qualitatively similar.
+
+\begin{figure}[h]
+\centering
+\begin{minipage}{0.43\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{openml_box_varyn_full}
+\subcaption[second caption]{}\label{figure-varyn-box}
+\end{minipage}%
+\begin{minipage}{0.43\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{vary_tasks_box.pdf}
+\subcaption[third caption]{}\label{figure-bt}
+\end{minipage}
+\caption{OpenML. (a) Sample size complexity and (b) robustness the number of related problems for \texttt{Box + Random}.}\vskip -0.1in
+\label{fig:box_vary}
+\end{figure}
+
+We then studied the ability of the proposed slack-extensions of our method to remove outliers and lead to a more compact search space. As the number of related problems grows, the volume of the smallest box or ellipsoid enclosing all minimum points may be overly large due to some outlier solutions. For example, we observed that the optimal learning rate $\eta$ of XGBoost is typically $\leq 0.3$, except that $\eta\approx 1$ for one data set. Our slack extensions are able to neutralize such outliers, as shown in Figure~\ref{figure-xgboost-a} for an example 2-d slice of the slack-ellipsoid. On the XGBoost problems, the slack formulations are able to appropriately shrink the search space and considerably improve performance (Figure~\ref{figure-xgboost-b}). The performance gain does not emerge for SVM in Figure~\ref{figure-rf} and RF in Figure~\ref{figure-svm}, which can be attributed to the available solutions being more homogeneous across problems.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.43\textwidth}
+ \centering
+\includegraphics[width=1\textwidth]{openml_XGBOOST_default_rounds_vs_eta.png}
+\subcaption[second caption]{}\label{figure-xgboost-a}
+\end{minipage}%
+\begin{minipage}{0.43\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{openml_XGBOOST_default.pdf}
+\subcaption[third caption]{}\label{figure-xgboost-b}
+\end{minipage}
+\caption{XGBoost. (a) The fitted slack-ellipsoid effectively removes the outlier step size eta. (b) The slack extensions further boost performance over the vanilla box and ellipsoid formulations.}
+\label{fig:slack_xgboost}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.43\textwidth}
+ \centering
+\includegraphics[width=1\textwidth]{RF}
+\subcaption[second caption]{}\label{figure-rf}
+\end{minipage}%
+\begin{minipage}{0.43\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{SVM}
+\subcaption[third caption]{}\label{figure-svm}
+\end{minipage}
+\caption{Results for the slack extensions on random forest (RF) (a) and SVM (b).}
+\label{fig:slack_xgboost}
+\end{figure}
+
+
+\section{Exploring the search space with more resources}
+\label{sec:more_it}
+The approach we propose aims to lift the burden of choosing the search space. When running experiments for a fixed amount of iterations, this has the effect of exploring the (restricted) search space more densely, which we showed to be beneficial. To assess how much accuracy can potentially be lost compared to methods that search the entire space (with more resources), we re-ran our experiments with 16 times as many iterations. Figure~\ref{figure-openml_moreit} and Figure~\ref{figure-nn_more_it} respectively show the OpenML and neural network results aggregated across all tasks: restricting the search space leads to considerably faster convergence and \texttt{GP} fails to find a better solution, only eventually catching up in the neural network case. This suggests that there is almost no loss of performance, but just a speed-up effect of finding a very good solution in as few evaluations as possible.
+
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.43\textwidth}
+ \centering
+\includegraphics[width=1\textwidth]{openml_more_it}
+\subcaption[second caption]{}\label{figure-openml_moreit}
+\end{minipage}%
+\begin{minipage}{0.43\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{nn_more_it}
+\subcaption[third caption]{}\label{figure-nn_more_it}
+\end{minipage}
+\caption{Results with 16 times as many iterations on OpenML algorithms (a) and a 2-layer neural network (b).}
+\label{fig:slack_xgboost}
+\end{figure}
+
+
+\section{Tuning OpenML binary classifiers in the log scaled search space}
+\label{sec:log}
+We presented results on the OpenML data in the main text and Section~\ref{supp:openml} of the supplementary material. One feature of the OpenML setting is that the hyperparameter search spaces can be wide, such as the n\_rounds of XGBoost which can go up to $5000$. Therefore, we re-ran the OpenML experiments in the alternative scenario of log-scaled search spaces. A key message is that the conclusions are qualitatively similar, while the gaps between the different models are smaller since the tasks are overall simpler.
+
+We repeated the experiments on \texttt{Box} combined with \texttt{Random, GP, SMAC} and show the results in Figure~\ref{fig:log1}, where we see consistent improvements using the \texttt{Box} approach. Comparing to the vanilla transfer learning method, namely \texttt{GP warm-start}, \texttt{Box + GP} also demonstrated improved performance as shown in Figure~\ref{fig:log2}. Crucially, we can combine \texttt{GP warm-start} with \texttt{Box} to achieve even better performance as shown in Figure~\ref{fig:log3}.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.33\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{log_results_all.pdf}
+\subcaption[third caption]{}\label{fig:log1}
+\end{minipage}%
+\begin{minipage}{0.33\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{log_results_warm_start}
+\subcaption[third caption]{}\label{fig:log2}
+\end{minipage}
+\begin{minipage}{0.33\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{log_box_warm_start}
+\subcaption[second caption]{}\label{fig:log3}
+\end{minipage}
+\caption{OpenML in log scaled search space. (a) Performance of BO algorithms and their transfer learning counterparts. (b) \texttt{Box, Ellipsoid} vs. \texttt{GP warm-start}. (c) \texttt{Box + GP warm start} vs. \texttt{GP warm start}.}
+\vskip -0.1in
+\label{fig:openml_all}
+\end{figure}
+
+We then studied the effects of the number of samples and number of related problems used to learn the search space of \texttt{Ellipsoid + Random} and \texttt{Box + Random}. Both the \texttt{Ellipsoid} and \texttt{Box} are quite robust to the number of samples: the difference is smaller than in the setting without log scaling, and they both improve over \texttt{Random}, as shown in Figure~\ref{fig:log4} and Figure~\ref{fig:log6}. Figure~\ref{fig:log5} and Figure~\ref{fig:log7} show that, while using 3 related problems seems not enough to learn a good search space for the two approaches, with 9 related problems both the \texttt{Box} and the \texttt{Ellipsoid} improve on \texttt{Random}, especially at the beginning of the optimization. Finally, the \texttt{Ellipsoid} approach tends to outperforms \texttt{Box}, pointing to the benefits of a more flexible representation of the search space.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.43\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{log_ellipsoid_varyn}
+\subcaption[second caption]{}\label{fig:log4}
+\end{minipage}%
+\begin{minipage}{0.43\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{log_ellipsoid_varyT}
+\subcaption[third caption]{}\label{fig:log5}
+\end{minipage}
+\caption{OpenML in log scaled search space: (a) Sample size complexity and (b) robustness to the number of related problems for \texttt{Ellipsoid Random}.}\vskip -0.1in
+\label{fig:box_vary}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.43\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{log_box_varyn}
+\subcaption[second caption]{}\label{fig:log6}
+\end{minipage}%
+\begin{minipage}{0.43\textwidth}
+  \centering
+\includegraphics[width=1\textwidth]{log_box_varyT}
+\subcaption[third caption]{}\label{fig:log7}
+\end{minipage}
+\caption{OpenML in log scaled search space: (a) Sample size complexity and (b) robustness to the number of related problems for \texttt{Box Random}.}\vskip -0.1in
+\label{fig:box_vary}
+\end{figure}
+
+
+
+\end{document}

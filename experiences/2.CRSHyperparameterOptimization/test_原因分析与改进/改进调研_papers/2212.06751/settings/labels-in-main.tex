@@ -1,0 +1,51 @@
+\ifappendix
+% Do nothing
+
+\else
+
+% Define the labels in the main sections
+\customlabel{main:section:introduction}{1}
+\customlabel{main:background:fig:similarity-conceptual}{1}
+\customlabel{main:related-work:section}{2}
+\customlabel{main:background:section}{3}
+\customlabel{eq:l-and-g-trick}{4}
+\customlabel{main:meta-learning-tpe:section}{4}
+\customlabel{main:methods:eq:task-conditioned-acq-fn}{6}
+\customlabel{main:methods:eq:task-similarity}{9}
+\customlabel{main:when-does-method-fail:section}{4.3}
+\customlabel{main:methods:alg:task-similarity}{1}
+\customlabel{main:methods:theorem:gamma-set-converges}{1}
+\customlabel{main:methods:alg:meta-tpe}{2}
+\customlabel{main:methods:line:start-of-warm-start}{3}
+\customlabel{main:methods:line:end-of-warm-start}{10}
+\customlabel{main:methods:line:eps-greedy}{17}
+\customlabel{main:methods:alg:meta-learn-tpe}{2}
+\customlabel{main:methods:proposition:trivial-dims-not-matter}{2}
+\customlabel{appx:case-I:fig:similarity-vs-convergence}{2}
+\customlabel{appx:case-II:fig:high-dim-conceptual}{3}
+\customlabel{appx:high-dim:eq:anova}{11}
+\customlabel{main:high-dim:eq:reduced-kde}{13}
+\customlabel{main:experiments:fig:hv-hpolib}{4}
+\customlabel{main:experiments:section}{5}
+\customlabel{main:experiments:fig:hv-nmt}{5}
+
+% Start numberings of each data as if
+% appendix takes over the numbering from the main section
+\renewcommand\thefigure{\arabic{figure}}
+\setcounter{figure}{5}  % start from 2
+\renewcommand\thetable{\arabic{table}}
+\setcounter{table}{0}  % start from 3
+\renewcommand\thealgorithm{\arabic{algorithm}}
+\setcounter{algorithm}{2}  % start from 4
+\renewcommand\theequation{\arabic{equation}}
+\setcounter{equation}{13}  % start from 5
+\renewcommand\thetheorem{\arabic{theorem}}
+\setcounter{theorem}{1}  % start from 5
+\renewcommand\theproposition{\arabic{proposition}}
+\setcounter{proposition}{2}  % start from 5
+
+\renewcommand{\thesection}{\Alph{section}} 
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesection.\arabic{subsection}.\arabic{subsubsection}}
+
+\fi

@@ -1,0 +1,53 @@
+\subsection{Setup}
+In the experiments, we optimize
+two metrics (a validation loss or accuracy metric, and runtime)
+on four joint NAS \& HPO benchmarks (HPOlib)~\cite{klein2019tabular} in HPOBench~\cite{eggensperger-neuripsdbt21},
+as well as NMT-Bench~\cite{zhang2020reproducible}.
+The baselines are as follows:
+\begin{enumerate}
+  \vspace{-1mm}
+  \item RGPE either with EHVI or ParEGO,
+  \vspace{-1mm}
+  \item TST-R either with EHVI or ParEGO,
+  \vspace{-1mm}
+  \item Random search,
+  \vspace{-1mm}
+  \item Only warm-start (top-$10\%$ configurations in metadata),
+  \vspace{-1mm}
+  \item MO-TPE~\cite{ozaki2020multiobjective,ozaki2022multiobjective}.
+  \vspace{-1mm}
+\end{enumerate}
+RGPE~\cite{feurer2018practical} and TST-R~\cite{wistuba2016two} were reported to show the best average performance in
+a diverse set of meta-learning BO methods~\cite{feurer2018practical}.
+Note that since RGPE and TST-R require a rank metric
+to compute the ranking loss,
+we used non-domination rank and crowding distance,
+which we use for meta-learning TPE as well.
+Each meta-learning method 
+uses $100$ random configurations from the other datasets in each tabular benchmark
+and uses the warm-start
+initialization ($N_{\mathrm{init}} = 5$) in Algorithm~\ref{main:methods:alg:meta-learn-tpe}.
+\texttt{Only warm-start} serves as an indicator of how good the initialization could be and we can judge whether warm-start helps or the meta-learning methods help. 
+In this setup, Algorithm~\ref{main:methods:alg:task-similarity} takes $1.0 \times 10^{-4}$ seconds
+for a $10D$ space with $200$ observations for $5$ meta-tasks.
+In Appendix~\ref{appx:details-of-experiments:section}, we describe more details about control parameters of each method
+and tabular benchmarks and discuss the effect of the control parameter $\eta$ and the number of meta-tasks on the performance.
+
+The performance of each experiment was measured via the normalized HV.
+When we define the worst (maximum) and the best (minimum) values of each objective as
+$f^{\max}_i, f^{\min}_i$ for $i \in \{1,\dots,M\}$,
+the normalized HV is computed as:
+\begin{equation}
+\begin{aligned}
+  \prod_{i=1}^M\frac{ f^{\max}_i - f_i}{f^{\max}_i - f^{\min}_i}.
+\end{aligned}
+\end{equation}
+In principle, the normalized HV is better when it is higher
+and the possible best value is 1, which is shown as \emph{True Pareto front}.
+Although the normalized HV curve tells
+us how much each method could improve solution sets,
+it does not visualize how solutions distribute
+in the objective space (on average).
+Therefore, we also provide
+the $50\%$ empirical attainment surfaces~\cite{fonseca1996performance}
+in Appendix~\ref{appx:additional-results:section}.

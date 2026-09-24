@@ -1,0 +1,147 @@
+{
+  "dataset_id": "GAMETES_Epistasis_3-Way_20atts_0.2H_EDM-1_1_40648",
+  "file_name": "GAMETES_Epistasis_3-Way_20atts_0.2H_EDM-1_1_40648.csv",
+  "task_type": "classification",
+  "evaluation": {
+    "total_configs_tested": 8,
+    "successful": 8,
+    "failed": 0,
+    "results": {
+      "RS_best": {
+        "status": "completed",
+        "score_1": 0.396552,
+        "score_2": 0.542302,
+        "score_3": 0.507321,
+        "avg_score": 0.482058,
+        "std_score": 0.062126,
+        "training_time_s": 0.54,
+        "config_id": "RS_best",
+        "algorithm": "mlp",
+        "best_hpo_loss": 0.331897,
+        "hyperparams": {
+          "activation": "relu",
+          "alpha": 0.0016830156969,
+          "batch_size": "auto",
+          "beta_1": 0.9,
+          "beta_2": 0.999,
+          "early_stopping": true,
+          "epsilon": 1e-08,
+          "learning_rate_init": 0.0546033070454,
+          "n_iter_no_change": 32,
+          "shuffle": "True",
+          "solver": "adam",
+          "tol": 0.0001,
+          "hidden_layer_sizes": [
+            42,
+            42
+          ]
+        }
+      },
+      "BO_best": {
+        "status": "completed",
+        "score_1": 0.510709,
+        "score_2": 0.456285,
+        "score_3": 0.504762,
+        "avg_score": 0.490585,
+        "std_score": 0.024375,
+        "training_time_s": 0.11,
+        "config_id": "BO_best",
+        "algorithm": "libsvm_svc",
+        "best_hpo_loss": 0.356265,
+        "hyperparams": {
+          "C": 0.0721449228491,
+          "epsilon": 0.0027123436123,
+          "gamma": 0.0087786313371,
+          "kernel": "rbf",
+          "max_iter": 100,
+          "shrinking": "True",
+          "tol": 0.0026291519753
+        }
+      },
+      "AMG_best": {
+        "status": "completed",
+        "score_1": 0.602002,
+        "score_2": 0.484128,
+        "score_3": 0.521646,
+        "avg_score": 0.535925,
+        "std_score": 0.04917,
+        "training_time_s": 0.26,
+        "config_id": "AMG_best",
+        "algorithm": "random_forest",
+        "best_hpo_loss": 0.376855,
+        "hyperparams": {
+          "bootstrap": "False",
+          "criterion": "log_loss",
+          "max_depth": "None",
+          "max_features": 0.3607477450552,
+          "max_leaf_nodes": "None",
+          "min_impurity_decrease": 0.0,
+          "min_samples_leaf": 12,
+          "min_samples_split": 11,
+          "min_weight_fraction_leaf": 0.0,
+          "n_estimators": 85
+        }
+      },
+      "BASELINE_RandomForest": {
+        "status": "completed",
+        "score_1": 0.5875,
+        "score_2": 0.549982,
+        "score_3": 0.567923,
+        "avg_score": 0.568468,
+        "std_score": 0.015322,
+        "training_time_s": 0.75,
+        "config_id": "BASELINE_RandomForest",
+        "algorithm": "RandomForest"
+      },
+      "BASELINE_XGBoost": {
+        "status": "completed",
+        "score_1": 0.552386,
+        "score_2": 0.5125,
+        "score_3": 0.596871,
+        "avg_score": 0.553919,
+        "std_score": 0.034461,
+        "training_time_s": 0.18,
+        "config_id": "BASELINE_XGBoost",
+        "algorithm": "XGBoost"
+      },
+      "BASELINE_SVM": {
+        "status": "completed",
+        "score_1": 0.537211,
+        "score_2": 0.486778,
+        "score_3": 0.531177,
+        "avg_score": 0.518389,
+        "std_score": 0.022487,
+        "training_time_s": 0.97,
+        "config_id": "BASELINE_SVM",
+        "algorithm": "SVM"
+      },
+      "BASELINE_LogisticRegression": {
+        "status": "completed",
+        "score_1": 0.53437,
+        "score_2": 0.506231,
+        "score_3": 0.568683,
+        "avg_score": 0.536428,
+        "std_score": 0.025537,
+        "training_time_s": 1.71,
+        "config_id": "BASELINE_LogisticRegression",
+        "algorithm": "LogisticRegression"
+      },
+      "BASELINE_MLP": {
+        "status": "completed",
+        "score_1": 0.531177,
+        "score_2": 0.515507,
+        "score_3": 0.486517,
+        "avg_score": 0.511067,
+        "std_score": 0.018501,
+        "training_time_s": 3.27,
+        "config_id": "BASELINE_MLP",
+        "algorithm": "MLP"
+      }
+    },
+    "normalization": {
+      "method": "min_max",
+      "min_score_value": 0.482058,
+      "max_score_value": 0.568468
+    }
+  }
+}

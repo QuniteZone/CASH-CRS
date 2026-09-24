@@ -1,0 +1,1163 @@
+2026-06-05 13:01:49 [INFO] 日志文件: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/logs/eval_sampled_20260605_130149.log
+2026-06-05 13:01:49 [INFO] n_jobs: 2
+2026-06-05 13:01:49 [INFO] ============================================================
+2026-06-05 13:01:49 [INFO]   评估抽样配置 — performance_score 一致性对比
+2026-06-05 13:01:49 [INFO] ============================================================
+2026-06-05 13:01:49 [INFO] 加载采样配置: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/test_原因分析与改进/1.实现评估环境准确性评估/1.sampled_configs.json
+2026-06-05 13:01:49 [INFO] 共 559 个采样配置
+2026-06-05 13:01:49 [INFO] 加载元特征缓存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/DATA/raw_sources/Meta_Features_Cache_20260410_162450.json
+2026-06-05 13:01:49 [INFO] 元特征缓存加载完成: 424 个数据集
+2026-06-05 13:01:49 [INFO] 
+────────────────────────────────────────────────────────────
+2026-06-05 13:01:49 [INFO]   步骤1: 查询 KB 原始记录
+2026-06-05 13:01:49 [INFO] ────────────────────────────────────────────────────────────
+2026-06-05 13:01:49 [INFO] 连接知识库: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/DATA/Storage/cash_kb.db
+2026-06-05 13:01:49 [INFO]   已查询 200/559, 命中 200
+2026-06-05 13:01:49 [INFO]   已查询 400/559, 命中 400
+2026-06-05 13:01:49 [INFO]   已查询 600/559, 命中 559
+2026-06-05 13:01:49 [INFO] KB 查询完成: 559/559 命中
+2026-06-05 13:01:49 [INFO] KB 查询命中: 559/559
+2026-06-05 13:01:49 [INFO] 来源分布: {'PMLB': 251, 'HPOBench': 149, 'ExploringOneMillion': 52, 'TabRepo': 49, 'WhyBenchmark': 35, 'AutoSklearn': 23}
+2026-06-05 13:01:49 [INFO] 评估指标分布: {'accuracy': 468, 'neg_log_loss': 27, 'r2': 21, 'f1': 14, 'roc_auc': 13, 'neg_rmse': 9, 'recall': 3, 'average_precision': 2, 'precision': 2}
+2026-06-05 13:01:49 [INFO] Original_Score 为空: 0
+2026-06-05 13:01:49 [INFO] 
+────────────────────────────────────────────────────────────
+2026-06-05 13:01:49 [INFO]   步骤2: 重新评估配置
+2026-06-05 13:01:49 [INFO] ────────────────────────────────────────────────────────────
+2026-06-05 13:01:49 [INFO] 评估设置: seeds=[42, 7, 15], test_size=0.2
+2026-06-05 13:01:49 [INFO] 评分策略: 使用 KB 记录的 original_metric 匹配评分（不再使用默认 f1/MAE）
+2026-06-05 13:01:49 [INFO] 检查点: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/test_原因分析与改进/1.实现评估环境准确性评估/2.checkpoint.jsonl
+2026-06-05 13:01:49 [INFO] 总检查点记录: 0, 有效: 0, 旧版需重跑: 0
+2026-06-05 13:01:49 [INFO] [--force] 强制重新评估所有配置，忽略检查点
+2026-06-05 13:01:49 [INFO] 待评估: 559 个配置（含 0 个旧版重跑）
+2026-06-05 13:01:49 [INFO] 启动并行评估: workers=48, 每个配置超时=20min
+2026-06-05 13:01:49 [INFO] 参考启动命令:
+2026-06-05 13:01:49 [INFO]   nohup env LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libgomp.so.1 \
+2026-06-05 13:01:49 [INFO]     OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+2026-06-05 13:01:49 [INFO]     MKL_NUM_THREADS=1 BLAS_NUM_THREADS=1 \
+2026-06-05 13:01:49 [INFO]     python 2.evaluate_configs.py --workers 48 \
+2026-06-05 13:01:49 [INFO]     > logs/eval_sampled_parallel.log 2>&1 &
+2026-06-05 13:01:50 [INFO]   [TASK_OVERRIDE] askl_2e34bde79d51316f 元特征=False → 由 metric=f1 推断为 classification
+2026-06-05 13:01:50 [WARNING]   downsampled rows: 28056 → 10000 (35.6%)
+2026-06-05 13:01:50 [WARNING]   downsampled rows: 10936 → 10000 (91.4%)
+2026-06-05 13:01:50 [WARNING]   downsampled rows: 28056 → 10000 (35.6%)
+2026-06-05 13:01:50 [WARNING]   downsampled rows: 11055 → 10000 (90.5%)
+2026-06-05 13:01:50 [WARNING]   downsampled rows: 58000 → 10000 (17.2%)
+2026-06-05 13:01:50 [WARNING]   downsampled rows: 100968 → 10000 (9.9%)
+2026-06-05 13:01:50 [WARNING]   downsampled rows: 72983 → 10000 (13.7%)
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 50 to 1.0
+2026-06-05 13:01:51 [WARNING]   [x] e1m_9d5bb107db80f13f                     失败: all 3 seeds failed: seed_42: shrinkage not supported with 's (1.1s)
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:01:51 [INFO]   [+] e1m_43b7965a24df3ec7                     原始=0.6063 重评=0.8333 差异=0.227034 (1.1s)
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:01:51 [WARNING]   hist_gb 不支持 max_features='sqrt'，已按 n_features=216 换算为 0.0680
+2026-06-05 13:01:51 [INFO]   hist_gb 不支持 max_features=None，已移除
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:01:51 [INFO]   [+] e1m_a57e0895fa75fbc6                     原始=0.7433 重评=0.7488 差异=0.005472 (1.2s)
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 10 to 1.0
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 2 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 10 to 1.0
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 2 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:01:51 [WARNING]   [x] pmlb_67dec12cbcc90983                    失败: all 3 seeds failed: seed_42: The least populated class in y  (1.2s)
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 2 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+2026-06-05 13:01:51 [INFO]   [+] e1m_8a242433926c8365                     原始=0.3137 重评=0.1558 差异=-0.157825 (1.2s)
+2026-06-05 13:01:51 [INFO]   hist_gb 不支持 max_features=None，已移除
+2026-06-05 13:01:51 [INFO]   [+] e1m_5aa646fedc124778                     原始=0.9100 重评=0.9822 差异=0.072295 (1.2s)
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:01:51 [WARNING]   clamping subsample from 0 to 0.1
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:01:51 [WARNING]   clamping subsample from 0 to 0.1
+2026-06-05 13:01:51 [WARNING]   clamping subsample from 0 to 0.1
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 50 to 1.0
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 50 to 1.0
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 50 to 1.0
+2026-06-05 13:01:51 [WARNING]   hist_gb 不支持 max_features='log2'，已按 n_features=9 换算为 0.3522
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 50 to 1.0
+2026-06-05 13:01:51 [INFO]   [+] askl_f3c82155b43b40d3                    原始=0.0000 重评=1.0000 差异=1.0 (1.2s)
+2026-06-05 13:01:51 [WARNING]   downsampled rows: 100968 → 10000 (9.9%)
+2026-06-05 13:01:51 [INFO]   [+] pmlb_bdacd22e082d011b                    原始=0.2750 重评=0.3250 差异=0.05 (1.3s)
+2026-06-05 13:01:51 [INFO]   [+] pmlb_76355b73c6f6deb4                    原始=0.7167 重评=0.6667 差异=-0.05 (1.3s)
+2026-06-05 13:01:51 [INFO]   [+] e1m_6a64fde6e30268f2                     原始=0.5294 重评=0.7368 差异=0.20743 (1.3s)
+2026-06-05 13:01:51 [INFO]   [+] e1m_543a5ace0b5aae00                     原始=0.9369 重评=0.9408 差异=0.003919 (1.3s)
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:01:51 [INFO]   [+] e1m_10fcc8f315959bef                     原始=0.4726 重评=0.5055 差异=0.032932 (1.3s)
+2026-06-05 13:01:51 [WARNING]   clamping subsample from 0 to 0.1
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:01:51 [WARNING]   [x] pmlb_9fd057a753364a8f                    失败: all 3 seeds failed: seed_42: The least populated class in y  (1.4s)
+2026-06-05 13:01:51 [INFO]   [+] e1m_f5a83510d61e9e98                     原始=0.6542 重评=0.6510 差异=-0.003125 (1.4s)
+2026-06-05 13:01:51 [WARNING]   downsampled rows: 19020 → 10000 (52.6%)
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:01:51 [INFO]   [+] askl_8e7a72b907e15d9b                    原始=0.0616 重评=0.1943 差异=0.132668 (1.4s)
+2026-06-05 13:01:51 [WARNING]   hist_gb 不支持 max_features='log2'，已按 n_features=85 换算为 0.0754
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 50 to 1.0
+2026-06-05 13:01:51 [INFO]   [+] pmlb_409a87a21fc1fc83                    原始=0.0625 重评=0.4286 差异=0.366071 (1.5s)
+2026-06-05 13:01:51 [INFO]   [+] pmlb_3542ffe2b769c703                    原始=0.9837 重评=0.7974 差异=-0.186351 (1.6s)
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 50 to 1.0
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 50 to 1.0
+2026-06-05 13:01:51 [INFO]   [+] pmlb_8e757f58dbc551c1                    原始=0.1636 重评=0.8989 差异=0.735322 (1.7s)
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 50 to 1.0
+2026-06-05 13:01:51 [INFO]   [+] e1m_bffb3cbeaa2720e7                     原始=0.9448 重评=0.9977 差异=0.052879 (1.8s)
+2026-06-05 13:01:51 [INFO]   [+] pmlb_59e9657874890ca9                    原始=0.9717 重评=0.8785 差异=-0.09314 (1.8s)
+2026-06-05 13:01:51 [INFO]   [+] pmlb_0c02893702c4de2d                    原始=0.0414 重评=0.9943 差异=0.952854 (1.8s)
+2026-06-05 13:01:51 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:01:51 [INFO]   [+] askl_755dc63d10bf06ac                    原始=0.1160 重评=0.6790 差异=0.563013 (1.9s)
+2026-06-05 13:01:51 [INFO]   [+] askl_879710e5c34e96cc                    原始=0.6025 重评=0.6471 差异=0.044585 (1.9s)
+2026-06-05 13:01:52 [INFO]   [+] pmlb_1ffb10a7decf9139                    原始=0.3208 重评=0.8318 差异=0.511003 (2.0s)
+2026-06-05 13:01:52 [INFO]   [+] pmlb_a2018ef6d0be9773                    原始=0.1677 重评=0.2099 差异=0.042195 (2.0s)
+2026-06-05 13:01:52 [WARNING]   [x] tabr_6a184f316f203f8a                    失败: all 3 seeds failed: seed_42: The 'penalty' parameter of Logi (2.0s)
+2026-06-05 13:01:52 [INFO]   [+] e1m_e7a87de42672139d                     原始=0.6591 重评=0.6679 差异=0.008838 (2.1s)
+2026-06-05 13:01:52 [WARNING]   downsampled rows: 595212 → 10000 (1.7%)
+2026-06-05 13:01:52 [WARNING]   downsampled rows: 40768 → 10000 (24.5%)
+2026-06-05 13:01:52 [INFO]   [+] tabr_5bf17e71b2c23ef8                    原始=-0.2465 重评=-0.3647 差异=-0.118201 (2.2s)
+2026-06-05 13:01:52 [INFO]   [+] pmlb_c83e035b30909033                    原始=0.3055 重评=0.5040 差异=0.198456 (2.3s)
+2026-06-05 13:01:52 [INFO]   [+] askl_88c7dfe145615453                    原始=0.0475 重评=0.9531 差异=0.905673 (2.3s)
+2026-06-05 13:01:52 [INFO]   [+] e1m_ea321a0f46dc81b5                     原始=0.7544 重评=0.1964 差异=-0.557939 (2.5s)
+2026-06-05 13:01:52 [WARNING]   downsampled rows: 20000 → 10000 (50.0%)
+2026-06-05 13:01:52 [INFO]   [+] e1m_2f8c2773032e9890                     原始=0.9635 重评=0.9635 差异=3.2e-05 (2.5s)
+2026-06-05 13:01:52 [INFO]   [+] e1m_9687256566bc6722                     原始=0.8662 重评=0.8564 差异=-0.009775 (2.6s)
+2026-06-05 13:01:52 [INFO]   [+] e1m_95c37578817e4eb8                     原始=0.9399 重评=0.9392 差异=-0.000704 (2.7s)
+2026-06-05 13:01:52 [INFO]   [+] tabr_04db18a35e5b8a65                    原始=0.9442 重评=0.8909 差异=-0.053254 (2.7s)
+2026-06-05 13:01:52 [INFO]   [+] askl_2e34bde79d51316f                    原始=0.1723 重评=0.8461 差异=0.673795 (2.7s)
+2026-06-05 13:01:52 [INFO]   [+] tabr_87cd3ba5d132eca8                    原始=-0.3504 重评=-0.3848 差异=-0.034476 (2.9s)
+2026-06-05 13:01:52 [INFO]   [+] pmlb_5ab62a296965d15d                    原始=0.2129 重评=0.3740 差异=0.161113 (2.9s)
+2026-06-05 13:01:52 [WARNING]   downsampled rows: 53940 → 10000 (18.5%)
+2026-06-05 13:01:52 [INFO]   [+] tabr_76d0f799d47941ed                    原始=0.9187 重评=0.9274 差异=0.008713 (3.0s)
+2026-06-05 13:01:53 [WARNING]   downsampled rows: 17379 → 10000 (57.5%)
+2026-06-05 13:01:53 [WARNING]   PCA降维: 308 → 300 (保留方差 100.0%)
+2026-06-05 13:01:53 [INFO]   [+] tabr_c5c432dc68441e51                    原始=0.9078 重评=0.8327 差异=-0.075065 (3.5s)
+2026-06-05 13:01:53 [INFO]   [+] tabr_b15f27783784f3fa                    原始=-0.2321 重评=-0.2573 差异=-0.025231 (3.6s)
+2026-06-05 13:01:53 [WARNING]   downsampled rows: 163065 → 10000 (6.1%)
+2026-06-05 13:01:54 [INFO]   [+] tabr_4dd6279f70592ead                    原始=0.9515 重评=0.9472 差异=-0.004281 (4.0s)
+2026-06-05 13:01:54 [WARNING]   downsampled rows: 17379 → 10000 (57.5%)
+2026-06-05 13:01:54 [INFO]   [+] tabr_3c0ee37192f92054                    原始=-0.9497 重评=-0.9543 差异=-0.004682 (4.1s)
+2026-06-05 13:01:54 [WARNING]   downsampled rows: 21613 → 10000 (46.3%)
+2026-06-05 13:01:54 [INFO]   [+] tabr_9a5b5699d9eb0bf7                    原始=-0.2645 重评=-0.2273 差异=0.037197 (4.2s)
+2026-06-05 13:01:54 [INFO]   [+] tabr_9c017a29b14e7b64                    原始=0.9579 重评=0.9872 差异=0.029303 (4.4s)
+2026-06-05 13:01:54 [INFO]   [+] pmlb_734815a86118429a                    原始=0.9431 重评=0.9870 差异=0.043879 (4.4s)
+2026-06-05 13:01:55 [WARNING]   downsampled rows: 1000000 → 10000 (1.0%)
+2026-06-05 13:01:55 [WARNING]   downsampled rows: 188318 → 10000 (5.3%)
+2026-06-05 13:01:55 [INFO]   [+] why_0f3f2944918bf208                     原始=0.9139 重评=0.9189 差异=0.00505 (5.5s)
+2026-06-05 13:01:55 [WARNING]   downsampled rows: 241600 → 10000 (4.1%)
+2026-06-05 13:01:55 [WARNING]   downsampled rows: 188318 → 10000 (5.3%)
+2026-06-05 13:01:55 [WARNING]   [x] why_26b5cb8a813b6b36                     失败: all 3 seeds failed: seed_42: The 'early_stopping' parameter  (5.9s)
+2026-06-05 13:01:56 [WARNING]   downsampled rows: 188318 → 10000 (5.3%)
+2026-06-05 13:01:56 [WARNING]   [x] why_702315659fa8996c                     失败: all 3 seeds failed: seed_42: The 'loss' parameter of HistGra (6.4s)
+2026-06-05 13:01:56 [WARNING]   downsampled rows: 394299 → 10000 (2.5%)
+2026-06-05 13:01:57 [WARNING]   downsampled rows: 188318 → 10000 (5.3%)
+2026-06-05 13:01:59 [INFO]   [+] why_841f2e4eed78556c                     原始=0.8276 重评=0.3974 差异=-0.430168 (9.5s)
+2026-06-05 13:01:59 [INFO]   [+] why_4f6b9aad4e58bd90                     原始=0.7982 重评=0.8614 差异=0.063211 (9.5s)
+2026-06-05 13:01:59 [WARNING]   downsampled rows: 21613 → 10000 (46.3%)
+2026-06-05 13:01:59 [INFO]   [+] pmlb_3038bf7e200ca203                    原始=0.7957 重评=0.8502 差异=0.054589 (9.7s)
+2026-06-05 13:02:00 [INFO]   [+] pmlb_b56afff17c9146c4                    原始=0.8088 重评=0.7108 差异=-0.09804 (10.1s)
+2026-06-05 13:02:00 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:02:00 [WARNING]   downsampled rows: 581835 → 10000 (1.7%)
+2026-06-05 13:02:00 [WARNING]   [x] why_eb5ab5d4e49d8ad8                     失败: all 3 seeds failed: seed_42: The 'loss' parameter of HistGra (10.1s)
+2026-06-05 13:02:00 [INFO]   [+] pmlb_09a867b2d586a37f                    原始=0.5941 重评=0.7978 差异=0.203755 (10.1s)
+2026-06-05 13:02:00 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:02:00 [INFO]   [+] pmlb_6b23b6667473e1c1                    原始=0.0625 重评=0.1905 差异=0.127976 (10.1s)
+2026-06-05 13:02:00 [INFO]   [+] pmlb_0ff2fa6e43f85c04                    原始=0.4943 重评=0.8889 差异=0.394636 (10.1s)
+2026-06-05 13:02:00 [INFO]   [+] pmlb_e853dd6078d1f545                    原始=0.7857 重评=0.8362 差异=0.050444 (10.2s)
+2026-06-05 13:02:00 [WARNING]   downsampled rows: 19020 → 10000 (52.6%)
+2026-06-05 13:02:00 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:02:00 [INFO]   [+] pmlb_170532fa07bbff2e                    原始=0.7378 重评=0.7184 差异=-0.019371 (10.3s)
+2026-06-05 13:02:00 [INFO]   [+] tabr_f7f66de91ffdd388                    原始=0.7274 重评=0.7410 差异=0.013564 (10.5s)
+2026-06-05 13:02:00 [WARNING]   downsampled rows: 1000000 → 10000 (1.0%)
+2026-06-05 13:02:00 [INFO]   [+] pmlb_1d8ed0f4e5b6293e                    原始=0.6000 重评=0.5740 差异=-0.026042 (10.6s)
+2026-06-05 13:02:00 [INFO]   [+] pmlb_ccaeec54667fbe98                    原始=0.2243 重评=0.8453 差异=0.621043 (10.7s)
+2026-06-05 13:02:00 [INFO]   [+] pmlb_1dc987b585b17f9a                    原始=0.8098 重评=0.8063 差异=-0.003477 (10.7s)
+2026-06-05 13:02:00 [INFO]   [+] pmlb_20db8008abf7cefe                    原始=0.7000 重评=0.5667 差异=-0.133333 (10.8s)
+2026-06-05 13:02:00 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:02:00 [INFO]   [+] pmlb_1e23559bc3dbf685                    原始=0.9424 重评=0.9453 差异=0.002885 (10.9s)
+2026-06-05 13:02:00 [INFO]   [+] pmlb_f5b7e0e46654dbf1                    原始=0.2921 重评=0.6410 差异=0.348891 (10.9s)
+2026-06-05 13:02:00 [INFO]   [+] pmlb_231e0299b42c3bfa                    原始=0.4969 重评=0.3256 差异=-0.171352 (10.9s)
+2026-06-05 13:02:00 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:02:00 [INFO]   hist_gb 不支持 max_features=None，已移除
+2026-06-05 13:02:00 [INFO]   [+] pmlb_3fd5f1f25cccec04                    原始=0.3245 重评=0.4409 差异=0.116357 (11.0s)
+2026-06-05 13:02:00 [WARNING]   downsampled rows: 10992 → 10000 (91.0%)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_8c1b3a66a252862d                    原始=0.1631 重评=0.3333 差异=0.170221 (11.0s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_58db1997e74796a7                    原始=0.1644 重评=0.2417 差异=0.077301 (11.0s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_115d37e3a80c096a                    原始=0.8705 重评=0.9938 差异=0.123287 (11.0s)
+2026-06-05 13:02:01 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:02:01 [INFO]   [+] pmlb_24520dd65520ddcb                    原始=0.5969 重评=0.5792 差异=-0.017708 (11.0s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_25704838a5a3cbc9                    原始=0.4975 重评=0.6333 差异=0.135833 (11.0s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_692e966f369ff254                    原始=0.2865 重评=0.6752 差异=0.388697 (11.0s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_41a49f4577e0acbd                    原始=0.9807 重评=0.9912 差异=0.010455 (11.1s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_c85c77b0bfa7ee32                    原始=0.1645 重评=0.6942 差异=0.529667 (11.1s)
+2026-06-05 13:02:01 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:02:01 [INFO]   [+] pmlb_46c07e72fb328122                    原始=0.6400 重评=0.9333 差异=0.293333 (11.1s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_e062a73473e545a4                    原始=0.1556 重评=0.2963 差异=0.140741 (11.1s)
+2026-06-05 13:02:01 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:02:01 [INFO]   [+] tabr_a783e00202893d99                    原始=1.0000 重评=1.0000 差异=0.0 (11.1s)
+2026-06-05 13:02:01 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:02:01 [INFO]   [+] pmlb_0c4d6ec4d8b6928b                    原始=0.1932 重评=0.2979 差异=0.104692 (11.2s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_5978393366aabab5                    原始=0.6981 重评=0.8636 差异=0.165523 (11.2s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_53f6766a3c5fb2e7                    原始=0.4054 重评=0.9510 差异=0.545576 (11.2s)
+2026-06-05 13:02:01 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:02:01 [INFO]   [+] pmlb_40274b0bd7988e43                    原始=0.4010 重评=0.8211 差异=0.420148 (11.2s)
+2026-06-05 13:02:01 [WARNING]   [x] pmlb_5ca63340a5191f22                    失败: all 3 seeds failed: seed_42: The least populated class in y  (11.2s)
+2026-06-05 13:02:01 [WARNING]   clamping learning_rate from 50 to 1.0
+2026-06-05 13:02:01 [WARNING]   hist_gb 不支持 max_features='sqrt'，已按 n_features=6 换算为 0.4082
+2026-06-05 13:02:01 [INFO]   [+] pmlb_4a4e0744fa3bc0d6                    原始=0.1455 重评=0.6825 差异=0.537 (11.3s)
+2026-06-05 13:02:01 [WARNING]   downsampled rows: 19020 → 10000 (52.6%)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_10b90f6b122600cb                    原始=0.5452 重评=0.7475 差异=0.202284 (11.3s)
+2026-06-05 13:02:01 [INFO]   hist_gb 不支持 max_features=None，已移除
+2026-06-05 13:02:01 [INFO]   [+] pmlb_549bb283f494e86e                    原始=0.5309 重评=0.5458 差异=0.014874 (11.3s)
+2026-06-05 13:02:01 [WARNING]   hist_gb 不支持 max_features='log2'，已按 n_features=7 换算为 0.4011
+2026-06-05 13:02:01 [INFO]   [+] pmlb_6225d97d7e0e7dd9                    原始=0.9499 重评=0.9548 差异=0.004834 (11.4s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_38d70e66d112adbd                    原始=0.7424 重评=0.7901 差异=0.0477 (11.4s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_2f6eefcb36ab4b25                    原始=0.1939 重评=0.7778 差异=0.583839 (11.4s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_0ae156c039db758a                    原始=0.2251 重评=0.6625 差异=0.437359 (11.5s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_28a29d0268b40ce5                    原始=0.1788 重评=0.8131 差异=0.634343 (11.5s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_5d71b16df51f8c99                    原始=0.5225 重评=0.5521 差异=0.029583 (11.5s)
+2026-06-05 13:02:01 [WARNING]   downsampled rows: 10992 → 10000 (91.0%)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_66fe0f4ee3cf744d                    原始=0.9494 重评=0.9425 差异=-0.006897 (11.5s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_488d2d0bfde82c21                    原始=0.3853 重评=0.9803 差异=0.59502 (11.5s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_7f9d905aa54678af                    原始=0.1247 重评=0.6932 差异=0.568542 (11.5s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_64c0409307c337fe                    原始=0.9711 重评=0.9740 差异=0.002848 (11.6s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_6d756299d00f49cf                    原始=0.5876 重评=0.7333 差异=0.145704 (11.6s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_6bbf9a449d84163b                    原始=0.5667 重评=0.4444 差异=-0.122222 (11.7s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_7f3e21dd592ea635                    原始=0.9333 重评=0.9000 差异=-0.033333 (11.7s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_66175306498118d2                    原始=0.0041 重评=0.5497 差异=0.545573 (11.7s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_508bfb93661a6cfd                    原始=0.8518 重评=0.8462 差异=-0.005561 (11.7s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_d1215589513783ad                    原始=0.1016 重评=0.7469 差异=0.645312 (11.7s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_7efd3dd48b60e34d                    原始=0.8977 重评=0.8915 差异=-0.006227 (11.7s)
+2026-06-05 13:02:01 [WARNING]   downsampled rows: 48842 → 10000 (20.5%)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_7d144c1c8e4f158d                    原始=0.5681 重评=0.5802 差异=0.012083 (11.7s)
+2026-06-05 13:02:01 [WARNING]   clamping subsample from 0 to 0.1
+2026-06-05 13:02:01 [INFO]   [+] pmlb_7df1df4a0c30c825                    原始=0.9700 重评=0.9767 差异=0.006667 (11.7s)
+2026-06-05 13:02:01 [WARNING]   hist_gb 不支持 max_features='sqrt'，已按 n_features=14 换算为 0.2673
+2026-06-05 13:02:01 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:02:01 [INFO]   [+] pmlb_86d93ac8e656164f                    原始=0.7526 重评=0.7500 差异=-0.002577 (11.8s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_4f15c36da5fe0873                    原始=0.9488 重评=0.9690 差异=0.020155 (11.8s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_8babc5e41c694314                    原始=0.8831 重评=0.8733 差异=-0.009826 (11.8s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_86ab3ece0078b816                    原始=0.3509 重评=0.6389 差异=0.288012 (11.8s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_90c55731eec30964                    原始=0.5000 重评=0.5238 差异=0.02381 (11.8s)
+2026-06-05 13:02:01 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:02:01 [INFO]   [+] pmlb_ee1e7b853ad274d2                    原始=0.3105 重评=0.9450 差异=0.6345 (11.8s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_645c34bd8e56d93c                    原始=0.7828 重评=0.8101 差异=0.02723 (11.8s)
+2026-06-05 13:02:01 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:02:01 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:02:01 [INFO]   hist_gb 不支持 max_features=None，已移除
+2026-06-05 13:02:01 [INFO]   [+] pmlb_fc9af8bbcb452089                    原始=0.0995 重评=0.6393 差异=0.539817 (11.8s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_8011d9045d887e6e                    原始=0.6429 重评=0.6296 差异=-0.013227 (11.9s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_a6081cb9ae7722da                    原始=0.3855 重评=0.7255 差异=0.339948 (11.9s)
+2026-06-05 13:02:01 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:02:01 [WARNING]   hist_gb 不支持 max_features='log2'，已按 n_features=36 换算为 0.1436
+2026-06-05 13:02:01 [WARNING]   hist_gb 不支持 max_features='sqrt'，已按 n_features=2 换算为 0.7071
+2026-06-05 13:02:01 [INFO]   [+] pmlb_a1961838b4137058                    原始=0.6190 重评=0.6667 差异=0.047619 (11.9s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_9b26e11a8a1a1472                    原始=0.8585 重评=0.8788 差异=0.020297 (11.9s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_9bb55f82a7330707                    原始=0.5506 重评=0.5277 差异=-0.022893 (11.9s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_add0b5adac52f6bf                    原始=0.6323 重评=0.8172 差异=0.184947 (11.9s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_71f76ff2d65016cd                    原始=0.2407 重评=0.9603 差异=0.719551 (12.0s)
+2026-06-05 13:02:01 [INFO]   [+] pmlb_b08abad6e57df3f0                    原始=0.4863 重评=0.4833 差异=-0.002917 (12.0s)
+2026-06-05 13:02:02 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:02:02 [INFO]   [+] pmlb_b018d420508b7c74                    原始=0.5962 重评=0.6115 差异=0.015208 (12.0s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_67d4695dbd03bcbb                    原始=0.9657 重评=0.9571 差异=-0.008522 (12.0s)
+2026-06-05 13:02:02 [WARNING]   PCA降维: 1000 → 300 (保留方差 60.2%)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_ae41412ff6b9f484                    原始=0.8240 重评=0.8400 差异=0.016 (12.0s)
+2026-06-05 13:02:02 [WARNING]   clamping learning_rate from 50 to 1.0
+2026-06-05 13:02:02 [INFO]   [+] pmlb_bcf758b0007082fb                    原始=0.4869 重评=0.6146 差异=0.127708 (12.1s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_c4dc21b2f4b0c4db                    原始=0.5844 重评=0.6093 差异=0.024903 (12.1s)
+2026-06-05 13:02:02 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:02:02 [INFO]   [+] pmlb_a1914facd5637f90                    原始=0.7091 重评=0.8887 差异=0.179579 (12.1s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_9bb8c550f913f3ec                    原始=0.5451 重评=0.5412 差异=-0.003903 (12.1s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_cd93f9c14cbba44f                    原始=0.6804 重评=0.7333 差异=0.052921 (12.1s)
+2026-06-05 13:02:02 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:02:02 [INFO]   [+] pmlb_9b942685cac744ff                    原始=0.5801 重评=0.9922 差异=0.412088 (12.1s)
+2026-06-05 13:02:02 [WARNING]   clamping subsample from 0 to 0.1
+2026-06-05 13:02:02 [INFO]   [+] pmlb_5b67b309cc4104d6                    原始=0.8739 重评=0.9048 差异=0.030836 (12.1s)
+2026-06-05 13:02:02 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:02:02 [INFO]   [+] pmlb_83d5c35a7d7aa02e                    原始=1.0000 重评=0.9900 差异=-0.01 (12.2s)
+2026-06-05 13:02:02 [INFO]   hist_gb 不支持 max_features=None，已移除
+2026-06-05 13:02:02 [INFO]   [+] pmlb_9dc45d918eedf594                    原始=0.5415 重评=0.9095 差异=0.367977 (12.2s)
+2026-06-05 13:02:02 [WARNING]   clamping learning_rate from 50 to 1.0
+2026-06-05 13:02:02 [WARNING]   [x] pmlb_dbdce32b4fcebf03                    失败: all 3 seeds failed: seed_42: The least populated class in y  (12.2s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_d5372a9cffa76823                    原始=0.4049 重评=0.7442 差异=0.339308 (12.2s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_d4b1ed6b15f05837                    原始=0.7028 重评=0.6092 差异=-0.093602 (12.2s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_d90a8f499521f554                    原始=0.7883 重评=0.9476 差异=0.15935 (12.3s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_dd1e490555fad939                    原始=0.9333 重评=0.9000 差异=-0.033333 (12.3s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_de69db192b5d44fe                    原始=0.6324 重评=0.6667 差异=0.034227 (12.3s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_c1946b5c7cd02e85                    原始=0.6399 重评=0.9421 差异=0.302252 (12.3s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_cccfeafe4fe4f106                    原始=0.6195 重评=0.9822 差异=0.362748 (12.3s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_e4941fe18c194b5f                    原始=0.3438 重评=0.1905 差异=-0.153274 (12.3s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_c5e033caa319d927                    原始=0.7130 重评=0.8382 差异=0.125121 (12.3s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_e2616f4b6fd17fbc                    原始=0.8370 重评=0.8739 差异=0.036917 (12.4s)
+2026-06-05 13:02:02 [WARNING]   hist_gb 不支持 max_features='log2'，已按 n_features=29 换算为 0.1675
+2026-06-05 13:02:02 [WARNING]   hist_gb 不支持 max_features='log2'，已按 n_features=30 换算为 0.1636
+2026-06-05 13:02:02 [INFO]   [+] pmlb_e91fc29830ea42da                    原始=0.8897 重评=0.8736 差异=-0.016092 (12.4s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_e25cbbb219a950b7                    原始=0.4450 重评=0.3625 差异=-0.0825 (12.4s)
+2026-06-05 13:02:02 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:02:02 [INFO]   [+] pmlb_d594a12af7e597db                    原始=0.6224 重评=0.6609 差异=0.038541 (12.4s)
+2026-06-05 13:02:02 [INFO]   hist_gb 不支持 max_features=None，已移除
+2026-06-05 13:02:02 [INFO]   [+] pmlb_e5654b6a1053dcb7                    原始=0.8167 重评=0.8519 差异=0.035185 (12.4s)
+2026-06-05 13:02:02 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:02:02 [INFO]   [+] pmlb_5cb2477e9d272b5e                    原始=0.5857 重评=1.0000 差异=0.414309 (12.4s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_f4cec190bb60e515                    原始=0.5132 重评=0.9591 差异=0.445883 (12.5s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_f77dffb747f64434                    原始=0.4902 重评=0.9855 差异=0.495387 (12.5s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_ddfd478c9e74e872                    原始=0.5039 重评=0.8485 差异=0.344579 (12.5s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_f874d3760011e409                    原始=0.6970 重评=0.7407 差异=0.043771 (12.5s)
+2026-06-05 13:02:02 [INFO]   [TASK_OVERRIDE] askl_2a4066019d63347f 元特征=False → 由 metric=f1 推断为 classification
+2026-06-05 13:02:02 [INFO]   [+] tabr_80f90258d8bccd45                    原始=0.9858 重评=0.9717 差异=-0.014027 (12.5s)
+2026-06-05 13:02:02 [INFO]   [TASK_OVERRIDE] askl_90a7e5166a7df912 元特征=False → 由 metric=f1 推断为 classification
+2026-06-05 13:02:02 [INFO]   [+] pmlb_fc59f6e2b042ab80                    原始=0.9600 重评=0.8444 差异=-0.115556 (12.6s)
+2026-06-05 13:02:02 [INFO]   [+] askl_12aa16a40ee8d33c                    原始=0.1957 重评=0.7019 差异=0.5062 (12.6s)
+2026-06-05 13:02:02 [WARNING]   downsampled rows: 20000 → 10000 (50.0%)
+2026-06-05 13:02:02 [WARNING]   分层采样不可用（某类<2样本），回退随机采样
+2026-06-05 13:02:02 [WARNING]   downsampled rows: 40768 → 10000 (24.5%)
+2026-06-05 13:02:02 [WARNING]   downsampled rows: 20000 → 10000 (50.0%)
+2026-06-05 13:02:02 [INFO]   [TASK_OVERRIDE] askl_9ac5e4a139cab75e 元特征=False → 由 metric=f1 推断为 classification
+2026-06-05 13:02:02 [WARNING]   [x] askl_2a4066019d63347f                    失败: all 3 seeds failed: seed_42: The least populated class in y  (12.7s)
+2026-06-05 13:02:02 [WARNING]   [x] askl_9ac5e4a139cab75e                    失败: all 3 seeds failed: seed_42: The least populated class in y  (12.7s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_f8f762b9116075d4                    原始=0.5413 重评=0.5410 差异=-0.00027 (12.7s)
+2026-06-05 13:02:02 [WARNING]   [x] askl_fb6283b685c324d8                    失败: all 3 seeds failed: seed_42: The least populated class in y  (12.7s)
+2026-06-05 13:02:02 [WARNING]   PCA降维: 1000 → 300 (保留方差 60.2%)
+2026-06-05 13:02:02 [INFO]   [+] askl_ac23834fa1212d4d                    原始=0.3742 重评=0.1096 差异=-0.26466 (12.8s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_dec7ac6e641c222b                    原始=0.9371 重评=0.9187 差异=-0.018335 (12.8s)
+2026-06-05 13:02:02 [WARNING]   clamping learning_rate from 1.205432821577661 to 1.0
+2026-06-05 13:02:02 [INFO]   [TASK_OVERRIDE] e1m_dee81107d8a875d8 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:02 [INFO]   [+] pmlb_60a7f5d723d30dae                    原始=0.4781 重评=0.5240 差异=0.045833 (12.8s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_e6b1b8244747349e                    原始=0.8975 重评=0.8887 差异=-0.008868 (12.8s)
+2026-06-05 13:02:02 [INFO]   [+] e1m_be2e7465963a25af                     原始=0.5312 重评=0.4875 差异=-0.043723 (12.9s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_f6087763894d3ff0                    原始=0.3977 重评=0.4050 差异=0.007236 (12.9s)
+2026-06-05 13:02:02 [INFO]   [+] e1m_5330f7ef6042ef63                     原始=0.3943 重评=0.4762 差异=0.081904 (12.9s)
+2026-06-05 13:02:02 [WARNING]   [x] pmlb_0036e5801923bbee                    失败: all 3 seeds failed: seed_42: Solver lbfgs supports only dual (12.9s)
+2026-06-05 13:02:02 [INFO]   [+] pmlb_fef928170273e0a3                    原始=0.4352 重评=0.9971 差异=0.561925 (13.0s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_762dc20e21ccb004                    原始=0.8691 重评=0.7930 差异=-0.07615 (13.0s)
+2026-06-05 13:02:03 [WARNING]   downsampled rows: 245057 → 10000 (4.1%)
+2026-06-05 13:02:03 [WARNING]   downsampled rows: 67557 → 10000 (14.8%)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_087a99dcd0877e66                    原始=0.5930 重评=0.6128 差异=0.019827 (13.1s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_5b7ac07d18526964                    原始=0.8825 重评=0.8773 差异=-0.005159 (13.2s)
+2026-06-05 13:02:03 [WARNING]   [x] pmlb_15b8f59cb99ac9ff                    失败: all 3 seeds failed: seed_42: Solver lbfgs supports only dual (13.2s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_011ed5ce82d1e5ee                    原始=0.6602 重评=0.6732 差异=0.013004 (13.2s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_b4f4d650c10aecea                    原始=1.0000 重评=1.0000 差异=0.0 (13.2s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_c7579d26408baa67                    原始=0.8727 重评=0.8988 差异=0.026159 (13.2s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_1dbd82856bd218fe                    原始=0.6770 重评=0.7858 差异=0.108882 (13.3s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_1eb33873a6577000                    原始=0.5044 重评=0.4286 差异=-0.075877 (13.3s)
+2026-06-05 13:02:03 [INFO]   [+] e1m_2a816a340926e873                     原始=0.4733 重评=0.4370 差异=-0.036273 (13.3s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_1f304512e0df29a2                    原始=0.6147 重评=0.5294 差异=-0.085294 (13.3s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_da674314bb4d4fa9                    原始=0.7854 重评=0.7752 差异=-0.010172 (13.3s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_06abe6358dd5ae9e                    原始=0.8779 重评=0.8837 差异=0.005745 (13.3s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_23fba0d2fc2bafaa                    原始=0.6500 重评=0.6250 差异=-0.025 (13.3s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_1d731d9beb52ebeb                    原始=0.8800 重评=0.9222 差异=0.042222 (13.4s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_74e8036d89192b80                    原始=0.1625 重评=0.3067 差异=0.144167 (13.4s)
+2026-06-05 13:02:03 [INFO]   [+] askl_fb6e4cbad04003e7                    原始=0.2613 重评=0.4951 差异=0.23376 (13.4s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_2e9c48df2e72088e                    原始=0.9697 重评=0.9748 差异=0.005146 (13.4s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_1fa9186983fa0608                    原始=0.6835 重评=0.7217 差异=0.038167 (13.5s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_3fc5b10dc8e16c7b                    原始=0.7517 重评=0.8192 差异=0.067508 (13.5s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_1895ac6eb7133494                    原始=0.7600 重评=0.7617 差异=0.001667 (13.5s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_3addaa8801a2bb4d                    原始=0.6136 重评=0.6296 差异=0.015994 (13.6s)
+2026-06-05 13:02:03 [WARNING]   downsampled rows: 12960 → 10000 (77.2%)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_2b0268c1c121d48b                    原始=0.9389 重评=0.9370 差异=-0.001939 (13.6s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_115d5231357dd775                    原始=0.8938 重评=0.8903 差异=-0.003467 (13.7s)
+2026-06-05 13:02:03 [WARNING]   downsampled rows: 48842 → 10000 (20.5%)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_4b182849741dd0ac                    原始=0.6626 重评=0.6625 差异=-0.000102 (13.7s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_1cf0b81a9ba929d1                    原始=0.4200 重评=0.3958 差异=-0.024167 (13.7s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_35373506ca9af143                    原始=0.7158 重评=0.7436 差异=0.027771 (13.8s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_2dc4060934262999                    原始=0.9140 重评=0.9150 差异=0.001 (14.0s)
+2026-06-05 13:02:03 [INFO]   [+] pmlb_f6dfc458d9393e71                    原始=0.7082 重评=0.6897 差异=-0.01852 (14.0s)
+2026-06-05 13:02:04 [INFO]   [+] pmlb_b8e78ff7a61ed4d9                    原始=0.5957 重评=0.9441 差异=0.348425 (14.0s)
+2026-06-05 13:02:04 [INFO]   [+] pmlb_55ec10c7e1d9192a                    原始=0.6510 重评=0.8030 差异=0.151988 (14.3s)
+2026-06-05 13:02:04 [WARNING]   PCA降维: 617 → 300 (保留方差 97.5%)
+2026-06-05 13:02:04 [INFO]   [+] pmlb_6199063663dbbcef                    原始=0.6304 重评=0.6351 差异=0.0047 (14.4s)
+2026-06-05 13:02:04 [INFO]   [+] pmlb_248321a64fcb650f                    原始=0.9716 重评=0.9715 差异=-0.000121 (14.5s)
+2026-06-05 13:02:04 [INFO]   [+] pmlb_80c5680a4387226c                    原始=0.6711 重评=0.6815 差异=0.010351 (14.5s)
+2026-06-05 13:02:04 [INFO]   [+] pmlb_420cf6d91099a560                    原始=0.8611 重评=0.8622 差异=0.001124 (14.6s)
+2026-06-05 13:02:04 [WARNING]   downsampled rows: 595212 → 10000 (1.7%)
+2026-06-05 13:02:04 [WARNING]   PCA降维: 1000 → 300 (保留方差 60.2%)
+2026-06-05 13:02:04 [INFO]   [+] pmlb_95766e6cf2ed4258                    原始=0.6711 重评=0.6840 差异=0.01282 (14.6s)
+2026-06-05 13:02:04 [INFO]   [+] pmlb_28e6235c7ba790f7                    原始=0.9575 重评=0.9592 差异=0.001667 (14.7s)
+2026-06-05 13:02:04 [INFO]   [+] pmlb_66836225a0836cb1                    原始=0.7424 重评=0.7160 差异=-0.026374 (14.7s)
+2026-06-05 13:02:04 [INFO]   [+] pmlb_a359d696721b19dd                    原始=0.5083 重评=0.4667 差异=-0.041607 (14.7s)
+2026-06-05 13:02:04 [INFO]   [+] askl_344747fb8485ce36                    原始=0.0363 重评=0.9572 差异=0.920893 (14.8s)
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/naive_bayes.py:1209: RuntimeWarning: divide by zero encountered in log
+  self.feature_log_prob_ = np.log(smoothed_fc) - np.log(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/utils/extmath.py:203: RuntimeWarning: invalid value encountered in matmul
+  ret = a @ b
+2026-06-05 13:02:04 [INFO]   [+] pmlb_9a1a5fca0711e911                    原始=0.7120 重评=0.6937 差异=-0.018263 (14.8s)
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/utils/extmath.py:203: RuntimeWarning: invalid value encountered in matmul
+  ret = a @ b
+2026-06-05 13:02:04 [INFO]   [+] pmlb_9938a70bba6f93c5                    原始=0.5743 重评=0.5792 差异=0.004978 (14.8s)
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/naive_bayes.py:1209: RuntimeWarning: divide by zero encountered in log
+  self.feature_log_prob_ = np.log(smoothed_fc) - np.log(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/utils/extmath.py:203: RuntimeWarning: invalid value encountered in matmul
+  ret = a @ b
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/utils/extmath.py:203: RuntimeWarning: invalid value encountered in matmul
+  ret = a @ b
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/naive_bayes.py:1209: RuntimeWarning: divide by zero encountered in log
+  self.feature_log_prob_ = np.log(smoothed_fc) - np.log(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/utils/extmath.py:203: RuntimeWarning: invalid value encountered in matmul
+  ret = a @ b
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/utils/extmath.py:203: RuntimeWarning: invalid value encountered in matmul
+  ret = a @ b
+2026-06-05 13:02:04 [INFO]   [+] pmlb_ab85cd18c63686b8                    原始=0.7453 重评=0.2963 差异=-0.449022 (14.9s)
+2026-06-05 13:02:04 [INFO]   [+] pmlb_ac459fd939574d31                    原始=0.5781 重评=0.4744 差异=-0.103766 (14.9s)
+2026-06-05 13:02:04 [INFO]   [+] pmlb_aeb197af2ad0824c                    原始=0.9185 重评=0.9167 差异=-0.001788 (14.9s)
+2026-06-05 13:02:04 [INFO]   [+] why_042172b23f6f81b4                     原始=0.9407 重评=-0.9718 差异=-1.912457 (14.9s)
+2026-06-05 13:02:04 [INFO]   [+] pmlb_87a4852195759adb                    原始=0.7424 重评=0.7901 差异=0.0477 (14.9s)
+2026-06-05 13:02:04 [INFO]   [+] pmlb_579ed95f12b3586d                    原始=0.7864 重评=0.9671 差异=0.180717 (15.0s)
+2026-06-05 13:02:05 [INFO]   [+] pmlb_6be08dc385fe9ebc                    原始=0.9578 重评=0.9876 差异=0.029842 (15.0s)
+2026-06-05 13:02:05 [INFO]   [+] pmlb_8f590ebf3014f10e                    原始=0.4881 重评=0.5240 差异=0.035833 (15.0s)
+2026-06-05 13:02:05 [WARNING]   [x] pmlb_e7a9e269a8a65c31                    失败: all 3 seeds failed: seed_42: Solver lbfgs supports only dual (15.0s)
+2026-06-05 13:02:05 [WARNING]   PCA降维: 1000 → 300 (保留方差 60.2%)
+2026-06-05 13:02:05 [INFO]   [+] pmlb_ac220822f9aa99b0                    原始=0.7708 重评=0.7832 差异=0.012404 (15.0s)
+2026-06-05 13:02:05 [INFO]   [+] pmlb_fdfcccfde33e0b37                    原始=0.1085 重评=0.2675 差异=0.159 (15.1s)
+2026-06-05 13:02:05 [INFO]   [+] why_e4fb9a2688bb02bb                     原始=0.7183 重评=0.6754 差异=-0.042903 (15.2s)
+2026-06-05 13:02:05 [INFO]   [+] pmlb_eb56bf2392d54f3b                    原始=0.9473 重评=0.9762 差异=0.028914 (15.3s)
+2026-06-05 13:02:05 [INFO]   [+] pmlb_b190f009109380b8                    原始=0.8296 重评=0.8457 差异=0.016049 (15.3s)
+2026-06-05 13:02:05 [INFO]   [+] pmlb_f10c3ee38c73d4cf                    原始=0.5073 重评=0.5271 差异=0.019815 (15.3s)
+2026-06-05 13:02:05 [INFO]   [+] pmlb_ccf44c2c1f25aecc                    原始=0.9645 重评=0.9775 差异=0.012996 (15.4s)
+2026-06-05 13:02:05 [INFO]   [+] pmlb_cd3dc781455aa0ce                    原始=0.4438 重评=0.5043 差异=0.060453 (15.4s)
+2026-06-05 13:02:05 [INFO]   [+] pmlb_8d3e981472315eca                    原始=0.9687 重评=0.9687 差异=-6.4e-05 (15.6s)
+2026-06-05 13:02:05 [INFO]   [+] pmlb_f8f9ea043d2a5471                    原始=0.8500 重评=0.8483 差异=-0.001667 (15.6s)
+2026-06-05 13:02:05 [INFO]   [+] pmlb_a9d8315ace0db8d9                    原始=0.6713 重评=0.6782 差异=0.006832 (15.6s)
+2026-06-05 13:02:05 [INFO]   [+] pmlb_ff3120804a735fcb                    原始=0.9255 重评=0.6917 差异=-0.233798 (15.6s)
+2026-06-05 13:02:05 [WARNING]   downsampled rows: 10936 → 10000 (91.4%)
+2026-06-05 13:02:05 [INFO]   [+] pmlb_34210b0f4f44d6b2                    原始=0.2265 重评=0.7758 差异=0.549333 (15.6s)
+2026-06-05 13:02:05 [INFO]   [+] pmlb_e7af9d21b9d61d74                    原始=0.9157 重评=0.9178 差异=0.002172 (15.7s)
+2026-06-05 13:02:05 [INFO]   [TASK_OVERRIDE] why_04d82747a308f5bb 元特征=True → 由 metric=r2 推断为 regression
+2026-06-05 13:02:05 [INFO]   [+] tabr_aec35faeef50101e                    原始=0.5425 重评=0.6935 差异=0.150992 (15.8s)
+2026-06-05 13:02:05 [WARNING]   downsampled rows: 22784 → 10000 (43.9%)
+2026-06-05 13:02:05 [INFO]   [+] pmlb_e7ec30c5af27ebc6                    原始=0.5517 重评=0.5519 差异=0.000189 (15.8s)
+2026-06-05 13:02:05 [WARNING]   [x] why_04d82747a308f5bb                     失败: all 3 seeds failed: seed_42: The 'early_stopping' parameter  (15.9s)
+2026-06-05 13:02:05 [WARNING]   downsampled rows: 10936 → 10000 (91.4%)
+2026-06-05 13:02:05 [INFO]   [+] tabr_5d6d11c00782fd2d                    原始=-0.3952 重评=-0.5744 差异=-0.179178 (15.9s)
+2026-06-05 13:02:06 [INFO]   [+] pmlb_4f4c13492b76ba3e                    原始=0.5000 重评=0.5000 差异=0.0 (16.1s)
+2026-06-05 13:02:06 [INFO]   [+] pmlb_ffc44e49c237e15c                    原始=0.6673 重评=0.6458 差异=-0.021433 (16.1s)
+2026-06-05 13:02:06 [WARNING]   downsampled rows: 263256 → 10000 (3.8%)
+2026-06-05 13:02:06 [WARNING]   downsampled rows: 30000 → 10000 (33.3%)
+2026-06-05 13:02:06 [INFO]   [+] pmlb_2d20240df5c6babf                    原始=0.4976 重评=0.6154 差异=0.117802 (16.3s)
+2026-06-05 13:02:06 [WARNING]   downsampled rows: 10936 → 10000 (91.4%)
+2026-06-05 13:02:06 [INFO]   [+] pmlb_433434498a9c5278                    原始=0.3133 重评=0.9997 差异=0.686339 (16.4s)
+2026-06-05 13:02:06 [WARNING]   downsampled rows: 45312 → 10000 (22.1%)
+2026-06-05 13:02:06 [WARNING]   PCA降维: 1000 → 300 (保留方差 60.2%)
+2026-06-05 13:02:06 [INFO]   [+] pmlb_a641b89dab43eaae                    原始=0.3856 重评=0.7453 差异=0.359687 (16.7s)
+2026-06-05 13:02:06 [INFO]   [TASK_OVERRIDE] why_5b7b8927b9a19e17 元特征=True → 由 metric=r2 推断为 regression
+2026-06-05 13:02:06 [INFO]   [+] pmlb_535c8d0ab276c3f6                    原始=0.7482 重评=0.7917 差异=0.043466 (16.7s)
+2026-06-05 13:02:07 [INFO]   [+] pmlb_1b81288205477015                    原始=0.4608 重评=0.4587 差异=-0.002133 (17.0s)
+2026-06-05 13:02:07 [INFO]   [+] pmlb_bad048bfe1ec6645                    原始=0.9962 重评=0.9961 差异=-0.000121 (17.3s)
+2026-06-05 13:02:07 [INFO]   [+] pmlb_542856b4ce9662ab                    原始=0.8611 重评=0.8611 差异=-0.0 (17.4s)
+2026-06-05 13:02:07 [WARNING]   downsampled rows: 10936 → 10000 (91.4%)
+2026-06-05 13:02:07 [INFO]   [+] pmlb_9fe959503940a12f                    原始=0.1197 重评=0.6198 差异=0.500104 (17.5s)
+2026-06-05 13:02:07 [WARNING]   downsampled rows: 20634 → 10000 (48.5%)
+2026-06-05 13:02:07 [INFO]   [+] pmlb_5ddf62964a6d5b81                    原始=0.4994 重评=0.4875 差异=-0.011875 (17.7s)
+2026-06-05 13:02:07 [INFO]   [TASK_OVERRIDE] why_d74821b992c99c4e 元特征=True → 由 metric=r2 推断为 regression
+2026-06-05 13:02:07 [INFO]   [+] tabr_8ec267839cafd719                    原始=0.6687 重评=0.6866 差异=0.017904 (17.8s)
+2026-06-05 13:02:07 [WARNING]   downsampled rows: 15000 → 10000 (66.7%)
+2026-06-05 13:02:07 [INFO]   [+] why_15c13495bf12fead                     原始=0.9791 重评=-1.4060 差异=-2.385181 (17.9s)
+2026-06-05 13:02:08 [INFO]   [+] pmlb_5785ebe7e647e8a8                    原始=0.8963 重评=0.9002 差异=0.003947 (18.1s)
+2026-06-05 13:02:08 [WARNING]   downsampled rows: 581012 → 10000 (1.7%)
+2026-06-05 13:02:08 [WARNING]   downsampled rows: 595212 → 10000 (1.7%)
+2026-06-05 13:02:08 [WARNING]   downsampled rows: 130064 → 10000 (7.7%)
+2026-06-05 13:02:08 [WARNING]   downsampled rows: 581012 → 10000 (1.7%)
+2026-06-05 13:02:08 [INFO]   [+] pmlb_bff93c484f792b24                    原始=0.8551 重评=0.8527 差异=-0.002415 (18.6s)
+2026-06-05 13:02:08 [INFO]   [TASK_OVERRIDE] askl_b6a2337e8d9c3ea0 元特征=False → 由 metric=f1 推断为 classification
+2026-06-05 13:02:08 [INFO]   [+] pmlb_6d0a27dd5b723e38                    原始=0.7516 重评=0.7545 差异=0.002862 (18.8s)
+2026-06-05 13:02:08 [INFO]   [+] why_5b7b8927b9a19e17                     原始=0.9573 重评=0.8397 差异=-0.117646 (18.9s)
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+2026-06-05 13:02:09 [WARNING]   PCA降维: 6373 → 300 (保留方差 86.0%)
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+2026-06-05 13:02:09 [INFO]   [TASK_OVERRIDE] askl_eabc04adfdb9ef8d 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:09 [INFO]   [+] askl_d4e07a5416e7e8bb                    原始=0.4664 重评=0.5469 差异=0.080565 (19.1s)
+2026-06-05 13:02:09 [INFO]   [TASK_OVERRIDE] askl_fdcc5e256f949e36 元特征=False → 由 metric=f1 推断为 classification
+2026-06-05 13:02:09 [WARNING]   [x] askl_eabc04adfdb9ef8d                    失败: all 3 seeds failed: seed_42: The least populated class in y  (19.2s)
+2026-06-05 13:02:09 [INFO]   [TASK_OVERRIDE] e1m_01972bf7e0dd4e98 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:09 [WARNING]   [x] askl_fdcc5e256f949e36                    失败: all 3 seeds failed: seed_42: The least populated class in y  (19.2s)
+2026-06-05 13:02:09 [INFO]   [TASK_OVERRIDE] e1m_0d39c41ded914ae8 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:09 [INFO]   [+] pmlb_ff7fec6c4694dfd6                    原始=0.5000 重评=0.4667 差异=-0.033333 (19.4s)
+/home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/test_原因分析与改进/1.实现评估环境准确性评估/2.evaluate_configs.py:333: DtypeWarning: Columns (0,28,30,32,50) have mixed types. Specify dtype option on import or set low_memory=False.
+  df = pd.read_csv(csv_path)
+2026-06-05 13:02:09 [INFO]   [+] pmlb_42b396e2545e0221                    原始=0.8461 重评=0.8337 差异=-0.012408 (19.6s)
+2026-06-05 13:02:09 [INFO]   [TASK_OVERRIDE] e1m_115b237401e4c6d7 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:09 [INFO]   [+] e1m_df64f467fff16be7                     原始=0.1477 重评=0.5996 差异=0.451969 (19.7s)
+2026-06-05 13:02:09 [INFO]   [+] pmlb_3ac9a69f85892527                    原始=0.5700 重评=0.5740 差异=0.003958 (19.7s)
+2026-06-05 13:02:09 [INFO]   [TASK_OVERRIDE] e1m_28872a8430fc5ba7 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:09 [INFO]   [+] tabr_9fe479f63e959d98                    原始=-0.9187 重评=-0.9580 差异=-0.039215 (19.9s)
+2026-06-05 13:02:09 [INFO]   [TASK_OVERRIDE] e1m_347d37f8efb669e8 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:09 [INFO]   [+] askl_48899ee62d18c22e                    原始=0.6766 重评=0.3197 差异=-0.35688 (19.9s)
+2026-06-05 13:02:09 [INFO]   [TASK_OVERRIDE] e1m_34d1e4e50d44ada6 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:09 [INFO]   [+] e1m_2768adc1e0159886                     原始=0.2128 重评=0.2089 差异=-0.003877 (19.9s)
+2026-06-05 13:02:09 [WARNING]   downsampled rows: 581012 → 10000 (1.7%)
+2026-06-05 13:02:10 [WARNING]   downsampled rows: 581012 → 10000 (1.7%)
+2026-06-05 13:02:10 [WARNING]   downsampled rows: 363243 → 10000 (2.8%)
+2026-06-05 13:02:10 [INFO]   [TASK_OVERRIDE] e1m_4e382868fd791648 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:10 [INFO]   [+] e1m_115b237401e4c6d7                     原始=0.0480 重评=0.1717 差异=0.123667 (20.0s)
+2026-06-05 13:02:10 [INFO]   [TASK_OVERRIDE] e1m_5805dacd0ee573b5 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:10 [INFO]   [+] why_a5fbd2a3552f92dc                     原始=0.6414 重评=0.6476 差异=0.006179 (20.1s)
+2026-06-05 13:02:10 [INFO]   [+] e1m_0d39c41ded914ae8                     原始=0.1400 重评=0.1100 差异=-0.03 (20.1s)
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 2 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 3 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 11 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 14 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 17 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 18 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 26 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 29 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+2026-06-05 13:02:10 [WARNING]   downsampled rows: 149332 → 10000 (6.7%)
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 2 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 3 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 11 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 14 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 17 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 18 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 26 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 29 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 2 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 3 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 11 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 14 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 17 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 18 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 26 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/sklearn/discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 29 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+2026-06-05 13:02:10 [INFO]   [TASK_OVERRIDE] e1m_66d9c7f05598116b 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:10 [INFO]   [+] e1m_5805dacd0ee573b5                     原始=0.1560 重评=0.1933 差异=0.037333 (20.2s)
+2026-06-05 13:02:10 [INFO]   [TASK_OVERRIDE] e1m_79143d0e498c5813 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:10 [INFO]   [+] e1m_10eb313c4da94925                     原始=0.2100 重评=0.3271 差异=0.117083 (20.3s)
+2026-06-05 13:02:10 [WARNING]   downsampled rows: 164860 → 10000 (6.1%)
+2026-06-05 13:02:10 [WARNING]   clamping learning_rate from 1.205432821577661 to 1.0
+2026-06-05 13:02:10 [WARNING]   downsampled rows: 51839 → 10000 (19.3%)
+2026-06-05 13:02:10 [INFO]   [TASK_OVERRIDE] e1m_797aa2fe726a7ede 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:10 [INFO]   [+] why_622f73b8fff8e7b3                     原始=0.0400 重评=-0.0034 差异=-0.043401 (20.4s)
+2026-06-05 13:02:10 [WARNING]   downsampled rows: 20000 → 10000 (50.0%)
+2026-06-05 13:02:10 [INFO]   [+] pmlb_2ddc16a60eae6af8                    原始=0.8577 重评=0.8535 差异=-0.004215 (20.9s)
+2026-06-05 13:02:10 [INFO]   [+] e1m_4e382868fd791648                     原始=0.1854 重评=0.2590 差异=0.073641 (21.0s)
+2026-06-05 13:02:10 [WARNING]   PCA降维: 1300 → 300 (保留方差 97.0%)
+2026-06-05 13:02:11 [WARNING]   downsampled rows: 28056 → 10000 (35.6%)
+2026-06-05 13:02:11 [INFO]   [+] e1m_7d3eb026911df047                     原始=0.1862 重评=0.2044 差异=0.018275 (21.0s)
+2026-06-05 13:02:11 [INFO]   [TASK_OVERRIDE] e1m_906871fe1ba8db84 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:11 [INFO]   [+] e1m_8a36f28d82ed2761                     原始=0.2754 重评=0.2795 差异=0.004051 (21.1s)
+2026-06-05 13:02:11 [INFO]   [TASK_OVERRIDE] e1m_9115519480346249 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:11 [INFO]   [+] e1m_66d9c7f05598116b                     原始=0.5664 重评=0.5768 差异=0.010378 (21.1s)
+2026-06-05 13:02:11 [INFO]   [+] askl_26afe1626bc5288f                    原始=0.3873 重评=0.3340 差异=-0.053287 (21.2s)
+2026-06-05 13:02:11 [WARNING]   downsampled rows: 10992 → 10000 (91.0%)
+2026-06-05 13:02:11 [WARNING]   downsampled rows: 51839 → 10000 (19.3%)
+2026-06-05 13:02:11 [WARNING]   downsampled rows: 51839 → 10000 (19.3%)
+2026-06-05 13:02:11 [WARNING]   PCA降维: 617 → 300 (保留方差 97.5%)
+2026-06-05 13:02:11 [WARNING]   PCA降维: 1300 → 300 (保留方差 97.0%)
+2026-06-05 13:02:11 [INFO]   [TASK_OVERRIDE] e1m_c0db6da59c10bd79 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:11 [INFO]   [+] e1m_906871fe1ba8db84                     原始=0.9091 重评=0.6551 差异=-0.254018 (21.9s)
+2026-06-05 13:02:12 [INFO]   [TASK_OVERRIDE] e1m_c38cf58761f4db86 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:12 [INFO]   [+] e1m_dee81107d8a875d8                     原始=0.8815 重评=0.9585 差异=0.077009 (22.0s)
+2026-06-05 13:02:12 [INFO]   [TASK_OVERRIDE] e1m_cced6df025369af2 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:12 [INFO]   [+] e1m_c0db6da59c10bd79                     原始=0.2720 重评=0.2667 差异=-0.005333 (22.0s)
+2026-06-05 13:02:12 [INFO]   [TASK_OVERRIDE] e1m_de58c6a8a5793106 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:12 [INFO]   [+] tabr_80d47587192de2fa                    原始=-0.8698 重评=-0.8853 差异=-0.015556 (22.0s)
+2026-06-05 13:02:12 [WARNING]   downsampled rows: 1000000 → 10000 (1.0%)
+2026-06-05 13:02:12 [INFO]   [TASK_OVERRIDE] e1m_e12679a34fae46ca 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:12 [INFO]   [+] e1m_c38cf58761f4db86                     原始=0.6250 重评=0.8010 差异=0.176042 (22.1s)
+2026-06-05 13:02:12 [WARNING]   downsampled rows: 1000000 → 10000 (1.0%)
+2026-06-05 13:02:12 [INFO]   [TASK_OVERRIDE] e1m_e4f5f4a1a08f596c 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:12 [INFO]   [+] e1m_797aa2fe726a7ede                     原始=0.6450 重评=0.7130 差异=0.068 (22.5s)
+2026-06-05 13:02:12 [INFO]   [TASK_OVERRIDE] e1m_e89064d9f8713e88 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:12 [INFO]   [+] e1m_347d37f8efb669e8                     原始=0.4550 重评=0.7156 差异=0.260625 (22.6s)
+2026-06-05 13:02:12 [INFO]   [TASK_OVERRIDE] e1m_f1d7ed12a823330d 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:12 [INFO]   [+] why_94eb086a6b39fe09                     原始=0.7996 重评=0.7985 差异=-0.00107 (22.8s)
+2026-06-05 13:02:13 [WARNING]   PCA降维: 1300 → 300 (保留方差 97.0%)
+2026-06-05 13:02:13 [INFO]   [TASK_OVERRIDE] e1m_fb683f08894cc135 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:13 [WARNING]   downsampled rows: 51839 → 10000 (19.3%)
+2026-06-05 13:02:13 [INFO]   [+] e1m_e4f5f4a1a08f596c                     原始=0.1678 重评=0.1565 差异=-0.01131 (23.3s)
+2026-06-05 13:02:13 [INFO]   [TASK_OVERRIDE] e1m_fc28302a344ea8b1 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:13 [INFO]   [+] pmlb_d3102e7ec127a984                    原始=0.8500 重评=0.8457 差异=-0.004333 (23.4s)
+2026-06-05 13:02:13 [WARNING]   downsampled rows: 1000000 → 10000 (1.0%)
+2026-06-05 13:02:13 [INFO]   [TASK_OVERRIDE] pmlb_03cec6a29b27bf47 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:13 [INFO]   [+] e1m_be84de42b0feee20                     原始=0.0961 重评=0.9400 差异=0.84393 (23.5s)
+2026-06-05 13:02:13 [WARNING]   分层采样不可用（某类<2样本），回退随机采样
+2026-06-05 13:02:13 [WARNING]   downsampled rows: 10886 → 10000 (91.9%)
+2026-06-05 13:02:13 [INFO]   [TASK_OVERRIDE] pmlb_0b08752a5fb1b90f 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:13 [INFO]   [+] e1m_fc28302a344ea8b1                     原始=0.3300 重评=0.6542 差异=0.324167 (23.5s)
+2026-06-05 13:02:13 [WARNING]   [x] pmlb_03cec6a29b27bf47                    失败: all 3 seeds failed: seed_42: The least populated class in y  (23.5s)
+2026-06-05 13:02:13 [WARNING]   PCA降维: 617 → 300 (保留方差 97.5%)
+2026-06-05 13:02:13 [INFO]   [TASK_OVERRIDE] pmlb_17b6f486e6f48698 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:13 [INFO]   [+] e1m_df8b902947cc79e1                     原始=0.9295 重评=0.9160 差异=-0.01345 (23.7s)
+2026-06-05 13:02:13 [WARNING]   分层采样不可用（某类<2样本），回退随机采样
+2026-06-05 13:02:13 [WARNING]   downsampled rows: 10886 → 10000 (91.9%)
+2026-06-05 13:02:13 [INFO]   [+] pmlb_143993db8e3ec606                    原始=0.2058 重评=0.3604 差异=0.154645 (23.7s)
+2026-06-05 13:02:13 [INFO]   [TASK_OVERRIDE] pmlb_29ffbaa0c1aa7fa9 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:13 [WARNING]   [x] pmlb_17b6f486e6f48698                    失败: all 3 seeds failed: seed_42: The least populated class in y  (23.7s)
+2026-06-05 13:02:13 [WARNING]   downsampled rows: 20000 → 10000 (50.0%)
+2026-06-05 13:02:14 [INFO]   [TASK_OVERRIDE] pmlb_2aa422a7e1b04660 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:14 [INFO]   [+] pmlb_21b7fc9e37ebaf39                    原始=0.2564 重评=0.9115 差异=0.655042 (24.3s)
+2026-06-05 13:02:14 [WARNING]   分层采样不可用（某类<2样本），回退随机采样
+2026-06-05 13:02:14 [WARNING]   downsampled rows: 150930 → 10000 (6.6%)
+2026-06-05 13:02:14 [INFO]   [TASK_OVERRIDE] pmlb_34b1c9ced6b91a8d 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:14 [WARNING]   [x] pmlb_0b08752a5fb1b90f                    失败: all 3 seeds failed: seed_42: The least populated class in y  (24.4s)
+2026-06-05 13:02:14 [INFO]   [TASK_OVERRIDE] pmlb_3833c714d078fd87 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:14 [WARNING]   [x] pmlb_34b1c9ced6b91a8d                    失败: all 3 seeds failed: seed_42: The least populated class in y  (24.4s)
+2026-06-05 13:02:14 [INFO]   [TASK_OVERRIDE] pmlb_3a66086808f42dd2 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:14 [WARNING]   [x] pmlb_3833c714d078fd87                    失败: all 3 seeds failed: seed_42: The least populated class in y  (24.5s)
+2026-06-05 13:02:14 [INFO]   [TASK_OVERRIDE] pmlb_49dd69f9ad7fe5ff 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:14 [WARNING]   [x] pmlb_3a66086808f42dd2                    失败: all 3 seeds failed: seed_42: The least populated class in y  (24.5s)
+2026-06-05 13:02:14 [INFO]   [TASK_OVERRIDE] pmlb_4b2d41ff14cc7ac7 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:14 [INFO]   [+] e1m_de58c6a8a5793106                     原始=0.1008 重评=0.1240 差异=0.023228 (24.5s)
+2026-06-05 13:02:14 [WARNING]   hist_gb 不支持 max_features='log2'，已按 n_features=11 换算为 0.3145
+2026-06-05 13:02:14 [WARNING]   clamping learning_rate from 50 to 1.0
+2026-06-05 13:02:14 [INFO]   [TASK_OVERRIDE] pmlb_517d13410d6e553b 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:14 [WARNING]   [x] pmlb_49dd69f9ad7fe5ff                    失败: all 3 seeds failed: seed_42: The least populated class in y  (24.5s)
+2026-06-05 13:02:14 [INFO]   [TASK_OVERRIDE] pmlb_549633ffb98e5d7c 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:14 [INFO]   [+] pmlb_2aa422a7e1b04660                    原始=0.4103 重评=0.0883 差异=-0.321976 (24.7s)
+2026-06-05 13:02:14 [WARNING]   分层采样不可用（某类<2样本），回退随机采样
+2026-06-05 13:02:14 [WARNING]   downsampled rows: 10886 → 10000 (91.9%)
+2026-06-05 13:02:14 [INFO]   [TASK_OVERRIDE] pmlb_5c6b460e62792fe0 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:14 [WARNING]   [x] pmlb_549633ffb98e5d7c                    失败: all 3 seeds failed: seed_42: The least populated class in y  (24.7s)
+2026-06-05 13:02:14 [WARNING]   downsampled rows: 20000 → 10000 (50.0%)
+2026-06-05 13:02:14 [INFO]   [TASK_OVERRIDE] pmlb_5f96ed6c6d56ec7f 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:14 [INFO]   [+] askl_7573b470dfaddeef                    原始=0.0387 重评=0.7404 差异=0.701727 (24.9s)
+2026-06-05 13:02:14 [WARNING]   [x] pmlb_5f96ed6c6d56ec7f                    失败: all 3 seeds failed: seed_42: The least populated class in y  (24.9s)
+2026-06-05 13:02:14 [INFO]   [TASK_OVERRIDE] pmlb_657f8e7ebc0e67e1 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:14 [INFO]   [+] pmlb_6279b5d64fee6ba2                    原始=0.2334 重评=0.3187 差异=0.085375 (24.9s)
+2026-06-05 13:02:14 [WARNING]   clamping learning_rate from 10 to 1.0
+2026-06-05 13:02:14 [INFO]   [TASK_OVERRIDE] pmlb_679bd980fbbea09b 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:14 [WARNING]   [x] pmlb_657f8e7ebc0e67e1                    失败: all 3 seeds failed: seed_42: The least populated class in y  (24.9s)
+2026-06-05 13:02:14 [WARNING]   分层采样不可用（某类<2样本），回退随机采样
+2026-06-05 13:02:14 [WARNING]   downsampled rows: 10886 → 10000 (91.9%)
+2026-06-05 13:02:15 [INFO]   [TASK_OVERRIDE] pmlb_74eb42982650df9a 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:15 [WARNING]   [x] pmlb_679bd980fbbea09b                    失败: all 3 seeds failed: seed_42: The least populated class in y  (25.0s)
+2026-06-05 13:02:15 [INFO]   [TASK_OVERRIDE] pmlb_87b2d03d83f57555 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:15 [WARNING]   [x] pmlb_74eb42982650df9a                    失败: all 3 seeds failed: seed_42: The least populated class in y  (25.0s)
+2026-06-05 13:02:15 [INFO]   [TASK_OVERRIDE] pmlb_935dbe9a8fa51323 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:15 [INFO]   [+] pmlb_ba1eb255c6d468b3                    原始=0.9977 重评=1.0000 差异=0.002273 (25.1s)
+2026-06-05 13:02:15 [INFO]   [+] pmlb_5c6b460e62792fe0                    原始=0.4431 重评=0.4382 差异=-0.004933 (25.1s)
+2026-06-05 13:02:15 [INFO]   [TASK_OVERRIDE] pmlb_ac1ff446b8968d39 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:15 [INFO]   [+] pmlb_29ffbaa0c1aa7fa9                    原始=0.8553 重评=0.8068 差异=-0.048467 (25.2s)
+2026-06-05 13:02:15 [INFO]   [TASK_OVERRIDE] pmlb_ac632199b1eb318c 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:15 [INFO]   [+] pmlb_a0a2e94138b4e4f1                    原始=0.1150 重评=0.8642 差异=0.749167 (25.2s)
+2026-06-05 13:02:15 [WARNING]   分层采样不可用（某类<2样本），回退随机采样
+2026-06-05 13:02:15 [WARNING]   downsampled rows: 10886 → 10000 (91.9%)
+2026-06-05 13:02:15 [INFO]   [TASK_OVERRIDE] pmlb_ad9c329a7a01c998 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:15 [WARNING]   [x] pmlb_ac632199b1eb318c                    失败: all 3 seeds failed: seed_42: The least populated class in y  (25.3s)
+2026-06-05 13:02:15 [INFO]   [TASK_OVERRIDE] pmlb_afd7db85e45f74ee 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:15 [WARNING]   [x] pmlb_ad9c329a7a01c998                    失败: all 3 seeds failed: seed_42: The least populated class in y  (25.3s)
+2026-06-05 13:02:15 [WARNING]   downsampled rows: 20000 → 10000 (50.0%)
+2026-06-05 13:02:15 [WARNING]   分层采样不可用（某类<2样本），回退随机采样
+2026-06-05 13:02:15 [WARNING]   downsampled rows: 150930 → 10000 (6.6%)
+2026-06-05 13:02:15 [INFO]   [TASK_OVERRIDE] pmlb_b52e82dbbb89ec31 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:15 [WARNING]   [x] pmlb_517d13410d6e553b                    失败: all 3 seeds failed: seed_42: The least populated class in y  (25.5s)
+2026-06-05 13:02:15 [WARNING]   [x] pmlb_b52e82dbbb89ec31                    失败: all 3 seeds failed: seed_42: The least populated class in y  (25.5s)
+2026-06-05 13:02:15 [INFO]   [TASK_OVERRIDE] pmlb_c80f69e61f1bdff9 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:15 [INFO]   [+] pmlb_935dbe9a8fa51323                    原始=0.1649 重评=0.0800 差异=-0.084948 (25.7s)
+2026-06-05 13:02:15 [INFO]   [TASK_OVERRIDE] pmlb_c8e5d12299e4b93f 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:15 [WARNING]   [x] pmlb_c80f69e61f1bdff9                    失败: all 3 seeds failed: seed_42: The least populated class in y  (25.7s)
+2026-06-05 13:02:15 [WARNING]   downsampled rows: 20000 → 10000 (50.0%)
+2026-06-05 13:02:16 [WARNING]   分层采样不可用（某类<2样本），回退随机采样
+2026-06-05 13:02:16 [WARNING]   downsampled rows: 150930 → 10000 (6.6%)
+2026-06-05 13:02:16 [INFO]   [TASK_OVERRIDE] pmlb_cd99054181b6e6de 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:16 [INFO]   [+] pmlb_bac4762f026ebbcf                    原始=0.2040 重评=0.1414 差异=-0.062626 (26.2s)
+2026-06-05 13:02:16 [WARNING]   downsampled rows: 20000 → 10000 (50.0%)
+2026-06-05 13:02:16 [INFO]   [TASK_OVERRIDE] pmlb_d3ed85dba03e670b 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:16 [WARNING]   [x] pmlb_ac1ff446b8968d39                    失败: all 3 seeds failed: seed_42: The least populated class in y  (26.3s)
+2026-06-05 13:02:16 [WARNING]   downsampled rows: 20000 → 10000 (50.0%)
+2026-06-05 13:02:16 [INFO]   [TASK_OVERRIDE] pmlb_d458603d3e712f35 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:16 [INFO]   [+] pmlb_4b2d41ff14cc7ac7                    原始=0.9691 重评=0.2233 差异=-0.745739 (26.8s)
+2026-06-05 13:02:16 [INFO]   [TASK_OVERRIDE] pmlb_dd3807e9199e3328 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:16 [INFO]   [+] why_fb94f2a0b4cf0ac4                     原始=0.0344 重评=0.0059 差异=-0.028525 (26.8s)
+2026-06-05 13:02:16 [WARNING]   downsampled rows: 20000 → 10000 (50.0%)
+2026-06-05 13:02:16 [WARNING]   downsampled rows: 20000 → 10000 (50.0%)
+2026-06-05 13:02:17 [INFO]   [+] pmlb_436755259060fc1c                    原始=0.8260 重评=0.8125 差异=-0.0135 (27.0s)
+2026-06-05 13:02:17 [INFO]   [TASK_OVERRIDE] pmlb_ed6b80ecdb2e5c58 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:17 [INFO]   [+] pmlb_e42284ab4b43de74                    原始=0.3225 重评=0.2417 差异=-0.080833 (27.1s)
+2026-06-05 13:02:17 [INFO]   [+] pmlb_d3ed85dba03e670b                    原始=0.2344 重评=0.0865 差异=-0.1479 (27.1s)
+2026-06-05 13:02:17 [INFO]   [TASK_OVERRIDE] pmlb_f84be5eeb7d5ccaa 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:17 [INFO]   [+] pmlb_87b2d03d83f57555                    原始=0.9814 重评=0.0833 差异=-0.89811 (27.1s)
+2026-06-05 13:02:17 [WARNING]   分层采样不可用（某类<2样本），回退随机采样
+2026-06-05 13:02:17 [WARNING]   downsampled rows: 10886 → 10000 (91.9%)
+2026-06-05 13:02:17 [WARNING]   downsampled rows: 20000 → 10000 (50.0%)
+2026-06-05 13:02:17 [WARNING]   [x] pmlb_ed6b80ecdb2e5c58                    失败: all 3 seeds failed: seed_42: The least populated class in y  (27.2s)
+2026-06-05 13:02:17 [INFO]   [+] pmlb_d458603d3e712f35                    原始=0.5989 重评=0.6173 差异=0.018383 (27.2s)
+2026-06-05 13:02:17 [INFO]   [+] e1m_8ecd0c3382f53722                     原始=0.2645 重评=0.4752 差异=0.21068 (27.3s)
+2026-06-05 13:02:17 [INFO]   [+] pmlb_f84be5eeb7d5ccaa                    原始=0.1645 重评=0.4062 差异=0.241717 (27.3s)
+2026-06-05 13:02:17 [WARNING]   downsampled rows: 70340 → 10000 (14.2%)
+2026-06-05 13:02:17 [INFO]   [TASK_OVERRIDE] tabr_31daac9913110f52 元特征=False → 由 metric=neg_log_loss 推断为 classification
+2026-06-05 13:02:17 [INFO]   [+] pmlb_dd3807e9199e3328                    原始=0.0406 重评=0.0405 差异=-0.00015 (27.7s)
+2026-06-05 13:02:17 [WARNING]   downsampled rows: 20000 → 10000 (50.0%)
+2026-06-05 13:02:17 [INFO]   [+] tabr_94f227b9a2cef9bd                    原始=-0.3891 重评=-0.7896 差异=-0.400414 (27.8s)
+2026-06-05 13:02:17 [WARNING]   downsampled rows: 16599 → 10000 (60.2%)
+2026-06-05 13:02:17 [WARNING]   downsampled rows: 83733 → 10000 (11.9%)
+2026-06-05 13:02:17 [INFO]   [+] tabr_36cf93c936b11359                    原始=-0.0069 重评=-0.0029 差异=0.003929 (27.8s)
+2026-06-05 13:02:17 [WARNING]   [x] tabr_1534f5bc357defc8                    失败: all 3 seeds failed: seed_42: The 'penalty' parameter of Logi (27.9s)
+2026-06-05 13:02:18 [WARNING]   downsampled rows: 581835 → 10000 (1.7%)
+2026-06-05 13:02:18 [WARNING]   downsampled rows: 39644 → 10000 (25.2%)
+2026-06-05 13:02:18 [INFO]   [+] pmlb_edd08d39e90d5367                    原始=0.1623 重评=0.9115 差异=0.749175 (28.2s)
+2026-06-05 13:02:18 [INFO]   [TASK_OVERRIDE] tabr_53138e4d8f8b69a6 元特征=False → 由 metric=neg_log_loss 推断为 classification
+2026-06-05 13:02:18 [WARNING]   [x] tabr_4f36fbb81437d62a                    失败: all 3 seeds failed: seed_42: The 'penalty' parameter of Logi (28.2s)
+2026-06-05 13:02:18 [INFO]   [+] why_41edcbf8cebc5a31                     原始=0.6779 重评=0.6657 差异=-0.012213 (28.4s)
+2026-06-05 13:02:18 [INFO]   [+] why_fcea93e9827ecc7d                     原始=0.7056 重评=0.6893 差异=-0.016247 (28.5s)
+2026-06-05 13:02:18 [INFO]   [TASK_OVERRIDE] tabr_7700f3debdbfdea6 元特征=False → 由 metric=neg_log_loss 推断为 classification
+2026-06-05 13:02:18 [INFO]   [+] tabr_0f83c2d4a6fdd544                    原始=-1.9594 重评=-3.3654 差异=-1.405985 (28.6s)
+2026-06-05 13:02:18 [INFO]   [+] why_21c11a83dd1bcc61                     原始=0.6506 重评=0.6418 差异=-0.008767 (28.6s)
+2026-06-05 13:02:18 [INFO]   [+] tabr_7700f3debdbfdea6                    原始=-0.9754 重评=-2.0210 差异=-1.045647 (28.8s)
+2026-06-05 13:02:18 [WARNING]   PCA降维: 376 → 300 (保留方差 100.0%)
+2026-06-05 13:02:18 [INFO]   [+] pmlb_cd99054181b6e6de                    原始=0.7369 重评=0.7483 差异=0.011433 (28.9s)
+2026-06-05 13:02:19 [INFO]   [TASK_OVERRIDE] tabr_b1c62fc7e9e2e648 元特征=False → 由 metric=neg_log_loss 推断为 classification
+2026-06-05 13:02:19 [INFO]   [+] tabr_25f86f493d9cdd5f                    原始=-0.5041 重评=-0.5564 差异=-0.052282 (29.2s)
+2026-06-05 13:02:19 [WARNING]   downsampled rows: 45781 → 10000 (21.8%)
+2026-06-05 13:02:19 [WARNING]   downsampled rows: 829201 → 10000 (1.2%)
+2026-06-05 13:02:19 [INFO]   [TASK_OVERRIDE] tabr_c13500330f35afdb 元特征=False → 由 metric=neg_log_loss 推断为 classification
+2026-06-05 13:02:19 [INFO]   [+] why_d74821b992c99c4e                     原始=0.7038 重评=0.6220 差异=-0.081799 (29.5s)
+2026-06-05 13:02:19 [INFO]   [+] e1m_667e16715041ccca                     原始=0.1328 重评=0.3838 差异=0.251066 (29.5s)
+2026-06-05 13:02:19 [WARNING]   downsampled rows: 16599 → 10000 (60.2%)
+2026-06-05 13:02:19 [WARNING]   downsampled rows: 51839 → 10000 (19.3%)
+2026-06-05 13:02:19 [WARNING]   downsampled rows: 65196 → 10000 (15.3%)
+2026-06-05 13:02:19 [INFO]   [+] tabr_3da7143843932775                    原始=-11082.3907 重评=-10638.9953 差异=443.395399 (29.9s)
+2026-06-05 13:02:20 [INFO]   [TASK_OVERRIDE] tabr_d18c0dedebc25eb2 元特征=False → 由 metric=neg_log_loss 推断为 classification
+2026-06-05 13:02:20 [INFO]   [+] tabr_ce7b724fda1c161b                    原始=-24274.5257 重评=-27816.4084 差异=-3541.882653 (30.0s)
+2026-06-05 13:02:20 [INFO]   进度: 348/559 (成功 309, 失败 39) 已耗时 0.5min, 处理速度 41454 配置/小时
+2026-06-05 13:02:20 [WARNING]   PCA降维: 1024 → 300 (保留方差 76.0%)
+2026-06-05 13:02:20 [WARNING]   downsampled rows: 188318 → 10000 (5.3%)
+2026-06-05 13:02:20 [INFO]   [TASK_OVERRIDE] tabr_e315cbce8f1b4667 元特征=False → 由 metric=neg_log_loss 推断为 classification
+2026-06-05 13:02:20 [INFO]   [+] tabr_6331fe73ad6891db                    原始=-0.1407 重评=-0.1462 差异=-0.005553 (30.3s)
+2026-06-05 13:02:20 [INFO]   [TASK_OVERRIDE] tabr_e336267f73431795 元特征=False → 由 metric=neg_log_loss 推断为 classification
+2026-06-05 13:02:20 [INFO]   [+] tabr_97c10e57182b2b79                    原始=-0.1710 重评=-0.1670 差异=0.004023 (30.9s)
+2026-06-05 13:02:21 [INFO]   [TASK_OVERRIDE] tabr_f9d30f2bc102dadc 元特征=False → 由 metric=neg_log_loss 推断为 classification
+2026-06-05 13:02:21 [INFO]   [+] tabr_cbb392f9e52a6f14                    原始=-0.0067 重评=-0.0040 差异=0.002734 (31.4s)
+2026-06-05 13:02:21 [INFO]   [+] tabr_6635b84895170ab4                    原始=-1984.9460 重评=-2860.4696 差异=-875.523641 (31.6s)
+2026-06-05 13:02:21 [INFO]   [TASK_OVERRIDE] askl_146a78acde44cb71 元特征=False → 由 metric=precision 推断为 classification
+2026-06-05 13:02:21 [INFO]   [+] why_04e129b7cb08eaec                     原始=0.5983 重评=0.5852 差异=-0.013124 (31.6s)
+2026-06-05 13:02:21 [INFO]   [TASK_OVERRIDE] askl_f4698ff67ca92b38 元特征=False → 由 metric=f1 推断为 classification
+2026-06-05 13:02:21 [WARNING]   [x] askl_146a78acde44cb71                    失败: all 3 seeds failed: seed_42: The least populated class in y  (31.6s)
+2026-06-05 13:02:21 [INFO]   [TASK_OVERRIDE] e1m_7945025fbb26651c 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:21 [INFO]   [+] pmlb_afd7db85e45f74ee                    原始=0.0993 重评=0.8368 差异=0.737483 (31.7s)
+2026-06-05 13:02:21 [WARNING]   downsampled rows: 149332 → 10000 (6.7%)
+2026-06-05 13:02:21 [WARNING]   downsampled rows: 51839 → 10000 (19.3%)
+2026-06-05 13:02:21 [INFO]   [+] pmlb_ef3fe135dd45364b                    原始=0.9756 重评=0.9832 差异=0.007613 (32.0s)
+2026-06-05 13:02:22 [INFO]   [+] tabr_31daac9913110f52                    原始=-1.0769 重评=-1.3810 差异=-0.304135 (32.0s)
+2026-06-05 13:02:22 [WARNING]   downsampled rows: 581835 → 10000 (1.7%)
+2026-06-05 13:02:22 [WARNING]   PCA降维: 1300 → 300 (保留方差 97.0%)
+2026-06-05 13:02:22 [INFO]   [+] why_44f604a12ae03e8e                     原始=0.8002 重评=0.7975 差异=-0.002671 (32.6s)
+2026-06-05 13:02:22 [INFO]   [+] hpob_03c371e9638c4a12                    原始=0.8506 重评=0.8460 差异=-0.004662 (32.9s)
+2026-06-05 13:02:22 [WARNING]   downsampled rows: 51839 → 10000 (19.3%)
+2026-06-05 13:02:23 [INFO]   [+] e1m_7945025fbb26651c                     原始=0.5175 重评=0.8145 差异=0.29701 (33.1s)
+2026-06-05 13:02:23 [INFO]   [+] tabr_b1c62fc7e9e2e648                    原始=-2.9437 重评=-2.9459 差异=-0.002207 (33.1s)
+2026-06-05 13:02:23 [WARNING]   PCA降维: 856 → 300 (保留方差 86.9%)
+2026-06-05 13:02:23 [WARNING]   PCA降维: 10000 → 300 (保留方差 47.7%)
+2026-06-05 13:02:23 [WARNING]   downsampled rows: 416188 → 10000 (2.4%)
+2026-06-05 13:02:24 [WARNING]   [x] tabr_e315cbce8f1b4667                    失败: all 3 seeds failed: seed_42: The 'penalty' parameter of Logi (34.1s)
+2026-06-05 13:02:24 [WARNING]   downsampled rows: 70000 → 10000 (14.3%)
+2026-06-05 13:02:24 [INFO]   [+] why_86b50c013cee9369                     原始=0.5808 重评=0.5032 差异=-0.077613 (34.2s)
+2026-06-05 13:02:24 [INFO]   [+] hpob_0c5e6a02ea6a5f12                    原始=0.8501 重评=0.8454 差异=-0.004677 (34.3s)
+2026-06-05 13:02:24 [INFO]   [+] hpob_05b5bb3144086f22                    原始=0.7620 重评=0.7578 差异=-0.004246 (34.4s)
+2026-06-05 13:02:24 [WARNING]   PCA降维: 10000 → 300 (保留方差 47.7%)
+2026-06-05 13:02:24 [INFO]   [+] why_57e8d91904b146ee                     原始=0.0393 重评=0.1913 差异=0.152028 (34.6s)
+2026-06-05 13:02:25 [WARNING]   PCA降维: 784 → 300 (保留方差 96.3%)
+2026-06-05 13:02:25 [INFO]   [+] hpob_0269a67416dff05d                    原始=0.5607 重评=0.8213 差异=0.260563 (35.1s)
+2026-06-05 13:02:25 [WARNING]   downsampled rows: 58310 → 10000 (17.1%)
+2026-06-05 13:02:25 [INFO]   [+] hpob_0423994cde1646af                    原始=0.5645 重评=0.8213 差异=0.256753 (35.2s)
+2026-06-05 13:02:25 [INFO]   [+] e1m_cced6df025369af2                     原始=0.3307 重评=0.5689 差异=0.238222 (35.3s)
+2026-06-05 13:02:25 [WARNING]   downsampled rows: 51839 → 10000 (19.3%)
+2026-06-05 13:02:25 [WARNING]   clamping max_features from 0 to 1
+2026-06-05 13:02:25 [INFO]   [+] hpob_1a07e52cf9cb48dd                    原始=0.8039 重评=0.8187 差异=0.014842 (35.5s)
+2026-06-05 13:02:25 [INFO]   [+] hpob_218c423a344e4182                    原始=0.7002 重评=0.7000 差异=-0.000168 (35.6s)
+2026-06-05 13:02:25 [WARNING]   downsampled rows: 34465 → 10000 (29.0%)
+2026-06-05 13:02:25 [INFO]   [+] hpob_2441d5d66f637898                    原始=0.5138 重评=0.6760 差异=0.162218 (35.9s)
+2026-06-05 13:02:26 [INFO]   [+] hpob_1aa3109f77396478                    原始=0.9074 重评=0.8551 差异=-0.052347 (36.0s)
+2026-06-05 13:02:26 [WARNING]   PCA降维: 1568 → 300 (保留方差 87.7%)
+2026-06-05 13:02:26 [WARNING]   downsampled rows: 51839 → 10000 (19.3%)
+2026-06-05 13:02:26 [INFO]   [+] hpob_1904998e89ade8e1                    原始=0.9484 重评=0.9228 差异=-0.025629 (36.8s)
+2026-06-05 13:02:27 [WARNING]   downsampled rows: 130064 → 10000 (7.7%)
+2026-06-05 13:02:27 [INFO]   [+] tabr_53138e4d8f8b69a6                    原始=-2.1572 重评=-2.4278 差异=-0.270623 (37.4s)
+2026-06-05 13:02:27 [WARNING]   PCA降维: 1568 → 300 (保留方差 89.6%)
+2026-06-05 13:02:27 [INFO]   [+] hpob_230edef8432d4669                    原始=0.9433 重评=0.9013 差异=-0.041955 (37.6s)
+2026-06-05 13:02:27 [INFO]   [+] hpob_37379dc737dd0873                    原始=0.7612 重评=0.7600 差异=-0.001166 (37.7s)
+2026-06-05 13:02:27 [INFO]   [+] askl_f4698ff67ca92b38                    原始=0.3383 重评=0.5076 差异=0.169299 (37.8s)
+2026-06-05 13:02:27 [INFO]   [+] why_448c781ae6e0230a                     原始=0.5709 重评=0.6808 差异=0.109903 (37.8s)
+2026-06-05 13:02:27 [WARNING]   downsampled rows: 67557 → 10000 (14.8%)
+2026-06-05 13:02:27 [INFO]   [+] hpob_0bf61c74134363ae                    原始=0.5229 重评=0.5132 差异=-0.009694 (38.0s)
+2026-06-05 13:02:28 [WARNING]   downsampled rows: 67557 → 10000 (14.8%)
+2026-06-05 13:02:28 [INFO]   [+] hpob_3a0200b499084acd                    原始=0.7802 重评=0.7798 差异=-0.000369 (38.0s)
+2026-06-05 13:02:28 [INFO]   [+] e1m_34d1e4e50d44ada6                     原始=0.9513 重评=0.9603 差异=0.008974 (38.3s)
+2026-06-05 13:02:28 [INFO]   [+] why_8d0dbd5f472d3c9a                     原始=0.4789 重评=-1.0141 差异=-1.493083 (38.5s)
+2026-06-05 13:02:28 [INFO]   [+] hpob_53e8bff4f1aba0b8                    原始=0.9036 重评=0.8478 差异=-0.055824 (38.7s)
+2026-06-05 13:02:28 [WARNING]   downsampled rows: 48842 → 10000 (20.5%)
+2026-06-05 13:02:28 [WARNING]   PCA降维: 856 → 300 (保留方差 86.9%)
+2026-06-05 13:02:29 [INFO]   [+] hpob_36ddcc6bb4dba43b                    原始=0.7214 重评=0.8137 差异=0.092354 (39.2s)
+2026-06-05 13:02:29 [WARNING]   PCA降维: 800 → 300 (保留方差 57.5%)
+2026-06-05 13:02:29 [INFO]   [+] e1m_9115519480346249                     原始=0.9171 重评=0.8323 差异=-0.084719 (39.7s)
+2026-06-05 13:02:29 [WARNING]   clamping max_features from 0 to 1
+2026-06-05 13:02:29 [WARNING]   PCA降维: 1568 → 300 (保留方差 87.7%)
+2026-06-05 13:02:29 [INFO]   [+] hpob_28ac8b67325f741f                    原始=0.8148 重评=0.7650 差异=-0.049805 (39.7s)
+2026-06-05 13:02:29 [INFO]   [+] askl_b6a2337e8d9c3ea0                    原始=0.1923 重评=0.4559 差异=0.263593 (39.7s)
+2026-06-05 13:02:29 [INFO]   [+] hpob_5763ee915c279a04                    原始=0.8400 重评=0.8467 差异=0.006686 (40.0s)
+2026-06-05 13:02:30 [INFO]   [+] why_a159800b9c020432                     原始=0.5364 重评=0.6787 差异=0.142307 (40.2s)
+2026-06-05 13:02:30 [WARNING]   PCA降维: 856 → 300 (保留方差 86.9%)
+2026-06-05 13:02:30 [INFO]   [+] hpob_418c5b75d06b1676                    原始=0.7276 重评=0.6570 差异=-0.070615 (40.5s)
+2026-06-05 13:02:30 [INFO]   [+] hpob_3e3dd140e1cb0b59                    原始=0.7590 重评=0.6570 差异=-0.101993 (40.7s)
+2026-06-05 13:02:30 [INFO]   [+] askl_90a7e5166a7df912                    原始=0.0303 重评=0.9500 差异=0.919683 (40.9s)
+2026-06-05 13:02:30 [INFO]   [+] e1m_fb683f08894cc135                     原始=0.9670 重评=0.9342 差异=-0.032808 (40.9s)
+2026-06-05 13:02:31 [WARNING]   downsampled rows: 34465 → 10000 (29.0%)
+2026-06-05 13:02:31 [WARNING]   PCA降维: 1568 → 300 (保留方差 89.6%)
+2026-06-05 13:02:31 [INFO]   [+] hpob_44e8a569c91e0bfc                    原始=0.8024 重评=0.9383 差异=0.135917 (41.5s)
+2026-06-05 13:02:31 [INFO]   [+] hpob_6b54511b19c9518b                    原始=0.7325 重评=0.8600 差异=0.127536 (41.7s)
+2026-06-05 13:02:31 [WARNING]   PCA降维: 800 → 300 (保留方差 57.5%)
+2026-06-05 13:02:31 [INFO]   [+] tabr_ade0e67f4199b007                    原始=-0.7467 重评=-2.3134 差异=-1.566642 (42.0s)
+2026-06-05 13:02:32 [WARNING]   downsampled rows: 44819 → 10000 (22.3%)
+2026-06-05 13:02:32 [WARNING]   downsampled rows: 83733 → 10000 (11.9%)
+2026-06-05 13:02:32 [INFO]   [+] why_63ed0b3f652d034d                     原始=0.7556 重评=0.6298 差异=-0.125747 (42.2s)
+2026-06-05 13:02:32 [WARNING]   PCA降维: 1636 → 300 (保留方差 67.1%)
+2026-06-05 13:02:32 [INFO]   [+] hpob_753a8d060c35b01b                    原始=0.5501 重评=0.4902 差异=-0.059926 (42.6s)
+2026-06-05 13:02:32 [WARNING]   downsampled rows: 67557 → 10000 (14.8%)
+2026-06-05 13:02:33 [INFO]   [+] hpob_6fccd04f8162acd2                    原始=0.9195 重评=0.8304 差异=-0.089094 (43.3s)
+2026-06-05 13:02:33 [INFO]   [+] hpob_69b7e3fbea08456a                    原始=0.9474 重评=0.9228 差异=-0.024631 (43.4s)
+2026-06-05 13:02:33 [WARNING]   downsampled rows: 51839 → 10000 (19.3%)
+2026-06-05 13:02:33 [INFO]   [+] hpob_5e9c1118491c815a                    原始=0.6549 重评=0.6706 差异=0.015667 (43.5s)
+2026-06-05 13:02:33 [WARNING]   downsampled rows: 58310 → 10000 (17.1%)
+2026-06-05 13:02:33 [WARNING]   downsampled rows: 98050 → 10000 (10.2%)
+2026-06-05 13:02:34 [INFO]   [+] hpob_5b848a967bd3e6f9                    原始=0.8232 重评=0.7662 差异=-0.056942 (44.4s)
+2026-06-05 13:02:34 [WARNING]   PCA降维: 7200 → 300 (保留方差 89.0%)
+2026-06-05 13:02:34 [INFO]   [+] hpob_5f7b6c384035f393                    原始=0.8932 重评=0.8822 差异=-0.01095 (44.9s)
+2026-06-05 13:02:35 [INFO]   [+] tabr_7700ceb06606cb95                    原始=0.6281 重评=0.5280 差异=-0.10001 (45.0s)
+2026-06-05 13:02:35 [INFO]   [+] hpob_1922f049eecb2c5b                    原始=0.4932 重评=0.8990 差异=0.405773 (45.7s)
+2026-06-05 13:02:36 [INFO]   [+] hpob_62b8927ab3c35f8c                    原始=0.3286 重评=0.5924 差异=0.263878 (46.0s)
+2026-06-05 13:02:36 [WARNING]   downsampled rows: 76000 → 10000 (13.2%)
+2026-06-05 13:02:36 [WARNING]   downsampled rows: 51839 → 10000 (19.3%)
+2026-06-05 13:02:36 [WARNING]   downsampled rows: 83733 → 10000 (11.9%)
+2026-06-05 13:02:36 [INFO]   [+] hpob_95ada114a3c2804a                    原始=0.9291 重评=0.9076 差异=-0.021414 (46.9s)
+2026-06-05 13:02:37 [WARNING]   downsampled rows: 45211 → 10000 (22.1%)
+2026-06-05 13:02:37 [INFO]   [+] hpob_2e9aa3f40034a45c                    原始=0.8512 重评=0.8732 差异=0.022015 (47.1s)
+2026-06-05 13:02:37 [INFO]   [+] hpob_98cd7a78d4e8f097                    原始=0.8303 重评=0.7000 差异=-0.130281 (47.3s)
+2026-06-05 13:02:37 [INFO]   [+] e1m_79143d0e498c5813                     原始=0.5046 重评=0.3862 差异=-0.118463 (47.5s)
+2026-06-05 13:02:37 [INFO]   [+] hpob_9b9c162c67b342e6                    原始=0.8593 重评=0.8460 差异=-0.013362 (47.5s)
+2026-06-05 13:02:37 [WARNING]   PCA降维: 1568 → 300 (保留方差 89.6%)
+2026-06-05 13:02:38 [INFO]   [+] why_77cb779794fb1d11                     原始=0.1740 重评=0.2693 差异=0.095274 (48.1s)
+2026-06-05 13:02:38 [INFO]   [+] tabr_109e380cc0996097                    原始=-0.7079 重评=-0.8853 差异=-0.177434 (48.1s)
+2026-06-05 13:02:38 [INFO]   [+] hpob_00e336eda5f19e5b                    原始=0.8533 重评=0.8007 差异=-0.052616 (48.1s)
+2026-06-05 13:02:38 [INFO]   [+] hpob_b01945e7cdcd9868                    原始=0.7748 重评=0.7600 差异=-0.01482 (48.2s)
+2026-06-05 13:02:38 [INFO]   [+] hpob_853c1521c02b091e                    原始=0.5995 重评=0.6028 差异=0.003318 (48.7s)
+2026-06-05 13:02:38 [INFO]   [+] hpob_8f70a55ee162892e                    原始=0.7662 重评=0.7667 差异=0.000426 (48.7s)
+2026-06-05 13:02:38 [INFO]   [+] hpob_93c44eb6a80fc1a5                    原始=0.9268 重评=0.9055 差异=-0.021354 (48.9s)
+2026-06-05 13:02:38 [INFO]   [+] hpob_b1840a31b6c7ba8b                    原始=0.7989 重评=0.7000 差异=-0.098874 (48.9s)
+2026-06-05 13:02:39 [WARNING]   downsampled rows: 48842 → 10000 (20.5%)
+2026-06-05 13:02:39 [WARNING]   downsampled rows: 34465 → 10000 (29.0%)
+2026-06-05 13:02:39 [INFO]   [+] hpob_821538a0737f4d28                    原始=0.6584 重评=0.6728 差异=0.014416 (49.3s)
+2026-06-05 13:02:39 [WARNING]   downsampled rows: 34465 → 10000 (29.0%)
+2026-06-05 13:02:39 [WARNING]   downsampled rows: 98050 → 10000 (10.2%)
+2026-06-05 13:02:39 [INFO]   [+] hpob_736e83e49b49356d                    原始=0.5220 重评=0.5219 差异=-0.000115 (49.4s)
+2026-06-05 13:02:39 [INFO]   [+] hpob_a884afd672237eed                    原始=0.8649 重评=0.8626 差异=-0.00231 (49.6s)
+2026-06-05 13:02:39 [INFO]   [+] hpob_753d6ddad5a1910f                    原始=0.9507 重评=0.9264 差异=-0.024243 (49.7s)
+2026-06-05 13:02:39 [INFO]   [+] why_279ef39df22850a0                     原始=0.7721 重评=0.7562 差异=-0.015913 (49.7s)
+2026-06-05 13:02:39 [WARNING]   downsampled rows: 67557 → 10000 (14.8%)
+2026-06-05 13:02:39 [WARNING]   PCA降维: 800 → 300 (保留方差 57.5%)
+2026-06-05 13:02:39 [INFO]   [+] hpob_b95b251b3d3c8088                    原始=0.7607 重评=0.7605 差异=-0.000208 (49.9s)
+2026-06-05 13:02:40 [WARNING]   downsampled rows: 58310 → 10000 (17.1%)
+2026-06-05 13:02:40 [INFO]   [+] hpob_bd4971301d110731                    原始=0.6583 重评=0.6683 差异=0.009989 (50.8s)
+2026-06-05 13:02:40 [INFO]   [+] hpob_968565201f5098a7                    原始=0.6264 重评=0.6263 差异=-9e-05 (50.9s)
+2026-06-05 13:02:41 [INFO]   [+] hpob_c5f2488eae27eda7                    原始=0.3436 重评=0.3745 差异=0.030948 (51.0s)
+2026-06-05 13:02:41 [INFO]   [+] hpob_bbdd213d6d179d76                    原始=0.8786 重评=0.8430 差异=-0.035619 (51.1s)
+2026-06-05 13:02:41 [WARNING]   downsampled rows: 34465 → 10000 (29.0%)
+2026-06-05 13:02:41 [INFO]   [+] hpob_67bb169c3d84fcc1                    原始=0.5523 重评=0.7033 差异=0.150986 (51.3s)
+2026-06-05 13:02:41 [WARNING]   downsampled rows: 83733 → 10000 (11.9%)
+2026-06-05 13:02:41 [WARNING]   downsampled rows: 60000 → 10000 (16.7%)
+2026-06-05 13:02:41 [INFO]   [+] hpob_cacd52d7592fd0ad                    原始=0.8918 重评=0.8602 差异=-0.031595 (51.7s)
+2026-06-05 13:02:41 [INFO]   [+] hpob_b6a9f47bb6252fa4                    原始=0.9013 重评=0.8993 差异=-0.001988 (51.8s)
+2026-06-05 13:02:41 [INFO]   [+] hpob_bc2e335a948a99a1                    原始=0.6436 重评=0.5143 差异=-0.129313 (51.8s)
+2026-06-05 13:02:41 [INFO]   [+] hpob_ccd70515ac7c72a1                    原始=0.8727 重评=0.8773 差异=0.004623 (52.0s)
+2026-06-05 13:02:42 [WARNING]   downsampled rows: 34465 → 10000 (29.0%)
+2026-06-05 13:02:42 [INFO]   [+] why_472b1a57801493a1                     原始=0.7459 重评=0.4875 差异=-0.2584 (52.2s)
+2026-06-05 13:02:42 [INFO]   [+] hpob_b62e151748e9fae7                    原始=0.5577 重评=0.5998 差异=0.042112 (52.3s)
+2026-06-05 13:02:42 [INFO]   [+] hpob_d231189ba48a09ab                    原始=0.9457 重评=0.9458 差异=0.000142 (52.3s)
+2026-06-05 13:02:42 [WARNING]   downsampled rows: 58000 → 10000 (17.2%)
+2026-06-05 13:02:42 [WARNING]   PCA降维: 2000 → 300 (保留方差 91.7%)
+2026-06-05 13:02:42 [INFO]   [+] tabr_5fb0f5d9e73ca6aa                    原始=-9.3956 重评=-13.2319 差异=-3.836301 (52.7s)
+2026-06-05 13:02:42 [WARNING]   downsampled rows: 44819 → 10000 (22.3%)
+2026-06-05 13:02:42 [INFO]   [+] hpob_b327f0dd03f00ef4                    原始=0.8508 重评=0.8593 差异=0.008507 (52.8s)
+2026-06-05 13:02:42 [INFO]   [+] pmlb_c8e5d12299e4b93f                    原始=0.7891 重评=0.7332 差异=-0.055883 (52.9s)
+2026-06-05 13:02:42 [WARNING]   downsampled rows: 34465 → 10000 (29.0%)
+2026-06-05 13:02:43 [INFO]   [+] hpob_843ec34459f295e4                    原始=0.2007 重评=0.1429 差异=-0.05785 (53.0s)
+2026-06-05 13:02:43 [WARNING]   PCA降维: 1568 → 300 (保留方差 89.6%)
+2026-06-05 13:02:43 [INFO]   [+] hpob_dbf9395775e35cf2                    原始=0.9998 重评=0.7860 差异=-0.213817 (53.3s)
+2026-06-05 13:02:43 [INFO]   [+] hpob_79e71dde4cdf87fb                    原始=0.5698 重评=0.5570 差异=-0.012843 (53.3s)
+2026-06-05 13:02:43 [INFO]   [+] hpob_92508edbaeaa62db                    原始=0.9819 重评=0.9820 差异=7.3e-05 (53.4s)
+2026-06-05 13:02:43 [INFO]   [TASK_OVERRIDE] pmlb_22db180c31744a01 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:43 [INFO]   [+] hpob_eacf3893193ad95e                    原始=0.7121 重评=0.7092 差异=-0.002939 (53.5s)
+2026-06-05 13:02:43 [INFO]   [TASK_OVERRIDE] pmlb_4a94e0ae216b520f 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:43 [INFO]   [+] hpob_f52fdcb991824b38                    原始=0.9591 重评=0.9375 差异=-0.021579 (53.5s)
+2026-06-05 13:02:43 [WARNING]   分层采样不可用（某类<2样本），回退随机采样
+2026-06-05 13:02:43 [WARNING]   downsampled rows: 10886 → 10000 (91.9%)
+2026-06-05 13:02:43 [INFO]   [+] hpob_d5a2e8c868122e5e                    原始=0.9954 重评=0.9922 差异=-0.003183 (53.6s)
+2026-06-05 13:02:43 [INFO]   [TASK_OVERRIDE] pmlb_ef1c9896912bb57c 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:43 [WARNING]   [x] pmlb_4a94e0ae216b520f                    失败: all 3 seeds failed: seed_42: The least populated class in y  (53.6s)
+2026-06-05 13:02:43 [INFO]   [+] pmlb_9c3999e8ea315046                    原始=0.1907 重评=0.2437 差异=0.053035 (53.6s)
+2026-06-05 13:02:43 [INFO]   [TASK_OVERRIDE] why_12ac32dde52d4447 元特征=True → 由 metric=r2 推断为 regression
+2026-06-05 13:02:43 [WARNING]   [x] pmlb_ef1c9896912bb57c                    失败: all 3 seeds failed: seed_42: The least populated class in y  (53.6s)
+2026-06-05 13:02:43 [INFO]   [TASK_OVERRIDE] why_23063d6c71aa73fd 元特征=True → 由 metric=r2 推断为 regression
+2026-06-05 13:02:43 [INFO]   [+] pmlb_f0159ed09458f8d5                    原始=0.2233 重评=0.2396 差异=0.016245 (53.6s)
+2026-06-05 13:02:43 [WARNING]   downsampled rows: 16599 → 10000 (60.2%)
+2026-06-05 13:02:43 [INFO]   [TASK_OVERRIDE] hpob_0054569db34a7a92 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:43 [INFO]   [+] hpob_f2bb019206642a3b                    原始=0.8140 重评=0.7717 差异=-0.042319 (53.7s)
+2026-06-05 13:02:43 [WARNING]   downsampled rows: 16599 → 10000 (60.2%)
+2026-06-05 13:02:43 [WARNING]   downsampled rows: 65196 → 10000 (15.3%)
+2026-06-05 13:02:43 [INFO]   [+] e1m_f1d7ed12a823330d                     原始=0.3947 重评=0.0556 差异=-0.339111 (53.9s)
+2026-06-05 13:02:44 [WARNING]   downsampled rows: 98050 → 10000 (10.2%)
+2026-06-05 13:02:44 [INFO]   [+] hpob_f62cb753dc649eda                    原始=0.6369 重评=0.6378 差异=0.000983 (54.4s)
+2026-06-05 13:02:44 [INFO]   [+] hpob_9773bb4393453cca                    原始=0.8831 重评=0.8845 差异=0.001401 (54.5s)
+2026-06-05 13:02:44 [INFO]   [+] hpob_f385e93a8c516258                    原始=0.7990 重评=0.7822 差异=-0.016821 (54.6s)
+2026-06-05 13:02:45 [INFO]   [+] hpob_e82f0f4994e445b6                    原始=0.9502 重评=0.9362 差异=-0.01401 (55.0s)
+2026-06-05 13:02:45 [INFO]   [+] hpob_cd2e04b38075e982                    原始=0.1432 重评=0.1429 差异=-0.000347 (55.5s)
+2026-06-05 13:02:46 [INFO]   [+] hpob_f82ea1df3026ff81                    原始=0.6999 重评=0.6936 差异=-0.006264 (56.1s)
+2026-06-05 13:02:46 [INFO]   [+] hpob_0f26e6b23d18eefe                    原始=0.3014 重评=0.7137 差异=0.412371 (56.3s)
+2026-06-05 13:02:47 [INFO]   [+] hpob_17275e5d3fe12cfa                    原始=0.8778 重评=0.8594 差异=-0.018362 (57.0s)
+2026-06-05 13:02:47 [INFO]   [TASK_OVERRIDE] hpob_392711663941365c 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:47 [INFO]   [+] hpob_d86b9c4a4ecd0889                    原始=0.5169 重评=0.8430 差异=0.32611 (57.1s)
+2026-06-05 13:02:47 [WARNING]   downsampled rows: 65196 → 10000 (15.3%)
+2026-06-05 13:02:47 [INFO]   [+] hpob_c3d3d5bff099c0e9                    原始=0.1432 重评=0.1429 差异=-0.000347 (57.5s)
+2026-06-05 13:02:48 [INFO]   [TASK_OVERRIDE] hpob_3becea84190f0c00 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:48 [INFO]   [+] hpob_db0361c844f70f68                    原始=0.5802 重评=0.5548 差异=-0.025323 (58.3s)
+2026-06-05 13:02:48 [INFO]   [+] hpob_b4da836c4b42ef63                    原始=0.8147 重评=0.8573 差异=0.04268 (58.3s)
+2026-06-05 13:02:48 [WARNING]   PCA降维: 800 → 300 (保留方差 57.5%)
+2026-06-05 13:02:48 [WARNING]   downsampled rows: 65196 → 10000 (15.3%)
+2026-06-05 13:02:50 [INFO]   [+] why_12ac32dde52d4447                     原始=0.0977 重评=0.4724 差异=0.374735 (60.0s)
+2026-06-05 13:02:50 [INFO]   进度: 467/559 (成功 424, 失败 43) 已耗时 1.0min, 处理速度 27916 配置/小时
+2026-06-05 13:02:50 [INFO]   [+] hpob_76f54c6526fda6d2                    原始=0.9024 重评=0.8310 差异=-0.071397 (60.6s)
+2026-06-05 13:02:51 [INFO]   [+] hpob_3f49fed4f53ca0dd                    原始=0.7159 重评=0.7137 差异=-0.002212 (61.3s)
+2026-06-05 13:02:51 [INFO]   [+] hpob_b02911bbee89c003                    原始=0.4618 重评=0.6994 差异=0.237663 (62.0s)
+2026-06-05 13:02:52 [WARNING]   downsampled rows: 4898431 → 10000 (0.2%)
+2026-06-05 13:02:53 [WARNING]   [x] tabr_d18c0dedebc25eb2                    失败: all 3 seeds failed: seed_42: The least populated class in y  (63.5s)
+2026-06-05 13:02:53 [INFO]   [TASK_OVERRIDE] hpob_5f6f461fd617cb89 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:02:53 [INFO]   [+] hpob_20613ce59b20b682                    原始=0.9881 重评=0.9817 差异=-0.0064 (63.5s)
+2026-06-05 13:02:53 [WARNING]   downsampled rows: 65196 → 10000 (15.3%)
+2026-06-05 13:02:55 [INFO]   [+] why_422ad1069448bd13                     原始=0.6958 重评=0.8193 差异=0.123494 (65.4s)
+2026-06-05 13:02:56 [WARNING]   PCA降维: 3072 → 300 (保留方差 96.6%)
+2026-06-05 13:02:56 [INFO]   [+] hpob_0be1024c39778829                    原始=0.7416 重评=0.7994 差异=0.05782 (66.2s)
+2026-06-05 13:02:56 [INFO]   [+] hpob_07bff30b67604958                    原始=0.7872 重评=0.7956 差异=0.008401 (66.4s)
+2026-06-05 13:02:56 [INFO]   [+] hpob_573b420c7b628850                    原始=0.8389 重评=0.6883 差异=-0.150594 (66.7s)
+2026-06-05 13:02:57 [INFO]   [+] hpob_d0cd9ec43e04e1c2                    原始=0.9612 重评=0.9390 差异=-0.022182 (67.4s)
+2026-06-05 13:03:00 [INFO]   [+] why_7e1d7ee0ee3cac3b                     原始=0.9144 重评=0.9160 差异=0.001648 (70.1s)
+2026-06-05 13:03:00 [INFO]   [+] hpob_500f20c1af8bfff8                    原始=0.8653 重评=0.9163 差异=0.050986 (70.3s)
+2026-06-05 13:03:01 [INFO]   [+] hpob_665d8d68a5cc3a37                    原始=0.8468 重评=0.8460 差异=-0.000846 (71.0s)
+2026-06-05 13:03:01 [INFO]   [TASK_OVERRIDE] hpob_7874ff3853a98de0 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:03:01 [INFO]   [+] hpob_0054569db34a7a92                    原始=0.2490 重评=0.3155 差异=0.06652 (71.5s)
+2026-06-05 13:03:01 [WARNING]   downsampled rows: 65196 → 10000 (15.3%)
+2026-06-05 13:03:02 [INFO]   [TASK_OVERRIDE] hpob_7f4f791fbe69b6e7 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:03:02 [INFO]   [+] hpob_6dbc3cdef17528c8                    原始=0.8267 重评=0.7490 差异=-0.077721 (72.0s)
+2026-06-05 13:03:02 [WARNING]   downsampled rows: 65196 → 10000 (15.3%)
+2026-06-05 13:03:03 [INFO]   [+] hpob_7f4f791fbe69b6e7                    原始=0.1007 重评=0.1002 差异=-0.000514 (73.9s)
+2026-06-05 13:03:04 [INFO]   [+] hpob_769dede558771663                    原始=0.8026 重评=0.6767 差异=-0.125964 (74.5s)
+2026-06-05 13:03:04 [INFO]   [+] hpob_abee6fccb1d42183                    原始=0.3739 重评=0.5269 差异=0.153027 (74.7s)
+2026-06-05 13:03:06 [INFO]   [+] hpob_8e4e2048bc39b8b8                    原始=0.8588 重评=0.8647 差异=0.005903 (76.3s)
+2026-06-05 13:03:06 [INFO]   [+] hpob_871ddb670bab0571                    原始=0.7947 重评=0.7746 差异=-0.020182 (76.4s)
+2026-06-05 13:03:07 [INFO]   [+] hpob_663fb0df81724e54                    原始=0.8843 重评=0.8570 差异=-0.027232 (77.3s)
+2026-06-05 13:03:07 [INFO]   [+] hpob_bd72f43004dda457                    原始=0.8672 重评=0.7667 差异=-0.100487 (77.5s)
+2026-06-05 13:03:07 [INFO]   [+] e1m_01972bf7e0dd4e98                     原始=0.8719 重评=0.8115 差异=-0.060414 (77.5s)
+2026-06-05 13:03:11 [INFO]   [+] hpob_5fe2b4fc6fd9e540                    原始=0.8614 重评=0.8673 差异=0.005856 (81.7s)
+2026-06-05 13:03:12 [WARNING]   downsampled rows: 4898431 → 10000 (0.2%)
+2026-06-05 13:03:12 [WARNING]   [x] pmlb_22db180c31744a01                    失败: all 3 seeds failed: seed_42: The least populated class in y  (82.6s)
+2026-06-05 13:03:14 [INFO]   [+] tabr_c13500330f35afdb                    原始=-2.5280 重评=-2.9509 差异=-0.422852 (84.1s)
+2026-06-05 13:03:14 [INFO]   [+] hpob_6590e606970f73f2                    原始=0.8555 重评=0.8578 差异=0.002281 (84.7s)
+2026-06-05 13:03:15 [INFO]   [TASK_OVERRIDE] hpob_a919a7e627731337 元特征=False → 由 metric=accuracy 推断为 classification
+2026-06-05 13:03:15 [INFO]   [+] hpob_10af612a118eadcb                    原始=0.8812 重评=0.8515 差异=-0.029717 (85.9s)
+2026-06-05 13:03:16 [WARNING]   downsampled rows: 65196 → 10000 (15.3%)
+2026-06-05 13:03:16 [INFO]   [+] hpob_a826e7de58dd0963                    原始=0.7654 重评=0.7978 差异=0.032419 (86.7s)
+2026-06-05 13:03:16 [WARNING]   PCA降维: 800 → 300 (保留方差 57.5%)
+2026-06-05 13:03:17 [INFO]   [+] hpob_a35eb4d56298a064                    原始=0.2824 重评=0.2356 差异=-0.046802 (87.1s)
+2026-06-05 13:03:17 [WARNING]   [x] tabr_85c074462cc1c251                    失败: all 3 seeds failed: seed_42: y_true and y_prob contain diffe (87.1s)
+2026-06-05 13:03:17 [INFO]   [+] hpob_ae1c0fde88777ffe                    原始=0.7743 重评=0.7978 差异=0.023428 (87.1s)
+2026-06-05 13:03:17 [INFO]   [+] hpob_b343fd31056a3ed4                    原始=0.9332 重评=0.9576 差异=0.024434 (87.3s)
+2026-06-05 13:03:17 [INFO]   [+] e1m_e89064d9f8713e88                     原始=0.9907 重评=0.8445 差异=-0.146241 (87.4s)
+2026-06-05 13:03:17 [INFO]   [+] hpob_bd17854becc358cd                    原始=0.8514 重评=0.8507 差异=-0.000712 (87.8s)
+2026-06-05 13:03:18 [INFO]   [+] hpob_9467621a786541d4                    原始=0.9264 重评=0.8786 差异=-0.047782 (88.9s)
+2026-06-05 13:03:21 [INFO]   [+] tabr_b91068a20fec9f72                    原始=-1.2781 重评=-1.6578 差异=-0.379655 (91.7s)
+2026-06-05 13:03:21 [INFO]   进度: 504/559 (成功 458, 失败 46) 已耗时 1.5min, 处理速度 19735 配置/小时
+2026-06-05 13:03:21 [INFO]   [+] tabr_4b6d2fa135a14b0c                    原始=-2.6659 重评=-8.0128 差异=-5.346841 (91.8s)
+2026-06-05 13:03:22 [INFO]   [+] hpob_e424f8f8016423d3                    原始=0.8512 重评=0.8641 差异=0.01293 (92.4s)
+2026-06-05 13:03:22 [INFO]   [+] hpob_e1cf887841e86249                    原始=0.9564 重评=0.9807 差异=0.024327 (92.7s)
+2026-06-05 13:03:23 [INFO]   [+] hpob_d4d9c80f788fa63c                    原始=0.8591 重评=0.8626 差异=0.003443 (93.2s)
+2026-06-05 13:03:24 [INFO]   [+] hpob_a1c72181833ce8a6                    原始=0.7637 重评=0.7733 差异=0.00959 (94.4s)
+2026-06-05 13:03:24 [INFO]   [+] hpob_bd9d71ea68111a77                    原始=0.7275 重评=0.8157 差异=0.088226 (94.5s)
+2026-06-05 13:03:24 [INFO]   [+] hpob_505cbed65bf3ff30                    原始=0.8546 重评=0.8547 差异=6.7e-05 (94.7s)
+2026-06-05 13:03:24 [INFO]   [+] hpob_392711663941365c                    原始=0.1684 重评=0.2060 差异=0.03757 (94.7s)
+2026-06-05 13:03:24 [INFO]   [+] hpob_b37707e9def68135                    原始=0.8541 重评=0.8562 差异=0.002147 (94.9s)
+2026-06-05 13:03:25 [INFO]   [+] hpob_feef868543c3d0d8                    原始=0.9624 重评=0.9624 差异=-1.4e-05 (95.6s)
+2026-06-05 13:03:25 [INFO]   [+] hpob_eed79d00f2522773                    原始=0.8286 重评=0.7183 差异=-0.110301 (95.6s)
+2026-06-05 13:03:26 [INFO]   [+] why_2b02f251210b229c                     原始=0.3942 重评=0.3947 差异=0.000558 (96.1s)
+2026-06-05 13:03:27 [INFO]   [+] hpob_e64715aa29105ce4                    原始=0.9206 重评=0.8661 差异=-0.054491 (97.5s)
+2026-06-05 13:03:28 [INFO]   [+] hpob_7874ff3853a98de0                    原始=0.4118 重评=0.2992 差异=-0.112605 (98.5s)
+2026-06-05 13:03:30 [INFO]   [+] hpob_f4f4c0e449497a60                    原始=0.7008 重评=0.8239 差异=0.123102 (100.9s)
+2026-06-05 13:03:30 [INFO]   [+] hpob_38e69faabbafeff8                    原始=0.5610 重评=0.4877 差异=-0.073308 (100.9s)
+2026-06-05 13:03:32 [INFO]   [+] hpob_cac923d164594d8d                    原始=0.7075 重评=0.7600 差异=0.052466 (102.2s)
+2026-06-05 13:03:32 [INFO]   [+] hpob_fece0a08ab32337f                    原始=0.6999 重评=0.5405 差异=-0.159444 (102.6s)
+2026-06-05 13:03:35 [INFO]   [+] hpob_99e06f3b3ef3211d                    原始=0.8496 重评=0.8555 差异=0.005895 (105.6s)
+2026-06-05 13:03:35 [INFO]   [+] tabr_8dff0bdfb180a707                    原始=-2.2858 重评=-2.3081 差异=-0.022334 (105.8s)
+2026-06-05 13:03:36 [INFO]   [+] hpob_25ff2c264c27d280                    原始=0.2351 重评=0.3635 差异=0.12838 (106.6s)
+2026-06-05 13:03:37 [INFO]   [+] hpob_41a8169fb37f93fa                    原始=0.5000 重评=0.5000 差异=0.0 (107.2s)
+2026-06-05 13:03:40 [WARNING]   downsampled rows: 5100000 → 10000 (0.2%)
+2026-06-05 13:03:40 [WARNING]   clamping learning_rate from 100 to 1.0
+2026-06-05 13:03:41 [INFO]   [+] pmlb_0ef1c7b253f70b49                    原始=0.9113 重评=0.7373 差异=-0.173969 (111.4s)
+2026-06-05 13:03:41 [INFO]   [+] hpob_c9c236913f56d410                    原始=0.6449 重评=0.6407 差异=-0.004251 (111.9s)
+2026-06-05 13:03:43 [WARNING]   downsampled rows: 5100000 → 10000 (0.2%)
+2026-06-05 13:03:48 [INFO]   [+] e1m_e12679a34fae46ca                     原始=0.9538 重评=0.9282 差异=-0.025641 (118.0s)
+2026-06-05 13:03:50 [INFO]   [+] hpob_9ade28188a4775fb                    原始=0.8413 重评=0.8428 差异=0.001518 (120.6s)
+2026-06-05 13:03:58 [INFO]   [+] e1m_28872a8430fc5ba7                     原始=0.2257 重评=0.2298 差异=0.004139 (128.4s)
+2026-06-05 13:03:58 [INFO]   进度: 531/559 (成功 485, 失败 46) 已耗时 2.1min, 处理速度 14859 配置/小时
+2026-06-05 13:04:05 [INFO]   [+] hpob_5f6f461fd617cb89                    原始=0.3346 重评=0.3297 差异=-0.004959 (135.3s)
+2026-06-05 13:04:10 [INFO]   [+] pmlb_0d36911d1d4b5c7d                    原始=0.9528 重评=0.9207 差异=-0.032123 (140.2s)
+2026-06-05 13:04:23 [INFO]   [+] tabr_a4d5519986cec9ed                    原始=0.8637 重评=0.8232 差异=-0.040579 (153.5s)
+2026-06-05 13:04:49 [INFO]   [+] hpob_c8a9cdd33bc23839                    原始=0.7855 重评=0.7428 差异=-0.042687 (179.8s)
+2026-06-05 13:04:49 [INFO]   进度: 535/559 (成功 489, 失败 46) 已耗时 3.0min, 处理速度 10699 配置/小时
+2026-06-05 13:04:52 [INFO]   [+] hpob_3becea84190f0c00                    原始=0.3894 重评=0.3060 差异=-0.083379 (182.7s)
+2026-06-05 13:05:19 [INFO]   [+] hpob_a919a7e627731337                    原始=0.0615 重评=0.0615 差异=4.7e-05 (209.5s)
+2026-06-05 13:05:19 [INFO]   [+] hpob_bc73a6df1639fbfd                    原始=0.7694 重评=0.7911 差异=0.021749 (209.8s)
+2026-06-05 13:05:19 [INFO]   进度: 538/559 (成功 492, 失败 46) 已耗时 3.5min, 处理速度 9221 配置/小时
+2026-06-05 13:05:26 [INFO]   [+] why_23063d6c71aa73fd                     原始=0.2376 重评=0.0359 差异=-0.201689 (216.3s)
+2026-06-05 13:05:43 [INFO]   [+] hpob_edd779365743ab2e                    原始=0.2630 重评=0.3902 差异=0.127233 (233.8s)
+2026-06-05 13:06:13 [INFO]   进度: 540/559 (成功 494, 失败 46) 已耗时 4.4min, 处理速度 7363 配置/小时
+2026-06-05 13:06:17 [INFO]   [+] hpob_89009dfb59f277cb                    原始=0.2047 重评=0.2050 差异=0.000309 (267.4s)
+2026-06-05 13:06:25 [INFO]   [+] hpob_556c546b370769f2                    原始=0.6582 重评=0.8039 差异=0.145694 (275.5s)
+2026-06-05 13:06:55 [INFO]   进度: 542/559 (成功 496, 失败 46) 已耗时 5.1min, 处理速度 6383 配置/小时
+2026-06-05 13:07:25 [INFO]   进度: 542/559 (成功 496, 失败 46) 已耗时 5.6min, 处理速度 5812 配置/小时
+2026-06-05 13:07:55 [INFO]   进度: 542/559 (成功 496, 失败 46) 已耗时 6.1min, 处理速度 5335 配置/小时
+2026-06-05 13:07:56 [INFO]   [+] hpob_87ac12ef571c4a67                    原始=0.7002 重评=0.7000 差异=-0.000168 (366.0s)
+2026-06-05 13:08:19 [INFO]   [+] hpob_65cc34657b943c03                    原始=0.8908 重评=0.8610 差异=-0.029813 (389.2s)
+2026-06-05 13:08:49 [INFO]   进度: 544/559 (成功 498, 失败 46) 已耗时 7.0min, 处理速度 4669 配置/小时
+2026-06-05 13:08:53 [INFO]   [+] hpob_464f59c374d3f895                    原始=0.8766 重评=0.8261 差异=-0.050557 (424.0s)
+2026-06-05 13:09:18 [INFO]   [+] hpob_2e29696f5e735a36                    原始=0.7326 重评=0.6852 差异=-0.047413 (448.5s)
+2026-06-05 13:09:48 [INFO]   进度: 546/559 (成功 500, 失败 46) 已耗时 8.0min, 处理速度 4106 配置/小时
+2026-06-05 13:10:18 [INFO]   进度: 546/559 (成功 500, 失败 46) 已耗时 8.5min, 处理速度 3864 配置/小时
+2026-06-05 13:10:48 [INFO]   进度: 546/559 (成功 500, 失败 46) 已耗时 9.0min, 处理速度 3649 配置/小时
+2026-06-05 13:11:18 [INFO]   进度: 546/559 (成功 500, 失败 46) 已耗时 9.5min, 处理速度 3456 配置/小时
+2026-06-05 13:11:41 [INFO]   [+] hpob_9aac0b85b191d59f                    原始=0.9923 重评=0.9952 差异=0.002923 (591.9s)
+2026-06-05 13:12:11 [INFO]   进度: 547/559 (成功 501, 失败 46) 已耗时 10.4min, 处理速度 3165 配置/小时
+2026-06-05 13:12:41 [INFO]   进度: 547/559 (成功 501, 失败 46) 已耗时 10.9min, 处理速度 3020 配置/小时
+2026-06-05 13:12:50 [INFO]   [+] tabr_f9d30f2bc102dadc                    原始=-0.7336 重评=-1.5591 差异=-0.825568 (660.6s)
+2026-06-05 13:13:16 [INFO]   [+] hpob_63f7494f46fd29fa                    原始=0.8096 重评=0.8986 差异=0.088933 (686.4s)
+2026-06-05 13:13:16 [INFO]   进度: 549/559 (成功 503, 失败 46) 已耗时 11.4min, 处理速度 2879 配置/小时
+2026-06-05 13:13:46 [INFO]   进度: 549/559 (成功 503, 失败 46) 已耗时 11.9min, 处理速度 2758 配置/小时
+2026-06-05 13:13:49 [INFO]   [+] hpob_21d3b2930c339d28                    原始=0.8489 重评=0.8191 差异=-0.02979 (719.8s)
+2026-06-05 13:14:19 [INFO]   进度: 550/559 (成功 504, 失败 46) 已耗时 12.5min, 处理速度 2640 配置/小时
+2026-06-05 13:14:49 [INFO]   进度: 550/559 (成功 504, 失败 46) 已耗时 13.0min, 处理速度 2538 配置/小时
+2026-06-05 13:15:19 [INFO]   进度: 550/559 (成功 504, 失败 46) 已耗时 13.5min, 处理速度 2444 配置/小时
+2026-06-05 13:15:49 [INFO]   进度: 550/559 (成功 504, 失败 46) 已耗时 14.0min, 处理速度 2357 配置/小时
+2026-06-05 13:16:19 [INFO]   进度: 550/559 (成功 504, 失败 46) 已耗时 14.5min, 处理速度 2276 配置/小时
+2026-06-05 13:16:49 [INFO]   进度: 550/559 (成功 504, 失败 46) 已耗时 15.0min, 处理速度 2200 配置/小时
+2026-06-05 13:17:19 [INFO]   进度: 550/559 (成功 504, 失败 46) 已耗时 15.5min, 处理速度 2129 配置/小时
+2026-06-05 13:17:37 [INFO]   [+] hpob_3b9c8e632ed2ce47                    原始=0.8150 重评=0.6933 差异=-0.121706 (947.8s)
+2026-06-05 13:18:07 [INFO]   进度: 551/559 (成功 505, 失败 46) 已耗时 16.3min, 处理速度 2028 配置/小时
+2026-06-05 13:18:37 [INFO]   进度: 551/559 (成功 505, 失败 46) 已耗时 16.8min, 处理速度 1968 配置/小时
+2026-06-05 13:19:07 [INFO]   进度: 551/559 (成功 505, 失败 46) 已耗时 17.3min, 处理速度 1911 配置/小时
+2026-06-05 13:19:37 [INFO]   进度: 551/559 (成功 505, 失败 46) 已耗时 17.8min, 处理速度 1857 配置/小时
+2026-06-05 13:19:50 [INFO]   [+] hpob_a22c1ce320b2f915                    原始=0.9389 重评=0.9156 差异=-0.023315 (1080.2s)
+2026-06-05 13:20:20 [INFO]   进度: 552/559 (成功 506, 失败 46) 已耗时 18.5min, 处理速度 1790 配置/小时
+2026-06-05 13:20:50 [INFO]   进度: 552/559 (成功 506, 失败 46) 已耗时 19.0min, 处理速度 1743 配置/小时
+2026-06-05 13:21:20 [INFO]   进度: 552/559 (成功 506, 失败 46) 已耗时 19.5min, 处理速度 1698 配置/小时
+2026-06-05 13:21:50 [INFO]   进度: 552/559 (成功 506, 失败 46) 已耗时 20.0min, 处理速度 1655 配置/小时
+2026-06-05 13:22:20 [INFO]   进度: 552/559 (成功 506, 失败 46) 已耗时 20.5min, 处理速度 1615 配置/小时
+2026-06-05 13:22:50 [INFO]   进度: 552/559 (成功 506, 失败 46) 已耗时 21.0min, 处理速度 1577 配置/小时
+2026-06-05 13:23:20 [INFO]   进度: 552/559 (成功 506, 失败 46) 已耗时 21.5min, 处理速度 1540 配置/小时
+2026-06-05 13:23:50 [INFO]   进度: 552/559 (成功 506, 失败 46) 已耗时 22.0min, 处理速度 1505 配置/小时
+2026-06-05 13:24:20 [INFO]   进度: 552/559 (成功 506, 失败 46) 已耗时 22.5min, 处理速度 1472 配置/小时
+2026-06-05 13:24:50 [INFO]   进度: 552/559 (成功 506, 失败 46) 已耗时 23.0min, 处理速度 1440 配置/小时
+2026-06-05 13:25:20 [INFO]   进度: 552/559 (成功 506, 失败 46) 已耗时 23.5min, 处理速度 1409 配置/小时
+2026-06-05 13:25:50 [INFO]   进度: 552/559 (成功 506, 失败 46) 已耗时 24.0min, 处理速度 1380 配置/小时
+2026-06-05 13:26:20 [INFO]   进度: 552/559 (成功 506, 失败 46) 已耗时 24.5min, 处理速度 1351 配置/小时
+2026-06-05 13:26:50 [INFO]   进度: 552/559 (成功 506, 失败 46) 已耗时 25.0min, 处理速度 1324 配置/小时
+2026-06-05 13:27:20 [INFO]   进度: 552/559 (成功 506, 失败 46) 已耗时 25.5min, 处理速度 1298 配置/小时
+2026-06-05 13:27:50 [INFO]   进度: 552/559 (成功 506, 失败 46) 已耗时 26.0min, 处理速度 1273 配置/小时
+2026-06-05 13:28:20 [INFO]   进度: 552/559 (成功 506, 失败 46) 已耗时 26.5min, 处理速度 1249 配置/小时
+2026-06-05 13:28:38 [INFO]   [+] hpob_94692d9ad5d61525                    原始=0.7584 重评=0.8717 差异=0.113317 (1608.6s)
+2026-06-05 13:29:08 [INFO]   进度: 553/559 (成功 507, 失败 46) 已耗时 27.3min, 处理速度 1215 配置/小时
+2026-06-05 13:29:38 [INFO]   进度: 553/559 (成功 507, 失败 46) 已耗时 27.8min, 处理速度 1193 配置/小时
+2026-06-05 13:30:08 [INFO]   进度: 553/559 (成功 507, 失败 46) 已耗时 28.3min, 处理速度 1172 配置/小时
+2026-06-05 13:30:38 [INFO]   进度: 553/559 (成功 507, 失败 46) 已耗时 28.8min, 处理速度 1152 配置/小时
+2026-06-05 13:31:08 [INFO]   进度: 553/559 (成功 507, 失败 46) 已耗时 29.3min, 处理速度 1132 配置/小时
+2026-06-05 13:31:38 [INFO]   进度: 553/559 (成功 507, 失败 46) 已耗时 29.8min, 处理速度 1113 配置/小时
+2026-06-05 13:32:08 [INFO]   进度: 553/559 (成功 507, 失败 46) 已耗时 30.3min, 处理速度 1095 配置/小时
+2026-06-05 13:32:38 [INFO]   进度: 553/559 (成功 507, 失败 46) 已耗时 30.8min, 处理速度 1077 配置/小时
+2026-06-05 13:33:08 [INFO]   进度: 553/559 (成功 507, 失败 46) 已耗时 31.3min, 处理速度 1060 配置/小时
+2026-06-05 13:33:38 [INFO]   进度: 553/559 (成功 507, 失败 46) 已耗时 31.8min, 处理速度 1043 配置/小时
+2026-06-05 13:34:08 [INFO]   进度: 553/559 (成功 507, 失败 46) 已耗时 32.3min, 处理速度 1027 配置/小时
+2026-06-05 13:34:35 [INFO]   [+] hpob_22397cbd864eae53                    原始=0.9947 重评=0.9913 差异=-0.003349 (1965.5s)
+2026-06-05 13:35:05 [INFO]   进度: 554/559 (成功 508, 失败 46) 已耗时 33.3min, 处理速度 999 配置/小时
+2026-06-05 13:35:35 [INFO]   进度: 554/559 (成功 508, 失败 46) 已耗时 33.8min, 处理速度 985 配置/小时
+2026-06-05 13:36:05 [INFO]   进度: 554/559 (成功 508, 失败 46) 已耗时 34.3min, 处理速度 970 配置/小时
+2026-06-05 13:36:28 [INFO]   [+] hpob_46474f9e31131a36                    原始=0.8498 重评=0.8491 差异=-0.00064 (2078.5s)
+2026-06-05 13:36:58 [INFO]   进度: 555/559 (成功 509, 失败 46) 已耗时 35.1min, 处理速度 947 配置/小时
+2026-06-05 13:37:28 [INFO]   进度: 555/559 (成功 509, 失败 46) 已耗时 35.6min, 处理速度 934 配置/小时
+2026-06-05 13:37:39 [INFO]   [+] hpob_f2941b899024aa1c                    原始=0.8624 重评=0.8491 差异=-0.013275 (2149.6s)
+2026-06-05 13:38:09 [INFO]   进度: 556/559 (成功 510, 失败 46) 已耗时 36.3min, 处理速度 918 配置/小时
+2026-06-05 13:38:39 [INFO]   进度: 556/559 (成功 510, 失败 46) 已耗时 36.8min, 处理速度 906 配置/小时
+2026-06-05 13:39:09 [INFO]   进度: 556/559 (成功 510, 失败 46) 已耗时 37.3min, 处理速度 894 配置/小时
+2026-06-05 13:39:39 [INFO]   进度: 556/559 (成功 510, 失败 46) 已耗时 37.8min, 处理速度 882 配置/小时
+2026-06-05 13:40:09 [INFO]   进度: 556/559 (成功 510, 失败 46) 已耗时 38.3min, 处理速度 870 配置/小时
+2026-06-05 13:40:39 [INFO]   进度: 556/559 (成功 510, 失败 46) 已耗时 38.8min, 处理速度 859 配置/小时
+2026-06-05 13:41:09 [INFO]   进度: 556/559 (成功 510, 失败 46) 已耗时 39.3min, 处理速度 848 配置/小时
+2026-06-05 13:41:39 [INFO]   进度: 556/559 (成功 510, 失败 46) 已耗时 39.8min, 处理速度 838 配置/小时
+2026-06-05 13:42:09 [INFO]   进度: 556/559 (成功 510, 失败 46) 已耗时 40.3min, 处理速度 827 配置/小时
+2026-06-05 13:42:39 [INFO]   进度: 556/559 (成功 510, 失败 46) 已耗时 40.8min, 处理速度 817 配置/小时
+2026-06-05 13:43:09 [INFO]   进度: 556/559 (成功 510, 失败 46) 已耗时 41.3min, 处理速度 807 配置/小时
+2026-06-05 13:43:39 [INFO]   进度: 556/559 (成功 510, 失败 46) 已耗时 41.8min, 处理速度 798 配置/小时
+2026-06-05 13:44:09 [INFO]   进度: 556/559 (成功 510, 失败 46) 已耗时 42.3min, 处理速度 788 配置/小时
+2026-06-05 13:44:39 [INFO]   进度: 556/559 (成功 510, 失败 46) 已耗时 42.8min, 处理速度 779 配置/小时
+2026-06-05 13:45:09 [INFO]   进度: 556/559 (成功 510, 失败 46) 已耗时 43.3min, 处理速度 770 配置/小时
+2026-06-05 13:45:39 [INFO]   进度: 556/559 (成功 510, 失败 46) 已耗时 43.8min, 处理速度 761 配置/小时
+2026-06-05 13:46:09 [INFO]   进度: 556/559 (成功 510, 失败 46) 已耗时 44.3min, 处理速度 753 配置/小时
+/home/qinguozhong/.local/lib/python3.10/site-packages/joblib/externals/loky/backend/resource_tracker.py:359: UserWarning: resource_tracker: There appear to be 6 leaked semlock objects to clean up at shutdown
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/joblib/externals/loky/backend/resource_tracker.py:359: UserWarning: resource_tracker: There appear to be 3 leaked folder objects to clean up at shutdown
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/joblib/externals/loky/backend/resource_tracker.py:359: UserWarning: resource_tracker: There appear to be 6 leaked semlock objects to clean up at shutdown
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/joblib/externals/loky/backend/resource_tracker.py:359: UserWarning: resource_tracker: There appear to be 6 leaked folder objects to clean up at shutdown
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/joblib/externals/loky/backend/resource_tracker.py:359: UserWarning: resource_tracker: There appear to be 6 leaked semlock objects to clean up at shutdown
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/joblib/externals/loky/backend/resource_tracker.py:359: UserWarning: resource_tracker: There appear to be 6 leaked semlock objects to clean up at shutdown
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/joblib/externals/loky/backend/resource_tracker.py:359: UserWarning: resource_tracker: There appear to be 6 leaked semlock objects to clean up at shutdown
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/joblib/externals/loky/backend/resource_tracker.py:359: UserWarning: resource_tracker: There appear to be 6 leaked semlock objects to clean up at shutdown
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/joblib/externals/loky/backend/resource_tracker.py:359: UserWarning: resource_tracker: There appear to be 3 leaked folder objects to clean up at shutdown
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/joblib/externals/loky/backend/resource_tracker.py:359: UserWarning: resource_tracker: There appear to be 3 leaked folder objects to clean up at shutdown
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/joblib/externals/loky/backend/resource_tracker.py:359: UserWarning: resource_tracker: There appear to be 3 leaked folder objects to clean up at shutdown
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/joblib/externals/loky/backend/resource_tracker.py:359: UserWarning: resource_tracker: There appear to be 3 leaked folder objects to clean up at shutdown
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/joblib/externals/loky/backend/resource_tracker.py:359: UserWarning: resource_tracker: There appear to be 6 leaked semlock objects to clean up at shutdown
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/joblib/externals/loky/backend/resource_tracker.py:359: UserWarning: resource_tracker: There appear to be 3 leaked folder objects to clean up at shutdown
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/joblib/externals/loky/backend/resource_tracker.py:359: UserWarning: resource_tracker: There appear to be 6 leaked semlock objects to clean up at shutdown
+  warnings.warn(
+/home/qinguozhong/.local/lib/python3.10/site-packages/joblib/externals/loky/backend/resource_tracker.py:359: UserWarning: resource_tracker: There appear to be 3 leaked folder objects to clean up at shutdown
+  warnings.warn(

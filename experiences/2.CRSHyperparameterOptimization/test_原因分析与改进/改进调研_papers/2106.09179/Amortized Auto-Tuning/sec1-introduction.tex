@@ -1,0 +1,21 @@
+\section{Introduction} \label{sec:1}
+
+Modern machine learning models typically come with a large number of hyperparameters and are often sensitive to their values. 
+Consequently, researchers have paid increasing attention to automatic hyperparameter tuning \cite{he2021automl, hutter2019automated, yao2018taking}, which aims to identify a set of optimal hyperparameters for a learning task without human experts. 
+With the aid of optimization histories of past tuning sessions, some methods propose to accelerate new tuning processes via knowledge transfer.
+Despite their impressive results, these methods come with limitations on their cost-efficiency and flexibility, in the sense that they either make modality-specific one-time predictions \cite{achille2019task2vec, cui2018large, Mittal_2020_CVPR, xue2019transferable, yang2019oboe} or rely on extra information from new tasks \cite{feurer2018scalable, jomaa2021hyperparameter, law2018hyperparameter, perrone2018scalable, salinas2020quantile}. 
+More importantly, they generally operate on the final performance of hyperparameters and ignore low-fidelity information \cite{fusi2018probabilistic, snoek2015scalable, springenberg2016bayesian, swersky2013multi, wistuba2021few}.
+As we demonstrate via a motivating example in Section~\ref{sec:2.3}, this practice incurs an unnecessary cost. 
+It is more resource-efficient to instead utilize cheap-to-obtain low-fidelity tuning observations when carrying out inter-task hyperparameter transfer learning.
+
+However, performing multi-fidelity tuning in the transfer setting is non-trivial.
+It requires carefully distilling relevant knowledge from the additional multi-fidelity information in existing tasks.
+It also demands accurate forecasting to extrapolate max-fidelity performance based on corresponding low-fidelity observations.
+To this end, we resort to the well-established approach of Bayesian optimization (BO) and conduct a thorough analysis of a multi-task multi-fidelity BO framework.
+More precisely, we address the aforementioned challenges by considering a family of kernels and, based on an extensive empirical evaluation, develop an \underline{A}mor\underline{T}ized \underline{A}uto-\underline{T}uning (\texttt{AT2}) method---the name stems from the fact that future tuning sessions will write off past tuning costs.
+
+We summarize our contributions as follows:
+(1) To examine the cost-efficiency and flexiblity of existing baselines, we study $40$ hyperparameter optimization methods based on seven specific criteria and demonstrate their limitations empirically.
+(2) Inspired by this study, we aim to better leverage cheap-to-obtain low-fidelity observations for measuring inter-task dependency efficiently. In particular, we conduct a thorough analysis of the multi-task multi-fidelity BO framework where we empirically evaluate $64$ different instantiations.
+(3) To motivate our analysis and as a service to the community, we present the \underline{Hyper}parameter \underline{Rec}ommendation (\textrm{HyperRec}) database. It consists of $27$ unique computer vision tuning tasks with $150$ distinct configurations over a $16$-dimensional hyperparameter space.
+(4)~Based on the analysis, we propose \texttt{AT2}, a multi-task multi-fidelity BO method, which uses a novel task kernel and acquisition function. It outperforms competitive baselines on \textrm{HyperRec} and other real-world tuning databases.\footnote{\texttt{AT2} method and \textrm{HyperRec} database are available at \url{https://github.com/xiaoyuxin1002/amortized-auto-tuning}.}

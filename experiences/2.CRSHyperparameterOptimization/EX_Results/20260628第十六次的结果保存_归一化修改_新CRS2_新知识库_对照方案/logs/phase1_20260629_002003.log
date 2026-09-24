@@ -1,0 +1,479 @@
+
+[*] 日志文件: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260628第十六次的结果保存_归一化修改_新CRS2_新知识库_对照方案/logs/phase1_20260629_002003.log
+
+======================================================================
+  阶段一：测试集选取（分层采样）
+======================================================================
+
+[*] 数据源目录: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/DATA/SourceDatasets
+[*] 发现 423 个 CSV 文件
+
+[*] 正在扫描数据集元信息（用于分层）...
+
+    2dplanes_215.csv                              →    40768 samples,   10 features,     regression, large
+    2dplanes_727.csv                              →    40768 samples,   10 features, classification, large
+    APSFailure_41138.csv                          →    76000 samples,  170 features, classification, large
+    Ailerons_296.csv                              →    13750 samples,   40 features,     regression, large
+    Airlines_DepDelay_10M_42728.csv               → 10000000 samples,    9 features,     regression, large
+    Airlines_DepDelay_1M_42721.csv                →  1000000 samples,    9 features,     regression, large
+    Allstate_Claims_Severity_42571.csv            →   188318 samples,  130 features,     regression, large
+    Amazon_employee_access_4135.csv               →    32769 samples,    9 features, classification, large
+    Australian_40981.csv                          →      690 samples,   14 features, classification, small
+    BachChoralHarmony_4552.csv                    →     5665 samples,   16 features, classification, medium
+    Bike_Sharing_Demand_42713.csv                 →    17379 samples,   12 features,     regression, large
+    Bioresponse_4134.csv                          →     3751 samples, 1776 features, classification, medium
+    Brazilian_houses_42688.csv                    →    10692 samples,   12 features,     regression, large
+    Breast_Cancer_Wisconsin_46591.csv             →      699 samples,   10 features, classification, small
+    Buzzinsocialmedia_Twitter_4549.csv            →   583250 samples,   77 features,     regression, large
+    CIFAR_10_40927.csv                            →    60000 samples, 3072 features, classification, large
+    Click_prediction_small_42733.csv              →    39948 samples,   11 features, classification, large
+    Contraceptive-Method-Choice_43701.csv         →     1472 samples,    9 features, classification, medium
+    Devnagari-Script_40923.csv                    →    92000 samples, 1024 features, classification, large
+    Diabetes130US_4541.csv                        →   101766 samples,   49 features, classification, large
+    Fashion-MNIST_40996.csv                       →    70000 samples,  784 features, classification, large
+    Flare_46174.csv                               →     1066 samples,   11 features, classification, medium
+    GAMETES_Epistasis_2-Way_1000atts_0.4H_EDM-1_EDM-1_1_40645.csv →     1600 samples, 1000 features, classification, medium
+    GAMETES_Epistasis_2-Way_20atts_0.1H_EDM-1_1_40646.csv →     1600 samples,   20 features, classification, medium
+    GAMETES_Epistasis_2-Way_20atts_0.4H_EDM-1_1_40647.csv →     1600 samples,   20 features, classification, medium
+    GAMETES_Epistasis_3-Way_20atts_0.2H_EDM-1_1_40648.csv →     1600 samples,   20 features, classification, medium
+    GAMETES_Heterogeneity_20atts_1600_Het_0.4_0.2_50_EDM-2_001_40649.csv →     1600 samples,   20 features, classification, medium
+    GAMETES_Heterogeneity_20atts_1600_Het_0.4_0.2_75_EDM-2_001_40650.csv →     1600 samples,   20 features, classification, medium
+    GTSRB-HOG01_41986.csv                         →    51839 samples, 1568 features, classification, large
+    GTSRB-HOG02_41988.csv                         →    51839 samples, 1568 features, classification, large
+    GTSRB-HOG03_41989.csv                         →    51839 samples, 2916 features, classification, large
+    GTSRB-HueHist_41990.csv                       →    51839 samples,  256 features, classification, large
+    GesturePhaseSegmentationProcessed_4538.csv    →     9873 samples,   32 features, classification, medium
+    Higgs_42769.csv                               →  1000000 samples,   28 features, classification, large
+    Indian_pines_41972.csv                        →     9144 samples,  220 features, classification, medium
+    Internet-Advertisements_40978.csv             →     3279 samples, 1558 features, classification, medium
+    JapaneseVowels_375.csv                        →     9961 samples,   14 features, classification, medium
+    KDD98_42343.csv                               →    82318 samples,  477 features, classification, large
+    KDDCup09-Upselling_43072.csv                  →    50000 samples, 14891 features, classification, large
+    KDDCup09_appetency_1111.csv                   →    50000 samples,  230 features, classification, large
+    KDDCup99_42746.csv                            →  4898431 samples,   41 features, classification, large
+    KDDCup99_full_1110.csv                        →  4898431 samples,   41 features, classification, large
+    Kaggle_bike_sharing_demand_challange_1414.csv →    10886 samples,   10 features,     regression, large
+    Kuzushiji-49_41991.csv                        →   270912 samples,  784 features, classification, large
+    Kuzushiji-MNIST_41982.csv                     →    70000 samples,  784 features, classification, large
+    LED-display-domain-7digit_40496.csv           →      500 samples,    7 features, classification, small
+    MIP-2016-regression_43071.csv                 →     1090 samples,  144 features,     regression, medium
+    MagicTelescope_1120.csv                       →    19020 samples,   10 features, classification, large
+    Mercedes_Benz_Greener_Manufacturing_42570.csv →     4209 samples,  376 features,     regression, medium
+    MiamiHousing2016_43093.csv                    →    13932 samples,   16 features,     regression, large
+    ... 已扫描 50/423，成功 50，失败 0
+    MiceProtein_40966.csv                         →     1080 samples,   77 features, classification, medium
+    MiniBooNE_41150.csv                           →   130064 samples,   50 features, classification, large
+    Moneyball_41021.csv                           →     1232 samples,   14 features,     regression, medium
+    OVA_Breast_1128.csv                           →     1545 samples, 10935 features, classification, medium
+    OVA_Colon_1161.csv                            →     1545 samples, 10935 features, classification, medium
+    OVA_Endometrium_1142.csv                      →     1545 samples, 10935 features, classification, medium
+    OVA_Kidney_1134.csv                           →     1545 samples, 10935 features, classification, medium
+    OVA_Lung_1130.csv                             →     1545 samples, 10935 features, classification, medium
+    OVA_Ovary_1166.csv                            →     1545 samples, 10935 features, classification, medium
+    OVA_Prostate_1146.csv                         →     1545 samples, 10935 features, classification, medium
+    OnlineNewsPopularity_42724.csv                →    39644 samples,   59 features,     regression, large
+    PhishingWebsites_4534.csv                     →    11055 samples,   30 features, classification, large
+    Pima-Indians-Diabetes-Dataset_43483.csv       →      768 samples,    8 features, classification, small
+    QSAR-TID-10980_3277.csv                       →     5766 samples, 1024 features,     regression, medium
+    QSAR-TID-11_3050.csv                          →     5742 samples, 1024 features,     regression, medium
+    Run_or_walk_information_40922.csv             →    88588 samples,    6 features, classification, large
+    SAT11-HAND-runtime-regression_41980.csv       →     4440 samples,  116 features,     regression, medium
+    SGEMM_GPU_kernel_performance_43871.csv        →   241600 samples,   14 features,     regression, large
+    SPECTF_337.csv                                →      349 samples,   44 features, classification, small
+    SPECT_336.csv                                 →      267 samples,   22 features, classification, small
+    Santander_transaction_value_42572.csv         →     4459 samples, 4991 features,     regression, medium
+    Satellite_40900.csv                           →     5100 samples,   36 features, classification, medium
+    SpeedDating_40536.csv                         →     8378 samples,  120 features, classification, medium
+    Titanic_40704.csv                             →     2201 samples,    3 features, classification, medium
+    Traffic_violations_42345.csv                  →    70340 samples,   20 features, classification, large
+    UMIST_Faces_Cropped_41084.csv                 →      575 samples, 10304 features, classification, small
+    USPS_41082.csv                                →     9298 samples,  256 features, classification, medium
+    Yolanda_42705.csv                             →   400000 samples,  100 features,     regression, large
+    abalone_1557.csv                              →     4177 samples,    8 features, classification, medium
+    abalone_42726.csv                             →     4177 samples,    8 features,     regression, medium
+    ada_41156.csv                                 →     4147 samples,   48 features, classification, medium
+    adult_1590.csv                                →    48842 samples,   14 features, classification, large
+    adult_179.csv                                 →    48842 samples,   14 features, classification, large
+    aids_346.csv                                  →       50 samples,    4 features, classification, small
+    ailerons_734.csv                              →    13750 samples,   40 features, classification, large
+    airlines_1169.csv                             →   539383 samples,    7 features, classification, large
+    albert_41147.csv                              →   425240 samples,   78 features, classification, large
+    allbp_40707.csv                               →     3772 samples,   29 features, classification, medium
+    allrep_40708.csv                              →     3772 samples,   29 features, classification, medium
+    amazon-commerce-reviews_1457.csv              →     1500 samples, 10000 features, classification, medium
+    analcatdata_asbestos_459.csv                  →       83 samples,    3 features, classification, small
+    analcatdata_authorship_458.csv                →      841 samples,   70 features, classification, small
+    analcatdata_bankruptcy_476.csv                →       50 samples,    5 features, classification, small
+    analcatdata_boxing1_448.csv                   →      120 samples,    3 features, classification, small
+    analcatdata_boxing2_444.csv                   →      132 samples,    3 features, classification, small
+    analcatdata_creditscore_461.csv               →      100 samples,    6 features, classification, small
+    analcatdata_cyyoung8092_465.csv               →       97 samples,   10 features, classification, small
+    analcatdata_cyyoung9302_479.csv               →       92 samples,    9 features, classification, small
+    analcatdata_dmft_469.csv                      →      797 samples,    4 features, classification, small
+    analcatdata_fraud_40660.csv                   →       42 samples,   11 features, classification, small
+    ... 已扫描 100/423，成功 100，失败 0
+    analcatdata_germangss_475.csv                 →      400 samples,    5 features, classification, small
+    analcatdata_happiness_40709.csv               →       60 samples,    3 features, classification, small
+    analcatdata_japansolvent_467.csv              →       52 samples,    8 features, classification, small
+    analcatdata_lawsuit_450.csv                   →      264 samples,    4 features, classification, small
+    analcatdata_supreme_504.csv                   →     4052 samples,    7 features,     regression, medium
+    analcatdata_supreme_728.csv                   →     4052 samples,    7 features, classification, medium
+    anneal_2.csv                                  →      898 samples,   38 features, classification, small
+    appendicitis_1456.csv                         →      106 samples,    7 features, classification, small
+    arcene_41157.csv                              →      100 samples, 10000 features, classification, small
+    arsenic-female-bladder_533.csv                →      559 samples,    4 features,     regression, small
+    arsenic-female-bladder_949.csv                →      559 samples,    4 features, classification, small
+    arsenic-female-lung_513.csv                   →      559 samples,    4 features,     regression, small
+    arsenic-female-lung_950.csv                   →      559 samples,    4 features, classification, small
+    arsenic-male-bladder_482.csv                  →      559 samples,    4 features,     regression, small
+    arsenic-male-bladder_947.csv                  →      559 samples,    4 features, classification, small
+    arsenic-male-lung_951.csv                     →      559 samples,    4 features, classification, small
+    artificial-characters_1459.csv                →    10218 samples,    7 features, classification, large
+    autoUniv-au1-1000_1547.csv                    →     1000 samples,   20 features, classification, medium
+    autoUniv-au6-750_1549.csv                     →      750 samples,   40 features, classification, small
+    autoUniv-au7-1100_1552.csv                    →     1100 samples,   12 features, classification, medium
+    autoUniv-au7-700_1553.csv                     →      700 samples,   12 features, classification, small
+    autos_9.csv                                   →      205 samples,   25 features, classification, small
+    backache_463.csv                              →      180 samples,   31 features, classification, small
+    balance-scale_11.csv                          →      625 samples,    4 features, classification, small
+    banana_1460.csv                               →     5300 samples,    2 features, classification, medium
+    bank-marketing_1461.csv                       →    45211 samples,   16 features, classification, large
+    bank-marketing_1558.csv                       →     4521 samples,   16 features, classification, medium
+    bank32nh_833.csv                              →     8192 samples,   32 features, classification, medium
+    bank8FM_572.csv                               →     8192 samples,    8 features,     regression, medium
+    bank8FM_725.csv                               →     8192 samples,    8 features, classification, medium
+    banknote-authentication_1462.csv              →     1372 samples,    4 features, classification, medium
+    baseball_185.csv                              →     1340 samples,   16 features, classification, medium
+    biomed_481.csv                                →      209 samples,    8 features, classification, small
+    black_friday_41540.csv                        →   166821 samples,    9 features,     regression, large
+    blood-transfusion-service-center_1464.csv     →      748 samples,    4 features, classification, small
+    boston_531.csv                                →      506 samples,   13 features,     regression, small
+    boston_corrected_825.csv                      →      506 samples,   20 features, classification, small
+    breast-cancer_13.csv                          →      286 samples,    9 features, classification, small
+    breast-w_15.csv                               →      699 samples,    9 features, classification, small
+    breast_45669.csv                              →  5100000 samples,   77 features, classification, large
+    calendarDOW_40663.csv                         →      399 samples,   32 features, classification, small
+    california_44090.csv                          →    20634 samples,    8 features, classification, large
+    car-evaluation_40664.csv                      →     1728 samples,   21 features, classification, medium
+    car_40975.csv                                 →     1728 samples,    6 features, classification, medium
+    car_991.csv                                   →     1728 samples,    6 features, classification, medium
+    cardiotocography_1466.csv                     →     2126 samples,   35 features, classification, medium
+    cars1_40700.csv                               →      392 samples,    7 features, classification, small
+    cars_46914.csv                                →      804 samples,   11 features,     regression, small
+    christine_41142.csv                           →     5418 samples, 1636 features, classification, medium
+    churn_40701.csv                               →     5000 samples,   20 features, classification, medium
+    ... 已扫描 150/423，成功 150，失败 0
+    cjs_23380.csv                                 →     2796 samples,   33 features, classification, medium
+    clean1_40665.csv                              →      476 samples,  168 features, classification, small
+    clean2_40666.csv                              →     6598 samples,  168 features, classification, medium
+    cleve_40710.csv                               →      303 samples,   13 features, classification, small
+    cleveland-nominal_40711.csv                   →      303 samples,    7 features, classification, small
+    cleveland_194.csv                             →      303 samples,   13 features,     regression, small
+    climate-model-simulation-crashes_40994.csv    →      540 samples,   18 features, classification, small
+    cloud_210.csv                                 →      108 samples,    5 features,     regression, small
+    cmc_23.csv                                    →     1473 samples,    9 features, classification, medium
+    cnae-9_1468.csv                               →     1080 samples,  856 features, classification, medium
+    coil2000_298.csv                              →     9822 samples,   85 features, classification, medium
+    colic_25.csv                                  →      368 samples,   26 features, classification, small
+    colleges_42727.csv                            →     7063 samples,   44 features,     regression, medium
+    colleges_aaup_897.csv                         →     1161 samples,   15 features, classification, medium
+    colleges_usnews_538.csv                       →     1302 samples,   32 features,     regression, medium
+    colleges_usnews_930.csv                       →     1302 samples,   33 features, classification, medium
+    collins_40971.csv                             →     1000 samples,   19 features, classification, medium
+    collins_987.csv                               →      500 samples,   22 features, classification, small
+    compas-two-years_42192.csv                    →     5278 samples,   13 features, classification, medium
+    compas-two-years_42193.csv                    →     5278 samples,   13 features, classification, medium
+    confidence_468.csv                            →       72 samples,    3 features, classification, small
+    connect-4_1591.csv                            →    67557 samples,  126 features, classification, large
+    connect-4_40668.csv                           →    67557 samples,   42 features, classification, large
+    corral_40669.csv                              →      160 samples,    6 features, classification, small
+    covertype_1596.csv                            →   581012 samples,   54 features, classification, large
+    cpu_act_761.csv                               →     8192 samples,   21 features, classification, medium
+    cpu_small_227.csv                             →     8192 samples,   12 features,     regression, medium
+    cpu_small_735.csv                             →     8192 samples,   12 features, classification, medium
+    credit-approval_29.csv                        →      690 samples,   15 features, classification, small
+    credit-g_31.csv                               →     1000 samples,   20 features, classification, medium
+    cylinder-bands_6332.csv                       →      540 samples,   37 features, classification, small
+    default-of-credit-card-clients_42477.csv      →    30000 samples,   23 features, classification, large
+    delays_zurich_transport_42495.csv             →    27327 samples,   17 features,     regression, large
+    delta_ailerons_803.csv                        →     7129 samples,    5 features, classification, medium
+    delta_elevators_819.csv                       →     9517 samples,    6 features, classification, medium
+    dermatology_35.csv                            →      366 samples,   34 features, classification, small
+    diabetes_37.csv                               →      768 samples,    8 features, classification, small
+    diamonds_42225.csv                            →    53940 samples,    9 features,     regression, large
+    dilbert_41163.csv                             →    10000 samples, 2000 features, classification, large
+    dionis_41167.csv                              →   416188 samples,   60 features, classification, large
+    dis_40713.csv                                 →     3772 samples,   29 features, classification, medium
+    dna_40670.csv                                 →     3186 samples,  180 features, classification, medium
+    dresses-sales_23381.csv                       →      500 samples,   12 features, classification, small
+    eating_1233.csv                               →      945 samples, 6373 features, classification, small
+    ecoli_39.csv                                  →      336 samples,    7 features, classification, small
+    eeg-eye-state_1471.csv                        →    14980 samples,   14 features, classification, large
+    electricity_151.csv                           →    45312 samples,    8 features, classification, large
+    elevators_216.csv                             →    16599 samples,   18 features,     regression, large
+    elevators_846.csv                             →    16599 samples,   18 features, classification, large
+    eucalyptus_188.csv                            →      736 samples,   19 features, classification, small
+    ... 已扫描 200/423，成功 200，失败 0
+    eye_movements_1044.csv                        →    10936 samples,   27 features, classification, large
+    fabert_41164.csv                              →     8237 samples,  800 features, classification, medium
+    fars_40672.csv                                →   100968 samples,   29 features, classification, large
+    first-order-theorem-proving_1475.csv          →     6118 samples,   51 features, classification, medium
+    flags_285.csv                                 →      194 samples,   28 features, classification, small
+    fri_c0_1000_5_799.csv                         →     1000 samples,    5 features, classification, medium
+    fri_c0_500_5_884.csv                          →      500 samples,    5 features, classification, small
+    fri_c1_1000_50_837.csv                        →     1000 samples,   50 features, classification, medium
+    fri_c2_1000_25_903.csv                        →     1000 samples,   25 features, classification, medium
+    fri_c2_500_50_920.csv                         →      500 samples,   50 features, classification, small
+    fri_c3_1000_10_740.csv                        →     1000 samples,   10 features, classification, medium
+    fri_c3_1000_25_715.csv                        →     1000 samples,   25 features, classification, medium
+    fri_c3_500_10_936.csv                         →      500 samples,   10 features, classification, small
+    fri_c3_500_50_645.csv                         →      500 samples,   50 features,     regression, small
+    fri_c3_500_50_937.csv                         →      500 samples,   50 features, classification, small
+    fri_c4_500_100_742.csv                        →      500 samples,  100 features, classification, small
+    fried_901.csv                                 →    40768 samples,   10 features, classification, large
+    gina_41158.csv                                →     3153 samples,  970 features, classification, medium
+    glass_41.csv                                  →      214 samples,    9 features, classification, small
+    guillermo_41159.csv                           →    20000 samples, 4296 features, classification, large
+    haberman_43.csv                               →      306 samples,    3 features, classification, small
+    har_1478.csv                                  →    10299 samples,  561 features, classification, large
+    hayes-roth_329.csv                            →      160 samples,    4 features, classification, small
+    heart-c_49.csv                                →      303 samples,   13 features, classification, small
+    heart-h_51.csv                                →      294 samples,   13 features, classification, small
+    heart-statlog_53.csv                          →      270 samples,   13 features, classification, small
+    helena_41169.csv                              →    65196 samples,   27 features, classification, large
+    heloc_45023.csv                               →    10000 samples,   22 features, classification, large
+    hepatitis_55.csv                              →      155 samples,   19 features, classification, small
+    higgs_23512.csv                               →    98050 samples,   28 features, classification, large
+    hill-valley_1479.csv                          →     1212 samples,  100 features, classification, medium
+    hiva_agnostic_1039.csv                        →     4229 samples, 1617 features, classification, medium
+    house_16H_574.csv                             →    22784 samples,   16 features,     regression, large
+    house_16H_821.csv                             →    22784 samples,   16 features, classification, large
+    house_prices_nominal_42563.csv                →     1460 samples,   79 features,     regression, medium
+    house_sales_42731.csv                         →    21613 samples,   21 features,     regression, large
+    houses_537.csv                                →    20640 samples,    8 features,     regression, large
+    houses_823.csv                                →    20640 samples,    8 features, classification, large
+    hungarian_231.csv                             →      294 samples,   13 features, classification, small
+    hypothyroid_57.csv                            →     3772 samples,   29 features, classification, medium
+    ilpd_1480.csv                                 →      583 samples,   10 features, classification, small
+    ionosphere_59.csv                             →      351 samples,   34 features, classification, small
+    iris_61.csv                                   →      150 samples,    4 features, classification, small
+    irish_451.csv                                 →      500 samples,    5 features, classification, small
+    isolet_300.csv                                →     7797 samples,  617 features, classification, medium
+    jannis_41168.csv                              →    83733 samples,   54 features, classification, large
+    jasmine_41143.csv                             →     2984 samples,  144 features, classification, medium
+    jm1_1053.csv                                  →    10885 samples,   21 features, classification, large
+    jungle_chess_2pcs_endgame_panther_lion_40997.csv →     4704 samples,   46 features, classification, medium
+    jungle_chess_2pcs_raw_endgame_complete_41027.csv →    44819 samples,    6 features, classification, large
+    ... 已扫描 250/423，成功 250，失败 0
+    kc1_1067.csv                                  →     2109 samples,   21 features, classification, medium
+    kc2_1063.csv                                  →      522 samples,   21 features, classification, small
+    kdd_el_nino-small_563.csv                     →      782 samples,    8 features,     regression, small
+    kdd_el_nino-small_839.csv                     →      782 samples,    8 features, classification, small
+    kdd_internet_usage_981.csv                    →    10108 samples,   68 features, classification, large
+    kick_41162.csv                                →    72983 samples,   32 features, classification, large
+    kin8nm_189.csv                                →     8192 samples,    8 features,     regression, medium
+    kin8nm_807.csv                                →     8192 samples,    8 features, classification, medium
+    kr-vs-k_1481.csv                              →    28056 samples,    6 features, classification, large
+    kr-vs-kp_3.csv                                →     3196 samples,   36 features, classification, medium
+    kropt_184.csv                                 →    28056 samples,    6 features, classification, large
+    labor_4.csv                                   →       57 samples,   16 features, classification, small
+    ldpa_1483.csv                                 →   164860 samples,    7 features, classification, large
+    led24_40677.csv                               →     3200 samples,   24 features, classification, medium
+    led7_40678.csv                                →     3200 samples,    7 features, classification, medium
+    letter_6.csv                                  →    20000 samples,   16 features, classification, large
+    libras_move_299.csv                           →      360 samples,   90 features,     regression, small
+    liver-disorders_8.csv                         →      345 samples,    5 features,     regression, small
+    lupus_472.csv                                 →       87 samples,    3 features, classification, small
+    lymph_10.csv                                  →      148 samples,   18 features, classification, small
+    madeline_41144.csv                            →     3140 samples,  259 features, classification, medium
+    madelon_1485.csv                              →     2600 samples,  500 features, classification, medium
+    mammography_310.csv                           →    11183 samples,    6 features, classification, large
+    mc1_1056.csv                                  →     9466 samples,   38 features, classification, medium
+    medical_charges_42720.csv                     →   163065 samples,   11 features,     regression, large
+    meta_566.csv                                  →      528 samples,   21 features,     regression, small
+    meta_757.csv                                  →      528 samples,   21 features, classification, small
+    meta_stream_intervals.arff_279.csv            →    45164 samples,   74 features, classification, large
+    mfeat-factors_12.csv                          →     2000 samples,  216 features, classification, medium
+    mfeat-fourier_14.csv                          →     2000 samples,   76 features, classification, medium
+    mfeat-karhunen_16.csv                         →     2000 samples,   64 features, classification, medium
+    mfeat-morphological_18.csv                    →     2000 samples,    6 features, classification, medium
+    mfeat-pixel_20.csv                            →     2000 samples,  240 features, classification, medium
+    mfeat-zernike_22.csv                          →     2000 samples,   47 features, classification, medium
+    micro-mass_1515.csv                           →      571 samples, 1300 features, classification, small
+    microaggregation2_41671.csv                   →    20000 samples,   20 features, classification, large
+    mnist_784_554.csv                             →    70000 samples,  784 features, classification, large
+    mofn-3-7-10_40680.csv                         →     1324 samples,   10 features, classification, medium
+    molecular-biology_promoters_164.csv           →      106 samples,   57 features, classification, small
+    monks-problems-1_333.csv                      →      556 samples,    6 features, classification, small
+    monks-problems-2_334.csv                      →      601 samples,    6 features, classification, small
+    monks-problems-3_335.csv                      →      554 samples,    6 features, classification, small
+    mozilla4_1046.csv                             →    15545 samples,    5 features, classification, large
+    mushroom_24.csv                               →     8124 samples,   22 features, classification, medium
+    mushroom_43923.csv                            →    12960 samples,    8 features, classification, large
+    musk_1116.csv                                 →     6598 samples,  167 features, classification, medium
+    mux6_40681.csv                                →      128 samples,    6 features, classification, small
+    mv_881.csv                                    →    40768 samples,   10 features, classification, large
+    no2_547.csv                                   →      500 samples,    7 features,     regression, small
+    no2_886.csv                                   →      500 samples,    7 features, classification, small
+    ... 已扫描 300/423，成功 300，失败 0
+    nomao_1486.csv                                →    34465 samples,  118 features, classification, large
+    numerai28.6_23517.csv                         →    96320 samples,   21 features, classification, large
+    nursery_26.csv                                →    12960 samples,    8 features, classification, large
+    nyc-taxi-green-dec-2016_42729.csv             →   581835 samples,   18 features,     regression, large
+    oil_spill_311.csv                             →      937 samples,   49 features, classification, small
+    okcupid-stem_42734.csv                        →    50789 samples,   19 features, classification, large
+    one-hundred-plants-margin_1491.csv            →     1600 samples,   64 features, classification, medium
+    optdigits_28.csv                              →     5620 samples,   64 features, classification, medium
+    ozone-level-8hr_1487.csv                      →     2534 samples,   72 features, classification, medium
+    page-blocks_30.csv                            →     5473 samples,   10 features, classification, medium
+    parity5_40714.csv                             →       32 samples,    5 features, classification, small
+    parity5_plus_5_40706.csv                      →     1124 samples,   10 features, classification, medium
+    particulate-matter-ukair-2017_42207.csv       →   394299 samples,    9 features,     regression, large
+    pbcseq_802.csv                                →     1945 samples,   18 features, classification, medium
+    pc1_1068.csv                                  →     1109 samples,   21 features, classification, medium
+    pc2_1069.csv                                  →     5589 samples,   36 features, classification, medium
+    pc3_1050.csv                                  →     1563 samples,   37 features, classification, medium
+    pc4_1049.csv                                  →     1458 samples,   37 features, classification, medium
+    pendigits_32.csv                              →    10992 samples,   16 features, classification, large
+    philippine_41145.csv                          →     5832 samples,  308 features, classification, medium
+    phoneme_1489.csv                              →     5404 samples,    5 features, classification, medium
+    pm10_750.csv                                  →      500 samples,    7 features, classification, small
+    pokerhand_155.csv                             →   829201 samples,   10 features, classification, large
+    pol_201.csv                                   →    15000 samples,   48 features,     regression, large
+    pol_722.csv                                   →    15000 samples,   48 features, classification, large
+    pollen_871.csv                                →     3848 samples,    5 features, classification, medium
+    porto-seguro_42206.csv                        →   595212 samples,   37 features, classification, large
+    porto-seguro_42742.csv                        →   595212 samples,   57 features, classification, large
+    postoperative-patient-data_34.csv             →       90 samples,    8 features, classification, small
+    prnn_crabs_446.csv                            →      200 samples,    7 features, classification, small
+    prnn_fglass_952.csv                           →      214 samples,    9 features, classification, small
+    prnn_synth_464.csv                            →      250 samples,    2 features, classification, small
+    profb_470.csv                                 →      672 samples,    9 features, classification, small
+    puma32H_752.csv                               →     8192 samples,   32 features, classification, medium
+    puma8NH_225.csv                               →     8192 samples,    8 features,     regression, medium
+    puma8NH_816.csv                               →     8192 samples,    8 features, classification, medium
+    qsar-biodeg_1494.csv                          →     1055 samples,   41 features, classification, medium
+    quake_209.csv                                 →     2178 samples,    3 features,     regression, medium
+    quake_550.csv                                 →     2178 samples,    3 features,     regression, medium
+    quake_772.csv                                 →     2178 samples,    3 features, classification, medium
+    riccardo_41161.csv                            →    20000 samples, 4296 features, classification, large
+    ringnorm_1496.csv                             →     7400 samples,   20 features, classification, medium
+    rl_41160.csv                                  →    31406 samples,   22 features, classification, large
+    rmftsa_ladata_666.csv                         →      508 samples,   10 features,     regression, small
+    rmftsa_ladata_717.csv                         →      508 samples,   10 features, classification, small
+    road-safety_42803.csv                         →   363243 samples,   66 features, classification, large
+    robert_41165.csv                              →    10000 samples, 7200 features, classification, large
+    sa-heart_1498.csv                             →      462 samples,    9 features, classification, small
+    satimage_182.csv                              →     6430 samples,   36 features, classification, medium
+    schizo_466.csv                                →      340 samples,   14 features, classification, small
+    ... 已扫描 350/423，成功 350，失败 0
+    seattlecrime6_42496.csv                       →    52358 samples,    7 features,     regression, large
+    segment_40984.csv                             →     2310 samples,   16 features, classification, medium
+    semeion_1501.csv                              →     1593 samples,  256 features, classification, medium
+    sensory_546.csv                               →      576 samples,   11 features,     regression, small
+    sensory_826.csv                               →      576 samples,   11 features, classification, small
+    sf-police-incidents_42732.csv                 →  2215023 samples,    8 features, classification, large
+    shuttle_40685.csv                             →    58000 samples,    9 features, classification, large
+    skin-segmentation_1502.csv                    →   245057 samples,    3 features, classification, large
+    sleep_205.csv                                 →       62 samples,    7 features,     regression, small
+    socmob_541.csv                                →     1156 samples,    5 features,     regression, medium
+    socmob_934.csv                                →     1156 samples,    5 features, classification, medium
+    sonar_40.csv                                  →      208 samples,   60 features, classification, small
+    soybean_42.csv                                →      683 samples,   35 features, classification, small
+    space_ga_507.csv                              →     3107 samples,    6 features,     regression, medium
+    space_ga_737.csv                              →     3107 samples,    6 features, classification, medium
+    spambase_44.csv                               →     4601 samples,   57 features, classification, medium
+    splice_46.csv                                 →     3190 samples,   60 features, classification, medium
+    spoken-arabic-digit_1503.csv                  →   263256 samples,   14 features, classification, large
+    steel-plates-fault_1504.csv                   →     1941 samples,   33 features, classification, medium
+    steel-plates-fault_40982.csv                  →     1941 samples,   27 features, classification, medium
+    stock_841.csv                                 →      950 samples,    9 features, classification, small
+    strikes_549.csv                               →      625 samples,    6 features,     regression, small
+    strikes_770.csv                               →      625 samples,    6 features, classification, small
+    sulfur_23515.csv                              →    10081 samples,    6 features,     regression, large
+    superconduct_43174.csv                        →    21263 samples,   81 features,     regression, large
+    sylvine_41146.csv                             →     5124 samples,   20 features, classification, medium
+    synthetic_control_377.csv                     →      600 samples,   60 features, classification, small
+    tae_48.csv                                    →      151 samples,    5 features, classification, small
+    tamilnadu-electricity_40985.csv               →    45781 samples,    2 features, classification, large
+    tecator_505.csv                               →      240 samples,  124 features,     regression, small
+    texture_40499.csv                             →     5500 samples,   40 features, classification, medium
+    threeOf9_40690.csv                            →      512 samples,    9 features, classification, small
+    thyroid-allhyper_40475.csv                    →     2800 samples,   26 features, classification, medium
+    thyroid-allhypo_40476.csv                     →     2800 samples,   26 features, classification, medium
+    thyroid-ann_40497.csv                         →     3772 samples,   21 features, classification, medium
+    thyroid-new_40682.csv                         →      215 samples,    5 features, classification, small
+    tic-tac-toe_50.csv                            →      958 samples,    9 features, classification, small
+    titanic_42437.csv                             →      891 samples,    7 features, classification, small
+    tokyo1_40705.csv                              →      959 samples,   44 features, classification, small
+    topo_2_1_422.csv                              →     8885 samples,  266 features,     regression, medium
+    twonorm_1507.csv                              →     7400 samples,   20 features, classification, medium
+    us_crime_42730.csv                            →     1994 samples,  126 features,     regression, medium
+    vehicle_54.csv                                →      846 samples,   18 features, classification, small
+    visualizing_soil_688.csv                      →     8641 samples,    4 features,     regression, medium
+    visualizing_soil_923.csv                      →     8641 samples,    4 features, classification, medium
+    volcanoes-a2_1528.csv                         →     1623 samples,    3 features, classification, medium
+    volcanoes-a3_1529.csv                         →     1521 samples,    3 features, classification, medium
+    volcanoes-a4_1530.csv                         →     1515 samples,    3 features, classification, medium
+    volcanoes-b1_1531.csv                         →    10176 samples,    3 features, classification, large
+    volcanoes-b2_1532.csv                         →    10668 samples,    3 features, classification, large
+    ... 已扫描 400/423，成功 400，失败 0
+    volcanoes-b5_1535.csv                         →     9989 samples,    3 features, classification, medium
+    volcanoes-b6_1536.csv                         →    10130 samples,    3 features, classification, large
+    volcanoes-d1_1538.csv                         →     8753 samples,    3 features, classification, medium
+    volcanoes-d4_1541.csv                         →     8654 samples,    3 features, classification, medium
+    volcanoes-e1_1542.csv                         →     1183 samples,    3 features, classification, medium
+    volkert_41166.csv                             →    58310 samples,  180 features, classification, large
+    vote_56.csv                                   →      435 samples,   16 features, classification, small
+    vowel_307.csv                                 →      990 samples,   12 features, classification, small
+    walking-activity_1509.csv                     →   149332 samples,    4 features, classification, large
+    wall-robot-navigation_1497.csv                →     5456 samples,   24 features, classification, medium
+    water-treatment_940.csv                       →      527 samples,   36 features, classification, small
+    waveform-5000_60.csv                          →     5000 samples,   40 features, classification, medium
+    wdbc_1510.csv                                 →      569 samples,   30 features, classification, small
+    wilt_40983.csv                                →     4839 samples,    5 features, classification, medium
+    wind_503.csv                                  →     6574 samples,   14 features,     regression, medium
+    wind_847.csv                                  →     6574 samples,   14 features, classification, medium
+    wine-quality-red_40691.csv                    →     1599 samples,   11 features, classification, medium
+    wine-quality-white_40498.csv                  →     4898 samples,   11 features, classification, medium
+    wine_43259.csv                                →   150935 samples,    9 features,        unknown, large
+    wine_quality_287.csv                          →     6497 samples,   11 features,     regression, medium
+    xd6_40693.csv                                 →      973 samples,    9 features, classification, small
+    yeast_181.csv                                 →     1484 samples,    8 features, classification, medium
+    yprop_4_1_416.csv                             →     8885 samples,  251 features,     regression, medium
+
+[*] 扫描完成: 成功 423，失败 0
+
+[缓存] 数据集元信息已缓存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260628第十六次的结果保存_归一化修改_新CRS2_新知识库_对照方案/cache/dataset_metadata_cache.json
+
+[*] 分层采样（seed=42，目标 100 个）...
+    [调整] 回归测试集从 16 个提升至 30 个（替换 14 个分类）
+          最终: 回归=30, 分类=69, 总计=100
+
+─────────────────────────────────────────────────────────────────
+  分层统计
+─────────────────────────────────────────────────────────────────
+任务类型         数据规模       总数       选为测试       比例      
+─────────────────────────────────────────────────────────────────
+classification large      92       15         0.163   
+classification medium     142      29         0.2042  
+classification small      117      25         0.2137  
+regression   large      27       10         0.3704  
+regression   medium     26       12         0.4615  
+regression   small      18       8          0.4444  
+unknown      large      1        1          1.0     
+─────────────────────────────────────────────────────────────────
+合计                      423      100        23.64%
+─────────────────────────────────────────────────────────────────
+
+[✓] 测试集已保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260628第十六次的结果保存_归一化修改_新CRS2_新知识库_对照方案/test_sets.json
+    共 100 个测试数据集（目标 100 个）
+
+======================================================================
+  阶段二：生成候选权重
+======================================================================
+
+[*] 共生成 21 组权重
+    前 5 组: ['W_000_100_000', 'W_005_095_000', 'W_010_090_000', 'W_015_085_000', 'W_020_080_000']
+    最后 1 组: W_100_000_000
+[✓] 已保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/2.CRSHyperparameterOptimization/EX_Results/20260628第十六次的结果保存_归一化修改_新CRS2_新知识库_对照方案/weight_groups.json

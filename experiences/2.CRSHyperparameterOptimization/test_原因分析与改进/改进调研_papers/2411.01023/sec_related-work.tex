@@ -1,0 +1,32 @@
+\section{Related Work}
+\label{sec:related_work}
+
+
+In the past decade, different works have developed KGs or ontologies\footnote{Ontologies are KGs that formally make a distinction between the schema and the actual data, providing means of inference and reasoning.} to capture ML workflows and experiments. Additionally, some works have also studied the usage of such ontologies to enhance automatic decision making in the different steps of the DA process. In the following sections, the most relevant works are introduced, and the differences with our approach are stated. 
+
+\subsection{Capturing Data Analytics via Ontologies}
+Various ontologies have been created to capture different parts of the DA process. In~\cite{dmop}, the DMOP ontology is designed to assist in making well-informed decisions at different stages of the DA process. It contains descriptions (e.g., assumptions, properties, optimization strategies, etc.) of DA tasks, workflows, algorithms, hypotheses and data. In~\cite{ontodm}, the OntoDM ontology is presented, defining a general DA space represented in a three-layered structure: the specification, implementation and application layer. In~\cite{bigowl} the BIGOWL ontology is presented to support knowledge management in Big Data analytics, by representing how different components are connected in ML workflows and how the generated data is transferred between them. Also, in~\cite{mlschema}, the ML-Schema ontology  is designed as a top-level ontology to represent ML experiments, with their algorithms and datasets. It is designed to align more fine-grained DA ontologies, such as OntoDM or DMOP. 
+
+To the best of our knowledge, there does not exist an ontology which incorporates the users, their input constraints and preferences, and their feedback (see Table~\ref{tab:comparison}), which are necessary for a better understanding of the DA process and enable intentional analytics~\cite{intentional} in ML.
+
+\begin{table*}[]
+\caption{Comparison of relevant classes available in the studied ontologies.}
+\label{tab:comparison}
+\small
+\begin{tabular}{cccccccc}
+\toprule
+ & Workflow & Data & Algorithm & Eval. & Constr. & Intent & User \\
+ \midrule
+OntoDM & \cmark & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark \\
+DMOP &  \cmark & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
+ML-Schema & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
+BIGOWL & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\subsection{Anticipating Data Analytics via Ontologies}
+In the context of DA Assistants, some of the enumerated ontologies have been used to assist the users in the generation of ML workflows. In~\cite{IDAmeta}, a set of hierarchical task networks (HTN) representing workflows are extended using the DMOP ontology, and frequent patterns are extracted using a tree mining algorithm. These frequent patterns are then used to represent each generated workflow. At the same time, the datasets used in each workflow are represented by some defined characteristics (e.g., number of instances, proportion of missing values, etc.). Finally, by computing similarities between datasets, workflows or between the workflow-dataset pair, different workflows can be generated when a new dataset is to be processed. Similarly, in~\cite{dmop}, DA experiments annotated with DMOP are used to create a probabilistic ranker, which returns an ordered list of workflows based on the expected performance. Also with a ranking approach,~\cite{ida} proposes adding general estimated qualities over an ontology of DA algorithms (such as speed, accuracy or memory) and then generates workflows ranked based on the selected criterion.  
+
+The presented workflow automation systems focus on capturing the DA process, with emphasis on the different workflow's elements and their attributes, but they again do not take into account the end users' characteristics, their past analyses or their subjective evaluation (feedback) of the results. In our work, we incorporate such concepts into the KG, and we leverage them to enable the creation of workflows that are more relevant to the end user’s needs.

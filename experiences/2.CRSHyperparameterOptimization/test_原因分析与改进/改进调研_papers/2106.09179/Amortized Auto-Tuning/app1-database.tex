@@ -1,0 +1,132 @@
+\section{Details of HyperRec Database} \label{app:1}
+
+\subsection{Generation of \textrm{HyperRec}}\label{app:1.1}
+
+The \underline{Hyper}parameter \underline{Rec}ommendation database (\textrm{HyperRec}) consists of 27 unique image classification tasks and 150 distinct configurations sampled from a 16-dimensional nested hyperparameter space. The original image classification dataset of each task is split based on a common ratio: $60\%$ for the training set, $20\%$ for the validation set, and $20\%$ for the testing set. We summarize the details of the tasks in Table~\ref{tab:tasks} and explain the nested hyperparameter space in Appendix~\ref{app:1.2}.
+
+For each task, we evaluate each configuration during 75 training epochs and repeat this with two randomly sampled seeds. During training, we record the batch-wise cross-entropy loss, the batch-wise top one, five, and ten accuracies, and the training time taken to loop through all the batches. During evaluation, we record the epoch-wise cross-entropy loss and the epoch-wise top one, five, and ten accuracies for the validation and testing sets separately, as well as the evaluation time taken to loop through the two sets. 
+
+\begin{table*}[h!]
+  \centering
+  \begin{tabular}{lll} 
+    \toprule
+    \textbf{Task}/\textbf{Dataset} & \textbf{Number of Images} & \textbf{Number of Classes} \\
+    \midrule
+    \midrule
+\textrm{ACTION40} \cite{yao2011human}   & $\numprint{9532}$      & $\numprint{40}$    \\
+\textrm{AWA2} \cite{xian2018zero}       & $\numprint{37322}$     & $\numprint{50}$    \\
+\textrm{BOOKCOVER30} \cite{iwana2016judging}& $\numprint{57000}$     & $\numprint{30}$    \\
+\textrm{CALTECH256} \cite{griffin2007caltech} & $\numprint{30607}$     & $\numprint{257}$    \\
+\textrm{CARS196} \cite{KrauseStarkDengFei-Fei_3DRR2013}    & $\numprint{16185}$     & $\numprint{196}$    \\
+\textrm{CIFAR10} \cite{krizhevsky2009learning}    & $\numprint{60000}$     & $\numprint{10}$    \\
+\textrm{CIFAR100} \cite{krizhevsky2009learning}   & $\numprint{60000}$     & $\numprint{100}$   \\
+\textrm{CUB200} \cite{WahCUB_200_2011}     & $\numprint{11788}$     & $\numprint{200}$    \\
+\textrm{FLOWER102} \cite{nilsback2008automated}  & $\numprint{8189}$      & $\numprint{102}$   \\
+\textrm{FOOD101} \cite{bossard14}    & $\numprint{101000}$    & $\numprint{101}$   \\
+\textrm{IMAGENET64SUB1} \cite{ILSVRC15}   & $\numprint{128112}$     & $\numprint{1000}$    \\
+\textrm{IMAGENET64SUB2} \cite{ILSVRC15}   & $\numprint{128112}$     & $\numprint{1000}$    \\
+\textrm{IMAGENET64SUB3} \cite{ILSVRC15}   & $\numprint{128112}$     & $\numprint{1000}$    \\
+\textrm{IP102} \cite{Wu2019Insect}      & $\numprint{75222}$     & $\numprint{102}$    \\
+\textrm{ISR} \cite{quattoni2009recognizing}        & $\numprint{15620}$     & $\numprint{67}$    \\
+\textrm{OIPETS} \cite{parkhi2012cats}     & $\numprint{7349}$      & $\numprint{37}$    \\
+\textrm{PLACE365SUB1} \cite{zhou2017places}   & $\numprint{91987}$     & $\numprint{365}$    \\
+\textrm{PLACE365SUB2} \cite{zhou2017places}   & $\numprint{91987}$     & $\numprint{365}$    \\
+\textrm{PLACE365SUB3} \cite{zhou2017places}   & $\numprint{91987}$     & $\numprint{365}$    \\
+\textrm{PLANT39} \cite{geetharamani2019identification}    & $\numprint{61486}$     & $\numprint{39}$    \\
+\textrm{RESISC45} \cite{cheng2017remote}     & $\numprint{31500}$     & $\numprint{45}$    \\
+\textrm{SCENE15} \cite{fei2005bayesian, lazebnik2006beyond}    & $\numprint{4485}$      & $\numprint{15}$    \\
+\textrm{SDD} \cite{KhoslaYaoJayadevaprakashFeiFei_FGVC2011, imagenet_cvpr09}        & $\numprint{20580}$     & $\numprint{120}$    \\
+\textrm{SOP} \cite{song2016deep}        & $\numprint{120053}$    & $\numprint{12}$    \\
+\textrm{SUN397SUB1} \cite{xiao2010sun, xiao2016sun}   & $\numprint{9925}$     & $\numprint{397}$    \\
+\textrm{SUN397SUB2} \cite{xiao2010sun, xiao2016sun}   & $\numprint{9925}$     & $\numprint{397}$    \\
+\textrm{SUN397SUB3} \cite{xiao2010sun, xiao2016sun}   & $\numprint{9925}$     & $\numprint{397}$    \\
+    \bottomrule 
+  \end{tabular}
+  \caption{Details on the 27 tasks in \textrm{HyperRec}.}
+  \label{tab:tasks}
+\end{table*}
+
+\subsection{Nested Hyperparameter Space in \textrm{HyperRec}} \label{app:1.2}
+
+Here, we explain the 16-dimensional nested hyperparameter space used in \textrm{HyperRec}. In what follows, $\mathcal{C}\{\cdots\}$ denotes the categorical distribution, $\mathcal{U}(\cdot,\cdot)$ denotes the uniform distribution, $\mathcal{U}\{\cdot,\cdot\}$ denotes the discrete uniform distribution, $\mathcal{LU}(\cdot,\cdot)$ denotes the log-uniform distribution, and \texttt{CAWR} stands for \texttt{CosineAnnealingWarmRestarts}.
+
+In Table~\ref{tab:root_hyperparameters}, we summarize information about the subset of hyperparameters in \textrm{HyperRec} that are independent of any categorial variables.
+
+\begin{table*}[h!]
+  \centering
+  \begin{tabular}{lcl} 
+    \toprule
+    \textbf{Hyperparameter} & & \textbf{Tuning Distribution} \\
+    \midrule
+    \midrule
+    Batch size & & $\mathcal{U} \{32,\, 128\}$ \\
+    Model & & $\mathcal{C} \{\texttt{ResNet34},\, \texttt{ResNet50}\}$ \\
+    Optimizer & & $\mathcal{C} \{\texttt{Adam},\, \texttt{Momentum}\}$ \\
+    LR Scheduler & & $\mathcal{C} \{\texttt{StepLR},\, \texttt{ExponentialLR},\, \texttt{CyclicLR},\, \texttt{CAWR} \}$ \\
+    \bottomrule 
+  \end{tabular}
+  \caption{Details on the hyperparameters that are independent of any categorical variables in \textrm{HyperRec}.}
+  \label{tab:root_hyperparameters}
+\end{table*}
+
+\textrm{HyperRec} involves three categorical hyperparameters: Model, Optimizer, and Learning Rate (LR) Scheduler. In particular, we consider two choices for Model (\texttt{ResNet34} and \texttt{ResNet50} \cite{he2016deep}), two choices for Optimizer (\texttt{Adam} \cite{kingma2014adam} and \texttt{Momentum} \cite{polyak1964some}), and four choices for LR Scheduler (\texttt{StepLR}, \texttt{ExponentialLR}, \texttt{CyclicLR} \cite{smith2017cyclical}, \texttt{CAWR} \cite{loshchilov2016sgdr}). 
+The dependent hyperparameters of the categorical variables Optimizer and LR Scheduler in \textrm{HyperRec} are described in Table~\ref{tab:optimizer_hyperparameters} and Table~\ref{tab:scheduler_hyperparameters}, respectively. Note that the categorical variable Model does not have any dependent hyperparameters in \textrm{HyperRec}.
+
+\begin{table*}[h!]
+  \centering
+  \begin{tabular}{lclcl} 
+\toprule
+\textbf{Optimizer Choice} & & \textbf{Hyperparameter} & & \textbf{Tuning Distribution} \\
+\midrule
+\midrule
+\multirow{4}{*}{\texttt{Adam}} & & Learning rate & & $\mathcal{LU} (10^{-4},\, 10^{-1})$ \\
+ & & Weight decay & & $\mathcal{LU} (10^{-5},\, 10^{-3})$ \\
+ & & $\text{Beta}_0$ & & $\mathcal{LU} (0.5,\, 0.999)$ \\
+ & & $\text{Beta}_1$ & & $\mathcal{LU} (0.8,\, 0.999)$ \\
+\midrule
+\multirow{3}{*}{\texttt{Momentum}} & & Learning rate & & $\mathcal{LU} (10^{-4},\, 10^{-1})$ \\
+ & & Weight decay & & $\mathcal{LU} (10^{-5},\, 10^{-3})$ \\
+ & &  Momentum factor & & $\mathcal{LU} (10^{-3},\, 1)$ \\
+\bottomrule
+  \end{tabular}
+  \caption{Details on the hyperparameters that are dependent on Optimizer choices in \textrm{HyperRec}.}
+  \label{tab:optimizer_hyperparameters}
+\end{table*}
+
+\begin{table*}[h!]
+  \centering
+  \begin{tabular}{lclcl} 
+\toprule
+\textbf{LR Scheduler Choice} & & \textbf{Hyperparameter} & & \textbf{Tuning Distribution} \\
+\midrule
+\midrule
+\multirow{2}{*}{\texttt{StepLR}} & & Step size & & $\mathcal{U} \{2,\, 20\}$ \\
+ & & Gamma & & $\mathcal{LU} (0.1,\, 0.5)$ \\
+\midrule
+\texttt{ExponentialLR} & & Gamma & & $\mathcal{LU} (0.85,\, 0.999)$ \\
+\midrule
+\multirow{3}{*}{\texttt{CyclicLR}} & & Gamma & & $\mathcal{LU} (0.1,\, 0.5)$ \\
+ & & Max learning rate & & $\min(1,\, \text{LR} \times \mathcal{U} (1.1,\, 1.5))$ \\
+ & & Step size up & & $\mathcal{U} \{1,\, 10\}$ \\
+\midrule
+\multirow{3}{*}{\texttt{CAWR}} & & $\text{T}_0$ & & $\mathcal{U} \{2,\, 20\}$ \\
+ & & $\text{T}_{\text{mult}}$ & & $\mathcal{U} \{1,\, 4\}$ \\
+ & & $\text{Eta}_{\min}$ & & $\text{LR} \times \mathcal{U} (0.5,\, 0.9)$ \\
+\bottomrule
+  \end{tabular}
+  \caption{Details on the hyperparameters that are dependent on LR Scheduler choices in \textrm{HyperRec}.}
+  \label{tab:scheduler_hyperparameters}
+\end{table*}
+
+\subsection{Comparison of \textrm{HyperRec} against \textrm{LCBench}} \label{app:1.3}
+
+To highlight the uniqueness of \textrm{HyperRec}, we compare it against the other database used in our experiments (i.e., \textrm{LCBench} \cite{zimmer2020auto}) in terms of evaluation tasks and hyperparameter space.
+
+\begin{description}
+    \item [\textbf{Evaluation Tasks}:] \textrm{HyperRec} is intentionally designed to focus on image classification tasks so as to better contribute to the computer vision community. Therefore, it features popular large-scale image classification tasks such as \textrm{IMAGENET64} \cite{ILSVRC15}, \textrm{PLACE365} \cite{zhou2017places}, \textrm{FOOD101} \cite{bossard14} , \textrm{SUN397} \cite{xiao2010sun, xiao2016sun}, etc. These tasks typically contain hundreds of classes (e.g., 1,000 classes in \textrm{IMAGENET64}) and high-resolution images (e.g., 120,000 pixels per image in \textrm{SUN397}). These characteristics impose unique challenges and require careful treatment when tuning hyperparameters for modern image classification tasks. On the other hand, \textrm{LCBench} evaluates tabular datasets from the AutoML Benchmark \cite{gijsbers2019open}. Those datasets usually contain much fewer classes (16 classes per dataset on average) and features (166 dimensions per instance on average).
+    \item [\textbf{Hyperparameter Space}:] Modern machine learning pipelines generally involve nested hyperparameter spaces. For instance, the momentum factor is a hyperparameter unique to the momentum optimizer. Hence, we design a 16-dimensional nested hyperparameter space that includes both numerical (e.g., batch size) and categorical (e.g., optimizer) hyperparameters. Furthermore, to make the tuning results more practically useful to the computer vision community, we assess each sampled hyperparameter configuration based on the widely adopted \texttt{ResNet} \cite{he2016deep} family. In contrast, \textrm{LCBench} uses a 7-dimensional flat hyperparameter space that only considers numerical hyperparameters and fully connected neural networks.
+\end{description}
+
+By generating \textrm{HyperRec}, we believe that the hyperparameter optimization community can leverage it to test the effectiveness of different tuning methods by checking how fast a tuning method can identify good-performing hyperparameter configurations. Moreover, the computer vision community can fairly compare the performance of image classification models against those used in \textrm{HyperRec} (e.g., \texttt{ResNet50}).
+
+\clearpage

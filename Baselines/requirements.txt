@@ -1,0 +1,33 @@
+# ──────────────────────────────────────────────
+# TS-CASH Baselines - Python Dependencies
+# Kept consistent with TS-CASH's environment.
+# ──────────────────────────────────────────────
+
+# Core ML & data
+numpy>=1.26.0,<2.0
+scipy>=1.10.0
+pandas>=2.0.0
+
+# Scikit-learn (same major version as TS-CASH)
+scikit-learn>=1.4.0,<1.5
+
+# ConfigSpace (search space construction)
+ConfigSpace>=0.7.1,<1.0
+
+# ── HPO Methods ──
+
+# Bayesian Optimization (BO)
+scikit-learn>=1.4.0          # GaussianProcessRegressor (already listed above)
+
+# Hyperband (HB) — requires SMAC3
+smac>=2.0.0,<3.0
+
+# ── Parallel execution / utilities ──
+joblib>=1.2.0
+tqdm>=4.60.0
+
+# ── LLM-based HPO (AutoMHS-GPT) ──
+openai>=1.0.0
+
+# ── Optional / AutoCASH (not yet ported) ──
+# pygmo>=2.18.0

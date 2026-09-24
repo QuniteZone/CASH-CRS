@@ -1,0 +1,6 @@
+{
+  "ref": "agileteam/py-t1-1-iqr-expected-questions",
+  "title": "[py] T1-1. 이상치를 찾아라(IQR활용) Expected Questions",
+  "author": "Kim Tae Heon",
+  "source": "# 라이브러리 및 데이터 불러오기\n\n\n\n# 간단한 탐색적 데이터 분석 (EDA)\n\n\n\n# IQR 구하기\n\n\n\n# 이상치 데이터 구하기\n\n\n\n# 이상치 데이터에서 여성 수 구하기, 출력하기 print()\n\n\n\n# IQR 구하기\n# pandas 활용\n# Q1 = df[col].quantile(.25)\n# Q3 = df[col].quantile(.75)\n\n# numpy 활용\n# Q1 = np.percentile(df[col], 25)\n# Q3 = np.percentile(df[col], 75)\n\n# IQR = Q3 - Q1\n# Q1 - 1.5 * IQR, Q3 + 1.5 * IQR\n# 라이브러리 및 데이터 불러오기\nimport pandas as pd\nimport numpy as np\ndf = pd.read_csv('../input/titanic/train.csv')\n# 간단한 탐색적 데이터 분석 (EDA)\nprint(df.shape)\nprint(df.isnull().sum())\ndf.head()\n# IQR 구하기\nQ1 = df['Fare'].quantile(.25)\nQ3 = df['Fare'].quantile(.75)\n\n# numpy 활용시\n# Q1 = np.percentile(df['Fare'], 25)\n# Q3 = np.percentile(df['Fare'], 75)\n\nIQR = Q3 - Q1\nQ1 - 1.5 * IQR, Q3 + 1.5 * IQR\n# 이상치 데이터 구하기\noutdata1 = df[df['Fare']<(Q1 - 1.5 * IQR)]\noutdata2 = df[df['Fare']>(Q3 + 1.5 * IQR)]\nlen(outdata1), len(outdata2)\n# 이상치 데이터에서 여성 수 구하기, 출력하기 print()\nprint(sum(outdata2['Sex'] == 'female'))"
+}

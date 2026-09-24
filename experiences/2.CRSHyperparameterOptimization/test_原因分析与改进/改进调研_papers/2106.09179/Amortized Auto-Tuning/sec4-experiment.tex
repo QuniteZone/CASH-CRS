@@ -1,0 +1,74 @@
+
+\section{Experiments} \label{sec:4}
+
+\subsection{Experimental Setup} \label{sec:4.1}
+
+\header{Datasets.} 
+Besides \textrm{HyperRec}, we consider another similar database \textrm{LCBench} \cite{zimmer2020auto} in our experiments. 
+We sample $100$ configurations from each database to construct the configuration space $\mathcal{C}$. Since training epochs are treated as fidelity values in our setting, we have $|\mathcal{E}|=75$ in \textrm{HyperRec} and $|\mathcal{E}|=52$ in \textrm{LCBench}. We further normalize the numerical hyperparameters based on their respective sampling distributions and take $y$ to be the \textit{top five validation accuracy} in \textrm{HyperRec} and the \textit{validation balanced accuracy} in \textrm{LCBench}.
+To assess the generalizability of model performance, we randomly sample five train-test task pairs from each database where one pair consists of four train tasks and one test task.
+
+% row 2 figure legend for red dot: “(Unqueried) UCB maximizer”
+\begin{figure*}[h!]
+    \centering
+    \includegraphics[width=0.79\textwidth]{figure/example.pdf}
+    \caption{An example to demonstrate how \texttt{AT2} tunes a new task, \textrm{SUN397SUB1}, given the tuning histories of two prior tasks, \textrm{FOOD101} and \textrm{SOP}.
+    For a clear presentation, we sample $20$ configurations and show $20$ epochs from \textrm{HyperRec} to form $\mathcal{C}$ and $\mathcal{E}$, respectively.
+    Darker colors in the contour plots correspond to higher accuracies.
+    At the beginning (i.e. Iteration 7), \texttt{AT2} makes a preliminary guess that Configuration 15 is the optimal configuration for \textrm{SUN397SUB1} via knowledge transfer.
+    Later on (i.e. Iteration 28), \texttt{AT2} updates its belief based on cheap-to-obtain low-fidelity tuning observations and correctly recognizes the optimal configuration---Configuration 9.
+    It continues to query Configuration 9 until the maximum fidelity and, consequently, reduces the simple regret to zero.}
+    \label{fig:example}
+\end{figure*}
+
+\header{Baselines.} 
+We compare our \texttt{AT2} method against a broad spectrum of hyperparameter transfer learning baselines: \texttt{ABLR} \cite{perrone2018scalable} applies Bayesian linear regression for each task with a shared representation space; \texttt{ABLR-HB} \cite{valkov2018simple} further utilizes \texttt{Hyperband} \cite{li2017hyperband} for multi-fidelity tuning; \texttt{Box-BO} \cite{perrone2019learning} constrains the search space of BO based on the best configurations of train tasks; \texttt{Box-BOHB} supplies \texttt{BOHB} \cite{falkner2018bohb} with a constrained search space to allow for inter-task knowledge transfer; \texttt{BOHAMIANN} \cite{springenberg2016bayesian} combines neural networks with stochastic gradient Hamiltonian Monte Carlo for better scalability; \texttt{PMF} \cite{fusi2018probabilistic} leverages probabilistic matrix factorization for hyperparameter recommendation; \texttt{RGPE} \cite{feurer2018scalable} ensembles single-task GPs as a ranking-weighted mixture. 
+Moreover, \texttt{Box-BO} uses the same configuration and fidelity kernels as \texttt{AT2} for the BO process. \texttt{Box-BO} and \texttt{Box-BOHB} define the candidate pool based on the top three best-performing training configurations.
+
+\header{Implementation details.}
+We implement the proposed \texttt{AT2} method using the GPyTorch package \cite{gardner2018gpytorch}. More specifically, \texttt{AT2} is initialized with \numprint{1000} inducing points and optimized for $200$ epochs with the momentum optimizer (learning rate $=0.02$, momentum factor $=0.8$) and a linearly decaying scheduler. 
+All the other baselines are trained with their respective default settings and incorporate fidelity value as a contextual variable so as to consider multi-fidelity information. 
+We apply our novel Max-Trial-GP-UCB acquistion function to all the methods for selecting the next point to query and set $\eta=0.25$ to balance exploration and exploitation.
+More details regarding the choice of hyperparameters are explained in Appendix~\ref{app:3}.
+
+\subsection{Experimental Results} \label{sec:4.2}
+
+\header{Quantitative evaluation.}
+To assess the performance of baselines quantitatively, we allow a budget $Q$ of $100$ iterations and report the results averaged over five train-test task pairs for each database based on the two metrics ($R_Q$, $F_Q$) discussed in Section~\ref{sec:2.1}. 
+Similar to Section~\ref{sec:2.3}, we use the final performance ranking for $F_Q$. 
+
+As shown in Figure~\ref{fig:experiment}, although some methods give competitive simple regrets, their predicted final performance rankings deviate.
+In particular, methods requiring preliminary observations for proper initialization (e.g., \texttt{BOHAMIANN} and \texttt{PMF}) generally do not work well under cold start situations.
+The final performance rankings delivered by \texttt{ABLR} and \texttt{ABLR-HB} worsen after more observations become available, especially in \textrm{HyperRec}. This suggests that multi-fidelity information requires careful treatment as it is challenging to forecast max-fidelity performance. 
+Moreover, while \texttt{Box-BO} shares the same configuration and fidelity kernels as \texttt{AT2}, it takes a much longer time for \texttt{Box-BO} to converge to a relatively satisfying result, which validates the significance of the task kernel in \texttt{AT2}.
+In contrast, \texttt{RGPE} scores well for both metrics thanks to the performance of ensemble methods.
+
+Last but not least, our proposed \texttt{AT2} method outperforms other baselines by a clear margin, improving the optimization quality (lower simple regrets) with lower computational cost (fewer iterations) and stabilizing on low final performance rankings even during the first few iterations.
+
+\header{Qualitative analysis.} 
+To better understand how effective \texttt{AT2} is in transferring knowledge and forecasting high-fidelity performance, we visualize how the predictive mean and standard deviation of the GP surrogate change over iterations.
+We sample one train-test task pair and $10$ configurations from \textrm{HyperRec} and compare the predicted and observed accuracies in Figure~\ref{fig:qualitative}.
+
+At the start when there are no observations on the new task, \texttt{AT2} exploits knowledge gained from prior tasks and produces a reasonable approximation of the true landscape albeit with high uncertainties.
+As more queries are made on the new task over iterations, \texttt{AT2} can better extrapolate the high-fidelity performance (e.g., the zigzag shape from configuration 4 to 8) based on low-fidelity observations with a reduced standard deviation.
+
+\header{Demonstrating example.}
+To illustrate the multi-task multi-fidelity tuning process of \texttt{AT2}, we visualize an example of tuning a new task, \textrm{SUN397SUB1}, based on the tuning histories of two existing tasks, \textrm{FOOD101} and \textrm{SOP}, in Figure~\ref{fig:example}.
+For a clear presentation, we sample $20$ configurations and show $20$ epochs from \textrm{HyperRec} to form $\mathcal{C}$ and $\mathcal{E}$, respectively.
+
+% \williex{Should we first give a sentence here that describes a layout of the full figure? E.g. First row shows ground truth function of all three tasks. Second row shows UCB (acquisition function) values at three points of tuning (7 iterations, 28 iterations, and 100 iterations). The third row shows the predicted mean and predicted optimal configuration at the three points of tuning. And the fourth row shows metrics per iteration over the course of tuning, including simple regret, final performance ranking, and different in predicted correlations.}
+
+In Figure~\ref{fig:example}, the first row displays the ground truth validation accuracies achieved by distinct configurations at various epochs in all three tasks.
+The second row demonstrates how our Max-Trial-GP-UCB acquisition function determines the next point to query based on the predicted upper confidence bound (UCB) at three different time points during the tuning process (i.e., Iteration 7, Iteration 28, Iteration 100).
+The third row shows the predicted optimal configuration based on the predicted mean at the same time points as the second row.
+And the fourth row visualizes the change in three metrics over the tuning process, including simple regret, final performance ranking, and the difference in predicted correlations between \textrm{SUN397SUB1} and the existing tasks.
+
+During the first few iterations, \texttt{AT2} predicts a higher correlation between \textrm{SUN397SUB1} and \textrm{SOP} based on the queried observations, as shown in Figure~\ref{fig:example} (l).
+It leverages knowledge transfer and makes a preliminary guess in Figure~\ref{fig:example} (g) that Configuration 15 is the optimal configuration.
+Since \texttt{AT2} exploits cheap-to-obtain low-fidelity tuning observations, it does not need to wait until querying the maximum fidelity of Configuration 15.
+Instead, it forecasts in Figure~\ref{fig:example} (d) that (Configuration 9, Epoch 19) delivers the highest UCB and turns to query (Configuration 9, Epoch 1) at Iteration 7 due to the cost-efficiency design of the acquisition function (explained in Section~\ref{sec:3.4}).
+
+As more observations become available afterward, \texttt{AT2} recalibrates the similarity between \textrm{SUN397SUB1} and \textrm{SOP} compared to that between \textrm{SUN397SUB1} and \textrm{FOOD101}, as shown in Figure~\ref{fig:example} (l).
+It correctly identifies that Configuration 9 is the optimal one (Figure~\ref{fig:example} (h)) and continues to query Configuration 9 to the maximum fidelity (Figure~\ref{fig:example} (e)).
+As a result, the simple regret drops to zero in Figure~\ref{fig:example} (j).
+Later on, although more queries are made over iterations, \texttt{AT2} holds the correct belief that Configuration 9 is the optimal through the full iteration budget (Figures~\ref{fig:example} (i) and (k)).

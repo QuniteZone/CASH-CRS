@@ -1,0 +1,34 @@
+
+\subsection{Results on Real-World Tabular Benchmarks}
+Figure~\ref{main:experiments:fig:hv-hpolib}
+shows the results on HPOlib.
+For all datasets, \texttt{Only warm-start} quickly yields
+results slightly worse than Random search with as many as $100$ function evaluations.
+This implies that the knowledge transfer surely helps
+at the early stage of each optimization,
+but each method still needs to explore better configurations.
+Our meta-learning TPE method shows the best performance curves
+except for \texttt{Protein Structure};
+however, our method did not exhibit
+the best performance on \texttt{Protein Structure},
+where its performance is still competitive.
+Furthermore, while we found out that \texttt{Protein Structure}
+is relatively dissimilar from the other benchmarks (as discussed in Appendix~\ref{appx:additional-results:section}),
+our method could still outperform the non-transfer MO-TPE.
+
+Figure~\ref{main:experiments:fig:hv-nmt}
+shows the results on NMT-Bench.
+As in HPOlib, \texttt{Only warm-start} quickly yields
+results slightly worse than Random search with as many as $100$ function evaluations
+for all datasets in NMT-Bench as well.
+On the other hand, while RGPE and TST-R
+exhibit performance indistinguishable from \texttt{Only warm-start}
+in most cases,
+our method still improved until the end.
+This implies that \texttt{Only warm-start} is not sufficient in this task
+and our method could make use of the knowledge from metadata.
+However, our meta-learning TPE method struggled in \texttt{Somali to English},
+which was dissimilar to the other datasets as discussed
+in Appendix~\ref{appx:additional-results:section}.
+Although our method did not exhibit the best performance in this case,
+it still recovered well with enough observations and got the best performance in the end.

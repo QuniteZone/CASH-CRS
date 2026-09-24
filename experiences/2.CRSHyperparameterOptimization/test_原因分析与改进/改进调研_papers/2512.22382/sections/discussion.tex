@@ -1,0 +1,20 @@
+\section{Discussion \& Conclusion}
+
+\textbf{Limitations \& Future Work}
+\rev{
+Our study encompasses a broad set of hyperparameters and transfer modalities, but there are limits to our empirical explorations, some of which we highlight below:
+}
+\begin{itemize}[leftmargin=.2cm,itemsep=.0cm,topsep=0cm,parsep=2pt]
+\item \rev{Although we identify improved per-module hyperparameters in a reasonable number of trials, more trial-efficient search methods are likely achievable.
+Exploring Bayesian Optimisation methods that address the specific difficulties of the per-module hyperparameter loss landscape highlighted in this work --- such as Trust Region Bayesian Optimisation \citep{eriksson2019scalable} --- as well as methods that utilise early-stopping, and exploit the structure of the training process \citep{lin2024scaling}, seem particularly promising.}
+\item We only evaluate one training setup (autoregressive transformer training on the RedPajama dataset). While that setup has broad practical relevance, our approach (the proposed transfer principles, especially for token horizon transfer, and benefits of per-module hyperparameters) should ideally be verified in other settings.
+\item We only consider one fixed learning rate schedule (cosine decay) throughout.
+The iso-horizon token horizon scaling rule might be sub-optimal once we allow the schedule to change with the token horizon, in which case the peak learning rate might also change differently.
+\item The speed-ups of per-module hyperparameters we identified at a small scale seem to diminish slowly with model and data size.
+However, we do not know whether that is mostly to be explained by imperfect hyperparameter transfer in the non-asymptotic regime, or whether this is due to an asymptotic property of the infinite-scale models.
+We hope future work might find computationally feasible ways of answering that question.
+\end{itemize}
+
+\textbf{Conclusion} In this paper, we proposed new transfer rules for hyper-parameters, valid across \rev{the most important scaling axes}: model's width, model's depth, token horizon, and batch size.
+Furthermore, these transfer rules also hold for \emph{per-module} hyper-parameters.
+We demonstrate that systematic optimisation at small scale with trust region methods produce a configuration that transfers to larger scales, and significantly improves training speed.  

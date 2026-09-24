@@ -1,0 +1,164 @@
+\subsection{Proof of Theorem~\ref{main:methods:theorem:convergence-of-gamma-similarity}}
+\label{appx:proof-of-similarity-convergence:section}
+Throughout this section, we denote $\Dl_{m, N}$ as the $\Dl_m$ with the size of $N$
+for notational clarity.
+Then we first prove the following lemma:
+\begin{lemma}
+  Given the a measurable space $(\X, \Bx, \mu)$, the $\gamma$-set similarity
+  between two functions $f_i, f_j$ is computed as$\mathrm{:}$
+  \begin{equation}
+    \begin{aligned}
+      s(\Xg_i, \Xg_j) = \frac{
+        1 - \dtv(p_i, p_j)
+      }{
+        1 + \dtv(p_i, p_j)
+      }.
+    \end{aligned}
+  \end{equation}
+  where
+  $P_i = \mathbb{P}[\xv \in \Xg_i], P_j = \mathbb{P}[\xv \in \Xg_j]$
+  are the probability measure of $p_i = p(\xv|\Xg_i), p_j = p(\xv|\Xg_j)$
+  and
+  \begin{equation}
+    \begin{aligned}
+      \dtv(p_i, p_j) &= \frac{1}{2}\|P_i - P_j \|_1 \\
+      &= \frac{1}{2}\int_{\xv \in \X} | p(\xv | \Xg_i) - p(\xv | \Xg_j) |\mu(d\xv)
+    \end{aligned}
+    \label{appx:proofs:eq:total-variation}
+  \end{equation}
+  is the total variation distance.
+  \label{appx:proofs:lemma:similarity-and-total-variation}
+\end{lemma}
+Note that we used
+the Scheffe's lemma~\citeappx{tsybakovintroduction}
+for the transformation in Eq.~(\ref{appx:proofs:eq:total-variation}).
+\begin{proof}
+  Since $\xv$ is either in or not in $\Xg$
+  and $\Xg$ is fixed,
+  the probability measure takes either $0$ or $1$.
+  For this reason, the following holds$\mathrm{:}$
+  \begin{equation}
+    \begin{aligned}
+      \indic{\xv \in \Xg_i \cap \Xg_j} &= \mathbb{P}[\xv \in \Xg_i \cap \Xg_j] \\
+      & = \mathbb{P}[\xv \in \Xg_i] \wedge \mathbb{P}[\xv \in \Xg_j], \\
+      \indic{\xv \in \Xg_i \cup \Xg_j} &= \mathbb{P}[\xv \in \Xg_i \cup \Xg_j] \\
+      & = \mathbb{P}[\xv \in \Xg_i] \vee \mathbb{P}[\xv \in \Xg_j]
+    \end{aligned}
+    \label{appx:proof:eq:prob-measure-and-operators}
+  \end{equation}
+  where $\wedge, \vee$ are equivalent to the $\min$ and $\max$ operator, respectively.
+  Notice that $\Xg_1, \Xg_2$ must be measurable sets so that the equation above is valid.
+  It leads to the following equations$\mathrm{:}$
+  \begin{equation}
+    \begin{aligned}
+      \mu(\Xg_i \cap \Xg_j) & = \int_{\xv \in \X} \mathbb{P}[\xv \in \Xg_i \cap \Xg_j] \mu(d\xv), \\
+      \mu(\Xg_i \cup \Xg_j) & = \int_{\xv \in \X} \mathbb{P}[\xv \in \Xg_i \cup \Xg_j] \mu(d\xv). \\
+    \end{aligned}
+    \label{appx:proof:eq:volume-vs-prob-measure}
+  \end{equation}
+  Using 
+  $\mathrm{Eqs.~(\ref{appx:proof:eq:prob-measure-and-operators}), (\ref{appx:proof:eq:volume-vs-prob-measure})}$,
+  we obtain the following equation$\mathrm{:}$
+  \begin{equation}
+    \begin{aligned}
+      s(\Xg_i, \Xg_j) &= \frac{
+        \int_{\xv \in \X} \mathbb{P}[\xv \in \Xg_i] \wedge \mathbb{P}[\xv \in \Xg_j] \mu(d\xv)
+      }{
+        \int_{\xv \in \X} \mathbb{P}[\xv \in \Xg_i] \vee \mathbb{P}[\xv \in \Xg_j] \mu(d\xv)
+      } \\
+      &= \frac{
+        1 - \dtv(p_i, p_j)
+      }{
+        1 + \dtv(p_i, p_j)
+      }.
+    \end{aligned}
+    \label{appx:proofs:eq:true-task-similarity}
+  \end{equation}
+  This completes the proof.
+  \label{appx:proofs:proof:similarity-is-total-variation-ratio}
+\end{proof}
+
+Then we need to prove the following lemma as well:
+\begin{lemma}
+  Given the assumptions above and the measurable spaces defined in the statement of $\mathrm{Theorem}~\ref{main:methods:theorem:convergence-of-gamma-similarity}$,
+  the following holds under the assumption (denote $\mathrm{Assumption~(\star)}$) of
+  $\exists \epsilon > 0,
+    \lim_{N\rightarrow \infty}
+    \|(p(\xv|\Dl_{m,N}) - \indic{\xv \in \Xg_m} / \mu(\Xg_m))
+    \indic{\xv \in \epsilon \boldsymbol{B}_N}
+    \|_{\infty}
+    = 0$
+  for all $m$
+  where $\boldsymbol{B}_N \subseteq \mathbb{R}^D$
+  is a ball with radius $N$ centered at $\boldsymbol{0}\mathrm{:}$
+  \begin{equation}
+    \begin{aligned}
+      &\int_{\xv \in \X} | p(\xv | \Dl_{i,N}) - p(\xv | \Dl_{j,N}) | \mu(d\xv) \\
+      &\stackrel{a.s.}{\rightarrow}
+      \int_{\xv \in \X} \biggl|
+      \frac{\indic{\xv \in \Xg_i}}{\mu(\Xg_i)} -
+      \frac{\indic{\xv \in \Xg_j}}{\mu(\Xg_j)}
+      \biggr| \mu(d\xv) ~ (N \rightarrow \infty).
+    \end{aligned}
+    \label{appx:proofs:eq:convergence-of-total-variation}
+  \end{equation}
+  \label{appx:proofs:lemma:convergence-of-total-variation}
+\end{lemma}
+
+\begin{proof}
+  From the assumption of the strongly-consistent estimator,
+  the following uniform convergence holds~\citeappx{wied2012consistency}
+  for all $m \in \{1,\dots,T\}$ and $\forall \epsilon > 0$
+  at each point of continuity $\xv$ of $\indic{\xv \in \Xg_m}\mathrm{:}$
+  \begin{equation}
+    \begin{aligned}
+      p(\xv | \Dl_{m,N})
+      \stackrel{a.s.}{\rightarrow}
+      \frac{\indic{\xv \in \Xg_m}}{\mu(\Xg_m)}~(N \rightarrow \infty).
+    \end{aligned}
+  \end{equation}
+  Note that the uniform convergence almost surely happens
+  with respect to an arbitrary sample from $\Omega$ that achieves the strong consistency of $\mathrm{KDE}$.
+  Therefore, the following holds using the continuous mapping theorem$\mathrm{:}$
+  \begin{equation}
+    \begin{aligned}
+      & | p(\xv | \Dl_{i,N}) - p(\xv | \Dl_{j,N}) | \\
+      & \stackrel{a.s.}{\rightarrow}
+      \biggl|
+      \frac{\indic{\xv \in \Xg_i}}{\mu(\Xg_i)} -
+      \frac{\indic{\xv \in \Xg_j}}{\mu(\Xg_j)}
+      \biggr|
+      ~(N \rightarrow \infty).
+    \end{aligned}
+  \end{equation}
+  From the assumptions, all functions are defined
+  over the compact convex measurable subset $\X \subseteq \mathbb{R}^D$
+  and all convergences in this proof are uniform
+  and almost sure;
+  therefore, we obtain the following result based on
+  $\mathrm{Theorem~7.16}$ of \citeappx{rudin1976principles}$\mathrm{:}$
+  \begin{equation}
+    \begin{aligned}
+      &\lim_{N\rightarrow \infty}\int_{\xv \in \X} |p(\xv | \Dl_{i,N}) - p(\xv | \Dl_{j,N})|
+      \mu(d\xv) \\
+       & =\int_{\xv \in \X} \lim_{N\rightarrow \infty} |p(\xv | \Dl_{i,N}) - p(\xv | \Dl_{j,N})|
+      \mu(d\xv)\\
+       & \stackrel{a.s.}{\rightarrow}
+      \int_{\xv \in \X}\biggl|
+      \frac{\indic{\xv \in \Xg_i}}{\mu(\Xg_i)} -
+      \frac{\indic{\xv \in \Xg_j}}{\mu(\Xg_j)}
+      \biggr| \mu(d\xv).
+    \end{aligned}
+  \end{equation}
+  Note that the last transformation requires $\mathrm{Assumption~(\star)}$
+  to be true with the probability of $1$.
+  This completes the proof.
+\end{proof}
+
+From Eq.~(\ref{appx:proofs:eq:true-task-similarity}) in
+Lemma~\ref{appx:proofs:lemma:similarity-and-total-variation},
+Eq.~(\ref{appx:proofs:eq:convergence-of-total-variation}) in
+Lemma~\ref{appx:proofs:lemma:convergence-of-total-variation}
+and the continuous mapping theorem,
+the statement of Theorem~\ref{main:methods:theorem:convergence-of-gamma-similarity}
+is proved and this completes the proof.

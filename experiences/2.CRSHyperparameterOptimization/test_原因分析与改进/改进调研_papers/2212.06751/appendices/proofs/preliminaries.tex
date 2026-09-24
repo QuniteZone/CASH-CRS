@@ -1,0 +1,64 @@
+\subsection{Preliminaries}
+\label{appx:preliminaries:section}
+In this paper, we consistently use the Lebesgue integral $\int_{\xv \in \X} g(\xv)\mu(d\xv)$
+instead of the Riemann integral $\int_{\xv \in \X} g(\xv)d\xv$;
+however, $\int_{\xv \in \X} g(\xv)d\xv = \int_{\xv \in \X} g(\xv)\mu(d\xv)$
+holds if $g(\xv)$ is Riemann integrable.
+The only reason why we use the Lebesgue integral is that
+some functions in our discussion cannot be handled by the Riemann integral.
+Hence, we encourage readers to replace $\mu(d\xv)$ with $d\xv$
+if they are not familiar to the Lebesgue integral.
+
+Since all definitions can easily be expanded
+to the MO case,
+we discuss the single objective case for simplicity
+and mention how to expand to the MO case in Appendix~\ref{appx:generalization-tpe:section}.
+Throughout this paper, we use the following terms for the discussion later
+(see Figure~\ref{main:background:fig:similarity-conceptual} to get the insight):
+\begin{definition}[$\gamma$-quantile value]
+  Given a quantile $\gamma \in (0, 1]$
+  and a measurable function $f\mathrm{:}~ \X \rightarrow \mathbb{R}$,
+  $\gamma$-quantile value $f^\gamma \in \mathbb{R}$
+  is a real number such that$\mathrm{:}$
+  \begin{equation}
+    \begin{aligned}
+      f^\gamma \coloneqq \inf\biggl\{
+        f^\star \in \mathbb{R} ~\biggl|
+      \int_{\xv \in \X} \indic{f(\xv) \leq f^\star}
+      \frac{\mu(d\xv)}{\mu(\X)} \geq \gamma
+      \biggr\}.
+    \end{aligned}
+  \end{equation}
+\end{definition}
+In this paper, if $\X$ is a countable set,
+we only consider discrete dimensions
+such that $\{\frac{k}{n}\}_{k=0}^{n}$ ($n$ can be infinity).
+For example, when $D = 1$,
+we define $I_{k,n} \coloneqq [\frac{k}{n}, \frac{k+1}{n})$
+and $f(x) \coloneqq \sum_{k=0}^{n-1} \indic{x \in I_{k,n}} f(\frac{k}{n})$
+(if $n \rightarrow \infty$, we will take the limit of the RHS).
+Then we can relax a discrete function to a continuous function,
+and thus we obtain the $\gamma$-quantile value as defined above.
+\begin{definition}[$\gamma$-set]
+  Given a quantile $\gamma \in (0, 1]$,
+  $\gamma$-set $\Xg$ is defined as
+  $\Xg \coloneqq \{\xv \in \X \mid f(\xv) \leq f^\gamma\} \in \Bx$
+  where $\Bx \coloneqq \B_D \cap \X$ is the Borel body over $\X$.
+  \label{main:background:def:gamma-set}
+\end{definition}
+
+\begin{definition}[$\gamma$-set similarity]
+  Given two objective functions $f_1, f_2$
+  and $\gamma \in (0, 1]$,
+  let the $\gamma$-sets for $f_1, f_2$ be
+  $\Xg_1, \Xg_2$.
+  Then we define $\gamma$-set similarity
+  $s: \Bx \times \Bx \rightarrow [0, 1]$
+  between $f_1$ and $f_2$ as follows$\mathrm{:}$
+  \begin{equation}
+    \begin{aligned}
+      s(\Xg_1, \Xg_2) = \frac{\mu(\Xg_1 \cap \Xg_2)}{\mu(\Xg_1 \cup \Xg_2)}.
+    \end{aligned}
+  \end{equation}
+\end{definition}
+Note that those definitions rely on some assumptions described in Appendix~\ref{appx:assumptions:section}.

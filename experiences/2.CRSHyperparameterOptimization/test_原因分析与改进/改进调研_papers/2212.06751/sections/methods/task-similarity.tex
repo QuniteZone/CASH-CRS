@@ -1,0 +1,78 @@
+\subsection{Task Kernel}
+To compute the task kernel $k_t(t_i, t_j)$,
+the $\gamma$-set similarity visualized in Figure~\ref{main:background:fig:similarity-conceptual} (see Appendix~\ref{appx:preliminaries:section} for the formal definition) is employed.
+From Theorem~\ref{main:methods:theorem:convergence-of-gamma-similarity}
+in Appendix~\ref{appx:details-of-task-similarity:section},
+\begin{equation}
+\begin{aligned}
+  \hat{s}(\Dl_i, \Dl_j) \coloneqq \frac{
+    1 - \dtv(p_i, p_j)
+  }{
+    1 + \dtv(p_i, p_j)
+  }
+\end{aligned}
+\end{equation}
+almost surely converges
+to the $\gamma$-set similarity $s(\Xg_i, \Xg_j)$
+if we can guarantee the strong consistency of $p(\xv|\Dl_m)$
+for all $m = 1,\dots,T$
+where we define $p_m \coloneqq p(\xv | \Dl_m)$,
+$t_m$ as a meta-task
+for $m = 2, \dots, T$
+and $t_1$ as the target task,
+\begin{equation}
+\begin{aligned}
+  \dtv(p_i, p_j) \coloneqq 
+  \frac{1}{2}\int_{\xv \in \X} | p(\xv|\Dl_i) - p(\xv|\Dl_j)| d\xv 
+\end{aligned}
+\label{main:methods:eq:total-variation}
+\end{equation}
+is the total variation distance,
+and $p(\xv|\Dl_i)$ is estimated by KDE.
+Note that $\dtv(p_i, p_j)$
+is approximated simply via Monte-Carlo sampling.
+In short, we need to compute:
+\begin{enumerate}
+  \item KDEs of the top-$\gamma$-quantile observations in $\D_m$, and
+  \item $\dtv$ between the target task and each meta-task.
+\end{enumerate}
+Then we define the task kernel as follows:
+\begin{eqnarray}
+  k_t(t_i, t_j) = \left\{
+  \begin{array}{ll}
+    \frac{1}{T}
+     \hat{s}(\Dl_{i}, \Dl_{j})
+     & (i \neq j) \\
+     1 - \frac{1}{T}\sum_{k \neq i}
+     \hat{s}(\Dl_i, \Dl_k)
+     & (i = j)
+  \end{array}
+  \right..
+  \label{main:methods:eq:task-similarity}
+\end{eqnarray}
+Note that our task kernel is not strictly a kernel function as our task kernel does not satisfy semi-positive definite although it is still symmetric.
+The kernel is defined so that the summation over all tasks is $1$, and then KDEs are built as follows:
+\begin{equation}
+\begin{aligned}
+  p(\xv, t | \Dv^\prime) &=
+  \frac{1}{N_{\mathrm{all}}^\prime}
+  \sum_{m=1}^T k_t(t, t_m)
+  \sum_{n=1}^{N_m^\prime} k_x(\xv, \xv_{m,n}) \\
+  &= \frac{1}{N_{\mathrm{all}}^\prime}\sum_{m=1}^T
+  N_m^\prime k_t(t, t_m)
+  p(\xv | \D_m^\prime),
+\end{aligned}
+\end{equation}
+where $\Dv^\prime \coloneqq \{\D_m^\prime\}_{m=1}^T$
+is a set of subsets of the observations on the $m$-th
+task $\D^\prime_m = \{(\xv_{m,n}, f_m(\xv_{m,n}))\}_{n=i}^{i + N^\prime_m - 1}$, and
+$N_{\mathrm{all}}^\prime = \sum_{m=1}^T N_m^\prime$.
+In principle, $\D^\prime_m$ could be either $\Dl_m$ or $\Dg_m$.
+The advantages of this formulation are to
+(1) not be affected by the information from another task $t_m$
+if the task is \emph{dissimilar} from the target task $t_1$,
+i.e. $\hat{s}(t_1, t_m) = 0$,
+and
+(2) asymptotically converge to the original formulation as
+the sample size goes to infinity,
+i.e. $\lim_{N_1^\prime \rightarrow \infty} p(\xv,t|\Dv^\prime) = p(\xv | \D^\prime_1)$.

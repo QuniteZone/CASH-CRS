@@ -1,0 +1,131 @@
+In Appendix, $\mu$ is the Lebesgue measure defined on the search space $\X$ and $\B_D$ is the Borel body over $\mathbb{R}^D$ if not specified.
+
+\subsection{Task-Conditioned Acquisition Function}
+\label{appx:details-of-acq-fn:section}
+To begin with, we explain the transformation of TPE:
+\begin{equation}
+\begin{aligned}
+  \EI_{f^\gamma}[\xv |\D] &=
+  \int_{-\infty}^{f^\gamma} (f^\gamma - f)
+  p(f|\xv) df \\
+  &= \int_{-\infty}^{f^\gamma} (f^\gamma - f)
+  \frac{p(\xv|f, \D)p(f|\D)}{p(\xv|\D)}df \\
+  & ~~~~~(\because \mathrm{Bayes'~theorem}) \\
+  &= \frac{p(\xv|\Dl)}{p(\xv|\D)}
+  \underbrace{\int_{-\infty}^{f^\gamma} (f^\gamma - f) p(f|\D)df}_{
+    \mathrm{const~w.r.t.~}\xv
+  }
+  ~(\because \mathrm{Eq.}~(\ref{eq:l-and-g-trick})) \\
+  &\propto \frac{p(\xv|\Dl)}{\gamma p(\xv|\Dl) + (1 - \gamma)p(\xv|\Dg) }\\
+  &~\biggl(\because
+  p(\xv|\D) = \int_{-\infty}^\infty
+  p(\xv|f, \D)p(f|\D)df
+  \biggr).
+\end{aligned}
+\end{equation}
+In the same vein, we transform the task-conditioned AF:
+\begin{equation}
+\begin{aligned}
+  \EI_{f^\gamma}[\xv |t, \Dv] &= \int_{-\infty}^{f^\gamma}
+  (f^\gamma - f)p(f|\xv, t, \Dv) df \\
+  &= \int_{-\infty}^{f^\gamma}
+  (f^\gamma - f)
+  \frac{p(\xv, t|f, \Dv)p(f|\Dv)}{p(\xv,t|\Dv)}df \\
+  &~~~~~(\because \mathrm{Bayes'~theorem}).\\
+\end{aligned}
+\end{equation}
+To further transform, we assume the conditional shift~\cite{zhang2013domain}.
+In the conditional shift, we assume that
+all tasks have the same target PDF,
+i.e. $p(f|t_i) = p(f|t_j)$
+(see Figure~\ref{appx:detail-of-acq-fn:fig:identical-target-dist}).
+Since TPE considers ranks of observations
+and ignore the scale,
+the optimization of $f(\xv)$
+is equivalent to that of the quantile of $f(\xv)$.
+For this reason, the only requirement
+to achieve the conditional shift is to
+use the same quantile $\gamma$ for the split
+of observations $\D_m$ of all meta-tasks. 
+In Figure~\ref{appx:detail-of-acq-fn:fig:identical-target-dist},
+we visualize two functions
+and their quantile functions along
+with their target PDFs $p(f)$.
+As seen in the figure, the quantile functions
+equalize the target PDF
+while preserving the order of each point.
+Let $f$ be the quantile function (a mapping from $\X$ to $[0, 1]$) for convenience and then we obtain the following:
+\begin{eqnarray}
+  p(\xv, t|f, \Dv) \coloneqq \left\{
+  \begin{array}{ll}
+     p(\xv, t | \Dvl) & (f \leq \gamma) \\
+     p(\xv, t | \Dvg) & (f > \gamma)
+  \end{array}
+  \right.
+\end{eqnarray}
+where $\Dvl \coloneqq \{\Dl_m\}_{m=1}^T$ is a set of the $\gamma$-quantile 
+observations
+and the conditional shift plays a role to enable us
+to have a unique split point, which is at $f = \gamma$. 
+Then we can further transform as follows:
+\begin{align}
+  &\int_{-\infty}^{f^\gamma}
+  (f^\gamma - f)
+  \frac{p(\xv, t|f, \Dv)p(f|\Dv)}{p(\xv,t|\Dv)}df \nonumber \\
+  =& \int_{0}^{\gamma}
+  (\gamma - f)
+  \frac{p(\xv, t|f, \Dv)p(f|\Dv)}{p(\xv,t|\Dv)}df~(\because f \in [0, 1]) \nonumber
+  \\
+  =& \frac{p(\xv, t|\Dvl)}{p(\xv, t|\Dv)}
+  \underbrace{\int_{0}^\gamma p(f|\Dv) df}_{
+    \mathrm{const~w.r.t.~}\xv
+  }\nonumber \\
+  \propto &\frac{p(\xv, t|\Dvl)}{
+    \gamma p(\xv, t | \Dvl) + (1 - \gamma) p(\xv, t | \Dvg) 
+  }.
+\end{align}
+
+As seen in the equations above,
+since TPE always ignores the improvement term
+$f^\gamma - f$, we can actually view the AF as probability of improvement (PI).
+Note that the equivalence of PI and EI
+in the TPE formulation is already reported in
+prior works~\citeappx{watanabe2022ctpe,watanabe2023ctpe,song2022general}.
+Then the conditional shift can be explained in a more straightforward way.
+Since PI requires the binary classification of $\D$ into
+$\Dl$ or $\Dg$,
+$p(f | \D)$ just depends on our split.
+More specifically, 
+if we regard $f$ as $\indic{f \leq f^\gamma}$
+and then we simply get $p(f | \D)$
+as $p(f = 1 | \D) = |\Dl|/|\D| = \gamma$
+and $p(f = 0 | \D) = |\Dg|/|\D| = 1 - \gamma$.
+For this reason, the assumption is easily satisfied
+as long as we fix $\gamma$ for all tasks.
+Note that the $\gamma$-quantile in observations is usually better, i.e. $\Dl \rightarrow \X^{\gamma^\prime}$ s.t. $\gamma^\prime < \gamma$ as stated in Theorem~\ref{main:methods:theorem:gamma-set-converges}, than the true $\gamma$-quantile
+value $f^\gamma$ with a high probability when we use a non-random sampler
+as a non-random sampler usually performs better than random search.
+It implies that
+the quality of knowledge about top domains will be relatively low in meta-tasks
+if we have much more observations on the target task
+and our method might not be accelerated drastically although we can guarantee the conditional shift.
+We designed our task similarity to decay the similarity so that our method will not suffer from the knowledge dilution problem.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{figs/identical-target-dist.pdf}
+  \caption{
+    Examples of the quantile function.
+    When we transform a function into a quantile function,
+    we will get the uniform PDF.
+    \textbf{Top row}:
+    the shapes of the original functions $f_1(x), f_2(x)$ (\textbf{Right})
+    and the PDFs of each function (\textbf{Left}).
+    \textbf{Bottom row}:
+    the shapes of the quantile functions of $f_1(x), f_2(x)$ (\textbf{Right})
+    and the PDFs of each quantile function (\textbf{Left}).
+    After the quantile transformation, 
+    the target PDFs of each function perfectly match.
+  }
+  \label{appx:detail-of-acq-fn:fig:identical-target-dist}
+\end{figure*}

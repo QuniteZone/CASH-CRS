@@ -1,0 +1,140 @@
+{
+  "dataset_id": "hayes-roth_329",
+  "file_name": "hayes-roth_329.csv",
+  "task_type": "classification",
+  "evaluation": {
+    "total_configs_tested": 8,
+    "successful": 8,
+    "failed": 0,
+    "results": {
+      "RS_best": {
+        "status": "completed",
+        "score_1": 0.897436,
+        "score_2": 0.766117,
+        "score_3": 0.737374,
+        "avg_score": 0.800309,
+        "std_score": 0.069674,
+        "training_time_s": 0.02,
+        "config_id": "RS_best",
+        "algorithm": "libsvm_svc",
+        "best_hpo_loss": 0.102564,
+        "hyperparams": {
+          "C": 84.8597649865407,
+          "epsilon": 0.0001478832401,
+          "gamma": 0.2549146521505,
+          "kernel": "rbf",
+          "max_iter": 100,
+          "shrinking": "True",
+          "tol": 0.0002824938912
+        }
+      },
+      "BO_best": {
+        "status": "completed",
+        "score_1": 0.897436,
+        "score_2": 0.820247,
+        "score_3": 0.789899,
+        "avg_score": 0.835861,
+        "std_score": 0.045269,
+        "training_time_s": 2.67,
+        "config_id": "BO_best",
+        "algorithm": "gradient_boosting",
+        "best_hpo_loss": 0.102564,
+        "hyperparams": {
+          "criterion": "friedman_mse",
+          "learning_rate": 0.0572196572344,
+          "loss": "squared_error",
+          "max_depth": 2,
+          "max_features": 0.5067537411691,
+          "min_samples_leaf": 4,
+          "min_samples_split": 13,
+          "n_estimators": 340,
+          "subsample": 0.7675348594668
+        }
+      },
+      "AMG_best": {
+        "status": "completed",
+        "score_1": 0.871605,
+        "score_2": 0.820247,
+        "score_3": 0.783333,
+        "avg_score": 0.825062,
+        "std_score": 0.036197,
+        "training_time_s": 0.75,
+        "config_id": "AMG_best",
+        "algorithm": "random_forest",
+        "best_hpo_loss": 0.128395,
+        "hyperparams": {
+          "bootstrap": "True",
+          "criterion": "log_loss",
+          "max_depth": "None",
+          "max_features": 0.6113173870531,
+          "max_leaf_nodes": "None",
+          "min_impurity_decrease": 0.0,
+          "min_samples_leaf": 3,
+          "min_samples_split": 10,
+          "min_weight_fraction_leaf": 0.0,
+          "n_estimators": 379
+        }
+      },
+      "BASELINE_RandomForest": {
+        "status": "completed",
+        "score_1": 0.871605,
+        "score_2": 0.766117,
+        "score_3": 0.789899,
+        "avg_score": 0.809207,
+        "std_score": 0.045178,
+        "training_time_s": 0.2,
+        "config_id": "BASELINE_RandomForest",
+        "algorithm": "RandomForest"
+      },
+      "BASELINE_XGBoost": {
+        "status": "completed",
+        "score_1": 0.871605,
+        "score_2": 0.766117,
+        "score_3": 0.737374,
+        "avg_score": 0.791699,
+        "std_score": 0.057708,
+        "training_time_s": 0.07,
+        "config_id": "BASELINE_XGBoost",
+        "algorithm": "XGBoost"
+      },
+      "BASELINE_SVM": {
+        "status": "completed",
+        "score_1": 0.871605,
+        "score_2": 0.793651,
+        "score_3": 0.751196,
+        "avg_score": 0.805484,
+        "std_score": 0.049864,
+        "training_time_s": 0.01,
+        "config_id": "BASELINE_SVM",
+        "algorithm": "SVM"
+      },
+      "BASELINE_LogisticRegression": {
+        "status": "completed",
+        "score_1": 0.639683,
+        "score_2": 0.47679,
+        "score_3": 0.511111,
+        "avg_score": 0.542528,
+        "std_score": 0.070113,
+        "training_time_s": 0.01,
+        "config_id": "BASELINE_LogisticRegression",
+        "algorithm": "LogisticRegression"
+      },
+      "BASELINE_MLP": {
+        "status": "completed",
+        "score_1": 0.830769,
+        "score_2": 0.65812,
+        "score_3": 0.710918,
+        "avg_score": 0.733269,
+        "std_score": 0.072234,
+        "training_time_s": 0.27,
+        "config_id": "BASELINE_MLP",
+        "algorithm": "MLP"
+      }
+    },
+    "normalization": {
+      "method": "min_max",
+      "min_score_value": 0.542528,
+      "max_score_value": 0.835861
+    }
+  }
+}

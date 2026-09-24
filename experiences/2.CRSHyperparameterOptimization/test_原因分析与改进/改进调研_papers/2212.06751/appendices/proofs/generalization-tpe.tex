@@ -1,0 +1,63 @@
+\subsection{Generalization of Tree-Structured Parzen Estimator with Multi-Objective Optimization}
+\label{appx:generalization-tpe:section}
+As mentioned in the main paper,
+the extension of TPE to MO settings can be easily
+achieved using a rank metric $R$.
+For this reason, we stick to the single objective
+setting for simplicity;
+however, we describe the theoretical background
+for the extension here.
+We first reformulate PI
+(as mentioned previously the AF of TPE is equivalent to PI~\cite{watanabe2022ctpe,watanabe2023ctpe,song2022general})
+using the Lebesgue integral:
+\begin{equation}
+\begin{aligned}
+  &\mathrm{Riemann~formulation}\!: \\
+  &~~~~~~~~~~\prob(f \leq f^\gamma | \xv, \D) = \int_{-\infty}^{f^\gamma} p(f|\xv,\D) df \\
+  &\mathrm{Lebesgue~formulation}\!: \\
+  &~~~~~~~~~~\prob(f \leq  f^\gamma | \xv, \D) = \int_{\Y} p(f|\xv,\D) \indic{f \in \Y^\gamma} \mu_{\Y}(df)
+\end{aligned}
+\end{equation}
+where $\Y^\gamma \in \B_{\Y}$ is defined as
+the Borel body $\B_{\Y}$ over the objective space $\Y$
+and $\mu_{\Y}$ is the Lebesgue measure defined on $\Y$, and
+$\Y^\gamma$ is defined so that:
+\begin{equation}
+\begin{aligned}
+  \gamma \coloneqq 
+  \frac{
+    \int_{\Y} p(f|\xv,\D) \indic{f \in \Y^\gamma} \mu_{\Y}(df)
+  }{
+    \int_{\Y} p(f|\xv,\D) \mu_{\Y}(df)
+  }
+\end{aligned}
+\end{equation}
+holds.
+For example, $\Y^\gamma = (-\infty, f^\gamma]$ in the 1D example
+and $\Y^\gamma = \{ f \in \Y \mid R(f) \leq R(f^\gamma) \}$
+in MO cases.
+In MO cases, only the Lebesgue formulation could be strictly
+defined and we compute PI as follows:
+\begin{equation}
+\begin{aligned}
+  \prob(\fv \preceq  \fv^\gamma | \xv, \D)
+  &\coloneqq
+  \prob(R(\fv) \leq  R(\fv^\gamma) | \xv, \D) \\
+  &=
+  \int_{\Y} p(\fv|\xv,\D) \indic{\fv \in \Y^\gamma} \mu_{\Y}(d\fv)
+\end{aligned}
+\end{equation}
+where $\preceq$ is an operator
+such that $\fv$ is equally good
+or better than $\fv^\gamma$
+based on a rank metric $R: \mathbb{R}^m \rightarrow \mathbb{R}$
+for an objective vector $\fv$.
+For example,
+in the single objective case,
+$\Y^\gamma$ is just $(-\infty, f^\gamma]$
+and $R(f) = f$.
+In MO cases,
+we used the non-dominated rank
+and the crowding distance as $R$.
+In principle, MO settings fall back to the single objective setting
+after we apply $R$ to an objective vector $\fv$.

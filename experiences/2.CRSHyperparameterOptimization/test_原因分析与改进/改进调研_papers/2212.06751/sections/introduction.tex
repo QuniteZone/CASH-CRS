@@ -1,0 +1,88 @@
+\section{Introduction}
+\label{main:section:introduction}
+Hyperparameter optimization (HPO) is a critical step in achieving
+strong performance in deep learning~\cite{chen2018bayesian,henderson-aaai18a}.
+Additionally, practitioners are often faced with the trade-off between
+important metrics, such as accuracy, latency of inference, memory usage, and
+algorithmic fairness~\cite{schmucker2020multi,candelieri2022fair}.
+However, exploring the Pareto front of multiple objectives is more complex than single-objective optimization,
+making it particularly important to accelerate multi-objective (MO) optimization.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.48\textwidth]{figs/similarity-conceptual.pdf}
+  \vspace{-6mm}
+  \caption{
+    The conceptual visualization of
+    \emph{$\gamma$-set similarity} measure.
+    \textbf{Top row}: the $\gamma$-sets of each task.
+    The dots show the top-$\gamma$-quantile observations in both tasks.
+    \textbf{Bottom row}: the $\gamma$-set similarity is measured
+    via intersection over union
+    of the top-$\gamma$-quantile domain,
+    which we define \emph{$\gamma$-set};
+    see Definition~\ref{main:background:def:gamma-set} in Appendix~\ref{appx:preliminaries:section} for more details.
+  }
+  \vspace{-4mm}
+  \label{main:background:fig:similarity-conceptual}
+\end{figure}
+
+To accelerate HPO,
+a large body of work on meta-learning has been actively conducted, as surveyed, e.g., by Vanschoren~\shortcite{vanschoren2019meta}.
+In the context of HPO, meta-learning mainly focuses on
+the knowledge transfer of metadata in Bayesian optimization
+(BO)~\cite{swersky2013multi,wistuba2016two,feurer2018practical,perrone2018scalable,salinas2020quantile,Volpp2020Meta-Learning}.
+These methods use meta information in Gaussian process (GP) regression to yield
+more informed surrogates or an improved acquisition function (AF)
+for the target dataset, making them applicable to existing MO-BO methods,
+such as ParEGO~\cite{knowles2006parego} and
+SMS-EGO~\cite{ponweiser2008multiobjective}.
+However, recent works reported that a variant of BO called
+MO tree-structured Parzen estimator (MO-TPE)~\cite{ozaki2020multiobjective,ozaki2022multiobjective}
+is more effective than the aforementioned GP-based methods in expensive MO settings.
+Since MO-TPE uses kernel density estimators (KDEs) instead of GPs,
+existing meta-learning methods are not directly applicable,
+and a meta-learning procedure for TPE is yet to be explored.
+
+To address this issue,
+we propose a meta-learning method for TPE on non-hierarchical spaces,
+i.e. search space does not include any conditional parameters,
+using a new task kernel.
+Our method models the joint probability density function (PDF) of
+an HP configuration $\xv$ and a task $t$
+using a new task kernel $k_t(t_i, t_j)$.
+We calculate the task kernel by using
+the intersection-over-union-based new similarity measure,
+which we call \emph{$\gamma$-set similarity},
+as visualized in
+Figure~\ref{main:background:fig:similarity-conceptual}.
+Note that we describe the theoretical details in
+Appendix~\ref{appx:details-of-meta-learning-tpe:section}.
+Although this task kernel
+successfully works well in many cases,
+its performance is degraded under some circumstances, such as
+for high-dimensional spaces or when transferring knowledge from slightly dissimilar tasks.
+To alleviate this performance degradation,
+we analytically discuss and address the issues in this task kernel
+by (1) dimension reduction based on HP importance (HPI)
+and (2) an $\epsilon$-greedy algorithm to determine the next HP configuration.
+
+In our experiments,
+we demonstrate that our method successfully speeds up MO-TPE
+(or at least recovers the performance of MO-TPE when meta-tasks are not similar).
+The effectiveness of our method was also validated externally by winning the
+\emph{AutoML 2022 competition on ``Multiobjective Hyperparameter Optimization for Transformers''}.
+Note that this paper serves as the public announcement of the winner solution as well.
+
+In summary, the main contributions of this paper are to:
+\begin{enumerate}
+  \item extend TPE acquisition function (AF) to the meta-learning setting
+        using a new task kernel,
+        \vspace{-1mm}
+  \item discuss the drawbacks of the task kernel
+        and provide the solutions to them, and
+        \vspace{-1mm}
+  \item validate the performance of our method on real-world tabular benchmarks next to the external competition.
+        \vspace{-2mm}
+\end{enumerate}
+To facilitate reproducibility, our source code is available at \url{https://github.com/nabenabe0928/meta-learn-tpe}.

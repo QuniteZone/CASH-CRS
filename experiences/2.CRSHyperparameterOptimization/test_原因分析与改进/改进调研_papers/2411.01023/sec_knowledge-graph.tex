@@ -1,0 +1,88 @@
+\section{Knowledge Graph Design}
+\label{sec:kg_design}
+The goal of this work is to design a KG capable of capturing ML workflows together with users' information, which then will be leveraged with the objective of facilitating the creation of analytical workflows. First, the new concepts that have been included in the KG are introduced, with special attention to the user intents. Then, we explain the domain and scope of the graph, the reused resources for its creation and finally the design of its classes and properties. The resulting KG will define the expressivity considered in the rest of the paper. 
+
+\subsection{Preliminaries}
+\label{sec:user_input}
+Let us start with a brief explanation of the new user’s input classes that are being considered in this work, which are not present in the ontologies presented in Section~\ref{sec:related_work} (see Table~\ref{tab:comparison}), and that will be modeled in the KG.
+\subsubsection{User Intents}
+User intents in the context of data analysis state, at different levels of abstraction, the main goal of the analysis in which the user is interested without specifying the details of how it should be accomplished. Correctly identifying user intents is crucial for the generation of fit-for-purpose workflows. In a high level view, intents can be classified in five different groups~\cite{intentional}:
+\begin{itemize}
+    \item \textbf{Describe}: the aim is to provide a description of the instances or variables of the dataset. For example, clustering techniques or outlier detection methods could be used for this purpose.
+    \item \textbf{Assess}: the focus is on providing assessment of the performance of different processes or on comparing them to a baseline. Therefore, techniques such as benchmarking or KPI assessment are usually applied for this purpose.
+    \item \textbf{Explain}: the aim is to provide an explanation of the relations between instances and/or variables, usually by capturing the hidden relationships between them.  Methods related to statistical tests are the most common in this category.
+    \item \textbf{Predict}: the goal is to forecast a future event or to predict the likelihood of a particular outcome. Classification and Regression algorithms can be found in this group.
+    \item \textbf{Suggest}: the aim is to provide recommendations for future interactions. Therefore, Recommender Systems or Association Rule Learning are used to achieve this purpose.
+\end{itemize}
+
+In order to support the automated creation of DA workflows, we propose to represent intents within a hierarchical structure that ultimately relates them to concrete pieces of code that can be executed (see Figure~\ref{fig:intent}). Notice that the objective of this hierarchy is to provide a method to represent intents and their relationships, rather than providing a complete ontology for this domain. In this hierarchy, the intents listed above are located in the upper level, while the concrete ML tasks corresponding to them can be found in the subsequent tier. For instance, the \textit{Predict} intent can be broken down into \textit{Classification}, \textit{Regression} and \textit{Forecasting} tasks, the \textit{Explain} intent into \textit{Summarize} and \textit{Analyze} or the \textit{Assess} intent into \textit{Validate} and \textit{Compare}. Following the hierarchical structure, the different ML algorithms can also be paired to the ML tasks they address, and finally concrete implementations for the algorithms are located in the lowest level of the hierarchy. 
+
+It must be noted that a particular ML algorithm can satisfy different Intents depending on its usage. For instance, Linear Regression satisfies the \textit{Predict} intent when the goal is to predict the target variable based on the values of the explanatory variables, but it also satisfies the \textit{Explain} intent when the coefficients given by the algorithm to the different explanatory variables are studied. 
+
+
+
+\begin{figure}[htpb]
+    \centering
+    \includegraphics[width=1\textwidth]{Intent_Constraint.png}
+  \caption{Hierarchy of Intents and Algorithm Constraints.}
+  \label{fig:intent}
+\end{figure}
+
+\subsubsection{Constraints/Preferences}
+The user can state some constraints and preferences on the workflow to be generated. For instance, some constraints could be: 
+\begin{itemize}
+    \item \textbf{Algorithm Constraints}: the users can specify if they want a specific algorithm to be used or to be dismissed by the generator. As it can be seen in Figure~\ref{fig:intent}, forcing the system to use an algorithm also constrains the possible Intents. 
+    \item \textbf{Hyperparameter Constraints}: the user can place constraints on the hyperparameter values. These constraints may require the value to meet specific conditions, such as having a minimum or maximum value or being equal to a predetermined one.
+    \item \textbf{Workflow Constraints}: the user can limit, for instance,  the time or memory allocated to workflow optimization.
+\end{itemize}
+
+It is clear that the user can pose constraints not only on the elements mentioned above but on every element of a data analytics process. For that, the KG graph has been designed in a flexible manner to enable effectively representing them, as will be described in Section~\ref{sec:kgc}.
+
+\subsubsection{Evaluation Requirements} 
+The evaluation requirements refer to the metrics that the users want to optimize (e.g., minimize, maximize, etc.) and how they want to evaluate them (e.g., cross validation, benchmarking, train-test split, etc.). These metrics will guide the optimization of the workflow and depend on the user intents (e.g., for classification tasks metrics such as accuracy, recall or F1-score are used, while for regression tasks the metrics could be RMSE or MAE).
+\newline
+\newline
+A complete example of an expected user input can be seen in Figure~\ref{fig:input}.
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.55\textwidth]{Input_new.png}
+  \caption[User Input]{Example of User Input.}
+  \label{fig:input}
+\end{figure}
+
+
+\subsection{Design Methodology}
+A KG has been developed to establish a standardized terminology for annotating ML workflows. The methodology used for its creation is based on the one presented in~\cite{ontology101}, whose steps (although modified for this work's characteristics) are explained next.
+
+\subsubsection{Domain and scope}
+The KG has been designed to cover all the processes of the creation of ML analytical flows. For that, it should represent the different steps of the workflows, their characteristics and how they are connected. Moreover, it should take the user into account, by annotating their interaction, both the input (e.g., datasets with its characteristics, preferences, etc.) and the output (i.e., feedback), and their context (e.g., user’s education, user’s organization, etc.). The KG should be able to answer general queries about the DA process (e.g., Which preprocessing algorithm is more frequently used before a Random Forest classifier?) but also user specific questions (e.g., Which algorithm constraints has \textit{user-11} previously used with multiclass classification problems?).
+
+\subsubsection{Reusing existing resources}
+\label{sec:reuse}
+When designing KGs, data engineers are encouraged to utilize existing ones if possible as, besides reducing the effort required to model a domain, reusing existing ontologies enhances interoperability across existing and future applications.
+
+For the design and creation of the proposed KG, two different existing ontologies have been reused. First of all, the well known Person\footnote{https://schema.org/Person} ontology has been reused to define the user. It can capture relevant information, which could be leveraged in the workflow recommendation process (e.g., the users' level of expertise, their interests, etc.).
+    \begin{figure}[h]
+    \centering
+    \includegraphics[scale=0.55]{DMOP_Hierarchy.png}
+    \caption[DMOP Hierarchy]{Examples of the DMOP class hierarchies.}
+    \label{fig:DMOP}
+    \end{figure}
+
+Then, from the DA ontologies presented in Section~\ref{sec:related_work}, DMOP has been chosen for reuse, as it is an ontology designed to support informed decision-making at various points of the DA process. Concretely, it focuses on the automation of algorithm selection by providing annotations of the characteristics of the different workflow steps. This feature makes DMOP stand out among the other options, as although they all model the different parts of analytics workflows, they do not capture the characteristics of the components. Concretely the DMOP's Dataset and Algorithm classes have been reused. The former allows to describe a dataset, with its features and characteristics, while the latter contains many subclasses that classify and annotate a wide range of different algorithms (see Figure~\ref{fig:DMOP}). For instance, the subclass \textit{MultivariateTreeInductiveAlgorithms} (which are instantiated with algorithms like Random Forests) has the property \textit{ToleratesIrrelevantFeatures} and \textit{HandlesCategoricalFeatures}, which can be useful for the automatic creation of pipelines. This ontology is not exhaustive in the algorithms (mainly due to the appearance of new ML techniques over time), hence new classes have been incorporated to it (see Section~\ref{sec:supplementary}). The usage of DMOP influenced the decision of the representation language, which has been OWL~\cite{owl}.
+
+\subsubsection{Knowledge Graph's Contents}
+\label{sec:kgc}
+The central part of the KG (see Figure~\ref{fig:kg}) is the requested task (\textit{Task}), which is defined by a user (\textit{User}), and is linked to the new concepts introduced in Section~\ref{sec:user_input}, namely the user's intent (\textit{Intent}), the evaluation requirements (\textit{Evaluation Requirement}) and the constraints (\textit{Constraint}) that the user defined for the requested task. For the latter, the \textit{isHard} relation has been introduced, which has been created in order to model with the same structure constraints and preferences (i.e., when a constraint entity is linked through an \textit{isHard} relation to True, we are representing a constraint, and a preference when it is linked to False). The task is achieved by a workflow (\textit{Workflow}), which is linked to the data used (\textit{Dataset}), the results (\textit{Model Evaluation}), the user's feedback (\textit{Feedback}) and it's different steps (\textit{Step}). The latter contains information about the algorithms used (\textit{Algorithm}) and their hyperparameters (\textit{Hyperparameter}). The different steps are linked with the \textit{followedBy} relation, which has been modeled without cardinality restrictions, hence a particular step can be linked to multiple others (either proceeding or succeeding it) enabling the representation of complex and non-linear workflows.
+
+
+Regarding the reused classes (see the green and purple classes in Figure~\ref{fig:kg}), the \textit{User} class has been defined by mapping it to the \textit{Person} class in the Person ontology. Likewise, the \textit{Dataset} and \textit{Algorithm} classes have respectively been mapped to the \textit{DM-Dataset} and \textit{DM-Algorithm} classes in the DMOP ontology. Additionally, the superclass \textit{DatasetCharacteristics} and its corresponding subclasses have also been reused and extended to incorporate the desired characteristics (see Table~\ref{tab:features}).  
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{KG.jpg}
+  \caption[KG Classes and Properties]{Overview of the KG's classes and properties.}
+  \label{fig:kg}
+\end{figure*}
+
+As will be seen in Section~\ref{sec:workflow_instantiation}, the proposed KG is able to capture all the workflows generated by popular AutoML tools.

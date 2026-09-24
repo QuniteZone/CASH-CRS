@@ -1,0 +1,20 @@
+\section{Problem setting}
+\label{sec:def}
+
+In this section, we provide the formulation of the problem of employing dataset representation in meta-learning tasks. In Figure~\ref{img:methodology-graph}, we show the defined components and their workflow. First, we train encoder $\phi$ on OpenML's subset $\mathbfcal{D}_{rep}$. The encoder is either \textit{liltab} or D2V. Next, we create representations of datasets from the train and test set $\mathbfcal{D}_{train}$, $\mathbfcal{D}_{test}$. The origin of these datasets is either the UCI repository or metaMIMIC, depending on the experiment setting. In the next step, we create a mapping between the datasets from $\mathbfcal{D}_{train}$ and the corresponding best configurations of hyperparameters (HP) for the predictive algorithm, elastic net, and XGBoost. Having this mapping and the distances from a single dataset from test set $\mathcal{D}_{i}$ to datasets from $\mathbfcal{D}_{train}$, we run BO with warm-start chosen among best configurations for 10 closest datasets from $\mathbfcal{D}_{train}$.
+
+As shown in the Figure \ref{img:methodology-graph}, our experiment setting follows a two-step process of solving meta-tasks provided in~\citep{jomaa_dataset2vec_2021}:  
+\begin{inparaenum}[(1)]
+    \item finding the representation in the common vector space  of heterogeneous tabular datasets,
+    \item using representation as an input to the meta-model which solves the meta-task.
+\end{inparaenum}
+
+We use the BO warm-start in our experiments due to its popularity in research \citep{james_bergstra_algorithms_2011, nicoletta_del_buono_methods_2020, xiyuan_liu_efficient_2020, a_helen_victoria_automatic_2021} and its significance in the speeding up the BO process. The obtained results are compared with baselines that do not use a data structure to propose a candidate for warm-start.
+
+\begin{figure}[!h]
+     \centering
+     \includegraphics[width=\textwidth]{img/schemat.png}
+     \caption{The workflow of the performed experiment. We denote datasets using dark blue color, their representations using light blue, and all other components using grey.}
+     \label{img:methodology-graph}
+
+\end{figure}

@@ -1,0 +1,101 @@
+% TODO: \cite ---> \cite
+
+\section{Background}
+\label{main:background:section}
+
+\subsection{Bayesian Optimization (BO)}
+Suppose we would like to \textbf{minimize} a loss
+metric $f(\xv)$,
+then HPO can be formalized as follows:
+\begin{equation}
+\begin{aligned}
+  \xopt \in \argmin_{\xv \in \X} f(\xv)
+\end{aligned}
+\end{equation}
+where $\X \coloneqq \X_1 \times \dots \X_D \subseteq \mathbb{R}^D$
+is the search space and
+$\X_d \subseteq \mathbb{R}$ ($d = 1,\dots,D$) is the domain of the $d$-th HP.
+In Bayesian optimization (BO)~\cite{brochu-arXiv10a,shahriari-ieee16a,garnett-bayesian22},
+we assume that $f(\xv)$
+is expensive, and we consider the optimization
+in a surrogate space given observations $\D$.
+First, we build a predictive model $p(f|\xv, \D)$.
+Then, the optimization in each iteration is replaced
+with the optimization of the so-called AF.
+A common choice for the AF is
+the following expected improvement~\cite{jones1998efficient}:
+\begin{equation}
+  \begin{aligned}
+    \mathrm{EI}_{f^\star}[\xv | \D] = 
+    \int_{-\infty}^{f^\star}
+    (f^\star - f)p(f | \xv, \D) df.
+  \end{aligned}
+  \label{expected-improvement-eq}
+\end{equation}
+Another common choice is the following probability of improvement (PI)~\cite{kushner1964new}:
+\begin{equation}
+  \begin{aligned}
+    \prob[f \leq f^\star | \xv, \D] =
+    \int_{-\infty}^{f^\star} p(f | \xv, \D) df.
+  \end{aligned}
+\end{equation}
+
+\subsection{Tree-Structured Parzen Estimator (TPE)}
+TPE~\cite{bergstra2011algorithms,bergstra2013making}
+is a variant of BO methods and it uses the expected improvement.
+See Watanabe~\shortcite{watanabe2023tpe} to better understand the algorithm components.
+To transform Eq.~(\ref{expected-improvement-eq}),
+we define the following:
+\begin{eqnarray}
+  p(\xv | f, \D) \coloneqq \left\{
+  \begin{array}{ll}
+     p(\xv | \Dl) & (f \leq f^\gamma) \\
+     p(\xv | \Dg) & (f > f^\gamma)
+  \end{array}
+  \right.
+  \label{eq:l-and-g-trick}
+\end{eqnarray}
+where $\Dl, \Dg$ are the observations 
+with $f(\xv_n) \leq f^\gamma$ and $f(\xv_n) > f^\gamma$, respectively.
+$f^\gamma$ is determined such that $f^\gamma$ is
+the $\lceil \gamma |\D| \rceil$-th best observation in $\D$.
+Note that $p(\xv | \Dl), p(\xv | \Dg)$
+are built by KDE.
+Combining Eqs.~(\ref{expected-improvement-eq}), (\ref{eq:l-and-g-trick})
+and Bayes' theorem,
+the AF of TPE is computed as~\cite{bergstra2011algorithms}:
+\begin{equation}
+\begin{aligned}
+  \mathrm{EI}_{f^\gamma}[\xv | \D]
+  &\rank \frac{p(\xv | \Dl)}{p(\xv | \Dg)}.
+\end{aligned}
+\label{tpe-transformation}
+\end{equation}
+Note that $\phi(\xv) \rank \psi(\xv)$ implies
+the order isomorphic and 
+$\forall \xv, \xv^\prime \in \X, \phi(\xv) \leq \phi(\xv^\prime) \Leftrightarrow \psi(\xv) \leq \psi(\xv^\prime)$ holds.
+In each iteration, TPE samples configurations from
+$p(\xv | \Dl)$ and takes the configuration
+that satisfies the maximum density ratio
+among the samples.
+Note that although our task kernel cannot be computed for tree-structured search space,
+a.k.a. non-hierarchical search space, we use the name tree-structured Parzen estimator because this name is already recognized as a BO method using the density ratio of KDEs.
+
+\subsection{Multi-Objective TPE (MO-TPE)}
+MO-TPE~\cite{ozaki2020multiobjective,ozaki2022multiobjective}
+is a generalization of TPE
+with MO settings which falls back to the original TPE
+in case of single-objective settings.
+MO-TPE also uses the density ratio $p(\xv | \Dl) / p(\xv|\Dg)$
+and picks the configuration with the best AF value
+at each iteration.
+The only difference from the original TPE is the split algorithm
+of $\D$ into $\Dl$ and $\Dg$.
+MO-TPE uses the HV subset selection
+problem (HSSP)~\cite{bader2011hype} to obtain $\Dl$.
+HSSP tie-breaks configurations with the same non-domination rank based on the HV contribution.
+MO-TPE is reduced to the original TPE when we apply it to a single objective problem.
+In this paper, we replace HSSP with a simple tie-breaking method
+based on the crowding distance~\cite{deb2002fast}
+as this method does not require HV calculation,
+which can be highly expensive.

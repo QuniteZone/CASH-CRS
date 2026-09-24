@@ -1,0 +1,49 @@
+\vspace{-1.3em}
+\section{Experiments}\label{sec:experiments} 
+\vspace{-2.7em}
+\begin{figure}
+    \includegraphics[width=1.0\textwidth, height=0.5\textwidth]{figure/comparison-chart.pdf}
+\vspace{-2.5em}
+    \caption{
+    Validation error curves for optimizing $8$ hyperparameters of a CNN network on two CIFAR-10 and SVHN.
+    Left, we compare the optimization progress on CIFAR-10 when not using a source dataset, when using MNIST as a source dataset, when using SVHN as a source dataset, and finally when using the top-performing SVHN hyperparameter values but without using the mapping function $g$ to adapt them to CIFAR-10, i.e. with linear mapping. 
+    Right, we compare the optimization progress on SVHN when not using a source dataset,  when using MNIST as a source dataset, and when mapping the top-performing MNIST hyperparameters without adaptation.
+ }
+    \label{fig:charts}
+\end{figure}
+\vspace{-1.3em}
+
+We designed two experiments to demonstrate the efficiency of the \mn~method compared against a baseline method that does not use knowledge transfer.
+As a baseline we choose the recently proposed HORD method~\cite{ilievski2016non} since it was shown to obtain state-of-the-art performance on most hyperparameter optimization tasks.
+
+We only compare to this baseline method since we cannot compare to~\cite{feurer2015initializing} as their method is designed to transfer hyperparameters only of a subset of the \textit{same} dataset.
+We also cannot compare to~\cite{yogatama2014efficient} as their work deals with transfer between general purpose datasets of small size ($<5{,}000$ samples).
+Further, they have not made their method's code public so due to time constraints we leave the reimplementation and subsequent comparison of their method for future work.
+
+In both experiments, we optimize $8$ hyperparameters of a convolutional neural network (CNN).
+We use stochastic gradient descent algorithm to train the network, and optimize its learning rate and momentum. 
+We also optimize the number of nodes in fully-connected layers and the dropout rate. 
+We apply the CNN network on three computer vision benchmark datasets: MNIST, SVHN, and CIFAR-10.
+We give details of the CNN, the hyperparameters with their ranges, and datasets details in the supplementary.
+
+In the first experiment, we apply the CNN network on the CIFAR-10 dataset and optimize its hyperparameters.
+We compare the optimization progress on CIFAR-10 when not using a source dataset (denoted as ``Without transfer'') against the optimization progress when using MNIST as a source dataset and against when using SVHN as a source dataset. 
+Since MNIST contains \textit{grayscale} images of digits, transferring the hyperparameter configurations to the task of classifying \textit{color} images of the everyday objects found in CIFAR-10 requires a complex mapping function. 
+Further, simple CNN networks typically achieve a validation error of around $2\%$ on the relatively easy task of classifying MNIST digits, but when applied to the CIFAR-10 dataset they achieve an error of around $37\%$.
+Similarly, SVHN contains color images of house numbers, so here simple CNN typically achieves an error of around $16\%$.
+This means, the hyperparameter mapping function of \mn~should also learn how to deal with the different scale of the validation error.
+Nonetheless, \mn~successfully maps the best found hyperparameters from SVHN to CIFAR-10 and reaches a validation error using five times less evaluations than the baseline method.
+The progress is slightly less when using MNIST as source dataset since its task is much easier than SVHN or CIFAR-10. 
+Next, we demonstrate the ability of the hyperparameter mapping function to adapt the source hyperparameters to appropriate target hyperparameters. 
+For this, we perform an optimization where we sort the hyperparameters according to the validation error on the source dataset and then, in that order, directly evaluate them on the target dataset.
+Here we use SVHN as a source dataset and denote the optimization as ``SVHN-linear''.
+As expected, this sort of optimization starts with low error, but fails to make progress since its not able to properly adapt the hyperparameters (e.g., number of nodes) to a more complex dataset such as CIFAR-10.
+
+In the second experiment, we apply the same CNN network on the SVHN dataset and optimize the same hyperparameters.
+We compare the optimization progress without knowledge transfer against the optimization progress with knowledge transfer from optimization on MNIST.
+Similar to experiment~1, the \mn~method achieves low validation errors while using as much as three times less evaluations than the baseline method.
+We again demonstrate the effectiveness of the transfer function as it can map hyperparameter values that achieve much lower validation error than the optimization where we directly use the source hyperparameter values.
+
+We illustrate each optimization with Figure~\ref{fig:charts} by reporting the mean best validation error per hyperparameter evaluation over five trials using different random seeds.
+
+

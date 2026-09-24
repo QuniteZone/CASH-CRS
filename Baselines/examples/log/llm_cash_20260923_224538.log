@@ -1,0 +1,68 @@
+2026-09-23 22:45:38 [INFO] ============================================================
+2026-09-23 22:45:38 [INFO] LLM-CASH Baseline: iris | 25 iterations | accuracy
+2026-09-23 22:45:38 [INFO] ============================================================
+2026-09-23 22:45:38 [INFO] mode=meta_informed | n_configs_per_query=10 | model=deepseek-flash | base=https://api.deepseek.com | key=已设置
+2026-09-23 22:45:38 [INFO] ============================================================
+2026-09-23 22:45:38 [INFO] Raw split 60/20/20: train=90 validation=30 test=30 | task=classification
+2026-09-23 22:45:38 [INFO] LLM-CASH task metadata: dataset=volcanoes-a2_1528 type=classification n_train=1136 n_test=487 features=3 (num=3, cat=0)
+2026-09-23 22:45:38 [INFO] LLM-CASH task metadata: dataset=microaggregation2_41671 type=classification n_train=14000 n_test=6000 features=20 (num=10, cat=10)
+2026-09-23 22:45:38 [INFO] LLM-CASH task metadata: dataset=walking-activity_1509 type=classification n_train=104532 n_test=44800 features=4 (num=4, cat=0)
+2026-09-23 22:45:39 [INFO] LLM-CASH 历史知识读取: {'scanned': 10000, 'metadata_extractions': 3, 'accepted': 8, 'task_limit': 9985, 'config_limit': 7, 'scan_limit_reached': True}
+2026-09-23 22:45:39 [INFO] LLM-CASH 初始化完成：mode=meta_informed 任务类型=classification 算法数=22 历史任务数=3 提示词字符数=22704 [历史池: CQ 历史适配：3 个任务，8 个配置；字符上限=40000]
+2026-09-23 22:45:39 [INFO] LLM-CASH: 提示词已保存到 /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Baselines/examples/outputs/prompts/llm_cash_iris_meta_informed_20260923_224539.txt
+2026-09-23 22:46:02 [INFO] Training decision_tree             | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:02 [INFO] LLM-CASH 累计统计：ask=1 query=1 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=10 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:02 [INFO] Training extra_trees               | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:03 [INFO] LLM-CASH 累计统计：ask=2 query=1 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=10 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:03 [INFO] Training gaussian_nb               | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:03 [INFO] LLM-CASH 累计统计：ask=3 query=1 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=10 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:03 [INFO] Training gradient_boosting         | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:03 [INFO] LLM-CASH 累计统计：ask=4 query=1 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=10 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:03 [INFO] Training k_nearest_neighbors       | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:03 [INFO] LLM-CASH 累计统计：ask=5 query=1 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=10 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:03 [INFO] Training libsvm_svc                | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:03 [INFO] LLM-CASH 累计统计：ask=6 query=1 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=10 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:03 [INFO] Training lightgbm                  | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:03 [INFO] LLM-CASH 累计统计：ask=7 query=1 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=10 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:03 [INFO] Training linear_model              | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:03 [INFO] LLM-CASH 累计统计：ask=8 query=1 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=10 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:03 [INFO] Training mlp                       | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:03 [INFO] LLM-CASH 累计统计：ask=9 query=1 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=10 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:03 [INFO] Training random_forest             | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:03 [INFO] LLM-CASH 累计统计：ask=10 query=1 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=10 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:03 [INFO] Iter 10/25 | best loss=0.066667
+2026-09-23 22:46:31 [INFO] Training decision_tree             | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:31 [INFO] LLM-CASH 累计统计：ask=11 query=2 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=20 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:31 [INFO] Training extra_trees               | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:31 [INFO] LLM-CASH 累计统计：ask=12 query=2 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=20 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:31 [INFO] Training gradient_boosting         | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:31 [INFO] LLM-CASH 累计统计：ask=13 query=2 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=20 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:31 [INFO] Training k_nearest_neighbors       | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:31 [INFO] LLM-CASH 累计统计：ask=14 query=2 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=20 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:31 [INFO] Training k_nearest_neighbors       | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:31 [INFO] LLM-CASH 累计统计：ask=15 query=2 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=20 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:31 [INFO] Training lda                       | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:31 [INFO] LLM-CASH 累计统计：ask=16 query=2 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=20 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:31 [INFO] Training libsvm_svc                | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:31 [INFO] LLM-CASH 累计统计：ask=17 query=2 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=20 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:31 [INFO] Training libsvm_svc                | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:31 [INFO] LLM-CASH 累计统计：ask=18 query=2 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=20 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:31 [INFO] Training linear_model              | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:31 [INFO] LLM-CASH 累计统计：ask=19 query=2 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=20 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:31 [INFO] Training random_forest             | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:46:31 [INFO] LLM-CASH 累计统计：ask=20 query=2 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=20 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:46:31 [INFO] Iter 20/25 | best loss=0.066667
+2026-09-23 22:49:07 [INFO] Training decision_tree             | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:49:07 [INFO] LLM-CASH 累计统计：ask=21 query=3 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=30 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:49:07 [INFO] Training extra_trees               | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:49:07 [INFO] LLM-CASH 累计统计：ask=22 query=3 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=30 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:49:07 [INFO] Training gaussian_nb               | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:49:07 [INFO] LLM-CASH 累计统计：ask=23 query=3 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=30 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:49:07 [INFO] Training k_nearest_neighbors       | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:49:07 [INFO] LLM-CASH 累计统计：ask=24 query=3 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=30 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:49:07 [INFO] Training k_nearest_neighbors       | X_train=(90, 4) | seed=42 | task=classification
+2026-09-23 22:49:07 [INFO] LLM-CASH 累计统计：ask=25 query=3 llm_call_fail=0 parse_fail=0 model_unknown=0 build_ok=30 partial=0 build_fail=0 llm_config_rate=1.000
+2026-09-23 22:49:07 [INFO] Results saved: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Baselines/examples/outputs/llm_cash_iris_518313966880_20260923_224907.csv.gz  (25 trials)
+2026-09-23 22:49:07 [INFO] Training extra_trees               | X_train=(120, 4) | seed=42 | task=classification
+2026-09-23 22:49:07 [INFO] Final test result saved: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Baselines/examples/outputs/llm_cash_iris_518313966880_20260923_224907.final.csv.gz
+2026-09-23 22:49:07 [INFO] Results: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Baselines/examples/outputs/llm_cash_iris_518313966880_20260923_224907.csv.gz

@@ -1,0 +1,81 @@
+> **题目**：Why do tree-based models still outperform deep learning on typical tabular data?
+>
+> **文件**：[Why do tree-based models still outperform deep learning on typical tabular data.pdf](d:\QuniteZoneData\研究生资料\2.研究方向及CASH问题\2.CASH问题研究工作\参考、阅读论文\why do\Why do tree-based models still outperform deep learning on typical tabular data.pdf-db7b56fc-7f31-4def-9d47-538a5dc876da\342873d9-6390-47bb-a416-35921d058b74_origin.pdf)
+>
+> **作者**: Léo Grinsztajn, Edouard Oyallon, Gaël Varoquaux (Inria Saclay, Sorbonne University)
+>
+> **github**：https://github.com/LeoGrin/tabular-benchmark
+>
+> **会议期刊**：NeurIPS 2022 (Datasets and Benchmarks Track)
+>
+> **[ 期刊论文阅读汇总情况](https://uniplore.feishu.cn/wiki/ROPLwLjMDi0JfskAqJBcCfe5nnc)**
+
+### 一、论文简介
+
+**研究背景**：尽管深度学习（DL）在图像和文本领域取得了巨大成功，但在表格数据（Tabular Data）上，基于树的模型（如 XGBoost、RandomForest）仍然是首选。虽然许多论文提出了专用于表格数据的深度学习架构（Tabular DL），并声称超越了树模型，但这些结果往往难以复现，且缺乏统一的基准测试。
+
+**现有工作的优缺点**：
+*   **问题**：缺乏标准的表格数据基准（Benchmark）。现有研究通常使用少量数据集，且评估方法不一致（例如超参数调优的力度不同）。
+*   **争议**：部分研究表明简单的 ResNet 在表格数据上甚至优于复杂的 Tabular DL 模型；许多新模型在未见过的数据集上泛化能力差。
+
+**研究目标**：
+1.  构建一个标准的、高质量的表格数据基准（Benchmark）。
+2.  在考虑超参数调优成本的前提下，广泛对比树模型与深度学习模型。
+3.  **核心贡献**：通过实证研究揭示**为什么**树模型在表格数据上表现更好（即探究两者的归纳偏置 Inductive Biases 差异）。
+
+**研究方法**：
+*   **基准构建**：筛选了 45 个不同领域的异构表格数据集（中等规模，约 10K 样本）。
+*   **对比实验**：对比了树模型（RF, XGBoost, GradientBoosting）和深度模型（MLP, ResNet, FT-Transformer, SAINT）。
+*   **归纳偏置探究**：通过对数据进行变换（如平滑目标函数、添加/删除无信息特征、旋转数据），观察模型性能变化，从而推断模型的适用场景。
+
+**实验思路**：
+1.  **基准测试**：在 45 个数据集上进行大规模随机搜索（Random Search, 400次迭代），对比各模型在不同计算预算下的性能。
+2.  **归纳偏置分析**：
+    *   **平滑性**：对目标变量进行高斯平滑，观察模型适应性。
+    *   **无信息特征**：逐步删除或添加无信息特征，观察模型鲁棒性。
+    *   **旋转不变性**：对特征空间进行随机旋转，观察模型性能变化。
+
+**baseline**：RandomForest, GradientBoostingTrees (sklearn), XGBoost
+**benchmark**：自建的 45 个公开数据集（来源于 OpenML），涵盖分类和回归任务。
+
+***
+
+### 二、主要工作：实证分析与发现
+
+本文不仅仅是一个跑分论文，其核心价值在于通过一系列设计精巧的实验，解释了“树模型 vs 深度学习”在表格数据上的本质差异。
+
+#### 1. 基准测试结果 (Benchmark Results)
+*   **结论**：在中等规模（~10K样本）的表格数据上，**树模型依然是 State-of-the-Art (SOTA)**。
+*   **细节**：
+    *   即使不考虑计算速度（树模型通常快得多），树模型在预测精度上也优于深度学习模型。
+    *   即使经过大量的超参数调优（400次搜索），深度学习模型仍无法超越树模型。
+    *   在包含分类特征（Categorical Features）的数据集上，差距更大；但在纯数值特征上，树模型依然占优。
+
+#### 2. 发现一：神经网络偏向于过于平滑的解 (Bias to overly smooth solutions)
+*   **实验**：使用高斯核平滑训练集的目标函数（Target），观察测试集性能。
+*   **发现**：随着平滑程度增加，树模型的性能显著下降，而神经网络（MLP/ResNet）的性能几乎不受影响。
+*   **推论**：表格数据的目标函数通常是**不平滑（Irregular/Non-smooth）**的（例如分段常数函数）。神经网络具有“低频偏置”（Spectral Bias），倾向于学习平滑函数，因此难以拟合表格数据中的突变和不规则模式；而决策树天生适合学习分段函数。
+
+#### 3. 发现二：MLP 不具备对无信息特征的鲁棒性 (Uninformative features)
+*   **实验**：根据特征重要性逐步删除特征，或添加随机噪声特征。
+*   **发现**：
+    *   **添加无信息特征**：MLP 和 ResNet 的性能急剧下降，而树模型几乎不受影响。
+    *   **删除无信息特征**：MLP 的性能与树模型的差距显著缩小。
+*   **推论**：表格数据通常包含大量无信息或冗余特征。树模型通过特征选择（分裂节点时选择最佳特征）天然忽略无用特征；而 MLP 通过稠密矩阵乘法混合所有特征，容易受到噪声干扰。
+
+#### 4. 发现三：数据非旋转不变，学习过程也不应旋转不变 (Non-invariant by rotation)
+*   **实验**：对特征空间进行随机旋转（矩阵乘法）。
+*   **发现**：
+    *   **旋转后**：ResNet（具有旋转不变性）的相对排名上升，而树模型和 FT-Transformer（不具备旋转不变性）性能大幅下降。
+    *   **但关键是**：旋转后的**整体最佳性能**远低于旋转前。
+*   **推论**：表格数据的特征具有独立的物理意义（如年龄、价格），其轴方向是特殊的。**旋转不变性（Rotational Invariance）在表格数据上是一个有害的偏置**。MLP/ResNet 倾向于旋转不变（即混合特征），而树模型在原始特征轴上进行正交切分，这更符合表格数据的特性。
+
+### 三、对表格数据深度学习的启示
+基于上述发现，作者对未来设计 Tabular DL 架构提出了建议：
+1.  **不要平滑**：模型应具备学习高频、不规则函数的能力。
+2.  **鲁棒性**：模型必须能够有效地忽略无信息特征（类似于 Attention 机制或稀疏性）。
+3.  **保持方向**：不要学习旋转不变的表示，应保留原始特征的独立性（Inductive bias towards axis-aligned splits）。
+
+### 四、资源与复现
+*   **代码与数据**：作者开源了所有代码及**原始实验数据**（20,000 计算时的随机搜索记录）。
+*   **价值**：研究者可以直接使用这些跑好的数据进行分析，或作为新算法的 Baseline，无需重新消耗大量算力。

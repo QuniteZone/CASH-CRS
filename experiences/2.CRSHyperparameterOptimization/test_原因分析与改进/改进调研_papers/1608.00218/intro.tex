@@ -1,0 +1,29 @@
+\section{Introduction}\label{sec:intro}
+\vspace{-4mm}
+\setlength{\epigraphwidth}{0.65\textwidth}
+\epigraph{~Those who cannot learn from history are doomed to repeat it.}{\textit{George Santayana}}
+\vspace{-4mm}
+Deep neural networks (DNNs) have shown to be very powerful methods and thus have attracted great attention from the computer vision community.
+However, their adoption and application are somewhat hampered by their high complexity and in particular the many choices of hyperparameter values (e.g., learning rate, network architectures, activation functions) one must take care of when applying DNN to a new dataset or problem.
+Finding appropriate values for the hyperparameters, although essential for achieving good performance, is usually  time consuming and difficult.
+Further, complex, state-of-the-art deep learning models (e.g., Residual Networks~\cite{he15}) may take up to several days for training, making the traditional hyperparameter tunning approaches such as grid-search impractical. 
+This aroused great interest in developing efficient and systematic hyperparameter optimization approaches~\cite{bergstra2011algorithms, hutter2011sequential, snoek2012practical, swersky2013a, swersky2014freeze, ilievski2016non, bergstra2013making}.
+But, even those methods need more than hundred hyperparameter evaluations to find near-optimal hyperparameter values and thus remain impractical for DNN models requiring very long training time. 
+
+A promising approach to address the challenging and highly complex hyperparameter optimization problems is to transfer the knowledge from well-tuned hyperparameters of a DNN evaluated on a source dataset to the hyperparameter optimization for evaluation on a new dataset.
+However, the optimal hyperparameter values for different datasets can vary greatly in terms of scale and location.
+This makes knowledge transfer for hyperparameter optimization a difficult problem that only few research works have explored. 
+
+Feurer et al.~\cite{feurer2015initializing} address the issue by extracting task and dataset features as metafeatures and use them to initialize the hyperparameter optimization methods.
+Bardenet et al.~\cite{bardenet2013collaborative} describe an approach based on surrogate ranking and techniques for collaborative tunning that constructs a common performance surface of the model.
+In similar fashion, Yogatama and Mann~\cite{yogatama2014efficient} propose to use the deviations from per-dataset mean as a common representation of the model's performance on two datasets.
+
+Those proposed methods use hand-crafted features for knowledge transfer between hyperparameter optimizations on different datasets. 
+However, deep learning models are evidence that hand-designed features are typically inferior to learned features.
+With this in mind, we explore a new direction and propose a hyperparameter transfer learning method that has the following two unique features: 
+\begin{itemize}
+   \item First, it utilizes surrogates to efficiently model the distribution of the validation error given a hyperparameter values and a dataset.
+   \item Second, it employs a small neural network to parameterize a knowledge transfer function that maps hyperparameter values from a source dataset to similarly performing hyperparameters values on a target dataset.
+\end{itemize}
+These unique features enable the proposed method to efficiently optimize the hyperparameters on a dataset of interest while using as much as five times less evaluations, as demonstrated by extensive experiments on three image classification datasets.
+We name our method as Hyperparameter Transfer using Surrogates or \mn~for short. 

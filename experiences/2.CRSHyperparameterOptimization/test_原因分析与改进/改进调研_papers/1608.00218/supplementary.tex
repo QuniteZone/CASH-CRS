@@ -1,0 +1,79 @@
+\setcounter{section}{0}
+\renewcommand\thesection{\Alph{section}}
+\section{Supplementary}
+\subsection{Method Variations and Meta-parameters Settings}
+
+It is important for the initial surrogate $S_{T}$ to be a close approximation of $f_{T}$.
+Thus, one might want to use higher number of initial samples $m$, with the expense of spending valuable $f_{T}$ evaluations. 
+Further, if the $r$ top performing samples from $\Omega_{S}$ are close to each other in the hyperparameter space, it might be a good idea to also include random samples from $\Omega_{S}$.
+The random samples could improve the generalization of the surrogate model and thus produce better training set for subsequent iterations of $g$.
+
+Another possibility is to use \mn~until we have spent only a percentage of the available budget and continue using the surrogate with other hyperparameter optimization algorithm, such as HORD~\cite{ilievski2016non}.
+In this case, \mn~can be seen as a hyperparameter optimization initialization method.
+
+\subsection{Experiment Details}
+We optimize $8$ hyperparameters of a CNN network, with the following architecture.
+The network start with two blocks of: convolutional layer, batch normalization layer, ReLU activation, dropout layer, and a max-pooling layer.
+The first block has convolutional layer with $32$ filters and a kernel size of $5\times5$, while the second block a convolutional layer with $64$ filters and a kernel size of $3\time5$.
+The max-pooling layers in the first and second block have a kernel size of $3\times3$ and $2\times2$ respectively. 
+Finally, the CNN network has two blocks of: fully-connected (FC) layer, ReLU activation, and a dropout layer. 
+For training we use the cross-entropy criterion and the stochastic gradient descent (SGD) algorithm.
+Due to time constraints and limited computational resources, we train the network only for $10$ epochs.
+We tune the learning rate and momentum of the SGD algorithm, the dropout rate of the four dropout layers, and the number of nodes in the two FC layers.
+We search for optimal hyperparameter values in the ranges listed in Table~\ref{tbl:hyper}.
+
+
+
+\subsection{Implementation Details}
+
+We employ the radial basis function (RBF) with polynomial tail as a generic surrogate model to approximate $f_{S}$ and $f_{T}$.
+Specifically, we define a surrogate model of a function with $n$ observations as $S(\bs{x})=\sum_{i=1}^{n} \lambda_{i}\phi(\|\bs{x} - \bs{x_{i}}\|)+p(\bs{x})$. 
+Here, $\phi(r)$ is the cubic spline RBF defined as $\phi(r)=r^3$ and $p(\bs{x})$ is the polynomial tail.
+The surrogate model parameters are determined by solving the corresponding linear system of equations~\cite{gutmann2001radial}.
+
+Each hyperparameter $x_i$ is constrained to a range $[x_{i,\min}, x_{i,\max}]$.
+We normalize each hyperparameter range to a range of $[0, 1]$ before using the hyperparameter sets as neural network training samples. 
+Accordingly, we constrain the output of the network to be in the same range $[0, 1]$ and the translate hyperparameter values back to the original range before using as input to $f_{T}$. 
+In this way, we avoid the problem of mapping $\bs{x}$ to an undefined or outside range values.
+
+The neural network used to learn the function $g$ consists of one hidden layer with $20k$ neurons and a sigmoid activation function (where $k$ is the number of hyperparameters).
+To implement the surrogate model we use the open-source surrogate optimization toolbox pySOT~\cite{pySOT}. 
+The neural network for learning $g$ and the CNN for performing the experiments are implemented in the Torch framework~\cite{torch}.
+
+\subsection{Datasets Descriptions}
+
+The MNIST dataset is a popular benchmark dataset for classifying grayscale images of handwritten digits~\cite{lecun1998mnist}.
+Following conventional experimental protocol on this dataset, we split the training images into the training set of $50{,}000$ images and the validation set of $10{,}000$ images. 
+As a standard preprocessing, we normalized intensity values of all the images by subtracting their mean and dividing by the standard deviation.
+Throughout the experiments, we always use the error on the validation set as loss of the objective function we are optimizing.
+
+SVHN is a real-world image dataset obtained from house numbers in Google Street View images~\cite{netzer2011reading}.
+It is similat to MNIST (e.g., the images are of small cropped digits), but contains more labeled data ($73{,}257$ train images and $26{,}032$ test images). 
+Further, it poses the significantly harder task of recognizing digits and numbers in natural scene images. 
+We randomly sample $10{,}000$ training images and use them as a validation set.
+
+The CIFAR-10 dataset consists of $60{,}000$ color images equally divided in $10$ classes: airplane, automobile, bird, cat, deer, dog, frog, horse, ship, and truck~\cite{krizhevsky2009learning}. 
+The dataset is split into five training batches and one test batch, each with $10{,}000$ images.
+We choose the last training batch as a validation set and use the error on this set to compare the performance of the algorithms.
+We also normalized the intensity values of all the images in this dataset by subtracting their mean and dividing by the standard deviation.
+
+\begin{table}[t!]
+   \centering
+   \caption{Hyperparameters that we optimize with their respective ranges.}
+   \setlength{\tabcolsep}{.5em}
+   \begin{tabular}{lcc}
+      \hline
+      Hyperparameter           &   Min.\ value   &   Max.\ value  \\
+      \hline
+      Learning Rate            &     $0.01$      &    $ 0.40$     \\
+      Momentum                 &     $0.60$      &    $ 0.99$     \\
+      Dropout Rate $1$         &     $0.00$      &    $ 0.80$     \\
+      Dropout Rate $2$         &     $0.00$      &    $ 0.80$     \\
+      Dropout Rate $3$         &     $0.00$      &    $ 0.80$     \\
+      Dropout Rate $4$         &     $0.00$      &    $ 0.80$     \\
+      Nodes in FC Layer $1$    &     $100 $      &    $ 500 $     \\
+      Nodes in FC Layer $2$    &     $100 $      &    $ 500 $     \\
+   \end{tabular}
+   \vspace{-0.5cm}
+   \label{tbl:hyper}
+\end{table}

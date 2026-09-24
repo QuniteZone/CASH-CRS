@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+
+% This file will be kept up-to-date at the following GitHub repository:
+%
+% https://github.com/automl-conf/LatexTemplate
+%
+% Please file any issues/bug reports, etc. you may have at:
+%
+% https://github.com/automl-conf/LatexTemplate/issues
+
+\usepackage{microtype} % microtypography
+\usepackage{booktabs}  % tables
+\usepackage{url}  % urls
+\usepackage{csquotes}
+
+
+%%%%%%%%% potem do wywalenia %%%%%%%%%%%%%
+
+\usepackage{xcolor}
+\newcommand{\nbc}[3]{
+{\colorbox{#3}{\sffamily\scriptsize\textcolor{white}{#1}}}{\textcolor{#3}{#2}}
+}
+\colorlet{azcolor}{pink}
+\colorlet{dpcolor}{green!80}
+\colorlet{kwcolor}{violet!80}
+\colorlet{akcolor}{blue!80}
+\newcommand{\az}[1]{\nbc{AZ}{#1}{azcolor}}
+\newcommand{\dawid}[1]{\nbc{DP}{#1}{dpcolor}}
+\newcommand{\kw}[1]{\nbc{KW}{#1}{kwcolor}}
+\newcommand{\ak}[1]{\nbc{AK}{#1}{akcolor}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{paralist}
+
+
+% AMS math
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{bbm}
+
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{graphicx}
+
+
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+
+% With no package options, the submission will be anonymized, the supplemental
+% material will be visible, and line numbers will be added to the manuscript.
+%
+% To compile a non-anonymized camera-ready version, add the [final] option:
+%
+% \usepackage[final]{automl}
+%
+\usepackage[workshop, final]{automl}
+% To compile for the workshop track, add the [workshop] option:
+%
+% \usepackage[workshop]{automl}
+% \usepackage[final,workshop]{automl}
+%
+% To compile a single-blind submission, e.g. for the ABCD track, add the
+% [revealauthors] option:
+%
+% \usepackage[revealauthors]{automl}
+%
+% To compile a non-anonymized pre-print version that can be uploaded to arXiv,
+% add the [preprint] option:
+%
+% \usepackage[preprint]{automl}
+%
+% The [hidesupplement] option may be used to hide the supplementary material from any of the
+% above commands, e.g.:
+%
+% \usepackage[hidesupplement,final,workshop]{automl}
+
+% \usepackage[final]{automl}
+
+% You may use any reference style as long as you are consistent throughout the
+% document. As a default we suggest author--year citations; for bibtex and
+% natbib you may use:
+
+
+\usepackage{xcolor}
+\usepackage{natbib}
+\bibliographystyle{unsrtnat}
+
+
+
+
+% and for biber and biblatex you may use:
+
+% \usepackage[%
+%   backend=biber,
+%   style=authoryear-comp,
+%   sortcites=true,
+%   natbib=true,
+%   giveninits=true,
+%   maxcitenames=2,
+%   doi=false,
+%   url=true,
+%   isbn=false,
+%   dashed=false
+% ]{biblatex}
+% \addbibresource{example.bib}
+
+% example bibliography file
+\usepackage{filecontents}
+\begin{filecontents}{example.bib}
+@book{example_book,
+  author    = {Author, Anonymous},
+  year      = {2000},
+  title     = {The Definitive Resource},
+  publisher = {Universal Press}
+}
+\end{filecontents}
+
+
+\newcommand{\thmsymbol}{\( \diamond \)}
+% \renewcommand{\R}{\mathbb{R}}
+
+\newtheorem{assumptionex}{Requirement}
+\newenvironment{assumption}
+  {\pushQED\renewcommand\assumptionex}
+  {\popQED\endassumptionex}
+
+\title{Rethinking of Encoder-based Warm-start Methods in Hyperparameter Optimization}
+% \title{Rethinking universal encoder-based tabular datasets representations}
+% \title{Rethinking of encoder-based hyperparameter optimization warmstart methods}
+% Rethinking of warmstart methods for hyperparameter optimization based on encoders
+% \title{" Rethinking the Role of Similarity in Tabular Data Representations"}
+
+
+% transferability
+% informativness of 
+% The syntax for adding an author is
+%
+% \author[i]{\nameemail{author name}{author email}}
+%
+% where i is an affiliation counter. Authors may have
+% multiple affiliations; e.g.:
+%
+% \author[1,2]{\nameemail{Anonymous}{anonymous@example.com}}
+%
+% the list might continue:
+% \author[2,3]{\nameemail{Author 2}{email2@example.com}}
+% \author[3]{\nameemail{Author 3}{email3@example.com}}
+%
+% if you need to force a linebreak in the author list, prepend an \author entry
+% with \\:
+%
+% \author[1,2,3]{\\\nameemail{Author 4}{email4@example.com}}
+%
+% Specify corresponding affiliations after authors, referring to counter used in
+% \author:
+%
+% \affil[1]{Institution 1}
+%
+% the list might continue:
+% \affil[2]{Institution 2}
+% \affil[3]{Institution 3}
+%
+% this system may also be used to add additional footnotes, e.g. to indicate
+% equal contributions. Here is an example:
+%
+% \author[1,$\ast$]{\nameemail{Author 1}{email1@example.com}}
+% \author[1,$\ast$]{\nameemail{Author 2}{email2@example.com}}
+% \author[2]{\nameemail{Author 3}{email3@example.com}}
+%
+
+\author[1,$\ast$]{\nameemail{Dawid Płudowski}{dawid.pludowski@gmail.com}}
+\author[1,$\ast$]{\nameemail{Antoni Zajko}{antoni.zajko.1@gmail.com}}
+\author[1]{\nameemail{Anna Kozak}{anna.kozak@pw.edu.pl}}
+\author[1]{\nameemail{Katarzyna Woźnica}{katarzyna.woznica@pw.edu.pl}}
+
+\affil[$\ast$]{Equal contribution.}
+\affil[1]{Warsaw University of Technology}
+
+% define PDF metadata, aids in accessibility of the resulting PDF
+\hypersetup{%
+  pdfauthor={AutoML}, % will be reset to "Anonymous" unless the "final" package option is given
+  pdftitle={Rethinking of Encoder-Based Warmstart Methods in Hyperparameter Optimization},
+  pdfsubject={Rethinking of Encoder-Based Warmstart Methods in Hyperparameter Optimization},
+  pdfkeywords={AutoML, LaTeX, style}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+
+Effectively representing heterogeneous tabular datasets for meta-learning purposes remains an open problem. Previous approaches rely on predefined meta-features, for example, statistical measures or landmarkers. The emergence of dataset encoders opens new possibilities for the extraction of meta-features because they do not involve any handmade design. Moreover, they are proven to generate dataset representations with desired spatial properties. In this research, we evaluate an encoder-based approach to one of the most established meta-tasks -- warm-starting of the Bayesian Hyperparameter Optimization. To broaden our analysis we introduce a new approach for representation learning on tabular data based on~\citep{iwata_meta-learning_2020}. The validation on over 100 datasets from UCI and an independent metaMIMIC set of datasets highlights the nuanced challenges in representation learning. We show that general representations may not suffice for some meta-tasks where requirements are not explicitly considered during extraction.
+ 
+\end{abstract}
+
+\input{chapters/introduction}
+
+\input{chapters/problem}
+
+\input{chapters/objectives}
+
+\input{chapters/experiments}
+
+\input{chapters/discussion}
+
+\input{chapters/conclusion}
+
+\input{chapters/limitations}
+
+% \bibliographystyle{apalike}
+\bibliography{references_auto}
+
+\input{chapters/submission_checklist}
+
+\newpage
+\appendix
+\input{chapters/appendix}
+
+\end{document}

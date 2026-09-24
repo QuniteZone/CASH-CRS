@@ -1,0 +1,110 @@
+\begin{table*}[hbt]
+\centering
+\caption{Performance comparison with the \textbf{SR} metric. Best results are highlighted in \textbf{bold}.} \label{table:results_sr}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}c|cc|cc|cc|cc|cc|cc|cc|c@{}}
+\toprule
+\multirow{2}{*}{\textbf{Method}} & \multicolumn{2}{c}{\textbf{Image Classification}} & \multicolumn{2}{c}{\textbf{Text Classification}} & \multicolumn{2}{c}{\textbf{Tabular Classification}} & \multicolumn{2}{c}{\textbf{Tabular Regression}} & \multicolumn{2}{c}{\textbf{Tabular Clustering}} & \multicolumn{2}{c}{\textbf{Time-Series Forecasting}} & \multicolumn{2}{c|}{\textbf{Node Classification}} & \multirow{2}{*}{\textbf{Avg.}} \\
+ & \textbf{Butterfly} & \textbf{Shopee} & \textbf{Ecomm} & \textbf{Entail} & \textbf{Banana} & \textbf{Software} & \textbf{Crab} & \textbf{Crop} & \textbf{Smoker} & \textbf{Student} & \textbf{Weather} & \textbf{Electricity} & \textbf{Cora} & \textbf{Citeseer} &  \\ \midrule \midrule
+\multicolumn{16}{c}{\textit{Constraint-Free}} \\
+\midrule
+\multirow{2}{*}{GPT-3.5} & 0.000 & 0.000 & 0.000 & 0.000 & 0.300 & 0.100 & 0.000 & 0.000 & 0.400 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.057 \\
+ & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.274) & (±0.224) & (±0.000) & (±0.000) & (±0.224) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.052) \\
+\multirow{2}{*}{GPT-4} & 0.200 & 0.600 & 0.000 & 0.400 & 0.400 & 0.400 & 0.400 & 0.600 & 0.600 & 0.000 & 0.000 & 0.000 & 0.400 & 0.400 & 0.314 \\
+ & (±0.447) & (±0.548) & (±0.000) & (±0.548) & (±0.548) & (±0.418) & (±0.548) & (±0.548) & (±0.418) & (±0.000) & (±0.000) & (±0.000) & (±0.548) & (±0.548) & (±0.366) \\
+\multirow{2}{*}{DS-Agent} & 0.400 & 0.800 & 0.000 & 0.700 & 0.800 & 0.800 & 0.000 & 0.800 & 0.900 & 0.000 & 0.000 & 0.000 & 0.600 & 0.600 & 0.457 \\
+ & (±0.548) & (±0.447) & (±0.000) & (±0.447) & (±0.447) & (±0.274) & (±0.000) & (±0.447) & (±0.224) & (±0.000) & (±0.000) & (±0.000) & (±0.548) & (±0.548) & (±0.281) \\
+\multirow{2}{*}{\algname{}} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} \\
+ & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) \\
+ \midrule
+\multicolumn{16}{c}{\textit{Constraint-Aware}} \\
+\midrule
+\multirow{2}{*}{GPT-3.5} & 0.000 & 0.050 & 0.000 & 0.000 & 0.050 & 0.150 & 0.100 & 0.050 & 0.150 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.039 \\
+ & (±0.000) & (±0.112) & (±0.000) & (±0.000) & (±0.112) & (±0.137) & (±0.137) & (±0.112) & (±0.137) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.053) \\
+\multirow{2}{*}{GPT-4} & 0.150 & 0.350 & 0.200 & 0.200 & 0.150 & 0.000 & 0.650 & 0.100 & 0.400 & 0.000 & 0.000 & 0.000 & 0.400 & 0.500 & 0.221 \\
+ & (±0.335) & (±0.487) & (±0.447) & (±0.447) & (±0.335) & (±0.000) & (±0.418) & (±0.224) & (±0.335) & (±0.000) & (±0.000) & (±0.000) & (±0.335) & (±0.354) & (±0.266) \\
+\multirow{2}{*}{DS-Agent} & 0.300 & 0.350 & 0.000 & 0.200 & 0.600 & 0.650 & 0.200 & 0.200 & 0.450 & 0.000 & 0.000 & 0.150 & 0.200 & 0.450 & 0.268 \\
+ & (±0.411) & (±0.487) & (±0.000) & (±0.326) & (±0.335) & (±0.487) & (±0.447) & (±0.447) & (±0.274) & (±0.000) & (±0.000) & (±0.335) & (±0.326) & (±0.411) & (±0.306) \\
+\multirow{2}{*}{\algname{}} & \textbf{0.800} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{0.750} & \textbf{1.000} & \textbf{1.000} & \textbf{0.750} & \textbf{0.750} & \textbf{0.750} & \textbf{0.900} & \textbf{1.000} & \textbf{0.750} & \textbf{0.750} & \textbf{0.871} \\
+ & (±0.112) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.224) & (±0.000) & (±0.000) & (±0.000) & (±0.024) \\ \bottomrule
+\end{tabular}%
+}
+\vspace*{-0.3cm}
+\end{table*}
+
+
+
+\begin{table*}[hbt]
+\centering
+\caption{Performance comparison with the \textbf{NPS} metric. Best results are highlighted in \textbf{bold}.} \label{table:results_nps}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}c|cc|cc|cc|cc|cc|cc|cc|c@{}}
+\toprule
+\multirow{2}{*}{\textbf{Method}} & \multicolumn{2}{c}{\textbf{Image Classification}} & \multicolumn{2}{c}{\textbf{Text Classification}} & \multicolumn{2}{c}{\textbf{Tabular Classification}} & \multicolumn{2}{c}{\textbf{Tabular Regression}} & \multicolumn{2}{c}{\textbf{Tabular Clustering}} & \multicolumn{2}{c}{\textbf{Time-Series Forecasting}} & \multicolumn{2}{c|}{\textbf{Node Classification}} & \multirow{2}{*}{\textbf{Avg.}} \\ 
+ & \textbf{Butterfly} & \textbf{Shopee} & \textbf{Ecomm} & \textbf{Entail} & \textbf{Banana} & \textbf{Software} & \textbf{Crab} & \textbf{Crop} & \textbf{Smoker} & \textbf{Student} & \textbf{Weather} & \textbf{Electricity} & \textbf{Cora} & \textbf{Citeseer} &  \\ \midrule \midrule
+\multicolumn{16}{c}{\textit{Constraint-Free}} \\
+\midrule
+\multirow{2}{*}{Human Models} & \textbf{0.931} & 0.921 & 0.935 & 0.664 & 0.976 & \textbf{0.669} & 0.328 & 0.476 & 0.513 & 0.750 & 0.970 & 0.916 & 0.811 & \textbf{0.702} & 0.754 \\
+ & (±0.002) & (±0.012) & (±0.000) & (±0.039) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.005) & (±0.005) & (±0.006) & (±0.005) \\
+\multirow{2}{*}{AutoGluon} & 0.014 & \textbf{0.988} & \textbf{0.987} & \textbf{0.807} & 0.980 & 0.524 & \textbf{0.875} & \textbf{0.479} & \multirow{2}{*}{N/A} & \multirow{2}{*}{N/A} & 0.992 & 0.908 & \multirow{2}{*}{N/A} & \multirow{2}{*}{N/A} & 0.755 \\
+ & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) &  &  & (±0.000) & (±0.002) &  &  & (±0.000) \\
+\multirow{2}{*}{GPT-3.5} & 0.000 & 0.000 & 0.000 & 0.000 & 0.587 & 0.094 & 0.000 & 0.000 & 0.447 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.081 \\
+ & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.535) & (±0.209) & (±0.000) & (±0.000) & (±0.251) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.071) \\
+\multirow{2}{*}{GPT-4} & 0.169 & 0.545 & 0.000 & 0.196 & 0.390 & 0.285 & 0.328 & 0.270 & 0.471 & 0.000 & 0.000 & 0.000 & 0.186 & 0.199 & 0.217 \\
+ & (±0.379) & (±0.499) & (±0.000) & (±0.295) & (±0.534) & (±0.261) & (±0.450) & (±0.247) & (±0.264) & (±0.000) & (±0.000) & (±0.000) & (±0.343) & (±0.328) & (±0.257) \\
+\multirow{2}{*}{DS-Agent} & 0.305 & 0.735 & 0.000 & 0.500 & 0.766 & 0.523 & 0.000 & 0.431 & 0.504 & 0.000 & 0.000 & 0.000 & 0.474 & 0.393 & 0.331 \\
+ & (±0.419) & (±0.411) & (±0.000) & (±0.380) & (±0.428) & (±0.131) & (±0.000) & (±0.324) & (±0.001) & (±0.000) & (±0.000) & (±0.000) & (±0.433) & (±0.360) & (±0.206) \\
+\multirow{2}{*}{\algname{}} & 0.924 & 0.945 & 0.971 & 0.803 & \textbf{0.987} & 0.664 & 0.859 & 0.465 & \textbf{0.521} & \textbf{0.760} & \textbf{0.995} & \textbf{0.937} & \textbf{0.831} & 0.592 & \textbf{0.804} \\
+ & (±0.020) & (±0.043) & (±0.007) & (±0.006) & (±0.019) & (±0.174) & (±0.003) & (±0.020) & (±0.038) & (±0.021) & (±0.003) & (±0.093) & (±0.020) & (±0.015) & (±0.035) \\
+ \midrule
+\multicolumn{16}{c}{\textit{Constraint-Aware}} \\
+\midrule
+\multirow{2}{*}{GPT-3.5} & 0.000 & 0.173 & 0.000 & 0.000 & 0.196 & 0.475 & 0.356 & 0.081 & 0.338 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.116 \\
+ & (±0.000) & (±0.386) & (±0.000) & (±0.000) & (±0.439) & (±0.476) & (±0.488) & (±0.181) & (±0.309) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.163) \\
+\multirow{2}{*}{GPT-4} & 0.157 & 0.335 & 0.197 & 0.064 & 0.153 & 0.000 & 0.719 & 0.091 & 0.463 & 0.000 & 0.000 & 0.000 & 0.637 & 0.564 & 0.241 \\
+ & (±0.350) & (±0.463) & (±0.440) & (±0.144) & (±0.342) & (±0.000) & (±0.405) & (±0.204) & (±0.260) & (±0.000) & (±0.000) & (±0.000) & (±0.356) & (±0.318) & (±0.234) \\
+\multirow{2}{*}{DS-Agent} & 0.330 & 0.353 & 0.000 & 0.205 & 0.776 & 0.383 & 0.173 & 0.183 & 0.505 & 0.000 & 0.000 & 0.093 & 0.319 & 0.403 & 0.266 \\
+ & (±0.451) & (±0.485) & (±0.000) & (±0.301) & (±0.434) & (±0.214) & (±0.386) & (±0.409) & (±0.001) & (±0.000) & (±0.000) & (±0.209) & (±0.437) & (±0.369) & (±0.264) \\
+\multirow{2}{*}{\algname{}} & \textbf{0.926} & \textbf{0.972} & \textbf{0.982} & \textbf{0.796} & \textbf{0.967} & \textbf{0.573} & \textbf{0.861} & \textbf{0.473} & \textbf{0.582} & \textbf{0.769} & \textbf{0.982} & \textbf{0.978} & \textbf{0.843} & \textbf{0.632} & \textbf{0.810} \\
+ & (±0.015) & (±0.022) & (±0.002) & (±0.027) & (±0.002) & (±0.142) & (±0.002) & (±0.020) & (±0.042) & (±0.010) & (±0.028) & (±0.001) & (±0.034) & (±0.037) & (±0.027) \\ \bottomrule
+\end{tabular}%
+}
+\vspace*{-0.3cm}
+\end{table*}
+
+
+
+
+\begin{table*}[hbt]
+\centering
+\caption{Performance comparison with the \textbf{CS} metric. Best results are highlighted in \textbf{bold}.} \label{table:main_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}c|cc|cc|cc|cc|cc|cc|cc|c@{}}
+\toprule
+\multirow{2}{*}{\textbf{Method}} & \multicolumn{2}{c}{\textbf{Image Classification}} & \multicolumn{2}{c}{\textbf{Text Classification}} & \multicolumn{2}{c}{\textbf{Tabular Classification}} & \multicolumn{2}{c}{\textbf{Tabular Regression}} & \multicolumn{2}{c}{\textbf{Tabular Clustering}} & \multicolumn{2}{c}{\textbf{Time-Series Forecasting}} & \multicolumn{2}{c|}{\textbf{Node Classification}} & \multirow{2}{*}{\textbf{Avg.}} \\
+ & \textbf{Butterfly} & \textbf{Shopee} & \textbf{Ecomm} & \textbf{Entail} & \textbf{Banana} & \textbf{Software} & \textbf{Crab} & \textbf{Crop} & \textbf{Smoker} & \textbf{Student} & \textbf{Weather} & \textbf{Electricity} & \textbf{Cora} & \textbf{Citeseer} &  \\ \midrule \midrule
+\multicolumn{16}{c}{\textit{Constraint-Free}} \\
+\midrule
+\multirow{2}{*}{GPT-3.5} & 0.000 & 0.000 & 0.000 & 0.000 & 0.443 & 0.097 & 0.000 & 0.000 & 0.424 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.069 \\
+ & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.405) & (±0.216) & (±0.000) & (±0.000) & (±0.237) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.061) \\
+\multirow{2}{*}{GPT-4} & 0.185 & 0.573 & 0.000 & 0.298 & 0.395 & 0.343 & 0.364 & 0.435 & 0.536 & 0.000 & 0.000 & 0.000 & 0.293 & 0.299 & 0.266 \\
+ & (±0.413) & (±0.523) & (±0.000) & (±0.413) & (±0.541) & (±0.329) & (±0.499) & (±0.397) & (±0.325) & (±0.000) & (±0.000) & (±0.000) & (±0.417) & (±0.420) & (±0.305) \\
+\multirow{2}{*}{DS-Agent} & 0.352 & 0.768 & 0.000 & 0.600 & 0.783 & 0.661 & 0.000 & 0.616 & 0.702 & 0.000 & 0.000 & 0.000 & 0.537 & 0.496 & 0.394 \\
+ & (±0.483) & (±0.429) & (±0.000) & (±0.353) & (±0.438) & (±0.172) & (±0.000) & (±0.361) & (±0.111) & (±0.000) & (±0.000) & (±0.000) & (±0.490) & (±0.453) & (±0.235) \\
+\multirow{2}{*}{\algname{}} & \textbf{0.962} & \textbf{0.973} & \textbf{0.985} & \textbf{0.901} & \textbf{0.993} & \textbf{0.832} & \textbf{0.929} & \textbf{0.732} & \textbf{0.761} & \textbf{0.880} & \textbf{0.998} & \textbf{0.969} & \textbf{0.915} & \textbf{0.796} & \textbf{0.902} \\
+ & (±0.010) & (±0.021) & (±0.004) & (±0.003) & (±0.010) & (±0.087) & (±0.001) & (±0.010) & (±0.019) & (±0.010) & (±0.002) & (±0.047) & (±0.010) & (±0.007) & (±0.017) \\
+ \midrule
+\multicolumn{16}{c}{\textit{Constraint-Aware}} \\
+\midrule
+\multirow{2}{*}{GPT-3.5} & 0.000 & 0.111 & 0.000 & 0.000 & 0.123 & 0.312 & 0.228 & 0.066 & 0.244 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.077 \\
+ & (±0.000) & (±0.249) & (±0.000) & (±0.000) & (±0.276) & (±0.302) & (±0.312) & (±0.147) & (±0.223) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.000) & (±0.108) \\
+\multirow{2}{*}{GPT-4} & 0.153 & 0.343 & 0.198 & 0.132 & 0.151 & 0.000 & 0.685 & 0.096 & 0.432 & 0.000 & 0.000 & 0.000 & 0.518 & 0.532 & 0.231 \\
+ & (±0.343) & (±0.475) & (±0.444) & (±0.296) & (±0.339) & (±0.000) & (±0.394) & (±0.214) & (±0.270) & (±0.000) & (±0.000) & (±0.000) & (±0.317) & (±0.319) & (±0.244) \\
+\multirow{2}{*}{DS-Agent} & 0.315 & 0.351 & 0.000 & 0.203 & 0.688 & 0.516 & 0.186 & 0.191 & 0.477 & 0.000 & 0.000 & 0.122 & 0.260 & 0.427 & 0.267 \\
+ & (±0.431) & (±0.485) & (±0.000) & (±0.312) & (±0.385) & (±0.332) & (±0.417) & (±0.428) & (±0.137) & (±0.000) & (±0.000) & (±0.272) & (±0.367) & (±0.390) & (±0.283) \\
+\multirow{2}{*}{\algname{}} & \textbf{0.863} & \textbf{0.986} & \textbf{0.991} & \textbf{0.898} & \textbf{0.858} & \textbf{0.786} & \textbf{0.930} & \textbf{0.611} & \textbf{0.666} & \textbf{0.760} & \textbf{0.941} & \textbf{0.989} & \textbf{0.796} & \textbf{0.691} & \textbf{0.841} \\
+ & (±0.063) & (±0.011) & (±0.001) & (±0.013) & (±0.001) & (±0.071) & (±0.001) & (±0.010) & (±0.021) & (±0.005) & (±0.126) & (±0.001) & (±0.017) & (±0.018) & (±0.026) \\ \bottomrule
+\end{tabular}%
+}
+\vspace*{-0.3cm}
+\end{table*}

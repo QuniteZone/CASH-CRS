@@ -1,0 +1,46 @@
+\section{Instantiating the Knowledge Graph}
+\label{sec:population}
+The KG presented in Section~\ref{sec:kg_design} has been designed with the objective to annotate the end-to-end interaction of a user and the workflows generated within the context of a DA Assistant. This is, once a user requests a ML task, the inputs, the generated workflow and the feedback should be automatically annotated following the defined KG. This information will then be used by the system to produce new recommendations once a new pipeline is requested by the same or another user. Therefore, this implies that the KG would have no data until the system is operational, and would suffer from the cold start problem (i.e.,  the difficulty of making accurate predictions or recommendations for new or unseen data points with limited or no prior information). 
+
+Hence, in order to overcome these difficulties, data regarding the various components that constitute a ML workflow (see Section~\ref{sec:supplementary}), along with  workflows themselves (see Section~\ref{sec:workflow_instantiation}), have been obtained and annotated in the KG.
+
+\subsection{Data Instantiation}
+\label{sec:supplementary}
+To create instances for the different DA elements (e.g., algorithms, datasets, hyperparemeters, etc.), various resources have been used. First of all, DMOP’s knowledge base DMKB~\cite{dmkb} has been reused. There, different algorithms are annotated by linking them to the algorithm class they belong to (thus inheriting the class’ properties) and also by stating their specific characteristics. For instance, \textit{Logistic Regression} is instantiated in DMKB as a \textit{Discriminative Algorithm}, with its characteristics (e.g., assumptions, optimization strategy, output generated, etc.) and its three main properties, namely \textit{EagerPolicyLearning}, \textit{HandlesBinaryClassification}, and \textit{HandlesContinuousFeatures}. Moreover, by being a \textit{Discriminative Algorithm}, the algorithm also inherits the \textit{Discriminative Algorithm}'s properties. All of the available algorithm classes in DMKB have been linked to the intent they satisfy down to the ML Task level (see Figure~\ref{fig:intent}). However, DMKB does not contain all the ML algorithms that currently exist, hence it has to be extended with the ones that the system will use. To this end, instances of the algorithms need to be created, linking them to the intent they fulfill, to the corresponding algorithm class in DMOP's hierarchy and to their hyperparameters. In this work, the workflow generators (see Section~\ref{sec:workflow_instantiation}) use the popular Python library Scikit-learn~\cite{scikit-learn}, hence its components have been instantiated in the KG.
+
+Regarding the datasets, different repositories have been used depending on the analytical purpose they address. For classification problems, data has been extracted from a collection of 68 datasets from OpenML~\cite{openml}, and for regression problems, 28 datasets have been extracted from the UCI repository~\cite{uci}. For all the datasets, simple but relevant characteristics have been automatically extracted and annotated, which are summarized in Table~\ref{tab:features}.
+
+
+\begin{table}[htpb]
+\caption[Dataset Features]{Example of features extracted from the datasets, depending on the target variable.}
+\centering
+\begin{tabular}{ccc}
+\toprule
+ & \textbf{Categorical} & \textbf{Numerical} \\ 
+ \midrule
+\# of Instances & \cmark & \cmark \\ 
+\# of Features & \cmark & \cmark \\
+\# of Numeric Features & \cmark & \cmark \\ 
+\# of Categorical Features & \cmark & \cmark \\ 
+\% of Missing Values & \cmark & \cmark \\
+\# of Classes in Target & \cmark &  \\ 
+Target Imbalance & \cmark &  \\ 
+StD Target &  & \cmark \\ 
+Target Type & \cmark & \cmark \\ 
+\bottomrule
+\end{tabular}
+\label{tab:features}
+\end{table}
+
+
+\subsection{Workflow Annotation}
+\label{sec:workflow_instantiation}
+Ideally, annotated workflows should have been obtained from users' interactions with DA Assistants. However, as such datasets do not exist, instances have been obtained by emulating the generation of different optimized workflows. Therefore, the KG has been populated by annotating the results of different AutoML tools, which have been used to optimize pipelines for the datasets from OpenML and from the UCI repository, using the elements instantiated in the previous section. This is, multiple workflows have been optimized for each dataset, with different evaluation metrics and constraints, and have been annotated according to the classes and properties shown in Figure~\ref{fig:kg}. Concretely, the tools used (which are both implemented in Python and use the ML library scikit-learn) are HyperOpt-Sklearn~\cite{hyperopt} and TPOT~\cite{tpot}. They are AutoML tools which optimize ML workflows by choosing algorithms and their hyperparameters. They use different search strategies (e.g., Tree of Parzen Estimators, Genetic Programming, etc.) and return pipelines which consist of optional preprocessing steps and a prediction algorithm (classification or regression). They have the ability to constrain the search space by choosing the algorithms, fixing their hyperparameters, imposing pipeline templates, or limiting the time or number of steps allocated to the optimization process. 
+
+The expressivity of the KG allows to completely annotate the input (e.g., all the available constraints, the datasets, etc.) and the workflows generated by these tools. For instance, the template constraint \textit{Selector + Classifier} could be annotated as shown in Figure~\ref{fig:template}. However, even though these tools do not offer all the possibilities represented in the KG, they have not been extended as the creation of a workflow generator is out of the scope of this work. 
+
+\begin{figure}[tp]
+    \centering
+    \caption{Instantiation of a template constraint.}
+    \label{fig:template}
+    \end{figure}

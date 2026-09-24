@@ -1,0 +1,64 @@
+=================================================================
+日志启动: 2026-05-09 13:00:12
+=================================================================
+[13:00:12] 日志文件: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/1.CRS_Similarity_Check/logs/ground_truth_20260509_130012.log
+[13:00:12] 并行进程: 22, 评估重复: 1
+[13:00:12] QuestionBank: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/1.CRS_Similarity_Check/QuestionBank
+[13:00:12] 模式: 快速（1 次重复）
+[13:00:12] 数据集: 仅 1 个指定数据集
+[13:00:12] ============================================================
+[13:00:12] 第一阶段：逐数据集评估并保存
+[13:00:12] ============================================================
+[13:00:12] 
+[1/4] 加载候选配置索引...
+[13:00:23]   加载完成: 84 个数据集, 2,678,907 个候选配置
+[13:00:23] 
+[2/4] 初始化算法注册表...
+[13:00:23]   已注册 20 种算法
+[13:00:23]   白名单过滤: 跳过 83 个未在 DATASET_NAMES 中的数据集
+[13:00:23]   待处理: 1/84 个数据集
+[13:00:23] 
+[3/4] 开始逐数据集评估...
+[13:00:23] 
+  [1/1] JapaneseVowels_375.csv
+[13:00:23]     候选配置: 43 个
+[13:00:23]     形状: (9961, 14), 分类
+[13:00:23] ★ #1 gaussian_nb score=0.8480 ← 新最优
+[13:00:23] ⚠ [ExploringOne] decision_tree → decision_tree: 丢弃参数 {"max_depth_factor": 0.4569873206346104}
+[13:00:23] ★ #5 k_nearest_neighbors score=0.8776 ← 新最优
+[13:00:23]   ✗ [ExploringOne] sgd: InvalidParameterError: The 'loss' parameter of SGDClassifier must be a str among {'modified_huber', 'squared_epsilon_insensitive', 'squared_hinge', 'log_loss', 'perceptron', 'huber', 'epsilon_insensitive', 'squared_error', 'hinge'}. Got 'log' instead.
+[13:00:23] ⚠ [ExploringOne] bernoulli_nb → bernoulli_nb: 丢弃参数 {"rescaling_robust_scaler_q_max": 0.9097779165285578, "rescaling_robust_scaler_q_min": 0.2153600683551586}
+[13:00:23] ⚠ [ExploringOne] adaboost → adaboost: 丢弃参数 {"max_depth": 2}
+[13:00:23]   ✗ [ExploringOne] adaboost: InvalidParameterError: The 'algorithm' parameter of AdaBoostClassifier must be a str among {'SAMME'}. Got 'SAMME.R' instead.
+[13:00:24] ★ #13 extra_trees score=0.9202 ← 新最优
+[13:00:25] ★ #18 extra_trees score=0.9523 ← 新最优
+[13:00:26] ★ #21 mlp score=0.9684 ← 新最优
+[13:00:26] ⚠ [ExploringOne] sgd → sgd: 丢弃参数 {"rescaling_robust_scaler_q_max": 0.8023786330610471, "rescaling_robust_scaler_q_min": 0.2066901254460712}
+[13:00:33] ★ #25 extra_trees score=0.9689 ← 新最优
+[13:00:37] ★ #29 mlp score=0.9759 ← 新最优
+[13:01:00] ⚠ [ExploringOne] gradient_boosting → gradient_boosting: 丢弃参数 {"l2_regularization": 4.621321277297935e-06}
+[13:01:00] ★ #34 gradient_boosting score=0.9799 ← 新最优
+[13:01:03] ★ #36 gradient_boosting score=0.9890 ← 新最优
+[13:08:50]     adaboost                      :    0成功 /    1失败 (  0.0%)
+[13:08:50]     bernoulli_nb                  :    4成功 /    0失败 (100.0%)
+[13:08:50]     decision_tree                 :    5成功 /    0失败 (100.0%)
+[13:08:50]     extra_trees                   :    5成功 /    0失败 (100.0%)
+[13:08:50]     gaussian_nb                   :    5成功 /    0失败 (100.0%)
+[13:08:50]     gradient_boosting             :    2成功 /    0失败 (100.0%)
+[13:08:50]     k_nearest_neighbors           :    5成功 /    0失败 (100.0%)
+[13:08:50]     lda                           :    2成功 /    0失败 (100.0%)
+[13:08:50]     libsvm_svc                    :    2成功 /    0失败 (100.0%)
+[13:08:50]     mlp                           :    5成功 /    0失败 (100.0%)
+[13:08:50]     qda                           :    1成功 /    0失败 (100.0%)
+[13:08:50]     random_forest                 :    1成功 /    0失败 (100.0%)
+[13:08:50]     sgd                           :    4成功 /    1失败 ( 80.0%)
+[13:08:50]     ✓ 最优: gradient_boosting (score=0.9890±0.0000), 耗时 507.6s
+[13:08:50]     ✓ 已保存: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/1.CRS_Similarity_Check/QuestionBank/JapaneseVowels_375.csv.json
+[13:08:50] 
+[4/4] 全部完成
+[13:08:50]   已评估: 1/1 个数据集
+[13:08:50]   总耗时: 508s (8.5min)
+[13:08:50]   输出目录: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/1.CRS_Similarity_Check/QuestionBank
+
+=================================================================
+正常结束: 2026-05-09 13:08:50

@@ -1,0 +1,98 @@
+\section{AutoML-Agent} \label{section:method}
+This section presents details of the proposed multi-agent framework, \algname{}, including agent specifications, a prompt parsing module, a retrieval-augmented planning strategy, a prompting-based plan execution, and a multi-stage verification. As depicted in \autoref{figure:overall_framework}, all agents are coordinated by an Agent Manager to complete the user's instructions by delivering the deployment-ready model.
+
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/framework_overview.pdf}
+    \vspace*{-0.6cm}
+    \caption{Overview of our \algname{} framework. \textbf{(1) Initialization} stage aims to receive a valid user instruction using request verification. \textbf{(2) Planning} stage focuses on extracting ML related information by parsing the user instruction into a standardized form, and uses it to devise plans accordingly. \textbf{(3) Execution} stage executes each action given by the devised plans. Finally, based on the best execution results, \algname{} outputs codes containing deployable model to the user.} \label{figure:overall_framework}
+    \vspace*{-0.4cm}    
+\end{figure*}
+
+\vspace*{-0.3cm}
+\subsection{Agent Specifications}
+\vspace*{-0.1cm}
+We now provide brief descriptions of the agents in our multi-agent AutoML framework.
+
+\textbf{Agent Manager}\,($\mathcal{A}_{mgr}$) acts as the core interface between users and other specialized LLM agents within the framework, orchestrating the search process. It is responsible for interacting with the user, devising a set of global plans for subsequent processes with retrieved knowledge, distributing tasks to corresponding agents, verifying executed results with feedback, and tracking the system progress.
+
+\textbf{Prompt Agent}\,($\mathcal{A}_{p}$) is an LLM specifically instruction-tuned for parsing the user's instructions into a standardized JSON object with predefined keys. The parsed information is then shared across agents in the framework during the planning, searching, and verification phases.
+
+\textbf{Data Agent}\,($\mathcal{A}_{d}$) is an LLM prompted for doing tasks related to data manipulation and analysis. The analysis results from the Data Agent are used to inform the Model Agent about data characteristics during the model search and HPO.
+
+\textbf{Model Agent}\,($\mathcal{A}_{m}$) is an LLM prompted for doing tasks related to model search, HPO, model profiling, and candidate ranking. The results produced by the Model Agent are sent back to the Agent Manager for verification before proceeding to the Operation Agent.
+
+\textbf{Operation Agent}\,($\mathcal{A}_{o}$) is an LLM prompted for implementing the solution found by the Data and Model Agents that passes the Agent Manager's verification. The Operation Agent is responsible for writing effective code for actual runtime execution and recording the execution results for final verification before returning the model to the user.
+
+After we define all agents with their corresponding profiles as described above (see \S\ref{section:agent_profile_prompts} for the complete prompts), the $\mathcal{A}_{mgr}$ then assigns relevant tasks to each agent according to the user's task descriptions. Note that we can implement $\mathcal{A}_{d}$ and $\mathcal{A}_{m}$ with more than one agent per task based on the degree of parallelism.
+
+
+\vspace*{-0.2cm}
+\subsection{Framework Overview}
+\vspace*{-0.1cm}
+We present an overview of our \algname{} framework in \autoref{figure:overall_framework} and Algorithm~\ref{alg:pseudo_code}.  In the \textbf{(1) initialization} stage, the Agent Manager ($\mathcal{A}_{mgr}$) receives the user instruction and checks its validity through request verification (\autoref{figure:overall_framework}(c) and Line 3). In the \textbf{(2) planning} stage, the Prompt Agent ($\mathcal{A}_p$) parses the verified user instruction into a standardized JSON object. Then, $\mathcal{A}_{mgr}$ generates plans to solve the given AutoML task using retrieval-augmented planning (\autoref{figure:overall_framework}(a) and Line 11). In the \textbf{(3) execution} stage, the Data ($\mathcal{A}_{d}$) and Model ($\mathcal{A}_{m}$) Agents decompose these plans and execute them via plan decomposition\,(PD) and prompting-based plan execution (\autoref{figure:overall_framework}(b) and Line 13--16), whose results are then verified against the user's requirements via execution verification (\autoref{figure:overall_framework}(c) and Line 20). Finally, $\mathcal{A}_{mgr}$ selects the best plan and sends it to the Operation Agent ($\mathcal{A}_{o}$) to write code (Line 22). After code generation, implementation verification (\autoref{figure:overall_framework}(c) and Line 24) is conducted to ensure that the code is deployment-ready. If any of the verification steps fail, \algname{} performs revision steps (\textcolor{orange}{orange lines} in \autoref{figure:overall_framework}) to generate new solutions. In the following subsections, we provide the descriptions of each step more in detail.
+
+
+\vspace*{-0.2cm}
+\subsection{Instruction Data Generation and Prompt Parsing} \label{section:intruction_data}
+\vspace*{-0.1cm}
+\paragraph{Data Generation} For $\mathcal{A}_p$ to generate accurate JSON objects, we need to instruction-tune the LLM first because it can output a valid JSON object but with incorrect keys that are irrelevant to subsequent processes. Following~\citet{WizardLM_2024}, we first manually create a set of high-quality seed instructions then automatically generate a larger instruction dataset $D = \{(I_i, R_i)\}_{i=1}^{N}$, having $N$ instruction-response pairs. Here, $I_i$ is the $i$-th instruction with the corresponding response $R_i$. We use the JSON format substantially extended from \citet{AutoMMLab_AAAI} for response $R_i$ with the following top-level keys to extract the user's requirement from various aspects of an AutoML pipeline.
+\begin{itemize}[leftmargin=9pt, nosep, noitemsep]
+    \item \textbf{User}. The user key represents the user intention (e.g., build, consult, or unclear) of the given instruction and their technical expertise in AI.
+    \item \textbf{Problem}. The problem key indicates the characteristics and requirements of the given task, including area (e.g., computer vision), downstream task (e.g., image classification), application or business domain, and other constraints like expected accuracy and inference latency.
+    \item \textbf{Dataset}. The dataset key captures the data characteristics and properties, including data modality, requested preprocessing and augmentation techniques, and data source.
+    \item \textbf{Model}. The model key captures the expected model characteristics and properties, including model name (e.g., ViT), family (e.g., Transformer), and type (e.g., deep neural networks).
+    \item \textbf{Knowledge}. The knowledge key extracts additional knowledge or insights helpful for solving the given problem directly provided by the user, potentially associated with the expertise level.
+    \item \textbf{Service}. The service key is relevant to the downstream implementation and deployment. It provides information such as a target device and an inference engine.
+\end{itemize}
+
+
+\input{Algorithm}
+
+\vspace*{-0.267cm}
+\paragraph{Prompt Parsing} Then, we can use the generated dataset $D$ to train an LLM and use it as $\mathcal{A}_p$. These standardized keys are important for a better control over the LLM agents' behavior within our framework and necessary for effective communication between agents. Moreover, these keys provide contextual information for generating a high-quality AutoML pipeline from various perspectives. After the instruction tuning, we use the $\mathcal{A}_p$ to parse the user's instructions (or task descriptions) and return the parsed requirements $R = \mathcal{A}_p(I)$ to $\mathcal{A}_{mgr}$, as shown in \autoref{figure:prompt_parsing} and \S\ref{section:parsing_results}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/prompt_parsing.pdf}
+    \vspace*{-0.6cm}
+    \caption{An example of prompt parsing process of an instruction-response pair $\{(I_i, R_i)\}$.} \label{figure:prompt_parsing}   
+\end{figure}
+
+\subsection{Retrieval-Augmented Planning} \label{section:retrieval_augmented_planning}
+Recent studies\,\citep{LLM_MultiAgents_Survey, LLM_Planning_Survey, AIAgentArch_Survey, SelfContrast_ACL_24, TreePlanner_ICLR_24} highlights that effective planning and tool utilization are essential for solving complex problems with LLMs, especially in a multi-agent framework. By bridging two techniques in a single module, we propose a retrieval-augmented planning\,(RAP) strategy to effectively devise a robust and up-to-date set of diverse plans for the AuotML problems. 
+
+Let $\mathbf{P} = \{\mathbf{p}_1, \dots, \mathbf{p}_P\}$ be a set of plans. Based on past knowledge embedded in the LLM, knowledge retrieved via external APIs (such as arXiv papers), and $R$, RAP generates $P$ multiple end-to-end plans for the entire AutoML pipeline having different scenario $\mathbf{p}_i$. This strategy enables \algname{} to be aware of newer and better solutions. Specifically, we first use the parsed requirements $R$ to acquire a summary of the relevant knowledge and insights via API calls, including web search and paper summary. $\mathcal{A}_{mgr}$ then uses this information to devise $P$ different plans, i.e., $\mathbf{P} = \mathcal{A}_{mgr}(\text{RAP}(R))$. Note that $\mathcal{A}_{mgr}$ devises each plan independently to make the subsequent steps parallelizable. The benefit of this strategy is that it enhances exploration for better solutions while allowing parallelization. Examples of generated plans are provided in \S\ref{section:plan_results}.
+
+\subsection{Prompting-Based Plan Execution} \label{section:plan_execution} \label{section:plan_decomp}
+Given the generated $\mathbf{P}$, we now describe how $\mathcal{A}_{d}$ and $\mathcal{A}_{m}$ execute each $\mathbf{p}_i$ using prompting techniques without actually executing the code. Examples are presented in \S\ref{section:agent_outcomes}.
+
+\paragraph{Plan Decomposition} Due to the high complexity of the end-to-end plan, we first need to adaptively decompose the original plan $\mathbf{p}_i \in \mathbf{P}$ into a smaller set of sub-tasks $\mathbf{s}_i$ relevant to the agent's roles and expertise to increase the effectiveness of LLMs in solving and executing the given plan \citep{Decomposed_Prompting_ICLR}. The plan decomposition\,(PD) process involves querying the agents about their understanding of the given plan specific to their roles. Formally, $\mathbf{s}^d_i = \text{PD}(R, \mathcal{A}_{d}, \mathbf{p}_i)$, where $\mathbf{s}^d_i$ is the \emph{decomposed} plan for Data Agent, containing sub-tasks for the given plan $\mathbf{p}_i$. Then, the agent executes the decomposed plan towards the user's requirements instead of the original lengthy plan. We define the sub-tasks $\mathbf{s}^m_i$ of $\mathcal{A}_{m}$ below due to its reliance on Data Agent's outcomes. Examples are presented in \S\ref{section:decomp_results}.
+
+
+\paragraph{Pseudo Data Analysis} In \algname{}, $\mathcal{A}_{d}$ handles sub-tasks in $\mathbf{s}^d_i$, including the retrieval, preprocessing, augmentation, and analysis of the specified dataset. During the data retrieval phase, if the dataset is not directly supplied by the user, we initiate an API call to search for potential datasets in repositories, such as HuggingFace and Kaggle, using the dataset name or description. Upon locating a dataset, we augment the prompt with metadata from the dataset's source; if no dataset is found, we rely on the inherent knowledge of the LLM.\footnote{When we mention relying on the LLM’s inherent knowledge, we are referring to a fallback mechanism intended to produce the most plausible output given limited context. However, in the absence of actual data, the pipeline will ultimately fail during final implementation verification due to runtime errors.} We then prompt $\mathcal{A}_{d}$ to proceed by acting \emph{as if} it actually executes $\mathbf{s}^d_i$, according to the dataset characteristics and user requirements $R$. The summarized outcomes of these sub-tasks, $O^d_i$, are then forwarded to the $\mathcal{A}_{m}$. Hence, $O^d_i = \mathcal{A}_{d}(\mathbf{s}^d_i)$.
+
+\paragraph{Training-Free Model Search and HPO} Like $\mathcal{A}_{d}$, $\mathcal{A}_{m}$ uses API calls to complete all sub-tasks $\mathbf{s}^m_i$, instead of direct code execution. However, in contrast to $\mathcal{A}_{d}$, the plan decomposition for $\mathcal{A}_{m}$ incorporates outcomes from the $\mathcal{A}_{d}$, enabling it to recognize characteristics of the preprocessed dataset, i.e., $\mathbf{s}^m_i = \text{PD}(R, \mathcal{A}_{m}, \mathbf{p}_i, O^d_i)$. Here, the $\mathcal{A}_{m}$'s prompt is enhanced with insights gathered by $\mathcal{A}_{mgr}$ about high-performing models and relevant hyperparameters for the specific ML task. This technique allows the $\mathcal{A}_{m}$ to execute the sub-tasks in $\mathbf{s}^m_i$ more efficiently. Using this augmented prompt, the $\mathcal{A}_{m}$ follows a similar procedure to $\mathcal{A}_{d}$, undertaking model retrieval, running HPO, and summarizing the results of these sub-tasks, which include expected numerical performance metrics such as accuracy and error, as well as model complexity factors like model size and inference time. To facilitate the subsequent verification step, we also prompt the agent to return results with the top-$k$ most promising models. Formally, $O^m_i = \mathcal{A}_{m}(\mathbf{s}^m_i)$.
+
+\label{section:plan_implementation}
+\paragraph{Plan Implementation} To enhance the efficacy of $\mathcal{A}_{o}$ in code generation, $\mathcal{A}_{mgr}$ first verifies all executed results $\mathbf{O} = \{(O^d_i, O^m_i)\}_{i=1}^P$ from $\mathcal{A}_{d}$ and $\mathcal{A}_{m}$. $\mathcal{A}_{mgr}$ then selects the best outcome $O^\star \in \mathbf{O}$ and generates the instruction $I^\star$ for $\mathcal{A}_{o}$ to write the actual code accordingly. Formally, $\mathcal{M}^\star = \mathcal{A}_{o}(I^\star)$, where $\mathcal{M}^\star$ is the deployment-ready model.
+
+
+\subsection{Multi-Stage Verification} \label{section:verification}
+Verification, especially with refinement or feedback, is essential for maintaining the correct trajectory of LLMs \citep{ResearchAgent_NAACL, selfrefine_NeurIPS, CRITIC_ICLR}. Our framework incorporates three verification steps to guarantee its accuracy and effectiveness: request verification, execution verification, and implementation verification. 
+
+\label{section:request_ver}
+\paragraph{Request Verification (ReqVer)} Initially, we assess the clarity of the user's instructions to determine if they are relevant and adequate for executing ML tasks and addressing the user's objectives. If the instructions prove insufficient for progressing to the planning stage, $\mathcal{A}_{mgr}$ will request additional information, facilitating multi-turn communication. This request verification step, however, often overlooked in existing studies, placing an undue burden on users to formulate a more detailed initial prompt---a challenging task particularly for those who are non-experts or lack experience. Prompts for ReqVer are shown in \S\ref{prompt:reqver}.
+
+\vspace*{-0.3cm} 
+\label{section:executation_ver}
+\paragraph{Execution Verification (ExecVer)} After executing the plans in \S\ref{section:plan_execution}, $\mathcal{A}_{mgr}$ then verifies whether any of the pipelines produced by $\mathcal{A}_{d}$ and $\mathcal{A}_{m}$ (i.e., $\mathbf{O}$) satisfy the user's requirements via prompting (see \S\ref{prompt:execver}). If the results are satisfied, the suggested solution is selected as a candidate for implementation. This step effectively mitigates computational overhead in the search process by allocating resources exclusively to the most promising solution.
+
+\vspace*{-0.3cm} 
+\label{section:implemntation_ver}
+\paragraph{Implementation Verification (ImpVer)} This implementation verification phase closely resembles the ExecVer; however, it differs in that it involves validating outcomes derived from the code that has been executed and compiled by $\mathcal{A}_{o}$. We present the prompt for this verification in \S\ref{prompt:impver}. If the outcomes meet the user's requirements, $\mathcal{A}_{mgr}$ provides the model and deployment endpoint to the user. 
+
+Note that if any execution or implementation fails to satisfy the user requirements (i.e., does not pass the verification process), these failures are systematically documented. Subsequently, the system transitions to the plan \emph{revision} stage. During this stage, $\mathcal{A}_{mgr}$ formulates a revised set of plans, incorporating insights derived from the outcomes of the unsuccessful plans.
+
+

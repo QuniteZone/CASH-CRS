@@ -1,0 +1,32 @@
+\subsubsection{Case I: $\gamma$-Set for Target Task $\Dl_1$ Does Not Approach $\Xg$}
+From the assumption of Theorem~\ref{main:methods:theorem:convergence-of-gamma-similarity},
+$\Dl_1$ must approach $\Xg$ to approximate the $\gamma$-set similarity precisely;
+however, since TPE is not a uniform sampler
+and it is a local search method
+due to the fact that the AF of TPE is PI~\cite{watanabe2022ctpe,watanabe2023ctpe,song2022general},
+it does not guarantee that $\Dl_1$ goes to $\Xg$
+and it may even be guided towards non-$\gamma$-set domains.
+In this case, our task similarity measure not only obtains
+a wrong approximation, but also causes poor solutions.
+To avoid this problem, we introduce the $\epsilon$-greedy
+algorithm to pick the next configuration instead of the greedy algorithm.
+By introducing the $\epsilon$-greedy algorithm,
+we obtain the following theorem,
+and thus we can guarantee more correct or tighter similarity approximation:
+\begin{theorem}
+  If we use the $\epsilon$-greedy policy ($\epsilon \in (0, 1)$) for $\mathrm{TPE}$ to choose
+  the next candidate $\xv$ for a noise-free objective function $f(\xv)$
+  defined on search space $\X$ with at most a countable number of configurations,
+  and we use a $\mathrm{KDE}$ whose distribution converges to the empirical distribution as
+  the number of samples goes to infinity,
+  then a set of the top-$\gamma$-quantile observations $\Dl_1$ is almost surely
+  a subset of $\Xg$.
+  \label{main:methods:theorem:gamma-set-converges}
+\end{theorem}
+The proof is provided in Appendix~\ref{appendix:proofs:subsection:proof-of-gamma-set-convergence}.
+Intuitively speaking, this theorem states that when we use the $\epsilon$-greedy algorithm,
+$\Dl_1$ will not include any configurations worse than the top-$\gamma$ quantile 
+if we have a sufficiently large number of observations.
+Therefore, the task similarity is correctly or pessimistically estimated.
+Notice that we use the bandwidth selection used by \citewithname{Falkner}{falkner2018bohb},
+which satisfies the assumption about the KDE in Theorem~\ref{main:methods:theorem:gamma-set-converges}.

@@ -1,0 +1,130 @@
+
+\vspace*{-0.1cm} 
+\section{Experiments} \label{section:experiments}
+We validate the effectiveness of our full-pipeline AutoML framework by comparing \algname{} with handcrafted models, state-of-the-art AutoML variants, and LLM-based frameworks across multiple downstream tasks involving different data modalities. 
+
+
+\input{tables/benchmark_datasets}
+
+\subsection{Setup} \label{section:experimental_setup}
+\paragraph{Tasks and Datasets} As summarized in \autoref{table:benchmark_datasets}, we select seven downstream tasks from five different data modalities, including image, text, tabular, graph, and time series. These datasets are chosen from different sources. Also, we incorporate various evaluation metrics for these tasks, e.g., accuracy for classification and root mean squared log error\,(RMSLE) for regression. 
+
+
+For each task, we prepare \emph{two} sets of natural language task descriptions to represent \emph{constraint-aware} and \emph{constraint-free} requirements (see $\S$\ref{section:task_instructions}) along with a full-pipeline skeleton script. As a result, we extensively evaluate \textbf{28} generated models. Note that this setting differs from previous studies\,\citep{DSAgent_ICML, MLAgentBench_2023}, which require dataset-specific, partially completed code preparation.
+
+
+\vspace*{-0.2cm}
+\paragraph{Evaluation Metrics} For a comprehensive evaluation, we measure the agent's effectiveness in both code generation and task-specific performance aspects by using \emph{comprehensive score} (CS)\,\citep{DataInterpreter_2024} to simultaneously evaluate both the success rate\,(SR) of code generation and the normalized performance score\,(NPS) of the built pipelines. That is, $\text{CS} = 0.5 \times \text{SR} + 0.5 \times \text{NPS}$. Here, $\text{NPS} = \frac{1}{1 + s}$ is a transformation of loss-based performance score $s$, e.g., RMSLE. More detailed explanations are included in \S\ref{section:evaluation_metrics}.
+
+% w/o constraints	0.5 (Modeling)	1.0 (w/ deployment)		
+% w constraints	0.25 (Modeling)	0.5 (w/ deployment)	0.75 (partial)	1.0 (meet all requirements)
+As described above, we evaluate all frameworks under two different settings. To measure SR of each method, we use a grading scale ranging from 0 for total failure to 1 for perfect conformity to the user's requirements. For the \emph{constraint-free} setting, a method can get a score of 0.5 (pass modeling) or 1.0 (pass deployment). For the \emph{constraint-aware} setting, a method can get a score of 0.25 (pass modeling), 0.5 (pass deployment), 0.75 (partially pass the constraints), or 1.0 (pass all cases).
+
+\vspace*{-0.2cm}
+\paragraph{Baselines} As we propose a framework for the novel task of full-pipeline AutoML with LLMs, there is no direct baseline available for comparison. We thus compare \algname{} against the task-specific manually designed models (see \S\ref{section:baselines}): \textbf{Human Models}, the variants of state-of-the-art AutoML:  \textbf{AutoGluon}\,\citep{AutoGluon, AutoGluon_TS, AutoGluon_AutoMM}, a state-the-of-art LLM for data science: \textbf{DS-Agent}\,\citep{DSAgent_ICML}, and general-purpose LLMs: \textbf{GPT-3.5}\,\citep{GPT35} and \textbf{GPT-4}\,\citep{GPT4} with zero-shot prompting.
+
+\vspace*{-0.2cm}
+\paragraph{Implementation Details} Except for the $\mathcal{A}_{p}$ that is implemented with Mixtral-8x7B\,(\emph{Mixtral-8x7B-Instruct-v0.1})\,\citep{Mixtral}, we use GPT-4\,(\emph{gpt-4o-2024-05-13}) as the backbone model for all agents and LLM-based baselines to ensure an impartial performance evaluation. To instruction tune the $\mathcal{A}_{p}$ (\S\ref{section:intruction_data}), we automatically generate about 2.3K instruction-response pairs using EvolInstruct\,\citep{WizardLM_2024}. Here, we use LoRA\,\citep{Lora} to fine-tune the model with the generated dataset. For RAP\,(\S\ref{section:retrieval_augmented_planning}), we set the number of plans $P = 3$ and the number of candidate models $k = 3$. All experiments are conducted on an Ubuntu 22.04 LTS server equipped with eight NVIDIA A100 GPUs (CUDA 12.4) and Intel(R) Xeon(R) Platinum 8275CL CPU @ 3.00GHz. For running the generated models, we employ the same execution environment as DS-Agent\,\citep{DSAgent_ICML}, with all necessary libraries included in the skeleton scripts.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/radar_results.pdf}
+    \vspace*{-0.6cm}
+    \caption{Performance comparison across all datasets using the SR, NPS, and CS metrics under (a) constraint-free and (b) constraint-aware settings. Higher scores indicate better results.} \label{figure:main_results}
+    \vspace*{-0.4cm}    
+\end{figure*}
+
+
+\subsection{Main Results}
+We report the average scores from five independent runs for all evaluation metrics in \autoref{figure:main_results}.
+\vspace*{-0.2cm}
+\paragraph{Success Rate} Figure \ref{figure:main_results}(left) and Table \ref{table:results_sr} present the results for the SR metric. For the constraint-free cases, which can be considered easier tasks, all methods have higher SR than ones in the constraint-aware setting. Notably, \algname{} also consistently outperforms the baselines in the constraint-aware setting, achieving an average SR of 87.1\%, which underscores the effectiveness of our framework. We conjecture that the knowledge retrieved during the planning process helps the agents identify which areas to focus on in order to meet the given constraints. Regarding DS-Agent, although we use the provided example cases for the relevant tasks, it appears to fail on certain tasks due to its heavy reliance on curated case banks and the inclusion of partially completed code, which is unavailable in our setting.
+
+\vspace*{-0.2cm}
+\paragraph{Downstream Performance} We present the performance comparison between the successfully built models in Figure \ref{figure:main_results}(center) and Table \ref{table:results_nps}. To ensure meaningful results and to examine how the performance of LLM-generated models compares to state-of-the-art AutoML techniques and manual ML pipelines crafted by experienced experts, we select top-performing models by evaluating results reported in Papers with Code benchmarks and Kaggle notebooks for the same tasks and datasets, where applicable, as the Human Models baselines. From the results, we can observe that \algname{} significantly outperforms other agents, including Human Models, in the NPS metric. In particular, \algname{} achieves the best performance across all tasks under the constraint-aware setting. These findings highlight the superiority of \algname{} in adapting to various scenarios, attributed to the retrieval-augmented planning\,(RAP) strategy. This approach enables agents to discover effective pipelines for given constraints. These empirical observations substantiate the efficacy of the proposed RAP, providing up-to-date solutions for various tasks.
+
+\vspace*{-0.2cm}
+\paragraph{Comprehensive Score} \autoref{figure:main_results}(right) and \autoref{table:main_results} present the weighted quality of each agent based on the CS metric. Overall, \algname{} outperforms all other baselines, especially in more complicated tasks. Interestingly, it is evident that general-purpose LLMs still works relatively well on classical tasks like tabular classification and regression, while more sophisticated methods, such as DS-Agent and our \algname{} work significantly better in complex tasks. This finding aligns with previous research\,\citep{DSAgent_ICML}, which suggests that tabular tasks typically involve straightforward function calls from the sklearn library\,\citep{sklearn}, and therefore do not demand advanced reasoning or coding abilities from LLM agents, unlike more complex tasks.
+
+
+\vspace*{0.15cm}
+\subsection{Additional Analysis} \label{section:additional_analysis}
+% \vspace*{-0.1cm}
+\paragraph{Ablation Study} To validate the effectiveness of each component in \algname{}, we conduct the following ablation studies. The results are presented in Figure~\ref{figure:ablation_figure} and \autoref{table:ablation_study}. First, we investigate \emph{retrieval-augmented planning (RAP)} alone, where retrieved knowledge from external APIs is directly used without plan decomposition and verification. As expected, this ablation leads to a decline in performance, and in some cases, even fails to generate a runnable model. This outcome highlights the importance of the decomposition and verification modules. Second, we evaluate \emph{RAP with plan decomposition}, where the plan is decomposed for each specific agent. While this variant demonstrates better downstream performance, it still fails to produce runnable models in certain downstream tasks due to the lack of code verification. Finally, we assess the \emph{full framework with multi-stage verification}, which provides feedback to agents, thereby enhancing both their planning and coding capabilities. Integrating all components significantly empowers LLM agents to effectively incorporate external knowledge from various sources to build a full-pipeline AutoML system.
+
+% \begin{figure}[t]
+%     \centering
+%     \includegraphics[width=\linewidth]{figures/ablation_study.pdf}
+%     \vspace*{-0.7cm}
+%     \caption{Results of ablation study in the \textbf{CS} metric.} \label{figure:ablation_figure}
+%     % \vspace*{-0.4cm}    
+% \end{figure}
+
+\begin{figure}[!t]
+    \centering
+    \subfloat[Variations of \algname{}.]{
+        \includegraphics[width=0.55\linewidth]{figures/ablation_study.pdf}%
+        \label{figure:ablation_figure}
+    }
+    % \hfil
+    \subfloat[Varying $P$.]{
+        \includegraphics[width=0.4\linewidth]{figures/plan_numbers.pdf}%
+        \label{figure:plan_numbers}
+    }
+    % \hfil
+    \vspace*{-0.2cm}
+    \caption{Results of (a) ablation study and (b) hyperparameter study in the \textbf{CS} metric.} \label{fig:ablation_hp_results}
+    % \vspace*{-0.4cm}
+\end{figure}
+
+\vspace*{-0.215cm}
+\paragraph{Hyperparameter Study} To further verify the effectiveness of devising multiple plans in our retrieval-augmented planning strategy (\S\ref{section:retrieval_augmented_planning}), we conduct a hyperparameter study by varying the number of plans $P$ in the constraint-free setting. As shown in Figure~\ref{figure:plan_numbers} and \autoref{table:result_multiplan}, the number of plans does not significantly affect the success rate, likely due to GPT-4's robust planning capabilities. However, based on the NPS and CS metrics, we observe that the number of plans has a notable impact on downstream task performance. Also, these results also suggest that adding more plans does not necessarily lead to better results, as the model may generate multiple similar plans, resulting in similar outcomes. Consequently, we select 3 as the default number of plans.
+
+
+\begin{figure*}[!t]
+    \centering
+    \subfloat[System Prompt Variations.]{
+        \includegraphics[width=0.3\textwidth]{figures/prompt_results.pdf}%
+        \label{figure:prompt_results}
+    }
+    \hfil
+    \subfloat[\algname{} with Noisy Information.]{
+        \includegraphics[width=0.315\textwidth]{figures/noise_results.pdf}%
+        \label{figure:noise_results}
+    }
+    \hfil
+    \subfloat[\algname{} vs. SELA.]{
+        \includegraphics[width=0.3315\textwidth]{figures/with_sela.pdf}%
+        \label{figure:with_sela}
+    }
+    \hfil
+    \vspace*{-0.2cm}
+    \caption{Results of (a) sensitivity analysis, (b) robustness analysis, and (c) comparison with SELA\,\citep{SELA_2024} in the \textbf{CS} metric.} \label{figure:analysis_results}
+    \vspace*{-0.2cm}
+\end{figure*}
+
+\label{section:prompt_analysis}
+\paragraph{Prompt Sensitivity} To understand how different levels of system prompt affect the framework performance, we test five prompt variations for each agent, differing in tone and task specificity (see \S\ref{section:agent_profile_variations}). Overall, the experimental results in Figure~\ref{figure:prompt_results} show that agents are not highly sensitive to exact phrasing \emph{as long as their roles were clearly defined}, which is also reinforced through the user prompts---making the framework robust to variations in system prompts.
+
+
+
+\vspace*{-0.3cm}
+\paragraph{Noise Robustness} Since the framework can encounter noisy information from external knowledge sources or APIs during the RAP process, we further evaluate the robustness of \algname{} to such noise under two simulated scenarios. First, in the pre-summary injection scenario, unrelated or low-quality examples are injected \emph{before} insight extraction and planning. Second, in the post-summary injection scenario, noisy examples are injected \emph{after} insight extraction but before planning. That is, they are mixed with useful insights. Here, the noisy inputs are generated by an additional adversarial agent prompted to produce ``unhelpful'' and ``fake'' insights intended to disrupt the planning process.
+
+The results in Figure~\ref{figure:noise_results} demonstrate that \algname{} is robust to such noise. Its built-in error correction and multi-stage verification mechanisms significantly mitigate the impact of noisy inputs, ensuring that final model performance \emph{remains largely unaffected}. Interestingly, we observe that in some cases, noise injection can even improve performance. We conjecture that this may be because the Agent Manager is implicitly prompted to more effectively distinguish between useful and irrelevant information.
+
+
+\vspace*{-0.3cm}
+\paragraph{Comparison with Training-Based Search} To examine the effectiveness of our RAP strategy\,(\S\ref{section:retrieval_augmented_planning}) in acquiring useful knowledge for planning and prompting-based plan execution\,(\S\ref{section:plan_execution}) in enhancing search speed, we compare our \algname{} with the recent Monte Carlo tree search-based SELA method\,(10 rollouts) using six datasets. These datasets represent the easiest and hardest tasks, as identified by SELA's results. Figure~\ref{figure:with_sela} and \autoref{table:with_sela} show that \algname{} achieves search times about \textbf{8x faster} than SELA, highlighting significant computational efficiency in line with our focus on practical applicability. Despite this efficiency, our method achieves comparable or superior performance, with an average score of 0.612 compared to SELA's 0.599. While SELA slightly outperforms \algname{} on a few datasets, the gains are marginal and come at a substantial computational cost. This trade-off between efficiency and minor performance gains further justifies our decision to avoid computationally expensive training-based search.
+
+
+\vspace*{-0.4cm}
+\paragraph{Resource Cost} As we primarily use closed-source LLMs in this paper, we analyze the costs in terms of time and money. \autoref{figure:cost_figure} presents the average time and monetary costs across different tasks and datasets for a single run, under the constraint-free (upper) and constraint-aware (lower) settings. On average, it takes around 525 seconds and costs 0.30 USD (using GPT-4o) to search for a single model that will be deployable after training. The significant amount of time spent in the planning stage also suggests the difficulty in devising plans for full-pipeline AutoML.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/costs.pdf}
+    \vspace*{-0.6cm}
+    \caption{Average time and monetary cost breakdown.} \label{figure:cost_figure}
+    % \vspace*{-0.5cm}    
+\end{figure}

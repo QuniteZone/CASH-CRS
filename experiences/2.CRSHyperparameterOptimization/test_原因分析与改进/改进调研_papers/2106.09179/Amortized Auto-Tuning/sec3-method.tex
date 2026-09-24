@@ -1,0 +1,195 @@
+\section{Methods} \label{sec:3}
+
+\subsection{\textrm{HyperRec} Database} \label{sec:3.1}
+
+We illustrate the problem setting in Section~\ref{sec:2.1} with an offline-computed \underline{Hyper}parameter \underline{Rec}ommendation database---\textrm{HyperRec}. 
+\textrm{HyperRec} consists of $27$ unique image classification tuning tasks, each with $150$ distinct configurations composed of $16$ nested hyperparameters. Each task is evaluated on each configuration for $75$ epochs and repeated with two different seeds. We record the validation loss and top one, five, and ten accuracies in \textrm{HyperRec}. 
+
+To the best of our knowledge, this is the first hyperparameter recommendation database specifically targeting computer vision tasks.
+Appendix~\ref{app:1} explains \textrm{HyperRec} and compares it with other related databases in detail.
+By releasing \textrm{HyperRec}, we seek to serve both the hyperparameter tuning and computer vision communities with a database for testing and comparing the performance of existing and future hyperparameter tuning or image classification algorithms.
+
+
+\subsection{Multi-Task Multi-Fidelity BO Framework} \label{sec:3.2}
+
+In what follows, we will describe the overall multi-task multi-fidelity BO framework and then give an extensive study of different implementations of this framework.
+The BO paradigm is characterized by the use of a probabilistic surrogate model of the expensive black-box target $f(x)$.
+In this paper, we stick to the popular choice of Gaussian process (GP) for the surrogate model due to its accurate uncertainty quantification.
+To enhance the model scalability, we adopt the stochastic variational GP regression framework \cite{hensman2015scalable}.
+
+
+A GP over the input space $\mathcal{X}$ is a random process from $\mathcal{X}$ to $\mathbb{R}$, represented by a mean function $\mu: \mathcal{X} \rightarrow \mathbb{R}$ and a kernel (i.e., covariance function) $\kappa: \mathcal{X}^2 \rightarrow \mathbb{R}_+$. If $f \sim \mathcal{GP}(\mu, \kappa)$, then we have $f(x) \sim \mathcal{N}(\mu(x), \kappa(x,x))$ for all $x \in \mathcal{X}$. Consider $N$ collected observations $D_N = \{(x_i, y_i)\}_{i=1}^N$ from $T$ tasks where $y_i = f(x_i) + \epsilon_i \in \mathbb{R}$ and $\epsilon_i \sim \mathcal{N}(0, \eta^2)$.
+We stack $D_N$ to form $\mathbf{X} \in \mathcal{X}^N$ and $\mathbf{Y} \in \mathbb{R}^N$. When using variational inference, we also learn $M$ inducing inputs $\mathbf{Z} \in \mathcal{X}^M$ where $M \ll N$ and the corresponding inducing variables $\mathbf{u} = f(\mathbf{Z})$.
+Here, we let the prior distribution $p(\mathbf{u}) = \mathcal{N}(\mathbf{0}, \mathbf{I})$ and the variational distribution $q(\mathbf{u}) = \mathcal{N}(\mathbf{m}, \mathbf{S})$.
+We optimize the GP hyperparameters $\theta$ and variational parameters $\varphi$ by maximizing the variational evidence lower bound (ELBO):
+\begin{align} \begin{aligned} \label{eq:elbo}
+    \theta^*, \varphi^* 
+        = \; & \underset{\theta,\,\varphi}{\mathrm{argmax}} \, \sum_{i=1}^N \mathbb{E}_{q_{\theta,\varphi}(f(x_i))} \left[\log p_\theta(y_i | f(x_i)) \right] \\ 
+        & - \text{KL} \left[ q_\varphi(\mathbf{u}) \| p(\mathbf{u}) \right],
+\end{aligned} \end{align}
+where $q_{\theta,\varphi}(f(x_i))$ is the marginal of $p_\theta(f(x_i)|\mathbf{u}) q_\varphi(\mathbf{u})$. The predictive distribution for query $x$ is
+\begin{align} \begin{aligned} \label{eq:gp_posterior}
+    p_\theta(f(x) | D_N)  
+        & \approx \int p_\theta(f(x) | \mathbf{u}) q_\varphi(\mathbf{u}) \, \mathrm{d}\mathbf{u} \\
+        & = \mathcal{N} ( \mathbf{A}\mathbf{m}, \, \kappa(x,x) +  \mathbf{A} (\mathbf{S}-\mathbf{K}) \mathbf{A}^\top ),
+\end{aligned} \end{align}
+where $\mathbf{A} = \mathbf{k}\mathbf{K}^{-1}$, $\mathbf{k}\in\mathbb{R}^{1 \times M}$ with $\mathbf{k}_i = \kappa (x, z_i)$, and $\mathbf{K} \in \mathbb{R}^{M \times M}$ with $\mathbf{K}_{i,j} = \kappa (z_i, z_j)$.
+
+After incorporating the information from previous tasks, we can construct an acquisition function $\phi: \mathcal{X} \rightarrow \mathbb{R}$ for the new tuning task $t^*$.
+At iteration $q$, the next point to query, $x_q =  (t^*, c_q, e_q)$, is determined by maximizing the acquisition function to choose a configuration $c_q$ and running one
+additional epoch (more details in Section~\ref{sec:3.4}).
+After querying $f(x_q) = f((t^*, c_q, e_q))$, we collect the observation $y_q$, and then update the model parameters according to Equation~\ref{eq:elbo}.
+This iterative process continues until we spend the iteration budget $Q$.
+
+Next, we provide a thorough analysis of this general multi-task multi-fidelity BO framework, where we focus on a comparison of options for the key component---the kernel $\kappa$ in Section~\ref{sec:3.3}---and conclude with the best instantiation---\underline{A}mor\underline{T}ized \underline{A}uto-\underline{T}uning (\texttt{AT2}) algorithm in Section~\ref{sec:3.4}.
+
+\begin{figure*}[t!]
+    \centering
+    \includegraphics[width=\textwidth]{figure/landscape.pdf}
+    \caption{\textbf{(a)} Optimization landscapes of two tasks. \textrm{ACTION40} and \textrm{CALTECH256} have similar optimization landscapes and share a large portion of the top five best-performing configurations. \textbf{(b)} Relationship between inter-task L2 distance and the number of matched high-performing configurations. The figure shows the distributions of the top $10\%$ of task pairs whose zero-meaned optimization landscapes are closest or farthest in terms of L2 distance. Task pairs with smaller L2 distances are more likely to share high-performing configurations.}
+    \label{fig:landscape}
+\end{figure*}
+
+\subsection{Kernel Analysis} \label{sec:3.3}
+
+Since the input space $\mathcal{X}$ is the product of three spaces, we can use a kernel with the structure
+\begin{align} \begin{aligned} \label{eq:kernel_expansion}
+    \kappa(x, x') 
+        & = \kappa((t,c,e), (t',c',e')) \\ 
+        & = \kappa_\mathcal{T}(t, t') \otimes \kappa_\mathcal{C}(c, c') \otimes \kappa_\mathcal{E}(e, e'),
+\end{aligned} \end{align}
+where $\otimes$ denotes the Kronecker product. $\kappa_\mathcal{T}: \mathcal{T}^2 \rightarrow \mathbb{R}_+$, $\kappa_\mathcal{C}: \mathcal{C}^2 \rightarrow \mathbb{R}_+$, and $\kappa_\mathcal{E}: \mathcal{E}^2 \rightarrow \mathbb{R}_+$ are the task, configuration, and fidelity kernels, respectively. Below we will discuss suitable kernels for each of the three spaces and then carry out an empirical evaluation to find the best combination.
+
+\subsubsection{Task Kernel} \label{sec:3.3.1}
+
+Based on the example in Section~\ref{sec:2.3}, we are motivated to take advantage of low-fidelity function queries to define inter-task similarity.
+One key observation we derived from \textrm{HyperRec} is that if two tasks have similar low-fidelity behaviors, they are \textit{more likely} to share high-scoring configurations.
+For instance, \textrm{ACTION40} \cite{yao2011human} and \textrm{CALTECH256} \cite{griffin2007caltech} are two tasks in \textrm{HyperRec}.
+As shown in Figure~\ref{fig:landscape} (a), they exhibit similar low-fidelity behavior, and their top five best-performing configurations largely overlap.
+
+Moreover, we can see that this observation is ubiquitous among all task pairs. We select two groups of pairs according to the L2 distance of their optimization landscapes (i.e., between their zero-meaned validation accuracies). As shown in Figure~\ref{fig:landscape} (b), task pairs similar in L2 distance share larger portions of high-performing configurations.
+We, therefore, propose the \texttt{OptiLand} task kernel, which infers the similarity between a new tuning task and past tasks by comparing their low-fidelity performance, in order to perform efficient optimization via knowledge transfer.
+
+Consider a task pair $(t_1, t_2)$ and their respective queries $X_{1} = \{(t_1, c_{1,i}, e_{1,i})\}_{i=1}^{N_1}$ and $X_{2} = \{(t_2, c_{2,i}, e_{2,i})\}_{i=1}^{N_2}$.
+Based on the setup in Section~\ref{sec:2.1}, $\mathcal{C}$ is a finite discrete set of pre-selected configurations and $\mathcal{E}$ is a finite discrete set of epoch values.
+Therefore, we focus on finding an overlapping subset of queries in $t_1$ and $t_2$ so as to measure their inter-task similarity.
+As reflected in the motivating example in Section~\ref{sec:2.3}, this provides robustness against the noise in the multi-fidelity observations.
+More specifically, we define a matching function to return the set of configuration-fidelity tuples for which we have queried for observations on both tasks: $M(t_1, t_2) = \{(c,e) \,|\, (t_1,c,e)\in X_1, (t_2,c,e)\in X_2\}$.
+The corresponding observation vectors are $\mathbf{Y}_{1|(t_1, t_2)}, \mathbf{Y}_{2|(t_1, t_2)} \in \mathbb{R}^{|M(t_1, t_2)|}$, respectively. 
+Entries in $\mathbf{Y}_{1|(t_1, t_2)}$ and $\mathbf{Y}_{2|(t_1, t_2)}$ are min-max normalized to $[0,1]$, shifted to have zero mean, and ordered by a common permutation of $M(t_1, t_2)$.
+
+Hence, the distance function between the optimization landscapes of $t_1$ and $t_2$ is $D(t_1, t_2) = \frac{||\mathbf{Y}_{1|(t_1, t_2)} - \mathbf{Y}_{2|(t_1, t_2)}||_2^2}{|M(t_1, t_2)|}$.
+Since the observation vectors are normalized, we have $D(t_1, t_2) \in [0, 1]$.
+Note that, when the number of matched query pairs $|M(t_1, t_2)| \leq 1$ (e.g., during initialization), we simply
+make a na\"ive guess by setting $D(t_1, t_2)$ as an \textit{average} distance of $\frac{1}{2}$.
+Note that both observation vectors are transformed to have zero mean, since we are interested in whether the optimization landscapes of two tasks have similar shapes.
+In this way, two tasks will have zero distance if one's landscape is equal to another's shifted or scaled.
+
+We then define the \texttt{OptiLand} task kernel to assess the dependency between $t_1$ and $t_2$ as follows:
+\begin{align} \begin{aligned} \label{eq:task_kernel}
+    \kappa_\mathcal{T} (t_1, t_2) = \exp\left(\frac{- D(t_1, t_2)}{(\xi \cdot \gamma(t_1, t_2))^2}\right) ,
+\end{aligned} \end{align}
+where $\xi \in \mathbb{R}_+$ is the length scale and 
+\begin{align} \begin{aligned} \label{eq:scale_func}
+    \gamma(t_1, t_2) = \frac{U}{1 + (U-1) \cdot R(t_1, t_2)}. 
+\end{aligned} \end{align}
+Here, $R(t_1, t_2) = \frac{|M(t_1, t_2)|}{|\mathcal{C}| \times |\mathcal{E}|}$ is the ratio of matched queries. $\gamma: \mathcal{T}^2 \rightarrow \mathbb{R}_+$ is a scaling function indicating the amount of information we have about the task pair.
+Intuitively, no matter how many observations we have on $t_1$ and $t_2$ separately, if we have very few \textit{matched} pairs of observations, we are less confident about how well $D(t_1, t_2)$ captures the true difference between their optimization landscapes.
+In this case, we would like to bias the tuning process of the new task towards existing tasks and increase the length scale to allow more knowledge transfer.
+
+\begin{table*}[t!]
+  \centering
+  \begin{tabular}{c|c|c|c|c|c} 
+    \toprule
+        \textbf{Rank} & \textbf{Figure} & \textbf{Task Kernel} & \textbf{Configuration Kernel} & \textbf{Fidelity Kernel} & \textbf{ELBO} \\
+    \midrule
+    \midrule
+        1 & Figure~\ref{fig:analysis} (a) & \texttt{OptiLand} & \texttt{DeepPoly} & \texttt{AccCurve} & 1.4951 \\
+        49 & Figure~\ref{fig:analysis} (b) & \texttt{DeepPoly} & \texttt{DeepPoly} & \texttt{Matern} & 0.3053 \\
+        64 & Figure~\ref{fig:analysis} (c) & \texttt{MTBO} & \texttt{Tree} & \texttt{Fabolas} & 0.1342 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Quantitative performance of different kernel compositions. The combination of our proposed \texttt{OptiLand} task kernel, \texttt{DeepPoly} configuration kernel, and \texttt{AccCurve} fidelity kernel gives the highest ELBO score among the $64$ candidates. Full results in Appendix~\ref{app:2}.}
+  \label{tab:analysis}
+\end{table*}
+
+\begin{figure*}[t!]
+    \centering
+    \includegraphics[width=0.87\textwidth]{figure/analysis.pdf}
+    \caption{Qualitative performance of different kernel compositions. The highest-ranked kernel combination gives predicted distance that is relatively proportional to the real distance between query observations. Full results in Appendix~\ref{app:2}.}
+    \label{fig:analysis}
+\end{figure*}
+
+Therefore, we use a learnable parameter $U$ to bound $\gamma \in [1, U]$.
+When the ratio of matched queries $R(t_1, t_2) = 1$, then $\gamma=1$, and we leave the length scale alone and let the task kernel control the amount of information transfer. Alternatively, when $R(t_1, t_2) = 0$ and $\gamma=U$, we scale up the length scale by $U$ to increase the amount of information transfer.
+This design is especially useful for the cold start situation. During the early search phase of the new task, configurations queried for the new and old tasks hardly overlap. 
+Hence, we increase the length scale $\xi$ via $\gamma$ to allow more meaningful knowledge transfer for warm-starting the new task.
+That is, we assume the new task is similar to existing tasks and try out configurations that perform well on existing tasks for the new task.
+This artificial upscaling on $\xi$ is mitigated as more queries are made on the new task. 
+Again, our claim is well supported by the good initial performance of \texttt{AT2} under the cold start scenario in the motivating example (Section~\ref{sec:2.3}).
+
+Besides the proposed \texttt{OptiLand} task kernel, we compare three other possibilities for $\kappa_\mathcal{T}$.
+\texttt{MTBO} task kernel \cite{swersky2013multi} is defined by a lookup table and optimized by learning the entries in the Cholesky decomposition of the covariance matrix. Some methods \cite{springenberg2016bayesian} also suggest learning an embedding for each task and apply a linear or second-order polynomial kernel on top of it. We name these two alternatives as \texttt{DeepLinear} and \texttt{DeepPoly} task kernels, respectively.
+
+\subsubsection{Configuration Kernel} \label{sec:3.3.2}
+
+The configuration kernel needs to deal with different hyperparameter types (i.e., numerical or categorical) and partially overlapping hyperparameter configurations. Therefore, \texttt{Tree} configuration kernel \cite{ma2020additive} advocates treating the configuration space as tree-structured and composites individual hyperparameter kernels in a sum-product way. For our experiments, we use an RBF or index kernel as the individual kernel for numerical or categorical hyperparameters, respectively. Alternatively, \texttt{Flat} configuration kernel discards the tree structure and multiplies all the individual kernels together.
+Some prior work \cite{perrone2018scalable, springenberg2016bayesian} recommends encoding the configuration space via deep learning.
+Hence, we construct a two-layer fully-connected neural network with \textit{tanh} activation function and learn an embedding input for each categorical hyperparameter.
+Then \texttt{DeepLinear} or \texttt{DeepPoly} configuration kernels leverage a linear or second-order polynomial kernel based on network outputs, respectively.
+
+\subsubsection{Fidelity Kernel} \label{sec:3.3.3}
+
+The fidelity kernel aims to capture how the validation accuracy changes over epochs. As inspired by \cite{swersky2014freeze}, we define \texttt{AccCurve} fidelity kernel as a weighted integration over infinite basis functions: $\kappa_\mathcal{E} (e, e') = \int_0^\infty (1-\exp\{-\lambda e\}) (1-\exp\{-\lambda e'\}) \,\mathrm{d} \psi(\lambda)$. When the mixing measure $\psi$ takes the form of a gamma distribution with parameters $\alpha, \beta > 0$, the equation can be simplified into $\kappa_\mathcal{E} (e,e') = 1 + (\frac{\beta}{e+e'+\beta})^\alpha - (\frac{\beta}{e+\beta})^\alpha - (\frac{\beta}{e'+\beta})^\alpha$. Since the basis function approximates the shape of learning curves, this kernel extrapolates the high-fidelity performance well based on low-fidelity observations. Another popular kernel for modeling multi-fidelity information is \texttt{Fabolas} fidelity kernel \cite{klein2017fast}, where the authors assume a monotonic behavior of function evaluations with fidelity $e$. We also consider two simple choices for $\kappa_\mathcal{E}$---\texttt{RBF} and \texttt{Matern} fidelity kernels.
+
+
+\begin{figure*}[t!]
+    \centering
+    \includegraphics[width=0.83\textwidth]{figure/experiment.pdf}
+    \caption{Performance of methods on \textrm{HyperRec} and \textrm{LCBench}. The results based on two metrics (simple regret and final performance ranking) are averaged across five train-test task pairs for each database. Lower is better. The predicted final performance rankings are smoothed with a hamming window of $10$ iterations.
+    Our \texttt{AT2} method consistently achieves lower values in both metrics.
+    We omit error bars here for readability and show a version with one standard error in Appendix~\ref{app:3}.}
+    \label{fig:experiment}
+\end{figure*}
+
+\subsubsection{Empirical Evaluation} \label{sec:3.3.4}
+
+In the previous sections, we discussed four options for each of the three component kernels, which gives rise to $64$ combinations.
+Here, we assess the effectiveness of each option under our multi-task multi-fidelity BO framework and identify the best-performing instantiation based on an empirical evaluation.
+More specifically, we randomly sample four tasks from \textrm{HyperRec}, which consists of \numprint{30000} observations.
+We further sample \numprint{1000} observations from them to form the test set and use the rest as the train set. All of the kernel combinations are trained with the same setting introduced in Section~\ref{sec:3.2}.
+Since we are concerned with how well different kernel combinations can explain the data, we report the ELBO on the test set as the quantitative metric in Table~\ref{tab:analysis} (full results in Appendix~\ref{app:2}).
+
+In general, although the other three task kernels show competitive results, the \texttt{OptiLand} task kernel has the best performance with different configuration and fidelity kernels.
+We attribute the success to its careful measurement of inter-task similarities based on matched queries.
+For the configuration kernel, the neural network-based kernels (i.e., \texttt{DeepLinear} and \texttt{DeepPoly}) perform better than the other two options.
+Finally, \texttt{AccCurve} fidelity kernel better models the shape of learning curves than the other three alternatives.
+Among the $64$ candidates, the combination of \texttt{OptiLand} task kernel, \texttt{DeepPoly} configuration kernel, and \texttt{AccCurve} fidelity kernel achieves the highest ELBO value. Therefore, we will leverage this composition for our \texttt{AT2} method.
+
+We also provide a qualitative analysis of the kernel performance in Figure~\ref{fig:analysis} (full results in Appendix~\ref{app:2}).
+In particular, we divide the \numprint{1000} observations in the test set into $500$ pairs and compare their \textit{predicted distance}, defined as $(1 - \frac{\kappa(x,x')}{\sqrt{\kappa(x,x) \kappa(x',x')}})/2 \in [0,1]$ (given by the covariance kernel) with the \textit{true distance}, defined by the absolute difference in observations (which is bounded by $[0,1]$).
+As shown in Figures~\ref{fig:analysis} (b) and (c), an ineffective kernel combination either give random or equal predicted distance regardless of the true distance.
+In contrast, the predicted distance by the best-performing kernel combination is \textit{more aligned} with the true distance, which helps justify its quantitative result.
+
+
+\begin{figure*}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{figure/qualitative_full.pdf}
+    \caption{Predictions by \texttt{AT2} versus observed validation accuracies for one sampled train-test task pair and $10$ sampled configurations in \textrm{HyperRec}. The shaded regions indicate one and two predictive standard deviations. At iteration $1$, \texttt{AT2} approximates the optimization landscape of the new tuning task by transferring knowledge from past tasks. As more queries are made on the new task over iterations, \texttt{AT2} better resembles the observed validation accuracies at both low and high fidelities (i.e., Epoch $0$ and $50$, respectively).}
+    \label{fig:qualitative}
+\end{figure*}
+
+\subsection{Amortized Auto-Tuning (\texttt{AT2}) Method} \label{sec:3.4}
+
+Besides the kernel analysis, we propose Max-Trial-GP-UCB, a specially designed acquisition function. 
+Similar to GP-UCB \cite{auer2002using, srinivas2010gaussian}, it defines an upper confidence bound $\phi(x) = \mu(x) + \eta \cdot \sigma(x)$ on $f(x)$ for a given $x$. 
+Here, $\mu(x)$ and $\sigma(x)$ are the predictive mean and standard deviation, respectively, of the posterior distribution in Equation~\ref{eq:gp_posterior}. 
+$\eta$ is a hyperparameter controlling the trade-off between exploration and exploitation. 
+Since our ultimate goal is to identify the configuration with the highest final performance on the tuning task $t^*$, we choose the configuration to query at iteration $q$ as $c_q = \arg\max_{c\in\mathcal{C}} \max_{e\in\mathcal{E}} \phi((t^*, c, e))$.
+Note that the fidelity space can only be queried in incremental order as described in Section~\ref{sec:2.1}.
+Specifically, suppose that for $t^*$ and $c_q$, the maximum queried fidelity by the last iteration is $e_{\max}$, then we formulate the query at the current iteration as $x_q = (t^*, c_q, e_{\max}+1)$.
+As a result, the computational cost involved in each query iteration is \textit{consistent} and equivalent to training a model with a hyperparameter configuration $c_q$ for a single epoch.
+This contrasts with multi-fidelity UCB-based procedures which, during one iteration, train a model with a chosen configuration for multiple epochs up to the chosen (non-incremental) fidelity \cite{kandasamy2016gaussian}.
+
+All together, we present the \underline{A}mor\underline{T}ized \underline{A}uto-\underline{T}uning (\texttt{AT2}) method as an instantiation of the multi-task multi-fidelity BO framework, consisting of \texttt{OptiLand} task kernel, \texttt{DeepPoly} configuration kernel, \texttt{AccCurve} fidelity kernel, and Max-Trial-GP-UCB acquisition function.
+\texttt{AT2} measures inter-task similarity based on low-fidelity observations and enjoys the power of the best-performing kernel ensemble to transfer knowledge to new tuning tasks in a flexible and cost-efficient manner.

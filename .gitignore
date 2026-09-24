@@ -1,0 +1,83 @@
+# 本项目按路径排除本地数据，保留源码、文档、配置和普通实验结果。
+# 不全局忽略 CSV / JSON / PKL，也不整体忽略 DATA（其中包含源码）。
+# .gitignore 无法按文件大小匹配；新增大型数据需补充对应路径。
+
+# Python / 测试缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# 本地凭据（不代替提交前的密钥检查）
+.env
+.env.*
+!.env.example
+!.env.template
+.kaggle/
+kaggle.json
+
+# 系统临时文件
+.DS_Store
+Thumbs.db
+
+# OpenML 下载缓存（各级目录）
+openml_cache/
+
+# 原始数据集：保留同目录中的 Python 数据处理脚本
+/DATA/SourceDatasets/*.csv
+/DATA/SourceDatasets/*.json
+
+# 清洗后的原始记录及其本地备份
+/DATA/raw_sources/data/
+/DATA/raw_sources/test_py/*_Processed.json
+
+# 本地知识库与检索索引：保留 Storage 内的实现和测试代码
+/DATA/Storage/**/*.db
+/DATA/Storage/**/*.db-wal
+/DATA/Storage/**/*.db-shm
+/DATA/Storage/**/*.db-journal
+/DATA/Storage/**/kb_index.pkl
+/DATA/Storage/faiss_index/
+/DATA/Storage/parquet_store/
+
+# 各数据源下载、汇总的数据；不忽略 tools 中的采集脚本
+/tools/1.AutoSklearn/data/
+/tools/2.Exploring One Million/data/
+/tools/2.Exploring One Million/datasets/
+/tools/3.PMLB/data/
+/tools/4.HPOBench/data/
+/tools/4.HPOBench/ModelData/
+/tools/5.TabRepo/data/
+/tools/6.why/data/
+/tools/备份/*.json
+/tools/7.OnlinePlatformData/1.PlatformGetData/3.OpenMLTask/cash_openml_data/temp/runs_cache/
+
+# 实验期间复制的数据与可重建缓存；保留其他实验输出
+/Baselines/baselines/hpo/ac_repro/temp_data/*.csv
+/Baselines/baselines/hpo/aCTR/temp_data/*.csv
+/experiences/2.CRSHyperparameterOptimization/test_py/test/*.csv
+/experiences/1.CRS_Similarity_Check/candidate_index.json
+.kb_cache.pkl
+
+# 参考项目携带的数据副本；保留参考源码、论文、说明和 Notebook
+/文档资料/六个原始数据.rar
+/文档资料/六个源文件/**/pmlb/datasets/**/*.tsv.gz
+/文档资料/六个源文件/**/sklearn-benchmarks/notebooks/*.tsv/
+/文档资料/六个源文件/**/sklearn-benchmarks/notebooks/*.tsv.gz
+/文档资料/六个源文件/**/exploring-machine-learning-pipelines-experiment.zip
+/文档资料/六个源文件/**/pipeline_experiment_result.csv
+
+# 第三方嵌套 Git 仓库：暂不上传，保留本地原仓库
+/文档资料/六个源文件/HPOBench/HPOBench/
+/文档资料/六个源文件/PMLB/pmlb/
+/文档资料/六个源文件/PMLB/sklearn-benchmarks/
+/文档资料/六个源文件/TabRepo/HPOBench/HPOBench/
+/文档资料/六个源文件/TabRepo/PMLB/pmlb/
+/文档资料/六个源文件/TabRepo/PMLB/sklearn-benchmarks/
+/文档资料/六个源文件/TabRepo/why do/tabular-benchmark/
+/文档资料/六个源文件/why do/tabular-benchmark/

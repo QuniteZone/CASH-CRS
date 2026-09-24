@@ -1,0 +1,24 @@
+\subsection{Algorithm Description}
+Algorithm~\ref{main:methods:alg:meta-tpe}
+presents the whole pseudocode of our meta-learning TPE
+and the color-coding shows our propositions.
+To stabilize the approximation of the task kernel,
+we employ the dimension reduction shown in
+Algorithm~\ref{main:methods:alg:task-similarity}
+and the $\epsilon$-greedy algorithm at the optimization
+of the AF in Line~\ref{main:methods:line:eps-greedy} of
+Algorithm~\ref{main:methods:alg:meta-tpe}
+as discussed in Section~\ref{main:when-does-method-fail:section}.
+Furthermore,
+we use the warm-start initialization as seen in
+Lines~\ref{main:methods:line:start-of-warm-start} -- \ref{main:methods:line:end-of-warm-start}
+of Algorithm~\ref{main:methods:alg:meta-tpe}.
+The warm-start further speeds up optimizations.
+Note that we apply the same warm-start initialization to all meta-learning methods
+for fair comparisons in the experiments.
+To extend our method to MO settings,
+all we need is to employ a rank metric
+$R: \mathbb{R}^m \rightarrow \mathbb{R}$ for an objective vector $\fv$
+as mentioned in Appendix~\ref{appx:generalization-tpe:section}.
+In this paper, we consistently use the non-domination rank
+and the crowding distance for all methods to realize fair comparisons.

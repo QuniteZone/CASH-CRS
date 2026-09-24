@@ -1,0 +1,42 @@
+\renewcommand{\algorithmiccomment}[1]{\textcolor{RoyalBlue}{$\triangleright$ #1}}
+\renewcommand{\algorithmicrequire}{\textbf{Initialization:}}
+\renewcommand{\algorithmicensure}{\textbf{Input:}}
+
+\setlength{\textfloatsep}{0.3cm}
+\begin{algorithm}[t]
+\caption{Overall Procedure of \algname{}} \label{alg:pseudo_code}
+\begin{algorithmic}[1]
+\REQUIRE Agent Manager $\mathcal{A}_{mgr}$, instruction-tuned Prompt Agent $\mathcal{A}_{p}$, Data Agent $\mathcal{A}_{d}$, Model Agent $\mathcal{A}_{m}$, Operation Agent $\mathcal{A}_{o}$, deployment-ready model $\mathcal{M}^\star$, and system state $S$
+\ENSURE User instruction $I$
+\WHILE{$S \neq \texttt{END}$ \textbf{and} $\mathcal{M}^\star = \varnothing$}
+\IF{$S = \texttt{INIT}$} 
+    \STATE $F \gets \mathcal{A}_{mgr}(\text{ReqVer}(I))$ \label{alg:req_ver} \COMMENT{run ReqVer (\S\ref{section:request_ver})}
+    \IF[check if $I$ is valid]{$F = \varnothing$}
+        \STATE $R \gets \mathcal{A}_{p}(I)$ \label{alg:parse} \COMMENT{parse user instruction $I$ (\S\ref{section:intruction_data})} 
+        \STATE $S \gets \texttt{PLAN}$ 
+    \ELSE
+        \STATE \textbf{return} $F$ \COMMENT{return feedback $F$ to the user.}
+    \ENDIF
+\ELSIF{$S = \texttt{PLAN}$}
+    \STATE $\mathbf{P} \gets \mathcal{A}_{mgr}(\text{RAP}(R))$ \label{alg:rap} \COMMENT{run RAP (\S\ref{section:retrieval_augmented_planning})}
+    \FOR[run PD for $\mathcal{A}_d$ and $\mathcal{A}_m$ (\S\ref{section:plan_decomp})]{$\mathbf{p}_i$ \textbf{in} $\mathbf{P}$}
+        \STATE $s^d_i \gets \text{PD}(R, \mathcal{A}_{d}, \mathbf{p}_i)$ \label{alg:ppe_start} 
+        \STATE $O^d_i \gets \mathcal{A}_{d}(s^d_i)$ \COMMENT{run pseudo data analysis (\S\ref{section:plan_decomp})}
+        \STATE $s^m_i \gets \text{PD}(R, \mathcal{A}_{m}, \mathbf{p}_i, O^d_i)$
+        \STATE $O^m_i \gets \mathcal{A}_{m}(s^m_i)$ \label{alg:ppe_end} \COMMENT{run search and HPO (\S\ref{section:plan_decomp})} 
+    \ENDFOR
+    \STATE $\mathbf{O} \gets \{(O^d_i, O^m_i)\}_{i=1}^P$ \COMMENT{combine outcomes (\S\ref{section:plan_decomp})}
+    \STATE \COMMENT{run execution verification (\S\ref{section:executation_ver})}
+    \IF{$\mathcal{A}_{mgr}(\text{ExecVer}(\mathbf{O}))$ \textbf{is} pass} \label{alg:exec_ver}
+        \STATE $I^\star \gets \mathcal{A}_{mgr}(\mathbf{O})$ \COMMENT{get code instructions}
+        \STATE $\mathcal{M}^\star \gets \mathcal{A}_{o}(I^\star)$ \label{alg:coding} \COMMENT{write code for the best plan} 
+        \STATE \COMMENT{run implementation verification (\S\ref{section:implemntation_ver})}
+        \IF{$\mathcal{A}_{mgr}(\text{ImpVer}(\mathcal{M}^\star))$ \textbf{is} pass} \label{alg:imp_ver}
+            \STATE $S \gets \texttt{END}$ \COMMENT{stop the process}
+        \ENDIF
+    \ENDIF
+\ENDIF
+\ENDWHILE
+\STATE \textbf{return} $\mathcal{M}^\star$
+\end{algorithmic}
+\end{algorithm}
