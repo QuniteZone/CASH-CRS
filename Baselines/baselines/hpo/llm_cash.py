@@ -144,15 +144,17 @@ from ConfigSpace import (
     UniformIntegerHyperparameter,
     UnParametrizedHyperparameter,
 )
-from ConfigSpace.conditions import EqualsCondition, InCondition
+from ConfigSpace.conditions import AndConjunction, OrConjunction
 
 from baselines.core.data import resolve_task_type
 from baselines.core.llm_client import call_llm
-from baselines.core.models import _filter_params_for_task
-from baselines.core.search_space import _SUBSPACE_BUILDERS, build_search_space
+from baselines.core.search_space import _build_model_subspace, build_search_space
 from baselines.core.types import ExperimentConfig, TrialInfo, TrialValue
 from baselines.core.utils import get_logger
 from baselines.hpo.base import HPO
+from baselines.hpo.ac_repro.transfer import (
+    ADAPTER_VERSION, adapt_configuration, adaptation_status, canonical_algorithm,
+)
 
 log = get_logger()
 
@@ -539,8 +541,8 @@ def compute_task_metadata_from_training_data(
 #                          demo 的离散网格每行都是全量参数，所以没遇到这个问题）
 #
 #  **不硬编码任何算法名 / 参数名 / 取值范围**：算法集合取自 ``__choice__``，参数与
-#  区间取自 ``_SUBSPACE_BUILDERS``，任务合法性取自 ``_filter_params_for_task``，
-#  因此 search_space.py 增删算法或参数时本分区与提示词自动跟随。
+#  区间、条件与禁止组合均取自调用方实际传入的 ``ConfigurationSpace``，
+#  因此公共空间或调用方限制变化时，本分区与提示词自动跟随。
 # ══════════════════════════════════════════════════════════════════════════
 
 #: 由空间固定、LLM 不可更改的超参数类型（``Constant`` 是
@@ -551,12 +553,11 @@ _FIXED_TYPES = (UnParametrizedHyperparameter, Constant)
 _NO_MATCH = object()
 
 
-def get_model_subspace(model_name: str) -> ConfigurationSpace:
-    """返回单个算法的**未加前缀**子空间（含条件依赖与禁止组合）。"""
-    builder = _SUBSPACE_BUILDERS.get(model_name)
-    if builder is None:
-        raise KeyError(f"No subspace definition for model '{model_name}'")
-    return builder()
+def get_model_subspace(
+    model_name: str, task_type: Optional[str] = None,
+) -> ConfigurationSpace:
+    """返回规范空间中任务相关的未加前缀子空间。"""
+    return _build_model_subspace(model_name, task_type)
 
 
 def is_tunable(hp: Any) -> bool:
@@ -564,166 +565,57 @@ def is_tunable(hp: Any) -> bool:
     return not isinstance(hp, _FIXED_TYPES)
 
 
-def task_legal_choices(
-    model_name: str, hp: Any, task_type: Optional[str],
-) -> Optional[list]:
-    """按任务类型过滤超参数的合法取值（实时依据 ``models.py`` 的修正规则）。
-
-    统一空间的子空间是**任务无关**的（同时含分类与回归才有的取值，例如树的
-    ``criterion`` 同时含 ``gini`` 与 ``squared_error``）。若原样写进提示词，LLM 会在
-    分类任务上推荐 ``squared_error``，而该值随后会被 ``_filter_params_for_task``
-    **静默改写**，造成"LLM 的推荐被悄悄丢弃"却无法在日志里体现。
-    本函数把 ``_filter_params_for_task`` 当作"任务合法性"的唯一权威来源。
-
-    返回
-    -------
-    list
-        该任务下的合法取值；``[]`` 表示该超参数在当前任务下**完全不使用**。
-    None
-        数值型超参数：取值由区间决定，无离散过滤。
-    """
-    if task_type is None:
-        return None
-
-    probe = {hp.name: hp.default_value}
-    if hp.name not in _filter_params_for_task(model_name, probe, task_type):
-        return []
-
-    if not isinstance(hp, CategoricalHyperparameter):
-        return None
-
-    legal: list = []
-    for candidate in hp.choices:
-        filtered = _filter_params_for_task(model_name, {hp.name: candidate}, task_type)
-        if hp.name in filtered and str(filtered[hp.name]) == str(candidate):
-            legal.append(candidate)
-    return legal
-
-
-def visible_hyperparameters(
-    model_name: str, task_type: Optional[str],
-) -> list[tuple[Any, Optional[list]]]:
-    """返回该算法在该任务下"LLM 可指定"的超参数及其合法取值。
-
-    过滤两遍：``task_legal_choices`` 为 ``[]``（该任务不使用）→ 剔除；
-    ``is_tunable`` 为 False（空间固定的常量）→ 剔除。
-    """
-    subspace = get_model_subspace(model_name)
-    out: list[tuple[Any, Optional[list]]] = []
-    for hp in subspace.get_hyperparameters():
-        legal = task_legal_choices(model_name, hp, task_type)
-        if legal == []:
-            continue
-        if not is_tunable(hp):
-            continue
-        out.append((hp, legal))
-    return out
-
-
-def render_model_conditions(subspace: ConfigurationSpace) -> dict[str, str]:
-    """渲染子空间内的参数间条件依赖，返回 ``{子超参数名: 人类可读的激活条件}``。
-
-    例如 ``{"shrinkage_factor": "shrinkage == manual"}``。这些是 search_space.py 里
-    用 ``EqualsCondition`` / ``InCondition`` 声明的约束：只有父参数取到指定值时子
-    参数才有意义。不告诉 LLM 的话，它很容易给出"父参数没开、子参数却给了值"的组合。
-    """
-    rendered: dict[str, str] = {}
-    for cond in subspace.get_conditions():
-        child = cond.child.name
-        parent = cond.parent.name
-        if isinstance(cond, InCondition):
-            values = ", ".join(str(v) for v in cond.values)
-            desc = f"{parent} in {{{values}}}"
-        elif isinstance(cond, EqualsCondition):
-            desc = f"{parent} == {cond.value}"
-        else:  # 其它条件类型（当前空间未使用）保底渲染
-            desc = f"{parent} (see space definition)"
-        # 同一子参数可能有多条条件（ConfigSpace 语义为 OR）
-        rendered[child] = f"{rendered[child]} OR {desc}" if child in rendered else desc
-    return rendered
-
-
-def render_model_forbidden(subspace: ConfigurationSpace) -> list[str]:
-    """渲染子空间内被禁止的参数组合（``penalty == l1 AND solver == lbfgs``）。"""
-    rendered: list[str] = []
-    for forbidden in subspace.forbidden_clauses:
-        parts = [
-            f"{clause.hyperparameter.name} == {clause.value}"
-            for clause in forbidden.components
-        ]
-        rendered.append(" AND ".join(parts))
-    return rendered
-
-
-def _describe_hyperparameter(hp: Any, legal: Optional[list]) -> str:
-    """把单个超参数渲染成一行可读描述。"""
+def _describe_hyperparameter(hp: Any, name: str) -> str:
+    """把传入空间的单个超参数渲染成一行可读描述。"""
     if isinstance(hp, UniformFloatHyperparameter):
         log_flag = ",log" if hp.log else ""
-        return f"{hp.name}(float,{hp.lower}-{hp.upper}{log_flag})"
+        return f"{name}(float,{hp.lower}-{hp.upper}{log_flag})"
     if isinstance(hp, UniformIntegerHyperparameter):
         log_flag = ",log" if hp.log else ""
-        return f"{hp.name}(int,{hp.lower}-{hp.upper}{log_flag})"
+        return f"{name}(int,{hp.lower}-{hp.upper}{log_flag})"
     if isinstance(hp, CategoricalHyperparameter):
-        choices = legal if legal is not None else list(hp.choices)
-        return f"{hp.name}(categorical:{','.join(str(c) for c in choices)})"
-    return f"{hp.name}(fixed={getattr(hp, 'default_value', '?')})"
+        return f"{name}(categorical:{','.join(str(c) for c in hp.choices)})"
+    return f"{name}(fixed={hp.default_value})"
 
 
-def describe_search_space(
-    model_names: list[str], task_type: Optional[str] = None,
-) -> str:
-    """生成注入提示词的搜索空间描述（含条件依赖与禁止组合）。"""
+def describe_search_space(cs: ConfigurationSpace, model_names: list[str]) -> str:
+    """描述实际传入的空间，不重建规范子空间或修改参数定义域。"""
     lines: list[str] = []
     for model_name in model_names:
-        subspace = get_model_subspace(model_name)
-        conditions = render_model_conditions(subspace)
-        forbidden = render_model_forbidden(subspace)
-
+        prefix = model_name + "__"
         hp_desc = [
-            _describe_hyperparameter(hp, legal)
-            for hp, legal in visible_hyperparameters(model_name, task_type)
+            _describe_hyperparameter(hp, hp.name[len(prefix):])
+            for hp in cs.values() if hp.name.startswith(prefix)
         ]
-        line = (
-            f"the hyperparameters of {model_name} are: "
-            + "; ".join(hp_desc) + ";"
-        )
+        conditions = [str(cond) for cond in cs.get_conditions()
+                      if any(child.name.startswith(prefix) for child in cond.get_children())]
+        forbidden = [str(clause) for clause in _relevant_forbidden(cs, model_name)]
+        line = f"the hyperparameters of {model_name} are: " + "; ".join(hp_desc) + ";"
         if conditions:
-            cond_items = [f"{child} requires ({desc})" for child, desc in conditions.items()]
-            line += "\n  conditions: " + "; ".join(cond_items) + ";"
+            line += "\n  conditions: " + "; ".join(conditions) + ";"
         if forbidden:
             line += "\n  forbidden combinations: " + "; ".join(forbidden) + ";"
         lines.append(line)
     return "\n".join(lines)
 
 
-def build_models_skeleton(
-    model_names: list[str], task_type: Optional[str] = None,
-) -> dict[str, Any]:
-    """构造 LLM 输出所用的 ``models`` 骨架（demo 的 ``grid_to_models_format`` 等价物）。
-
-    结构（与论文/demo 完全一致）::
-
-        {"models": {"<algorithm>": {"columns": ["<param>", ...], "values": []}}}
-
-    ``columns`` 只含 **LLM 可指定的** 超参数；``Constant`` 等固定值参数由空间决定，
-    不出现在骨架里（demo 的离散网格没有固定参数，故这是本项目的新增约定）。
-    """
+def build_models_skeleton(cs: ConfigurationSpace, model_names: list[str]) -> dict[str, Any]:
+    """从实际空间生成输出骨架；固定参数保留在描述中，但不作为可调列。"""
     models: dict[str, dict[str, Any]] = {}
     for model_name in model_names:
-        columns = [hp.name for hp, _ in visible_hyperparameters(model_name, task_type)]
+        prefix = model_name + "__"
+        columns = [hp.name[len(prefix):] for hp in cs.values()
+                   if hp.name.startswith(prefix) and is_tunable(hp)]
         models[model_name] = {"columns": columns, "values": []}
     return {"models": models}
 
 
-def format_columns_per_model(
-    model_names: list[str], task_type: Optional[str] = None,
-) -> str:
-    """生成"每个算法需要给出哪些列"的紧凑说明（帮助 LLM 对齐列顺序）。"""
-    lines: list[str] = []
-    for model_name in model_names:
-        columns = [hp.name for hp, _ in visible_hyperparameters(model_name, task_type)]
-        lines.append(f"{model_name}: {json.dumps(columns, ensure_ascii=False)}")
-    return "\n".join(lines)
+def format_columns_per_model(models_skeleton: dict) -> str:
+    """直接使用输出骨架的列顺序，避免提示词各部分采用不同空间。"""
+    return "\n".join(
+        f"{model}: {json.dumps(spec['columns'], ensure_ascii=False)}"
+        for model, spec in models_skeleton['models'].items()
+    )
 
 
 def _match_categorical_choice(hp: CategoricalHyperparameter, llm_val: Any) -> Any:
@@ -764,7 +656,7 @@ def _coerce_value(hp: Any, llm_val: Any) -> tuple[Any, Optional[str]]:
     if isinstance(hp, UniformIntegerHyperparameter):
         try:
             val = int(round(float(llm_val)))
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             return _NO_MATCH, f"{hp.name}: 非整数 {llm_val!r}"
         if val < hp.lower:
             return hp.lower, f"{hp.name}: {val} < {hp.lower} 投影到下界"
@@ -781,96 +673,54 @@ def _coerce_value(hp: Any, llm_val: Any) -> tuple[Any, Optional[str]]:
     return _NO_MATCH, f"{hp.name}: 未知超参数类型 {type(hp).__name__}"
 
 
-def _conditional_children(cs: ConfigurationSpace) -> dict[str, list]:
-    """收集算法内部的"条件子超参数"。
-
-    刻意**排除** ``__choice__`` 产生的门控条件：我们构造单算法配置，这些条件恒成立。
-    真正需要求解的是算法内部的条件（如 ``sgd__l1_ratio`` 依赖
-    ``sgd__penalty == elasticnet``）。
-    """
-    children: dict[str, list] = {}
-    for cond in cs.get_conditions():
-        if cond.parent.name == "__choice__":
-            continue
-        children.setdefault(cond.child.name, []).append(cond)
-    return children
-
-
 def _condition_satisfied(cond: Any, values: dict) -> bool:
-    """判断一条条件在给定取值下是否成立（父参数缺失视为不成立）。"""
-    parent_name = cond.parent.name
-    if parent_name not in values:
-        return False
-    parent_value = values[parent_name]
-    if isinstance(cond, InCondition):
-        return any(str(parent_value) == str(v) for v in cond.values)
-    if isinstance(cond, EqualsCondition):
-        return str(parent_value) == str(cond.value)
-    return True
+    """保留 AND/OR 语义；已失活或缺失的父参数不满足叶条件。"""
+    if isinstance(cond, AndConjunction):
+        return all(_condition_satisfied(c, values) for c in cond.components)
+    if isinstance(cond, OrConjunction):
+        return any(_condition_satisfied(c, values) for c in cond.components)
+    return cond.parent.name in values and cond.evaluate(values)
 
 
 def _inactive_hyperparameters(cs: ConfigurationSpace, values: dict) -> set[str]:
-    """求当前取值下**条件不成立**的超参数集合（迭代至不动点）。
-
-    这些超参数必须从 ``values`` 中**整体省略**，而不能填默认值：ConfigSpace 对
-    "条件不成立却被赋了值"的超参数会抛 ``InactiveHyperparameterSetError``。
-    """
-    children = _conditional_children(cs)
+    """移除失活父参数后继续求解，直到所有后代的激活状态稳定。"""
+    remaining = dict(values)
     inactive: set[str] = set()
-    changed = True
-    while changed:
-        changed = False
-        for child, conds in children.items():
-            if child in inactive:
-                continue
-            # ConfigSpace 语义：同一子参数的多条条件为 OR
-            if not any(_condition_satisfied(c, values) for c in conds):
-                inactive.add(child)
-                changed = True
-    return inactive
+    while True:
+        newly_inactive = {
+            child.name
+            for cond in cs.get_conditions()
+            if not _condition_satisfied(cond, remaining)
+            for child in cond.get_children()
+        } - inactive
+        if not newly_inactive:
+            return inactive
+        inactive.update(newly_inactive)
+        for name in newly_inactive:
+            remaining.pop(name, None)
 
 
-def _relevant_forbidden(
-    cs: ConfigurationSpace, model_name: str,
-) -> list[list[tuple[str, str]]]:
-    """取出该算法相关的禁止组合，展开为 ``[[(超参数名, 被禁取值), ...], ...]``。
-
-    注：``add_configuration_space`` 会给子空间的超参数加上 ``{model}__`` 前缀，因此
-    这里按前缀筛选即可把 23 个算法的禁止子句分离开。
-    """
+def _relevant_forbidden(cs: ConfigurationSpace, model_name: str) -> list[Any]:
+    """保留原生禁止子句，包含单值、集合与算法选择门控的组合。"""
     prefix = f"{model_name}__"
-    out: list[list[tuple[str, str]]] = []
-    for forbidden in cs.get_forbiddens():
-        comps = [(c.hyperparameter.name, c.value) for c in forbidden.components]
-        if comps and all(name.startswith(prefix) for name, _ in comps):
-            out.append(comps)
-    return out
+    return [
+        clause for clause in cs.get_forbiddens()
+        if all(literal.hyperparameter.name == '__choice__'
+               or literal.hyperparameter.name.startswith(prefix)
+               for literal in clause.get_descendant_literal_clauses())
+    ]
 
 
 def _fill_active_defaults(
     cs: ConfigurationSpace, values: dict, default_by_name: dict[str, Any],
-) -> None:
-    """把处于激活状态但缺少取值的参数填成默认值，并移除条件不成立的参数。
-
-    就地修改 ``values``。迭代到不动点：填入父参数默认值会让子参数变激活，而移除条件
-    不成立的参数又可能让它的子参数也变不成立。
-
-    ``default_by_name`` 覆盖某个算法的**全部**超参数；因为条件满足性只会随着取值变多
-    而单调增加，所以该循环必定收敛（最多与参数个数同阶次）。
-    """
-    for _ in range(len(default_by_name) + 2):
-        inactive = _inactive_hyperparameters(cs, values)
-        changed = False
-        for name in inactive:
-            if name in values:
-                values.pop(name)
-                changed = True
-        for name, default in default_by_name.items():
-            if name not in values and name not in inactive:
-                values[name] = default
-                changed = True
-        if not changed:
-            return
+) -> set[str]:
+    """补齐默认值并移除失活参数，返回被移除的参数名供审计。"""
+    for name, default in default_by_name.items():
+        values.setdefault(name, default)
+    inactive = _inactive_hyperparameters(cs, values)
+    for name in inactive:
+        values.pop(name, None)
+    return inactive
 
 
 def build_configuration(
@@ -934,24 +784,27 @@ def build_configuration(
         for hp in full_cs.get_hyperparameters()
         if hp.name.startswith(prefix)
     }
-    _fill_active_defaults(full_cs, values, default_by_name)
+    supplied = set(values) - {'__choice__'}
+    discarded = _fill_active_defaults(full_cs, values, default_by_name) & supplied
 
     # ── 3. 禁止组合修复：把违规参数回退默认值后重新求解 ──
     forbidden = _relevant_forbidden(full_cs, model_name)
     for _ in range(len(forbidden) + 1):
         violated = [
             clause for clause in forbidden
-            if all(name in values and str(values[name]) == str(val) for name, val in clause)
+            if clause.is_forbidden(values, strict=False)
         ]
         if not violated:
             break
         for clause in violated:
-            for name, _val in clause:
+            for literal in clause.get_descendant_literal_clauses():
+                name = literal.hyperparameter.name
                 if name in default_by_name:
                     values[name] = default_by_name[name]
                     rejected.append(f"{name}: 违反禁止组合，回退默认值")
         # 回退默认值可能又让某些条件不成立（或让别的参数变为激活），重新求解
-        _fill_active_defaults(full_cs, values, default_by_name)
+        discarded.update(_fill_active_defaults(full_cs, values, default_by_name) & supplied)
+    rejected.extend(f"{name}: 条件不成立，忽略推荐值" for name in sorted(discarded))
 
     # ── 4. 构造 ──
     try:
@@ -1061,6 +914,7 @@ A predefined search space (algorithms, hyperparameter types, ranges, conditions 
 
 META_INFORMED_SYSTEM_PROMPT = """You are a data science expert specializing in model selection and hyperparameter tuning.
 You will receive historical task descriptions and configurations with config_quality (CQ). Higher CQ is better on the source task. CQ is historical evidence, not measured performance on the current task, and is not guaranteed to be calibrated across datasets, metrics or protocols. This is a project-specific CQ adaptation. Current-task evaluation still uses loss; do not infer current-task loss from historical CQ.
+CQ refers to the original historical configuration and pipeline and was not remeasured after adaptation or omission. Optional provenance fields describe sources, adaptations and omitted preprocessing; they are not tunable parameters. Historical source parameters may differ from the recommendation space; every new candidate must satisfy the supplied target search space.
 Your task is to propose exactly {n_configs} candidate model configurations for the new task by completing a given JSON file that describes the search space, maintaining the same format.
 You must output the json with {n_configs} different choices of models and "models" as a key, following exactly the input format JSON: keep each algorithm's "columns" list unchanged, and fill its "values" list with the configurations you propose.
 Each row in "values" must contain exactly the values of that algorithm's "columns", in the same order. Do not add any extra column (no scores, no ranks, no ids).
@@ -1119,7 +973,7 @@ def create_user_prompt(
     parts.append(search_space_desc)
     parts.append("")
     parts.append("For each algorithm, the JSON \"columns\" you must provide are:")
-    parts.append(format_columns_per_model(model_names, task_type))
+    parts.append(format_columns_per_model(models_skeleton))
     parts.append("")
 
     # ── 2. 历史任务（仅 meta-informed / Context-Random）──
@@ -1261,11 +1115,14 @@ class ConfigRecord:
         quality = _as_float(self.config_quality)
         if quality is None or quality < 0 or isinstance(self.config_quality, bool):
             raise HistoryPoolError("历史配置需要有限、非负的 config_quality（允许 0）")
-        return {
+        result = {
             "model": self.model,
             "hyperparameters": self.hyperparameters,
             "config_quality": quality,
         }
+        if self.provenance:
+            result["provenance"] = dict(self.provenance)
+        return result
 
 
 @dataclasses.dataclass
@@ -1376,9 +1233,12 @@ def build_local_history_pool(
             except (TypeError, ValueError, KeyError, AttributeError):
                 counts["malformed_record"] += 1
                 continue
-            params = {k: v for k, v in params.items()
-                      if not any(k == p or k.startswith(p + "_") or k.startswith(p + ":")
-                                 for p in preprocessing)}
+            omitted_preprocessing = {
+                k: v for k, v in params.items()
+                if any(k == p or k.startswith(p + "_") or k.startswith(p + ":")
+                       for p in preprocessing)
+            }
+            params = {k: v for k, v in params.items() if k not in omitted_preprocessing}
             if name not in tasks:
                 path = root / (name if name.endswith(".csv") else name + ".csv")
                 if not path.is_file() or path.resolve().parent != root:
@@ -1411,6 +1271,8 @@ def build_local_history_pool(
                 "record_id": str(key), "source": source,
                 "metric_name": outcomes.get("Original_Metric", ""),
             })
+            if omitted_preprocessing:
+                config.provenance["omitted_preprocessing"] = omitted_preprocessing
             tasks[name].configs.append(config)
     finally:
         connection.close()
@@ -2217,9 +2079,9 @@ class LLMCASH(HPO):
         self._alias_map = _build_alias_map(self._model_names)
 
         # 3. 提示词的三个静态部分（不随 trial 变化）
-        self._skeleton = build_models_skeleton(self._model_names, self._task_type)
-        search_space_desc = describe_search_space(self._model_names, self._task_type)
-        columns_desc = format_columns_per_model(self._model_names, self._task_type)
+        self._skeleton = build_models_skeleton(self.cs, self._model_names)
+        search_space_desc = describe_search_space(self.cs, self._model_names)
+        columns_desc = format_columns_per_model(self._skeleton)
 
         # 4. 历史任务（仅 meta-informed / Context-Random；zero-shot 恒为 None）
         self._meta_tasks = self._prepare_meta_tasks()

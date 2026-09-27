@@ -203,7 +203,7 @@ def _map_autosklearn_params(choice: str, params: Dict[str, Any],
         if mdf is not None and mdf > 0 and n_features is not None and n_features > 0:
             mapped["max_depth"] = max(1, int(round(mdf * n_features, 0)))
         elif mdf is not None and mdf > 0:
-            mapped["max_depth"] = max(1, int(mdf))
+            raise ValueError("max_depth_factor requires positive n_features")
         else:
             mapped["max_depth"] = None
 
@@ -243,10 +243,10 @@ def _map_autosklearn_params(choice: str, params: Dict[str, Any],
 def _filter_params_for_task(choice: str, params: Dict[str, Any],
                             task_type: str,
                             n_classes: Optional[int] = None) -> Dict[str, Any]:
-    """根据任务类型过滤/修正与任务不兼容的超参数。
+    """根据任务类型过滤专用参数并校验显式超参数。
 
     搜索空间同时包含分类和回归的参数（如 criterion、loss），
-    此函数移除对当前任务无效的参数，避免 sklearn 构造时报错。
+    此函数移除其他任务专用的参数；显式非法值报错，缺失值留给估计器默认值。
 
     参数
     ----------
@@ -262,80 +262,82 @@ def _filter_params_for_task(choice: str, params: Dict[str, Any],
         if task_type == "classification":
             cls_criteria = {"gini", "entropy", "log_loss"}
             if criterion not in cls_criteria:
-                mapped["criterion"] = "gini"
-                log.warning("%s[classification]: criterion=%r corrected to 'gini'", choice, criterion)
+                raise ValueError(
+                    f"{choice}[classification]: criterion={criterion!r} is not legal"
+                )
         else:  # regression
             reg_criteria = {"squared_error", "absolute_error", "friedman_mse"}
             if criterion not in reg_criteria:
-                mapped["criterion"] = "squared_error"
-                log.warning("%s[regression]: criterion=%r corrected to 'squared_error'", choice, criterion)
+                raise ValueError(
+                    f"{choice}[regression]: criterion={criterion!r} is not legal"
+                )
 
     # ── GradientBoosting ──
     if choice == "gradient_boosting":
         if task_type == "classification":
-            # exponential 仅支持二分类，多分类时强制切换
-            if mapped.get("loss") == "exponential" and n_classes is not None and n_classes > 2:
-                orig = mapped.get("loss")
-                mapped["loss"] = "log_loss"
-                log.warning("gradient_boosting[classification]: loss=%r corrected to "
-                            "'log_loss' (n_classes=%d, exponential only supports binary)",
-                            orig, n_classes)
-            else:
-                cls_losses = {"log_loss", "exponential"}
-                if mapped.get("loss") not in cls_losses:
-                    orig = mapped.get("loss")
-                    mapped["loss"] = "log_loss"
-                    log.warning("gradient_boosting[classification]: loss=%r corrected to 'log_loss'", orig)
+            cls_losses = {"log_loss", "exponential"}
+            if "loss" in mapped and mapped["loss"] not in cls_losses:
+                raise ValueError(
+                    f"gradient_boosting[classification]: loss={mapped['loss']!r} is not legal"
+                )
+            if (mapped.get("loss") == "exponential" and n_classes is not None
+                    and n_classes > 2):
+                raise ValueError(
+                    "gradient_boosting[classification]: loss='exponential' "
+                    "is only legal for binary classification"
+                )
         else:  # regression
             reg_losses = {"squared_error", "huber", "absolute_error", "quantile"}
-            if mapped.get("loss") not in reg_losses:
-                orig = mapped.get("loss")
-                mapped["loss"] = "squared_error"
-                log.warning("gradient_boosting[regression]: loss=%r corrected to 'squared_error'", orig)
-            # GBR 的 criterion（sklearn 1.4+ 仅支持 friedman_mse 和 squared_error）
-            reg_criteria = {"friedman_mse", "squared_error"}
-            if mapped.get("criterion") not in reg_criteria:
-                orig = mapped.get("criterion")
-                mapped["criterion"] = "friedman_mse"
-                log.warning("gradient_boosting[regression]: criterion=%r corrected to 'friedman_mse'", orig)
+            if "loss" in mapped and mapped["loss"] not in reg_losses:
+                raise ValueError(
+                    f"gradient_boosting[regression]: loss={mapped['loss']!r} is not legal"
+                )
+        # 分类和回归使用相同的 criterion 域。
+        criteria = {"friedman_mse", "squared_error"}
+        if "criterion" in mapped and mapped["criterion"] not in criteria:
+            raise ValueError(
+                f"gradient_boosting[{task_type}]: criterion={mapped['criterion']!r} is not legal"
+            )
 
     # ── SGD ──
     if choice == "sgd" and "loss" in mapped:
         if task_type == "classification":
             cls_losses = {"hinge", "log_loss", "modified_huber", "squared_hinge", "perceptron"}
             if mapped["loss"] not in cls_losses:
-                orig = mapped["loss"]
-                mapped["loss"] = "log_loss"
-                log.warning("sgd[classification]: loss=%r corrected to 'log_loss'", orig)
+                raise ValueError(
+                    f"sgd[classification]: loss={mapped['loss']!r} is not legal"
+                )
         else:  # regression
             reg_losses = {"squared_error", "huber", "epsilon_insensitive", "squared_epsilon_insensitive"}
             if mapped["loss"] not in reg_losses:
-                orig = mapped["loss"]
-                mapped["loss"] = "squared_error"
-                log.warning("sgd[regression]: loss=%r corrected to 'squared_error'", orig)
+                raise ValueError(
+                    f"sgd[regression]: loss={mapped['loss']!r} is not legal"
+                )
 
     # ── LinearSVC / LinearSVR ──
     if choice == "liblinear_svc":
         if task_type == "classification":
             cls_losses = {"hinge", "squared_hinge"}
-            if mapped.get("loss") not in cls_losses:
-                orig = mapped.get("loss")
-                mapped["loss"] = "squared_hinge"
-                log.warning("liblinear_svc[classification]: loss=%r corrected to 'squared_hinge'", orig)
+            if "loss" in mapped and mapped["loss"] not in cls_losses:
+                raise ValueError(
+                    f"liblinear_svc[classification]: loss={mapped['loss']!r} is not legal"
+                )
             mapped.pop("epsilon", None)
         else:  # regression
             reg_losses = {"epsilon_insensitive", "squared_epsilon_insensitive"}
-            if mapped.get("loss") not in reg_losses:
-                orig = mapped.get("loss")
-                mapped["loss"] = "epsilon_insensitive"
-                log.warning("liblinear_svc[regression]: loss=%r corrected to 'epsilon_insensitive'", orig)
+            if "loss" in mapped and mapped["loss"] not in reg_losses:
+                raise ValueError(
+                    f"liblinear_svc[regression]: loss={mapped['loss']!r} is not legal"
+                )
             mapped.pop("multi_class", None)  # LinearSVR 不接受 multi_class
             mapped.pop("penalty", None)      # LinearSVR 不接受 penalty
-            # LinearSVR 不接受 dual=False 搭配 epsilon_insensitive loss
-            # （sklearn: "combination of penalty='l2' and loss='epsilon_insensitive'
-            #  are not supported when dual=False"）；搜索空间里 dual 是
-            # Constant(False)，属于分类侧设计，回归侧必须剔除。
-            mapped.pop("dual", None)
+            # 保留搜索空间的 dual；缺失 loss 时按估计器默认值校验组合。
+            if (mapped.get("dual") is False
+                    and mapped.get("loss", "epsilon_insensitive") == "epsilon_insensitive"):
+                raise ValueError(
+                    "liblinear_svc[regression]: dual=False is not legal "
+                    "with loss='epsilon_insensitive'"
+                )
 
     # ── LinearModel: LogisticRegression / LinearRegression ──
     if choice == "linear_model":
@@ -354,45 +356,50 @@ def _filter_params_for_task(choice: str, params: Dict[str, Any],
     if choice == "hist_gradient_boosting":
         if task_type == "classification":
             # HGB Classifier 的 loss 只能是 "log_loss"
-            if mapped.get("loss") not in (None, "log_loss"):
-                orig = mapped.get("loss")
-                mapped["loss"] = "log_loss"
-                log.warning("hist_gradient_boosting[classification]: loss=%r corrected to 'log_loss'", orig)
+            if "loss" in mapped and mapped["loss"] != "log_loss":
+                raise ValueError(
+                    f"hist_gradient_boosting[classification]: loss={mapped['loss']!r} is not legal"
+                )
         else:
             reg_losses = {"squared_error", "absolute_error", "poisson"}
-            if mapped.get("loss") not in reg_losses:
-                orig = mapped.get("loss")
-                mapped["loss"] = "squared_error"
-                log.warning("hist_gradient_boosting[regression]: loss=%r corrected to 'squared_error'", orig)
+            if "loss" in mapped and mapped["loss"] not in reg_losses:
+                raise ValueError(
+                    f"hist_gradient_boosting[regression]: loss={mapped['loss']!r} is not legal"
+                )
 
     # ── AdaBoost ──
     if choice == "adaboost":
         if task_type == "classification":
             # sklearn >= 1.6 只接受 "SAMME"，拒绝 "SAMME.R"
-            if mapped.get("algorithm") not in (None, "SAMME"):
-                orig = mapped.get("algorithm")
-                mapped["algorithm"] = "SAMME"
-                log.warning("adaboost[classification]: algorithm=%r corrected to 'SAMME'", orig)
+            if "algorithm" in mapped and mapped["algorithm"] != "SAMME":
+                raise ValueError(
+                    f"adaboost[classification]: algorithm={mapped['algorithm']!r} is not legal"
+                )
         else:
             # AdaBoostRegressor 没有 algorithm 参数
             mapped.pop("algorithm", None)
+            reg_losses = {"linear", "square", "exponential"}
+            if "loss" in mapped and mapped["loss"] not in reg_losses:
+                raise ValueError(
+                    f"adaboost[regression]: loss={mapped['loss']!r} is not legal"
+                )
 
     # ── PassiveAggressive ──
     if choice == "passive_aggressive":
         if task_type == "regression":
             # PassiveAggressiveRegressor: loss ∈ {epsilon_insensitive, squared_epsilon_insensitive}
             reg_losses = {"epsilon_insensitive", "squared_epsilon_insensitive"}
-            if mapped.get("loss") not in reg_losses:
-                orig = mapped.get("loss")
-                mapped["loss"] = "epsilon_insensitive"
-                log.warning("passive_aggressive[regression]: loss=%r corrected to 'epsilon_insensitive'", orig)
+            if "loss" in mapped and mapped["loss"] not in reg_losses:
+                raise ValueError(
+                    f"passive_aggressive[regression]: loss={mapped['loss']!r} is not legal"
+                )
         else:
             # PassiveAggressiveClassifier: loss ∈ {hinge, squared_hinge}
             cls_losses = {"hinge", "squared_hinge"}
-            if mapped.get("loss") not in cls_losses:
-                orig = mapped.get("loss")
-                mapped["loss"] = "hinge"
-                log.warning("passive_aggressive[classification]: loss=%r corrected to 'hinge'", orig)
+            if "loss" in mapped and mapped["loss"] not in cls_losses:
+                raise ValueError(
+                    f"passive_aggressive[classification]: loss={mapped['loss']!r} is not legal"
+                )
 
     # ── SVC / SVR ──
     if choice == "libsvm_svc":

@@ -14,7 +14,10 @@ from ConfigSpace.util import deactivate_inactive_hyperparameters
 from sklearn.exceptions import ConvergenceWarning
 from threadpoolctl import threadpool_limits
 
-from baselines.core.models import build_model_from_config, get_model_names_for_task
+from baselines.core.models import (
+    _filter_params_for_task, build_model_from_config, get_model_class,
+    get_model_names_for_task,
+)
 from baselines.core.search_space import build_search_space
 
 
@@ -200,16 +203,33 @@ class SearchSpaceTests(unittest.TestCase):
                  ({'max_depth_factor': 0.01}, 6, 1),
                  ({'max_depth_factor': 0}, 6, None),
                  ({'max_depth_factor': None}, 6, None),
-                 ({'max_depth_factor': 2.5}, None, 2),
+                 ({'max_depth_factor': 0}, None, None),
+                 ({'max_depth_factor': None}, None, None),
                  ({'max_depth_factor': 2, 'max_depth': 50}, 6, 50),
-                 ({'max_depth_factor': 2, 'max_depth': None}, 6, None)]
+                 ({'max_depth_factor': 2, 'max_depth': None}, 6, None),
+                 ({'max_depth_factor': 2, 'max_depth': 50}, None, 50),
+                 ({'max_depth_factor': 2, 'max_depth': None}, None, None)]
         for task in TASKS:
             for params, n_features, expected in cases:
                 with self.subTest(task=task, params=params, n_features=n_features):
+                    before = params.copy()
                     estimator = build_model_from_config('decision_tree', params, 42,
                         task_type=task, n_features=n_features)
+                    self.assertEqual(params, before)
                     self.assertEqual(estimator.max_depth, expected)
                     self.validate('decision_tree', estimator)
+
+    def test_positive_depth_factor_requires_feature_count(self):
+        for task in TASKS:
+            for n_features in (None, 0, -1):
+                with self.subTest(task=task, n_features=n_features):
+                    params = {'max_depth_factor': 2.5}
+                    before = params.copy()
+                    with self.assertRaisesRegex(ValueError,
+                                                'max_depth_factor requires positive n_features'):
+                        build_model_from_config('decision_tree', params, 42,
+                            task_type=task, n_features=n_features)
+                    self.assertEqual(params, before)
 
     def test_explicit_mlp_sizes_and_legacy_stopping_are_preserved(self):
         for task in TASKS:
@@ -259,6 +279,118 @@ class SearchSpaceTests(unittest.TestCase):
                             overrides['dual'] = 'True'
                         config = self.configuration(task, model, **overrides)
                         self.assert_decoded(task, model, config, **{parameter: value})
+
+    def test_invalid_explicit_task_parameters_are_rejected(self):
+        cases = [
+            (model, task, 'criterion', 'gini' if task == 'regression' else 'squared_error')
+            for model in TREES for task in TASKS
+        ] + [
+            ('gradient_boosting', 'classification', 'loss', 'squared_error'),
+            ('gradient_boosting', 'regression', 'loss', 'log_loss'),
+            ('gradient_boosting', 'classification', 'criterion', 'gini'),
+            ('gradient_boosting', 'regression', 'criterion', 'absolute_error'),
+            ('sgd', 'classification', 'loss', 'epsilon_insensitive'),
+            ('sgd', 'regression', 'loss', 'hinge'),
+            ('liblinear_svc', 'classification', 'loss', 'epsilon_insensitive'),
+            ('liblinear_svc', 'regression', 'loss', 'squared_hinge'),
+            ('hist_gradient_boosting', 'classification', 'loss', 'squared_error'),
+            ('hist_gradient_boosting', 'regression', 'loss', 'log_loss'),
+            ('adaboost', 'classification', 'algorithm', 'SAMME.R'),
+            ('adaboost', 'regression', 'loss', 'log_loss'),
+            ('passive_aggressive', 'classification', 'loss', 'epsilon_insensitive'),
+            ('passive_aggressive', 'regression', 'loss', 'hinge'),
+        ]
+        for model, task, parameter, invalid in cases:
+            for value in (invalid, 'not_a_valid_value', None, 'None'):
+                with self.subTest(model=model, task=task, parameter=parameter, value=value):
+                    params = {parameter: value}
+                    before = params.copy()
+                    with self.assertRaisesRegex(ValueError, parameter + '='):
+                        build_model_from_config(model, params, 42, task_type=task)
+                    self.assertEqual(params, before)
+
+    def test_missing_task_parameters_use_estimator_defaults(self):
+        models = TREES + ('gradient_boosting', 'sgd', 'liblinear_svc',
+                          'hist_gradient_boosting', 'adaboost', 'passive_aggressive')
+        for model in models:
+            for task in TASKS:
+                cases = [{}]
+                if model == 'liblinear_svc':
+                    cases.append({'tol': 0.001})
+                if model == 'gradient_boosting':
+                    defaults = get_model_class(model, task)().get_params(deep=False)
+                    cases.extend({key: defaults[key]} for key in ('loss', 'criterion'))
+                for params in cases:
+                    with self.subTest(model=model, task=task, params=params):
+                        before = params.copy()
+                        self.assertEqual(_filter_params_for_task(model, params, task), params)
+                        estimator = build_model_from_config(model, params, 42, task_type=task)
+                        expected = get_model_class(model, task)(
+                            random_state=42, **params).get_params(deep=False)
+                        self.assertEqual(estimator.get_params(deep=False), expected)
+                        self.assertEqual(params, before)
+                        self.validate(model, estimator)
+
+    def test_gradient_boosting_exponential_is_binary_only(self):
+        params = {'loss': 'exponential'}
+        for n_classes in (2, None):
+            with self.subTest(n_classes=n_classes):
+                estimator = build_model_from_config('gradient_boosting', params, 42,
+                    task_type='classification', n_classes=n_classes)
+                self.assertEqual(estimator.loss, 'exponential')
+                self.validate('gradient_boosting', estimator)
+        for n_classes in (3, 10):
+            with self.subTest(n_classes=n_classes):
+                with self.assertRaisesRegex(ValueError, 'exponential.*binary'):
+                    build_model_from_config('gradient_boosting', params, 42,
+                        task_type='classification', n_classes=n_classes)
+        self.assertEqual(params, {'loss': 'exponential'})
+
+    def test_linear_svr_dual_is_preserved_and_invalid_combinations_rejected(self):
+        model = 'liblinear_svc'
+        for loss in ('epsilon_insensitive', 'squared_epsilon_insensitive'):
+            with self.subTest(loss=loss, sampled_dual=True):
+                config = self.configuration('regression', model, loss=loss)
+                self.assertEqual(config[model + '__dual'], 'True')
+                self.assert_decoded('regression', model, config, loss=loss, dual=True)
+                self.fit_predict('regression', model, config, None)
+            for dual in (True, False, 'True', 'False', 'auto'):
+                with self.subTest(loss=loss, dual=dual):
+                    params = {'loss': loss, 'dual': dual}
+                    before = params.copy()
+                    if loss == 'epsilon_insensitive' and dual in (False, 'False'):
+                        with self.assertRaisesRegex(ValueError, 'dual=False'):
+                            build_model_from_config(model, params, 42, task_type='regression')
+                    else:
+                        estimator = build_model_from_config(model, params, 42,
+                                                            task_type='regression')
+                        self.assertEqual(estimator.dual,
+                            {'True': True, 'False': False}.get(dual, dual))
+                        self.assertEqual(estimator.loss, loss)
+                        self.validate(model, estimator)
+                        with threadpool_limits(limits=1), warnings.catch_warnings():
+                            warnings.simplefilter('ignore', ConvergenceWarning)
+                            estimator.fit(self.X, self.targets[None])
+                    self.assertEqual(params, before)
+        # Omitting loss still uses LinearSVR's epsilon_insensitive default.
+        for dual in (False, 'False'):
+            with self.subTest(default_loss=True, dual=dual):
+                with self.assertRaisesRegex(ValueError, 'dual=False'):
+                    build_model_from_config(model, {'dual': dual}, 42,
+                                            task_type='regression')
+
+    def test_legal_explicit_task_parameters_are_preserved(self):
+        # Compatibility values need not be sampled by the narrower task spaces.
+        for model, task, params in (
+            ('hist_gradient_boosting', 'regression', {'loss': 'poisson'}),
+            ('adaboost', 'classification', {'algorithm': 'SAMME'}),
+        ):
+            with self.subTest(model=model, task=task, params=params):
+                self.assertEqual(_filter_params_for_task(model, params, task), params)
+                estimator = build_model_from_config(model, params, 42, task_type=task)
+                for key, value in params.items():
+                    self.assertEqual(estimator.get_params(deep=False)[key], value)
+                self.validate(model, estimator)
 
     def test_no_dead_task_specific_dimensions(self):
         absent = {

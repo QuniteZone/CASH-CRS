@@ -10,13 +10,14 @@ from functools import lru_cache
 from typing import Any
 
 import numpy as np
+from ConfigSpace.hyperparameters import IntegerHyperparameter
 from ConfigSpace.util import deactivate_inactive_hyperparameters
 
 from baselines.core.models import get_all_model_names
 from baselines.core.search_space import _build_model_subspace
 
 
-ADAPTER_VERSION = '2'
+ADAPTER_VERSION = '3'
 
 
 # Keep this mapping local: the general registry intentionally maps several
@@ -49,6 +50,20 @@ _COMMON_ALIASES = {
     "PassiveAggressiveClassifier": "passive_aggressive",
     "PassiveAggressiveRegressor": "passive_aggressive",
 }
+
+_SOURCE_TASKS = {
+    name: 'classification' if name.endswith('Classifier') else 'regression'
+    for name in _COMMON_ALIASES
+    if name.endswith(('Classifier', 'Regressor'))
+}
+_SOURCE_TASKS.update({
+    'SVC': 'classification', 'LinearSVC': 'classification',
+    'linear_svc': 'classification', 'SVR': 'regression',
+    'LogisticRegression': 'classification',
+    'GaussianNB': 'classification', 'BernoulliNB': 'classification',
+    'MultinomialNB': 'classification', 'LinearDiscriminantAnalysis': 'classification',
+    'QuadraticDiscriminantAnalysis': 'classification',
+})
 
 _SOURCE_ALIASES = {
     "hpobench": {"rf": "random_forest", "lr": "sgd", "nn": "mlp", "xgb": "xgboost", "svm": "libsvm_svc"},
@@ -121,10 +136,12 @@ def adaptation_status(notes):
 
 
 def _normalize(value, hp):
-    """Normalize boolean encodings only when the target HP encodes booleans."""
+    """Normalize encodings according to the target HP without rounding or clipping."""
     value = _native(value)
     if hp is None:
         return value
+    if isinstance(hp, IntegerHyperparameter) and isinstance(value, float) and value.is_integer():
+        return int(value)
     # Constants/UnParametrizedHyperparameters have a value, not choices.
     choices = getattr(hp, "choices", (getattr(hp, "value", hp.default_value),))
     string_boolean = any(isinstance(c, str) and c in {"True", "False"} for c in choices)
@@ -236,6 +253,9 @@ def adapt_configuration(algorithm, params, source="", n_features=None, task_type
     notes = []
     if not isinstance(params, dict):
         return None, ["historical parameters are not a mapping"]
+    source_task = _SOURCE_TASKS.get(algorithm)
+    if task_type in {"classification", "regression"} and source_task is not None and source_task != task_type:
+        return None, [f"source task mismatch: {algorithm!r} is {source_task}, target is {task_type}"]
     cs = _space(canonical, task_type)
     if cs is None:
         return None, [f"algorithm {canonical!r} has no target subspace for task {task_type!r}"]
@@ -309,7 +329,7 @@ def adapt_configuration(algorithm, params, source="", n_features=None, task_type
             if outside_bounds or not hp.is_legal(value):
                 return None, notes + [f"{key}={value!r} is outside target limits"]
         values = deactivate_inactive_hyperparameters(values, cs)
-        values.is_valid_configuration()
+        values.check_valid_configuration()
     except Exception as exc:
         return None, notes + [f"configuration is not valid in target space: {exc}"]
     config = {name: values[name] for name in values}

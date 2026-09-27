@@ -1,5 +1,6 @@
 import pickle
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 import numpy as np
 import pandas as pd
@@ -16,11 +17,11 @@ def space():
     mode = CategoricalHyperparameter('rf__mode', ['off', 'on'])
     depth = UniformIntegerHyperparameter('rf__depth', 1, 20, default_value=2)
     fixed = UniformIntegerHyperparameter('rf__fixed', 1, 9, default_value=3)
-    cs.add([choice, mode, depth, fixed])
-    cs.add([EqualsCondition(mode, choice, 'rf'), EqualsCondition(fixed, choice, 'rf'),
-            EqualsCondition(depth, mode, 'on')])
-    cs.add(ForbiddenAndConjunction(ForbiddenEqualsClause(mode, 'on'),
-                                   ForbiddenEqualsClause(depth, 20)))
+    cs.add_hyperparameters([choice, mode, depth, fixed])
+    cs.add_conditions([EqualsCondition(mode, choice, 'rf'), EqualsCondition(fixed, choice, 'rf'),
+                       EqualsCondition(depth, mode, 'on')])
+    cs.add_forbidden_clause(ForbiddenAndConjunction(ForbiddenEqualsClause(mode, 'on'),
+                                                   ForbiddenEqualsClause(depth, 20)))
     return cs
 
 
@@ -70,7 +71,7 @@ def test_online_rf_seed_neighbor_and_priority(tmp_path, monkeypatch):
     assert opt._ga.mutable_hps == {'rf__mode', 'rf__depth'}
     for _ in range(8):
         for item in opt._ga.population:
-            item.config.check_valid_configuration()
+            opt.cs.check_configuration(item.config)
             assert item.config['__choice__'] == 'rf'
             assert item.config['rf__fixed'] == 8
             item.fitness = 1.
@@ -84,8 +85,11 @@ def test_target_leakage_rejected_before_feature_computation(tmp_path, monkeypatc
     monkeypatch.setattr(opt, '_resolve_assets', lambda _: tmp_path)
     monkeypatch.setattr(opt, '_load_manifest', lambda _: {
         'task_type': 'classification', 'training_datasets': ['train_1']})
+    compute = Mock()
+    monkeypatch.setattr(ac, 'compute_meta_features', compute)
     with pytest.raises(ValueError, match='identity|overlaps'):
         opt._ensure_ready()
+    compute.assert_not_called()
 
 
 def test_conditional_activation_and_forbidden():
@@ -95,7 +99,7 @@ def test_conditional_activation_and_forbidden():
                  mutable_hps=['rf__mode'])
     active = ga._configuration({'rf__mode': 'on'})
     assert active['rf__depth'] == 2
-    assert 'rf__depth' not in ga._configuration({'rf__mode': 'off'})
+    assert 'rf__depth' not in dict(ga._configuration({'rf__mode': 'off'}))
     with pytest.raises(ValueError):
         ac._legal_configuration(cs, {'__choice__': 'rf', 'rf__mode': 'on', 'rf__depth': 20})
 
@@ -104,7 +108,7 @@ def test_full_space_deactivates_unselected_algorithm_descendants():
     cs = ac.build_search_space(seed=42, task_type='classification')
     for algorithm in cs['__choice__'].choices:
         config = ac._legal_configuration(cs, {'__choice__': algorithm})
-        config.check_valid_configuration()
+        cs.check_configuration(config)
         assert all(name == '__choice__' or name.startswith(algorithm + '__')
                    for name in config)
 

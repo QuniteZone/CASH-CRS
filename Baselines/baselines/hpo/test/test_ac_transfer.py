@@ -12,6 +12,18 @@ from baselines.hpo.ac_repro.transfer import (
 
 
 class ACTransferTests(unittest.TestCase):
+    def test_complete_legal_configuration_skips_deactivation(self):
+        from baselines.core.search_space import build_search_space
+        from baselines.hpo.ac import _legal_configuration
+        cs = build_search_space(seed=0, task_type='classification')
+        expected = _legal_configuration(cs, {'__choice__': 'random_forest'})
+        with patch('baselines.hpo.ac.deactivate_inactive_hyperparameters',
+                   side_effect=AssertionError('complete configurations need no deactivation')):
+            actual = _legal_configuration(cs, dict(expected))
+        self.assertEqual(dict(actual), dict(expected))
+        with self.assertRaises(ValueError):
+            _legal_configuration(cs, {**dict(expected), 'unknown_parameter': 1})
+
     def test_aliases_are_genuine_target_names(self):
         self.assertEqual(canonical_algorithm("rf", "HPOBench"), "random_forest")
         self.assertEqual(canonical_algorithm("lr", "HPOBench"), "sgd")
@@ -36,6 +48,34 @@ class ACTransferTests(unittest.TestCase):
         self.assertEqual(config["bootstrap"], "False")
         self.assertEqual(config["min_samples_leaf"], 2)
         self.assertTrue(any("ignored non-model field random_state" in n for n in notes))
+
+    def test_integral_floats_are_normalized_only_for_integer_parameters(self):
+        for raw in (13.0, '13.0', np.float64(13.0)):
+            with self.subTest(raw=raw):
+                config, notes = adapt_configuration(
+                    'rf', {'max_depth': raw, 'min_samples_leaf': 3.0,
+                           'n_estimators': 18.0, 'max_features': 0.5},
+                    'HPOBench', n_features=100, task_type='classification',
+                )
+                self.assertIsNotNone(config, notes)
+                for key, expected in (('max_depth', 13), ('min_samples_leaf', 3),
+                                      ('n_estimators', 18)):
+                    self.assertEqual(config[key], expected)
+                    self.assertIsInstance(config[key], int)
+                self.assertAlmostEqual(config['max_features'], 0.1)
+        for raw in (13.5, 51.0, float('nan'), float('inf')):
+            with self.subTest(invalid=raw):
+                config, notes = adapt_configuration(
+                    'random_forest', {'max_depth': raw}, task_type='classification',
+                )
+                self.assertIsNone(config)
+                self.assertTrue(any('outside target limits' in n for n in notes), notes)
+        config, notes = adapt_configuration(
+            'random_forest', {'max_features': 1.0}, task_type='classification',
+        )
+        self.assertIsNotNone(config, notes)
+        self.assertEqual(config['max_features'], 1.0)
+        self.assertFalse(any('integer max_features' in n for n in notes))
 
     def test_tree_counts_and_catboost_depth_are_preserved(self):
         forest, _ = adapt_configuration('RandomForestClassifier', {'n_estimators': 150})
@@ -97,7 +137,7 @@ class ACTransferTests(unittest.TestCase):
         self.assertTrue(any("non-uniform" in n for n in notes))
 
     def test_adapter_version_and_source_scoped_aliases(self):
-        self.assertEqual(ADAPTER_VERSION, '2')
+        self.assertEqual(ADAPTER_VERSION, '3')
         self.assertEqual(canonical_algorithm("LogisticRegression"), "linear_model")
         for source in ("", "TabRepo", "unknown"):
             with self.subTest(source=source):
@@ -141,6 +181,54 @@ class ACTransferTests(unittest.TestCase):
         config, _ = adapt_configuration("random_forest", {"criterion": "gini"}, task_type="regression")
         self.assertIsNone(config)
 
+    def test_explicit_source_estimator_task_is_preserved(self):
+        pairs = [
+            ('RandomForestClassifier', 'RandomForestRegressor'),
+            ('ExtraTreesClassifier', 'ExtraTreesRegressor'),
+            ('DecisionTreeClassifier', 'DecisionTreeRegressor'),
+            ('AdaBoostClassifier', 'AdaBoostRegressor'),
+            ('GradientBoostingClassifier', 'GradientBoostingRegressor'),
+            ('HistGradientBoostingClassifier', 'HistGradientBoostingRegressor'),
+            ('KNeighborsClassifier', 'KNeighborsRegressor'),
+            ('MLPClassifier', 'MLPRegressor'),
+            ('XGBClassifier', 'XGBRegressor'),
+            ('LGBMClassifier', 'LGBMRegressor'),
+            ('CatBoostClassifier', 'CatBoostRegressor'),
+            ('SVC', 'SVR'),
+            ('SGDClassifier', 'SGDRegressor'),
+            ('PassiveAggressiveClassifier', 'PassiveAggressiveRegressor'),
+        ]
+        for classifier, regressor in pairs:
+            for algorithm, task, other in (
+                (classifier, 'classification', 'regression'),
+                (regressor, 'regression', 'classification'),
+            ):
+                with self.subTest(algorithm=algorithm):
+                    config, notes = adapt_configuration(algorithm, {}, task_type=other)
+                    self.assertIsNone(config)
+                    self.assertTrue(any('source task mismatch' in n for n in notes), notes)
+                    config, notes = adapt_configuration(algorithm, {}, task_type=task)
+                    self.assertIsNotNone(config, notes)
+                    config, notes = adapt_configuration(algorithm, {})
+                    self.assertIsNotNone(config, notes)
+        for algorithm in ('LogisticRegression', 'LinearSVC'):
+            config, notes = adapt_configuration(algorithm, {}, task_type='regression')
+            self.assertIsNone(config)
+            self.assertTrue(any('source task mismatch' in n for n in notes), notes)
+            config, notes = adapt_configuration(algorithm, {}, task_type='classification')
+            self.assertIsNotNone(config, notes)
+
+    def test_generic_source_names_remain_task_neutral(self):
+        for algorithm, source in (
+            ('random_forest', ''), ('RandomForest', ''), ('rf', 'HPOBench'),
+            ('libsvm_svc', ''), ('SVM', ''), ('svm', 'HPOBench'),
+            ('linear_model', ''), ('LinearModel', ''), ('lr', 'HPOBench'),
+        ):
+            for task in (None, 'classification', 'regression'):
+                with self.subTest(algorithm=algorithm, source=source, task=task):
+                    config, notes = adapt_configuration(algorithm, {}, source, task_type=task)
+                    self.assertIsNotNone(config, notes)
+
     def test_boolean_normalization_uses_target_type(self):
         for raw, expected in ((0, "False"), (1, "True"), ("0", "False"),
                               ("1", "True"), ("false", "False"), (np.bool_(True), "True")):
@@ -170,7 +258,7 @@ class ACTransferTests(unittest.TestCase):
         # Exercise native bool HPs as well as the real spaces' string constants.
         space = ConfigurationSpace()
         space.add_hyperparameters([
-            Constant("fixed", True),
+            CategoricalHyperparameter("fixed", [True]),
             CategoricalHyperparameter("toggle", [True, False]),
             Constant("count", 1),
         ])

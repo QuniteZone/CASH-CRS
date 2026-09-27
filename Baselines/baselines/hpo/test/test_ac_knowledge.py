@@ -84,6 +84,27 @@ class ACPriorityTests(unittest.TestCase):
                                            [0.] * 6)
         self.assertEqual(result, priority._get_all_hp_names('bernoulli_nb'))
 
+    def test_fallback_uses_classification_subspace(self):
+        from baselines.core.search_space import _build_model_subspace, build_search_space
+        from baselines.hpo.ac import GAConfig, GAHPO, PotentialPriority
+
+        for algorithm in ('adaboost', 'libsvm_svc', 'sgd'):
+            subspace = _build_model_subspace(algorithm, 'classification')
+            default = dict(subspace.get_default_configuration())
+            cs = build_search_space(include=[algorithm], task_type='classification')
+            for reason, qualities in (
+                ('few_configs', [0., 1.]),
+                ('constant_cq', [0.] * 6),
+                ('zero_importance', [i / 10 for i in range(6)]),
+            ):
+                with self.subTest(algorithm=algorithm, reason=reason):
+                    selected = PotentialPriority().compute_for_pair(
+                        'history', algorithm, [dict(default) for _ in qualities], qualities)
+                    self.assertEqual(set(selected), set(subspace.keys()))
+                    mask = {f'{algorithm}__{name}' for name in selected}
+                    ga = GAHPO(cs, GAConfig(), fixed_algorithm=algorithm, mutable_hps=mask)
+                    self.assertEqual(ga.mutable_hps, mask)
+
     def test_mixed_conditional_parameters(self):
         from baselines.hpo.ac import PotentialPriority
         configs = [{'alpha': None if i % 2 else i + 1., 'fit_prior': bool(i % 2)}
@@ -147,6 +168,30 @@ class ACAuditTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), before)
             with self.assertRaises(ValueError):
                 audit(path, 0)
+
+    def test_audit_counts_malformed_nested_objects_without_crashing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'source.db'
+            records = []
+            for field in ('Performance_Outcomes', 'Algorithm_Configuration'):
+                for value in (None, [], 'invalid', 7):
+                    record = self.record()
+                    record[field] = value
+                    records.append(record)
+            with sqlite3.connect(path) as conn:
+                conn.execute('CREATE TABLE kv_store(key TEXT PRIMARY KEY, value TEXT)')
+                conn.executemany('INSERT INTO kv_store VALUES (?, ?)', [
+                    (f'pmlb_{i:03d}', json.dumps(record))
+                    for i, record in enumerate(records)
+                ])
+            before = hashlib.sha256(path.read_bytes()).hexdigest()
+            result = audit(path, len(records))
+            self.assertEqual(result['sampled_records'], 8)
+            self.assertEqual(result['rejection_counts'], {
+                'missing_performance_outcomes': 4, 'invalid_configuration_object': 4})
+            self.assertEqual(sum(result['source_metric_algorithm_counts'].values()), 8)
+            self.assertFalse(result['assets_published'])
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), before)
 
     def test_invalid_rebuild_does_not_publish(self):
         with tempfile.TemporaryDirectory() as tmp:

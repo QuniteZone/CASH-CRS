@@ -1,7 +1,6 @@
 """AutoCASH online transfer and GA search (classification only)."""
 from __future__ import annotations
 
-import copy
 import hashlib
 import logging
 import os
@@ -14,11 +13,12 @@ from typing import Any, Optional
 import numpy as np
 import pandas as pd
 from ConfigSpace import Configuration, ConfigurationSpace
+from ConfigSpace.util import deactivate_inactive_hyperparameters
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 
 from baselines.hpo.base import HPO
 from baselines.core.types import ExperimentConfig, TrialInfo, TrialValue
-from baselines.core.search_space import _SUBSPACE_BUILDERS, build_search_space
+from baselines.core.search_space import _SUBSPACE_BUILDERS, _build_model_subspace, build_search_space
 from baselines.hpo.ac_repro.config import META_FEATURE_NAMES
 from baselines.hpo.ac_repro.meta_features import compute_training_features as compute_meta_features
 
@@ -94,8 +94,8 @@ class PotentialPriority:
         with path.open("wb") as f: pickle.dump(self._data, f, protocol=pickle.HIGHEST_PROTOCOL)
         return self
     def _get_all_hp_names(self, model_name):
-        builder=_SUBSPACE_BUILDERS.get(model_name)
-        return [h.name for h in builder().get_hyperparameters()] if builder else []
+        if model_name not in _SUBSPACE_BUILDERS: return []
+        return list(_build_model_subspace(model_name, 'classification').keys())
 
 
 def _fingerprint(config):
@@ -110,22 +110,17 @@ class Individual:
 
 def _legal_configuration(cs, values):
     """Fill conditional defaults, then validate only the active configuration."""
+    try:
+        return Configuration(cs, values=values)
+    except ValueError:
+        pass  # Partial configurations still need defaults and inactive-value removal.
     complete = {hp.name: hp.default_value for hp in cs.values()}
     complete.update(values)
     unknown = set(complete) - set(cs.keys())
     if unknown:
         raise ValueError(f"Unknown configuration parameters: {sorted(unknown)}")
-    vector = np.array([cs[name].to_vector(complete[name]) for name in cs.keys()])
-    config = Configuration(cs, vector=vector)
-    # Descendant conditions must see already-deactivated parent values.
-    while True:
-        active = cs.get_active_hyperparameters(config)
-        masked = np.array([v if name in active else np.nan for name, v in zip(cs.keys(), vector)])
-        if np.array_equal(masked, vector, equal_nan=True):
-            break
-        vector = masked
-        config = Configuration(cs, vector=vector)
-    config.check_valid_configuration()
+    config = deactivate_inactive_hyperparameters(complete, cs)
+    cs.check_configuration(config)
     return config
 
 
@@ -150,7 +145,7 @@ class GAHPO:
         return _legal_configuration(self.cs, merged)
     def _sample(self):
         for _ in range(100):
-            values = {name: self.cs[name].sample_value(seed=self.np_rng) for name in sorted(self.mutable_hps)}
+            values = {name: self.cs[name].sample(self.np_rng) for name in sorted(self.mutable_hps)}
             try:
                 return self._configuration(values)
             except ValueError:
@@ -159,7 +154,7 @@ class GAHPO:
     def initialize_population(self, seed_config=None):
         values=[]
         if seed_config is not None:
-            seed_config.check_valid_configuration()
+            self.cs.check_configuration(seed_config)
             if dict(self._configuration(dict(seed_config))) != dict(seed_config):
                 raise ValueError('Historical seed does not match the fixed baseline')
             values.append(seed_config)
@@ -175,28 +170,28 @@ class GAHPO:
         valid=[i for i in self.population if i.fitness is not None and np.isfinite(i.fitness)]
         if not valid: raise StopIteration("no finite GA parents")
         valid.sort(key=lambda i:i.fitness,reverse=True); elite=max(1,int(self.cfg.population_size*self.cfg.elite_ratio))
-        new=[copy.deepcopy(i) for i in valid[:elite]]
+        new=[Individual(Configuration(self.cs, values=dict(i.config)), i.fitness) for i in valid[:elite]]
         while len(new)<self.cfg.population_size:
             p1=self._tournament(valid).config; p2=self._tournament(valid).config
             child=self._crossover(p1,p2); child=self._mutate(child); new.append(Individual(child))
         self.population=new; self.index=0; return [i.config for i in new]
     def _tournament(self, valid): return max(self.rng.sample(valid,min(self.cfg.tournament_size,len(valid))),key=lambda i:i.fitness)
     def _crossover(self,a,b):
-        if self.rng.random()>self.cfg.crossover_prob:return copy.deepcopy(a)
+        if self.rng.random()>self.cfg.crossover_prob:return Configuration(self.cs, values=dict(a))
         vals=dict(a); other=dict(b)
         for name in sorted(self.mutable_hps):
             if self.rng.random()<.5:
                 vals[name] = other.get(name, self.baseline[name])
         try:return self._configuration(vals)
-        except ValueError:return copy.deepcopy(a)
+        except ValueError:return Configuration(self.cs, values=dict(a))
     def _mutate(self,c):
-        if self.rng.random()>self.cfg.mutation_prob:return copy.deepcopy(c)
+        if self.rng.random()>self.cfg.mutation_prob:return Configuration(self.cs, values=dict(c))
         vals=dict(c)
         for name in sorted(self.mutable_hps):
             if self.rng.random()>.3: continue
-            vals[name]=self.cs[name].sample_value(seed=self.np_rng)
+            vals[name]=self.cs[name].sample(self.np_rng)
         try:return self._configuration(vals)
-        except ValueError:return copy.deepcopy(c)
+        except ValueError:return Configuration(self.cs, values=dict(c))
 
 
 @dataclass

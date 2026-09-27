@@ -2,6 +2,8 @@
 统计知识库状态
 
 输出日志到 DATA/raw_sources/data/kb_statistics.log（覆盖式写入）。
+输出数据集 × 算法记录数及行列合计到 DATA/Storage/Knowledge_Base_Statistics.xlsx。
+需要安装 openpyxl；同名数据集跨来源合并，算法沿用注册表的别名映射。
 
 统计内容：
   1. 各来源的数据集数量与算法配置数量（含占比）
@@ -19,6 +21,12 @@ import sys
 import time
 from datetime import datetime
 from collections import defaultdict
+from pathlib import Path
+
+from openpyxl import Workbook
+from openpyxl.comments import Comment
+from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.utils import get_column_letter
 
 # ── 项目路径 ───────────────────────────────────────────────
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))       # DATA/raw_sources/pipelines/
@@ -71,6 +79,57 @@ def sep(title):
     log("=" * 70, console=True)
 
 
+def export_dataset_algorithm_counts(counts, output_path):
+    """按数据集名称跨来源合并，导出记录数量矩阵及行列合计。"""
+    datasets = sorted(counts)
+    algorithms = sorted({algo for values in counts.values() for algo in values})
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.title = "Dataset Algorithm Counts"
+    sheet.append(["Dataset", *algorithms, "Total"])
+    total_col = len(algorithms) + 2
+    last_algo_col = get_column_letter(total_col - 1)
+    for row, dataset in enumerate(datasets, start=2):
+        sheet.append([
+            dataset,
+            *[counts[dataset].get(algo, 0) for algo in algorithms],
+            f"=SUM(B{row}:{last_algo_col}{row})" if algorithms else "=0",
+        ])
+        sheet.cell(row, 1).data_type = "s"
+    total_row = len(datasets) + 2
+    sheet.cell(total_row, 1, "Total")
+    for col in range(2, total_col + 1):
+        letter = get_column_letter(col)
+        sheet.cell(total_row, col, f"=SUM({letter}2:{letter}{total_row - 1})" if datasets else "=0")
+    for cell in sheet[1]:
+        cell.data_type = "s"
+    sheet["A1"].comment = Comment(
+        f"Source: DATA/Storage/cash_kb.db, kv_store; generated {datetime.now():%Y-%m-%d %H:%M:%S}. "
+        "Rows merge identical Dataset_Meta_Info.Name values across sources. "
+        "Algorithm names use Utils.algorithm_registry aliases. Cells count records, not unique configurations.",
+        "KB Statistics",
+    )
+    for row in sheet:
+        for cell in row:
+            emphasis = cell.row in (1, total_row) or cell.column == total_col
+            cell.font = Font(name="Arial", size=11, bold=emphasis,
+                             color="FFFFFF" if cell.row == 1 else "000000")
+            if emphasis:
+                cell.fill = PatternFill("solid", fgColor="1F4E78" if cell.row == 1 else "D9E2F3")
+            if cell.column > 1 and cell.row > 1:
+                cell.number_format = "#,##0"
+            if cell.row == 1:
+                cell.alignment = Alignment(wrap_text=True, vertical="center")
+    sheet.column_dimensions["A"].width = 42
+    for col in range(2, total_col + 1):
+        sheet.column_dimensions[get_column_letter(col)].width = 20
+    sheet.row_dimensions[1].height = 42
+    sheet.freeze_panes = "B2"
+    sheet.auto_filter.ref = f"A1:{get_column_letter(total_col)}{total_row - 1}"
+    workbook.save(output_path)
+    workbook.close()
+
+
 # ===================================================================
 # 主流程
 # ===================================================================
@@ -92,7 +151,7 @@ def main():
     # ── 连接数据库 ──
     import sqlite3
     db_path = os.path.join(PROJECT_ROOT, "DATA/Storage/cash_kb.db")
-    conn = sqlite3.connect(db_path)
+    conn = sqlite3.connect(Path(db_path).as_uri() + "?mode=ro", uri=True)
     cursor = conn.cursor()
 
     # 获取总记录数
@@ -114,6 +173,8 @@ def main():
     cross_algo = defaultdict(int)
     # 原始算法名 → 规范化名 缓存（减少 registry 查询）
     algo_normalize_cache = {}
+    dataset_algorithm_counts = defaultdict(lambda: defaultdict(int))
+    skipped = 0
 
     # ── 遍历所有记录 ──
     BATCH_SIZE = 50000
@@ -131,6 +192,7 @@ def main():
             try:
                 record = json.loads(value_str)
             except json.JSONDecodeError:
+                skipped += 1
                 continue
 
             # ── 提取字段 ──
@@ -172,6 +234,7 @@ def main():
             task_stats[task_label] += 1
             cross_task[(source, task_label)] += 1
             cross_algo[(source, algo_canonical)] += 1
+            dataset_algorithm_counts[ds_name][algo_canonical] += 1
 
             processed += 1
 
@@ -247,7 +310,7 @@ def main():
     sep("3. 交叉分析：各来源的分类 / 回归情况")
 
     # 获取所有任务类型
-    all_task_labels = set(t for (_, t) in cross_task.keys())
+    all_task_labels = sorted(set(t for (_, t) in cross_task.keys()))
     header = f"  {'来源':<20}"
     for t in all_task_labels:
         header += f" {t:>15}"
@@ -278,6 +341,12 @@ def main():
         for algo, cnt in src_algo_counts:
             log(f"  {algo:<30} {cnt:>15,} {fmt_pct(cnt, src_recs):>15}")
         log("")
+
+    excel_path = os.path.join(DATA_DIR, "Storage", "Knowledge_Base_Statistics.xlsx")
+    export_dataset_algorithm_counts(dataset_algorithm_counts, excel_path)
+    log(f"Excel 已输出到: {excel_path}")
+    log(f"Excel 数据集数（跨来源按名称去重）: {len(dataset_algorithm_counts)}")
+    log(f"Excel 记录总数: {processed:,}; 无法解析的 JSON 记录数: {skipped:,}")
 
     # ──── 汇总完成 ────
     sep("统计完成")

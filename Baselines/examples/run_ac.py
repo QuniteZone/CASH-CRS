@@ -19,21 +19,22 @@ log = get_logger()
 add_log_file(os.path.join(_SCRIPT_DIR, "log"), prefix="ac")
 
 # ──────────────────────── 配置区域 ────────────────────────
-# 可选数据集: iris, wine, diabetes, california_housing
+# AC 仅支持分类；本次资产已排除 iris。其他数据集需先检查历史数据隔离。
 DATASET = "iris"
 
 CSV_FILES = {
     "iris":               (os.path.join(_SCRIPT_DIR, "iris.csv"),               "target", ["species"], "accuracy"),
     "wine":               (os.path.join(_SCRIPT_DIR, "wine.csv"),               "target", ["class"],   "accuracy"),
-    "diabetes":           (os.path.join(_SCRIPT_DIR, "diabetes.csv"),           "target", None,        "mse"),
-    "california_housing": (os.path.join(_SCRIPT_DIR, "california_housing.csv"), "target", None,        "mse"),
 }
 
 HPO_METHOD = "AC"
 MAX_ITERATIONS = 10
 RANDOM_SEED = 42
 FOLD_INDEX = 0
-AC_ASSETS_PATH = None  # Optional: version root or direct version directory.
+AC_ASSETS_PATH = os.path.join(
+    _SCRIPT_DIR, "..", "baselines", "hpo", "ac_repro", "assets_iris_holdout",
+    "retrain-20260926-statistics-v1-validated",
+)
 # ─────────────────────────────────────────────────────────
 
 
