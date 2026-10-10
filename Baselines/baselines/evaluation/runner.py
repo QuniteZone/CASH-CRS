@@ -23,6 +23,7 @@ log = get_logger()
 def run_experiment(
     exp_config: ExperimentConfig, output_dir: Optional[str] = None,
     *, llm_cash_options: Optional[dict] = None,
+    cash_crs_options: Optional[dict] = None,
 ) -> str:
     """Return validation history path; write held-out results to *.final.csv.gz."""
     enable_numpy_reproduce(exp_config.random_state)
@@ -53,6 +54,7 @@ def run_experiment(
         training_data=(X_train, y_train),
         raw_training_data=(X_train_raw, y_train_raw),
         **({"llm_cash_options": llm_cash_options} if llm_cash_options is not None else {}),
+        **({"cash_crs_options": cash_crs_options} if cash_crs_options is not None else {}),
     )
     watch.start(Steps.OPTIMIZATION)
     for iteration in range(exp_config.max_iterations):
@@ -60,9 +62,10 @@ def run_experiment(
             info = optimizer.ask()
         except StopIteration:
             from baselines.hpo.ac import AutoCASH
-            if not isinstance(optimizer, AutoCASH):
+            is_crs = exp_config.hpo_method.lower() in {"cash-crs", "cash_crs", "cashcrs"}
+            if not isinstance(optimizer, AutoCASH) and not is_crs:
                 raise
-            log.info("AC search stopped: budget or candidate exhaustion")
+            log.info("%s search stopped: budget or candidate exhaustion", exp_config.hpo_method)
             break
         run_value = train_model(RunJob(
             X_train=X_train, y_train=y_train, X_test=X_val, y_test=y_val,
@@ -82,6 +85,13 @@ def run_experiment(
         log.info('AC diagnostics: %s', json.dumps(optimizer.diagnostics, ensure_ascii=False))
         log.info('AC actual validation attempts: %d', len(history.targets))
     out_path = history.save(exp_config, output_dir=output_dir)
+    if exp_config.hpo_method.lower() in {"cash-crs", "cash_crs", "cashcrs"}:
+        audit_path = out_path.removesuffix(".csv.gz") + ".recommendation.json"
+        with open(audit_path, "w", encoding="utf-8") as stream:
+            json.dump({"recommendation": optimizer.recommendation,
+                       "diagnostics": optimizer.diagnostics}, stream,
+                      ensure_ascii=False, indent=2, allow_nan=False)
+        log.info("CASH-CRS recommendation audit saved: %s", audit_path)
 
     successful = [(cfg, value) for cfg, value in zip(history.configs, history.targets)
                   if value.status == "SUCCESS" and np.isfinite(value.default)]

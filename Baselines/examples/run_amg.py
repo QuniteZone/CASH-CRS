@@ -39,7 +39,7 @@ FOLD_INDEX = 0
 
 # ── LLM 配置（凭据读取 AMG_API_KEY 或 DEEPSEEK_API_KEY）──
 from baselines.hpo import amg as _amg_module
-_amg_module.LLM_API_KEY = os.environ.get("AMG_API_KEY") or os.environ.get("DEEPSEEK_API_KEY", "")
+_amg_module.LLM_API_KEY = "sk-e529f1ecf8cb454c8572ddf13f0494f5"
 _amg_module.LLM_BASE_URL = "https://api.deepseek.com"
 _amg_module.LLM_MODEL_NAME = "deepseek-flash"
 _amg_module.LLM_TEMPERATURE = 0.8  # 越高越随机（0.0-1.0）

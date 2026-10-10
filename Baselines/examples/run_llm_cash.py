@@ -56,7 +56,7 @@ FOLD_INDEX = 0
 # _llm_cash_module.LLM_BASE_URL = "https://api.openai-proxy.org/v1"
 from baselines.hpo import llm_cash as _llm_cash_module
 
-_llm_cash_module.LLM_API_KEY = os.environ.get("LLM_CASH_API_KEY") or os.environ.get("DEEPSEEK_API_KEY", "")
+_llm_cash_module.LLM_API_KEY = "sk-e529f1ecf8cb454c8572ddf13f0494f5"
 _llm_cash_module.LLM_BASE_URL = "https://api.deepseek.com"
 _llm_cash_module.LLM_MODEL_NAME = "deepseek-flash"
 _llm_cash_module.LLM_TEMPERATURE = 1.0   # 论文用 1.0 以鼓励 10 个配置之间多样化

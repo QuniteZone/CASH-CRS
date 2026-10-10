@@ -21,6 +21,9 @@ _ALIASES = {
     "llm_cash": "LLMCASH",
     "llm-cash": "LLMCASH",
     "llmcash": "LLMCASH",
+    "cash-crs": "CASH-CRS",
+    "cash_crs": "CASH-CRS",
+    "cashcrs": "CASH-CRS",
 }
 
 
@@ -32,6 +35,7 @@ def load_hpo_method(
     training_data: tuple | None = None,
     *,
     llm_cash_options: dict | None = None,
+    cash_crs_options: dict | None = None,
     raw_training_data: tuple | None = None,
 ) -> HPO:
     """工厂函数：根据名称实例化 HPO 方法。
@@ -52,6 +56,16 @@ def load_hpo_method(
     if llm_cash_options is not None and resolved != "LLMCASH":
         raise ValueError("llm_cash_options 仅适用于 LLMCASH")
 
+    if cash_crs_options is not None and resolved != "CASH-CRS":
+        raise ValueError("cash_crs_options 仅适用于 CASH-CRS")
+    if resolved == "CASH-CRS":
+        from importlib import import_module
+        options = dict(cash_crs_options or {})
+        if "raw_training_data" in options:
+            raise ValueError("raw_training_data 必须由 runner 传入")
+        cls = import_module("baselines.hpo.CASH-CRS").CASHCRS
+        return cls(history=history, cs=cs, exp_config=exp_config,
+                   raw_training_data=raw_training_data, **options)
     if resolved == "RS":
         from baselines.hpo.rs import RandomSearch
         return RandomSearch(history=history, cs=cs, exp_config=exp_config)
