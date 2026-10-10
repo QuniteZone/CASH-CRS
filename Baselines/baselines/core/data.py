@@ -190,7 +190,10 @@ def _build_preprocessor(X: pd.DataFrame):
 def _transform_targets(y_train, y_test, task_type: str):
     y_train_arr = np.asarray(y_train)
     y_test_arr = np.asarray(y_test)
-    if task_type == "classification" and not np.issubdtype(y_train_arr.dtype, np.number):
+    # 分类标签统一编码为 0..K-1：数值标签（如 1..5）也需编码，
+    # 否则 XGBoost 等要求连续整数标签的实现会直接报错，
+    # roc_auc / log_loss 等概率类指标也要求标签从 0 起。
+    if task_type == "classification":
         from sklearn.preprocessing import LabelEncoder
         encoder = LabelEncoder().fit(y_train_arr)
         return encoder.transform(y_train_arr), encoder.transform(y_test_arr)
