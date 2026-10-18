@@ -1,5 +1,11 @@
 """
-algorithm_evaluator.py — 模型评估工具
+algorithm_evaluator.py — 模型评估工具（⚠️ 已废弃，仅供旧脚本/备份目录使用）
+
+⚠️ 2.0.PrecomputeDatasetScores.py 已改为直接复用 Baselines 框架
+   （Baselines/baselines/core 与 baselines/evaluation），评估协议
+   （80/20 划分、预处理、模型构建、指标计算）以 Baselines 为准。
+   本模块的降采样（max_rows）、PCA（max_cols）、StandardScaler 与
+   多 seed 平均均**不再用于正式知识库构建流程**。
 
 提供统一的模型评估流程：数据预处理、模型实例化、多次 train_test_split 评估、GPU OOM 自动降级。
 从 3_run_configs.py 迁移而来，保持逻辑完全一致。
@@ -143,12 +149,35 @@ def preprocess_data(df, is_classification):
 _CLF_METRIC_FN = {
     "accuracy": lambda y, p, _: accuracy_score(y, p),
     "f1": lambda y, p, _: f1_score(y, p, average='macro'),
+    # PMLB 用 macrof1，ExploringOne 用 f1_macro — 与 f1 同为 macro F1。
+    "f1_macro": lambda y, p, _: f1_score(y, p, average='macro'),
+    "macrof1": lambda y, p, _: f1_score(y, p, average='macro'),
+    "f1_score": lambda y, p, _: f1_score(y, p, average='macro'),
     "precision": lambda y, p, _: precision_score(y, p, average='macro', zero_division=0),
     "recall": lambda y, p, _: recall_score(y, p, average='macro', zero_division=0),
     "balanced_accuracy": lambda y, p, _: balanced_accuracy_score(y, p),
     "balanced": lambda y, p, _: balanced_accuracy_score(y, p),
     # roc_auc / average_precision / log_loss 需要 predict_proba，由调用方传 proba
 }
+
+
+def _macro_ovr_score(score_fn, y_true, y_prob, classes):
+    """
+    多分类 OVR macro 平均，只对 y_test 中实际出现的类别求平均。
+
+    train_test_split 后小类可能完全落在训练集，该列若一起送入 sklearn
+    会触发 "Only one class present in y_true"，导致整个指标失败。
+    """
+    y_arr = np.asarray(y_true)
+    values = []
+    for idx, cls in enumerate(classes):
+        y_bin = (y_arr == cls).astype(int)
+        if y_bin.min() == y_bin.max():
+            continue
+        values.append(float(score_fn(y_bin, y_prob[:, idx])))
+    if not values:
+        raise ValueError("多分类 OVR 评估失败：测试集中没有任何可用类别")
+    return float(np.mean(values))
 
 _REGR_METRIC_FN = {
     "r2": lambda y, p, _: r2_score(y, p),
@@ -169,37 +198,48 @@ def _compute_clf_score(model, X_test, y_test, y_pred, metric_name):
         return _CLF_METRIC_FN[key](y_test, y_pred, None)
 
     # 需要 predict_proba 的指标
+    #
+    # 这些分支以前异常时 `return f1_score(..., average="macro")`，会把
+    # roc_auc / log_loss 静默替换成 macro F1。现在抛异常，由 evaluate_model
+    # 把该 seed 记为失败；全部失败则该指标不产出 difficulty_score，
+    # 而不是伪造一个不同指标的值。
     if key in ("roc_auc", "auc"):
-        try:
-            y_prob = model.predict_proba(X_test)
-            if y_prob.shape[1] == 2:
-                return roc_auc_score(y_test, y_prob[:, 1])
-            else:
-                return roc_auc_score(y_test, y_prob, multi_class="ovr")
-        except Exception:
-            return f1_score(y_test, y_pred, average="macro")
+        y_prob = model.predict_proba(X_test)
+        classes = np.asarray(model.classes_)
+        if y_prob.shape[1] == 2:
+            return roc_auc_score(y_test, y_prob[:, 1])
+        if y_prob.shape[1] != len(classes):
+            raise ValueError(
+                f"roc_auc: y_prob 列数 {y_prob.shape[1]} 与类别数 {len(classes)} 不一致"
+            )
+        return _macro_ovr_score(roc_auc_score, y_test, y_prob, classes)
 
     if key == "average_precision":
-        try:
-            y_prob = model.predict_proba(X_test)
-            if y_prob.shape[1] == 2:
-                return average_precision_score(y_test, y_prob[:, 1])
-            else:
-                return average_precision_score(y_test, y_prob[:, 1])
-        except Exception:
-            return f1_score(y_test, y_pred, average="macro")
+        y_prob = model.predict_proba(X_test)
+        classes = np.asarray(model.classes_)
+        if y_prob.shape[1] == 2:
+            return average_precision_score(y_test, y_prob[:, 1])
+        if y_prob.shape[1] != len(classes):
+            raise ValueError(
+                f"average_precision: y_prob 列数 {y_prob.shape[1]} "
+                f"与类别数 {len(classes)} 不一致"
+            )
+        # 旧实现固定取 y_prob[:, 1]，多分类时只算了"类别 1 vs 其余"
+        return _macro_ovr_score(average_precision_score, y_test, y_prob, classes)
 
     if key in ("neg_log_loss", "log_loss", "log"):
-        try:
-            y_prob = model.predict_proba(X_test)
-            nll = log_loss(y_test, y_prob)
-            # 返回原始 -nll，不做 clamp；归一化由 2.1 统一处理
+        y_prob = model.predict_proba(X_test)
+        # 关键修复：train_test_split 后测试集可能缺少某个类别，
+        # y_prob 列数（如 4）大于 y_test 实际类别数（如 3）。
+        # 必须显式传 labels=model.classes_ 才能对齐多分类概率列。
+        nll = log_loss(y_test, y_prob, labels=np.asarray(model.classes_))
+        if key == "neg_log_loss":
+            # TabRepo 的 neg_log_loss 已取负，越大越好
             return round(-nll, 6)
-        except Exception:
-            return f1_score(y_test, y_pred, average="macro")
+        # 'log'（AutoSklearn）/ 'log_loss' 是正的损失值，越小越好
+        return round(nll, 6)
 
-    # 未知 metric，fallback 到 macro F1
-    return f1_score(y_test, y_pred, average="macro")
+    raise ValueError(f"未知分类指标: '{metric_name}'，拒绝静默回退到 macro F1")
 
 
 def _compute_regr_score(y_test, y_pred, y_train, metric_name):
@@ -210,8 +250,12 @@ def _compute_regr_score(y_test, y_pred, y_train, metric_name):
             score = _REGR_METRIC_FN[key](y_test, y_pred, None)
             # 返回原始值，不做 clamp；归一化由 2.1 统一处理
             return round(score, 6)
+        # 已知指标名但评估器不支持时，以前会静默落到下面的
+        # "1 - MAE/baseline_MAE" 默认公式，使 difficulty_score 与配置
+        # 记录使用的指标完全不同。现在显式报错。
+        raise ValueError(f"未知回归指标: '{metric_name}'，拒绝回退到默认 MAE 得分")
 
-    # 默认：1 - MAE / baseline_MAE
+    # metric_name 为空（基线实验等调用方）→ 保留原来的默认公式：1 - MAE / baseline_MAE
     mae = mean_absolute_error(y_test, y_pred)
     baseline_mae = mean_absolute_error(y_test, np.full(len(y_test), y_train.mean()))
     if baseline_mae > 1e-10:
@@ -279,7 +323,11 @@ def evaluate_model(model, X, y, is_classification, seeds=None, test_size=0.2,
                 continue
 
             if is_classification:
-                score = _compute_clf_score(model, X_test, y_test, y_pred, metric_name)
+                # 必须传已拟合的深拷贝 m。传原始 model 会让 predict_proba
+                # 指标（roc_auc / average_precision / log_loss）抛"未拟合"，
+                # 旧版因此静默回退成 macro F1 —— 实测污染了 94/115 个
+                # roc_auc 组和全部 94 个 neg_log_loss 组。
+                score = _compute_clf_score(m, X_test, y_test, y_pred, metric_name)
             else:
                 score = _compute_regr_score(y_test, y_pred, y_train, metric_name)
             score = 0.0 if (math.isnan(score) or math.isinf(score)) else score

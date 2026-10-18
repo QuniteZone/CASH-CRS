@@ -19,7 +19,8 @@
 
 【实现逻辑】
 - _assemble_batch() 在 Worker 进程中执行:
-  1. 过滤 config_quality <= 0 的记录（劣于默认模型的配置无参考价值）
+  1. 过滤 config_quality <= 0 或缺失的记录（等于或劣于默认基线的配置
+     均无参考价值；只有严格优于基线 cq > 0 的记录才入库）
   2. 生成 MD5 唯一 ID（基于 source_name + dataset_name + algorithm + 配置）
   3. 加载元特征（按 kept_features 筛选维度）
   4. 组装标准 JSON Schema 文档，执行 json.dumps 序列化
@@ -58,7 +59,30 @@ Build_CASH_KB.py — CASH 知识库构建流水线（高速版本）
 产出:
   - DATA/Storage/cash_kb.db          SQLite 知识库
   - DATA/Storage/kb_index.pkl        kb_index 快照（供 CRS 推荐快速加载）
-"""
+
+
+全量重建（--rebuild 会先把旧 cash_kb.db / kb_index.pkl 改名备份；
+若已手动删除旧库，可去掉 --rebuild）
+
+nohup env \
+LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libgomp.so.1 \
+OMP_NUM_THREADS=1 \
+OPENBLAS_NUM_THREADS=1 \
+MKL_NUM_THREADS=1 \
+BLAS_NUM_THREADS=1 \
+PYTHONUNBUFFERED=1 \
+python 3.Build_CASH_KB.py --rebuild > "../data/3.Build_CASH_KB.py.log" 2>&1 &
+
+
+查看日志情况
+tail -50f "../data/3.Build_CASH_KB.py.log"
+
+查询并杀死进程
+ps aux | grep "3.Build_CASH_KB"
+pkill -f "3.Build_CASH_KB"
+
+  
+  """
 
 import json
 import os
@@ -93,6 +117,8 @@ RAW_JSON_LIST = [
     os.path.join(DATA_DIR, "raw_sources", "data", "1hpobench_Processed.json"),
     os.path.join(DATA_DIR, "raw_sources", "data", "1TabRepo_Processed.json"),
     os.path.join(DATA_DIR, "raw_sources", "data", "1WHY_Processed.json"),
+    # 9_02_RunResult_exchange.py → 2.1 的产物（rs_balancing SUCCESS trial）
+    os.path.join(DATA_DIR, "raw_sources", "data", "9RunResult_Processed.json"),
 ]
 
 CACHE_FILE = cfg["paths"]["meta_norm_cache"]
@@ -105,6 +131,7 @@ source_mapping = {
     "hpobench": ("HPOBench", "hpob_"),
     "tabrepo": ("TabRepo", "tabr_"),
     "why": ("WhyBenchmark", "why_"),
+    "9runresult": ("RunResult", "run_"),
 }
 
 N_WORKERS = 96  # 128核机器，充分并行 json.dumps
@@ -226,9 +253,10 @@ def _assemble_batch(records, source_name, id_prefix):
             skip_no_id += 1
             continue
 
-        # config_quality < 0 的记录不进入知识库（劣于默认模型的配置无参考价值）
+        # config_quality <= 0 的记录不进入知识库
+        # （等于或劣于默认基线的配置均无参考价值）
         cq = record.get("config_quality")
-        if cq is None or cq < 0:
+        if cq is None or cq <= 0:
             skip_cq += 1
             continue
 
@@ -259,7 +287,13 @@ def _assemble_batch(records, source_name, id_prefix):
             },
             "Performance_Outcomes": {
                 "Original_Metric": record.get("metric"),
-                "Original_Score": record.get("performance_score"),
+                # performance_score: 2.1 转换后的 [0,1] 越大越好分数
+                "Performance_Score": record.get("performance_score"),
+                # difficulty_score: 默认 XGBoost/RF 基线，[0,1] 越大越难
+                "Difficulty_Score": record.get("difficulty_score"),
+                # 转换前的原始指标值（neg_rmse 为负、r2 可能为负），用于追溯
+                "Original_Score": record.get(
+                    "raw_performance_score", record.get("performance_score")),
                 "Normalized_Score": record.get("NormalizedPerformanceScore"),
                 "Rank_Score": record.get("RankScore"),
                 "Config_Quality": record.get("config_quality"),
@@ -274,7 +308,9 @@ def _assemble_batch(records, source_name, id_prefix):
             "dsn": dataset_name,
             "norm": float(record.get("NormalizedPerformanceScore", 0.0) or 0.0),
             "rank": float(record.get("RankScore", 0.0) or 0.0),
-            "config_quality": float(record.get("config_quality", 0.0) or 0.0),
+            # 2.1 已夹到 [0,1]；这里再夹一次，保证索引里的值域与文档一致
+            "config_quality": max(0.0, min(1.0,
+                                           float(record.get("config_quality", 0.0) or 0.0))),
             "algo": algo_name,
         }
         results.append((record_id, json_str, meta))
@@ -380,9 +416,31 @@ def main():
     log("=== CASH 知识库入库流水线（高速版） ===")
     t_start = time.time()
 
+    # ── 0. 全量重建开关 ──
+    # 本流水线是增量式的：按 record_id 与 DB 中已有记录去重，已存在则跳过。
+    # 若知识库是用旧版难度/质量分数构建的，直接运行会把所有记录都判为
+    # "已存在"并跳过，新分数永远写不进去。--rebuild 会先把旧 DB/索引
+    # 改名备份，再从零构建。
+    rebuild = "--rebuild" in sys.argv[1:]
+
     # ── 1. 打开 SQLite（直接操作 conn/cursor，跳过 KnowledgeBaseStorage） ──
     db_path = os.path.join(PROJECT_ROOT, cfg["paths"]["sqlite_db"])
     os.makedirs(os.path.dirname(db_path), exist_ok=True)
+
+    if rebuild:
+        stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+        if os.path.exists(db_path):
+            backup_db = f"{db_path}.bak-{stamp}"
+            os.rename(db_path, backup_db)
+            for suffix in ("-wal", "-shm"):
+                side = db_path + suffix
+                if os.path.exists(side):
+                    os.rename(side, backup_db + suffix)
+            log(f"[重建] 旧知识库已备份: {backup_db}")
+        if os.path.exists(KB_INDEX_PATH):
+            backup_idx = f"{KB_INDEX_PATH}.bak-{stamp}"
+            os.rename(KB_INDEX_PATH, backup_idx)
+            log(f"[重建] 旧索引已备份: {backup_idx}")
 
     db_exists = os.path.exists(db_path)
     db_size_gb = os.path.getsize(db_path) / (1024 ** 3) if db_exists else 0
@@ -403,6 +461,15 @@ def main():
     # 去重用 Python set（内存 2-3GB，1.5TB RAM 完全 OK），最后一次性建 UNIQUE INDEX
     cursor.execute("CREATE TABLE IF NOT EXISTS kv_store (key TEXT, value TEXT)")
     conn.commit()
+
+    # 增量模式下的显式提示：已存在的 record_id 会被跳过、不会更新。
+    if not rebuild:
+        existing_n = conn.execute("SELECT COUNT(*) FROM kv_store").fetchone()[0]
+        if existing_n > 0:
+            log(f"  ⚠ 检测到已有 {existing_n:,} 条记录：本次为增量入库，"
+                f"已存在的 record_id 将被跳过（旧分数不会被覆盖）。")
+            log(f"    如需用最新难易度/质量分数全量重建，请改用: "
+                f"python {os.path.basename(__file__)} --rebuild")
 
     # ── 验证 PRAGMA 实际值 ──
     actual_journal = conn.execute("PRAGMA journal_mode").fetchone()[0]
@@ -577,7 +644,7 @@ def main():
             log(f"    新增={human_count(file_assembled)}, "
                 f"已存在跳过={human_count(file_skip_existing)}, "
                 f"缺ID={file_skip_no_id}, 缺特征={file_skip_feature}, "
-                f"cq<0过滤={file_skip_cq}")
+                f"cq<=0过滤={file_skip_cq}")
             log(f"    耗时={file_elapsed:.1f}s, "
                 f"写盘={flush_elapsed:.1f}s, "
                 f"速度={human_speed(file_assembled, file_elapsed)}")
@@ -626,7 +693,7 @@ def main():
         log(f"跳过(已存在):    {human_count(total_skip_existing)}")
         log(f"跳过(缺 dataset_id): {human_count(total_skip_no_id)}")
         log(f"跳过(缺元特征):  {human_count(total_skip_feature)}")
-        log(f"跳过(缺cq或cq<0): {human_count(total_skip_cq)}")
+        log(f"跳过(缺cq或cq<=0): {human_count(total_skip_cq)}")
     log(f"数据源文件数:    {len(RAW_JSON_LIST)} 个")
     log(f"总耗时:          {total_elapsed:.1f}s")
     if total_elapsed > 0:

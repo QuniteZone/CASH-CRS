@@ -41,7 +41,7 @@ import os
 import time
 import sys
 import logging
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import numpy as np
 
@@ -87,6 +87,10 @@ SourceRecordDatasetsPathLists_Filtered = [
     os.path.join(_PROJECT_ROOT, "DATA/raw_sources/data/1hpobench_Filtered.json"),
     os.path.join(_PROJECT_ROOT, "DATA/raw_sources/data/1TabRepo_Filtered.json"),
     os.path.join(_PROJECT_ROOT, "DATA/raw_sources/data/1WHY_Filtered.json"),
+    # 9_02_RunResult_exchange.py 产物：rs_balancing 的 SUCCESS trial
+    # 每个数据集只保留一个指标（分类 roc_auc > f1 > accuracy；
+    # 回归 neg_rmse > r2 > neg_mae），与 1*_Filtered.json 同构。
+    os.path.join(_PROJECT_ROOT, "DATA/raw_sources/data/9RunResult_Filtered.json"),
 ]
 
 
@@ -163,14 +167,73 @@ def select_best_metric(metric_records_dict):
 
 
 def _classify_metric(metric_lower):
-    """判断 metric 属于哪一类处理策略。"""
-    if 'r2' in metric_lower:
+    """
+    判断 metric 属于哪一类处理策略。
+
+    注意：分类结果只决定**归一化策略**，不决定极性。
+    指标名 'log'（AutoSklearn）存的是正的 log-loss（越小越好），
+    必须归入 neg_log_loss 走 IQR + min-max；否则会落入 other，
+    极性对齐后 _cs < 0 被整组删除。
+    """
+    _m = str(metric_lower).strip()
+    if 'r2' in _m:
         return 'r2'
-    if 'log_loss' in metric_lower:
+    if 'log_loss' in _m or _m == 'log':
         return 'neg_log_loss'
-    if metric_lower.startswith('neg_') and any(kw in metric_lower for kw in ['rmse', 'mse', 'mae']):
+    if _m.startswith('neg_') and any(kw in _m for kw in ['rmse', 'mse', 'mae']):
         return 'neg_rmse'
     return 'other'
+
+
+# 指标名 → 任务类型（用于 2.0 为每个指标选择正确的评估器）
+# 顺序有意义：先匹配回归关键字，再匹配分类关键字。
+_REGRESSION_METRIC_KEYWORDS = (
+    'r2', 'rmse', 'mse', 'mae', 'medae', 'mape',
+    'max_error', 'explained_variance',
+)
+_CLASSIFICATION_METRIC_KEYWORDS = (
+    'log_loss', 'accuracy', 'f1', 'precision', 'recall',
+    'auc', 'balanced', 'log',
+)
+
+
+def metric_task_type(metric_name, default_task_type=None):
+    """
+    推断某个指标适用的任务类型。
+
+    同一个数据集可能同时带有分类指标和回归指标（如 cpu_act_761 同时有
+    f1_macro / roc_auc / r2）。2.0 必须按**指标**而不是按数据集选择
+    评估器，否则回归指标会被送进分类器（或反之），评估器只能静默回退
+    到默认指标，导致 difficulty_score 与配置记录不同量纲。
+
+    Parameters
+    ----------
+    metric_name : str
+    default_task_type : str | None
+        'other' 类指标无法从名称判断时使用的数据集任务类型。
+
+    Returns
+    -------
+    str | None
+        'classification' / 'regression' / default_task_type
+    """
+    m = str(metric_name).lower().replace('-', '_').strip()
+    if any(k in m for k in _REGRESSION_METRIC_KEYWORDS):
+        return 'regression'
+    if any(k in m for k in _CLASSIFICATION_METRIC_KEYWORDS):
+        return 'classification'
+    return default_task_type
+
+
+def _clamp01(value):
+    """把任意浮点值夹到 [0.0, 1.0]。NaN → 0.0。"""
+    try:
+        v = float(value)
+    except (TypeError, ValueError):
+        return 0.0
+    if not np.isfinite(v):
+        return 0.0
+    return max(0.0, min(1.0, v))
 
 
 def iqr_lower_fence(scores):
@@ -187,13 +250,13 @@ def iqr_lower_fence(scores):
 # ===================================================================
 
 def _normalize_r2(records):
-    """R²: < 0 删除, ≥ 0 保持原值。"""
+    """R²: < 0 删除, ≥ 0 保持原值（并夹到 [0, 1]）。"""
     kept = []
     for rec in records:
         s = rec['_cs']
         if s < 0:
             continue
-        rec['NormalizedPerformanceScore'] = s
+        rec['NormalizedPerformanceScore'] = round(_clamp01(s), 6)
         kept.append(rec)
     return kept
 
@@ -219,7 +282,7 @@ def _normalize_neg_metric(records):
     if diff > 0:
         for rec in kept:
             nps = (rec['_cs'] - min_s) / diff
-            rec['NormalizedPerformanceScore'] = round(nps, 6)
+            rec['NormalizedPerformanceScore'] = round(_clamp01(nps), 6)
     else:
         for rec in kept:
             rec['NormalizedPerformanceScore'] = 0.5
@@ -229,15 +292,18 @@ def _normalize_neg_metric(records):
 
 def _normalize_other(records):
     """
-    其他指标（accuracy、f1、precision 等）:
-      < 0 → 删除; ≥ 0 → 保持原值（不 clamp）
+    其他指标（accuracy、f1、precision、roc_auc 等）:
+      < 0 → 删除; ≥ 0 → 保持原值，并夹到 [0, 1]。
+
+    这些指标天然位于 [0, 1]，clamp 只用于防御脏数据（例如
+    roc_auc 的微小数值误差或异常记录），不改变正常记录。
     """
     kept = []
     for rec in records:
         s = rec['_cs']
         if s < 0:
             continue
-        rec['NormalizedPerformanceScore'] = s
+        rec['NormalizedPerformanceScore'] = round(_clamp01(s), 6)
         kept.append(rec)
     return kept
 
@@ -362,6 +428,7 @@ def build_dataset_metric_from_raw(use_filtered=True):
 
     metric_info 结构（全新）:
       {dataset_id: {
+          'task_type': str | None,   # 源记录自带的权威任务类型
           'metrics': {metric_name: {
               'metric_name': str,
               'metric_type': str,       # r2 / neg_log_loss / neg_rmse / other
@@ -372,13 +439,19 @@ def build_dataset_metric_from_raw(use_filtered=True):
 
     Returns
     -------
-    dict {dataset_id: {metrics: {metric_name: metric_info_dict}}}
+    dict {dataset_id: {task_type: str | None, metrics: {...}}}
     """
     path_list = SourceRecordDatasetsPathLists_Filtered if use_filtered else SourceRecordDatasetsPathLists
     all_groups = defaultdict(lambda: defaultdict(list))
+    task_type_votes = defaultdict(Counter)
 
     for filepath in path_list:
         fname = os.path.basename(filepath)
+        if not os.path.exists(filepath):
+            # 9RunResult_Filtered.json 由 9_02_RunResult_exchange.py 生成；
+            # 尚未生成时跳过，避免整条管线因可选数据源中断。
+            log(f"    [跳过] {fname} 不存在")
+            continue
         log(f"    [读取] {fname} ...")
         with open(filepath, 'r', encoding='utf-8') as f:
             data = json.load(f)
@@ -387,6 +460,9 @@ def build_dataset_metric_from_raw(use_filtered=True):
             metric = rec.get('metric', '')
             if ds_id:
                 all_groups[ds_id][metric].append(rec)
+                tt = rec.get('task_type')
+                if tt in ('classification', 'regression'):
+                    task_type_votes[ds_id][tt] += 1
 
     log(f"    从源 JSON 读取到 {len(all_groups)} 个数据集。")
 
@@ -412,7 +488,11 @@ def build_dataset_metric_from_raw(use_filtered=True):
                 continue
 
         if metrics_dict:
-            cache[ds_id] = {'metrics': metrics_dict}
+            votes = task_type_votes.get(ds_id)
+            cache[ds_id] = {
+                'task_type': votes.most_common(1)[0][0] if votes else None,
+                'metrics': metrics_dict,
+            }
 
     log(f"    完成! 构建 {len(cache)} 个数据集映射" +
         (f"，跳过 {skip_count} 个指标" if skip_count else ""))
@@ -444,16 +524,19 @@ def normalize_difficulty_score(raw_value, metric_info):
     """
     mtype = metric_info["metric_type"]
     lower_better = metric_info["lower_better"]
-    config_raw = metric_info["config_raw_scores"]
+    config_raw = metric_info.get("config_raw_scores") or []
 
     # ---- Step 1: 极性对齐（同 process_metric_group） ----
     cs = -raw_value if lower_better else raw_value
 
     # ---- Step 2: 按 metric 类型归一化 ----
     if mtype == "r2":
-        return max(0.0, cs)
+        return _clamp01(cs)
 
     elif mtype in ("neg_log_loss", "neg_rmse"):
+        if not config_raw:
+            # 没有配置记录参考系时无法做 min-max；返回中性值而不是猜 0/1
+            return 0.5
         config_cs = np.array([-s if lower_better else s for s in config_raw])
         fence = iqr_lower_fence(config_cs)
         valid = config_cs[config_cs >= fence]
@@ -464,9 +547,53 @@ def normalize_difficulty_score(raw_value, metric_info):
         diff = max_s - min_s
         if diff > 0:
             nps = (cs - min_s) / diff
-            return round(nps, 6)
+            return round(_clamp01(nps), 6)
         else:
             return 0.5
 
     else:  # 'other'
-        return round(cs, 6)
+        return round(_clamp01(cs), 6)
+
+
+def to_bounded_score(raw_value, metric_name):
+    """
+    把任意量纲的原始得分转换为 [0, 1] 且**越大越好**的分数。
+
+    用于 KB 中的 performance_score 字段。它与 NormalizedPerformanceScore
+    不同：NPS 是数据集内相对排名（会拉满 0/1），而本函数是绝对分数，
+    只做单调映射，不改变同一数据集内配置之间的相对顺序。
+
+    - neg_rmse / neg_log_loss（极性对齐后 cs ≤ 0）: exp(cs)
+      原始 -RMSE = -0.1 → 0.905；-RMSE = -5 → 0.0067。
+      数值更差时单调趋近 0，天然落在 (0, 1]。
+    - r2 / other: clip(cs, 0, 1)。accuracy、f1、roc_auc 等本就在 [0,1]；
+      R² < 0 视为 0（不比均值模型好）。
+
+    Parameters
+    ----------
+    raw_value : float
+        源记录/评估器输出的原始得分（未归一化）
+    metric_name : str
+        指标名，用于判断极性
+
+    Returns
+    -------
+    float
+        [0, 1] 区间内、越大越好的分数
+    """
+    try:
+        v = float(raw_value)
+    except (TypeError, ValueError):
+        return 0.0
+    if not np.isfinite(v):
+        return 0.0
+
+    lower_better = is_lower_better(metric_name)
+    cs = -v if lower_better else v
+    mtype = _classify_metric(str(metric_name).lower())
+
+    if mtype in ("neg_log_loss", "neg_rmse"):
+        # exp 只接受 ≤0 的值；理论上有噪声时按 0 处理（对应满分 1）
+        return round(float(np.exp(min(cs, 0.0))), 6)
+
+    return round(_clamp01(cs), 6)

@@ -5,6 +5,7 @@ baselines.hpo.test.test_search_space -v``. Uses unittest because the experiment
 Python need not have pytest. Expensive historical configurations are constructed
 and validated, not fitted. Default fits keep their actual iteration budgets.
 """
+import inspect
 import unittest
 import warnings
 
@@ -388,7 +389,12 @@ class SearchSpaceTests(unittest.TestCase):
             with self.subTest(model=model, task=task, params=params):
                 self.assertEqual(_filter_params_for_task(model, params, task), params)
                 estimator = build_model_from_config(model, params, 42, task_type=task)
+                accepted = inspect.signature(type(estimator).__init__).parameters
                 for key, value in params.items():
+                    if key not in accepted:
+                        # sklearn >= 1.6 removed AdaBoostClassifier.algorithm;
+                        # the compatibility value is validated, then dropped.
+                        continue
                     self.assertEqual(estimator.get_params(deep=False)[key], value)
                 self.validate(model, estimator)
 

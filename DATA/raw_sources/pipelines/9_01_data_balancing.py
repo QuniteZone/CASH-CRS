@@ -130,11 +130,28 @@ jungle_chess_2pcs_endgame_panther_lion_40997     18     982
 
 ## 1. 导入必要的库
 import glob
+import multiprocessing as mp
 import os
 import re
 import sys
-import traceback
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures.process import BrokenProcessPool
 from pathlib import Path
+
+# ── 多进程稳定性：每个 worker 只跑单线程 BLAS/OpenMP，避免「N 进程 × M 线程」
+#    的过度订阅（oversubscription）引发线程创建失败或性能骤降。
+#    ⚠ 下面这层 os.environ 只是兜底、并不充分：LD_PRELOAD 的 libgomp 在进程启动
+#    那一刻就按 CPU 数（本机 128）固定了线程池，此处的赋值对它太晚、不生效。
+#    **必须在 shell 里 export** 这些变量（见文件末尾「运行方式」），
+#    否则单个 worker 仍会开 ~128 线程，24 进程线程爆炸、反向拖慢。
+for _var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
+             "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
+    os.environ.setdefault(_var, "1")
+
+# ── CUDA：本流水线为纯 CPU。⚠ 不要设 CUDA_VISIBLE_DEVICES=""——xgboost 3.2.0 是
+#    CUDA 构建版，隐藏设备后其 fit() 会直接报 cudaErrorNoDevice（device='cpu' /
+#    tree_method='hist' 均无法阻止），导致所有 xgboost trial CRASHED；保持可见即可。
+# os.environ["CUDA_VISIBLE_DEVICES"] = ""
 
 import pandas as pd
 import numpy as np
@@ -160,6 +177,34 @@ METRIC_BY_TASK = {'classification': 'accuracy', 'regression': 'mse'}
 # 预算超采系数：实际尝试次数 = 缺额 × BUDGET_FACTOR。
 # 崩溃/失败 trial 会损耗成功记录，超采以尽量补满目标记录数。
 BUDGET_FACTOR = 1.2
+
+
+def _resolve_workers() -> int:
+    """并发进程数：min(物理核数, cgroup CPU 配额) 的一半。
+
+    ``os.cpu_count()`` 在本机为 128，但进程运行于 cgroup 内、实际 CPU 配额仅
+    48 核；若按 128 推算并发（64 进程）会严重超订、引发线程争用。故读 cgroup
+    v2 配额取较小者（本机 48 // 2 = 24）。可用环境变量 RS_WORKERS 覆盖。
+    """
+    override = int(os.environ.get('RS_WORKERS') or 0)
+    if override > 0:
+        return override
+    quota = os.cpu_count() or 4
+    try:
+        with open('/sys/fs/cgroup/cpu.max', encoding='utf-8') as handle:
+            raw_quota, raw_period = handle.read().split()
+        if raw_quota != 'max':                       # "max" 表示未设配额
+            quota = min(quota, max(1, int(raw_quota) // int(raw_period)))
+    except (OSError, ValueError):
+        pass                                         # 无 cgroup v2 时退回 cpu_count
+    return max(1, quota // 2)
+
+
+# 并发进程数：默认 = min(物理核数, cgroup 配额) // 2（本机 48 // 2 = 24）。
+# 数据集普遍偏大或网络盘 I/O 吃紧时可用 RS_WORKERS 再调小。
+WORKERS = _resolve_workers()
+# 进程池因 worker 崩溃（如底层库段错误）整体中断后的最大重启次数。
+MAX_POOL_RESTARTS = 5
 
 
 def load_statistics(path=data_path, target_records=TARGET_RECORDS):
@@ -242,6 +287,55 @@ def _already_completed(dataset, output_dir=OUTPUT_DIR):
     return any(p.stat().st_size > 0 for p in Path(output_dir).glob(pattern))
 
 
+def _run_dataset_task(job):
+    """进程池工作单元：完成单个数据集的随机搜索补全。
+
+    参数
+    ----------
+    job : tuple
+        (dataset, task_type, deficit) —— 数据集名、任务类型、待补全记录数。
+
+    返回
+    -------
+    tuple
+        (dataset, status, message)，status ∈ {'done', 'failed'}。
+        所有异常在此就地捕获并打包返回，绝不向进程池抛出，
+        以保证单个数据集失败不会波及同一批次的其他任务。
+    """
+    dataset, task_type, deficit = job
+    try:
+        original_dataset_path = (
+            data_path.parent.parent / 'SourceDatasets' / f'{dataset}.csv'
+        )
+        if not original_dataset_path.exists():
+            raise FileNotFoundError(f'原数据集文件不存在：{original_dataset_path}')
+        if task_type not in METRIC_BY_TASK:
+            raise ValueError(f'数据集 {dataset} 缺少有效任务类型:{task_type!r}')
+
+        # 超采预算：实际尝试次数 = 缺额 × BUDGET_FACTOR
+        budget = int(np.ceil(int(deficit) * BUDGET_FACTOR))
+
+        # csv_path, target_col, drop_cols, metric, task_type
+        # 目标列 target_col 传入 rs 为 None，默认直接取最后一列
+        cfg = ExperimentConfig(
+            dataset=dataset,
+            fold_index=0,
+            max_iterations=budget,   # 尝试预算（非保证成功/入库的记录数）
+            task_type=task_type,
+            metric=METRIC_BY_TASK[task_type],
+            random_state=42,
+            hpo_method='RS',
+            csv_path=str(original_dataset_path),
+            csv_target_col=None,
+            csv_drop_cols=None,
+            config_file_name=f'rs_{dataset}',
+        )
+        out_path = run_experiment(cfg, output_dir=str(OUTPUT_DIR))
+        return dataset, 'done', str(out_path)
+    except Exception as exc:
+        return dataset, 'failed', f'{type(exc).__name__}: {exc}'
+
+
 def main():
     # 2. 读取统计文件，汇报待补全的数据集及缺额。
     stats = load_statistics()
@@ -267,58 +361,63 @@ def main():
     ## 从缓存数据中获取到各个数据集的任务类型，存储为字典形式，字段内容为classification或regression
     task_types_dicts = load_dataset_task_types()
 
-    # 3. 随机搜索补全：逐数据集运行，单数据集失败不中断，已完成的跳过（断点续跑）。
-    completed, skipped, failed = [], [], []
-    for index, (dataset, deficit) in enumerate(zip(targets['Dataset'], targets['Deficit'])):
-        #index、dataset、deficit 待补全数据集索引、数据集名称、待补全记录数
-        print(index, dataset, deficit)
-
-        # 断点续跑：输出目录已有该数据集结果则跳过
+    # 3. 组装任务 + 断点续跑过滤（父进程完成，已在输出目录有结果的直接跳过）。
+    #    任务单元 = 一个数据集，彼此独立、各自写文件，无共享写冲突。
+    skipped = []
+    jobs = []
+    for dataset, deficit in zip(targets['Dataset'], targets['Deficit']):
         if _already_completed(dataset):
-            print('  -> 已存在结果，跳过（断点续跑）')
             skipped.append(dataset)
             continue
+        jobs.append((dataset, task_types_dicts.get(dataset, ''), int(deficit)))
 
+    workers = min(WORKERS, max(1, len(jobs)))
+    print(f'待补全数据集 {len(jobs)} 个 | 已跳过 {len(skipped)} 个 | 并发进程数 {workers}')
+    if not jobs:
+        print('\n补全结束：无待处理数据集。')
+        return
+
+    # 4. 多进程并行：按数据集分发，imap 式流式收结果；单数据集失败隔离。
+    #    worker 若被底层库段错误杀死，进程池会 BrokenProcessPool 中断，
+    #    此时把「尚未出结果」的任务重新排队、重启进程池续跑。
+    completed, failed = [], []
+    pending = jobs
+    attempt = 0
+    while pending and attempt < MAX_POOL_RESTARTS:
+        attempt += 1
         try:
-            #根据dataset拼接好原数据集路径
-            original_dataset_path = (
-                data_path.parent.parent / 'SourceDatasets' / f'{dataset}.csv'
-            )
-            #确保每个数据集都有对应的原数据集文件
-            if not original_dataset_path.exists():
-                raise FileNotFoundError(f'原数据集文件不存在：{original_dataset_path}')
-            task_type = task_types_dicts.get(dataset, '')
-            if task_type not in METRIC_BY_TASK:
-                raise ValueError(f'数据集 {dataset} 缺少有效任务类型:{task_type!r}')
+            ctx = mp.get_context('fork')
+            with ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as pool:
+                fut2job = {pool.submit(_run_dataset_task, job): job for job in pending}
+                for fut in as_completed(fut2job):
+                    dataset = fut2job[fut][0]
+                    try:
+                        _ds, status, message = fut.result()
+                    except BrokenProcessPool:
+                        raise  # 交给外层统一重排未完成任务
+                    except Exception as exc:
+                        failed.append((dataset, f'{type(exc).__name__}: {exc}'))
+                        print(f'  [FAIL] {dataset} | {type(exc).__name__}: {exc}')
+                        continue
+                    if status == 'done':
+                        completed.append(dataset)
+                        print(f'  [OK]   {dataset} -> {message}')
+                    else:
+                        failed.append((dataset, message))
+                        print(f'  [FAIL] {dataset} | {message}')
+            pending = []  # 正常跑完，无剩余
+        except BrokenProcessPool as exc:
+            done = set(completed) | {name for name, _ in failed}
+            pending = [job for job in pending if job[0] not in done]
+            print(f'  !! 进程池中断（第 {attempt}/{MAX_POOL_RESTARTS} 次）: {exc}')
+            print(f'     剩余 {len(pending)} 个任务，重启进程池续跑...')
+            continue
 
-            # 超采预算：实际尝试次数 = 缺额 × BUDGET_FACTOR
-            budget = int(np.ceil(int(deficit) * BUDGET_FACTOR))
-
-            # csv_path, target_col, drop_cols, metric, task_type
-            # 目标列 target_col 传入 rs 为 None，默认直接取最后一列
-            cfg = ExperimentConfig(
-                dataset=dataset,
-                fold_index=0,
-                max_iterations=budget,   # 尝试预算（非保证成功/入库的记录数）
-                task_type=task_type,
-                metric=METRIC_BY_TASK[task_type],
-                random_state=42,
-                hpo_method='RS',
-                csv_path=str(original_dataset_path),
-                csv_target_col=None,
-                csv_drop_cols=None,
-                config_file_name=f'rs_{dataset}',
-            )
-            out_path = run_experiment(cfg, output_dir=str(OUTPUT_DIR))
-            print(f'  -> 验证历史:{out_path}')
-            completed.append(dataset)
-        except Exception as exc:
-            # 单数据集异常不中断整个补全流程
-            failed.append((dataset, f'{type(exc).__name__}: {exc}'))
-            print(f'  -> 失败：{dataset} | {type(exc).__name__}: {exc}')
-            traceback.print_exc()
-
-    # 4. 汇总
+    # 5. 汇总
+    if pending:
+        for job in pending:
+            failed.append((job[0], '进程池多次中断，未能完成'))
+        print(f'  !! {len(pending)} 个任务因进程池反复中断被跳过')
     print(f'\n补全结束：新完成 {len(completed)} 个，跳过 {len(skipped)} 个，失败 {len(failed)} 个')
     if failed:
         print('失败列表（可重跑本脚本自动续跑）：')
@@ -339,22 +438,37 @@ if __name__ == '__main__':
 # 说明：本脚本依赖 Baselines 的评估/随机搜索流程，需使用 CASH31006_3 环境，
 #       并用 PYTHONNOUSERSITE=1 禁用 user site-packages（避免 ~/.local 下
 #       损坏的 scipy 干扰导入）。
+#       流水线为纯 CPU（sklearn/configspace）。
+#       ⚠ 单线程化必须写在 shell 里（见下）：LD_PRELOAD 的 libgomp 在进程启动
+#         瞬间就按 CPU 数（本机 128）固定线程池，脚本内 os.environ 设置太晚、
+#         不生效。若只在脚本内设置，单个 worker 会开 ~128 线程、24 进程线程爆炸，
+#         实测 loadavg≈630、比单进程还慢。
+#       并行单元 = 数据集，默认并发 = min(物理核数, cgroup 配额 48) // 2 = 24，
+#       可用 RS_WORKERS 覆盖（线程钉为 1 后可提到 ~40 以吃满 48 核）。
 
-# --- 完整运行（97 个待补全数据集，串行；已完成的自动跳过）---
+# --- 完整运行（多进程并行，已完成的自动跳过）---
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
+LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libgomp.so.1 \
 PYTHONNOUSERSITE=1 /home/qinguozhong/acmis_qgz/python_env/CASH31006_3/bin/python 9_01_data_balancing.py
 
-# --- 运行（显式指定 libgomp，避免 xgboost/lightgbm 的 OpenMP 报错）---
-LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libgomp.so.1 \
+# --- 自定义并发数（默认 24；线程钉 1 后可用 ~40；网络盘 I/O 吃紧时调小）---
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
+RS_WORKERS=16 LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libgomp.so.1 \
 PYTHONNOUSERSITE=1 /home/qinguozhong/acmis_qgz/python_env/CASH31006_3/bin/python 9_01_data_balancing.py
 
 # --- 后台运行 + 日志 --- ###############################################
-LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libgomp.so.1 \
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
+RS_WORKERS=24 LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libgomp.so.1 \
 PYTHONNOUSERSITE=1 nohup /home/qinguozhong/acmis_qgz/python_env/CASH31006_3/bin/python 9_01_data_balancing.py > 9_01_data_balancing.log 2>&1 &
 
 # --- 查看进度（尾部跟随）---
 tail -f 9_01_data_balancing.log
 
 # --- 查询进程 + 杀死（pkill -f 按完整命令行匹配）---
+# 注意：多进程下会有 1 个主进程 + N 个 worker，pkill -f 会一并清理。
 ps aux | grep 9_01_data_balancing.py | grep -v grep
 pkill -f 9_01_data_balancing.py
 
@@ -362,8 +476,135 @@ pkill -f 9_01_data_balancing.py
 - 输出目录：DATA/Storage/rs_balancing/20261010/
   每个数据集产出 rs_{dataset}_{hash}_{ts}.csv.gz（验证历史，逐条配置），
   以及同名 .final.csv.gz（最优配置的测试集复核，仅 1 行）。
+- 多进程：以「数据集」为并行单元分发，各数据集独立写文件、无共享写冲突；
+  结果按完成顺序流式打印 [OK]/[FAIL]。fork 启动，子进程复用父进程已导入的
+  重库（COW），启动开销低。
+- 单线程化（关键）：必须在 shell 里 export OMP/OPENBLAS/MKL/NUMEXPR/VECLIB 线程数=1，
+  且要早于 python 启动。切勿只在脚本内用 os.environ 设置：LD_PRELOAD 的 libgomp
+  在进程启动瞬间已按 CPU 数（128）固定线程池，之后再改环境变量对它无效，会引发
+  「N 进程 × 128 线程」爆炸（实测 loadavg≈630，反向拖慢）。
+- CUDA：本流水线为纯 CPU。⚠ 不要用 CUDA_VISIBLE_DEVICES="" 强制隐藏设备——xgboost
+  3.2.0 是 CUDA 构建版，隐藏后 fit() 会直接报 "cudaErrorNoDevice"（device='cpu' /
+  tree_method='hist' 都无法阻止），导致所有 xgboost trial CRASHED；保持 CUDA 可见即可。
 - 断点续跑：输出目录已有该数据集结果则自动跳过；直接重跑本脚本即可续补。
 - 超采：max_iterations = 缺额 × BUDGET_FACTOR(1.2)，抵消崩溃 trial 的损耗。
 - 容错：单数据集失败只记录并继续，结束时打印失败清单（可重跑续补）。
-- 注意：当前为单进程串行，97 个数据集耗时较长，建议后台运行。
+  若某 worker 被底层库（如 OpenMP）段错误杀死，进程池会整体中断，
+  脚本自动把「尚未出结果」的任务重新排队并重启进程池（最多 MAX_POOL_RESTARTS 次）。
+- 注意：数据集总量较大，建议后台 nohup 运行；完成后 tail 日志确认无 [FAIL]。
+"""
+
+
+"""
+最终结果，就是还剩余10个数据集未完成，该数据量十分少，而运行时间太久，决定将该部分数据删除，不用做构建知识库。
+
+
+下面10个数据集是未完成，准备删除的
+数据集	原有	缺额	目录中新增	当前合计	是否 ≥1000
+CIFAR_10_40927	2	998	0	2	否
+Devnagari-Script_40923	18	982	0	18	否
+GTSRB-HOG01_41986	19	981	0	19	否
+GTSRB-HOG02_41988	20	980	0	20	否
+GTSRB-HOG03_41989	8	992	0	8	否
+KDD98_42343	18	982	0	18	否
+Kuzushiji-49_41991	11	989	0	11	否
+particulate-matter-ukair-2017_42207	59	941	0	59	否
+pokerhand_155	5	995	0	5	否
+porto-seguro_42206	24	976	0	24	否
+合计	184	9,816	0	184	—
+
+
+
+
+
+下面87个数据集是已经完成的
+数据集	原有	新增成功	唯一配置	失败trial	合计	余量	最终状态
+madeline_41144	959	50	50	0	1009	+9	SUCCESS
+fri_c4_500_100_742	917	100	100	0	1017	+17	SUCCESS
+superconduct_43174	878	147	141	0	1025	+25	SUCCESS
+fri_c3_500_50_937	872	154	154	0	1026	+26	SUCCESS
+MIP-2016-regression_43071	869	158	152	0	1027	+27	SUCCESS
+fri_c2_500_50_920	866	161	161	0	1027	+27	SUCCESS
+car_991	832	202	202	0	1034	+34	SUCCESS
+autoUniv-au1-1000_1547	828	207	207	0	1035	+35	SUCCESS
+house_prices_nominal_42563	824	212	204	0	1036	+36	SUCCESS
+us_crime_42730	824	212	204	0	1036	+36	SUCCESS
+black_friday_41540	818	219	211	0	1037	+37	SUCCESS
+pollen_871	767	280	279	0	1047	+47	SUCCESS
+colleges_42727	751	299	289	0	1050	+50	SUCCESS
+SPECTF_337	725	330	328	0	1055	+55	SUCCESS
+autos_9	128	935	920	112	1063	+63	SUCCESS
+sulfur_23515	675	390	374	0	1065	+65	SUCCESS
+pm10_750	631	443	439	0	1074	+74	SUCCESS
+california_44090	623	453	449	0	1076	+76	SUCCESS
+parity5_plus_5_40706	623	453	449	0	1076	+76	SUCCESS
+tecator_505	538	555	530	0	1093	+93	SUCCESS
+SAT11-HAND-runtime-regression_41980	515	582	553	0	1097	+97	SUCCESS
+cars1_40700	372	754	745	0	1126	+126	SUCCESS
+heloc_45023	315	822	813	0	1137	+137	SUCCESS
+Santander_transaction_value_42572	233	921	866	0	1154	+154	SUCCESS
+calendarDOW_40663	106	1073	1057	0	1179	+179	SUCCESS
+one-hundred-plants-margin_1491	29	1153	1135	13	1182	+182	SUCCESS
+heart-h_51	79	1106	1090	0	1185	+185	SUCCESS
+amazon-commerce-reviews_1457	30	1161	1143	3	1191	+191	SUCCESS
+UMIST_Faces_Cropped_41084	28	1164	1146	3	1192	+192	SUCCESS
+dilbert_41163	40	1152	1134	0	1192	+192	SUCCESS
+micro-mass_1515	28	1164	1146	3	1192	+192	SUCCESS
+tamilnadu-electricity_40985	43	1149	1131	0	1192	+192	SUCCESS
+isolet_300	35	1158	1140	0	1193	+193	SUCCESS
+eye_movements_1044	34	1160	1142	0	1194	+194	SUCCESS
+appendicitis_1456	29	1166	1148	0	1195	+195	SUCCESS
+cardiotocography_1466	21	1175	1157	0	1196	+196	SUCCESS
+rl_41160	13	1183	1165	2	1196	+196	SUCCESS
+LED-display-domain-7digit_40496	15	1182	1164	0	1197	+197	SUCCESS
+arsenic-female-lung_950	16	1181	1163	0	1197	+197	SUCCESS
+eating_1233	19	1178	1160	0	1197	+197	SUCCESS
+har_1478	18	1179	1161	0	1197	+197	SUCCESS
+jungle_chess_2pcs_endgame_panther_lion_40997	18	1179	1161	0	1197	+197	SUCCESS
+quake_772	18	1179	1161	0	1197	+197	SUCCESS
+Kuzushiji-MNIST_41982	11	1187	1169	0	1198	+198	SUCCESS
+arsenic-male-lung_951	12	1186	1168	0	1198	+198	SUCCESS
+banknote-authentication_1462	11	1187	1169	0	1198	+198	SUCCESS
+baseball_185	11	1187	1169	0	1198	+198	SUCCESS
+cjs_23380	13	1185	1167	0	1198	+198	SUCCESS
+colleges_aaup_897	11	1187	1169	0	1198	+198	SUCCESS
+ldpa_1483	11	1187	1169	0	1198	+198	SUCCESS
+mnist_784_554	13	1185	1167	0	1198	+198	SUCCESS
+skin-segmentation_1502	10	1188	1170	0	1198	+198	SUCCESS
+volcanoes-a3_1529	14	1184	1166	0	1198	+198	SUCCESS
+volcanoes-a4_1530	10	1188	1170	0	1198	+198	SUCCESS
+volcanoes-d1_1538	14	1184	1166	0	1198	+198	SUCCESS
+volcanoes-d4_1541	12	1186	1168	0	1198	+198	SUCCESS
+GTSRB-HueHist_41990	8	1191	1173	0	1199	+199	SUCCESS
+JapaneseVowels_375	6	1193	1175	0	1199	+199	SUCCESS
+artificial-characters_1459	5	1194	1176	0	1199	+199	SUCCESS
+autoUniv-au6-750_1549	7	1192	1174	0	1199	+199	SUCCESS
+autoUniv-au7-700_1553	6	1193	1175	0	1199	+199	SUCCESS
+microaggregation2_41671	7	1192	1174	0	1199	+199	SUCCESS
+mushroom_24	7	1192	1174	0	1199	+199	SUCCESS
+mv_881	7	1192	1174	0	1199	+199	SUCCESS
+semeion_1501	5	1194	1176	0	1199	+199	SUCCESS
+space_ga_737	5	1194	1176	0	1199	+199	SUCCESS
+volcanoes-b6_1536	5	1194	1176	0	1199	+199	SUCCESS
+volcanoes-e1_1542	6	1193	1175	0	1199	+199	SUCCESS
+walking-activity_1509	6	1193	1175	0	1199	+199	SUCCESS
+GesturePhaseSegmentationProcessed_4538	4	1196	1178	0	1200	+200	SUCCESS
+Traffic_violations_42345	3	1197	1179	0	1200	+200	SUCCESS
+USPS_41082	4	1196	1178	0	1200	+200	SUCCESS
+analcatdata_creditscore_461	4	1196	1178	0	1200	+200	SUCCESS
+eucalyptus_188	4	1196	1178	0	1200	+200	SUCCESS
+hypothyroid_57	2	1198	1180	0	1200	+200	SUCCESS
+kr-vs-k_1481	4	1196	1178	0	1200	+200	SUCCESS
+kropt_184	3	1197	1179	0	1200	+200	SUCCESS
+led7_40678	4	1196	1178	0	1200	+200	SUCCESS
+oil_spill_311	3	1197	1179	0	1200	+200	SUCCESS
+spoken-arabic-digit_1503	2	1198	1180	0	1200	+200	SUCCESS
+stock_841	1	1199	1181	0	1200	+200	SUCCESS
+strikes_770	1	1199	1181	0	1200	+200	SUCCESS
+synthetic_control_377	3	1197	1179	0	1200	+200	SUCCESS
+volcanoes-a2_1528	2	1198	1180	0	1200	+200	SUCCESS
+volcanoes-b2_1532	1	1199	1181	0	1200	+200	SUCCESS
+volcanoes-b5_1535	1	1199	1181	0	1200	+200	SUCCESS
+wall-robot-navigation_1497	1	1199	1181	0	1200	+200	SUCCESS
+
 """

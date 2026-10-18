@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import dataclasses
+import inspect
 from typing import Any, Dict, Optional, Type
 
 import numpy as np
@@ -450,6 +451,40 @@ def _suppress_model_verbosity(choice: str, params: Dict[str, Any]) -> None:
         params['verbose'] = 0
 
 
+# GBDT 库各自的线程参数名（各库不同）：XGBoost / LightGBM / CatBoost 的线程数
+# 默认都取「全部 CPU 核」，且运行时自行设定，会绕过 OMP_NUM_THREADS 等环境变量。
+# 多进程并行补库时若不钉住，单个 worker 会开 ~N 核线程，造成「N 进程 × N 核」
+# 严重超订（实测 24 worker × ~95 线程 ≈ 2300 线程挤 48 核，loadavg 冲到 170+）。
+# 映射值按「规范参数名在前、别名在后」排列；任一同义参数已被显式设置时即尊重调用方。
+_SINGLE_THREAD_PARAMS: Dict[str, tuple] = {
+    "xgboost": ("n_jobs", "nthread"),
+    "lightgbm": ("num_threads", "n_jobs"),
+    "catboost": ("thread_count",),
+}
+# 钉死的线程数（默认 1 最稳；若改小并发数、想让单模型更快可调大）。
+_SINGLE_THREAD_COUNT = 1
+
+
+def _pin_single_thread(choice: str, params: Dict[str, Any]) -> None:
+    """把 GBDT 库的线程数钉死（默认 1），避免多进程下的线程超订。
+
+    仅作用于 XGBoost / LightGBM / CatBoost —— 这三个库的线程数默认取「全部
+    CPU 核」且自行设置，不受 ``OMP_NUM_THREADS`` 等环境变量约束。sklearn 自带
+    模型（如 RandomForest）的 ``n_jobs`` 默认即为 1，不在处理范围内。
+
+    若调用方（搜索空间 / 上游）已显式给出该库的任一别名参数，则原样保留、不覆盖；
+    否则写入规范参数名 = ``_SINGLE_THREAD_COUNT``。
+    """
+    aliases = _SINGLE_THREAD_PARAMS.get(choice)
+    if not aliases:
+        return
+    if any(alias in params for alias in aliases):
+        return
+    params[aliases[0]] = _SINGLE_THREAD_COUNT
+    log.debug("%s: thread count pinned to %d via %r",
+              choice, _SINGLE_THREAD_COUNT, aliases[0])
+
+
 def build_model_from_config(choice: str, params: Dict[str, Any],
                             seed: int,
                             task_type: str = "classification",
@@ -497,8 +532,18 @@ def build_model_from_config(choice: str, params: Dict[str, Any],
             params["estimator"] = dt_cls(
                 max_depth=max_depth, random_state=dt_seed,
             )
+        # sklearn >= 1.6 移除了构造参数 ``algorithm``（SAMME 成为唯一算法）。
+        # 搜索空间仍保留该维度以兼容历史配置，这里按实际签名丢弃。
+        if ("algorithm" in params
+                and "algorithm" not in inspect.signature(cls.__init__).parameters):
+            params.pop("algorithm")
 
     # ── Suppress third-party model training noise ──
     _suppress_model_verbosity(choice, params)
+
+    # ── 钉死 GBDT 线程数，避免多进程并行时线程超订 ──
+    #    必须在 _filter_params_for_task 之后执行（此处已是最后一步），
+    #    否则新增参数可能被过滤掉。
+    _pin_single_thread(choice, params)
 
     return cls(**params)

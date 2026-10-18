@@ -59,16 +59,12 @@ datasets:
   difficulty_evaluation:
     enabled: true
     EVmodel_config:
-      n_repeats: 3 #每个模型评估三次，取平均值
-      n_jobs: 2
-      seeds: [42, 7, 15]
+      # 评估协议与 Baselines 完全一致（见 baselines/evaluation/runner.py）：
+      # dev 80% / test 20%，单 seed（与 9_01_data_balancing.py 的
+      # random_state=42 统一）。不做降采样、列数上限、PCA 或标准化。
+      seed: 42
       test_size: 0.2
-      timeout_minutes: 20 
-      parallel_workers: 64
-      device: "cpu"
-      max_rows: 10000
-      max_cols: 300
-      random_samples: 3
+      parallel_workers: 32
       XGBoost:
         n_estimators: 100
         max_depth: 6
@@ -170,7 +166,10 @@ baseline:
       random_state: 42
   random_samples: 3
 
-# ── 模型评估配置 ──
+# ── 模型评估配置（⚠️ 已废弃）──
+# 仅被 Utils/algorithm_evaluator.py（旧评估器）读取。
+# 正式难度评估请使用 datasets.difficulty_evaluation.EVmodel_config；
+# 2.0 已改为直接复用 Baselines 框架，不再读取本节。
 evaluation:
   n_repeats: 3
   n_jobs: 2

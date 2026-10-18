@@ -94,7 +94,18 @@ DATASETS_DIR = cfg["datasets"]["source_dir"]
 # 所有输出数据（缓存 + 日志）统一存放到 DATA/raw_sources/data/
 OUTPUT_DIR = os.path.join(PROJECT_ROOT, "DATA", "raw_sources", "data")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
-CACHE_FILE = os.path.join(OUTPUT_DIR, f"Meta_Features_Cache_{current_time_str}.json")
+
+# 缓存必须写到 Config 中 meta_cache 指定的固定路径：
+#   1. 2.6.FeatureJsonNormalize.py 只读 cfg["paths"]["meta_cache"]；
+#   2. 带时间戳的文件名会让 load_cache() 永远读不到上次的缓存，
+#      "断点续传"实际失效（每次都是全量重算）。
+CACHE_FILE = cfg["paths"]["meta_cache"]
+
+# 记录每个数据集实际使用的 task_type（分类=1 / 回归=0）。
+# 旧缓存没有这个信息，无法判断其元特征是否用错了任务类型，
+# 因此首次升级后会重算全部数据集；之后可正常续传。
+TASK_TYPE_CACHE_FILE = CACHE_FILE.replace(".json", "_TaskTypes.json")
+
 LOG_FILE  = os.path.join(OUTPUT_DIR, f"Extract_FE_{current_time_str}.log")
 
 # --------------------------------------------------------------------------------
@@ -164,6 +175,107 @@ def save_cache(cache):
         os.replace(temp_file, CACHE_FILE)
     except Exception as e:
         logger.error(f"保存缓存文件失败: {e}")
+
+
+def load_task_type_cache():
+    """读取上次每个数据集实际使用的 task_type（用于续传校验）。"""
+    if os.path.exists(TASK_TYPE_CACHE_FILE):
+        try:
+            with open(TASK_TYPE_CACHE_FILE, 'r', encoding='utf-8') as f:
+                return json.load(f)
+        except Exception as e:
+            logger.error(f"读取 task_type 缓存失败: {e}")
+    return {}
+
+
+def save_task_type_cache(task_map_used):
+    """原子写入 task_type 缓存。"""
+    tmp = TASK_TYPE_CACHE_FILE + ".tmp"
+    try:
+        with open(tmp, 'w', encoding='utf-8') as f:
+            json.dump(task_map_used, f, indent=2, ensure_ascii=False)
+        os.replace(tmp, TASK_TYPE_CACHE_FILE)
+    except Exception as e:
+        logger.error(f"保存 task_type 缓存失败: {e}")
+
+
+def _build_authoritative_task_map():
+    """
+    从过滤后源 JSON 的 task_type 字段构建 dataset → 0/1 映射。
+
+    旧逻辑用 `len(np.unique(y)) < 20` 推断任务类型，会把 GTSRB(43 类)、
+    Kuzushiji-49、letter、KDDCup99 等 23 个分类数据集误判为回归；
+    元特征提取器随后用回归分支计算 landmarking / 信息论 / 复杂度特征，
+    这些特征与真实任务类型不符，且会进入知识库的 Dataset_Meta_Info。
+
+    源记录的 task_type 由 1.2.CheckDatasetTaskType 统一校验，是权威值。
+    使用 ijson 流式读取，避免把 2.2GB 的 PMLB 全部载入内存。
+    """
+    from collections import Counter
+
+    try:
+        from _pipeline_common import SourceRecordDatasetsPathLists_Filtered
+    except ImportError:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from _pipeline_common import SourceRecordDatasetsPathLists_Filtered
+
+    votes = {}
+    for path in SourceRecordDatasetsPathLists_Filtered:
+        if not os.path.exists(path):
+            logger.warning(f"任务类型映射: 跳过不存在的文件 {path}")
+            continue
+        logger.info(f"任务类型映射: 读取 {os.path.basename(path)} ...")
+        try:
+            import ijson
+            with open(path, 'rb') as f:
+                for rec in ijson.items(f, 'item'):
+                    ds = rec.get('dataset_id')
+                    tt = rec.get('task_type')
+                    if ds and tt in ('classification', 'regression'):
+                        votes.setdefault(ds, Counter())[tt] += 1
+        except ImportError:
+            with open(path, 'r', encoding='utf-8') as f:
+                for rec in json.load(f):
+                    ds = rec.get('dataset_id')
+                    tt = rec.get('task_type')
+                    if ds and tt in ('classification', 'regression'):
+                        votes.setdefault(ds, Counter())[tt] += 1
+
+    task_map = {
+        ds: (1 if counter.most_common(1)[0][0] == 'classification' else 0)
+        for ds, counter in votes.items()
+    }
+    logger.info(f"任务类型映射: 覆盖 {len(task_map)} 个数据集")
+    return task_map
+
+
+_AUTH_TASK_MAP = None
+
+
+def _get_task_type_map():
+    """惰性构建并缓存权威 task_type 映射（父进程使用）。"""
+    global _AUTH_TASK_MAP
+    if _AUTH_TASK_MAP is None:
+        _AUTH_TASK_MAP = _build_authoritative_task_map()
+    return _AUTH_TASK_MAP
+
+
+def _resolve_task_type(dataset_name, y, task_map=None):
+    """
+    返回 1（分类）/ 0（回归）。
+
+    优先使用源记录的权威 task_type；只有该数据集完全没有源记录时，
+    才退回基数启发式（并在日志中明确标注）。
+    """
+    if task_map:
+        tt = task_map.get(dataset_name)
+        if tt in (0, 1):
+            return tt
+    unique_y = len(np.unique(y))
+    inferred = 1 if unique_y < 20 else 0
+    logger.warning(f"{dataset_name}: 无权威 task_type，按基数推断为 "
+                   f"{'分类' if inferred else '回归'} (unique_y={unique_y})")
+    return inferred
 
 # --------------------------------------------------------------------------------
 # 4. 数据预处理模块 (从 3.Build_CASH_KB.py 迁移)
@@ -239,9 +351,9 @@ def test_single_dataset(dataset_name):
         logger.info("正在清洗数据...")
         X, y = clean_dataset(csv_path)
 
-        unique_y = len(np.unique(y))
-        task_type = 1 if unique_y < 20 else 0
-        logger.info(f"推断任务类型: {'分类 (Classification)' if task_type == 1 else '回归 (Regression)'}")
+        ds_name = os.path.splitext(os.path.basename(csv_path))[0]
+        task_type = _resolve_task_type(ds_name, y, _get_task_type_map())
+        logger.info(f"任务类型: {'分类 (Classification)' if task_type == 1 else '回归 (Regression)'}")
 
         # 提取特征
         payload, features_vec = extractor.run(X, y, task_type=task_type)
@@ -269,11 +381,14 @@ def test_single_dataset(dataset_name):
 # --------------------------------------------------------------------------------
 # 6. 并行处理模块 (子进程批量提取)
 # --------------------------------------------------------------------------------
-def _process_batch(batch_files):
+def _process_batch(batch_files, task_map=None):
     """
     子进程 worker：处理一批数据集，返回 {dataset_name → features_dict}。
     每个 worker 独立创建 MetaFeatureExtractor，避免 TF 跨进程冲突。
     clean_dataset 等函数通过 fork 继承，可直接调用。
+
+    task_map: {dataset_name: 1(分类)/0(回归)}，来自源记录的权威 task_type。
+    显式作为参数传入，而不是依赖 fork 继承的全局变量。
     """
     import warnings
     warnings.filterwarnings("ignore")
@@ -296,12 +411,13 @@ def _process_batch(batch_files):
 
     extractor = MetaFeatureExtractor(enable_implicit=False)
     results = {}
+    used_task_types = {}
 
     for dataset_name, csv_path in batch_files:
         try:
             X, y = clean_dataset(csv_path)
-            unique_y = len(np.unique(y))
-            task_type = 1 if unique_y < 20 else 0
+            task_type = _resolve_task_type(dataset_name, y, task_map)
+            used_task_types[dataset_name] = task_type
             payload, features_vec = extractor.run(X, y, task_type=task_type)
             features = payload.get('meta_features', {})
 
@@ -318,7 +434,7 @@ def _process_batch(batch_files):
         except Exception as e:
             results[dataset_name] = {"error": str(e)}
 
-    return results
+    return results, used_task_types
 
 
 # --------------------------------------------------------------------------------
@@ -336,6 +452,12 @@ def main():
     initial_cache_size = len(cache)
     logger.info(f"已加载本地缓存特征，当前包含 {initial_cache_size} 个数据集。")
 
+    # 1b. 权威任务类型 + 上次实际使用的任务类型
+    task_map = _get_task_type_map()
+    recorded_task_types = load_task_type_cache()
+    used_task_types = dict(recorded_task_types)
+    logger.info(f"已加载 task_type 记录: {len(recorded_task_types)} 个数据集")
+
     # 2. 收集 CSV 文件，过滤已缓存的
     csv_files = [f for f in os.listdir(DATASETS_DIR) if f.lower().endswith('.csv')]
     total_files = len(csv_files)
@@ -343,18 +465,29 @@ def main():
 
     n_workers = cfg.get("processing", {}).get("n_workers", mp.cpu_count())
     skip_count = 0
+    stale_task_count = 0
     todo_list = []
 
     for filename in csv_files:
         dataset_name = os.path.splitext(filename)[0]
-        if dataset_name in cache and "error" not in cache[dataset_name]:
-            skip_count += 1
-            continue
+        cached_ok = dataset_name in cache and "error" not in cache[dataset_name]
+        if cached_ok:
+            # 只有"缓存存在"且"提取时使用的 task_type == 当前权威值"才可跳过。
+            # 旧缓存没有 task_type 记录 → 无法证明其正确性 → 重算。
+            expected = task_map.get(dataset_name)
+            recorded = recorded_task_types.get(dataset_name)
+            if expected is None or recorded == expected:
+                skip_count += 1
+                continue
+            stale_task_count += 1
+            logger.info(
+                f"{dataset_name}: task_type 变化 ({recorded} → {expected})，重新提取元特征")
         csv_path = os.path.join(DATASETS_DIR, filename)
         todo_list.append((dataset_name, csv_path))
 
     n_todo = len(todo_list)
-    logger.info(f"需要提取: {n_todo} 个, 跳过(已有缓存): {skip_count} 个")
+    logger.info(f"需要提取: {n_todo} 个, 跳过(缓存且 task_type 一致): {skip_count} 个, "
+                f"因 task_type 变化重算: {stale_task_count} 个")
     logger.info(f"并行 Worker 数: {n_workers}")
 
     if n_todo == 0:
@@ -372,22 +505,25 @@ def main():
     error_count = 0
 
     with concurrent.futures.ProcessPoolExecutor(max_workers=n_workers) as executor:
-        fut_map = {executor.submit(_process_batch, b): i for i, b in enumerate(batches)}
+        fut_map = {executor.submit(_process_batch, b, task_map): i
+                   for i, b in enumerate(batches)}
         done_count = 0
         try:
             for fut in concurrent.futures.as_completed(fut_map):
                 done_count += 1
                 try:
-                    batch_result = fut.result()
+                    batch_result, batch_task_types = fut.result()
                     for ds_name, feat in batch_result.items():
                         if "error" in feat:
                             error_count += 1
                         else:
                             success_count += 1
                         cache[ds_name] = feat
+                    used_task_types.update(batch_task_types)
 
                     # 每完成一批即落盘 (断点续传)
                     save_cache(cache)
+                    save_task_type_cache(used_task_types)
 
                     elapsed = time.time() - t_start
                     logger.info(f"  进度: {done_count}/{len(batches)} 批完成 "

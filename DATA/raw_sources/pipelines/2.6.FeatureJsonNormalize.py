@@ -292,8 +292,10 @@ def _normalize_batch(args):
             # ---- 步骤 3: 获取归一化参数 ----
             s = stats.get(feat_name)
             if s is None:
-                # 无统计参数的特征，直接返回 SymLog 值（不常见）
-                norm_feat[feat_name] = float(symlog_val)
+                # 无统计参数的特征（不常见）。SymLog 值可能超出 [0,1]，
+                # 必须同样夹到 [CLIP_MIN, CLIP_MAX]，否则同一个特征缓存里
+                # 会混入越界值，破坏下游按 [0,1] 设计的距离/权重计算。
+                norm_feat[feat_name] = max(CLIP_MIN, min(CLIP_MAX, float(symlog_val)))
                 continue
 
             # ---- 步骤 4: IQR 边界 MinMax (stats 的 lower/upper 在 SymLog 空间) ----

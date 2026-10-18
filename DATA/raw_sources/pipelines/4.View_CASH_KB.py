@@ -69,11 +69,16 @@ def view_database_sample():
         for key, value_str in rows:
             try:
                 val_dict = json.loads(value_str)
+                po = val_dict.get("Performance_Outcomes", {})
                 data.append({
                     "知识ID (Key)": key,
                     "数据集名称": val_dict.get("Dataset_Meta_Info", {}).get("Name", "Unknown"),
                     "算法": val_dict.get("Algorithm_Configuration", {}).get("Algorithm", "Unknown"),
-                    "归一化得分": val_dict.get("Performance_Outcomes", {}).get("Normalized_Score", "N/A"),
+                    "指标": po.get("Original_Metric", "N/A"),
+                    "性能分[0,1]": po.get("Performance_Score", "N/A"),
+                    "难度分[0,1]": po.get("Difficulty_Score", "N/A"),
+                    "归一化得分": po.get("Normalized_Score", "N/A"),
+                    "配置质量[0,1]": po.get("Config_Quality", "N/A"),
                     "数据来源": val_dict.get("Source", "Unknown")
                 })
             except json.JSONDecodeError:

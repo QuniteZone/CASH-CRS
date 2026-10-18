@@ -59,6 +59,93 @@ def _get_max_cols(config=None):
     return _MAX_COLS_CACHE
 
 
+def _can_stratify(y, test_size):
+    """判断 sklearn 的分层切分是否可行（每类≥2，且两侧都≥类别数）。"""
+    y = np.asarray(y)
+    if y.size < 2:
+        return False
+    _, counts = np.unique(y, return_counts=True)
+    n_classes = len(counts)
+    if n_classes < 2 or counts.min() < 2:
+        return False
+    n_test = int(np.floor(len(y) * test_size))
+    n_train = len(y) - n_test
+    return n_test >= n_classes and n_train >= n_classes
+
+
+def _class_count_stats(y):
+    """返回 ``(类别数, 最小类别样本数)``。"""
+    y = np.asarray(y)
+    if y.size == 0:
+        return 0, 0
+    _, counts = np.unique(y, return_counts=True)
+    return int(len(counts)), int(counts.min())
+
+
+def _make_non_negative(X_train, X_test):
+    """逐列平移，使训练集每列最小值为 0（NB 要求非负输入）。"""
+    if isinstance(X_train, pd.DataFrame):
+        col_min = X_train.min(axis=0).clip(upper=0)
+        return X_train - col_min, X_test - col_min
+    X_train = np.nan_to_num(
+        np.asarray(X_train, dtype=float), nan=0.0, posinf=0.0, neginf=0.0,
+    )
+    X_test = np.nan_to_num(
+        np.asarray(X_test, dtype=float), nan=0.0, posinf=0.0, neginf=0.0,
+    )
+    col_min = np.minimum(X_train.min(axis=0), 0.0)
+    return X_train - col_min, X_test - col_min
+
+
+def _adapt_model_for_class_distribution(model, y_train):
+    """在 ``fit`` 前处理稀有类导致的不可行配置。
+
+    - QDA：某类只有 1 条样本时协方差不可估计，抛出明确异常（由调用方记录）。
+    - GB / HGB / MLP / SGD：内部早停验证集不可行时关闭早停。
+    """
+    name = type(model).__name__
+    n_classes, min_count = _class_count_stats(y_train)
+    n_train = len(np.asarray(y_train))
+
+    if name == "QuadraticDiscriminantAnalysis" and min_count < 2:
+        raise ValueError(
+            f"qda requires >= 2 samples per class; "
+            f"smallest class has {min_count}"
+        )
+
+    if name == "GradientBoostingClassifier":
+        early_on = getattr(model, "n_iter_no_change", None) is not None
+    elif name == "HistGradientBoostingClassifier":
+        es = getattr(model, "early_stopping", "auto")
+        if isinstance(es, str):
+            key = es.strip().lower()
+            early_on = (n_train > 10000) if key == "auto" else key in ("true", "1", "yes")
+        else:
+            early_on = bool(es)
+    elif name in ("MLPClassifier", "SGDClassifier"):
+        es = getattr(model, "early_stopping", False)
+        early_on = (es.strip().lower() in ("valid", "true", "1", "yes")
+                    if isinstance(es, str) else bool(es))
+    else:
+        return
+
+    if not early_on:
+        return
+
+    vf = float(getattr(model, "validation_fraction", 0.1) or 0.1)
+    n_val = int(np.floor(n_train * vf))
+    if min_count < 2 or n_val < n_classes or (n_train - n_val) < n_classes:
+        if name == "GradientBoostingClassifier":
+            model.n_iter_no_change = None
+        else:
+            model.early_stopping = False
+        logger.warning(
+            "  %s: 内部验证集不可行，已关闭早停 (n_train=%d, n_classes=%d, "
+            "min_class=%d, validation_fraction=%.3f)",
+            name, n_train, n_classes, min_count, vf,
+        )
+
+
 def preprocess_data(df, is_classification):
     """预处理 DataFrame，返回 (X, y) 用于模型评估。"""
     max_rows = _get_max_rows()
@@ -68,7 +155,8 @@ def preprocess_data(df, is_classification):
             target_col = df.columns[-1]
             y_temp = df[target_col]
             class_counts = y_temp.value_counts()
-            if class_counts.min() >= 2:
+            n_holdout = len(df) - max_rows
+            if class_counts.min() >= 2 and n_holdout >= len(class_counts):
                 df, _ = train_test_split(
                     df, train_size=max_rows,
                     random_state=42, stratify=y_temp,
@@ -76,7 +164,9 @@ def preprocess_data(df, is_classification):
                 df = df.reset_index(drop=True)
             else:
                 df = df.sample(n=max_rows, random_state=42)
-                logger.warning("  分层采样不可用（某类<2样本），回退随机采样")
+                logger.warning(
+                    "  分层采样不可用（某类<2样本或留出集<类别数），回退随机采样"
+                )
         else:
             df = df.sample(n=max_rows, random_state=42)
         logger.warning("  downsampled rows: %d → %d (%.1f%%)",
@@ -143,12 +233,46 @@ def preprocess_data(df, is_classification):
 _CLF_METRIC_FN = {
     "accuracy": lambda y, p, _: accuracy_score(y, p),
     "f1": lambda y, p, _: f1_score(y, p, average='macro'),
+    # PMLB 用 macrof1，ExploringOne 用 f1_macro — 与 f1 同为 macro F1。
+    # 若不显式登记，它们会落入"未知指标"分支，静默变成 macro F1，
+    # 数值碰巧一致但无法区分"有意别名"和"未知指标"。
+    "f1_macro": lambda y, p, _: f1_score(y, p, average='macro'),
+    "macrof1": lambda y, p, _: f1_score(y, p, average='macro'),
+    "f1_score": lambda y, p, _: f1_score(y, p, average='macro'),
     "precision": lambda y, p, _: precision_score(y, p, average='macro', zero_division=0),
     "recall": lambda y, p, _: recall_score(y, p, average='macro', zero_division=0),
     "balanced_accuracy": lambda y, p, _: balanced_accuracy_score(y, p),
     "balanced": lambda y, p, _: balanced_accuracy_score(y, p),
     # roc_auc / average_precision / log_loss 需要 predict_proba，由调用方传 proba
 }
+
+
+def _macro_ovr_score(score_fn, y_true, y_prob, classes):
+    """
+    多分类 OVR macro 平均。
+
+    只对 y_test 中实际出现的类别求平均：train_test_split 后某些小类
+    可能完全落在训练集，若把该列一起送进 sklearn 会触发
+    "Only one class present in y_true"，使整个指标评估失败。
+
+    Parameters
+    ----------
+    score_fn : callable(y_bin, prob_col) -> float
+    y_true : array-like
+    y_prob : np.ndarray, shape (n_samples, n_classes)
+    classes : array-like
+        model.classes_，列顺序与 y_prob 一致
+    """
+    y_arr = np.asarray(y_true)
+    values = []
+    for idx, cls in enumerate(classes):
+        y_bin = (y_arr == cls).astype(int)
+        if y_bin.min() == y_bin.max():
+            continue  # 该类别在测试集中缺失，跳过而不是判为 0
+        values.append(float(score_fn(y_bin, y_prob[:, idx])))
+    if not values:
+        raise ValueError("多分类 OVR 评估失败：测试集中没有任何可用类别")
+    return float(np.mean(values))
 
 _REGR_METRIC_FN = {
     "r2": lambda y, p, _: r2_score(y, p),
@@ -169,37 +293,50 @@ def _compute_clf_score(model, X_test, y_test, y_pred, metric_name):
         return _CLF_METRIC_FN[key](y_test, y_pred, None)
 
     # 需要 predict_proba 的指标
+    #
+    # 这些分支以前在异常时 `return f1_score(..., average="macro")`，会把
+    # roc_auc / log_loss 静默替换成 macro F1（实测 94/115 个 roc_auc 组、
+    # 全部 94 个 neg_log_loss 组被污染）。现在改为抛异常：evaluate_model
+    # 会把该 seed 记为失败（None），最终若全部失败则该指标不产出
+    # difficulty_score，而不是伪造一个不同指标的值。
     if key in ("roc_auc", "auc"):
-        try:
-            y_prob = model.predict_proba(X_test)
-            if y_prob.shape[1] == 2:
-                return roc_auc_score(y_test, y_prob[:, 1])
-            else:
-                return roc_auc_score(y_test, y_prob, multi_class="ovr")
-        except Exception:
-            return f1_score(y_test, y_pred, average="macro")
+        y_prob = model.predict_proba(X_test)
+        classes = np.asarray(model.classes_)
+        if y_prob.shape[1] == 2:
+            return roc_auc_score(y_test, y_prob[:, 1])
+        if y_prob.shape[1] != len(classes):
+            raise ValueError(
+                f"roc_auc: y_prob 列数 {y_prob.shape[1]} 与类别数 {len(classes)} 不一致"
+            )
+        return _macro_ovr_score(roc_auc_score, y_test, y_prob, classes)
 
     if key == "average_precision":
-        try:
-            y_prob = model.predict_proba(X_test)
-            if y_prob.shape[1] == 2:
-                return average_precision_score(y_test, y_prob[:, 1])
-            else:
-                return average_precision_score(y_test, y_prob[:, 1])
-        except Exception:
-            return f1_score(y_test, y_pred, average="macro")
+        y_prob = model.predict_proba(X_test)
+        classes = np.asarray(model.classes_)
+        if y_prob.shape[1] == 2:
+            return average_precision_score(y_test, y_prob[:, 1])
+        if y_prob.shape[1] != len(classes):
+            raise ValueError(
+                f"average_precision: y_prob 列数 {y_prob.shape[1]} "
+                f"与类别数 {len(classes)} 不一致"
+            )
+        # 旧实现固定取 y_prob[:, 1]，多分类时实际只算了"类别 1 vs 其余"
+        return _macro_ovr_score(average_precision_score, y_test, y_prob, classes)
 
     if key in ("neg_log_loss", "log_loss", "log"):
-        try:
-            y_prob = model.predict_proba(X_test)
-            nll = log_loss(y_test, y_prob)
-            # 返回原始 -nll，不做 clamp；归一化由 2.1 统一处理
+        y_prob = model.predict_proba(X_test)
+        # 关键修复：train_test_split 后测试集可能缺少某个类别，
+        # 导致 y_prob 列数（如 4）大于 y_test 实际类别数（如 3）。
+        # 必须显式传入 labels=model.classes_ 才能对齐多分类概率列。
+        nll = log_loss(y_test, y_prob, labels=np.asarray(model.classes_))
+        if key == "neg_log_loss":
+            # 源数据 TabRepo 的 neg_log_loss 已取负，越大越好
             return round(-nll, 6)
-        except Exception:
-            return f1_score(y_test, y_pred, average="macro")
+        # 'log'（AutoSklearn）/ 'log_loss' 是正的损失值，越小越好；
+        # _pipeline_common.is_lower_better 会据此做极性对齐。
+        return round(nll, 6)
 
-    # 未知 metric，fallback 到 macro F1
-    return f1_score(y_test, y_pred, average="macro")
+    raise ValueError(f"未知分类指标: '{metric_name}'，拒绝静默回退到 macro F1")
 
 
 def _compute_regr_score(y_test, y_pred, y_train, metric_name):
@@ -210,8 +347,12 @@ def _compute_regr_score(y_test, y_pred, y_train, metric_name):
             score = _REGR_METRIC_FN[key](y_test, y_pred, None)
             # 返回原始值，不做 clamp；归一化由 2.1 统一处理
             return round(score, 6)
+        # 已知指标名但评估器不支持时，以前会落到下面的
+        # "1 - MAE/baseline_MAE" 默认公式，导致 2.0 计算出的
+        # difficulty_score 与配置记录使用的指标完全不同。现在显式报错。
+        raise ValueError(f"未知回归指标: '{metric_name}'，拒绝回退到默认 MAE 得分")
 
-    # 默认：1 - MAE / baseline_MAE
+    # metric_name 为空（基线实验等调用方）→ 保留原来的默认公式
     mae = mean_absolute_error(y_test, y_pred)
     baseline_mae = mean_absolute_error(y_test, np.full(len(y_test), y_train.mean()))
     if baseline_mae > 1e-10:
@@ -233,17 +374,14 @@ def evaluate_model(model, X, y, is_classification, seeds=None, test_size=0.2,
     errors = []
     total_time = 0.0
 
-    # 检查分层抽样可行性：所有类别至少需要 2 个样本
-    _use_stratify = False
-    if is_classification:
-        if isinstance(y, (pd.Series, np.ndarray)):
-            _unique, _counts = np.unique(y, return_counts=True)
-            if _counts.min() < 2:
-                logger.warning("  classify 存在少于2样本的类别 (min=%d)，降级为随机拆分", _counts.min())
-            else:
-                _use_stratify = True
-        else:
-            _use_stratify = True
+    # 分层抽样可行性：所有类别至少 2 条，且训练/测试两侧都不少于类别数。
+    _use_stratify = bool(is_classification and _can_stratify(y, test_size))
+    if is_classification and not _use_stratify:
+        _, _counts = np.unique(np.asarray(y), return_counts=True)
+        logger.warning(
+            "  分层拆分不可行 (n=%d, n_classes=%d, min_class=%d)，降级为随机拆分",
+            len(y), len(_counts), int(_counts.min()),
+        )
 
     for _, seed in enumerate(seeds):
         try:
@@ -263,9 +401,10 @@ def evaluate_model(model, X, y, is_classification, seeds=None, test_size=0.2,
                         y_train.mean() if not pd.isna(y_train.mean()) else 0)
 
             m = copy.deepcopy(model)
-            if "MultinomialNB" in type(m).__name__:
-                X_train = np.clip(X_train, 0, None)
+            _adapt_model_for_class_distribution(m, y_train)
             if type(m).__name__ in ("BernoulliNB", "MultinomialNB"):
+                # 逐列平移训练/测试两侧，而不是只裁剪训练集。
+                X_train, X_test = _make_non_negative(X_train, X_test)
                 if getattr(m, "alpha", 1.0) == 0.0:
                     m.alpha = 1e-10
             m.fit(X_train, y_train)
@@ -279,7 +418,9 @@ def evaluate_model(model, X, y, is_classification, seeds=None, test_size=0.2,
                 continue
 
             if is_classification:
-                score = _compute_clf_score(model, X_test, y_test, y_pred, metric_name)
+                # 必须用已拟合的深拷贝 m；传原始 model 会让 predict_proba
+                # 指标（roc_auc / log_loss）静默回退为 macro F1。
+                score = _compute_clf_score(m, X_test, y_test, y_pred, metric_name)
             else:
                 score = _compute_regr_score(y_test, y_pred, y_train, metric_name)
             score = 0.0 if (math.isnan(score) or math.isinf(score)) else score
@@ -347,10 +488,12 @@ def evaluate_single_config(args, timeout=None):
         if model is None:
             return config_id, {"status": "failed", "error": f"cannot instantiate model for algorithm={algo_name}"}
 
-        if "MultinomialNB" in type(model).__name__:
-            col_mins = X.min(axis=0)
-            if isinstance(col_mins, pd.Series) and (col_mins < 0).any():
-                X = X - col_mins.clip(upper=0)
+        if type(model).__name__ in ("MultinomialNB", "BernoulliNB"):
+            if isinstance(X, pd.DataFrame):
+                X = X - X.min(axis=0).clip(upper=0)
+            else:
+                X = np.asarray(X, dtype=float)
+                X = X - np.minimum(X.min(axis=0), 0.0)
 
         result = evaluate_model(model, X, y, is_classification, seeds=seeds, test_size=test_size, _suppress_log=True)
 

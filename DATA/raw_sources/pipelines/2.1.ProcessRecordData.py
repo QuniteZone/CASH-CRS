@@ -5,17 +5,19 @@
 本脚本是 CASH 数据处理管线的核心环节，采用三阶段设计：
 
 Phase 1 — 配置记录处理
-  读取 6 个**过滤后**源 JSON（1*_Filtered.json），对每条配置记录计算
-  NormalizedPerformanceScore + RankScore，输出 *_Processed.json 文件。
+  读取 7 个**过滤后**源 JSON（1*_Filtered.json + 9RunResult_Filtered.json），
+  对每条配置记录计算 NormalizedPerformanceScore + RankScore，
+  输出 *_Processed.json 文件。
 
 Phase 2 — 困难得分注入
   读取 2.0.PrecomputeDatasetScores.py 输出的 dataset_raw_scores.json（多指标结构），
   按 (dataset_id, metric) 精确匹配，为每条记录注入其指标对应的
-  difficulty_score 和 config_quality = NPS - S。
+  difficulty_score 和 config_quality = NPS - S
+  （**不夹到 [0,1]**：负值代表劣于基线，是 Phase 3 的删除依据）。
 
 Phase 3 — 低质量配置过滤
-  删除 config_quality < 0 的配置记录（表现不如默认模型基线的低质量配置），
-  只保留 config_quality >= 0 的记录，覆盖保存 *_Processed.json 文件。
+  删除 config_quality <= 0（等于或劣于基线）或缺失（无法评分）的配置记录，
+  只保留 config_quality > 0 的记录，覆盖保存 *_Processed.json 文件。
 
 【核心变更 — 多指标适配】
 - 旧版：2.0 只输出单指标 raw_score，2.1 注入时只需按 dataset_id 查找
@@ -36,7 +38,7 @@ Phase 3 — 低质量配置过滤
   已剔除 36 个混合类型 / 记录不足的数据集。
 
 【Phase 1 实现逻辑】
-1. 加载全部 6 个过滤后源 JSON 文件（1*_Filtered.json）
+1. 加载全部 7 个过滤后源 JSON 文件（1*_Filtered.json + 9RunResult_Filtered.json）
 2. 跨源按 dataset_id 合并索引（同一数据集的全部配置聚合在一起）
 3. 对每个数据集：
    a. 按 metric 子分组
@@ -51,11 +53,11 @@ Phase 3 — 低质量配置过滤
 4. 遍历 *_Processed.json，按每条记录的 (dataset_id, metric) 匹配对应 S 并注入
 
 【Phase 3 实现逻辑】
-1. 遍历 6 个 *_Processed.json 文件
+1. 遍历 7 个 *_Processed.json 文件
 2. 对每条记录检查 config_quality：
-   - >= 0 → 保留（含 0，表示与基线持平）
-   - < 0  → 删除（低质量配置，不如默认模型）
-   - 缺失 config_quality 字段 → 保留并警告
+   - > 0  → 保留（严格优于基线）
+   - <= 0 → 删除（等于基线或不如默认模型，均无参考价值）
+   - 缺失 config_quality 字段 → 删除（无法评分，入库无意义）
 3. 覆盖保存 *_Processed.json
 
 
@@ -101,6 +103,7 @@ from _pipeline_common import (
     process_metric_group,
     normalize_difficulty_score,
     build_dataset_metric_from_raw,
+    to_bounded_score,
     # I/O 工具
     _save_cache_atomic,
     log,
@@ -188,6 +191,23 @@ def phase1_process_records():
 
             for rec in processed:
                 rec["metric"] = metric_name
+
+                # ---- 原始得分 → [0,1] 越大越好的展示分数 ----
+                # NPS（NormalizedPerformanceScore）是数据集内相对排名；
+                # performance_score 改为绝对分数，便于跨数据集比较。
+                # 原始值保留在 raw_performance_score 中，便于追溯。
+                # 必须在 process_metric_group 之后执行：后者用
+                # performance_score 计算 NPS，不能被提前改写。
+                raw_score = rec.get("performance_score")
+                if raw_score is not None:
+                    try:
+                        rec["raw_performance_score"] = float(raw_score)
+                        rec["performance_score"] = to_bounded_score(
+                            raw_score, metric_name)
+                    except Exception as e:
+                        log(f"    [警告] {ds_id}/{metric_name}: "
+                            f"performance_score 有界化失败 ({e})，保留原值")
+
                 src_idx = rec.pop("_src_idx", None)
                 if src_idx is not None:
                     source_outputs[src_idx].append(rec)
@@ -284,11 +304,13 @@ def phase2_inject_difficulty(source_infos):
                 metric_info = metric_cache[ds_id].get("metrics", {}).get(m_name)
 
             if metric_info is None:
-                # fallback: 用原始得分中的字段
-                metric_info = {
-                    "metric_type": minfo.get("metric_type", "other"),
-                    "lower_better": minfo.get("lower_better", True),
-                }
+                # 没有配置记录的指标无法建立同样的归一化参考系。
+                # 旧版会用一个缺少 config_raw_scores 的伪 metric_info 兜底，
+                # 对 neg_* 指标直接抛异常、对 other 指标则返回未对齐的原始值。
+                # 现在显式跳过并告警，不注入伪造的 difficulty_score。
+                log(f"    [!] {ds_id}/{m_name}: 指标不在源记录中，"
+                    f"跳过 difficulty_score（该指标记录将无 config_quality）")
+                continue
 
             try:
                 s = normalize_difficulty_score(raw_score, metric_info)
@@ -297,6 +319,7 @@ def phase2_inject_difficulty(source_infos):
                     "raw_score": float(raw_score),
                     "metric_type": metric_info.get("metric_type", "other"),
                     "lower_better": metric_info.get("lower_better", True),
+                    "task_type": minfo.get("task_type", ""),
                 }
             except Exception as e:
                 log(f"    [!] normalize_difficulty_score 失败: {ds_id}/{m_name}: {e}")
@@ -327,9 +350,14 @@ def phase2_inject_difficulty(source_infos):
                 m_scores = difficulty_scores[ds_id].get("metrics", {}).get(metric)
                 if m_scores:
                     rec["difficulty_score"] = m_scores["difficulty_score"]
-                    rec["config_quality"] = round(
-                        rec.get("NormalizedPerformanceScore", 0) - m_scores["difficulty_score"], 6
-                    )
+                    # NPS 与 difficulty 均在 [0,1] ⇒ cq ∈ [-1,1]。
+                    # 注意：这里**不能**夹到 [0,1]。负值表示该配置劣于
+                    # 默认基线，是 Phase 3 删除低质量配置的唯一依据；
+                    # 一旦夹成 0，所有低质量记录都会被当成"与基线持平"
+                    # 而保留下来。
+                    cq = (rec.get("NormalizedPerformanceScore", 0.0)
+                          - m_scores["difficulty_score"])
+                    rec["config_quality"] = round(cq, 6)
                     injected_count += 1
 
         _save_cache_atomic(records, output_path)
@@ -345,16 +373,13 @@ def phase2_inject_difficulty(source_infos):
 
 def phase3_filter_low_quality(source_infos):
     """
-    Phase 3：删除 config_quality < 0 的低质量配置记录。
-
-    对每个 *_Processed.json 文件，删除 config_quality 得分小于 0 的记录。
-    config_quality < 0 表示该配置表现不如默认模型（XGBoost/RF 基线），
-    属于低质量配置，在后续训练中无保留价值。
+    Phase 3：删除低质量或无法评分的配置记录。
 
     过滤规则：
-      - config_quality >= 0 → 保留（含 0，表示与基线持平）
-      - config_quality < 0  → 删除
-      - 缺少 config_quality 字段 → 保留并警告（可能是 Phase 2 未成功注入）
+      - config_quality > 0  → 保留（严格优于默认 XGBoost/RF 基线）
+      - config_quality <= 0 → 删除（等于基线或劣于基线，均无参考价值）
+      - config_quality 缺失 → 删除（无法判断质量；这些记录通常来自
+        评估失败的数据集或 2.0 无对应实现的指标，进入 KB 没有意义）
 
     Parameters
     ----------
@@ -363,11 +388,12 @@ def phase3_filter_low_quality(source_infos):
     """
     log("")
     log("=" * 55)
-    log("[Phase 3] 过滤低质量配置 (config_quality < 0) ...")
+    log("[Phase 3] 过滤低质量配置 (config_quality <= 0 或缺失) ...")
 
     total_before = 0
     total_after = 0
-    total_removed = 0
+    total_removed_nonpositive = 0
+    total_removed_missing = 0
 
     for sp, output_path in source_infos:
         if not os.path.exists(output_path):
@@ -379,36 +405,37 @@ def phase3_filter_low_quality(source_infos):
         before = len(records)
         total_before += before
 
-        # 统计缺失 config_quality 的记录
-        missing_cq = 0
+        removed_nonpositive = 0
+        removed_missing = 0
         kept = []
         for rec in records:
             cq = rec.get("config_quality")
             if cq is None:
-                missing_cq += 1
-                kept.append(rec)  # 缺少字段则保留（不误删）
-            elif cq >= 0:
-                kept.append(rec)
-            # else: cq < 0 → 丢弃
+                removed_missing += 1
+                continue
+            if cq <= 0:
+                removed_nonpositive += 1
+                continue
+            kept.append(rec)
 
         after = len(kept)
         removed = before - after
         total_after += after
-        total_removed += removed
-
-        if missing_cq:
-            log(f"    [警告] {os.path.basename(output_path)}: "
-                f"{missing_cq} 条记录缺少 config_quality (已保留)")
+        total_removed_nonpositive += removed_nonpositive
+        total_removed_missing += removed_missing
 
         if removed > 0:
             _save_cache_atomic(kept, output_path)
             log(f"    [过滤] {os.path.basename(output_path)}: "
-                f"{before} → {after} (移除 {removed} 条低质量配置)")
+                f"{before} → {after} (移除 {removed} 条: "
+                f"cq<=0 {removed_nonpositive}, 缺 cq {removed_missing})")
         else:
-            log(f"    [跳过] {os.path.basename(output_path)}: 无低质量配置需要移除")
+            log(f"    [跳过] {os.path.basename(output_path)}: 无需移除的记录")
 
+    total_removed = total_removed_nonpositive + total_removed_missing
     log(f"[Phase 3 完成] 总计 {total_before} → {total_after}, "
-        f"移除 {total_removed} 条低质量配置")
+        f"移除 {total_removed} 条 (cq<=0 {total_removed_nonpositive}, "
+        f"缺 cq {total_removed_missing})")
 
 
 # ===================================================================

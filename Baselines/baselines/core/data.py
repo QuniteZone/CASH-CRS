@@ -42,6 +42,42 @@ class _OutlierClipper(BaseEstimator, TransformerMixin):
         return np.clip(X, self.lower_bounds_, self.upper_bounds_)
 
 
+def can_stratify(y, test_size: float = 0.2) -> bool:
+    """判断 ``train_test_split(stratify=y)`` 是否可行。
+
+    sklearn 的分层切分有两个硬性要求：
+
+    1. 每个类别至少 2 个样本（否则无法同时分到训练/测试两侧）；
+    2. 请求的测试集（以及训练集）样本数不少于类别数。
+
+    对于“稀有类只有 1 条”或“类别数多于测试集样本数”的数据集，
+    继续传 ``stratify=y`` 会让 ``train_test_split`` 直接抛异常。
+    此函数用于在调用前判断，不可行时调用方应回退为普通随机切分。
+
+    参数
+    ----------
+    y : array-like
+        目标标签。
+    test_size : float
+        测试集比例。
+
+    返回
+    -------
+    bool
+        ``True`` 表示可以安全地分层切分。
+    """
+    y = np.asarray(y)
+    if y.size < 2:
+        return False
+    _, counts = np.unique(y, return_counts=True)
+    n_classes = len(counts)
+    if n_classes < 2 or counts.min() < 2:
+        return False
+    n_test = int(np.floor(len(y) * test_size))
+    n_train = len(y) - n_test
+    return n_test >= n_classes and n_train >= n_classes
+
+
 def detect_task_type(y: np.ndarray) -> str:
     """根据目标值自动检测任务类型。
 
@@ -232,7 +268,19 @@ def load_csv_raw_dataset(
         raise KeyError(f"Target column '{target_col}' not found. Available: {list(df.columns)}")
     y, X = df[target_col], df.drop(columns=[target_col])
     task_type = detect_task_type(y.values) if task_type in (None, "auto") else task_type
-    stratify = y if task_type == "classification" else None
+
+    stratify = None
+    if task_type == "classification":
+        if can_stratify(y, test_size):
+            stratify = y
+        else:
+            _, _counts = np.unique(np.asarray(y), return_counts=True)
+            log.warning(
+                "Stratified split infeasible for %s (n=%d, n_classes=%d, "
+                "min_class=%d, test_size=%.2f) — falling back to random split",
+                csv_path, len(y), len(_counts), int(_counts.min()), test_size,
+            )
+
     return (*train_test_split(X, y, test_size=test_size, random_state=seed,
                               stratify=stratify), task_type)
 
@@ -350,7 +398,19 @@ def load_csv_dataset(
                  float(y.min()), float(y.max()), len(y))
 
     # ── 训练/测试拆分（必须先于预处理，避免验证/测试泄漏）──
-    stratify = y if task_type == "classification" and len(np.unique(y)) <= 10 else None
+    # 仅在类别数 ≤10 且 sklearn 分层条件确实满足时才分层；
+    # 否则回退随机切分，避免稀有类（<2 条）或小测试集直接抛异常。
+    stratify = None
+    if task_type == "classification" and len(np.unique(y)) <= 10:
+        if can_stratify(y, test_size):
+            stratify = y
+        else:
+            _, _counts = np.unique(np.asarray(y), return_counts=True)
+            log.warning(
+                "Stratified split infeasible (n=%d, n_classes=%d, min_class=%d, "
+                "test_size=%.2f) — falling back to random split",
+                len(y), len(_counts), int(_counts.min()), test_size,
+            )
     X_train_raw, X_test_raw, y_train_raw, y_test_raw = train_test_split(
         X, y,
         test_size=test_size,

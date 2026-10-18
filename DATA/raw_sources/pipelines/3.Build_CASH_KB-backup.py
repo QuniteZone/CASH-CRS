@@ -1,6 +1,11 @@
 """
 3.Build_CASH_KB.py — CASH 知识库构建流水线（原始单线程版本，作为备份参考）
 
+⚠️ 已废弃，不要用于正式重建。正式流程请使用 3.Build_CASH_KB.py。
+   本文件缺少：config_quality 过滤、difficulty_score 注入、
+   9RunResult 数据源注册、[0,1] 有界分数与原始分数字段。
+   保留它仅用于对照旧版单线程实现。
+
 【功能概述】
 CASH 知识库构建流水线脚本（原始版本）。读取经过归一化处理的运行记录数据
 （_Processed.json）和元特征缓存（Meta_Features_Norm_Cache.json），将元特征、

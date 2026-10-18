@@ -55,6 +55,103 @@ logging.getLogger('xgboost').setLevel(logging.ERROR)
 logging.getLogger('baselines.core.models').setLevel(logging.ERROR)
 
 
+# 标准化后极端 z-score 的裁剪阈值。libsvm 在极端数值下可能产生
+# 非有限的对偶系数；裁剪到 ±1000 个标准差既保留信息又避免溢出。
+_SCALED_CLIP = 1e3
+
+
+class _TrialSkipped(Exception):
+    """在当前数据上数学上无法成立的 trial。
+
+    例如某类只有 1 条训练样本时，QDA 无法估计协方差。
+    这类 trial 直接记为 CRASHED 并给出简短原因，避免打印整段 traceback。
+    """
+
+
+def _class_count_stats(y) -> tuple[int, int]:
+    """返回标签 *y* 的 ``(类别数, 最小类别样本数)``。"""
+    y = np.asarray(y)
+    if y.size == 0:
+        return 0, 0
+    _, counts = np.unique(y, return_counts=True)
+    return int(len(counts)), int(counts.min())
+
+
+def _early_stopping_enabled(choice: str, model_params: dict, n_train: int) -> bool:
+    """判断 *choice* 是否真的会切出内部验证集。"""
+    if choice == "gradient_boosting":
+        mode = model_params.get("n_iter_no_change_mode")
+        if mode is not None:
+            return str(mode) in ("value", "fraction")
+        patience = model_params.get("n_iter_no_change")
+        return patience is not None and str(patience).lower() not in ("none", "")
+
+    if choice == "hist_gradient_boosting":
+        es = model_params.get("early_stopping", "auto")
+        if isinstance(es, str):
+            key = es.strip().lower()
+            if key == "auto":
+                # sklearn 语义：auto → n_samples > 10000 时启用早停。
+                return n_train > 10000
+            return key in ("true", "1", "yes")
+        return bool(es)
+
+    if choice in ("mlp", "sgd"):
+        es = model_params.get("early_stopping", False)
+        if isinstance(es, str):
+            # MLP 的 "valid" 才会切验证集；"train" 只依据训练损失。
+            return es.strip().lower() in ("valid", "true", "1", "yes")
+        return bool(es)
+
+    return False
+
+
+def _disable_early_stopping(choice: str, model_params: dict) -> None:
+    """关闭早停，确保模型不会再尝试内部 stratified split。"""
+    if choice == "gradient_boosting":
+        model_params["n_iter_no_change"] = None
+        model_params.pop("n_iter_no_change_mode", None)
+    else:
+        model_params["early_stopping"] = False
+
+
+def _adapt_early_stopping(
+    choice: str,
+    model_params: dict,
+    y_train,
+    task_type: str,
+    dataset: str = "",
+) -> dict:
+    """内部验证集不可行时关闭早停，避免无谓的 fit 失败。
+
+    ``GradientBoosting*``、``HistGradientBoosting*``、``MLP*``、``SGD*``
+    在早停时会内部调用 ``train_test_split(..., stratify=y)``。若某类只有
+    1 条样本，或验证切片小于类别数，sklearn 会在 ``fit`` 前直接抛异常。
+    这里主动关闭早停，保留一个有效模型，并在日志中记录参数适配。
+    """
+    if task_type != "classification" or y_train is None:
+        return model_params
+
+    n_classes, min_count = _class_count_stats(y_train)
+    n_train = len(np.asarray(y_train))
+    if n_classes < 2 or not _early_stopping_enabled(choice, model_params, n_train):
+        return model_params
+
+    validation_fraction = float(model_params.get("validation_fraction", 0.1) or 0.1)
+    n_val = int(np.floor(n_train * validation_fraction))
+
+    if min_count < 2 or n_val < n_classes or (n_train - n_val) < n_classes:
+        _disable_early_stopping(choice, model_params)
+        log.warning(
+            "%s: early stopping disabled (infeasible internal split) | "
+            "dataset=%s | n_train=%d | n_classes=%d | min_class=%d | "
+            "validation_fraction=%.3f",
+            choice, dataset or "unknown", n_train, n_classes,
+            min_count, validation_fraction,
+        )
+    return model_params
+
+
 def preprocess_for_model(
     choice: str,
     X_train: np.ndarray,
@@ -63,6 +160,7 @@ def preprocess_for_model(
     y_train: Optional[np.ndarray] = None,
     y_test: Optional[np.ndarray] = None,
     task_type: str = "classification",
+    dataset: str = "",
 ) -> tuple[np.ndarray, np.ndarray, dict[str, Any], Optional[np.ndarray], Optional[np.ndarray]]:
     """根据算法特性对数据和参数进行前置适配，确保不同算法都能兼容运行。
 
@@ -92,31 +190,41 @@ def preprocess_for_model(
         测试标签（保留接口以备未来扩展）。
     task_type : str
         ``"classification"`` 或 ``"regression"``。
+    dataset : str
+        数据集名称，仅用于日志定位。
 
     返回
     -------
     tuple[np.ndarray, np.ndarray, dict, Optional[np.ndarray], Optional[np.ndarray]]
         预处理后的 (X_train, X_test, model_params, y_train, y_test)。
     """
-    del task_type  # 保留参数以备未来扩展，目前暂未使用
-
     # ══════════════════════════════════════════
     #  数据预处理
     # ══════════════════════════════════════════
 
     # ── 朴素贝叶斯：要求非负输入 ──
+    # 逐列平移（而非全局平移）：只把负值列抬到 0，避免某一列的极端
+    # 负值（曾观测到 1.2e8）把所有特征整体推到一个巨大偏移上，
+    # 破坏 NB 的计数/概率语义。
     if choice in ("multinomial_nb", "bernoulli_nb"):
-        X_min = X_train.min()
-        if X_min < 0:
-            shift = -X_min
+        X_train = np.nan_to_num(
+            np.asarray(X_train, dtype=float), nan=0.0, posinf=0.0, neginf=0.0,
+        )
+        X_test = np.nan_to_num(
+            np.asarray(X_test, dtype=float), nan=0.0, posinf=0.0, neginf=0.0,
+        )
+        col_min = np.minimum(X_train.min(axis=0), 0.0)
+        if np.any(col_min < 0):
+            max_shift = float(-col_min.min())
+            X_train = X_train - col_min
+            X_test = X_test - col_min
             log.info(
-                "%s requires non-negative input — shifting X by %.4f",
-                choice, shift,
+                "%s requires non-negative input — per-column shift applied | "
+                "dataset=%s | max_shift=%.4g",
+                choice, dataset or "unknown", max_shift,
             )
-            X_train = X_train + shift
-            X_test = X_test + shift
 
-    # ── 对特征尺度敏感的模型：标准化 ──
+    # ── 对特征尺度敏感的模型：清洗 + 标准化 + 极端值裁剪 ──
     if choice in (
         "libsvm_svc",
         "liblinear_svc",
@@ -127,9 +235,29 @@ def preprocess_for_model(
     ):
         from sklearn.preprocessing import StandardScaler
 
+        # 先消除 NaN/Inf，避免 StandardScaler 把缺失/无穷放大成
+        # 非有限 z-score；libsvm 曾因此在拟合时产生非有限对偶系数。
+        X_train = np.nan_to_num(
+            np.asarray(X_train, dtype=float), nan=0.0, posinf=0.0, neginf=0.0,
+        )
+        X_test = np.nan_to_num(
+            np.asarray(X_test, dtype=float), nan=0.0, posinf=0.0, neginf=0.0,
+        )
+
         scaler = StandardScaler()
         X_train = scaler.fit_transform(X_train)
         X_test = scaler.transform(X_test)
+
+        if choice == "libsvm_svc":
+            n_clipped = int(np.count_nonzero(np.abs(X_train) > _SCALED_CLIP))
+            if n_clipped:
+                log.info(
+                    "libsvm_svc: clipping %d extreme standardized values to ±%.0f | "
+                    "dataset=%s",
+                    n_clipped, _SCALED_CLIP, dataset or "unknown",
+                )
+            X_train = np.clip(X_train, -_SCALED_CLIP, _SCALED_CLIP)
+            X_test = np.clip(X_test, -_SCALED_CLIP, _SCALED_CLIP)
 
     # ══════════════════════════════════════════
     #  参数修正
@@ -141,10 +269,14 @@ def preprocess_for_model(
         if n_neighbors >= X_train.shape[0]:
             corrected = max(1, X_train.shape[0] - 1)
             log.info(
-                "k_nearest_neighbors: n_neighbors=%d capped to %d (n_samples=%d)",
-                n_neighbors, corrected, X_train.shape[0],
+                "k_nearest_neighbors: n_neighbors=%d capped to %d (n_samples=%d) | "
+                "dataset=%s",
+                n_neighbors, corrected, X_train.shape[0], dataset or "unknown",
             )
             model_params["n_neighbors"] = corrected
+
+    # ── 早停模型：内部验证集不可行时关闭早停 ──
+    _adapt_early_stopping(choice, model_params, y_train, task_type, dataset)
 
     return X_train, X_test, model_params, y_train, y_test
 
@@ -167,17 +299,14 @@ def train_model(run_job: RunJob) -> RunValue:
     """
     choice = "unknown"
     model_params = {}
+    _exp_config = getattr(run_job, "exp_config", None)
+    dataset = (getattr(_exp_config, "dataset", "") or "unknown") if _exp_config else "unknown"
     try:
         enable_numpy_reproduce(run_job.seed)
 
         # ── 解析配置 ──
         choice = run_job.config.get("__choice__", "random_forest")
         model_params = _extract_model_params(run_job.config, choice)
-
-        log.info(
-            "Training %-25s | X_train=%s | seed=%d | task=%s",
-            choice, run_job.X_train.shape, run_job.seed, run_job.task_type,
-        )
 
         # ── 算法前置适配（数据 + 参数）──
         X_train, X_test, model_params, y_train, y_test = preprocess_for_model(
@@ -186,12 +315,34 @@ def train_model(run_job: RunJob) -> RunValue:
             model_params,
             run_job.y_train, run_job.y_test,
             task_type=run_job.task_type,
+            dataset=dataset,
         )
+
+        # ── 类别分布统计（用于日志与 QDA 可行性判断）──
+        if run_job.task_type == "classification":
+            n_classes, min_class_count = _class_count_stats(y_train)
+        else:
+            n_classes, min_class_count = None, None
+
+        log.info(
+            "Training %-25s | dataset=%s | X_train=%s | n_classes=%s | "
+            "min_class=%s | seed=%d | task=%s",
+            choice, dataset, X_train.shape, n_classes, min_class_count,
+            run_job.seed, run_job.task_type,
+        )
+
+        # ── QDA：某类只有 1 条样本时协方差不可估计 → 直接跳过 ──
+        if (run_job.task_type == "classification" and choice == "qda"
+                and min_class_count is not None and min_class_count < 2):
+            raise _TrialSkipped(
+                f"qda skipped: smallest class has {min_class_count} training "
+                f"sample(s) (need >= 2) | n_classes={n_classes} | "
+                f"dataset={dataset}"
+            )
 
         # ── 构建与训练 ──
         _start = time.time()
         n_features = X_train.shape[1]
-        n_classes = len(np.unique(y_train)) if run_job.task_type == "classification" else None
         model = build_model_from_config(
             choice, model_params, run_job.seed,
             task_type=run_job.task_type,
@@ -216,9 +367,19 @@ def train_model(run_job: RunJob) -> RunValue:
                 y_test, y_pred, y_proba, run_job.metric, _elapsed,
             )
 
+    except _TrialSkipped as e:
+        # 可预期的“数学上不可行”trial：单行 warning，不打印 traceback。
+        log.warning("Trial skipped: %s | choice=%s | seed=%d | task=%s",
+                    e, choice, run_job.seed, run_job.task_type)
+        return RunValue(
+            default=float("inf"),
+            elapsed_seconds=0.0,
+            error_msg=str(e),
+            status="CRASHED",
+        )
     except Exception as e:
-        log.error("Training failed: %s | choice=%s | seed=%d | task=%s",
-                  e, choice, run_job.seed, run_job.task_type)
+        log.error("Training failed: %s | dataset=%s | choice=%s | seed=%d | task=%s",
+                  e, dataset, choice, run_job.seed, run_job.task_type)
         log.debug("Model params: %s", model_params)
         traceback.print_exc()
         return RunValue(
@@ -241,25 +402,70 @@ def _compute_classification_metrics(
     elapsed: float,
 ) -> RunValue:
     """计算所有分类评估指标。"""
-    n_classes = len(np.unique(y_test))
-    avg = "macro" if n_classes > 2 else "binary"
-    _f1 = f1_score(y_test, y_pred, average=avg)
-    _precision = precision_score(y_test, y_pred, average=avg)
-    _recall = recall_score(y_test, y_pred, average=avg)
+    # 平均方式必须基于 y_test 与 y_pred 的**并集**：若测试集缺少某类而模型
+    # 仍预测出该类（极端稀有类切分下常见），仅看 y_test 会误判为二分类并触发
+    # "Target is multiclass but average='binary'"。
+    _labels = np.unique(np.concatenate([
+        np.asarray(y_test).ravel(), np.asarray(y_pred).ravel(),
+    ]))
+    if len(_labels) > 2 or len(_labels) < 2:
+        _avg, _metric_kwargs = "macro", {}
+    else:
+        # 二分类：显式指定 pos_label，兼容非 {0,1} 的标签取值。
+        _avg, _metric_kwargs = "binary", {"pos_label": _labels[-1], "zero_division": 0}
+    _f1 = f1_score(y_test, y_pred, average=_avg, **_metric_kwargs)
+    _precision = precision_score(y_test, y_pred, average=_avg, **_metric_kwargs)
+    _recall = recall_score(y_test, y_pred, average=_avg, **_metric_kwargs)
     _accuracy = accuracy_score(y_test, y_pred)
 
     # 概率依赖的指标（可能不可用，如 SGD with hinge loss）
     _roc_auc = 0.0
     _log_loss_val = float("inf")
     if y_proba is not None:
+        # 注意 _safe_predict_proba 对二分类返回 1-D（正类概率），多分类返回 2-D。
+        y_test_arr = np.asarray(y_test).ravel()
+        proba = np.asarray(y_proba)
+        proba_ncols = proba.shape[1] if proba.ndim == 2 else 2
+
+        # log_loss：显式给出完整标签序列。测试集缺少某一类时，probabilities
+        # 仍按训练集的全部类别展开，不给 labels 会抛 "y_true and y_pred
+        # contain different number of classes"。
         try:
-            if n_classes > 2:
-                _roc_auc = roc_auc_score(y_test, y_proba, multi_class='ovr', average='macro')
+            if proba.ndim == 1:
+                _log_loss_val = log_loss(y_test_arr, proba)
             else:
-                _roc_auc = roc_auc_score(y_test, y_proba)
-            _log_loss_val = log_loss(y_test, y_proba)
-        except Exception:
-            log.warning("Probability-based metrics failed, falling back", exc_info=True)
+                _log_loss_val = log_loss(
+                    y_test_arr, proba, labels=np.arange(proba_ncols),
+                )
+        except Exception as exc:
+            # 属可预期回退（目标指标 accuracy 不受影响），单行记录即可，
+            # 不再打印整段 traceback 污染日志。
+            log.warning("log_loss 计算失败，回退默认值: %s", exc)
+
+        # roc_auc：按 y_test 中实际出现的类别逐类做 one-vs-rest，再 macro
+        # 平均。不能把 proba 按 present 列切片后仍传 multi_class='ovr'
+        # （sklearn 会要求概率在各类上求和为 1），也不能直接传
+        # multi_class（测试集缺类时会抛异常并静默回退为 0）。
+        try:
+            if proba.ndim == 1:
+                _roc_auc = roc_auc_score(y_test_arr, proba)
+            else:
+                _aucs = []
+                for _cls in np.unique(y_test_arr):
+                    try:
+                        _cls_idx = int(_cls)
+                    except (TypeError, ValueError):
+                        continue
+                    if not (0 <= _cls_idx < proba_ncols):
+                        continue
+                    _binary = (y_test_arr == _cls).astype(int)
+                    if _binary.min() == _binary.max():
+                        # 该类在测试集中只出现一种取值，AUC 无定义。
+                        continue
+                    _aucs.append(roc_auc_score(_binary, proba[:, _cls_idx]))
+                _roc_auc = float(np.mean(_aucs)) if _aucs else 0.0
+        except Exception as exc:
+            log.warning("roc_auc 计算失败，回退默认值: %s", exc)
 
     # 最小化损失
     _default = get_metric(metric).compute_loss(y_test, y_pred, y_proba)
@@ -335,6 +541,20 @@ def _extract_model_params(config: Configuration, choice: str) -> dict:
     return params
 
 
+def _stable_sigmoid(scores: np.ndarray) -> np.ndarray:
+    """数值稳定的 sigmoid，避免 ``exp(-x)`` 在极端分数下溢出。"""
+    scores = np.nan_to_num(
+        np.asarray(scores, dtype=float),
+        nan=0.0, posinf=_SCALED_CLIP, neginf=-_SCALED_CLIP,
+    )
+    out = np.empty_like(scores)
+    positive = scores >= 0
+    out[positive] = 1.0 / (1.0 + np.exp(-scores[positive]))
+    exp_neg = np.exp(scores[~positive])
+    out[~positive] = exp_neg / (1.0 + exp_neg)
+    return out
+
+
 def _safe_predict_proba(
     model, X: np.ndarray,
 ) -> Optional[np.ndarray]:
@@ -344,21 +564,41 @@ def _safe_predict_proba(
     """
     if hasattr(model, "predict_proba"):
         try:
-            proba = model.predict_proba(X)
-            return proba[:, 1] if proba.shape[1] == 2 else proba
+            proba = np.asarray(model.predict_proba(X), dtype=float)
+            proba = np.nan_to_num(proba, nan=0.0, posinf=1.0, neginf=0.0)
+
+            if proba.ndim == 1:
+                return np.clip(proba, 0.0, 1.0)
+
+            if proba.shape[1] == 2:
+                return np.clip(proba[:, 1], 0.0, 1.0)
+
+            # 多分类：消除非有限值后按行归一化，保证 log_loss 可用。
+            row_sums = proba.sum(axis=1, keepdims=True)
+            bad = row_sums <= 1e-12
+            if np.any(bad):
+                proba[bad.ravel()] = 1.0 / proba.shape[1]
+            else:
+                proba = proba / row_sums
+            return proba
         except Exception:
             log.warning("predict_proba failed, falling back to decision_function", exc_info=True)
+
     if hasattr(model, "decision_function"):
         try:
-            scores = model.decision_function(X)
+            scores = np.asarray(model.decision_function(X), dtype=float)
             # 用 scores.ndim 判断分类模式（避免 y_pred 不完整导致分支错误）
             # ndim==1 → 二分类（单条边界）→ sigmoid
             # ndim==2 → 多分类 OVR（每条类别一条边界）→ softmax
             if scores.ndim == 1:
                 # 二分类：与上面的 predict_proba 分支保持同一约定（1-D 正类概率），
                 # 否则下游 roc_auc_score / log_loss 会因 (n, 2) 报错。
-                return 1.0 / (1.0 + np.exp(-scores))
+                return _stable_sigmoid(scores)
             else:
+                scores = np.nan_to_num(
+                    scores, nan=0.0,
+                    posinf=_SCALED_CLIP, neginf=-_SCALED_CLIP,
+                )
                 exp_scores = np.exp(scores - np.max(scores, axis=1, keepdims=True))
                 proba = exp_scores / np.sum(exp_scores, axis=1, keepdims=True)
                 if np.all(np.isfinite(proba)):

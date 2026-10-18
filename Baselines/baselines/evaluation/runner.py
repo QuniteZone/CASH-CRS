@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-from baselines.core.data import load_csv_raw_dataset, preprocess_train_test
+from baselines.core.data import can_stratify, load_csv_raw_dataset, preprocess_train_test
 from baselines.core.history import TrialHistory
 from baselines.core.search_space import build_search_space
 from baselines.core.trainer import train_model
@@ -35,9 +35,20 @@ def run_experiment(
         target_col=exp_config.csv_target_col, drop_cols=exp_config.csv_drop_cols,
         task_type=exp_config.task_type,
     )
+    inner_stratify = None
+    if task_type == "classification":
+        if can_stratify(y_dev, 0.25):
+            inner_stratify = y_dev
+        else:
+            _, _counts = np.unique(np.asarray(y_dev), return_counts=True)
+            log.warning(
+                "Inner validation split: stratification infeasible "
+                "(n=%d, n_classes=%d, min_class=%d) — falling back to random split",
+                len(y_dev), len(_counts), int(_counts.min()),
+            )
     X_train_raw, X_val_raw, y_train_raw, y_val_raw = train_test_split(
         X_dev, y_dev, test_size=0.25, random_state=split_seed,
-        stratify=y_dev if task_type == "classification" else None,
+        stratify=inner_stratify,
     )
     log.info("Raw split 60/20/20: train=%d validation=%d test=%d | task=%s",
              len(X_train_raw), len(X_val_raw), len(X_test_raw), task_type)

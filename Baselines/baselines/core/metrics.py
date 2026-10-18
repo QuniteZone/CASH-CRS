@@ -61,20 +61,57 @@ class MetricInfo:
         # ── 需要概率的指标 ──
         if self.name == "log_loss":
             if y_proba is not None:
-                return float(self.fn(y_true, y_proba))
+                try:
+                    return float(self.fn(y_true, y_proba))
+                except Exception:
+                    # 概率列数与 y_true 类别数不一致（如测试集出现训练集
+                    # 没有的类别）时 log_loss 不可计算。
+                    return float("inf")
             return float("inf")
         if self.name == "roc_auc":
             if y_proba is not None:
                 n_classes = len(np.unique(y_true))
-                if n_classes > 2:
-                    val = float(roc_auc_score(y_true, y_proba, multi_class='ovr', average='macro'))
-                else:
-                    val = float(self.fn(y_true, y_proba))
-                return 1.0 - val
+                proba = np.asarray(y_proba)
+                proba_ncols = proba.shape[1] if proba.ndim == 2 else 2
+                if proba_ncols != n_classes:
+                    # 概率形状与 y_true 类别数不匹配，无法计算 AUC；
+                    # 返回最差损失而不是抛异常中断整个 trial。
+                    return 1.0
+                try:
+                    if n_classes > 2:
+                        val = float(roc_auc_score(
+                            y_true, proba, multi_class='ovr', average='macro',
+                        ))
+                    else:
+                        val = float(self.fn(y_true, proba))
+                    return 1.0 - val
+                except Exception:
+                    return 1.0
             return 1.0  # loss=1.0 when probabilities unavailable
 
         # ── 基于预测值的指标 ──
-        val = float(self.fn(y_true, y_pred))
+        # f1 / precision / recall 的 sklearn 默认 average='binary'，多分类
+        # （或预测标签与真实标签的并集超过 2 类）时会直接抛异常。这里按
+        # 标签并集自动选择 macro / binary，与 trainer.py 中
+        # _compute_classification_metrics 的口径保持一致。
+        kwargs: dict = {}
+        if self.name in ("f1", "precision", "recall"):
+            labels = np.unique(np.concatenate([
+                np.asarray(y_true).ravel(), np.asarray(y_pred).ravel(),
+            ]))
+            kwargs["zero_division"] = 0
+            if len(labels) == 2:
+                kwargs["average"] = "binary"
+                kwargs["pos_label"] = labels[-1]
+            else:
+                kwargs["average"] = "macro"
+        try:
+            val = float(self.fn(y_true, y_pred, **kwargs))
+        except Exception:
+            # 预测标签与真实标签的类别集合不一致（如模型预测出测试集
+            # 没有的类别）时，binary 平均等方式会抛错；返回最差损失，
+            # 让该 trial 仍能以有限分数参与比较，而不是整条 trial 崩溃。
+            return float("inf")
 
         if self.higher_is_better:
             return 1.0 - val  # accuracy, f1, recall, precision, r2
