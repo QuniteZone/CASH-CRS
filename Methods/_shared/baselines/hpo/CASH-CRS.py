@@ -1,0 +1,854 @@
+"""CASH-CRS：原始两阶段多视图检索 + 仅依赖 core 的配置适配。
+
+方法
+----
+第一阶段按原始多视图指数衰减相似度（``S_sim``）对知识库数据集排序；
+第二阶段按 ``config_quality`` 对这些数据集的历史配置排序，并施加每来源
+``n_push`` 上限。随后把 CRS 排序结果表示到共享的 ``ConfigurationSpace`` 中，
+使统一 runner 能像 RS / BO / AMG / AC / LLM-CASH 一样评估它。
+
+依赖边界
+--------
+本方法只引用 ``baselines.core``（类型、模型注册表、搜索空间子空间、历史配置
+适配层）以及 ask/tell 协议必需的 ``baselines.hpo.base.HPO``。它**不**引用
+``baselines.Utils``、``baselines.hpo.ac_repro``、``DATA/Storage`` 或
+``experiences``。读取知识库（SQLite/pickle）与元特征 JSON 文件属于数据访问，
+不属于代码复用。
+
+目标元特征可通过项目的 ``MetaFeatures.extractor`` 在运行时实时抽取（这是
+用户批准的显式例外）。抽取出的原始值会用知识库构建时相同的固定
+SymLog + IQR + MinMax 参数映射到知识库尺度。
+
+第二阶段
+--------
+:meth:`CASHCRS._second_stage_optimize` 是尚未实现的检索后配置优化所保留的
+显式空操作占位。它原样返回 CRS 排序后的候选；审计 JSON 会记录
+``second_stage_config_optimization.status == "not_implemented"``。
+
+协议说明
+--------
+* 目标元特征的解析顺序为：调用方注入的 ``target_features`` → 归一化缓存 →
+  实时抽取。实时抽取默认使用原始**训练集**划分（当 runner 提供
+  ``raw_training_data`` 时），并用 ``Normalization_Stats_iqr.json`` 归一化；
+  缓存条目仍然是**全数据集**元特征。诊断信息会记录实际使用的来源。
+* ``meta_feature_source`` 控制解析路径：``auto``（默认）、``cache``
+  （从不抽取）或 ``extract``（总是抽取）。
+* 默认/随机补充实验属于对照，不是 CRS 推荐，因此被刻意排除
+  （``baseline_configs_added=0``），使方法队列与其他基线的“仅方法队列”
+  协议保持一致。
+* 配置适配永远不会改变历史排序；无法表示的配置会被跳过，绝不按排名补位。
+* 算法资格复现原始知识库的别名语义（包括被折叠进 MLP 家族的外部神经/
+  表格模型名）。core 适配层不会为这些名字悄悄替换成另一个模型：它们仍会
+  参与排序，并在审计中记为 skipped。
+* pickle 索引必须是可信的本地文件（pickle 反序列化可以执行代码）。
+"""
+from __future__ import annotations
+
+import io
+import json
+import math
+import os
+import pickle
+import re
+import sqlite3
+import sys
+import time
+import warnings
+from array import array
+from collections import OrderedDict
+from collections.abc import Mapping
+from contextlib import closing, redirect_stderr, redirect_stdout
+from dataclasses import dataclass, field
+from numbers import Integral
+from pathlib import Path
+from typing import Optional
+
+import numpy as np
+import yaml
+from ConfigSpace.util import deactivate_inactive_hyperparameters
+
+from baselines.core.historical_config import (
+    adapt_configuration,
+    adaptation_status,
+    canonical_algorithm,
+    validate_configuration,
+)
+from baselines.core.models import get_all_model_names
+from baselines.core.types import TrialInfo, TrialValue
+from baselines.hpo.base import HPO
+
+# 该文件位于 Methods/_shared/baselines/hpo/，向上 4 层才是项目根目录，
+# 也就是 Config/、DATA/ 所在的位置（_shared 是整理后新增的一层）。
+ROOT = Path(__file__).resolve().parents[4]
+
+# 原 CRS 知识库 / Utils 注册表中出现的算法家族对应的 core 规范名。
+# 这只是兼容性策略，不是第二份模型注册表：成员资格始终与
+# ``baselines.core.models.get_all_model_names(task_type)`` 取交集，
+# 因此可用性与模型行为由 core 定义，而不是靠复制的类表。
+_ORIGINAL_KB_ALGORITHMS = frozenset({
+    "random_forest", "extra_trees", "gradient_boosting", "hist_gradient_boosting",
+    "decision_tree", "adaboost", "k_nearest_neighbors", "mlp",
+    "libsvm_svc", "liblinear_svc", "gaussian_nb", "bernoulli_nb",
+    "multinomial_nb", "lda", "qda", "sgd", "passive_aggressive",
+    "linear_model", "xgboost", "lightgbm", "catboost",
+    # 这两个族在原始 KB 中有记录，且 core 有真实实现；此前仅因原注册表
+    # 未登记而被排除，现按“一切以 core 实现为主”的原则纳入资格集合。
+    "ridge", "elastic_net",
+})
+
+# 原 Utils 注册表中 LinearSVC 没有对应的回归器。core 为 ``liblinear_svc``
+# 定义了回归子空间，因此资格判定现在以 core 为准，而不是历史注册表；
+# 只有真正仅支持分类的 core 家族仍被排除在回归目标之外。
+_CLASSIFICATION_ONLY = frozenset({
+    "gaussian_nb", "bernoulli_nb", "multinomial_nb", "lda", "qda",
+})
+
+
+def _positive_limit(name, value):
+    if isinstance(value, bool) or not isinstance(value, Integral) or value <= 0:
+        raise ValueError(f"{name} must be a positive integer")
+    return int(value)
+
+
+def _task(task_type):
+    if task_type not in ("classification", "regression"):
+        raise ValueError("CASHCRS requires task_type='classification' or 'regression'")
+
+
+def _views(feature_views, weights):
+    if not isinstance(feature_views, Mapping):
+        raise ValueError("feature_views must be an ordered mapping of YAML views")
+    views = []
+    for name, view in feature_views.items():
+        if name == "feature_nums":
+            continue
+        if not isinstance(view, Mapping) or not isinstance(view.get("feature"), str):
+            raise ValueError(f"Invalid feature view: {name}")
+        names = [f.strip() for f in view["feature"].split(",")]
+        if not names or not all(names):
+            raise ValueError(f"Empty feature name in view: {name}")
+        views.append(names)
+    if isinstance(weights, (str, bytes, Mapping)):
+        raise ValueError("weights must be a sequence of finite signed numbers")
+    try:
+        weights = list(weights)
+    except TypeError as exc:
+        raise ValueError("weights must be a sequence") from exc
+    if not views or len(weights) != len(views):
+        raise ValueError("One weight is required per feature view")
+    weights = [float(w) for w in weights]
+    if not all(math.isfinite(w) for w in weights):
+        raise ValueError("weights must be finite; negative weights are supported")
+    return views, weights
+
+
+def _symlog(value):
+    """2.6.FeatureJsonNormalize.py 使用的对称对数压缩。"""
+    return math.copysign(math.log1p(abs(value)), value)
+
+
+def _prepare_extraction_frames(X, y):
+    """复现知识库构建脚本 ``clean_dataset`` 的预处理。
+
+    数值列用均值填充；object/类别列用众数填充并做标签编码；字符串目标
+    也做标签编码。必须与离线构建保持完全一致，实时抽取的特征才与缓存
+    特征具有相同含义。
+    """
+    import pandas as pd
+    from sklearn.preprocessing import LabelEncoder
+
+    # runner 通常传入 DataFrame，但测试和调用方也可能传数组；
+    # 抽取器在两种情况下都会把列当作具名特征处理。
+    if not hasattr(X, "columns"):
+        X = pd.DataFrame(np.asarray(X))
+    if not hasattr(y, "isnull"):
+        y = pd.Series(np.asarray(y))
+
+    X = X.copy()
+    y = y.copy()
+    X = X.dropna(axis=1, how="all")
+    for column in X.columns:
+        dtype = X[column].dtype
+        if (pd.api.types.is_object_dtype(dtype)
+                or pd.api.types.is_string_dtype(dtype)
+                or isinstance(dtype, pd.CategoricalDtype)):
+            mode = X[column].mode()
+            X[column] = X[column].fillna(mode.iloc[0] if not mode.empty else "Unknown")
+            X[column] = LabelEncoder().fit_transform(X[column].astype(str))
+        else:
+            mean = X[column].mean()
+            X[column] = X[column].fillna(mean if not pd.isna(mean) else 0)
+    if y.isnull().any():
+        dtype = y.dtype
+        if (pd.api.types.is_object_dtype(dtype)
+                or pd.api.types.is_string_dtype(dtype)
+                or isinstance(dtype, pd.CategoricalDtype)):
+            mode = y.mode()
+            y = y.fillna(mode.iloc[0] if not mode.empty else "Unknown")
+        else:
+            mean = y.mean()
+            y = y.fillna(mean if not pd.isna(mean) else 0)
+    if (pd.api.types.is_object_dtype(y.dtype)
+            or pd.api.types.is_string_dtype(y.dtype)
+            or isinstance(y.dtype, pd.CategoricalDtype)):
+        y = pd.Series(LabelEncoder().fit_transform(y.astype(str)), index=y.index)
+    return X, y
+
+
+def _extract_meta_features(X, y, task_type, seed=42):
+    """运行一次项目抽取器，返回其 168 个原始特征。
+
+    抽取器在若干位置会消耗全局 NumPy 随机数状态，因此调用方先设置种子，
+    结束后恢复原状态，避免扰动优化器。
+    """
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    # extractor.py 在导入时会调用 warnings.filterwarnings("ignore")；
+    # 这里恢复调用方的过滤器，避免一次抽取把整个优化器运行的警告都静音。
+    saved_filters = warnings.filters[:]
+    try:
+        from MetaFeatures import extractor as extractor_module
+        from MetaFeatures.extractor import MetaFeatureExtractor
+    except ImportError as exc:  # pragma: no cover - depends on project layout
+        raise ImportError(
+            "Real-time meta-feature extraction requires MetaFeatures.extractor. "
+            "Run from the repository root or add it to PYTHONPATH."
+        ) from exc
+    finally:
+        warnings.filters[:] = saved_filters
+    if not getattr(extractor_module, "PYMFE_AVAILABLE", True):
+        warnings.warn(
+            "pymfe is not installed, so 34 of 168 meta-features will be zero and "
+            "retrieval quality will degrade. Install pymfe==0.4.3.",
+            RuntimeWarning, stacklevel=2,
+        )
+    X, y = _prepare_extraction_frames(X, y)
+    state = np.random.get_state()
+    np.random.seed(seed)
+    try:
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            payload, _ = MetaFeatureExtractor(enable_implicit=False).run(
+                X, y, task_type=1 if task_type == "classification" else 0)
+    finally:
+        np.random.set_state(state)
+    features = payload.get("meta_features") if isinstance(payload, Mapping) else None
+    if not isinstance(features, Mapping) or not features:
+        raise RuntimeError("Meta-feature extractor returned no features")
+    cleaned = {}
+    for key, value in features.items():
+        try:
+            number = float(value)
+        except (TypeError, ValueError):
+            number = 0.0
+        cleaned[str(key)] = number if math.isfinite(number) else 0.0
+    return cleaned
+
+
+def _normalize_meta_features(features, stats, clip_min=0.0, clip_max=1.0):
+    """应用知识库固定的 SymLog + IQR + MinMax 映射。
+
+    ``stats`` 中的值是 SymLog 空间里的 ``{lower, upper}`` 边界，与
+    2.6.FeatureJsonNormalize.py 写出的格式完全一致。缺少某特征的统计量时，
+    使用与离线流程相同的截断 SymLog 回退。
+    """
+    if not isinstance(stats, Mapping) or not stats:
+        raise ValueError("Normalization statistics must be a nonempty mapping")
+    if clip_max <= clip_min:
+        raise ValueError("clip_max must exceed clip_min")
+
+    def _map(name, value):
+        spec = stats.get(name)
+        compressed = _symlog(float(value))
+        if not isinstance(spec, Mapping) or "lower" not in spec or "upper" not in spec:
+            return max(clip_min, min(clip_max, compressed))
+        lower, upper = float(spec["lower"]), float(spec["upper"])
+        if upper <= lower:
+            return (clip_min + clip_max) / 2.0
+        return max(clip_min, min(clip_max, (compressed - lower) / (upper - lower)))
+
+    normalized = {name: _map(name, value) for name, value in features.items()}
+    # 抽取器只返回部分特征时，缺失项按原始值 0 处理，与下游在目标特征
+    # 缺失时采用的零填充保持一致。
+    for name in stats:
+        normalized.setdefault(name, _map(name, 0.0))
+    return normalized
+
+
+def _safe_float(value):
+    if value is None:
+        return 0.0
+    if isinstance(value, float) and math.isnan(value):
+        return 0.0
+    return float(value)
+
+
+def _distance(left, right, features):
+    squared = 0.0
+    for name in features:
+        delta = _safe_float(left.get(name)) - _safe_float(right.get(name))
+        squared += delta * delta
+    return math.sqrt(squared)
+
+
+def get_dataset_series(file_name):
+    """精确复现原始留一法的数据集系列归一化。"""
+    name = str(file_name).replace(".csv", "")
+    name = re.sub(r"_\d+$", "", name)
+    while True:
+        match = re.search(r"(?:[-_][A-Za-z]*\d+[A-Za-z]*|\d+)$", name)
+        if not match:
+            break
+        name = name[:match.start()]
+    return name
+
+
+def compute_sim(target_features, dataset_features, feature_views, weights,
+                excluded_names=None, excluded_series=None):
+    """返回原始格式的 (dataset, similarity, {}) 元组，并保持平局稳定。
+
+    Dmax 在排除任何数据集之前基于整个知识库计算。缺失/NaN 值独立置零；
+    Dmax 为零时取 1.0。原始衰减系数始终为 0.1。
+    """
+    if not isinstance(target_features, Mapping) or not isinstance(dataset_features, Mapping):
+        raise ValueError("Target and dataset features must be mappings")
+    views, weights = _views(feature_views, weights)
+    all_features = list(dataset_features.values())
+    maxima = []
+    for features in views:
+        maximum = 0.0
+        for i in range(len(all_features)):
+            for j in range(i + 1, len(all_features)):
+                distance = _distance(all_features[i], all_features[j], features)
+                if distance > maximum:
+                    maximum = distance
+        maxima.append(maximum if maximum > 0 else 1.0)
+    result = []
+    for name, features in dataset_features.items():
+        if excluded_names and name in excluded_names:
+            continue
+        if excluded_series and get_dataset_series(name) in excluded_series:
+            continue
+        similarity = 0.0
+        for view, weight, maximum in zip(views, weights, maxima):
+            similarity += weight * math.exp(-_distance(target_features, features, view) / (0.1 * maximum))
+        result.append((name, similarity, {}))
+    result.sort(key=lambda item: item[1], reverse=True)
+    return result
+
+
+def _compatible_algos(algo_types_list, task_type):
+    """按 core 模型解析任务兼容性语义。
+
+    资格由 :func:`baselines.core.models.get_all_model_names` 与知识库中
+    确有历史记录的家族取交集决定。``ridge`` 和 ``elastic_net`` 现在被纳入，
+    因为 core 实现了它们；原始字符串 ``liblinear_svc`` 也像其他算法名一样
+    通过 core 适配层解析。七个外部神经/表格模型已完全不在知识库中，因此
+    既不需要、也不允许把它们兼容别名到 MLP。
+    """
+    _task(task_type)
+    supported = _ORIGINAL_KB_ALGORITHMS & set(get_all_model_names(task_type))
+    if task_type == "regression":
+        supported -= _CLASSIFICATION_ONLY
+    compatible = set()
+    for idx, algorithm in enumerate(algo_types_list):
+        if not isinstance(algorithm, str):
+            continue
+        canonical = canonical_algorithm(algorithm)
+        if canonical in supported:
+            compatible.add(idx)
+    return compatible
+
+
+def select_candidates(dataset_sim_list, records_by_ds, algo_types_list, task_type,
+                      top_k_sim, top_k_config, n_push):
+    """返回原始七元组，尚未做任何适配/过滤。"""
+    top_k_sim = _positive_limit("top_k_sim", top_k_sim)
+    top_k_config = _positive_limit("top_k_config", top_k_config)
+    n_push = _positive_limit("n_push", n_push)
+    compatible = _compatible_algos(algo_types_list, task_type)
+    candidates = []
+    for ds_name, similarity, _ in dataset_sim_list[:top_k_sim]:
+        records = records_by_ds.get(ds_name)
+        if not records:
+            continue
+        qualities = np.asarray(records["config_qualities"], dtype=np.float32)
+        ranks = np.asarray(records["ranks"], dtype=np.float32)
+        algorithms = np.asarray(records["algos"], dtype=np.int8)
+        indices = np.where(np.isin(algorithms, list(compatible)))[0]
+        indices = indices[qualities[indices] > 0]
+        if not len(indices):
+            continue
+        eligible = qualities[indices]
+        local = (np.arange(len(indices)) if len(indices) <= n_push else
+                 np.argpartition(-eligible, n_push - 1)[:n_push])
+        for position in local:
+            idx = int(indices[position])
+            quality = float(qualities[idx])
+            candidates.append((quality, records["ids"][idx], ds_name, similarity,
+                               int(algorithms[idx]), quality, float(ranks[idx])))
+    candidates.sort(key=lambda item: -item[0])
+    final = []
+    source_count = {}
+    for candidate in candidates:
+        if len(final) >= top_k_config:
+            break
+        source = candidate[2]
+        count = source_count.get(source, 0)
+        if count >= n_push:
+            continue
+        source_count[source] = count + 1
+        final.append(candidate)
+    return final
+
+
+def _resolve_env_vars(value):
+    if isinstance(value, str):
+        return re.sub(r'\$\{(\w+)\}', lambda match: os.environ.get(match.group(1), match.group(0)), value)
+    if isinstance(value, dict):
+        return {key: _resolve_env_vars(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_resolve_env_vars(item) for item in value]
+    return value
+
+
+def _path(value):
+    path = Path(value).expanduser()
+    return path if path.is_absolute() else ROOT / path
+
+
+def _read_index(connection, db_path, index_path):
+    if index_path is not None and index_path.is_file() and (
+        not db_path.exists() or index_path.stat().st_mtime > db_path.stat().st_mtime
+    ):
+        with index_path.open("rb") as stream:
+            index = pickle.load(stream)  # 仅限可信的本地原始格式快照。
+        if not isinstance(index, tuple) or len(index) != 4:
+            raise ValueError("KB index must contain the original four-element tuple")
+        features, records, algorithms, total = index
+        if not isinstance(features, Mapping) or not isinstance(records, Mapping) or not isinstance(algorithms, list):
+            raise ValueError("Malformed KB index mappings/algorithm list")
+        for rows in records.values():
+            if not all(key in rows for key in ("ids", "norms", "ranks", "config_qualities", "algos")):
+                raise ValueError("KB index lacks original score arrays; disable it to rescan")
+            if any(len(rows[key]) != len(rows["ids"]) for key in ("norms", "ranks", "config_qualities", "algos")):
+                raise ValueError("KB index contains unequal record-array lengths")
+        return index, "trusted_pickle"
+    features, records = OrderedDict(), OrderedDict()
+    algorithms, algorithm_indices = [], {}
+    cursor = connection.execute("SELECT key, value FROM kv_store")
+    while True:
+        batch = cursor.fetchmany(50000)
+        if not batch:
+            break
+        for key, value in batch:
+            try:
+                record = json.loads(value)
+            except json.JSONDecodeError:
+                continue
+            metadata = record.get("Dataset_Meta_Info", {})
+            name = metadata.get("Name")
+            if not name:
+                continue
+            if name not in features:
+                explicit = metadata.get("Meta_Features", {}).get("Explicit", {})
+                if not explicit:
+                    continue
+                features[name] = explicit
+            performance = record.get("Performance_Outcomes", {})
+            norm = float(performance.get("Normalized_Score", 0.0) or 0.0)
+            rank = float(performance.get("Rank_Score", 0.0) or 0.0)
+            quality = float(performance.get("Config_Quality", 0.0) or 0.0)
+            algorithm = record.get("Algorithm_Configuration", {}).get("Algorithm", "")
+            if algorithm not in algorithm_indices:
+                if len(algorithms) >= 128:
+                    raise ValueError("Original KB signed-byte schema supports at most 128 algorithms")
+                algorithm_indices[algorithm] = len(algorithms)
+                algorithms.append(algorithm)
+            if name not in records:
+                records[name] = {"ids": [], "norms": array("f"), "ranks": array("f"),
+                                 "config_qualities": array("f"), "algos": array("b")}
+            rows = records[name]
+            rows["ids"].append(key)
+            rows["norms"].append(norm)
+            rows["ranks"].append(rank)
+            rows["config_qualities"].append(quality)
+            rows["algos"].append(algorithm_indices[algorithm])
+    return (features, records, algorithms, sum(len(r["ids"]) for r in records.values())), "sqlite_scan"
+
+
+def _json_safe(value):
+    """仅用于审计的转换：非有限数值转成显式字符串，而不是 null。"""
+    if isinstance(value, np.generic):
+        value = value.item()
+    if isinstance(value, float) and not math.isfinite(value):
+        return str(value)
+    if isinstance(value, Mapping):
+        return {str(k): _json_safe(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple, np.ndarray)):
+        return [_json_safe(v) for v in value]
+    return value
+
+
+@dataclass
+class CASHCRS(HPO):
+    """有限的 CRS 队列；预算与 trial 历史持久化由调用方负责。
+
+    路径为 None 时使用 YAML 默认值；相对路径以仓库根目录为基准；
+    index_path=False 禁用可信 pickle 加载。初始化在首次 ask() 时惰性执行。
+    raw_training_data 同时向适配器提供 ``n_features``，并在缓存条目不存在时
+    提供用于抽取目标元特征的数据行。注入的 target_features 必须已经处于
+    知识库尺度。
+    """
+    config_path: Optional[str] = None
+    kb_path: Optional[str] = None
+    index_path: object = None
+    meta_cache_path: Optional[str] = None
+    meta_feature_source: Optional[str] = None
+    normalization_stats_path: Optional[str] = None
+    target_features: Optional[dict] = None
+    top_k_sim: Optional[int] = None
+    top_k_config: Optional[int] = None
+    n_push: Optional[int] = None
+    leave_one_out: Optional[bool] = None
+    weights: object = None
+    raw_training_data: Optional[tuple] = None
+    recommendation: dict = field(default_factory=dict, init=False)
+    diagnostics: dict = field(default_factory=dict, init=False)
+    _queue: list = field(default_factory=list, init=False, repr=False)
+    _position: int = field(default=0, init=False, repr=False)
+    _initialized: bool = field(default=False, init=False, repr=False)
+    _second_stage_status: dict = field(default_factory=dict, init=False, repr=False)
+
+    def __post_init__(self):
+        _task(self.exp_config.task_type)
+        for name in ("top_k_sim", "top_k_config", "n_push"):
+            value = getattr(self, name)
+            if value is not None:
+                _positive_limit(name, value)
+        if self.leave_one_out is not None and not isinstance(self.leave_one_out, bool):
+            raise ValueError("leave_one_out must be boolean")
+        if self.meta_feature_source is not None:
+            if (not isinstance(self.meta_feature_source, str)
+                    or self.meta_feature_source.lower() not in {"auto", "cache", "extract"}):
+                raise ValueError("meta_feature_source must be 'auto', 'cache' or 'extract'")
+        if self.target_features is not None and (
+            not isinstance(self.target_features, Mapping) or not self.target_features or "error" in self.target_features
+        ):
+            raise ValueError("target_features must be a nonempty feature mapping without an error entry")
+        for name in ("config_path", "kb_path", "meta_cache_path",
+                     "normalization_stats_path", "index_path"):
+            value = getattr(self, name)
+            if value is None or (name == "index_path" and value is False):
+                continue
+            if not isinstance(value, (str, Path)) or not str(value):
+                raise ValueError(f"{name} must be a nonempty path")
+        if self.raw_training_data is not None:
+            if not isinstance(self.raw_training_data, (tuple, list)) or len(self.raw_training_data) != 2:
+                raise ValueError("raw_training_data must be (X, y)")
+            shape = getattr(self.raw_training_data[0], "shape", ())
+            if len(shape) != 2 or shape[1] <= 0:
+                raise ValueError("raw_training_data X must have a positive feature dimension")
+
+    def _cached_metadata(self, name, paths, *, allow_raw):
+        if self.meta_cache_path is not None:
+            cache_path = _path(self.meta_cache_path)
+            source = "explicit_metadata_cache"
+            if not cache_path.is_file():
+                raise FileNotFoundError(f"Explicit metadata cache does not exist: {cache_path}")
+        else:
+            cache_path = _path(paths["meta_norm_cache"])
+            source = "normalized_full_dataset_cache"
+            if not cache_path.is_file():
+                if not allow_raw:
+                    return None, {"cache_path": str(cache_path),
+                                  "cache_source": "normalized_cache_missing"}
+                cache_path = _path(paths["meta_cache"])
+                source = "raw_full_dataset_cache"
+        with cache_path.open(encoding="utf-8") as stream:
+            cache = json.load(stream)
+        if not isinstance(cache, Mapping):
+            raise ValueError("Metadata cache must map dataset names to feature mappings")
+        features = cache.get(name)
+        if not isinstance(features, dict) or not features or "error" in features:
+            return None, {"cache_path": str(cache_path), "cache_source": source}
+        if source == "raw_full_dataset_cache":
+            warnings.warn("Normalized CRS meta cache unavailable; using original raw full-dataset cache. "
+                          "Its scale may differ from KB features; this is not train-only metadata.",
+                          RuntimeWarning, stacklevel=2)
+        return dict(features), {"metadata_source": source,
+                                "metadata_path": str(cache_path),
+                                "train_only_metadata": False}
+
+    def _extraction_frames(self):
+        """返回用于实时抽取的 (X, y, source)。
+
+        优先使用 runner 提供的原始训练集划分，确保目标/测试行不会影响元特征。
+        没有该划分时，完整读取配置的 CSV，与知识库构建方式一致。
+        """
+        if self.raw_training_data is not None:
+            X, y = self.raw_training_data
+            return X, y, "raw_training_split"
+        csv_path = self.exp_config.csv_path
+        if not csv_path:
+            raise ValueError(
+                "Real-time target meta-feature extraction requires raw_training_data "
+                "or ExperimentConfig.csv_path"
+            )
+        import pandas as pd
+        frame = pd.read_csv(csv_path)
+        drop_cols = [c for c in (self.exp_config.csv_drop_cols or []) if c in frame.columns]
+        if drop_cols:
+            frame = frame.drop(columns=drop_cols)
+        target_col = self.exp_config.csv_target_col
+        if target_col is None:
+            target_col = frame.columns[-1]
+        if target_col not in frame.columns:
+            raise KeyError(
+                f"Target column {target_col!r} not found in {csv_path}; "
+                f"available: {list(frame.columns)}"
+            )
+        return frame.drop(columns=[target_col]), frame[target_col], "full_dataset"
+
+    def _normalization_stats(self, paths):
+        stats_path = _path(
+            self.normalization_stats_path
+            or Path(paths["raw_sources_data"]) / "Normalization_Stats_iqr.json"
+        )
+        if not stats_path.is_file():
+            raise FileNotFoundError(
+                f"Normalization statistics not found: {stats_path}. Generate them "
+                "with DATA/raw_sources/pipelines/2.6.FeatureJsonNormalize.py or pass "
+                "normalization_stats_path."
+            )
+        with stats_path.open(encoding="utf-8") as stream:
+            stats = json.load(stream)
+        if not isinstance(stats, Mapping) or not stats:
+            raise ValueError("Normalization statistics must be a nonempty mapping")
+        return stats, stats_path
+
+    def _extract_target_metadata(self, paths):
+        start = time.perf_counter()
+        X, y, data_source = self._extraction_frames()
+        features = _extract_meta_features(
+            X, y, self.exp_config.task_type, seed=self.exp_config.random_state
+        )
+        stats, stats_path = self._normalization_stats(paths)
+        features = _normalize_meta_features(features, stats)
+        split = "train_split" if data_source == "raw_training_split" else "full_dataset"
+        return features, {
+            "metadata_source": f"extracted_{split}",
+            "metadata_path": str(stats_path),
+            "train_only_metadata": split == "train_split",
+            "extraction_data_source": data_source,
+            "extraction_seed": self.exp_config.random_state,
+            "extracted_feature_count": len(features),
+            "normalization": "symlog_iqr_minmax",
+            "extraction_time_s": round(time.perf_counter() - start, 6),
+        }
+
+    def _target_metadata(self, name, paths):
+        if self.target_features is not None:
+            return dict(self.target_features), {
+                "metadata_source": "caller_injected",
+                "train_only_metadata": "not_verified",
+            }
+        mode = (self.meta_feature_source or "auto").lower()
+        cache_info = None
+        if mode != "extract":
+            features, cache_info = self._cached_metadata(
+                name, paths, allow_raw=(mode == "cache")
+            )
+            if features is not None:
+                return features, cache_info
+        if mode == "cache":
+            raise ValueError(
+                f"No usable metadata for {name!r} in {cache_info['cache_path']}; "
+                "provide target_features, use meta_feature_source='extract', or add "
+                "a suitable cache entry"
+            )
+        features, diagnostics = self._extract_target_metadata(paths)
+        if cache_info is not None:
+            diagnostics["cache_miss"] = cache_info
+        return features, diagnostics
+
+    def _second_stage_optimize(self, candidates, *, n_features=None):
+        """第二阶段配置优化占位（尚未实现）。
+
+        原 CASH-CRS 在 Phase 2 之后只按历史 ``config_quality`` 排序并施加同源
+        ``n_push`` 约束，没有再对入选配置做局部搜索、迁移或重新调参。本方法
+        为后续第二阶段保留稳定接口：接收 Phase 2 的七元组候选并返回同结构
+        候选。当前实现原样返回，不改变顺序、不补位、不写入 trial history。
+
+        参数
+        ----
+        candidates : list[tuple]
+            ``(quality, record_id, dataset, similarity, algo_idx, quality,
+            historical_rank)``，来自 :func:`select_candidates`。
+        n_features : int 或 None
+            目标数据集原始特征维度，供未来的局部优化器使用。
+
+        返回
+        ----
+        list[tuple]
+            与原 CRS 排序一致的七元组列表。
+        """
+        self._second_stage_status = {
+            "stage": "post_retrieval_config_optimization",
+            "status": "not_implemented",
+            "input_candidates": len(candidates),
+            "output_candidates": len(candidates),
+            "n_features": n_features,
+            "note": ("预留接口：第二阶段配置优化尚未实现；当前按 CRS 原始排序"
+                     "原样输出，不改变排序或补位。"),
+        }
+        return candidates
+
+    def _ensure_ready(self):
+        if self._initialized:
+            return
+        with _path(self.config_path or "Config/default.yaml").open(encoding="utf-8") as stream:
+            config = yaml.safe_load(stream)
+        if not isinstance(config, Mapping):
+            raise ValueError("CRS YAML must be a mapping")
+        config = _resolve_env_vars(config)
+        paths, retrieval, meta = config["paths"], config.get("retrieval", {}), config["meta_features"]
+        defaults = {"top_k_sim": 30, "top_k_config": 25, "n_push": 2}
+        limits = {name: _positive_limit(name, getattr(self, name) if getattr(self, name) is not None
+                                       else retrieval.get(name, default))
+                  for name, default in defaults.items()}
+        leave_out = retrieval.get("leave_one_out", True) if self.leave_one_out is None else self.leave_one_out
+        if not isinstance(leave_out, bool):
+            raise ValueError("leave_one_out must be boolean")
+        weights = meta["weights"] if self.weights is None else self.weights
+        _, weights = _views(meta["feature_views"], weights)
+        identity = self.exp_config.dataset or self.exp_config.csv_path
+        if not identity:
+            raise ValueError("CASHCRS requires dataset or csv_path for target identity/exclusion")
+        name = Path(identity).stem
+
+        feature_start = time.perf_counter()
+        target, metadata_diagnostics = self._target_metadata(name, paths)
+        selection = config.get("feature_selection", {})
+        if selection.get("enabled", True):
+            kept = config.get("kept_features", [])
+            target = {feature: target.get(feature, 0.0) for feature in kept}
+        feature_extract_time = time.perf_counter() - feature_start
+
+        excluded_series = {get_dataset_series(name)} if leave_out else None
+        db_path = _path(self.kb_path or paths["sqlite_db"])
+        index_value = paths.get("kb_index") if self.index_path is None else self.index_path
+        index_path = _path(index_value) if index_value else None
+        n_features = int(self.raw_training_data[0].shape[1]) if self.raw_training_data is not None else None
+        diagnostics = dict(metadata_diagnostics, fair_isolation_claim=False,
+                           weights=weights, excluded_names=[name],
+                           excluded_series=sorted(excluded_series or []),
+                           supplementary_comparators="intentionally_excluded",
+                           baseline_generation=("runner evaluates the method queue only; "
+                                                "default/random comparators are not CRS recommendations"),
+                           adaptations=[])
+        queue = []
+        # as_uri 会转义空格和 URI 分隔符；mode=ro 绝不会创建数据库。
+        with closing(sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True)) as connection:
+            (features, records, algorithms, total), index_source = _read_index(connection, db_path, index_path)
+
+            phase1_start = time.perf_counter()
+            similarities = compute_sim(target, features, meta["feature_views"], weights,
+                                       excluded_names={name}, excluded_series=excluded_series)
+            phase1_time = time.perf_counter() - phase1_start
+
+            phase2_start = time.perf_counter()
+            candidates = select_candidates(similarities, records, algorithms, self.exp_config.task_type, **limits)
+            phase2_time = time.perf_counter() - phase2_start
+
+            second_stage_start = time.perf_counter()
+            candidates = self._second_stage_optimize(candidates, n_features=n_features)
+            second_stage_time = time.perf_counter() - second_stage_start
+
+            selected = similarities[:limits["top_k_sim"]]
+            compatible = _compatible_algos(algorithms, self.exp_config.task_type)
+            total_compatible = sum(int(np.isin(np.asarray(records[ds]["algos"], dtype=np.int8),
+                                               list(compatible)).sum()) for ds, _, _ in selected if ds in records)
+            recommendation = {
+                "file_name": identity, "task_type": self.exp_config.task_type, "status": "completed",
+                "feature_extract_time_s": round(feature_extract_time, 6),
+                "phase1_time_s": round(phase1_time, 6),
+                "phase2_time_s": round(phase2_time, 6),
+                "second_stage_time_s": round(second_stage_time, 6),
+                "output_build_time_s": 0.0,
+                "n_candidate_datasets": len(similarities), "top_k_sim": limits["top_k_sim"],
+                "selected_datasets": [{"name": ds, "s_sim": round(sim, 6)} for ds, sim, _ in selected],
+                "total_compat_records": total_compatible, "top_k_configs": limits["top_k_config"],
+                "n_push": limits["n_push"], "selected_configs_count": len(candidates),
+                "baseline_configs_added": 0, "kb_dataset_excluded": name,
+                "second_stage_config_optimization": dict(self._second_stage_status),
+                "recommended_configs": [], "config_details": {},
+            }
+            output_start = time.perf_counter()
+            for rank, (score, rid, ds, similarity, algo_idx, quality, historical_rank) in enumerate(candidates, 1):
+                algorithm = algorithms[algo_idx]
+                row = connection.execute("SELECT value FROM kv_store WHERE key = ?", (rid,)).fetchone()
+                record = json.loads(row[0]) if row else None
+                params = record.get("Algorithm_Configuration", {}).get("Hyperparameters", {}) if record else {}
+                recommendation["recommended_configs"].append({
+                    "config_id": rid, "dataset_name": ds, "crs_score": round(score, 6),
+                    "s_sim": round(similarity, 6), "s_config_quality": round(quality, 6),
+                    "s_rank": round(historical_rank, 6), "rank": rank, "source_type": "crs_recommendation",
+                })
+                recommendation["config_details"].setdefault(rid, {
+                    "algorithm_type": algorithm, "hyperparams": params, "dataset_name": ds,
+                })
+                source = record.get("Source", "") if record else ""
+                audit = {"config_id": rid, "original_rank": rank, "source": source,
+                         "original_algorithm": algorithm, "original_hyperparams": params, "status": "skipped"}
+                diagnostics["adaptations"].append(audit)
+                if record is None:
+                    audit["reason"] = "Ranked record missing from SQLite; no replacement"
+                    continue
+                if not isinstance(source, str):
+                    audit["reason"] = "Historical Source must be a string for source-aware adaptation"
+                    continue
+                adapted, notes = adapt_configuration(algorithm, params, source=source,
+                                                     n_features=n_features, task_type=self.exp_config.task_type)
+                audit["notes"] = notes
+                if adapted is None:
+                    audit["reason"] = "Unsupported or unrepresentable historical configuration"
+                    continue
+                canonical = canonical_algorithm(algorithm, source)
+                audit.update(canonical_algorithm=canonical, adapted_params=adapted,
+                             adaptation_status=adaptation_status(notes))
+                values = {"__choice__": canonical}
+                values.update({canonical + "__" + key: value for key, value in adapted.items()})
+                try:
+                    unknown = set(values) - set(self.cs.keys())
+                    if unknown:
+                        raise ValueError(f"Parameters absent from supplied space: {sorted(unknown)}")
+                    complete = {hp.name: hp.default_value for hp in self.cs.values()}
+                    complete.update(values)
+                    executable = deactivate_inactive_hyperparameters(complete, self.cs)
+                    validate_configuration(executable)
+                except (TypeError, ValueError) as exc:
+                    audit["reason"] = f"Not representable in supplied ConfigurationSpace: {exc}"
+                    continue
+                audit.update(status="queued", queue_index=len(queue), configuration=dict(executable))
+                queue.append(executable)
+            recommendation["output_build_time_s"] = round(time.perf_counter() - output_start, 6)
+        diagnostics.update(index_source=index_source, total_kb_records=total,
+                           ranked_count=len(candidates), queued_count=len(queue),
+                           skipped_count=len(candidates) - len(queue),
+                           second_stage_config_optimization=dict(self._second_stage_status))
+        self.recommendation = _json_safe(recommendation)
+        self.diagnostics = _json_safe(diagnostics)
+        self._queue = queue
+        self._initialized = True
+
+    def ask(self) -> TrialInfo:
+        self._ensure_ready()
+        if self._position >= len(self._queue):
+            raise StopIteration("CASHCRS recommendation queue exhausted")
+        configuration = self._queue[self._position]
+        self._position += 1
+        return TrialInfo(config=configuration, seed=self.exp_config.random_state)
+
+    def tell(self, info: TrialInfo, value: TrialValue, save: bool = True) -> None:
+        """不学习、不写历史：评估结果无法改变 CRS 队列。"""
+        pass

@@ -1,0 +1,616 @@
+{
+  "metadata_version": 1,
+  "profiled_at": "2026-10-19T20:35:48+08:00",
+  "openml_id": 57,
+  "openml_name": "hypothyroid",
+  "label": "hypothyroid_57",
+  "task_type": "classification",
+  "domain": "医学",
+  "description": "该数据集为甲状腺疾病记录，目标变量 Class 为四类多分类，包含正常及多种甲状腺功能减退类别。特征涵盖年龄、性别、用药、手术、甲状腺激素检测和转诊来源等临床信息。用于甲状腺疾病分类。",
+  "description_source": "llm_cleaned",
+  "notes": "甲状腺；4 类多分类。",
+  "n_rows": 3772,
+  "n_columns": 30,
+  "n_features": 29,
+  "n_auxiliary_labels": 0,
+  "target_column": "Class",
+  "feature_columns": [
+    "age",
+    "sex",
+    "on_thyroxine",
+    "query_on_thyroxine",
+    "on_antithyroid_medication",
+    "sick",
+    "pregnant",
+    "thyroid_surgery",
+    "I131_treatment",
+    "query_hypothyroid",
+    "query_hyperthyroid",
+    "lithium",
+    "goitre",
+    "tumor",
+    "hypopituitary",
+    "psych",
+    "TSH_measured",
+    "TSH",
+    "T3_measured",
+    "T3",
+    "TT4_measured",
+    "TT4",
+    "T4U_measured",
+    "T4U",
+    "FTI_measured",
+    "FTI",
+    "TBG_measured",
+    "TBG",
+    "referral_source"
+  ],
+  "auxiliary_label_columns": [],
+  "dropped_from_features": [],
+  "feature_type_counts": {
+    "numeric": 7,
+    "categorical": 22,
+    "integer": 1,
+    "float": 6,
+    "discrete": 22,
+    "continuous": 7,
+    "binary": 20,
+    "constant": 2
+  },
+  "discrete_continuous_definition": "categorical/object/string/bool features are discrete; integer numeric features with <= 20 unique values are discrete; all other numeric features are continuous",
+  "n_missing_cells": 6064,
+  "missing_cell_pct": 5.3588,
+  "n_duplicate_rows": 61,
+  "target": {
+    "name": "Class",
+    "dtype": "str",
+    "n_unique": 4,
+    "missing": 0,
+    "missing_pct": 0.0,
+    "kind": "multiclass",
+    "class_counts": {
+      "negative": 3481,
+      "compensated_hypothyroid": 194,
+      "primary_hypothyroid": 95,
+      "secondary_hypothyroid": 2
+    },
+    "majority_class": "negative",
+    "majority_count": 3481,
+    "majority_pct": 92.2853,
+    "minority_class": "secondary_hypothyroid",
+    "minority_count": 2,
+    "minority_pct": 0.053,
+    "imbalance_ratio": 1740.5,
+    "entropy": 0.466618
+  },
+  "features": [
+    {
+      "name": "age",
+      "dtype": "float64",
+      "n_unique": 93,
+      "missing": 1,
+      "missing_pct": 0.0265,
+      "is_binary": false,
+      "is_constant": false,
+      "kind": "integer",
+      "is_discrete": false,
+      "is_continuous": true,
+      "min": 1.0,
+      "max": 455.0,
+      "mean": 51.73587907716786,
+      "std": 20.084958381813163,
+      "median": 54.0
+    },
+    {
+      "name": "sex",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 150,
+      "missing_pct": 3.9767,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "F",
+        "M"
+      ]
+    },
+    {
+      "name": "on_thyroxine",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "f",
+        "t"
+      ]
+    },
+    {
+      "name": "query_on_thyroxine",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "f",
+        "t"
+      ]
+    },
+    {
+      "name": "on_antithyroid_medication",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "f",
+        "t"
+      ]
+    },
+    {
+      "name": "sick",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "f",
+        "t"
+      ]
+    },
+    {
+      "name": "pregnant",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "f",
+        "t"
+      ]
+    },
+    {
+      "name": "thyroid_surgery",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "f",
+        "t"
+      ]
+    },
+    {
+      "name": "I131_treatment",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "f",
+        "t"
+      ]
+    },
+    {
+      "name": "query_hypothyroid",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "f",
+        "t"
+      ]
+    },
+    {
+      "name": "query_hyperthyroid",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "f",
+        "t"
+      ]
+    },
+    {
+      "name": "lithium",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "f",
+        "t"
+      ]
+    },
+    {
+      "name": "goitre",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "f",
+        "t"
+      ]
+    },
+    {
+      "name": "tumor",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "f",
+        "t"
+      ]
+    },
+    {
+      "name": "hypopituitary",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "f",
+        "t"
+      ]
+    },
+    {
+      "name": "psych",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "f",
+        "t"
+      ]
+    },
+    {
+      "name": "TSH_measured",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "t",
+        "f"
+      ]
+    },
+    {
+      "name": "TSH",
+      "dtype": "float64",
+      "n_unique": 287,
+      "missing": 369,
+      "missing_pct": 9.7826,
+      "is_binary": false,
+      "is_constant": false,
+      "kind": "float",
+      "is_discrete": false,
+      "is_continuous": true,
+      "min": 0.005,
+      "max": 530.0,
+      "mean": 5.086766088745224,
+      "std": 24.52147040479005,
+      "median": 1.4
+    },
+    {
+      "name": "T3_measured",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "t",
+        "f"
+      ]
+    },
+    {
+      "name": "T3",
+      "dtype": "float64",
+      "n_unique": 69,
+      "missing": 769,
+      "missing_pct": 20.3871,
+      "is_binary": false,
+      "is_constant": false,
+      "kind": "float",
+      "is_discrete": false,
+      "is_continuous": true,
+      "min": 0.05,
+      "max": 10.6,
+      "mean": 2.0134998334998335,
+      "std": 0.8274341911532981,
+      "median": 2.0
+    },
+    {
+      "name": "TT4_measured",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "t",
+        "f"
+      ]
+    },
+    {
+      "name": "TT4",
+      "dtype": "float64",
+      "n_unique": 241,
+      "missing": 231,
+      "missing_pct": 6.1241,
+      "is_binary": false,
+      "is_constant": false,
+      "kind": "float",
+      "is_discrete": false,
+      "is_continuous": true,
+      "min": 2.0,
+      "max": 430.0,
+      "mean": 108.31934481784808,
+      "std": 35.60424760764098,
+      "median": 103.0
+    },
+    {
+      "name": "T4U_measured",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "t",
+        "f"
+      ]
+    },
+    {
+      "name": "T4U",
+      "dtype": "float64",
+      "n_unique": 146,
+      "missing": 387,
+      "missing_pct": 10.2598,
+      "is_binary": false,
+      "is_constant": false,
+      "kind": "float",
+      "is_discrete": false,
+      "is_continuous": true,
+      "min": 0.25,
+      "max": 2.32,
+      "mean": 0.9949997045790251,
+      "std": 0.1954572751132885,
+      "median": 0.98
+    },
+    {
+      "name": "FTI_measured",
+      "dtype": "str",
+      "n_unique": 2,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": true,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "t",
+        "f"
+      ]
+    },
+    {
+      "name": "FTI",
+      "dtype": "float64",
+      "n_unique": 234,
+      "missing": 385,
+      "missing_pct": 10.2068,
+      "is_binary": false,
+      "is_constant": false,
+      "kind": "float",
+      "is_discrete": false,
+      "is_continuous": true,
+      "min": 2.0,
+      "max": 395.0,
+      "mean": 110.4696486566283,
+      "std": 33.08969767328261,
+      "median": 107.0
+    },
+    {
+      "name": "TBG_measured",
+      "dtype": "str",
+      "n_unique": 1,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": false,
+      "is_constant": true,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "f"
+      ]
+    },
+    {
+      "name": "TBG",
+      "dtype": "float64",
+      "n_unique": 0,
+      "missing": 3772,
+      "missing_pct": 100.0,
+      "is_binary": false,
+      "is_constant": true,
+      "kind": "float",
+      "is_discrete": false,
+      "is_continuous": true,
+      "min": null,
+      "max": null,
+      "mean": null,
+      "std": null,
+      "median": null
+    },
+    {
+      "name": "referral_source",
+      "dtype": "str",
+      "n_unique": 5,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "is_binary": false,
+      "is_constant": false,
+      "kind": "categorical",
+      "is_discrete": true,
+      "is_continuous": false,
+      "sample_values": [
+        "SVHC",
+        "other",
+        "SVI",
+        "STMW",
+        "SVHD"
+      ]
+    }
+  ],
+  "openml": {
+    "id": 57,
+    "name": "hypothyroid",
+    "version": 1,
+    "citation": "https://archive.ics.uci.edu/ml/citation_policy.html",
+    "creator": "Ross Quinlan",
+    "licence": "Public",
+    "url": "https://openml.org/data/v1/download/57/hypothyroid.arff",
+    "parquet_url": "https://data.openml.org/datasets/0000/0057/dataset_57.pq",
+    "format": "ARFF",
+    "upload_date": "2014-04-06T23:23:22",
+    "collection_date": "1987-01-01",
+    "language": "English",
+    "tags": [
+      "Health",
+      "Medicine",
+      "study_1",
+      "study_41",
+      "uci"
+    ],
+    "paper_url": "https://dl.acm.org/doi/abs/10.5555/33429.33438",
+    "original_data_url": "https://archive.ics.uci.edu/ml/datasets/thyroid+disease",
+    "default_target_attribute": "Class",
+    "md5_checksum": "c1aa4f677abbf74356935647f48b8760",
+    "official_qualities": {
+      "ClassEntropy": 0.46661759698663374,
+      "MajorityClassPercentage": 92.28525980911984,
+      "MajorityClassSize": 3481,
+      "MinorityClassPercentage": 0.05302226935312832,
+      "MinorityClassSize": 2,
+      "NumberOfBinaryFeatures": 20,
+      "NumberOfClasses": 4,
+      "NumberOfFeatures": 30,
+      "NumberOfInstances": 3772,
+      "NumberOfInstancesWithMissingValues": 3772,
+      "NumberOfMissingValues": 6064,
+      "NumberOfNumericFeatures": 7,
+      "NumberOfSymbolicFeatures": 23,
+      "PercentageOfBinaryFeatures": 66.66666666666666,
+      "PercentageOfMissingValues": 5.358784022622834
+    }
+  },
+  "constraints": {
+    "max_rows": 100000,
+    "max_features": 1500,
+    "rows_ok": true,
+    "features_ok": true
+  },
+  "files": {
+    "data.csv": {
+      "path": "datasets/00057_hypothyroid/data.csv",
+      "bytes": 323468,
+      "sha256": "7e2bc5cbaf005c3d822fc639ce6ed7842822ed3fd503a35ab610b2d8ae466219"
+    }
+  }
+}

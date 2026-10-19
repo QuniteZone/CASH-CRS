@@ -6,6 +6,8 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+# CatBoost 在不同 cwd 下生成的训练残留
+catboost_info/
 .mypy_cache/
 .ruff_cache/
 .ipynb_checkpoints/
@@ -27,6 +29,7 @@ Thumbs.db
 
 # OpenML 下载缓存（各级目录）
 openml_cache/
+.openml_cache/
 
 # 原始数据集：保留同目录中的 Python 数据处理脚本
 /DATA/SourceDatasets/*.csv
@@ -61,8 +64,10 @@ openml_cache/
 /tools/7.OnlinePlatformData/1.PlatformGetData/3.OpenMLTask/cash_openml_data/temp/runs_cache/
 
 # 实验期间复制的数据与可重建缓存；保留其他实验输出
-/Baselines/baselines/hpo/ac_repro/temp_data/*.csv
-/Baselines/baselines/hpo/aCTR/temp_data/*.csv
+/Methods/_data/temp_data/**/*.csv
+/Methods/_results/logs/
+/Methods/_results/catboost_info/
+/Methods/_results/prompts/
 /experiences/2.CRSHyperparameterOptimization/test_py/test/*.csv
 /experiences/1.CRS_Similarity_Check/candidate_index.json
 .kb_cache.pkl
@@ -87,20 +92,23 @@ openml_cache/
 
 # ── 运行产物（本地生成，不入库）──────────────────────────────
 # 日志
-Baselines/examples/log/
+/Methods/_results/logs/
 /DATA/raw_sources/pipelines/9_01_data_balancing.log
-# 示例 / 补全实验输出
-Baselines/examples/outputs/
+# 统一跑批 / 冒烟测试输出（历史示例输出 examples_outputs 仍然入库）
+/Methods/_results/outputs/
+/Methods/_results/archive/
 /DATA/Storage/rs_balancing/
 # catboost 训练中间产物
-Baselines/examples/catboost_info/
-Baselines/baselines/core/catboost_info/
+/Methods/_results/catboost_info/
 /DATA/raw_sources/pipelines/catboost_info/
+
+# ── 数据集准备缓存（可重新下载）──────────────────────────────
+/DATA/Benchmark/.openml_cache/
 
 # ── 基线论文目录：仅保留 Markdown 阅读笔记 ────────────────────
 # 忽略 PDF、解析中间产物(content_list/layout/images/*_model.json)、
 # 嵌套解压仓库与压缩包；仅放行 *_阅读报告.md 与 *阅读笔记.md
-/Baselines/1.基线相关论文及阅读报告/**
-!/Baselines/1.基线相关论文及阅读报告/**/
-!/Baselines/1.基线相关论文及阅读报告/**/*_阅读报告.md
-!/Baselines/1.基线相关论文及阅读报告/**/*阅读笔记.md
+/Methods/_papers/**
+!/Methods/_papers/**/
+!/Methods/_papers/**/*_阅读报告.md
+!/Methods/_papers/**/*阅读笔记.md

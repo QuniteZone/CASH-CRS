@@ -336,3 +336,6 @@ BO 利用已有评估建立对配置表现的估计，并通过采集规则选�
 * **[8]** Auto-WEKA: Combined Selection and Hyperparameter Optimization of Classification Algorithms。用于核对算法与条件参数的联合搜索，以及 SMAC、TPE 在 CASH 中的应用。
 
 * **[9]** Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization。用于区分候选生成与多保真资源分配的作用。
+
+
+

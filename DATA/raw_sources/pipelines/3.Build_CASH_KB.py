@@ -21,6 +21,9 @@
 - _assemble_batch() 在 Worker 进程中执行:
   1. 过滤 config_quality <= 0 或缺失的记录（等于或劣于默认基线的配置
      均无参考价值；只有严格优于基线 cq > 0 的记录才入库）
+  1b. 过滤 core 未实现的 7 个外部模型（FTTransformer / FT Transformer /
+     NeuralNetTorch / NeuralNetFastAI / Resnet / SAINT / TabPFN），
+     过滤发生在 MD5 与元特征登记之前，避免污染 kb_index
   2. 生成 MD5 唯一 ID（基于 source_name + dataset_name + algorithm + 配置）
   3. 加载元特征（按 kept_features 筛选维度）
   4. 组装标准 JSON Schema 文档，执行 json.dumps 序列化
@@ -138,6 +141,14 @@ N_WORKERS = 96  # 128核机器，充分并行 json.dumps
 BATCH_SIZE = 2000                     # 每个 Worker 任务处理的记录数
 SQLITE_BUF_ROWS = 50000               # 每攒够多少行 executemany 一次（50K = 约1次/s 写入）
 
+# core 没有实现、CASH-CRS 也无法真实适配的 7 个外部模型。
+# 这些记录在生成 MD5/元特征登记之前就被过滤，因此不会进入 SQLite、
+# kb_index.dataset_features、records_by_ds 或 algo_types_list。
+EXCLUDED_MODELS = frozenset({
+    "FTTransformer", "FT Transformer", "NeuralNetTorch", "NeuralNetFastAI",
+    "Resnet", "SAINT", "TabPFN",
+})
+
 # --------------------------------------------------------------------------------
 # 2. 子进程全局变量（ProcessPoolExecutor.initializer 注入）
 # --------------------------------------------------------------------------------
@@ -235,6 +246,7 @@ def _assemble_batch(records, source_name, id_prefix):
       skip_no_id:   int
       skip_feature: int
       skip_cq:      int   config_quality <= 0 或为空 被跳过的条数
+      skip_model:   int   core 未实现的 7 个外部模型被过滤的条数
       new_features: {ds_name: features_dict, ...} 本批次唯一数据集
     """
     global _WORKER_CACHE, _WORKER_KEPT_FEATURES
@@ -245,6 +257,7 @@ def _assemble_batch(records, source_name, id_prefix):
     skip_no_id = 0
     skip_feature = 0
     skip_cq = 0
+    skip_model = 0
     new_features = {}
 
     for record in records:
@@ -261,6 +274,11 @@ def _assemble_batch(records, source_name, id_prefix):
             continue
 
         algo_name = record.get("algorithm", "Unknown")
+        # 在 MD5 与元特征登记之前过滤 core 未实现的模型，
+        # 确保被排除模型不会污染 record_id、dataset_features 或索引算法表。
+        if algo_name in EXCLUDED_MODELS:
+            skip_model += 1
+            continue
         hyper_params_str = json.dumps(record.get("configuration", {}), sort_keys=True)
         unique_string = f"{source_name}_{dataset_name}_{algo_name}_{hyper_params_str}"
         md5_hash = hashlib.md5(unique_string.encode("utf-8")).hexdigest()
@@ -315,7 +333,7 @@ def _assemble_batch(records, source_name, id_prefix):
         }
         results.append((record_id, json_str, meta))
 
-    return results, skip_no_id, skip_feature, skip_cq, new_features
+    return results, skip_no_id, skip_feature, skip_cq, skip_model, new_features
 
 
 # --------------------------------------------------------------------------------
@@ -447,7 +465,10 @@ def main():
     log(f"SQLite 知识库: {db_path}")
     log(f"当前 DB 大小: {db_size_gb:.1f}GB" if db_exists else "当前 DB: 不存在（首次构建）")
 
-    conn = sqlite3.connect(db_path, check_same_thread=False)
+    # busy_timeout: 构建期间若仍有只读查询短暂持有共享锁，commit 等待其释放，
+    # 避免 journal_mode=OFF 下立刻抛出 "database is locked"。
+    conn = sqlite3.connect(db_path, check_same_thread=False, timeout=60)
+    conn.execute("PRAGMA busy_timeout=60000")
     # journal_mode=OFF: 零日志，零磁盘 I/O 开销（崩了没关系，流水线可重入）
     conn.execute("PRAGMA journal_mode=OFF")
     # synchronous=0: 不等待磁盘写入完成
@@ -497,6 +518,7 @@ def main():
     total_skip_no_id = 0
     total_skip_feature = 0
     total_skip_cq = 0
+    total_skip_model = 0
     total_skip_existing = 0
 
     sqlite_buffer = []  # 主进程写缓冲: [(key, json_str), ...]
@@ -560,6 +582,7 @@ def main():
             file_skip_no_id = 0
             file_skip_feature = 0
             file_skip_cq = 0
+            file_skip_model = 0
             file_skip_existing = 0
             completed = 0
 
@@ -567,7 +590,7 @@ def main():
 
             for future in as_completed(futures):
                 try:
-                    batch_results, s_no_id, s_feat, s_cq, new_feat = future.result()
+                    batch_results, s_no_id, s_feat, s_cq, s_model, new_feat = future.result()
                 except Exception as e:
                     log(f"  [!] Worker 异常: {e}")
                     continue
@@ -575,6 +598,7 @@ def main():
                 file_skip_no_id += s_no_id
                 file_skip_feature += s_feat
                 file_skip_cq += s_cq
+                file_skip_model += s_model
 
                 # 去重：seen_keys（内存集, 替代 PRIMARY KEY 索引）
                 fresh_results = []  # [(rid, json_str, meta), ...]
@@ -644,7 +668,7 @@ def main():
             log(f"    新增={human_count(file_assembled)}, "
                 f"已存在跳过={human_count(file_skip_existing)}, "
                 f"缺ID={file_skip_no_id}, 缺特征={file_skip_feature}, "
-                f"cq<=0过滤={file_skip_cq}")
+                f"cq<=0过滤={file_skip_cq}, 外部模型过滤={file_skip_model}")
             log(f"    耗时={file_elapsed:.1f}s, "
                 f"写盘={flush_elapsed:.1f}s, "
                 f"速度={human_speed(file_assembled, file_elapsed)}")
@@ -653,6 +677,7 @@ def main():
             total_skip_no_id += file_skip_no_id
             total_skip_feature += file_skip_feature
             total_skip_cq += file_skip_cq
+            total_skip_model += file_skip_model
             total_skip_existing += file_skip_existing
 
     # ── 6. 创建 UNIQUE INDEX（替代 PRIMARY KEY，逐条维护 → 末尾一次性构建） ──
@@ -686,7 +711,8 @@ def main():
     log(f"{'=' * 50}")
     log(f"全部入库流水线执行完成！")
     log(f"{'=' * 50}")
-    total_input_records = total_assembled + total_skip_existing + total_skip_cq + total_skip_no_id + total_skip_feature
+    total_input_records = (total_assembled + total_skip_existing + total_skip_cq
+                           + total_skip_no_id + total_skip_feature + total_skip_model)
     log(f"总输入记录:      {human_count(total_input_records)}")
     log(f"新增入库:        {human_count(total_assembled)}")
     if total_assembled > 0:
@@ -694,6 +720,7 @@ def main():
         log(f"跳过(缺 dataset_id): {human_count(total_skip_no_id)}")
         log(f"跳过(缺元特征):  {human_count(total_skip_feature)}")
         log(f"跳过(缺cq或cq<=0): {human_count(total_skip_cq)}")
+        log(f"跳过(core未实现的外部模型): {human_count(total_skip_model)}")
     log(f"数据源文件数:    {len(RAW_JSON_LIST)} 个")
     log(f"总耗时:          {total_elapsed:.1f}s")
     if total_elapsed > 0:
