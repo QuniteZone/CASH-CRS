@@ -1,0 +1,110 @@
+# ===================================================================
+# CASH-CRS 检索配置档：default
+# ===================================================================
+# 2026-10-24 起，default 指向本轮 35 数据集调优得到的最佳配方，与
+# fusion_final.yaml 完全一致（两者内容必须同步修改）。
+#
+# 调优前的旧配置（algorithm_n_push=null、无 cross_task、无融合评分、无去重）
+# 已备份在：
+#   experiences/4.Baseline_Comparison_Results/backup_cash_crs_v2b_20261024/
+# 旧配置的 v2b 结果（分类 6/18 top1、回归 2/17 top1）仍保留在
+#   experiences/4.Baseline_Comparison_Results/results/cash_comparison_35ds_v2_b100c50/
+#
+# 分任务生效（task_overrides）：
+#   回归：NPS 质量 + 训练容量主导（0.20/0.05/0.05/0.70），容量区间 [10, 300]，
+#         每源每家族取样 3 条，家族先验偏向 RF/ET 与 GBDT；实测 6/17 top1。
+#   分类：旧版 config_quality 排序（0.97/0.02/0.01/0.00），每源取 20 条，
+#         另加 8 个跨家族“探索名额”；实测 6/18 top1（另有 2 个并列第一）。
+#
+# 共同开启：cross_task（分类记录可适配到回归任务，反之不适用）与
+# dedup_configurations（同一可执行参数只评估一次）。
+# 修改后可用 --print-config 查看合并结果。
+# ===================================================================
+extends: "../../default.yaml"
+
+description: "最终调优配方：回归容量主导 / 分类质量排序 + 探索名额"
+
+retrieval:
+  similarity_mode: multi_view
+  top_k_sim: 50
+  top_k_config: 50
+  n_push: 2
+  algorithm_n_push: 15
+  leave_one_out: true
+  similarity_decay: 0.1
+
+  cross_task: true
+  selection_mode: fusion
+  quality_field: nps
+  per_source_limit: null
+  per_source_family_limit: 3
+  dedup_configurations: true
+
+  fusion_weights:
+    quality: 0.20
+    rank: 0.05
+    similarity: 0.05
+    capacity: 0.70
+
+  capacity_floor: 3.0
+  capacity_ceiling: 300.0
+
+  family_prior:
+    random_forest: 1.0
+    extra_trees: 1.0
+    hist_gradient_boosting: 0.90
+    gradient_boosting: 0.85
+    mlp: 0.45
+    k_nearest_neighbors: 0.35
+    ridge: 0.30
+    elastic_net: 0.30
+
+  algorithm_bonus:
+    gaussian_nb: -0.25
+    bernoulli_nb: -0.25
+    multinomial_nb: -0.25
+    lda: -0.20
+    qda: -0.20
+    linear_model: -0.15
+    libsvm_svc: -0.15
+    liblinear_svc: -0.15
+    adaboost: -0.15
+    passive_aggressive: -0.15
+    sgd: -0.15
+
+  task_overrides:
+    # 回归沿用 fusion_v1 的任务覆盖：容量区间 [10, 300]。
+    regression:
+      capacity_floor: 10.0
+      capacity_ceiling: 300.0
+    classification:
+      quality_field: config_quality
+      per_source_limit: 20
+      per_source_family_limit: null
+      algorithm_n_push: null
+      fusion_weights:
+        quality: 0.97
+        rank: 0.02
+        similarity: 0.01
+        capacity: 0.0
+      family_prior: {}
+      algorithm_bonus: {}
+      diversity_slots: 8
+      diversity_per_source: 1
+      diversity_families:
+        - mlp
+        - k_nearest_neighbors
+        - linear_model
+        - ridge
+        - elastic_net
+        - libsvm_svc
+        - liblinear_svc
+        - adaboost
+        - gaussian_nb
+        - bernoulli_nb
+        - multinomial_nb
+        - lda
+        - qda
+        - sgd
+        - passive_aggressive
+        - decision_tree

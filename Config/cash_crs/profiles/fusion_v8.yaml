@@ -1,0 +1,69 @@
+extends: "../../default.yaml"
+
+description: "回归强容量：容量权重 0.85、下限 30（v8）"
+
+retrieval:
+  similarity_mode: multi_view
+  top_k_sim: 50
+  top_k_config: 50
+  n_push: 2
+  algorithm_n_push: 12
+  leave_one_out: true
+  similarity_decay: 0.1
+
+  cross_task: true
+  selection_mode: fusion
+  quality_field: nps
+  per_source_limit: null
+  per_source_family_limit: 2
+  dedup_configurations: true
+
+  fusion_weights:
+    quality: 0.1
+    rank: 0.03
+    similarity: 0.02
+    capacity: 0.85
+
+  capacity_floor: 30.0
+  capacity_ceiling: 500.0
+
+  family_prior:
+    random_forest: 0.9
+    extra_trees: 0.9
+    hist_gradient_boosting: 0.90
+    gradient_boosting: 0.85
+    mlp: 0.35
+    k_nearest_neighbors: 0.30
+    ridge: 0.25
+    elastic_net: 0.25
+
+  task_overrides:
+    classification:
+      fusion_weights:
+        quality: 0.50
+        rank: 0.10
+        similarity: 0.10
+        capacity: 0.30
+      capacity_floor: 3.0
+      capacity_ceiling: 100.0
+      algorithm_n_push: 10
+      per_source_family_limit: 2
+      diversity_slots: 18
+      diversity_per_source: 1
+      diversity_families:
+        - mlp
+        - k_nearest_neighbors
+        - linear_model
+        - ridge
+        - elastic_net
+        - libsvm_svc
+        - liblinear_svc
+        - adaboost
+        - gaussian_nb
+        - bernoulli_nb
+        - multinomial_nb
+        - lda
+        - qda
+        - sgd
+        - passive_aggressive
+        - decision_tree

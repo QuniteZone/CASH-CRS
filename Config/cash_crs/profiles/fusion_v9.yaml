@@ -1,0 +1,48 @@
+extends: "../../default.yaml"
+
+description: "旧版质量排序 + 8 个家族探索名额（v9）"
+
+retrieval:
+  similarity_mode: multi_view
+  top_k_sim: 50
+  top_k_config: 50
+  n_push: 2
+  algorithm_n_push: null
+  leave_one_out: true
+  similarity_decay: 0.1
+
+  cross_task: true
+  selection_mode: fusion
+  quality_field: config_quality
+  per_source_limit: 20
+  per_source_family_limit: null
+  dedup_configurations: true
+
+  # 近似旧版排序：config_quality = NPS - 源难度，其余三项仅做并列打破。
+  fusion_weights:
+    quality: 0.97
+    rank: 0.02
+    similarity: 0.01
+    capacity: 0.0
+  family_prior: {}
+  algorithm_bonus: {}
+
+  diversity_slots: 8
+  diversity_per_source: 1
+  diversity_families:
+    - mlp
+    - k_nearest_neighbors
+    - linear_model
+    - ridge
+    - elastic_net
+    - libsvm_svc
+    - liblinear_svc
+    - adaboost
+    - gaussian_nb
+    - bernoulli_nb
+    - multinomial_nb
+    - lda
+    - qda
+    - sgd
+    - passive_aggressive
+    - decision_tree

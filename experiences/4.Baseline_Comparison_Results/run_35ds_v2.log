@@ -1,0 +1,119 @@
+模式：正式运行
+顺序：RS AC BO CASH-CRS AMG LLM-CASH
+并发：workers=35 / llm-workers=35 / model_threads=1
+计划：/home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_v2_b100c50.yaml
+数据目录：/home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Config/datasets_benchmark_v2.yaml
+
+════════════════════════════════════════════════════════════
+阶段 1/6：RS
+════════════════════════════════════════════════════════════
++ /home/qinguozhong/acmis_qgz/python_env/CASH31006_3/bin/python -u $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/experiences/4.Baseline_Comparison_Results/run_method_comparison.py' --plan $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_v2_b100c50.yaml' --catalog $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/Config/datasets_benchmark_v2.yaml' --methods RS --workers 35 --llm-workers 35 --check-kb
+========================================================================
+多方法基线对比 | 实验: cash_comparison_35ds_v2_b100c50
+方法 1 × 数据集 35 × 种子 1 = 35 次运行
+方法: RS
+plan: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_v2_b100c50.yaml
+catalog: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Config/datasets_benchmark_v2.yaml
+========================================================================
+数据集预检: 35 个（分类 18，回归 17）
+  [WARN] scene_312: 含 7 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] default-of-credit-card-clients_42477: 含 35 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] pol_201: 含 42 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] house_16H_574: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] delays_zurich_transport_42495: 含 2 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] delays_zurich_transport_42495: 含 657 个缺失单元格
+  [WARN] superconduct_43174: 含 66 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] concrete_compressive_strength_44959: 含 25 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] in-vehicle-coupon: 含 13370 个缺失单元格
+  [WARN] support2: 含 45710 个缺失单元格
+  [WARN] road-safety: 含 765114 个缺失单元格
+  [WARN] apartment-rent: 含 52 个缺失单元格
+  [WARN] wine-reviews: 含 128742 个缺失单元格
+[SUCCESS] RS | concrete_compressive_strength_44959 | seed=42 | 35s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/concrete_compressive_strength_44959/seed_42/attempt_1
+[SUCCESS] RS | diabetic-retinopathy | seed=42 | 1m02s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/diabetic-retinopathy/seed_42/attempt_1
+[SUCCESS] RS | obesity | seed=42 | 1m04s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/obesity/seed_42/attempt_1
+[SUCCESS] RS | socmob_541 | seed=42 | 1m12s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/socmob_541/seed_42/attempt_1
+[SUCCESS] RS | in-vehicle-coupon | seed=42 | 1m40s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/in-vehicle-coupon/seed_42/attempt_1
+[SUCCESS] RS | iranian-churn | seed=42 | 2m11s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/iranian-churn/seed_42/attempt_1
+[SUCCESS] RS | cpu_act_761 | seed=42 | 2m33s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/cpu_act_761/seed_42/attempt_1
+[SUCCESS] RS | fri-c3-1000-25 | seed=42 | 2m35s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/fri-c3-1000-25/seed_42/attempt_1
+[SUCCESS] RS | delta_ailerons_803 | seed=42 | 2m53s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/delta_ailerons_803/seed_42/attempt_1
+[SUCCESS] RS | delays_zurich_transport_42495 | seed=42 | 3m56s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/delays_zurich_transport_42495/seed_42/attempt_1
+[SUCCESS] RS | airfoil_self_noise_44957 | seed=42 | 4m09s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/airfoil_self_noise_44957/seed_42/attempt_1
+[SUCCESS] RS | scene_312 | seed=42 | 6m27s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/scene_312/seed_42/attempt_1
+[SUCCESS] RS | students-dropout | seed=42 | 6m40s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/students-dropout/seed_42/attempt_1
+[SUCCESS] RS | support2 | seed=42 | 9m08s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/support2/seed_42/attempt_1
+[SUCCESS] RS | parkinsons-telemonitoring | seed=42 | 12m00s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/parkinsons-telemonitoring/seed_42/attempt_1
+[SUCCESS] RS | BachChoralHarmony_4552 | seed=42 | 14m13s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/BachChoralHarmony_4552/seed_42/attempt_1
+[SUCCESS] RS | houses_537 | seed=42 | 18m30s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/houses_537/seed_42/attempt_1
+[SUCCESS] RS | 2dplanes-cls | seed=42 | 21m18s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/2dplanes-cls/seed_42/attempt_1
+[SUCCESS] RS | pol_201 | seed=42 | 23m13s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/pol_201/seed_42/attempt_1
+[SUCCESS] RS | dry-bean | seed=42 | 23m39s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/dry-bean/seed_42/attempt_1
+[SUCCESS] RS | default-of-credit-card-clients_42477 | seed=42 | 23m42s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/default-of-credit-card-clients_42477/seed_42/attempt_1
+[SUCCESS] RS | qsar-oral | seed=42 | 30m35s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/qsar-oral/seed_42/attempt_1
+[SUCCESS] RS | elevators_216 | seed=42 | 59m20s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/elevators_216/seed_42/attempt_1
+[SUCCESS] RS | seoul-bike | seed=42 | 1h20m03s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/seoul-bike/seed_42/attempt_1
+[SUCCESS] RS | ova-breast | seed=42 | 1h37m45s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/ova-breast/seed_42/attempt_1
+[SUCCESS] RS | house_16H_574 | seed=42 | 1h58m59s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/house_16H_574/seed_42/attempt_1
+[SUCCESS] RS | dota2 | seed=42 | 2h31m06s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/dota2/seed_42/attempt_1
+[SUCCESS] RS | wine-reviews | seed=42 | 3h03m16s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/wine-reviews/seed_42/attempt_1
+[SUCCESS] RS | beijing-pm25 | seed=42 | 3h24m43s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/beijing-pm25/seed_42/attempt_1
+[SUCCESS] RS | appliances-energy | seed=42 | 3h34m12s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/appliances-energy/seed_42/attempt_1
+[SUCCESS] RS | gas-turbine | seed=42 | 4h07m25s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/gas-turbine/seed_42/attempt_1
+[SUCCESS] RS | tetouan-power | seed=42 | 4h16m02s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/tetouan-power/seed_42/attempt_1
+[SUCCESS] RS | superconduct_43174 | seed=42 | 4h33m35s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/superconduct_43174/seed_42/attempt_1
+[SUCCESS] RS | road-safety | seed=42 | 5h35m01s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/road-safety/seed_42/attempt_1
+[SUCCESS] RS | apartment-rent | seed=42 | 7h50m37s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/apartment-rent/seed_42/attempt_1
+========================================================================
+运行结束: success=35
+累计子进程耗时: 48h25m38s
+审计目录: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/results/cash_comparison_35ds_v2_b100c50
+下一步: python experiences/4.Baseline_Comparison_Results/aggregate_results.py --kind method --experiment cash_comparison_35ds_v2_b100c50
+========================================================================
++ set +x
+阶段 RS 用时 28241 秒
+
+════════════════════════════════════════════════════════════
+阶段 2/6：AC
+════════════════════════════════════════════════════════════
++ /home/qinguozhong/acmis_qgz/python_env/CASH31006_3/bin/python -u $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/experiences/4.Baseline_Comparison_Results/run_method_comparison.py' --plan $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_v2_b100c50.yaml' --catalog $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/Config/datasets_benchmark_v2.yaml' --methods AC --workers 35 --llm-workers 35
+========================================================================
+多方法基线对比 | 实验: cash_comparison_35ds_v2_b100c50
+方法 1 × 数据集 35 × 种子 1 = 18 次运行
+方法: AC
+因任务类型不兼容跳过 17 个方法-数据集组合（如 AC × 回归）
+plan: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_v2_b100c50.yaml
+catalog: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Config/datasets_benchmark_v2.yaml
+========================================================================
+数据集预检: 18 个（分类 18，回归 0）
+  [WARN] scene_312: 含 7 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] default-of-credit-card-clients_42477: 含 35 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] in-vehicle-coupon: 含 13370 个缺失单元格
+  [WARN] support2: 含 45710 个缺失单元格
+  [WARN] road-safety: 含 765114 个缺失单元格
+[FAILED] AC | fri-c3-1000-25 | seed=42 | 3s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/fri-c3-1000-25/seed_42/attempt_1
+[SUCCESS] AC | iranian-churn | seed=42 | 42s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/iranian-churn/seed_42/attempt_1
+[SUCCESS] AC | delta_ailerons_803 | seed=42 | 43s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/delta_ailerons_803/seed_42/attempt_1
+[SUCCESS] AC | students-dropout | seed=42 | 54s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/students-dropout/seed_42/attempt_1
+[SUCCESS] AC | support2 | seed=42 | 1m02s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/support2/seed_42/attempt_1
+[SUCCESS] AC | obesity | seed=42 | 1m05s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/obesity/seed_42/attempt_1
+[SUCCESS] AC | in-vehicle-coupon | seed=42 | 1m11s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/in-vehicle-coupon/seed_42/attempt_1
+[SUCCESS] AC | diabetic-retinopathy | seed=42 | 1m19s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/diabetic-retinopathy/seed_42/attempt_1
+[SUCCESS] AC | scene_312 | seed=42 | 2m10s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/scene_312/seed_42/attempt_1
+[SUCCESS] AC | cpu_act_761 | seed=42 | 2m36s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/cpu_act_761/seed_42/attempt_1
+[SUCCESS] AC | default-of-credit-card-clients_42477 | seed=42 | 3m50s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/default-of-credit-card-clients_42477/seed_42/attempt_1
+[SUCCESS] AC | dry-bean | seed=42 | 4m38s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/dry-bean/seed_42/attempt_1
+[SUCCESS] AC | BachChoralHarmony_4552 | seed=42 | 8m27s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/BachChoralHarmony_4552/seed_42/attempt_1
+[SUCCESS] AC | dota2 | seed=42 | 11m43s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/dota2/seed_42/attempt_1
+[SUCCESS] AC | qsar-oral | seed=42 | 16m11s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/qsar-oral/seed_42/attempt_1
+[SUCCESS] AC | road-safety | seed=42 | 1h25m57s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/road-safety/seed_42/attempt_1
+[SUCCESS] AC | 2dplanes-cls | seed=42 | 1h45m23s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/2dplanes-cls/seed_42/attempt_1
+[SUCCESS] AC | ova-breast | seed=42 | 5h39m06s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/ova-breast/seed_42/attempt_1
+========================================================================
+运行结束: failed=1, success=17
+未完成的运行 1 个：
+  [failed] AC | fri-c3-1000-25 | seed=42 | 进程返回码 1；详见 stderr.log
+累计子进程耗时: 9h47m07s
+审计目录: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/results/cash_comparison_35ds_v2_b100c50
+下一步: python experiences/4.Baseline_Comparison_Results/aggregate_results.py --kind method --experiment cash_comparison_35ds_v2_b100c50
+========================================================================

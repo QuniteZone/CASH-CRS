@@ -1,0 +1,38 @@
+# =====================================================================
+# CASH-CRS 最终配方：回归段重跑（修正 regression.capacity_floor=10）
+# =====================================================================
+experiment: cash_crs_tuning_fusion_final_reg
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    - pol_201
+    - elevators_216
+    - houses_537
+    - socmob_541
+    - house_16H_574
+    - delays_zurich_transport_42495
+    - superconduct_43174
+    - airfoil_self_noise_44957
+    - concrete_compressive_strength_44959
+    - gas-turbine
+    - beijing-pm25
+    - seoul-bike
+    - tetouan-power
+    - apartment-rent
+    - wine-reviews
+    - appliances-energy
+    - parkinsons-telemonitoring
+  pilot: []
+
+default_methods:
+  - CASH-CRS
+
+methods:
+  CASH-CRS:
+    max_iterations: 50
+    timeout_seconds: 21600
+    profile: fusion_final
+    overrides:
+      - runtime.model_threads=1

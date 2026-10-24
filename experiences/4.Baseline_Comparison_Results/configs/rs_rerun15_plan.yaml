@@ -1,0 +1,31 @@
+# RS 补跑计划：只覆盖上一轮 2 小时超时的两个回归数据集
+# =====================================================================
+# 背景：five_method_comparison_20x50 里 RS 在这两个数据集上 2 小时只跑了
+# ~14 个 trial（random_forest / sgd 在大样本上极慢），被 timeout 杀掉，
+# 没有产出结果文件。CASH-CRS 在同一数据集上只需 56s / 180s 就完成 50 个
+# trial——这本身是检索价值的一个证据。
+#
+# 本次补跑只跑到 15 个 trial：决策指标是 best@5/@10/@15，budget>=15 时
+# 与 50-trial 运行在这些 k 上完全一致。best@50 在这两个数据集上将标记为
+# N/A，汇总时用 n=18 报告。
+# =====================================================================
+
+experiment: rs_rerun15
+default_preset: custom
+seeds: [42]
+
+datasets:
+  pilot: []
+  all: []
+  custom:
+    - seattlecrime6_42496
+    - superconduct_43174
+
+llm_methods: []
+
+default_methods: [RS]
+
+methods:
+  RS:
+    max_iterations: 15
+    timeout_seconds: 14400

@@ -1,0 +1,146 @@
+# 35 数据集 × 6 方法完整对比计划
+# =====================================================================
+# 数据集：Config/datasets_benchmark.yaml 的全部 35 个基准数据集
+#   （21 分类 / 14 回归），此处逐条列出而不是写 `all: []`，
+#   这样目录日后改动也不会悄悄改变本轮实验的数据集构成。
+#
+# 预算口径（本计划与其他计划的唯一区别）：
+#   RS / BO / AC / AMG / LLM-CASH : max_iterations = 100
+#   CASH-CRS                      : max_iterations = 50
+#   CASH-CRS 使用默认检索档 Config/cash_crs/profiles/default.yaml
+#   （multi_view / top_k_sim=50 / top_k_config=50 / n_push=2），即方法自身的
+#   默认参数，不新增任何 profile。可填满性有实测依据：在
+#   runs/cash_crs_5x5_breadth_20x50 的 multi_view__top50 组（同参数 50/50/2）
+#   中，20/20 个数据集的 selected_configs_count 都达到 50。
+#
+# 线程预算（runtime.model_threads）：
+#   本机 64 物理核 / 128 逻辑核，调度规则是
+#       并发进程数 × model_threads ≤ 物理核数
+#   每个方法是一个独立阶段，阶段内 35 个数据集同时运行
+#   （--workers 35 / --llm-workers 35），
+#   因此每个 trial 的模型线程数统一收紧为 1：35 × 1 = 35 ≤ 64。
+#   六个方法使用同一个值，且都经由 build_model_from_config 注入；
+#   CASH-CRS 的检索阶段（元特征 KNN）也读取同一预算，公平性不受影响。
+#   若改用更小的并发数，请同步调大该值（例如 --workers 16 → 4）。
+#
+# 统计口径：seeds: [42]。需要论文级重复时用 `--seeds 42,43,44` 覆盖。
+#
+# AC 只支持分类：14 个回归数据集会被记入 skipped.csv，不计为失败。
+# 因此本计划共 35×5 + 21 = 196 次运行。
+#
+# AMG / LLM-CASH 会产生付费 API 调用，运行时必须同时提供
+# --include-llm 与 --confirm-llm-cost，并设置 DEEPSEEK_API_KEY。
+# =====================================================================
+
+experiment: cash_comparison_35ds_b100c50_v1
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    # ── 分类（21）──
+    - hypothyroid_57
+    - ionosphere_59
+    - meta_stream_intervals.arff_279
+    - scene_312
+    - SPECT_336
+    - analcatdata_lawsuit_450
+    - irish_451
+    - analcatdata_supreme_728
+    - cpu_act_761
+    - delta_ailerons_803
+    - sensory_826
+    - arsenic-male-lung_951
+    - thoracic-surgery_1506
+    - wholesale-customers_1511
+    - BachChoralHarmony_4552
+    - calendarDOW_40663
+    - clean2_40666
+    - thyroid-new_40682
+    - xd6_40693
+    - dis_40713
+    - default-of-credit-card-clients_42477
+    # ── 回归（14）──
+    - pol_201
+    - 2dplanes_215
+    - elevators_216
+    - houses_537
+    - socmob_541
+    - house_16H_574
+    - visualizing_soil_688
+    - delays_zurich_transport_42495
+    - seattlecrime6_42496
+    - superconduct_43174
+    - airfoil_self_noise_44957
+    - concrete_compressive_strength_44959
+    - energy_efficiency_44960
+    - forest_fires_44962
+  pilot: []
+
+llm_methods:
+  - AMG
+  - LLM-CASH
+
+# 阶段顺序由启动器控制：每个方法单独调用一次 --methods <名称>，阶段之间
+# 严格串行。这里的顺序与启动器保持一致，仅用于文档与 --list-methods。
+default_methods:
+  - RS
+  - AC
+  - BO
+  - CASH-CRS
+  - AMG
+  - LLM-CASH
+
+methods:
+  RS:
+    max_iterations: 100
+    # RS 逐配置训练；35 路并发下单线程跑满 100 trial 需要较长上限。
+    timeout_seconds: 36000
+    overrides:
+      - runtime.model_threads=1
+
+  BO:
+    max_iterations: 100
+    timeout_seconds: 36000
+    overrides:
+      # 与正式对比保持一致：SMAC3 随机森林代理 + 期望改进。
+      # smac==2.1.0 / ConfigSpace 0.7.1 / scikit-learn 1.4.2（见 requirements）。
+      - method_options.backend=smac
+      - runtime.model_threads=1
+
+  AC:
+    max_iterations: 100
+    timeout_seconds: 21600
+    overrides:
+      # 禁止 AC 资产训练数据与当前评估集重叠；这是公平对比的前提。
+      - method_options.allow_target_overlap=false
+      - runtime.model_threads=1
+
+  AMG:
+    # 每个 trial 一次 LLM 调用，100 trial = 100 次 API 调用/数据集。
+    max_iterations: 100
+    timeout_seconds: 28800
+    llm: true
+    overrides:
+      # 提示词包含最近 10 次验证损失与最佳值，而不是只枚举模型家族。
+      - method_options.use_feedback=true
+      - runtime.model_threads=1
+
+  LLM-CASH:
+    # 每次查询生成 10 个配置，100 trial 约需 10 次 API 调用/数据集。
+    max_iterations: 100
+    timeout_seconds: 21600
+    llm: true
+    overrides:
+      # LLM 少返回一条不应导致整批拒绝和实验崩溃；随机补齐会记录来源。
+      - method_options.require_llm_candidates=false
+      - runtime.model_threads=1
+
+  CASH-CRS:
+    # 与其余五种方法的唯一差异：本方法的检索队列预算为 50。
+    max_iterations: 50
+    timeout_seconds: 21600
+    # 默认检索档：multi_view / 50 / 50 / n_push=2（不新增 profile、不改默认参数）。
+    profile: default
+    overrides:
+      - runtime.model_threads=1

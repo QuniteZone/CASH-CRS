@@ -1,0 +1,20 @@
+# Hyperband（HB）补充基线
+extends: common.yaml
+
+dataset: iris
+# 外层 ask/tell 迭代上限；推荐队列耗尽时仍会提前结束。
+max_iterations: 50
+config_file_name: "hb_{dataset}"
+
+method_options:
+  # SMAC Scenario
+  n_trials: 1
+  deterministic: true
+  min_budget: 10
+  max_budget: 100
+  # RandomInitialDesign
+  n_configs: null
+  n_configs_per_hyperparameter: 10
+  max_ratio: 0.25
+  # SMAC 运行产物目录；null 表示使用 paths.smac_dir。
+  output_dir: null

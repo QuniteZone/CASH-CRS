@@ -1,0 +1,22 @@
+# ===================================================================
+# CASH-CRS 检索配置档：default
+# ===================================================================
+# 继承项目根配置，只覆盖检索相关字段。
+# 当前实验使用的稳定配置 = multi_view__top50：
+#   similarity_mode=multi_view / top_k_sim=50 / top_k_config=50 / n_push=2。
+# algorithm_n_push=null 与旧 CRS pipeline 一致：不按算法家族额外截断；
+# 若设置，则按 canonical 家族计数（XGBoost/XGBClassifier 视为同一族）。
+# 修改后可用 --print-config 查看合并结果。
+# ===================================================================
+extends: "../../default.yaml"
+
+description: "当前稳定检索配置（multi_view，50/50/2，算法家族不设上限）"
+
+retrieval:
+  similarity_mode: multi_view
+  top_k_sim: 50
+  top_k_config: 50
+  n_push: 2
+  algorithm_n_push: null
+  leave_one_out: true
+  similarity_decay: 0.1

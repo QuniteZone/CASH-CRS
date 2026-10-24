@@ -1,0 +1,31 @@
+# ===================================================================
+# CASH-CRS 检索配置档：wide_recall
+# ===================================================================
+# 扩大第一阶段候选数据集与第二阶段配置池，适合观察召回上限。
+# 本档显式回到旧版“纯质量排序”语义，不继承 default 的跨任务推荐、
+# 融合排序、家族采样与去重：
+#   - selection_mode=quality：全局按 config_quality 降序；
+#   - cross_task=false：只用同任务历史记录；
+#   - per_source_family_limit=null：不按 canonical 家族限 3 个
+#     （否则约 23 个家族最多凑到 ~69 个配置，top_k_config=100 填不满）；
+#   - dedup_configurations=false：保留不同源推荐出的相同参数。
+# 预算仍由 Config/methods/cash_crs.yaml 的 max_iterations 控制；
+# 队列超过预算时只会评估前 max_iterations 个配置。
+# ===================================================================
+extends: "default.yaml"
+
+description: "宽召回：更多相似数据集与配置，纯质量排序、不限制算法家族"
+
+retrieval:
+  top_k_sim: 80
+  top_k_config: 100
+  n_push: 3
+  algorithm_n_push: null
+
+  # 回到旧版质量排序，取消 default 的融合/探索名额/跨任务/去重。
+  selection_mode: quality
+  quality_field: config_quality
+  cross_task: false
+  per_source_limit: 20
+  per_source_family_limit: null
+  dedup_configurations: false

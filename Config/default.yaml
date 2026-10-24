@@ -7,6 +7,13 @@
 # ===================================================================
 # 注意：experiences 子目录中的实验配置已合并至此文件。
 # 旧文件 experiences/*/config/default.yaml 不再维护，请勿创建重复配置。
+#
+# Config/ 目录分工：
+#   default.yaml            项目级流水线（知识库、元特征、检索、数据集划分）
+#   datasets.yaml           Methods 使用的数据集目录
+#   methods/*.yaml          各方法的实验/参数配置（继承 methods/common.yaml）
+#   cash_crs/profiles/*.yaml  CASH-CRS 检索配置档（继承本文件）
+#   assets/                 模型权重系数等只读资产
 # ===================================================================
 
 # ── 项目 / 实验信息 ──
@@ -28,8 +35,7 @@ paths:
   meta_norm_cache: "DATA/raw_sources/data/Meta_Features_Norm_Cache_20260629_041033.json"
   raw_sources_data: "DATA/raw_sources/data"
   kb_index: "DATA/Storage/kb_index.pkl"
-  model_weight_coeff: "Config/model_weight_coeff.json"
-
+  model_weight_coeff: "Config/assets/model_weight_coeff.json"
 
   # ── CRS 实验路径(相对于项目根目录) ──
   Experimental_HPO_Results_OutPut: "experiences/2.CRSHyperparameterOptimization/EX_Results"
@@ -117,27 +123,15 @@ meta_features:
 feature_selection:
   enabled: false
 
-# # ── CRS 检索配置 ──
-# crs:
-#   default_weights:
-#     alpha: 0.6
-#     beta: 0.2
-#     gamma: 0.2
-
+# ── CRS 检索配置 ──
+# 方法运行时的默认检索参数；CASH-CRS 可通过 Config/cash_crs/profiles/*.yaml 覆盖。
 retrieval:
-  top_k_sim: 40          # Phase 1: 按相似度检索最相似的多少个数据集
-  top_k_config: 50       # Phase 2: 最终推荐多少个配置给下游
-  n_push: 2              # Phase 2: 单个源数据集最多入选几个配置
-  algorithm_n_push: 2    # 最终推荐的top_k_config中，同算法最多入选几个配置
-  leave_one_out: true  # 是否开启 Leave-One-Out 评估 留一法评估
-  kb_scan_limit: 20000  # 简单检索模式（非全库扫描）的记录数上限 目前没有实际使用
-
-# # ── CRS 权重网格搜索配置 ──
-# crs_weights:
-#   no_weight: "gamma" #这个取值为alpha、beta、gamma，当取值为谁时，谁即不考虑，在权重组合中值为0，不考虑
-#   alpha: { min: 0.0, max: 1.0, step: 0.05 }
-#   beta:  { min: 0.0, max: 1.0, step: 0.05 }
-#   # gamma = 1 - alpha - beta, 约束 alpha + beta + gamma = 1
+  top_k_sim: 50          # Phase 1: 按相似度检索最相似的多少个数据集
+  top_k_config: 50       # 目标可执行推荐数；适配失败会从后续排名回填
+  n_push: 2              # 每个源数据集最多几个“成功入队”的配置（失败不占名额）
+  algorithm_n_push: null # 每个 canonical 算法家族最多几个“成功入队”配置；null 表示不限制
+  leave_one_out: true    # 是否开启 Leave-One-Out（排除目标同系列数据集）
+  similarity_decay: 0.1  # 多视图相似度的指数衰减系数（原始实现为 0.1）
 
 # ── 基线算法 ──
 baseline:

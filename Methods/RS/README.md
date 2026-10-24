@@ -9,3 +9,6 @@
 ```bash
 cd Methods && python RS/run.py
 ```
+
+数据集与预算在 `Config/methods/rs.yaml` 中设置；也可用
+`--dataset` / `--max-iterations` 临时覆盖，详见 `Config/README.md`。

@@ -67,13 +67,26 @@ class ExperimentConfig:
     allow_target_overlap: bool = False
 
     # ── BO 特定参数 ──
-    bo_n_warmup: int = 30 # 预热样本数，初始随机配置数
+    bo_n_warmup: int = 20 # 预热样本数，初始随机配置数（仅 GP 后端）
     bo_kappa: float = 2.576 # UCB 探索-利用权衡系数
 
     # ── CSV 加载 ──
     csv_path: Optional[str] = None
     csv_drop_cols: Optional[list[str]] = None
     csv_target_col: Optional[str] = "target"
+
+    # ── 数据划分（外层 dev/test，内层 train/validation）──
+    # 默认 0.2 / 0.25 => 最终 60/20/20。
+    test_size: float = 0.2
+    validation_size: float = 0.25
+
+    # ── 搜索空间裁剪（空/None 表示不限制）──
+    search_space_include: Optional[list[str]] = None
+    search_space_exclude: Optional[list[str]] = None
+
+    # ── 方法级参数（来自 Config/methods/*.yaml 的 method_options）──
+    # 各 HPO 方法按自己的 schema 读取；未知键由工厂忽略。
+    method_options: Dict[str, Any] = dataclasses.field(default_factory=dict)
 
     # ── 其他 ──
     debug: bool = False

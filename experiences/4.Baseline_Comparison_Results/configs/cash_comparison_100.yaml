@@ -1,0 +1,120 @@
+# 正式 CASH 对比计划：5 个基线 + 本文方法 CASH-CRS
+# =====================================================================
+# 为什么从 50 提高到 100：
+#   1. RS 的 50 个配置此前在所有数据集上完全相同（共享 ConfigurationSpace
+#      seed）。修复为按数据集派生 proposal seed 后，50 trial 仍偏少，且
+#      BO 的 30 个预热配置会占掉 60% 预算。
+#   2. AC 的 GA 在 50 预算下经常只评估 2--33 个配置；100 给 GA 和补齐逻辑
+#      足够空间。
+#   3. 100 是 CASH-CRS budget100 检索档（100/100/4）可实际填满的预算。
+#
+# 预算口径：
+#   所有方法都在验证集上评估 100 个配置；CASH-CRS 通过 budget100 profile
+#   生成最多 100 条可执行推荐。AMG 每个 trial 一次 LLM 调用，LLM-CASH 每次
+#   查询返回 10 条配置；论文中应同时报告评估配置数与 LLM 调用次数。
+#
+# 统计口径：
+#   默认 seeds: [42]，先完成 20 数据集 × 6 方法的正式一轮。
+#   需要论文级重复时，用 `--seeds 42,43,44` 覆盖；不要在运行中混用旧
+#   five_method_comparison_20x50 的结果（旧结果的 RS 配置序列未去相关）。
+#
+# AC 只支持分类，10 个回归数据集会被记录到 skipped.csv，不计为失败。
+# =====================================================================
+
+experiment: cash_comparison_20x100_v2
+default_preset: pilot
+seeds: [42]
+
+datasets:
+  pilot:
+    # ── 分类（10）──
+    - ionosphere_59
+    - scene_312
+    - BachChoralHarmony_4552
+    - meta_stream_intervals.arff_279
+    - analcatdata_lawsuit_450
+    - analcatdata_supreme_728
+    - clean2_40666
+    - thyroid-new_40682
+    - wholesale-customers_1511
+    - default-of-credit-card-clients_42477
+    # ── 回归（10）──
+    - pol_201
+    - concrete_compressive_strength_44959
+    - seattlecrime6_42496
+    - 2dplanes_215
+    - elevators_216
+    - house_16H_574
+    - visualizing_soil_688
+    - superconduct_43174
+    - airfoil_self_noise_44957
+    - forest_fires_44962
+  all: []
+
+# AMG / LLM-CASH 会产生付费 API 调用，运行时必须同时提供
+# --include-llm 与 --confirm-llm-cost。
+llm_methods:
+  - AMG
+  - LLM-CASH
+
+default_methods:
+  - RS
+  - BO
+  - AC
+  - AMG
+  - LLM-CASH
+  - CASH-CRS
+
+methods:
+  RS:
+    max_iterations: 100
+    # RS 在大数据集上逐配置训练，100 trial 需要更长超时。
+    timeout_seconds: 36000
+
+  BO:
+    max_iterations: 100
+    timeout_seconds: 36000
+    overrides:
+      # SMAC3 随机森林代理 + 期望改进；GP 在 169 维条件空间上会退化。
+      #
+      # 版本约束（重要）：环境里装的是 smac==2.1.0，不是 requirements 里
+      # 原先写的 2.4.0。因为 smac>=2.2 要求 ConfigSpace>=1.0，smac==2.4
+      # 还要求 scikit-learn>=1.6.1；本环境是 ConfigSpace 0.7.1 +
+      # scikit-learn 1.4.2，升级会改变共享搜索空间的采样与所有模型的
+      # 数值结果，破坏六种方法的可比性。smac 2.1.0 只要求
+      # ConfigSpace>=0.6.1 / scikit-learn>=1.1.2，API 与本项目一致。
+      #
+      # 注：ConfigSpace 包内的 __version__ 仍写着 "0.6.1"（0.7.1 官方
+      # wheel 的陈旧字符串），不要据此判断版本，以 pip show 为准。
+      - method_options.backend=smac
+
+  AC:
+    max_iterations: 100
+    timeout_seconds: 21600
+    overrides:
+      # 禁止 AC 资产训练数据与当前评估集重叠；这是公平对比的前提。
+      - method_options.allow_target_overlap=false
+
+  AMG:
+    # 每个 trial 一次 LLM 调用，100 trial = 100 次 API 调用/数据集。
+    max_iterations: 100
+    timeout_seconds: 28800
+    llm: true
+    overrides:
+      # 让提示词包含最近 10 次验证损失与最佳值，而不是只枚举模型家族。
+      - method_options.use_feedback=true
+
+  LLM-CASH:
+    # 每次查询生成 10 个配置，100 trial 约需 10 次 API 调用/数据集。
+    max_iterations: 100
+    timeout_seconds: 21600
+    llm: true
+    overrides:
+      # LLM 少返回一条不应导致整批拒绝和实验崩溃；随机补齐会记录来源。
+      - method_options.require_llm_candidates=false
+
+  CASH-CRS:
+    max_iterations: 100
+    timeout_seconds: 21600
+    # Config/cash_crs/profiles/budget100.yaml：100/100/4，可实际填满 100 队列。
+    profile: budget100

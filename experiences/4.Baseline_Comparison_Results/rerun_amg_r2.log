@@ -1,0 +1,62 @@
+==============================================================
+AMG 补跑准备 | 2026-10-23 16:25:17
+待补跑数据集数：18
+数据集：beijing-pm25,house_16H_574,BachChoralHarmony_4552,dry-bean,delays_zurich_transport_42495,scene_312,socmob_541,apartment-rent,appliances-energy,dota2,gas-turbine,ova-breast,qsar-oral,road-safety,seoul-bike,superconduct_43174,tetouan-power,wine-reviews
+==============================================================
+2026-10-23 16:25:17 当前 AMG 阶段已结束（done=36/35, procs=0）
+2026-10-23 16:25:17 检查 DeepSeek 余额 ...
+{"is_available":true,"balance_infos":[{"currency":"CNY","total_balance":"74.46","granted_balance":"0.00","topped_up_balance":"74.46"}]}
+==============================================================
+开始 AMG 补跑 | 2026-10-23 16:25:19
+==============================================================
++ /home/qinguozhong/acmis_qgz/python_env/CASH31006_3/bin/python -u $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/experiences/4.Baseline_Comparison_Results/run_method_comparison.py' --plan $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_v2_b100c50.yaml' --catalog $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/Config/datasets_benchmark_v2.yaml' --methods AMG --datasets beijing-pm25,house_16H_574,BachChoralHarmony_4552,dry-bean,delays_zurich_transport_42495,scene_312,socmob_541,apartment-rent,appliances-energy,dota2,gas-turbine,ova-breast,qsar-oral,road-safety,seoul-bike,superconduct_43174,tetouan-power,wine-reviews --workers 18 --llm-workers 18 --force --include-llm --confirm-llm-cost
+========================================================================
+多方法基线对比 | 实验: cash_comparison_35ds_v2_b100c50
+方法 1 × 数据集 18 × 种子 1 = 18 次运行
+方法: AMG
+LLM 调用下限估计: 1800 次（实际可能更高）
+plan: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_v2_b100c50.yaml
+catalog: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Config/datasets_benchmark_v2.yaml
+========================================================================
+数据集预检: 18 个（分类 7，回归 11）
+  LLM key AMG: 已设置 (DEEPSEEK_API_KEY)
+  [WARN] house_16H_574: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] delays_zurich_transport_42495: 含 2 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] delays_zurich_transport_42495: 含 657 个缺失单元格
+  [WARN] scene_312: 含 7 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] apartment-rent: 含 52 个缺失单元格
+  [WARN] road-safety: 含 765114 个缺失单元格
+  [WARN] superconduct_43174: 含 66 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] wine-reviews: 含 128742 个缺失单元格
+[SUCCESS] AMG | socmob_541 | seed=42 | 1h02m11s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/socmob_541/seed_42/attempt_2
+[SUCCESS] AMG | delays_zurich_transport_42495 | seed=42 | 1h09m03s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/delays_zurich_transport_42495/seed_42/attempt_2
+[SUCCESS] AMG | seoul-bike | seed=42 | 1h15m51s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/seoul-bike/seed_42/attempt_2
+[SUCCESS] AMG | dry-bean | seed=42 | 1h55m09s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/dry-bean/seed_42/attempt_2
+[SUCCESS] AMG | wine-reviews | seed=42 | 2h00m42s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/wine-reviews/seed_42/attempt_2
+[SUCCESS] AMG | dota2 | seed=42 | 2h17m49s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/dota2/seed_42/attempt_2
+[SUCCESS] AMG | qsar-oral | seed=42 | 2h28m28s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/qsar-oral/seed_42/attempt_2
+[SUCCESS] AMG | beijing-pm25 | seed=42 | 2h34m24s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/beijing-pm25/seed_42/attempt_3
+[SUCCESS] AMG | house_16H_574 | seed=42 | 2h48m17s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/house_16H_574/seed_42/attempt_2
+[SUCCESS] AMG | scene_312 | seed=42 | 2h53m38s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/scene_312/seed_42/attempt_2
+[SUCCESS] AMG | BachChoralHarmony_4552 | seed=42 | 3h18m24s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/BachChoralHarmony_4552/seed_42/attempt_2
+[SUCCESS] AMG | tetouan-power | seed=42 | 3h20m40s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/tetouan-power/seed_42/attempt_2
+[SUCCESS] AMG | superconduct_43174 | seed=42 | 3h34m24s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/superconduct_43174/seed_42/attempt_2
+[SUCCESS] AMG | apartment-rent | seed=42 | 3h59m30s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/apartment-rent/seed_42/attempt_2
+[SUCCESS] AMG | gas-turbine | seed=42 | 4h20m42s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/gas-turbine/seed_42/attempt_2
+[SUCCESS] AMG | appliances-energy | seed=42 | 4h21m52s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/appliances-energy/seed_42/attempt_2
+[SUCCESS] AMG | ova-breast | seed=42 | 5h11m55s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/ova-breast/seed_42/attempt_2
+[TIMEOUT] AMG | road-safety | seed=42 | 8h00m00s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/road-safety/seed_42/attempt_2
+========================================================================
+运行结束: success=17, timeout=1
+未完成的运行 1 个：
+  [timeout] AMG | road-safety | seed=42 | 超过 8h00m00s 未完成，已终止进程组
+累计子进程耗时: 56h33m09s
+审计目录: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/results/cash_comparison_35ds_v2_b100c50
+下一步: python experiences/4.Baseline_Comparison_Results/aggregate_results.py --kind method --experiment cash_comparison_35ds_v2_b100c50
+========================================================================
++ rc=1
++ set +x
+==============================================================
+AMG 补跑结束 rc=1 | 2026-10-24 00:25:22
+补跑后仍含 402 日志的数据集文件数：33
+==============================================================

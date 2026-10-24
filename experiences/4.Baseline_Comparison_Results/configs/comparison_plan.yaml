@@ -1,0 +1,77 @@
+# 多方法基线对比计划
+#
+# 公平性约定：
+#   - 所有方法共用同一个 runner、搜索空间、数据划分与评价指标；
+#   - 局部搜索方法统一 50 个 trial（BO 的 n_warmup=30，预算过低会退化成随机搜索）；
+#   - LLM 方法统一 25 个 trial（调用成本高），且默认不启用，需要显式
+#     --include-llm --confirm-llm-cost；
+#   - AC 只支持分类，回归数据集会自动跳过；
+#   - AC 默认 allow_target_overlap=false，禁止 AC 运行资产与评估集重叠。
+#
+# 数据集预设：pilot 用于打通流程与初步对比；all 为空表示使用目录中全部
+# 35 个基准数据集。真正跑论文主实验时使用 --preset all。
+
+experiment: method_comparison
+default_preset: pilot
+seeds: [42]
+
+datasets:
+  pilot:
+    - ionosphere_59
+    - scene_312
+    - BachChoralHarmony_4552
+    - pol_201
+    - concrete_compressive_strength_44959
+    - seattlecrime6_42496
+  all: []
+
+# LLM 方法列表；脚本据此识别需要密钥与成本确认的方法。
+llm_methods:
+  - AMG
+  - LLM-CASH
+
+# 不带 --include-llm 时默认运行的方法。
+# HB 是补充基线，保留在 methods 中，需要时用 --methods HB 显式加入。
+default_methods:
+  - RS
+  - BO
+  - AC
+  - CASH-CRS
+
+methods:
+  RS:
+    max_iterations: 50
+    timeout_seconds: 7200
+
+  BO:
+    max_iterations: 50
+    timeout_seconds: 10800
+    # BO 的默认预热就是 30；显式写出，避免以后改配置时悄悄变化。
+    overrides:
+      - method_options.n_warmup=30
+
+  HB:
+    max_iterations: 50
+    timeout_seconds: 10800
+
+  AC:
+    max_iterations: 50
+    timeout_seconds: 10800
+    overrides:
+      # 禁止 AC 资产训练数据与当前评估集重叠；这是公平对比的前提。
+      - method_options.allow_target_overlap=false
+
+  CASH-CRS:
+    max_iterations: 50
+    profile: default
+    timeout_seconds: 7200
+
+  AMG:
+    max_iterations: 25
+    timeout_seconds: 7200
+    llm: true
+
+  LLM-CASH:
+    max_iterations: 25
+    timeout_seconds: 7200
+    llm: true

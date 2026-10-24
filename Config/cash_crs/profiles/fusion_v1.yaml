@@ -1,0 +1,77 @@
+# ===================================================================
+# CASH-CRS 检索配置档：fusion_v1
+# ===================================================================
+# 相对 default（quality 单排序）的改动：
+#   1. cross_task=true：分类/回归记录互相可见，但只有能在目标空间里
+#      生成合法配置的记录才能入队（适配失败不占名额）。
+#   2. quality_field=nps：按源数据集内的归一化表现分排序，而不是
+#      config_quality（= NPS - 难度，跨数据源排序时等价于偏向简单数据集）。
+#   3. selection_mode=fusion：把“相似度、源内表现、历史排名、训练容量”
+#      合成一个分数，只有集合重要（队列顺序不影响最终指标）。
+#   4. per_source_family_limit=3：每个源数据集对每个算法家族各取最好的
+#      3 条，避免某个家族在源上排名靠前就挤掉其他家族。
+#   5. dedup_configurations=true：同一可执行参数只评估一次。
+#
+# 训练容量 = learning_rate × 树数（仅 Boosting 家族）；随机森林/极端随机树
+# 用 family_prior 直接给满分。容量区间依据 v2b 队列评估的实测分布：
+#   (0,1] 平均分位 0.849、(1,3] 0.617、(3,10] 0.344、(30,100] 0.156。
+# ===================================================================
+extends: "../../default.yaml"
+
+description: "融合排序 + 跨任务 + 按家族取样 + 容量先验（v1）"
+
+retrieval:
+  similarity_mode: multi_view
+  top_k_sim: 50
+  top_k_config: 50
+  n_push: 2
+  algorithm_n_push: 15
+  leave_one_out: true
+  similarity_decay: 0.1
+
+  cross_task: true
+  selection_mode: fusion
+  quality_field: nps
+  per_source_limit: null
+  per_source_family_limit: 3
+  dedup_configurations: true
+
+  fusion_weights:
+    quality: 0.20      # 源数据集内的归一化表现分（NPS）
+    rank: 0.05         # 源数据集内的历史排名分位
+    similarity: 0.05   # 目标-源相似度（实测与迁移质量近乎无关，仅作微调）
+    capacity: 0.70     # 训练容量 / 家族先验
+
+  capacity_floor: 3.0
+  capacity_ceiling: 300.0
+
+  family_prior:
+    random_forest: 1.0
+    extra_trees: 1.0
+    hist_gradient_boosting: 0.90
+    gradient_boosting: 0.85
+    mlp: 0.45
+    k_nearest_neighbors: 0.35
+    ridge: 0.30
+    elastic_net: 0.30
+
+  algorithm_bonus:
+    gaussian_nb: -0.25
+    bernoulli_nb: -0.25
+    multinomial_nb: -0.25
+    lda: -0.20
+    qda: -0.20
+    linear_model: -0.15
+    libsvm_svc: -0.15
+    liblinear_svc: -0.15
+    adaboost: -0.15
+    passive_aggressive: -0.15
+    sgd: -0.15
+
+  task_overrides:
+    classification:
+      capacity_floor: 3.0
+      capacity_ceiling: 100.0
+    regression:
+      capacity_floor: 10.0
+      capacity_ceiling: 300.0

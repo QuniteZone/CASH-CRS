@@ -12,12 +12,20 @@ from typing import Any, Optional
 
 import numpy as np
 import pandas as pd
-from ConfigSpace import Configuration, ConfigurationSpace
+from ConfigSpace import (
+    CategoricalHyperparameter,
+    Configuration,
+    ConfigurationSpace,
+    UniformFloatHyperparameter,
+    UniformIntegerHyperparameter,
+    Constant,
+)
 from ConfigSpace.util import deactivate_inactive_hyperparameters
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 
 from baselines.hpo.base import HPO
 from baselines.core.types import ExperimentConfig, TrialInfo, TrialValue
+from baselines.core.utils import derive_dataset_seed
 from baselines.core.search_space import _SUBSPACE_BUILDERS, _build_model_subspace, build_search_space
 from baselines.hpo.ac_repro.config import META_FEATURE_NAMES
 from baselines.hpo.ac_repro.meta_features import compute_training_features as compute_meta_features
@@ -47,8 +55,10 @@ class RFMetaLearner:
 
 class PotentialPriority:
     """Historical Potential Priority implementation; its fitting contract is preserved."""
-    def __init__(self, theta_ratio=.3, random_state=42, precomputed_path=None):
+    def __init__(self, theta_ratio=.3, random_state=42, precomputed_path=None,
+                 rf_n_estimators=100):
         self.theta_ratio = theta_ratio; self.random_state = random_state; self._data = {}
+        self.rf_n_estimators = rf_n_estimators
         if precomputed_path is not None: self.load(precomputed_path)
     def compute_for_pair(self, dataset_name, model_name, configs, performances):
         if len(configs) != len(performances): raise ValueError("Configuration and CQ counts must match")
@@ -68,7 +78,7 @@ class PotentialPriority:
             else:
                 block=pd.get_dummies(col.map(lambda v:f"{type(v).__name__}:{v!r}"),dtype=float).to_numpy()
             blocks.append(block); owners.extend([name]*block.shape[1])
-        rf=RandomForestRegressor(n_estimators=100,random_state=self.random_state).fit(np.column_stack(blocks),y)
+        rf=RandomForestRegressor(n_estimators=self.rf_n_estimators,random_state=self.random_state).fit(np.column_stack(blocks),y)
         imp=dict.fromkeys(cols,0.)
         for name,value in zip(owners,rf.feature_importances_): imp[name]+=float(value)
         maximum=max(imp.values())
@@ -108,6 +118,28 @@ class Individual:
     fitness: Optional[float] = None
 
 
+def _mutable_cardinality(cs, names) -> int:
+    """Estimate the number of distinct values the mutable set can express.
+
+    The historical priority mask can collapse to a single binary parameter
+    (e.g. only ``lightgbm__extra_trees``).  Two unique configurations cannot
+    fill a 50- or 100-trial budget, so we use this estimate to detect and
+    repair that degeneration instead of silently stopping after two trials.
+    """
+    total = 1
+    for name in names:
+        hp = cs[name]
+        if isinstance(hp, CategoricalHyperparameter):
+            total *= max(1, len(hp.choices))
+        elif isinstance(hp, UniformIntegerHyperparameter):
+            total *= max(1, int(hp.upper) - int(hp.lower) + 1)
+        elif isinstance(hp, UniformFloatHyperparameter):
+            total *= 1000
+        if total >= 1_000_000:
+            return total
+    return total
+
+
 def _legal_configuration(cs, values):
     """Fill conditional defaults, then validate only the active configuration."""
     try:
@@ -145,7 +177,13 @@ class GAHPO:
         return _legal_configuration(self.cs, merged)
     def _sample(self):
         for _ in range(100):
-            values = {name: self.cs[name].sample(self.np_rng) for name in sorted(self.mutable_hps)}
+            values = {}
+            for name in sorted(self.mutable_hps):
+                hp = self.cs[name]
+                if isinstance(hp, Constant):
+                    values[name] = hp.default_value
+                else:
+                    values[name] = hp.sample(self.np_rng)
             try:
                 return self._configuration(values)
             except ValueError:
@@ -188,8 +226,11 @@ class GAHPO:
         if self.rng.random()>self.cfg.mutation_prob:return Configuration(self.cs, values=dict(c))
         vals=dict(c)
         for name in sorted(self.mutable_hps):
+            hp = self.cs[name]
+            if isinstance(hp, Constant):
+                continue
             if self.rng.random()>.3: continue
-            vals[name]=self.cs[name].sample(self.np_rng)
+            vals[name]=hp.sample(self.np_rng)
         try:return self._configuration(vals)
         except ValueError:return Configuration(self.cs, values=dict(c))
 
@@ -203,13 +244,27 @@ class GAConfig:
 class AutoCASH(HPO):
     raw_training_data: Optional[tuple] = None
     selected_algorithm: Optional[str] = None
+    # 来自 Config/methods/ac.yaml 的 method_options。
+    ga: Optional[dict] = None
+    priority_theta_ratio: float = 0.3
+    rf_n_estimators: int = 100
     _initialized: bool=False; _ga_done: bool=False; _predicted_algorithm:Optional[str]=None; _pruned_cs:Optional[ConfigurationSpace]=None; _ga:Optional[GAHPO]=None
-    _pending: list=field(default_factory=list); _generation:int=0; _attempts:int=0; _fitness_cache:dict=field(default_factory=dict); _best_fitness:float=-float('inf'); _seen:set=field(default_factory=set); diagnostics:dict=field(default_factory=dict)
-    def __post_init__(self): self._ga_config=GAConfig(population_size=min(10,max(1,self.exp_config.max_iterations)),n_generations=max(1,self.exp_config.max_iterations//max(1,min(10,self.exp_config.max_iterations))))
+    _pending: list=field(default_factory=list); _generation:int=0; _attempts:int=0; _refill_attempts:int=0; _fitness_cache:dict=field(default_factory=dict); _best_fitness:float=-float('inf'); _seen:set=field(default_factory=set); diagnostics:dict=field(default_factory=dict)
+    def __post_init__(self):
+        ga_values = dict(self.ga or {})
+        population = ga_values.pop("population_size", None)
+        generations = ga_values.pop("n_generations", None)
+        if population is None:
+            population = min(10, max(1, self.exp_config.max_iterations))
+        if generations is None:
+            generations = max(1, self.exp_config.max_iterations // max(1, population))
+        self._ga_config = GAConfig(
+            population_size=int(population), n_generations=int(generations), **ga_values,
+        )
     def ask(self):
         self._ensure_ready()
         while True:
-            if self._ga_done or self._attempts >= self.exp_config.max_iterations:
+            if self._attempts >= self.exp_config.max_iterations:
                 self._ga_done=True; raise StopIteration('AC attempt budget exhausted')
             if self._pending:
                 c=self._pending.pop(0); fp=_fingerprint(c)
@@ -217,17 +272,40 @@ class AutoCASH(HPO):
                     self._seen.add(fp); self._attempts += 1
                     return TrialInfo(c,seed=self.exp_config.random_state)
                 continue
-            if self._attempts >= self.exp_config.max_iterations or self._generation>=self._ga_config.n_generations: self._ga_done=True; raise StopIteration("AC budget exhausted")
-            if self._generation:
-                try: self._ga.evolve()
-                except StopIteration:
-                    self._ga_done=True
-                    self.diagnostics['exhaustion']='no finite GA parents'
-                    raise
-            for individual in self._ga.population:
-                fp = _fingerprint(individual.config)
-                if fp in self._fitness_cache: individual.fitness = self._fitness_cache[fp]
-            self._pending=list(i.config for i in self._ga.population); self._generation+=1
+            if not self._ga_done and self._generation < self._ga_config.n_generations:
+                if self._generation:
+                    try:
+                        self._ga.evolve()
+                    except StopIteration:
+                        # No finite parents: keep the budget usable instead of
+                        # returning 2 trials on a dataset where the GA collapsed.
+                        self._ga_done=True
+                        self.diagnostics['exhaustion']='no finite GA parents'
+                        self.diagnostics['budget_fallback'] = (
+                            'random refill with the selected algorithm after GA parent exhaustion'
+                        )
+                if not self._ga_done:
+                    for individual in self._ga.population:
+                        fp = _fingerprint(individual.config)
+                        if fp in self._fitness_cache: individual.fitness = self._fitness_cache[fp]
+                    self._pending=list(i.config for i in self._ga.population); self._generation+=1
+                    continue
+            if not self._ga_done:
+                self._ga_done=True
+                self.diagnostics['budget_fallback'] = (
+                    'GA generations exhausted; random refill with the selected algorithm'
+                )
+            # Refill from the selected algorithm's subspace (not the full model
+            # space): AC's meta-learner still chooses one algorithm per dataset.
+            config = self._ga._sample()
+            fp = _fingerprint(config)
+            if fp in self._seen:
+                self._refill_attempts += 1
+                if self._refill_attempts > max(1000, self.exp_config.max_iterations * 20):
+                    raise StopIteration('AC candidate space exhausted during refill')
+                continue
+            self._seen.add(fp); self._attempts += 1
+            return TrialInfo(config, seed=self.exp_config.random_state)
     def tell(self, info, value, save=True):
         if self._ga_done:
             return
@@ -286,7 +364,11 @@ class AutoCASH(HPO):
         alg=max(labels,key=probs.get); self._predicted_algorithm=alg; self.diagnostics['selected_algorithm']=alg
         self._pruned_cs=self.cs
         seed=self._transfer_seed(path,meta,alg,histories)
-        priority = PotentialPriority(precomputed_path=path/'select_features.pkl')
+        ga_seed = derive_dataset_seed(self.exp_config.random_state, self.exp_config.dataset)
+        priority = PotentialPriority(theta_ratio=self.priority_theta_ratio,
+                                     random_state=ga_seed,
+                                     precomputed_path=path/'select_features.pkl',
+                                     rf_n_estimators=self.rf_n_estimators)
         if not isinstance(priority._data, dict):
             raise ValueError('Malformed priority asset: expected a pair mapping')
         mutable = priority.get_important_hps(self.diagnostics.get('neighbor', ''), alg)
@@ -297,8 +379,28 @@ class AutoCASH(HPO):
             if not isinstance(mutable, (list, tuple)) or not all(isinstance(n, str) for n in mutable):
                 raise ValueError('Malformed priority mask: expected parameter names')
             mutable = [alg + '__' + name for name in mutable]
+        unknown = [name for name in mutable if name not in self.cs.keys()]
+        if unknown:
+            raise ValueError(f'Priority mask contains unknown parameters: {sorted(unknown)}')
+        mutable = [name for name in mutable
+                   if not isinstance(self.cs[name], Constant)]
+        estimated = _mutable_cardinality(self.cs, mutable)
+        if estimated < self.exp_config.max_iterations:
+            selected = sorted(
+                name for name in self.cs.keys()
+                if name.startswith(alg + '__')
+                and not isinstance(self.cs[name], Constant)
+            )
+            self.diagnostics['priority_expansion'] = {
+                'reason': 'estimated mutable cardinality below trial budget',
+                'budget': int(self.exp_config.max_iterations),
+                'estimated_before': int(estimated),
+                'original': sorted(mutable),
+                'expanded_to': selected,
+            }
+            mutable = selected
         self.diagnostics['mutable_hps'] = sorted(mutable)
-        self._ga=GAHPO(self.cs,self._ga_config,self.exp_config.random_state, alg, seed, mutable); self._ga.initialize_population(seed)
+        self._ga=GAHPO(self.cs,self._ga_config,ga_seed, alg, seed, mutable); self._ga.initialize_population(seed)
         self.diagnostics['seed_hit']=seed is not None; self._initialized=True
     def _resolve_assets(self, raw):
         p=Path(raw) if raw else ROOT

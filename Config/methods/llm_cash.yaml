@@ -1,0 +1,43 @@
+# LLM-CASH 基线
+#
+# 模型、服务地址、超时、重试与密钥环境变量统一由 Config/llm.yaml 提供；
+# 本文件只保留 LLM-CASH 自己的模式、批量与历史检索参数。
+extends:
+  - common.yaml
+  - ../llm.yaml
+
+dataset: iris
+# 与 n_configs_per_query 共同决定 LLM 查询次数 ceil(max_iterations / n_configs_per_query)。
+max_iterations: 100
+config_file_name: "llm_cash_{dataset}"
+
+paths:
+  prompts_dir: "Methods/_results/prompts"
+
+history:
+  # 只读知识库与历史任务原始数据目录。
+  kb_path: "DATA/Storage/cash_kb.db"
+  dataset_dir: "DATA/SourceDatasets"
+
+method_options:
+  # zero_shot / meta_informed / context_random
+  mode: "meta_informed"
+  n_configs_per_query: 10
+  temperature: 1.0
+  max_tokens: 32768
+  # 如确需覆盖 Config/llm.yaml，在此写 model / api_base / timeout /
+  # max_retries（本文件优先）。
+  # meta-informed 检索的历史任务数与策略。
+  retrieval_k: 3
+  retrieval_strategy: "all"
+  context_random_n: 10
+  history_max_records: 10000
+  history_max_configs_per_task: 10
+  history_max_chars: 40000
+  # 严格模式要求每次查询都有 10 条可用 LLM 配置；一旦模型少返回一条就整批
+  # 拒绝并崩溃。正式实验改为按可用条数接收、随机补齐并记录来源，避免把
+  # “LLM 输出波动”误当成实验失败。
+  require_llm_candidates: false
+  save_prompt: true
+  # 传给 LLM 的 seed；null 表示不固定（靠 temperature 产生多样性）。
+  llm_seed: null

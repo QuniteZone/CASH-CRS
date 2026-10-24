@@ -1,0 +1,47 @@
+# ===================================================================
+# Methods 公共实验配置
+# ===================================================================
+# 所有方法配置都通过 `extends: common.yaml` 继承本文件。
+# 方法文件只需写与公共值不同的部分，加载时会做深度合并。
+# ===================================================================
+
+experiment:
+  seed: 42
+  fold_index: 0
+  # 外层 dev/test 划分；内层 train/validation 划分。
+  # 0.2 / 0.25 => 最终 60/20/20。
+  test_size: 0.2
+  validation_size: 0.25
+  # null 表示使用 datasets.yaml 中该数据集的 metric / task_type。
+  metric: null
+  task_type: null
+  # 搜索空间裁剪；空列表表示不限制。
+  # 例：include: ["random_forest", "xgboost", "lightgbm"]
+  search_space:
+    include: []
+    exclude: []
+
+# ── 运行资源 ──
+# 每次 trial 内模型可用的 CPU 线程数。六种方法（RS/BO/AC/AMG/LLM-CASH/
+# CASH-CRS）共用同一套模型构建逻辑，因此该值对每个方法的每次 trial 完全
+# 一致，不会造成方法之间的资源不对等——不要为单个方法单独调高。
+#
+# 生效位置：core/models.py::build_model_from_config
+#   - RandomForest / ExtraTrees / KNeighbors → n_jobs
+#   - XGBoost / LightGBM / CatBoost → 各自的线程参数
+#   - 其余 sklearn 模型无法按此并行，保持单线程
+#
+# 约束：并发进程数 × model_threads ≤ 物理核数（本机 64）。
+#   例：--workers 4 且 model_threads=8 → 32 线程，安全。
+# 环境变量 CASH_MODEL_THREADS 可覆盖本值（调度层按并发数收紧时使用）。
+runtime:
+  model_threads: 8
+
+paths:
+  results_dir: "Methods/_results/outputs"
+  logs_dir: "Methods/_results/logs"
+  prompts_dir: "Methods/_results/prompts"
+  smac_dir: "Methods/_results/outputs/smac3"
+
+# 输出文件名模板，可用 {method} 与 {dataset}。
+config_file_name: "{method}_{dataset}"

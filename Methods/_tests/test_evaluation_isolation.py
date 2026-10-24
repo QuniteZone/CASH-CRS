@@ -75,6 +75,35 @@ class EvaluationIsolationTests(unittest.TestCase):
             self.assertNotEqual(set(first[1].index), set(other[1].index))
             self.assertTrue((first[3].value_counts() == 4).all())
 
+    def test_split_keeps_singleton_classes_in_train(self):
+        """单样本类别不能被分到测试集，否则标签编码会报未见标签。"""
+        from baselines.core.data import split_train_test
+        X = pd.DataFrame({'x': np.arange(92, dtype=float)})
+        y = pd.Series(list(np.repeat(np.arange(9), 10)) + ['rare_a', 'rare_b'])
+        X_train, X_test, y_train, y_test = split_train_test(
+            X, y, test_size=0.2, random_state=42, task_type='classification',
+        )
+        self.assertEqual(len(X_train) + len(X_test), len(y))
+        # 测试集的每个类别都必须在训练集中出现。
+        self.assertFalse(set(y_test) - set(y_train))
+        # 两个单样本类别只能留在训练集。
+        self.assertTrue({'rare_a', 'rare_b'}.issubset(set(y_train)))
+        self.assertNotIn('rare_a', set(y_test))
+        self.assertNotIn('rare_b', set(y_test))
+
+    def test_split_singleton_classes_reproducible(self):
+        from baselines.core.data import split_train_test
+        X = np.arange(40, dtype=float).reshape(-1, 1)
+        y = np.array([0] * 19 + [1] * 19 + [2, 3])
+        first = split_train_test(
+            X, y, test_size=0.25, random_state=7, task_type='classification',
+        )
+        same = split_train_test(
+            X, y, test_size=0.25, random_state=7, task_type='classification',
+        )
+        for left, right in zip(first, same):
+            np.testing.assert_array_equal(left, right)
+
     def test_nonfinite_classification_objective(self):
         from baselines.core.trainer import _compute_classification_metrics
         with patch('baselines.core.trainer.get_metric', return_value=SimpleNamespace(

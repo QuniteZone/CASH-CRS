@@ -186,7 +186,7 @@ class CASHCRSIntegrationTests(unittest.TestCase):
         self.directory = Path(self.temp.name)
         self.db = self.directory / "tiny # knowledge.sqlite"
         self.config_path = self.directory / "retrieval.yaml"
-        # rank 2 cannot adapt; rank 4 must not backfill it under top_k_config=3.
+        # rank 2 cannot adapt; rank 4 must backfill it so top_k_config=3 is filled.
         self.entries = [
             ("first", "alpha", .9, "gaussian_nb", {"var_smoothing": 1e-9}),
             ("skip", "beta", .8, "libsvm_svc", {"C": 0.0}),
@@ -221,7 +221,7 @@ class CASHCRSIntegrationTests(unittest.TestCase):
             target_features={"x": 8, "y": 3},
             raw_training_data=(np.zeros((4, 10)), np.array([0, 1, 0, 1])), **kwargs)
 
-    def test_real_adaptation_preserves_ranks_without_backfill_and_tell_cannot_reorder(self):
+    def test_real_adaptation_backfills_skips_and_tell_cannot_reorder(self):
         optimizer = self.optimizer(top_k_config=3)
         self.assertFalse(optimizer._initialized)
         first = optimizer.ask()
@@ -230,9 +230,10 @@ class CASHCRSIntegrationTests(unittest.TestCase):
         validate_configuration(first.config)
         recommendations = copy.deepcopy(optimizer.recommendation)
         diagnostics = copy.deepcopy(optimizer.diagnostics)
+        # 适配失败的第 2 名不进入推荐列表；第 4 名回填，队列仍填满 3 个。
         self.assertEqual([r["config_id"] for r in recommendations["recommended_configs"]],
-                         ["first", "skip", "third"])
-        self.assertEqual([r["rank"] for r in recommendations["recommended_configs"]], [1, 2, 3])
+                         ["first", "third", "reserve"])
+        self.assertEqual([r["rank"] for r in recommendations["recommended_configs"]], [1, 3, 4])
         for cost, save in ((-100, True), (float("inf"), False)):
             optimizer.tell(first, TrialValue(cost=cost), save=save)
         third = optimizer.ask()
@@ -240,17 +241,26 @@ class CASHCRSIntegrationTests(unittest.TestCase):
         self.assertEqual(third.config["__choice__"], "decision_tree")
         self.assertEqual(third.config["decision_tree__max_depth"], 15)
         optimizer.tell(third, TrialValue(cost=0.0))
-        for _ in range(2):
-            with self.assertRaises(StopIteration):
-                optimizer.ask()
+        reserve = optimizer.ask()
+        validate_configuration(reserve.config)
+        self.assertEqual(reserve.config["__choice__"], "gaussian_nb")
+        optimizer.tell(reserve, TrialValue(cost=0.0))
+        with self.assertRaises(StopIteration):
+            optimizer.ask()
         self.assertEqual(optimizer.recommendation, recommendations)
         self.assertEqual(optimizer.diagnostics, diagnostics)
         audit = diagnostics["adaptations"]
         self.assertEqual([(a["original_rank"], a["status"]) for a in audit],
-                         [(1, "queued"), (2, "skipped"), (3, "queued")])
-        self.assertEqual([a["queue_index"] for a in audit if a["status"] == "queued"], [0, 1])
-        self.assertEqual((diagnostics["ranked_count"], diagnostics["queued_count"], diagnostics["skipped_count"]),
-                         (3, 2, 1))
+                         [(1, "queued"), (2, "skipped"), (3, "queued"), (4, "queued")])
+        self.assertEqual([a["queue_index"] for a in audit if a["status"] == "queued"], [0, 1, 2])
+        self.assertEqual((diagnostics["ranked_count"], diagnostics["examined_count"],
+                          diagnostics["queued_count"], diagnostics["skipped_count"],
+                          diagnostics["unexamined_count"]), (4, 4, 3, 1, 0))
+        self.assertEqual(diagnostics["skip_reasons"], {"adaptation_failed": 1})
+        self.assertTrue(diagnostics["queue_filled"])
+        self.assertEqual(diagnostics["queue_target"], 3)
+        self.assertEqual(recommendations["selected_configs_count"], 3)
+        self.assertEqual(recommendations["candidate_pool_count"], 4)
         self.assertEqual(diagnostics["index_source"], "sqlite_scan")
         self.assertEqual(diagnostics["total_kb_records"], 6)
         self.assertFalse(diagnostics["fair_isolation_claim"])
@@ -348,6 +358,134 @@ class CASHCRSIntegrationTests(unittest.TestCase):
             self.assertEqual(crs._resolve_env_vars(value),
                              {"path": "prefix/fixture",
                               "nested": [{"value": "fixture"}, "${CRS_CONTRACT_MISSING}", 3, False]})
+
+
+def _write_queue_db(path, entries):
+    with closing(sqlite3.connect(path)) as connection, connection:
+        connection.execute("CREATE TABLE kv_store (key TEXT PRIMARY KEY, value TEXT)")
+        for i, (key, dataset, quality, algorithm, params) in enumerate(entries):
+            record = {
+                "Dataset_Meta_Info": {"Name": dataset,
+                                      "Meta_Features": {"Explicit": {"x": i, "y": i % 2}}},
+                "Performance_Outcomes": {"Config_Quality": quality, "Rank_Score": i},
+                "Algorithm_Configuration": {"Algorithm": algorithm,
+                                            "Hyperparameters": params},
+                "Source": "",
+            }
+            connection.execute("INSERT INTO kv_store VALUES (?, ?)",
+                               (key, json.dumps(record)))
+
+
+def _queue_optimizer(tmp_path, entries, *, task_type="classification", **kwargs):
+    db_path = tmp_path / "queue.sqlite"
+    _write_queue_db(db_path, entries)
+    config_path = tmp_path / "retrieval.yaml"
+    config_path.write_text(yaml.safe_dump({
+        "paths": {"sqlite_db": str(db_path)},
+        "meta_features": {"feature_views": VIEWS, "weights": [0.6, 0.4]},
+        "feature_selection": {"enabled": False},
+    }, sort_keys=False), encoding="utf-8")
+    target = (np.array([0, 1, 0, 1]) if task_type == "classification"
+              else np.arange(4.0))
+    options = dict(
+        history=Mock(), cs=build_search_space(seed=0, task_type=task_type),
+        exp_config=ExperimentConfig(dataset="target_1.csv", task_type=task_type,
+                                    random_state=17),
+        config_path=config_path, index_path=False,
+        target_features={"x": 8, "y": 3},
+        raw_training_data=(np.zeros((4, 10)), target),
+    )
+    options.update(kwargs)
+    return crs.CASHCRS(**options)
+
+
+def test_regression_prefilters_classification_only_aliases():
+    algorithms = ["RandomForestClassifier", "RandomForestRegressor", "SVC", "SVR",
+                  "xgboost", "GaussianNB"]
+    regression = {algorithms[i] for i in
+                  crs._compatible_algos(algorithms, "regression")}
+    assert regression == {"RandomForestRegressor", "SVR", "xgboost"}
+    classification = {algorithms[i] for i in
+                      crs._compatible_algos(algorithms, "classification")}
+    assert classification == {"RandomForestClassifier", "SVC", "xgboost", "GaussianNB"}
+
+
+def test_build_candidate_pool_keeps_records_for_backfill():
+    algorithms = ["xgboost"]
+    records = {"a": rows("a", [.9, .8, .7, .6, .5], [0, 0, 0, 0, 0])}
+    pool = crs.build_candidate_pool(
+        [("a", 1.0, {})], records, algorithms, "classification",
+        top_k_sim=1, per_source_limit=3)
+    assert [item[1] for item in pool] == ["a-0", "a-1", "a-2"]
+
+
+def test_algorithm_cap_counts_canonical_family_and_backfills(tmp_path):
+    entries = [
+        ("x1", "alpha", .9, "XGBoost", {}),
+        ("x2", "beta", .8, "XGBClassifier", {}),
+        ("x3", "gamma", .7, "xgboost", {}),
+        ("rf", "delta", .6, "RandomForestClassifier", {}),
+        ("dt", "epsilon", .5, "DecisionTreeClassifier", {}),
+        ("self", "target_1", 1.0, "XGBoost", {}),
+        ("sib", "target_2", .99, "XGBoost", {}),
+    ]
+    optimizer = _queue_optimizer(
+        tmp_path, entries, top_k_sim=10, top_k_config=3,
+        n_push=10, algorithm_n_push=1)
+    optimizer.ask()
+    assert [c["__choice__"] for c in optimizer._queue] == [
+        "xgboost", "random_forest", "decision_tree"]
+    diagnostics = optimizer.diagnostics
+    assert (diagnostics["ranked_count"], diagnostics["examined_count"],
+            diagnostics["queued_count"], diagnostics["skipped_count"],
+            diagnostics["unexamined_count"]) == (5, 5, 3, 2, 0)
+    assert diagnostics["skip_reasons"] == {"algorithm_cap": 2}
+    assert diagnostics["algorithm_counts"] == {
+        "xgboost": 1, "random_forest": 1, "decision_tree": 1}
+    assert diagnostics["queue_filled"] is True
+
+
+def test_queue_stops_at_target_and_reports_unexamined(tmp_path):
+    entries = [
+        ("a", "alpha", .9, "XGBoost", {}),
+        ("b", "beta", .8, "RandomForestClassifier", {}),
+        ("c", "gamma", .7, "DecisionTreeClassifier", {}),
+        ("d", "delta", .6, "ExtraTreesClassifier", {}),
+        ("e", "epsilon", .5, "GradientBoostingClassifier", {}),
+        ("self", "target_1", 1.0, "XGBoost", {}),
+        ("sib", "target_2", .99, "XGBoost", {}),
+    ]
+    optimizer = _queue_optimizer(
+        tmp_path, entries, top_k_sim=10, top_k_config=2,
+        n_push=10, algorithm_n_push=None)
+    optimizer.ask()
+    diagnostics = optimizer.diagnostics
+    assert diagnostics["ranked_count"] == 2
+    assert diagnostics["candidate_pool_count"] == 5
+    assert diagnostics["examined_count"] == 2
+    assert diagnostics["queued_count"] == 2
+    assert diagnostics["skipped_count"] == 0
+    assert diagnostics["unexamined_count"] == 3
+    assert optimizer.recommendation["selected_configs_count"] == 2
+    assert optimizer.recommendation["candidate_pool_count"] == 5
+
+
+def test_regression_queue_does_not_spend_slots_on_classifier_alias(tmp_path):
+    entries = [
+        ("c1", "alpha", .9, "XGBClassifier", {}),
+        ("r1", "beta", .8, "XGBRegressor", {}),
+        ("r2", "gamma", .7, "RandomForestRegressor", {}),
+        ("self", "target_1", 1.0, "RandomForestRegressor", {}),
+        ("sib", "target_2", .99, "RandomForestRegressor", {}),
+    ]
+    optimizer = _queue_optimizer(
+        tmp_path, entries, task_type="regression", top_k_sim=10,
+        top_k_config=2, n_push=10, algorithm_n_push=None)
+    optimizer.ask()
+    assert [c["__choice__"] for c in optimizer._queue] == ["xgboost", "random_forest"]
+    diagnostics = optimizer.diagnostics
+    assert diagnostics["ranked_count"] == 2
+    assert diagnostics["skip_reasons"] == {}
 
 
 if __name__ == "__main__":

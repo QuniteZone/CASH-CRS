@@ -1,0 +1,43 @@
+# =====================================================================
+# CASH-CRS 分类侧调优：fusion_v13（仅 18 个分类数据集）
+# =====================================================================
+# v9 的变体：保留旧版质量排序与 8 个探索名额，把每源上限降到 1，
+# 让 50 个名额覆盖更多来源（v4 的最大来源多样性曾单独拿下 raisin）。
+# =====================================================================
+
+experiment: cash_crs_tuning_fusion_v13_cls
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    - scene_312
+    - 2dplanes-cls
+    - dry-bean
+    - in-vehicle-coupon
+    - support2
+    - qsar-oral
+    - students-dropout
+    - iranian-churn
+    - obesity
+    - ova-breast
+    - raisin
+    - diabetic-retinopathy
+    - online-shoppers
+    - dota2
+    - default-of-credit-card-clients_42477
+    - cpu_act_761
+    - delta_ailerons_803
+    - BachChoralHarmony_4552
+  pilot: []
+
+default_methods:
+  - CASH-CRS
+
+methods:
+  CASH-CRS:
+    max_iterations: 50
+    timeout_seconds: 21600
+    profile: fusion_v13
+    overrides:
+      - runtime.model_threads=1

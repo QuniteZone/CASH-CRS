@@ -13,7 +13,9 @@
 cd Methods && python LLM-CASH/run.py
 ```
 
-提示词会保存到 `_results/prompts/`（可用 `LLM_CASH_PROMPT_DIR` 覆盖）。
+提示词保存目录由 `Config/methods/llm_cash.yaml` 的 `paths.prompts_dir`
+指定（默认 `_results/prompts/`），运行时可用 `LLM_CASH_PROMPT_DIR` 覆盖。
 
-运行前设置 `LLM_CASH_API_KEY`（或 `DEEPSEEK_API_KEY`）；base URL 与模型名
-在 `run.py` 顶部配置。
+运行前设置 `LLM_CASH_API_KEY`（或 `DEEPSEEK_API_KEY` / `OPENAI_API_KEY`）。
+模式、每轮配置数、模型、温度、历史池上限等都在
+`Config/methods/llm_cash.yaml` 中配置。

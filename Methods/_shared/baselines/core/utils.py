@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import os
 import sys
@@ -65,3 +66,18 @@ def add_log_file(log_dir: str, prefix: str = "baselines") -> str:
 def enable_numpy_reproduce(seed: int = 42):
     """设置 numpy 随机种子以确保可重复性。"""
     np.random.seed(seed)
+
+
+def derive_dataset_seed(base_seed: int, dataset: str) -> int:
+    """Derive a stable per-dataset seed for proposal streams.
+
+    A single fixed ConfigurationSpace seed makes Random Search propose exactly
+    the same configuration sequence on every dataset, which turns the 20
+    datasets into 20 measurements of one shared random draw.  Deriving the
+    proposal seed from ``(base_seed, dataset)`` removes that common-random-
+    sequence confound while keeping every run reproducible: the same dataset
+    under the same experiment seed always receives the same proposal stream.
+    """
+    payload = f"{int(base_seed)}::{dataset or ''}".encode("utf-8")
+    digest = hashlib.sha256(payload).digest()
+    return int.from_bytes(digest[:4], "big") % (2**31 - 1)

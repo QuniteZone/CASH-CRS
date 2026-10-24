@@ -1,0 +1,57 @@
+==============================================================
+v2b 替换数据集补跑 | 2026-10-24 09:58:38
+数据集：raisin,online-shoppers
+方法：RS,BO,AC,CASH-CRS,AMG,LLM-CASH
+==============================================================
+{"is_available":true,"balance_infos":[{"currency":"CNY","total_balance":"47.70","granted_balance":"0.00","topped_up_balance":"47.70"}]}
+==============================================================
+开始运行 | 2026-10-24 09:58:48
+==============================================================
+========================================================================
+多方法基线对比 | 实验: cash_comparison_35ds_v2_b100c50
+方法 6 × 数据集 2 × 种子 1 = 12 次运行
+方法: RS, BO, AC, CASH-CRS, AMG, LLM-CASH
+LLM 调用下限估计: 400 次（实际可能更高）
+plan: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_v2_b100c50.yaml
+catalog: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Config/datasets_benchmark_v2.yaml
+========================================================================
+数据集预检: 2 个（分类 2，回归 0）
+  LLM key AMG: 已设置 (DEEPSEEK_API_KEY)
+  LLM key LLM-CASH: 已设置 (DEEPSEEK_API_KEY)
+[SUCCESS] RS | raisin | seed=42 | 34s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/raisin/seed_42/attempt_2
+[SUCCESS] BO | raisin | seed=42 | 53s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/BO/raisin/seed_42/attempt_1
+[SUCCESS] BO | online-shoppers | seed=42 | 2m55s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/BO/online-shoppers/seed_42/attempt_1
+[SUCCESS] AC | raisin | seed=42 | 30s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/raisin/seed_42/attempt_1
+[SUCCESS] AC | online-shoppers | seed=42 | 1m16s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AC/online-shoppers/seed_42/attempt_1
+[SUCCESS] CASH-CRS | raisin | seed=42 | 19s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/CASH-CRS/raisin/seed_42/attempt_1
+[SUCCESS] CASH-CRS | online-shoppers | seed=42 | 1m02s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/CASH-CRS/online-shoppers/seed_42/attempt_1
+[SUCCESS] RS | online-shoppers | seed=42 | 10m04s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/RS/online-shoppers/seed_42/attempt_2
+[SUCCESS] AMG | raisin | seed=42 | 1h23m03s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/raisin/seed_42/attempt_1
+[SUCCESS] AMG | online-shoppers | seed=42 | 1h47m23s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/AMG/online-shoppers/seed_42/attempt_1
+[SUCCESS] LLM-CASH | raisin | seed=42 | 24m21s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/LLMCASH/raisin/seed_42/attempt_1
+[SUCCESS] LLM-CASH | online-shoppers | seed=42 | 16m51s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_v2_b100c50/LLMCASH/online-shoppers/seed_42/attempt_1
+========================================================================
+运行结束: success=12
+累计子进程耗时: 4h09m15s
+审计目录: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/results/cash_comparison_35ds_v2_b100c50
+下一步: python experiences/4.Baseline_Comparison_Results/aggregate_results.py --kind method --experiment cash_comparison_35ds_v2_b100c50
+========================================================================
+==============================================================
+运行结束 rc=0 | 2026-10-24 12:13:09
+含 402 的日志文件数：40
+==============================================================
+开始聚合（只聚合当前 35 数据集目录）| 2026-10-24 12:13:09
+[INFO] --filter-by-catalog 排除不在当前目录中的数据集：fri-c3-1000-25, road-safety
+========================================================================
+实验: cash_comparison_35ds_v2_b100c50 | 类型: method
+成功运行: 193 | 数据集: 35 | 实体: 6
+失败/超时: 0
+输出目录: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/results/cash_comparison_35ds_v2_b100c50/aggregate
+  classification: 最佳 = CASH-CRS (mean rank=2.97, mean loss=0.1390)
+  regression: 最佳 = AMG (mean rank=1.62, mean loss=168378679.8863)
+  图表: mean_score_classification.png, rank_box_classification.png, mean_score_regression.png, rank_box_regression.png
+========================================================================
+==============================================================
+全部结束 rc=0 | 2026-10-24 12:13:13
+输出目录：/home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/results/cash_comparison_35ds_v2_b100c50
+==============================================================

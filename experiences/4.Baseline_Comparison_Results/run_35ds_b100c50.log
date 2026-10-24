@@ -1,0 +1,456 @@
+模式：正式运行
+顺序：RS AC BO CASH-CRS AMG LLM-CASH
+并发：workers=35 / llm-workers=35 / model_threads=1
+计划：/home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_b100c50.yaml
+
+════════════════════════════════════════════════════════════
+阶段 1/6：RS
+════════════════════════════════════════════════════════════
++ /home/qinguozhong/acmis_qgz/python_env/CASH31006_3/bin/python -u $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/experiences/4.Baseline_Comparison_Results/run_method_comparison.py' --plan $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_b100c50.yaml' --methods RS --workers 35 --llm-workers 35 --check-kb
+========================================================================
+多方法基线对比 | 实验: cash_comparison_35ds_b100c50_v1
+方法 1 × 数据集 35 × 种子 1 = 35 次运行
+方法: RS
+plan: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_b100c50.yaml
+catalog: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Config/datasets_benchmark.yaml
+========================================================================
+数据集预检: 35 个（分类 21，回归 14）
+  [WARN] hypothyroid_57: 含 61 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] hypothyroid_57: 含 6064 个缺失单元格
+  [WARN] ionosphere_59: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] scene_312: 含 7 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] SPECT_336: 含 39 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] analcatdata_lawsuit_450: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] irish_451: 含 30 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] irish_451: 含 32 个缺失单元格
+  [WARN] analcatdata_supreme_728: 含 3479 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] calendarDOW_40663: 含 166 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] xd6_40693: 含 461 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] dis_40713: 含 61 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] default-of-credit-card-clients_42477: 含 35 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] pol_201: 含 42 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] house_16H_574: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] delays_zurich_transport_42495: 含 2 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] delays_zurich_transport_42495: 含 657 个缺失单元格
+  [WARN] seattlecrime6_42496: 含 10623 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] seattlecrime6_42496: 含 650 个缺失单元格
+  [WARN] superconduct_43174: 含 66 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] concrete_compressive_strength_44959: 含 25 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] forest_fires_44962: 含 4 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+[SUCCESS] RS | arsenic-male-lung_951 | seed=42 | 11s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/arsenic-male-lung_951/seed_42/attempt_1
+[SUCCESS] RS | thoracic-surgery_1506 | seed=42 | 18s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/thoracic-surgery_1506/seed_42/attempt_1
+[SUCCESS] RS | wholesale-customers_1511 | seed=42 | 20s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/wholesale-customers_1511/seed_42/attempt_1
+[SUCCESS] RS | forest_fires_44962 | seed=42 | 21s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/forest_fires_44962/seed_42/attempt_1
+[SUCCESS] RS | concrete_compressive_strength_44959 | seed=42 | 31s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/concrete_compressive_strength_44959/seed_42/attempt_1
+[SUCCESS] RS | SPECT_336 | seed=42 | 32s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/SPECT_336/seed_42/attempt_1
+[SUCCESS] RS | analcatdata_lawsuit_450 | seed=42 | 34s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/analcatdata_lawsuit_450/seed_42/attempt_1
+[SUCCESS] RS | calendarDOW_40663 | seed=42 | 35s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/calendarDOW_40663/seed_42/attempt_1
+[SUCCESS] RS | ionosphere_59 | seed=42 | 50s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/ionosphere_59/seed_42/attempt_1
+[SUCCESS] RS | socmob_541 | seed=42 | 1m08s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/socmob_541/seed_42/attempt_1
+[SUCCESS] RS | thyroid-new_40682 | seed=42 | 1m11s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/thyroid-new_40682/seed_42/attempt_1
+[SUCCESS] RS | energy_efficiency_44960 | seed=42 | 1m32s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/energy_efficiency_44960/seed_42/attempt_1
+[SUCCESS] RS | sensory_826 | seed=42 | 1m40s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/sensory_826/seed_42/attempt_1
+[SUCCESS] RS | analcatdata_supreme_728 | seed=42 | 1m42s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/analcatdata_supreme_728/seed_42/attempt_1
+[SUCCESS] RS | xd6_40693 | seed=42 | 1m49s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/xd6_40693/seed_42/attempt_1
+[SUCCESS] RS | irish_451 | seed=42 | 1m53s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/irish_451/seed_42/attempt_1
+[SUCCESS] RS | hypothyroid_57 | seed=42 | 2m14s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/hypothyroid_57/seed_42/attempt_1
+[SUCCESS] RS | delta_ailerons_803 | seed=42 | 2m24s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/delta_ailerons_803/seed_42/attempt_1
+[SUCCESS] RS | cpu_act_761 | seed=42 | 2m26s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/cpu_act_761/seed_42/attempt_1
+[SUCCESS] RS | dis_40713 | seed=42 | 2m48s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/dis_40713/seed_42/attempt_1
+[SUCCESS] RS | airfoil_self_noise_44957 | seed=42 | 3m15s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/airfoil_self_noise_44957/seed_42/attempt_1
+[SUCCESS] RS | delays_zurich_transport_42495 | seed=42 | 3m37s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/delays_zurich_transport_42495/seed_42/attempt_1
+[SUCCESS] RS | visualizing_soil_688 | seed=42 | 4m01s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/visualizing_soil_688/seed_42/attempt_1
+[SUCCESS] RS | scene_312 | seed=42 | 5m26s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/scene_312/seed_42/attempt_1
+[SUCCESS] RS | BachChoralHarmony_4552 | seed=42 | 11m24s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/BachChoralHarmony_4552/seed_42/attempt_1
+[SUCCESS] RS | 2dplanes_215 | seed=42 | 11m32s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/2dplanes_215/seed_42/attempt_1
+[SUCCESS] RS | houses_537 | seed=42 | 13m37s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/houses_537/seed_42/attempt_1
+[SUCCESS] RS | pol_201 | seed=42 | 16m42s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/pol_201/seed_42/attempt_1
+[SUCCESS] RS | default-of-credit-card-clients_42477 | seed=42 | 20m10s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/default-of-credit-card-clients_42477/seed_42/attempt_1
+[SUCCESS] RS | elevators_216 | seed=42 | 43m53s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/elevators_216/seed_42/attempt_1
+[SUCCESS] RS | meta_stream_intervals.arff_279 | seed=42 | 48m03s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/meta_stream_intervals.arff_279/seed_42/attempt_1
+[SUCCESS] RS | clean2_40666 | seed=42 | 48m16s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/clean2_40666/seed_42/attempt_1
+[SUCCESS] RS | seattlecrime6_42496 | seed=42 | 1h07m23s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/seattlecrime6_42496/seed_42/attempt_1
+[SUCCESS] RS | house_16H_574 | seed=42 | 1h36m55s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/house_16H_574/seed_42/attempt_1
+[SUCCESS] RS | superconduct_43174 | seed=42 | 4h49m59s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/RS/superconduct_43174/seed_42/attempt_1
+========================================================================
+运行结束: success=35
+累计子进程耗时: 11h49m28s
+审计目录: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/results/cash_comparison_35ds_b100c50_v1
+下一步: python experiences/4.Baseline_Comparison_Results/aggregate_results.py --kind method --experiment cash_comparison_35ds_b100c50_v1
+========================================================================
++ set +x
+阶段 RS 用时 17401 秒
+
+════════════════════════════════════════════════════════════
+阶段 2/6：AC
+════════════════════════════════════════════════════════════
++ /home/qinguozhong/acmis_qgz/python_env/CASH31006_3/bin/python -u $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/experiences/4.Baseline_Comparison_Results/run_method_comparison.py' --plan $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_b100c50.yaml' --methods AC --workers 35 --llm-workers 35
+========================================================================
+多方法基线对比 | 实验: cash_comparison_35ds_b100c50_v1
+方法 1 × 数据集 35 × 种子 1 = 21 次运行
+方法: AC
+因任务类型不兼容跳过 14 个方法-数据集组合（如 AC × 回归）
+plan: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_b100c50.yaml
+catalog: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Config/datasets_benchmark.yaml
+========================================================================
+数据集预检: 21 个（分类 21，回归 0）
+  [WARN] hypothyroid_57: 含 61 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] hypothyroid_57: 含 6064 个缺失单元格
+  [WARN] ionosphere_59: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] scene_312: 含 7 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] SPECT_336: 含 39 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] analcatdata_lawsuit_450: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] irish_451: 含 30 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] irish_451: 含 32 个缺失单元格
+  [WARN] analcatdata_supreme_728: 含 3479 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] calendarDOW_40663: 含 166 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] xd6_40693: 含 461 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] dis_40713: 含 61 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] default-of-credit-card-clients_42477: 含 35 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+[SUCCESS] AC | SPECT_336 | seed=42 | 19s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/SPECT_336/seed_42/attempt_1
+[SUCCESS] AC | ionosphere_59 | seed=42 | 22s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/ionosphere_59/seed_42/attempt_1
+[SUCCESS] AC | xd6_40693 | seed=42 | 27s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/xd6_40693/seed_42/attempt_1
+[SUCCESS] AC | dis_40713 | seed=42 | 28s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/dis_40713/seed_42/attempt_1
+[SUCCESS] AC | sensory_826 | seed=42 | 28s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/sensory_826/seed_42/attempt_1
+[SUCCESS] AC | irish_451 | seed=42 | 28s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/irish_451/seed_42/attempt_1
+[SUCCESS] AC | thyroid-new_40682 | seed=42 | 30s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/thyroid-new_40682/seed_42/attempt_1
+[SUCCESS] AC | thoracic-surgery_1506 | seed=42 | 33s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/thoracic-surgery_1506/seed_42/attempt_1
+[SUCCESS] AC | analcatdata_supreme_728 | seed=42 | 38s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/analcatdata_supreme_728/seed_42/attempt_1
+[SUCCESS] AC | delta_ailerons_803 | seed=42 | 39s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/delta_ailerons_803/seed_42/attempt_1
+[SUCCESS] AC | calendarDOW_40663 | seed=42 | 1m37s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/calendarDOW_40663/seed_42/attempt_1
+[SUCCESS] AC | hypothyroid_57 | seed=42 | 1m41s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/hypothyroid_57/seed_42/attempt_1
+[SUCCESS] AC | clean2_40666 | seed=42 | 1m43s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/clean2_40666/seed_42/attempt_1
+[SUCCESS] AC | scene_312 | seed=42 | 2m05s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/scene_312/seed_42/attempt_1
+[SUCCESS] AC | cpu_act_761 | seed=42 | 2m24s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/cpu_act_761/seed_42/attempt_1
+[SUCCESS] AC | default-of-credit-card-clients_42477 | seed=42 | 3m42s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/default-of-credit-card-clients_42477/seed_42/attempt_1
+[SUCCESS] AC | wholesale-customers_1511 | seed=42 | 6m39s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/wholesale-customers_1511/seed_42/attempt_1
+[SUCCESS] AC | BachChoralHarmony_4552 | seed=42 | 7m11s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/BachChoralHarmony_4552/seed_42/attempt_1
+[SUCCESS] AC | analcatdata_lawsuit_450 | seed=42 | 7m56s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/analcatdata_lawsuit_450/seed_42/attempt_1
+[SUCCESS] AC | arsenic-male-lung_951 | seed=42 | 15m52s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/arsenic-male-lung_951/seed_42/attempt_1
+[SUCCESS] AC | meta_stream_intervals.arff_279 | seed=42 | 24m31s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AC/meta_stream_intervals.arff_279/seed_42/attempt_1
+========================================================================
+运行结束: success=21
+累计子进程耗时: 1h20m22s
+审计目录: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/results/cash_comparison_35ds_b100c50_v1
+下一步: python experiences/4.Baseline_Comparison_Results/aggregate_results.py --kind method --experiment cash_comparison_35ds_b100c50_v1
+========================================================================
++ set +x
+阶段 AC 用时 1473 秒
+
+════════════════════════════════════════════════════════════
+阶段 3/6：BO
+════════════════════════════════════════════════════════════
++ /home/qinguozhong/acmis_qgz/python_env/CASH31006_3/bin/python -u $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/experiences/4.Baseline_Comparison_Results/run_method_comparison.py' --plan $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_b100c50.yaml' --methods BO --workers 35 --llm-workers 35
+========================================================================
+多方法基线对比 | 实验: cash_comparison_35ds_b100c50_v1
+方法 1 × 数据集 35 × 种子 1 = 35 次运行
+方法: BO
+plan: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_b100c50.yaml
+catalog: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Config/datasets_benchmark.yaml
+========================================================================
+数据集预检: 35 个（分类 21，回归 14）
+  [WARN] hypothyroid_57: 含 61 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] hypothyroid_57: 含 6064 个缺失单元格
+  [WARN] ionosphere_59: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] scene_312: 含 7 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] SPECT_336: 含 39 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] analcatdata_lawsuit_450: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] irish_451: 含 30 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] irish_451: 含 32 个缺失单元格
+  [WARN] analcatdata_supreme_728: 含 3479 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] calendarDOW_40663: 含 166 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] xd6_40693: 含 461 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] dis_40713: 含 61 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] default-of-credit-card-clients_42477: 含 35 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] pol_201: 含 42 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] house_16H_574: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] delays_zurich_transport_42495: 含 2 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] delays_zurich_transport_42495: 含 657 个缺失单元格
+  [WARN] seattlecrime6_42496: 含 10623 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] seattlecrime6_42496: 含 650 个缺失单元格
+  [WARN] superconduct_43174: 含 66 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] concrete_compressive_strength_44959: 含 25 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] forest_fires_44962: 含 4 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+[SUCCESS] BO | wholesale-customers_1511 | seed=42 | 40s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/wholesale-customers_1511/seed_42/attempt_1
+[SUCCESS] BO | arsenic-male-lung_951 | seed=42 | 48s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/arsenic-male-lung_951/seed_42/attempt_1
+[SUCCESS] BO | forest_fires_44962 | seed=42 | 54s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/forest_fires_44962/seed_42/attempt_1
+[SUCCESS] BO | irish_451 | seed=42 | 58s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/irish_451/seed_42/attempt_1
+[SUCCESS] BO | thyroid-new_40682 | seed=42 | 1m01s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/thyroid-new_40682/seed_42/attempt_1
+[SUCCESS] BO | sensory_826 | seed=42 | 1m01s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/sensory_826/seed_42/attempt_1
+[SUCCESS] BO | delta_ailerons_803 | seed=42 | 1m03s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/delta_ailerons_803/seed_42/attempt_1
+[SUCCESS] BO | airfoil_self_noise_44957 | seed=42 | 1m04s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/airfoil_self_noise_44957/seed_42/attempt_1
+[SUCCESS] BO | SPECT_336 | seed=42 | 1m04s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/SPECT_336/seed_42/attempt_1
+[SUCCESS] BO | xd6_40693 | seed=42 | 1m06s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/xd6_40693/seed_42/attempt_1
+[SUCCESS] BO | dis_40713 | seed=42 | 1m10s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/dis_40713/seed_42/attempt_1
+[SUCCESS] BO | thoracic-surgery_1506 | seed=42 | 1m13s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/thoracic-surgery_1506/seed_42/attempt_1
+[SUCCESS] BO | calendarDOW_40663 | seed=42 | 1m17s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/calendarDOW_40663/seed_42/attempt_1
+[SUCCESS] BO | socmob_541 | seed=42 | 1m21s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/socmob_541/seed_42/attempt_1
+[SUCCESS] BO | analcatdata_supreme_728 | seed=42 | 1m34s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/analcatdata_supreme_728/seed_42/attempt_1
+[SUCCESS] BO | cpu_act_761 | seed=42 | 1m44s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/cpu_act_761/seed_42/attempt_1
+[SUCCESS] BO | ionosphere_59 | seed=42 | 1m49s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/ionosphere_59/seed_42/attempt_1
+[SUCCESS] BO | analcatdata_lawsuit_450 | seed=42 | 2m13s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/analcatdata_lawsuit_450/seed_42/attempt_1
+[SUCCESS] BO | pol_201 | seed=42 | 2m50s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/pol_201/seed_42/attempt_1
+[SUCCESS] BO | scene_312 | seed=42 | 3m08s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/scene_312/seed_42/attempt_1
+[SUCCESS] BO | hypothyroid_57 | seed=42 | 3m22s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/hypothyroid_57/seed_42/attempt_1
+[SUCCESS] BO | energy_efficiency_44960 | seed=42 | 3m26s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/energy_efficiency_44960/seed_42/attempt_1
+[SUCCESS] BO | visualizing_soil_688 | seed=42 | 3m58s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/visualizing_soil_688/seed_42/attempt_1
+[SUCCESS] BO | concrete_compressive_strength_44959 | seed=42 | 7m37s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/concrete_compressive_strength_44959/seed_42/attempt_1
+[SUCCESS] BO | default-of-credit-card-clients_42477 | seed=42 | 10m40s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/default-of-credit-card-clients_42477/seed_42/attempt_1
+[SUCCESS] BO | houses_537 | seed=42 | 35m01s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/houses_537/seed_42/attempt_1
+[SUCCESS] BO | meta_stream_intervals.arff_279 | seed=42 | 35m53s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/meta_stream_intervals.arff_279/seed_42/attempt_1
+[SUCCESS] BO | elevators_216 | seed=42 | 38m48s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/elevators_216/seed_42/attempt_1
+[SUCCESS] BO | clean2_40666 | seed=42 | 40m54s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/clean2_40666/seed_42/attempt_1
+[SUCCESS] BO | BachChoralHarmony_4552 | seed=42 | 45m05s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/BachChoralHarmony_4552/seed_42/attempt_1
+[SUCCESS] BO | house_16H_574 | seed=42 | 52m37s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/house_16H_574/seed_42/attempt_1
+[SUCCESS] BO | 2dplanes_215 | seed=42 | 53m13s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/2dplanes_215/seed_42/attempt_1
+[SUCCESS] BO | delays_zurich_transport_42495 | seed=42 | 53m53s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/delays_zurich_transport_42495/seed_42/attempt_1
+[SUCCESS] BO | superconduct_43174 | seed=42 | 2h02m52s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/superconduct_43174/seed_42/attempt_1
+[SUCCESS] BO | seattlecrime6_42496 | seed=42 | 4h15m16s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/BO/seattlecrime6_42496/seed_42/attempt_1
+========================================================================
+运行结束: success=35
+累计子进程耗时: 13h10m52s
+审计目录: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/results/cash_comparison_35ds_b100c50_v1
+下一步: python experiences/4.Baseline_Comparison_Results/aggregate_results.py --kind method --experiment cash_comparison_35ds_b100c50_v1
+========================================================================
++ set +x
+阶段 BO 用时 15318 秒
+
+════════════════════════════════════════════════════════════
+阶段 4/6：CASH-CRS
+════════════════════════════════════════════════════════════
++ /home/qinguozhong/acmis_qgz/python_env/CASH31006_3/bin/python -u $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/experiences/4.Baseline_Comparison_Results/run_method_comparison.py' --plan $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_b100c50.yaml' --methods CASH-CRS --workers 35 --llm-workers 35
+========================================================================
+多方法基线对比 | 实验: cash_comparison_35ds_b100c50_v1
+方法 1 × 数据集 35 × 种子 1 = 35 次运行
+方法: CASH-CRS
+plan: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_b100c50.yaml
+catalog: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Config/datasets_benchmark.yaml
+========================================================================
+数据集预检: 35 个（分类 21，回归 14）
+  [WARN] hypothyroid_57: 含 61 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] hypothyroid_57: 含 6064 个缺失单元格
+  [WARN] ionosphere_59: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] scene_312: 含 7 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] SPECT_336: 含 39 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] analcatdata_lawsuit_450: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] irish_451: 含 30 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] irish_451: 含 32 个缺失单元格
+  [WARN] analcatdata_supreme_728: 含 3479 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] calendarDOW_40663: 含 166 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] xd6_40693: 含 461 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] dis_40713: 含 61 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] default-of-credit-card-clients_42477: 含 35 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] pol_201: 含 42 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] house_16H_574: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] delays_zurich_transport_42495: 含 2 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] delays_zurich_transport_42495: 含 657 个缺失单元格
+  [WARN] seattlecrime6_42496: 含 10623 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] seattlecrime6_42496: 含 650 个缺失单元格
+  [WARN] superconduct_43174: 含 66 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] concrete_compressive_strength_44959: 含 25 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] forest_fires_44962: 含 4 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+[SUCCESS] CASH-CRS | socmob_541 | seed=42 | 15s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/socmob_541/seed_42/attempt_1
+[SUCCESS] CASH-CRS | analcatdata_lawsuit_450 | seed=42 | 15s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/analcatdata_lawsuit_450/seed_42/attempt_1
+[SUCCESS] CASH-CRS | irish_451 | seed=42 | 18s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/irish_451/seed_42/attempt_1
+[SUCCESS] CASH-CRS | arsenic-male-lung_951 | seed=42 | 18s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/arsenic-male-lung_951/seed_42/attempt_1
+[SUCCESS] CASH-CRS | thyroid-new_40682 | seed=42 | 19s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/thyroid-new_40682/seed_42/attempt_1
+[SUCCESS] CASH-CRS | xd6_40693 | seed=42 | 19s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/xd6_40693/seed_42/attempt_1
+[SUCCESS] CASH-CRS | ionosphere_59 | seed=42 | 22s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/ionosphere_59/seed_42/attempt_1
+[SUCCESS] CASH-CRS | sensory_826 | seed=42 | 22s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/sensory_826/seed_42/attempt_1
+[SUCCESS] CASH-CRS | wholesale-customers_1511 | seed=42 | 22s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/wholesale-customers_1511/seed_42/attempt_1
+[SUCCESS] CASH-CRS | forest_fires_44962 | seed=42 | 23s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/forest_fires_44962/seed_42/attempt_1
+[SUCCESS] CASH-CRS | calendarDOW_40663 | seed=42 | 25s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/calendarDOW_40663/seed_42/attempt_1
+[SUCCESS] CASH-CRS | airfoil_self_noise_44957 | seed=42 | 25s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/airfoil_self_noise_44957/seed_42/attempt_1
+[SUCCESS] CASH-CRS | thoracic-surgery_1506 | seed=42 | 25s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/thoracic-surgery_1506/seed_42/attempt_1
+[SUCCESS] CASH-CRS | energy_efficiency_44960 | seed=42 | 26s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/energy_efficiency_44960/seed_42/attempt_1
+[SUCCESS] CASH-CRS | dis_40713 | seed=42 | 26s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/dis_40713/seed_42/attempt_1
+[SUCCESS] CASH-CRS | SPECT_336 | seed=42 | 27s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/SPECT_336/seed_42/attempt_1
+[SUCCESS] CASH-CRS | analcatdata_supreme_728 | seed=42 | 31s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/analcatdata_supreme_728/seed_42/attempt_1
+[SUCCESS] CASH-CRS | delta_ailerons_803 | seed=42 | 32s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/delta_ailerons_803/seed_42/attempt_1
+[SUCCESS] CASH-CRS | concrete_compressive_strength_44959 | seed=42 | 34s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/concrete_compressive_strength_44959/seed_42/attempt_1
+[SUCCESS] CASH-CRS | hypothyroid_57 | seed=42 | 47s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/hypothyroid_57/seed_42/attempt_1
+[SUCCESS] CASH-CRS | visualizing_soil_688 | seed=42 | 51s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/visualizing_soil_688/seed_42/attempt_1
+[SUCCESS] CASH-CRS | 2dplanes_215 | seed=42 | 51s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/2dplanes_215/seed_42/attempt_1
+[SUCCESS] CASH-CRS | cpu_act_761 | seed=42 | 58s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/cpu_act_761/seed_42/attempt_1
+[SUCCESS] CASH-CRS | clean2_40666 | seed=42 | 1m00s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/clean2_40666/seed_42/attempt_1
+[SUCCESS] CASH-CRS | delays_zurich_transport_42495 | seed=42 | 1m07s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/delays_zurich_transport_42495/seed_42/attempt_1
+[SUCCESS] CASH-CRS | houses_537 | seed=42 | 1m16s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/houses_537/seed_42/attempt_1
+[SUCCESS] CASH-CRS | pol_201 | seed=42 | 1m21s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/pol_201/seed_42/attempt_1
+[SUCCESS] CASH-CRS | elevators_216 | seed=42 | 1m22s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/elevators_216/seed_42/attempt_1
+[SUCCESS] CASH-CRS | scene_312 | seed=42 | 2m08s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/scene_312/seed_42/attempt_1
+[SUCCESS] CASH-CRS | seattlecrime6_42496 | seed=42 | 2m43s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/seattlecrime6_42496/seed_42/attempt_1
+[SUCCESS] CASH-CRS | house_16H_574 | seed=42 | 2m57s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/house_16H_574/seed_42/attempt_1
+[SUCCESS] CASH-CRS | default-of-credit-card-clients_42477 | seed=42 | 5m33s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/default-of-credit-card-clients_42477/seed_42/attempt_1
+[SUCCESS] CASH-CRS | BachChoralHarmony_4552 | seed=42 | 6m27s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/BachChoralHarmony_4552/seed_42/attempt_1
+[SUCCESS] CASH-CRS | superconduct_43174 | seed=42 | 8m21s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/superconduct_43174/seed_42/attempt_1
+[SUCCESS] CASH-CRS | meta_stream_intervals.arff_279 | seed=42 | 14m59s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/CASH-CRS/meta_stream_intervals.arff_279/seed_42/attempt_1
+========================================================================
+运行结束: success=35
+累计子进程耗时: 1h00m22s
+审计目录: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/results/cash_comparison_35ds_b100c50_v1
+下一步: python experiences/4.Baseline_Comparison_Results/aggregate_results.py --kind method --experiment cash_comparison_35ds_b100c50_v1
+========================================================================
++ set +x
+阶段 CASH-CRS 用时 902 秒
+
+════════════════════════════════════════════════════════════
+阶段 5/6：AMG
+════════════════════════════════════════════════════════════
++ /home/qinguozhong/acmis_qgz/python_env/CASH31006_3/bin/python -u $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/experiences/4.Baseline_Comparison_Results/run_method_comparison.py' --plan $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_b100c50.yaml' --methods AMG --workers 35 --llm-workers 35 --include-llm --confirm-llm-cost
+========================================================================
+多方法基线对比 | 实验: cash_comparison_35ds_b100c50_v1
+方法 1 × 数据集 35 × 种子 1 = 35 次运行
+方法: AMG
+LLM 调用下限估计: 3500 次（实际可能更高）
+plan: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_b100c50.yaml
+catalog: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Config/datasets_benchmark.yaml
+========================================================================
+数据集预检: 35 个（分类 21，回归 14）
+  LLM key AMG: 已设置 (DEEPSEEK_API_KEY)
+  [WARN] hypothyroid_57: 含 61 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] hypothyroid_57: 含 6064 个缺失单元格
+  [WARN] ionosphere_59: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] scene_312: 含 7 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] SPECT_336: 含 39 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] analcatdata_lawsuit_450: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] irish_451: 含 30 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] irish_451: 含 32 个缺失单元格
+  [WARN] analcatdata_supreme_728: 含 3479 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] calendarDOW_40663: 含 166 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] xd6_40693: 含 461 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] dis_40713: 含 61 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] default-of-credit-card-clients_42477: 含 35 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] pol_201: 含 42 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] house_16H_574: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] delays_zurich_transport_42495: 含 2 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] delays_zurich_transport_42495: 含 657 个缺失单元格
+  [WARN] seattlecrime6_42496: 含 10623 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] seattlecrime6_42496: 含 650 个缺失单元格
+  [WARN] superconduct_43174: 含 66 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] concrete_compressive_strength_44959: 含 25 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] forest_fires_44962: 含 4 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+[SUCCESS] AMG | xd6_40693 | seed=42 | 35m03s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/xd6_40693/seed_42/attempt_1
+[SUCCESS] AMG | airfoil_self_noise_44957 | seed=42 | 38m36s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/airfoil_self_noise_44957/seed_42/attempt_1
+[SUCCESS] AMG | delta_ailerons_803 | seed=42 | 39m40s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/delta_ailerons_803/seed_42/attempt_1
+[SUCCESS] AMG | dis_40713 | seed=42 | 39m50s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/dis_40713/seed_42/attempt_1
+[SUCCESS] AMG | sensory_826 | seed=42 | 45m34s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/sensory_826/seed_42/attempt_1
+[SUCCESS] AMG | analcatdata_supreme_728 | seed=42 | 48m21s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/analcatdata_supreme_728/seed_42/attempt_1
+[SUCCESS] AMG | thoracic-surgery_1506 | seed=42 | 49m53s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/thoracic-surgery_1506/seed_42/attempt_1
+[SUCCESS] AMG | cpu_act_761 | seed=42 | 50m32s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/cpu_act_761/seed_42/attempt_1
+[SUCCESS] AMG | ionosphere_59 | seed=42 | 1h19m31s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/ionosphere_59/seed_42/attempt_1
+[SUCCESS] AMG | visualizing_soil_688 | seed=42 | 1h20m34s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/visualizing_soil_688/seed_42/attempt_1
+[SUCCESS] AMG | elevators_216 | seed=42 | 1h29m26s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/elevators_216/seed_42/attempt_1
+[SUCCESS] AMG | thyroid-new_40682 | seed=42 | 1h35m58s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/thyroid-new_40682/seed_42/attempt_1
+[SUCCESS] AMG | socmob_541 | seed=42 | 1h40m08s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/socmob_541/seed_42/attempt_1
+[SUCCESS] AMG | delays_zurich_transport_42495 | seed=42 | 1h42m26s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/delays_zurich_transport_42495/seed_42/attempt_1
+[SUCCESS] AMG | irish_451 | seed=42 | 1h49m04s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/irish_451/seed_42/attempt_1
+[SUCCESS] AMG | 2dplanes_215 | seed=42 | 1h57m02s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/2dplanes_215/seed_42/attempt_1
+[SUCCESS] AMG | concrete_compressive_strength_44959 | seed=42 | 1h58m24s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/concrete_compressive_strength_44959/seed_42/attempt_1
+[SUCCESS] AMG | energy_efficiency_44960 | seed=42 | 2h04m12s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/energy_efficiency_44960/seed_42/attempt_1
+[SUCCESS] AMG | house_16H_574 | seed=42 | 2h08m00s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/house_16H_574/seed_42/attempt_1
+[SUCCESS] AMG | scene_312 | seed=42 | 2h09m24s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/scene_312/seed_42/attempt_1
+[SUCCESS] AMG | arsenic-male-lung_951 | seed=42 | 2h18m12s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/arsenic-male-lung_951/seed_42/attempt_1
+[SUCCESS] AMG | pol_201 | seed=42 | 2h18m22s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/pol_201/seed_42/attempt_1
+[SUCCESS] AMG | default-of-credit-card-clients_42477 | seed=42 | 2h19m29s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/default-of-credit-card-clients_42477/seed_42/attempt_1
+[SUCCESS] AMG | SPECT_336 | seed=42 | 2h21m09s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/SPECT_336/seed_42/attempt_1
+[SUCCESS] AMG | superconduct_43174 | seed=42 | 2h22m42s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/superconduct_43174/seed_42/attempt_1
+[SUCCESS] AMG | seattlecrime6_42496 | seed=42 | 2h26m57s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/seattlecrime6_42496/seed_42/attempt_1
+[SUCCESS] AMG | BachChoralHarmony_4552 | seed=42 | 2h35m26s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/BachChoralHarmony_4552/seed_42/attempt_1
+[SUCCESS] AMG | calendarDOW_40663 | seed=42 | 2h37m26s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/calendarDOW_40663/seed_42/attempt_1
+[SUCCESS] AMG | analcatdata_lawsuit_450 | seed=42 | 2h37m26s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/analcatdata_lawsuit_450/seed_42/attempt_1
+[SUCCESS] AMG | clean2_40666 | seed=42 | 2h37m30s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/clean2_40666/seed_42/attempt_1
+[SUCCESS] AMG | forest_fires_44962 | seed=42 | 2h42m36s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/forest_fires_44962/seed_42/attempt_1
+[SUCCESS] AMG | wholesale-customers_1511 | seed=42 | 2h45m49s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/wholesale-customers_1511/seed_42/attempt_1
+[SUCCESS] AMG | hypothyroid_57 | seed=42 | 3h02m32s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/hypothyroid_57/seed_42/attempt_1
+[SUCCESS] AMG | houses_537 | seed=42 | 3h33m58s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/houses_537/seed_42/attempt_1
+[SUCCESS] AMG | meta_stream_intervals.arff_279 | seed=42 | 6h55m05s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/AMG/meta_stream_intervals.arff_279/seed_42/attempt_1
+========================================================================
+运行结束: success=35
+累计子进程耗时: 70h36m34s
+审计目录: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/results/cash_comparison_35ds_b100c50_v1
+下一步: python experiences/4.Baseline_Comparison_Results/aggregate_results.py --kind method --experiment cash_comparison_35ds_b100c50_v1
+========================================================================
++ set +x
+阶段 AMG 用时 24906 秒
+
+════════════════════════════════════════════════════════════
+阶段 6/6：LLM-CASH
+════════════════════════════════════════════════════════════
++ /home/qinguozhong/acmis_qgz/python_env/CASH31006_3/bin/python -u $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/experiences/4.Baseline_Comparison_Results/run_method_comparison.py' --plan $'/home/qinguozhong/acmis_qgz/PythonProjects/2.\347\240\224\347\251\266\346\226\271\345\220\221\345\217\212CASH\351\227\256\351\242\230/2.CASH\351\227\256\351\242\230\347\240\224\347\251\266\345\267\245\344\275\234/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_b100c50.yaml' --methods LLM-CASH --workers 35 --llm-workers 35 --include-llm --confirm-llm-cost
+========================================================================
+多方法基线对比 | 实验: cash_comparison_35ds_b100c50_v1
+方法 1 × 数据集 35 × 种子 1 = 35 次运行
+方法: LLM-CASH
+LLM 调用下限估计: 3500 次（实际可能更高）
+plan: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/configs/cash_comparison_35ds_b100c50.yaml
+catalog: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Config/datasets_benchmark.yaml
+========================================================================
+数据集预检: 35 个（分类 21，回归 14）
+  LLM key LLM-CASH: 已设置 (DEEPSEEK_API_KEY)
+  [WARN] hypothyroid_57: 含 61 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] hypothyroid_57: 含 6064 个缺失单元格
+  [WARN] ionosphere_59: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] scene_312: 含 7 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] SPECT_336: 含 39 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] analcatdata_lawsuit_450: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] irish_451: 含 30 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] irish_451: 含 32 个缺失单元格
+  [WARN] analcatdata_supreme_728: 含 3479 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] calendarDOW_40663: 含 166 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] xd6_40693: 含 461 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] dis_40713: 含 61 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] default-of-credit-card-clients_42477: 含 35 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] pol_201: 含 42 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] house_16H_574: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] delays_zurich_transport_42495: 含 2 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] delays_zurich_transport_42495: 含 657 个缺失单元格
+  [WARN] seattlecrime6_42496: 含 10623 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] seattlecrime6_42496: 含 650 个缺失单元格
+  [WARN] superconduct_43174: 含 66 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] concrete_compressive_strength_44959: 含 25 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] forest_fires_44962: 含 4 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+[SUCCESS] LLM-CASH | thoracic-surgery_1506 | seed=42 | 11m28s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/thoracic-surgery_1506/seed_42/attempt_1
+[SUCCESS] LLM-CASH | wholesale-customers_1511 | seed=42 | 11m41s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/wholesale-customers_1511/seed_42/attempt_1
+[SUCCESS] LLM-CASH | analcatdata_lawsuit_450 | seed=42 | 11m43s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/analcatdata_lawsuit_450/seed_42/attempt_1
+[SUCCESS] LLM-CASH | calendarDOW_40663 | seed=42 | 11m47s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/calendarDOW_40663/seed_42/attempt_1
+[SUCCESS] LLM-CASH | ionosphere_59 | seed=42 | 11m49s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/ionosphere_59/seed_42/attempt_1
+[SUCCESS] LLM-CASH | SPECT_336 | seed=42 | 11m52s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/SPECT_336/seed_42/attempt_1
+[SUCCESS] LLM-CASH | sensory_826 | seed=42 | 11m58s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/sensory_826/seed_42/attempt_1
+[SUCCESS] LLM-CASH | irish_451 | seed=42 | 12m06s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/irish_451/seed_42/attempt_1
+[SUCCESS] LLM-CASH | arsenic-male-lung_951 | seed=42 | 12m07s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/arsenic-male-lung_951/seed_42/attempt_1
+[SUCCESS] LLM-CASH | dis_40713 | seed=42 | 12m20s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/dis_40713/seed_42/attempt_1
+[SUCCESS] LLM-CASH | airfoil_self_noise_44957 | seed=42 | 12m54s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/airfoil_self_noise_44957/seed_42/attempt_1
+[SUCCESS] LLM-CASH | analcatdata_supreme_728 | seed=42 | 13m03s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/analcatdata_supreme_728/seed_42/attempt_1
+[SUCCESS] LLM-CASH | delta_ailerons_803 | seed=42 | 13m16s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/delta_ailerons_803/seed_42/attempt_1
+[SUCCESS] LLM-CASH | cpu_act_761 | seed=42 | 16m15s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/cpu_act_761/seed_42/attempt_1
+[SUCCESS] LLM-CASH | hypothyroid_57 | seed=42 | 16m33s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/hypothyroid_57/seed_42/attempt_1
+[SUCCESS] LLM-CASH | socmob_541 | seed=42 | 21m42s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/socmob_541/seed_42/attempt_1
+[SUCCESS] LLM-CASH | concrete_compressive_strength_44959 | seed=42 | 22m35s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/concrete_compressive_strength_44959/seed_42/attempt_1
+[SUCCESS] LLM-CASH | xd6_40693 | seed=42 | 23m12s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/xd6_40693/seed_42/attempt_1
+[SUCCESS] LLM-CASH | forest_fires_44962 | seed=42 | 23m20s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/forest_fires_44962/seed_42/attempt_1
+[SUCCESS] LLM-CASH | pol_201 | seed=42 | 27m55s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/pol_201/seed_42/attempt_1
+[SUCCESS] LLM-CASH | visualizing_soil_688 | seed=42 | 28m51s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/visualizing_soil_688/seed_42/attempt_1
+[SUCCESS] LLM-CASH | thyroid-new_40682 | seed=42 | 29m07s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/thyroid-new_40682/seed_42/attempt_1
+[SUCCESS] LLM-CASH | clean2_40666 | seed=42 | 30m28s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/clean2_40666/seed_42/attempt_1
+[SUCCESS] LLM-CASH | 2dplanes_215 | seed=42 | 35m26s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/2dplanes_215/seed_42/attempt_1
+[SUCCESS] LLM-CASH | energy_efficiency_44960 | seed=42 | 39m49s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/energy_efficiency_44960/seed_42/attempt_1
+[SUCCESS] LLM-CASH | scene_312 | seed=42 | 39m49s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/scene_312/seed_42/attempt_1
+[SUCCESS] LLM-CASH | default-of-credit-card-clients_42477 | seed=42 | 48m57s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/default-of-credit-card-clients_42477/seed_42/attempt_1
+[SUCCESS] LLM-CASH | delays_zurich_transport_42495 | seed=42 | 50m21s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/delays_zurich_transport_42495/seed_42/attempt_1
+[SUCCESS] LLM-CASH | houses_537 | seed=42 | 50m25s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/houses_537/seed_42/attempt_1
+[SUCCESS] LLM-CASH | elevators_216 | seed=42 | 51m45s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/elevators_216/seed_42/attempt_1
+[SUCCESS] LLM-CASH | house_16H_574 | seed=42 | 1h01m30s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/house_16H_574/seed_42/attempt_1
+[SUCCESS] LLM-CASH | seattlecrime6_42496 | seed=42 | 1h09m03s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/seattlecrime6_42496/seed_42/attempt_1
+[SUCCESS] LLM-CASH | superconduct_43174 | seed=42 | 1h14m58s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/superconduct_43174/seed_42/attempt_1
+[SUCCESS] LLM-CASH | BachChoralHarmony_4552 | seed=42 | 1h22m08s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/BachChoralHarmony_4552/seed_42/attempt_1
+[SUCCESS] LLM-CASH | meta_stream_intervals.arff_279 | seed=42 | 2h45m27s | experiences/4.Baseline_Comparison_Results/runs/cash_comparison_35ds_b100c50_v1/LLMCASH/meta_stream_intervals.arff_279/seed_42/attempt_1
+========================================================================
+运行结束: success=35
+累计子进程耗时: 19h28m00s
+审计目录: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/4.Baseline_Comparison_Results/results/cash_comparison_35ds_b100c50_v1
+下一步: python experiences/4.Baseline_Comparison_Results/aggregate_results.py --kind method --experiment cash_comparison_35ds_b100c50_v1
+========================================================================
++ set +x
+阶段 LLM-CASH 用时 9929 秒
+
+全部 6 个阶段结束。

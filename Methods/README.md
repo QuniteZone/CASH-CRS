@@ -38,12 +38,30 @@ python AMG/run.py
 python LLM-CASH/run.py
 python CASH-CRS/run.py
 
-# 全部基线统一跑批
+# 全部基线统一跑批（计划见 Config/methods/run_all.yaml）
 python _shared/tools/run_all_baselines.py
 ```
 
-各入口脚本顶部的 `DATASET` / `MAX_ITERATIONS` 是主要可调项。示例数据集位于
-`_data/`，结果写入 `_results/outputs/`，日志写入 `_results/logs/<method>/`。
+所有设置都来自 `Config/`，入口脚本本身不再保存数据集或参数：
+
+- 数据集：`Config/datasets.yaml`，用 `--dataset <name>` 选择
+- 方法参数：`Config/methods/<method>.yaml`，继承 `common.yaml`
+- CASH-CRS 检索：`Config/cash_crs/profiles/*.yaml`，用 `--profile <name>` 切换
+- 完整说明：`Config/README.md`
+
+常用覆盖方式：
+
+```bash
+python BO/run.py --dataset diabetes --max-iterations 60
+python CASH-CRS/run.py --list-profiles
+python CASH-CRS/run.py --profile wide_recall
+python RS/run.py --set experiment.test_size=0.3
+python RS/run.py --print-config          # 只打印合并后的有效配置
+```
+
+结果写入 `Config` 中 `paths.results_dir` 指定的目录（默认
+`_results/outputs/`），日志写入 `paths.logs_dir`；每次正式运行还会写出
+`*.effective-config.yaml` 快照。
 
 ## 测试
 

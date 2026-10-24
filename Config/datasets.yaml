@@ -1,0 +1,50 @@
+# ===================================================================
+# Methods 数据集目录
+# ===================================================================
+# Methods/ 下所有入口共用这一份数据集定义。新增数据集时只需在这里加
+# 一条，不要再在 run.py 或 run_all_baselines.py 里复制 CSV_FILES 字典。
+#
+# 字段说明：
+#   path          CSV 路径，相对于项目根目录
+#   target        目标列名；null 表示使用最后一列
+#   drop_columns  训练前丢弃的列（例如与目标重复的标签列）
+#   metric        该数据集默认评估指标
+#   task_type     classification / regression；auto 表示由数据自动检测
+# ===================================================================
+
+datasets:
+  iris:
+    path: "Methods/_data/iris.csv"
+    target: "target"
+    drop_columns: ["species"]
+    metric: "accuracy"
+    task_type: "classification"
+
+  wine:
+    path: "Methods/_data/wine.csv"
+    target: "target"
+    drop_columns: ["class"]
+    metric: "accuracy"
+    task_type: "classification"
+
+  diabetes:
+    path: "Methods/_data/diabetes.csv"
+    target: "target"
+    drop_columns: []
+    metric: "mse"
+    task_type: "regression"
+
+  california_housing:
+    path: "Methods/_data/california_housing.csv"
+    target: "target"
+    drop_columns: []
+    metric: "mse"
+    task_type: "regression"
+
+  # CASH-CRS 当前默认数据集；在 Knowledge Base / 元特征缓存中有同名记录。
+  iris_61:
+    path: "DATA/SourceDatasets/iris_61.csv"
+    target: "class"
+    drop_columns: []
+    metric: "accuracy"
+    task_type: "classification"

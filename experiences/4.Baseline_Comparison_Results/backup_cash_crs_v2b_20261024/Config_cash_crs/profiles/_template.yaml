@@ -1,0 +1,42 @@
+# ===================================================================
+# CASH-CRS 检索配置模板
+# ===================================================================
+# 复制本文件为 <实验名>.yaml，修改需要的字段，然后用：
+#   python Methods/CASH-CRS/run.py --profile <实验名>
+#
+# 可用字段与含义见 Config/cash_crs/README.md。
+# 未写的字段继承 default.yaml。
+# ===================================================================
+extends: "default.yaml"
+
+description: "复制我并改名"
+
+retrieval:
+  # 第一阶段相似度：multi_view（六视图加权）或 weighted_linear_diff（单系数文件）
+  similarity_mode: multi_view
+  # Phase 1：按多视图相似度保留的数据集数
+  top_k_sim: 50
+  # Phase 2：目标可执行推荐数；适配失败会从后续排名回填
+  top_k_config: 50
+  # 每个源数据集最多几个成功入队的配置（失败不占名额）
+  n_push: 2
+  # 每个 canonical 算法家族最多几个成功入队配置；null 表示不限制
+  algorithm_n_push: null
+  # 是否排除与目标同系列的数据集（留一法）
+  leave_one_out: true
+  # 多视图相似度的指数衰减系数
+  similarity_decay: 0.1
+
+# 如需独立于根配置的检索权重，取消注释并填写 6 个视图权重。
+# meta_features:
+#   weights: [0.5147, 0.5068, -0.9821, 1.4397, 1.9147, -0.9397]
+
+# 元特征维度精简；enabled=true 时必须同时给出 kept_features。
+# feature_selection:
+#   enabled: false
+#   kept_features: []
+
+# 归一化裁剪范围。
+# normalization:
+#   clip_min: 0.0
+#   clip_max: 1.0

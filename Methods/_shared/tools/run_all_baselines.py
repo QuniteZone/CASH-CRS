@@ -1,91 +1,189 @@
 """
-在同一个数据集上运行全部 5 种基线方法（RS、BO、HB、AC、AMG）进行对比。
+批量运行多个方法，运行计划来自 Config/methods/run_all.yaml。
 
-修改下方 CONFIG 区域来切换数据集或调整参数。
-然后执行: cd Methods && python _shared/tools/run_all_baselines.py
+各方法的参数仍由各自的 ``Config/methods/<method>.yaml`` 决定；本脚本只负责
+按顺序调用统一 CLI，并汇总成功/失败结果。常用命令::
+
+    cd Methods
+    python _shared/tools/run_all_baselines.py
+    python _shared/tools/run_all_baselines.py --dataset wine
+    python _shared/tools/run_all_baselines.py --methods RS,BO --max-iterations 20
+    python _shared/tools/run_all_baselines.py --dry-run      # 只打印各方法有效配置
+    python _shared/tools/run_all_baselines.py --config Config/methods/run_all.yaml
 """
 
-import sys
+from __future__ import annotations
+
+import argparse
 import os
+import sys
+from typing import Any, Mapping
 
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 _SHARED_DIR = os.path.dirname(_SCRIPT_DIR)
-_BASELINES_DIR = os.path.dirname(_SHARED_DIR)
-_DATA_DIR = os.path.join(_BASELINES_DIR, "_data")
-_RESULTS_DIR = os.path.join(_BASELINES_DIR, "_results")
 sys.path.insert(0, _SHARED_DIR)
 
-from baselines.core.types import ExperimentConfig
-from baselines.evaluation import run_experiment
-from baselines.core.utils import get_logger, add_log_file
+from baselines.core.config import (  # noqa: E402
+    canonical_method_name,
+    load_config_file,
+    project_root,
+    run_method_cli,
+)
+from baselines.core.utils import get_logger  # noqa: E402
 
 log = get_logger()
-add_log_file(os.path.join(_RESULTS_DIR, "logs", "all"), prefix="all")
 
-# ──────────────────────── 配置区域 ────────────────────────
-# 可选数据集: iris, wine, diabetes, california_housing
-DATASET = "iris"
-
-CSV_FILES = {
-    "iris":               (os.path.join(_DATA_DIR, "iris.csv"),               "target", ["species"], "accuracy"),
-    "wine":               (os.path.join(_DATA_DIR, "wine.csv"),               "target", ["class"],   "accuracy"),
-    "diabetes":           (os.path.join(_DATA_DIR, "diabetes.csv"),           "target", None,        "mse"),
-    "california_housing": (os.path.join(_DATA_DIR, "california_housing.csv"), "target", None,        "mse"),
-}
-
-MAX_ITERATIONS = 100  # 最大迭代次数
-RANDOM_SEED = 42     # 随机种子
-FOLD_INDEX = 0       # 折索引
-
-# ── AMG (LLM) 配置（凭据读取 AMG_API_KEY 或 OPENAI_API_KEY）──
-LLM_API_KEY = os.environ.get("AMG_API_KEY") or os.environ.get("OPENAI_API_KEY", "")
-LLM_BASE_URL = "https://api.openai-proxy.org/v1"
-LLM_MODEL_NAME = "gpt-4o-mini"
-LLM_TEMPERATURE = 0.8
-# ─────────────────────────────────────────────────────────
+DEFAULT_PLAN_PATH = project_root() / "Config" / "methods" / "run_all.yaml"
 
 
-def main():
-    csv_path, target_col, drop_cols, metric = CSV_FILES[DATASET]
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="按 Config/methods/run_all.yaml 批量运行多个方法",
+    )
+    parser.add_argument("--config", default=None,
+                        help="运行计划文件；默认 Config/methods/run_all.yaml")
+    parser.add_argument("--methods", default=None,
+                        help="逗号分隔的方法名，覆盖计划中的 methods")
+    parser.add_argument("--dataset", default=None,
+                        help="统一数据集，覆盖计划中的 dataset")
+    parser.add_argument("--dataset-catalog", default=None,
+                        help="统一数据集目录；默认 Config/datasets.yaml")
+    parser.add_argument("--max-iterations", type=int, default=None,
+                        help="统一迭代预算，覆盖计划中的 max_iterations")
+    parser.add_argument("--seed", type=int, default=None,
+                        help="统一随机种子")
+    parser.add_argument("--profile", default=None,
+                        help="仅 CASH-CRS：检索配置档名称")
+    parser.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
+                        help="对所有方法生效的临时覆盖，可重复")
+    parser.add_argument("--stop-on-error", dest="stop_on_error",
+                        action="store_true", default=None,
+                        help="任一方法失败后立即停止")
+    parser.add_argument("--keep-going", dest="stop_on_error",
+                        action="store_false",
+                        help="任一方法失败后继续运行其余方法")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="只打印各方法合并后的有效配置，不执行实验")
+    return parser
 
-    methods = ["RS", "BO", "AC", "AMG"]
-    results = {}
 
-    for method in methods:
-        # AMG 需要注入 LLM 配置
-        if method == "AMG":
-            import baselines.hpo.amg as _amg
-            _amg.LLM_API_KEY = LLM_API_KEY
-            _amg.LLM_BASE_URL = LLM_BASE_URL
-            _amg.LLM_MODEL_NAME = LLM_MODEL_NAME
-            _amg.LLM_TEMPERATURE = LLM_TEMPERATURE
+def _methods_from(value: Any) -> list[str]:
+    if value is None:
+        return []
+    if isinstance(value, str):
+        rows = value.replace(";", ",").split(",")
+    else:
+        rows = list(value)
+    return [str(row).strip() for row in rows if str(row).strip()]
 
-        cfg = ExperimentConfig(
-            dataset=DATASET,
-            fold_index=FOLD_INDEX,
-            max_iterations=MAX_ITERATIONS,
-            metric=metric,
-            random_state=RANDOM_SEED,
-            hpo_method=method,
-            csv_path=csv_path,
-            csv_target_col=target_col,
-            csv_drop_cols=drop_cols,
-            config_file_name=f"{method.lower()}_{DATASET}", # 自定义配置文件名
-        )
 
-        log.info("\n" + "=" * 60)
-        log.info("Running %s | %s | %d iters", method, DATASET, MAX_ITERATIONS)
-        log.info("=" * 60)
+def _build_method_argv(
+    method: str,
+    plan: Mapping[str, Any],
+    args: argparse.Namespace,
+) -> list[str]:
+    argv: list[str] = []
 
-        out = run_experiment(cfg, output_dir=os.path.join(_RESULTS_DIR, "outputs"))
-        results[method] = out
-        log.info("%s done -> %s", method, out)
+    configs = plan.get("configs") or {}
+    if isinstance(configs, Mapping) and configs.get(method):
+        argv.extend(["--config", str(configs[method])])
 
-    log.info("\n" + "=" * 60)
-    log.info("All baselines completed!")
-    for method, path in results.items():
-        log.info("  %s -> %s", method, path)
+    dataset = args.dataset if args.dataset is not None else plan.get("dataset")
+    if dataset:
+        argv.extend(["--dataset", str(dataset)])
+
+    dataset_catalog = (
+        args.dataset_catalog if args.dataset_catalog is not None
+        else plan.get("dataset_catalog")
+    )
+    if dataset_catalog:
+        argv.extend(["--dataset-catalog", str(dataset_catalog)])
+
+    max_iterations = (
+        args.max_iterations if args.max_iterations is not None
+        else plan.get("max_iterations")
+    )
+    if max_iterations is not None:
+        argv.extend(["--max-iterations", str(max_iterations)])
+
+    seed = args.seed if args.seed is not None else plan.get("seed")
+    if seed is not None:
+        argv.extend(["--seed", str(seed)])
+
+    if method == "CASH-CRS":
+        profile = args.profile if args.profile is not None else plan.get("profile")
+        if profile:
+            argv.extend(["--profile", str(profile)])
+
+    overrides = list(plan.get("overrides") or []) + list(args.set or [])
+    per_method = (plan.get("method_overrides") or {}).get(method) or []
+    overrides.extend(per_method)
+    for assignment in overrides:
+        argv.extend(["--set", str(assignment)])
+
+    if args.dry_run:
+        argv.append("--print-config")
+    return argv
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    plan_path = args.config or DEFAULT_PLAN_PATH
+    plan = load_config_file(plan_path)
+
+    methods = _methods_from(args.methods) or _methods_from(plan.get("methods"))
+    if not methods:
+        raise ValueError(f"{plan_path} 未配置任何 methods")
+
+    stop_on_error = (
+        args.stop_on_error if args.stop_on_error is not None
+        else bool(plan.get("stop_on_error", False))
+    )
+
+    log.info("=" * 60)
+    log.info("Batch run plan: %s", plan_path)
+    log.info("Methods: %s", ", ".join(methods))
+    if args.dry_run:
+        log.info("Dry run: only printing effective configs")
+    log.info("=" * 60)
+
+    succeeded: dict[str, str] = {}
+    printed: list[str] = []
+    failed: dict[str, str] = {}
+    for index, raw_method in enumerate(methods, start=1):
+        method = canonical_method_name(raw_method)
+        method_argv = _build_method_argv(method, plan, args)
+        log.info("[%d/%d] %s %s", index, len(methods), method,
+                 " ".join(method_argv) or "(default config)")
+        try:
+            output = run_method_cli(method, method_argv)
+        except Exception as exc:  # noqa: BLE001 - 批量运行需要汇总单个失败
+            failed[method] = f"{type(exc).__name__}: {exc}"
+            log.exception("%s failed: %s", method, exc)
+            if stop_on_error:
+                log.error("stop_on_error=true，终止后续方法")
+                break
+            continue
+        if output:
+            succeeded[method] = output
+        else:
+            printed.append(method)
+        log.info("%s done -> %s", method, output or "(config printed)")
+
+    log.info("=" * 60)
+    if args.dry_run:
+        log.info("Dry run finished: %d configs printed, %d failed",
+                 len(printed), len(failed))
+    else:
+        log.info("Batch finished: %d succeeded, %d failed",
+                 len(succeeded), len(failed))
+    for method, output in succeeded.items():
+        log.info("  OK   %s -> %s", method, output)
+    for method, message in failed.items():
+        log.info("  FAIL %s -> %s", method, message)
+    log.info("=" * 60)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

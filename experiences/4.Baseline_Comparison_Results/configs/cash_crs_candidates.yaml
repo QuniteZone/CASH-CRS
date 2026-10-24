@@ -1,0 +1,157 @@
+# CASH-CRS 检索配置对比矩阵
+#
+# 设计方式：以项目记忆中的稳定配置 base_40_50_2_2 为锚点，每行只改变
+# 一个检索维度，便于把性能差异归因到具体参数；wide/fast 两个组合配置
+# 用来验证“多参数联动”的效果。
+#
+# 参数含义见 Config/cash_crs/README.md：
+#   top_k_sim         第一阶段保留多少个相似源数据集
+#   top_k_config      第二阶段最多推荐多少个配置（也是队列上限）
+#   n_push            单个源数据集最多贡献多少个配置
+#   algorithm_n_push  同一算法最多贡献多少个配置（null = 不限制）
+#
+# 预算模式：
+#   fixed  所有配置统一跑 fixed_budget 个 trial，比较“前 N 个推荐”的质量；
+#   full   每个配置跑到 top_k_config，比较“完整推荐队列”的质量。
+# fixed 更公平（相同训练成本），full 更接近方法本身的真实表现。
+
+experiment: cash_crs_config_comparison
+default_preset: pilot
+seeds: [42]
+# 统一预算 50：CASH-CRS 最多在验证集上评估 50 个推荐配置；
+# 队列提前耗尽时仍会按原逻辑提前停止。
+budget_mode: fixed
+fixed_budget: 50
+
+# 所有候选共享、且第一轮不打算变动的参数。
+defaults:
+  profile: default
+  leave_one_out: true
+  similarity_decay: 0.1
+  timeout_seconds: 7200
+
+# 数据集预设；all 为空表示使用目录中的全部 35 个基准数据集。
+datasets:
+  # 20 个 pilot 数据集：10 分类 + 10 回归，覆盖 4~294 个特征、
+  # 215~52358 行，并保留重复行较多与高维数据集。
+  pilot:
+    # ── 分类（10）──
+    - ionosphere_59
+    - scene_312
+    - BachChoralHarmony_4552
+    - meta_stream_intervals.arff_279
+    - analcatdata_lawsuit_450
+    - analcatdata_supreme_728
+    - clean2_40666
+    - thyroid-new_40682
+    - wholesale-customers_1511
+    - default-of-credit-card-clients_42477
+    # ── 回归（10）──
+    - pol_201
+    - concrete_compressive_strength_44959
+    - seattlecrime6_42496
+    - 2dplanes_215
+    - elevators_216
+    - house_16H_574
+    - visualizing_soil_688
+    - superconduct_43174
+    - airfoil_self_noise_44957
+    - forest_fires_44962
+  all: []
+
+candidates:
+  - name: base_40_50_2_2
+    description: 当前稳定配置（锚点）
+    retrieval:
+      top_k_sim: 40
+      top_k_config: 50
+      n_push: 2
+      algorithm_n_push: 2
+
+  - name: sim20_50_2_2
+    description: 降低第一阶段召回，只保留 20 个源数据集
+    retrieval:
+      top_k_sim: 20
+      top_k_config: 50
+      n_push: 2
+      algorithm_n_push: 2
+
+  - name: sim25_50_2_2
+    description: 第一阶段召回 25
+    retrieval:
+      top_k_sim: 25
+      top_k_config: 50
+      n_push: 2
+      algorithm_n_push: 2
+
+  - name: sim50_50_2_2
+    description: 第一阶段召回 50
+    retrieval:
+      top_k_sim: 50
+      top_k_config: 50
+      n_push: 2
+      algorithm_n_push: 2
+
+  - name: sim100_50_2_2
+    description: 第一阶段宽召回 100，观察是否引入噪声
+    retrieval:
+      top_k_sim: 100
+      top_k_config: 50
+      n_push: 2
+      algorithm_n_push: 2
+
+  - name: sim40_cfg25_2_2
+    description: 只推荐 25 个配置，与 fixed 预算对齐
+    retrieval:
+      top_k_sim: 40
+      top_k_config: 25
+      n_push: 2
+      algorithm_n_push: 2
+
+  - name: sim40_cfg100_2_2
+    description: 推荐队列放宽到 100
+    retrieval:
+      top_k_sim: 40
+      top_k_config: 100
+      n_push: 2
+      algorithm_n_push: 2
+
+  - name: sim50_cfg100_2_2
+    description: 宽召回 + 宽队列
+    retrieval:
+      top_k_sim: 50
+      top_k_config: 100
+      n_push: 2
+      algorithm_n_push: 2
+
+  - name: wide_80_100_3_3
+    description: 与 wide_recall profile 对齐的宽召回组合
+    retrieval:
+      top_k_sim: 80
+      top_k_config: 100
+      n_push: 3
+      algorithm_n_push: 3
+
+  - name: fast_20_25_1_null
+    description: 与 fast profile 对齐的低成本组合
+    retrieval:
+      top_k_sim: 20
+      top_k_config: 25
+      n_push: 1
+      algorithm_n_push: null
+
+  - name: push1_40_50_1_2
+    description: 每个源数据集只贡献 1 个配置，降低单库影响
+    retrieval:
+      top_k_sim: 40
+      top_k_config: 50
+      n_push: 1
+      algorithm_n_push: 2
+
+  - name: alg_null_40_50_2_null
+    description: 取消同算法数量上限，观察算法多样性约束的作用
+    retrieval:
+      top_k_sim: 40
+      top_k_config: 50
+      n_push: 2
+      algorithm_n_push: null

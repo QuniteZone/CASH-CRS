@@ -1,0 +1,98 @@
+# ===================================================================
+# CASH-CRS 检索配置档：fusion_v3
+# ===================================================================
+# 回归沿用 fusion_v1（容量主导，已把回归 top1 从 2/17 提升到 7/17）。
+# 分类改为“容量核心 + 探索名额”：
+#   - 18 个名额强制留给 MLP / 近邻 / 线性 / SVM / 朴素贝叶斯 / 判别分析
+#     / AdaBoost / 决策树等非树家族（每个来源最多 1 条，保证来源分散）；
+#   - 其余 32 个名额仍按融合分排序。
+# 动机：旧队列在 diabetic-retinopathy（linear_model）、2dplanes-cls（MLP）、
+# dry-bean（MLP）等数据集上输给固定方法，而 fusion_v1/v2 的队列被容量信号
+# 压成清一色 GBDT/树模型，连候选都没有。
+# ===================================================================
+extends: "../../default.yaml"
+
+description: "融合排序 + 分类探索名额（v3）"
+
+retrieval:
+  similarity_mode: multi_view
+  top_k_sim: 50
+  top_k_config: 50
+  n_push: 2
+  algorithm_n_push: 12
+  leave_one_out: true
+  similarity_decay: 0.1
+
+  cross_task: true
+  selection_mode: fusion
+  quality_field: nps
+  per_source_limit: null
+  per_source_family_limit: 3
+  dedup_configurations: true
+
+  fusion_weights:
+    quality: 0.20
+    rank: 0.05
+    similarity: 0.05
+    capacity: 0.70
+
+  capacity_floor: 3.0
+  capacity_ceiling: 300.0
+
+  family_prior:
+    random_forest: 1.0
+    extra_trees: 1.0
+    hist_gradient_boosting: 0.90
+    gradient_boosting: 0.85
+    mlp: 0.45
+    k_nearest_neighbors: 0.35
+    ridge: 0.30
+    elastic_net: 0.30
+
+  algorithm_bonus:
+    gaussian_nb: -0.25
+    bernoulli_nb: -0.25
+    multinomial_nb: -0.25
+    lda: -0.20
+    qda: -0.20
+    linear_model: -0.15
+    libsvm_svc: -0.15
+    liblinear_svc: -0.15
+    adaboost: -0.15
+    passive_aggressive: -0.15
+    sgd: -0.15
+
+  task_overrides:
+    regression:
+      capacity_floor: 10.0
+      capacity_ceiling: 300.0
+    classification:
+      # 分类不追求“训练容量最大”，而是保留一定容量后铺开家族。
+      fusion_weights:
+        quality: 0.50
+        rank: 0.10
+        similarity: 0.10
+        capacity: 0.30
+      capacity_floor: 3.0
+      capacity_ceiling: 100.0
+      algorithm_n_push: 10
+      per_source_family_limit: 2
+      diversity_slots: 18
+      diversity_per_source: 1
+      diversity_families:
+        - mlp
+        - k_nearest_neighbors
+        - linear_model
+        - ridge
+        - elastic_net
+        - libsvm_svc
+        - liblinear_svc
+        - adaboost
+        - gaussian_nb
+        - bernoulli_nb
+        - multinomial_nb
+        - lda
+        - qda
+        - sgd
+        - passive_aggressive
+        - decision_tree

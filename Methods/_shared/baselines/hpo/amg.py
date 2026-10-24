@@ -229,9 +229,13 @@ class AutoMHSGPT(HPO):
     temperature: float = dataclasses.field(default_factory=lambda: LLM_TEMPERATURE)
     gpt_version: str = ""
     one_shot: bool = False
+    # 默认关闭以保持原论文“每轮独立推荐”的行为；实验计划可显式开启，
+    # 让 LLM 看到最近的验证损失，避免纯先验枚举模型家族。
+    use_feedback: bool = False
     training_data: Optional[tuple] = dataclasses.field(default=None, repr=False)
     _prompt: str = dataclasses.field(default="", init=False)
     _tried_models: list = dataclasses.field(default_factory=list, init=False)
+    _feedback: list = dataclasses.field(default_factory=list, init=False)
     _audit: list = dataclasses.field(default_factory=list, init=False)
     _one_shot_config: Optional[Configuration] = dataclasses.field(default=None, init=False)
     _stats: dict = dataclasses.field(default_factory=lambda: {
@@ -297,6 +301,20 @@ class AutoMHSGPT(HPO):
         except _INPUT_ERRORS as exc:
             return self.cs.sample_configuration(), "random_fallback", f"build_fail: {exc}"
 
+    def _feedback_block(self) -> str:
+        lines = ["", "Validation feedback (lower loss is better; refine, do not repeat):"]
+        for index, (values, cost) in enumerate(self._feedback, 1):
+            model = values.get("__choice__", "unknown")
+            prefix = str(model) + "__"
+            hps = {key: value for key, value in values.items() if key.startswith(prefix)}
+            lines.append(
+                f"- trial {index}: model={model}, loss={cost:.6f}, "
+                f"hyperparameters={json.dumps(hps, sort_keys=True, default=str)}"
+            )
+        best = min(cost for _, cost in self._feedback)
+        lines.append(f"Best validation loss so far: {best:.6f}.")
+        return "\n".join(lines) + "\n"
+
     def ask(self) -> TrialInfo:
         self._stats["n_ask"] += 1
         iteration = self._stats["n_ask"]
@@ -308,6 +326,8 @@ class AutoMHSGPT(HPO):
                                 "note": "Reused cached first result; no LLM call or sampling"})
             return TrialInfo(config=self._one_shot_config, seed=self.exp_config.random_state)
         prompt = self._prompt
+        if self.use_feedback and self._feedback:
+            prompt += self._feedback_block()
         if self._tried_models and len(set(self._tried_models)) < len(self._known_models):
             prompt += f"\nPreviously recommended models: {sorted(set(self._tried_models))}. Choose a DIFFERENT model."
         raw = None
@@ -358,7 +378,12 @@ class AutoMHSGPT(HPO):
         return TrialInfo(config=config, seed=self.exp_config.random_state)
 
     def tell(self, info: TrialInfo, value: TrialValue, save: bool = True) -> None:
-        """不利用评估结果更新模型；仅输出审计统计。"""
+        """记录验证反馈（可选）；默认仍不改变提示词，仅输出审计统计。"""
+        if (self.use_feedback and value.status == "SUCCESS"
+                and np.isfinite(value.cost)):
+            self._feedback.append((dict(info.config), float(value.cost)))
+            if len(self._feedback) > 10:
+                self._feedback = self._feedback[-10:]
         log.info("AMG cumulative stats: %s", self.stats())
 
     def stats(self) -> dict:

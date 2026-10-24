@@ -1,0 +1,25 @@
+# ===================================================================
+# 统一 LLM 接入配置（AMG / LLM-CASH 共用）
+# ===================================================================
+# 本文件固定模型、服务地址、超时与重试次数，不保存任何密钥。
+# 密钥只从环境变量读取，变量名见下方 llm.api_key_env。
+#
+# 本地运行前先加载密钥文件（已被 .gitignore 忽略，权限应为 600）：
+#   set -a; source Config/.env.local; set +a
+#
+# 修改模型或服务地址只需改这里；两个 LLM 方法通过 extends 自动继承。
+# 若某个方法需要临时使用不同值，可在该方法 YAML 的 method_options 中写
+# 同名字段覆盖（深度合并时方法文件优先）。
+# ===================================================================
+
+llm:
+  provider: deepseek
+  # 按顺序取第一个非空环境变量作为 API key；不要在 YAML 中写密钥。
+  api_key_env:
+    - DEEPSEEK_API_KEY
+
+method_options:
+  model: "deepseek-flash"
+  api_base: "https://api.deepseek.com"
+  timeout: 300
+  max_retries: 3

@@ -1,0 +1,27 @@
+# =====================================================================
+# fusion_final 一致性校验：1 个分类 + 1 个回归数据集
+# =====================================================================
+# 目的：确认合并配置（task_overrides 分任务）与单独跑 v9（分类）/v1（回归）
+# 得到完全相同的队列与分数。队列构造是确定性的，因此分数应逐位一致。
+# =====================================================================
+
+experiment: cash_crs_final_check2
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    - raisin
+    - airfoil_self_noise_44957
+  pilot: []
+
+default_methods:
+  - CASH-CRS
+
+methods:
+  CASH-CRS:
+    max_iterations: 50
+    timeout_seconds: 21600
+    profile: fusion_final
+    overrides:
+      - runtime.model_threads=1

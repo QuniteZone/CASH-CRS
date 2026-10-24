@@ -1,0 +1,31 @@
+# CASH-CRS（本研究方法）
+extends: common.yaml
+
+dataset: iris_61
+# 推荐队列预算：最多评估 50 个推荐配置；队列耗尽会提前停止，
+# 不用随机配置补足。
+max_iterations: 50
+config_file_name: "cash_crs_{dataset}"
+
+method_options:
+  # 检索配置档；对应 Config/cash_crs/profiles/<profile>.yaml。
+  profile: default
+  profiles_dir: "Config/cash_crs/profiles"
+
+  # 以下为可选覆盖；null / 未写表示完全使用 profile。
+  # 便于临时实验，长期配置请写进 profile。
+  kb_path: null
+  index_path: null
+  meta_cache_path: null
+  normalization_stats_path: null
+  # auto / cache / extract
+  meta_feature_source: "auto"
+  top_k_sim: null
+  top_k_config: null
+  n_push: null
+  algorithm_n_push: null
+  similarity_decay: null
+  leave_one_out: null
+  weights: null
+  # 可传入与知识库尺度一致的元特征字典；通常保持 null。
+  target_features: null

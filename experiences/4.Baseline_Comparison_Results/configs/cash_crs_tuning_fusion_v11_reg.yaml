@@ -1,0 +1,39 @@
+# =====================================================================
+# CASH-CRS 回归侧调优：fusion_v11（仅 17 个回归数据集）
+# =====================================================================
+
+experiment: cash_crs_tuning_fusion_v11_reg
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    - airfoil_self_noise_44957
+    - apartment-rent
+    - appliances-energy
+    - beijing-pm25
+    - concrete_compressive_strength_44959
+    - delays_zurich_transport_42495
+    - elevators_216
+    - gas-turbine
+    - house_16H_574
+    - houses_537
+    - parkinsons-telemonitoring
+    - pol_201
+    - seoul-bike
+    - socmob_541
+    - superconduct_43174
+    - tetouan-power
+    - wine-reviews
+  pilot: []
+
+default_methods:
+  - CASH-CRS
+
+methods:
+  CASH-CRS:
+    max_iterations: 50
+    timeout_seconds: 21600
+    profile: fusion_v11
+    overrides:
+      - runtime.model_threads=1

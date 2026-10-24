@@ -39,6 +39,7 @@ __all__ = [
     "adapt_configuration",
     "adaptation_status",
     "canonical_algorithm",
+    "source_task",
     "validate_configuration",
 ]
 
@@ -121,6 +122,36 @@ _SYNONYMS = {
     "num_nodes_per_layer": "num_nodes_per_layer", "width": "num_nodes_per_layer",
 }
 
+# 跨任务适配：这些字段在两个任务空间里同名，但合法取值不同。
+# 只在“历史记录来自另一任务”时启用；映射后的值仍需通过目标空间合法性检查。
+_CROSS_TASK_VALUE_MAP = {
+    "loss": {
+        "regression": {
+            "log_loss": "squared_error", "log": "squared_error",
+            "deviance": "squared_error",
+            "hinge": "epsilon_insensitive",
+            "squared_hinge": "squared_epsilon_insensitive",
+            "modified_huber": "squared_error", "perceptron": "squared_error",
+        },
+        "classification": {
+            "squared_error": "log_loss", "absolute_error": "log_loss",
+            "huber": "log_loss", "quantile": "log_loss",
+            "epsilon_insensitive": "hinge",
+            "squared_epsilon_insensitive": "squared_hinge",
+        },
+    },
+    "criterion": {
+        "regression": {
+            "gini": "squared_error", "entropy": "squared_error",
+            "log_loss": "squared_error",
+        },
+        "classification": {
+            "squared_error": "gini", "absolute_error": "gini",
+            "friedman_mse": "gini", "poisson": "gini",
+        },
+    },
+}
+
 
 def canonical_algorithm(name: str, source: str = "") -> str:
     """Return a genuine Methods algorithm name, without substituting unknown models."""
@@ -128,6 +159,19 @@ def canonical_algorithm(name: str, source: str = "") -> str:
         return name
     source_map = _SOURCE_ALIASES.get(source.lower().replace("-", "_"), {})
     return source_map.get(name, _COMMON_ALIASES.get(name, name))
+
+
+def source_task(algorithm: str):
+    """Return the task implied by a historical raw algorithm alias, if known.
+
+    Some legacy aliases are task-specific even though they map to the same
+    canonical family (e.g. ``XGBClassifier`` vs ``XGBRegressor``).  Retrieval
+    uses this to drop obviously incompatible records before ranking, instead
+    of wasting a queue slot only to reject them during adaptation.
+    """
+    if not isinstance(algorithm, str):
+        return None
+    return _SOURCE_TASKS.get(algorithm)
 
 
 @lru_cache(maxsize=None)
@@ -306,13 +350,20 @@ def _map_special(algorithm, params, n_features, notes, cs, source=""):
     return p, None
 
 
-def adapt_configuration(algorithm, params, source="", n_features=None, task_type=None):
+def adapt_configuration(algorithm, params, source="", n_features=None, task_type=None,
+                        allow_cross_task=False):
     """Return ``(config_params_or_None, notes)`` in the shared target search space.
 
     ``task_type`` is ``classification``, ``regression``, or ``None`` (legacy
     unfiltered space). A non-None configuration is only a valid representation,
     not certification of historical semantics or CQ reproduction. Check it
     before calling :func:`adaptation_status`.
+
+    ``allow_cross_task`` permits records whose historical task differs from the
+    target task. Task-specific categorical values (``loss``, ``criterion``) are
+    translated when the target space names the same field; other task-specific
+    fields are dropped by the ordinary target-space projection. The result is
+    still validated against the target space, so an unmappable value fails.
 
     Notes identify active defaults, projections, unverified semantics and
     explicit values removed by target conditions. No general clipping is
@@ -324,7 +375,10 @@ def adapt_configuration(algorithm, params, source="", n_features=None, task_type
     if not isinstance(params, dict):
         return None, ["historical parameters are not a mapping"]
     source_task = _SOURCE_TASKS.get(algorithm)
-    if task_type in {"classification", "regression"} and source_task is not None and source_task != task_type:
+    cross_task = (allow_cross_task and task_type in {"classification", "regression"}
+                  and source_task is not None and source_task != task_type)
+    if (task_type in {"classification", "regression"} and source_task is not None
+            and source_task != task_type and not allow_cross_task):
         return None, [f"source task mismatch: {algorithm!r} is {source_task}, target is {task_type}"]
     cs = _space(canonical, task_type)
     if cs is None:
@@ -371,6 +425,12 @@ def adapt_configuration(algorithm, params, source="", n_features=None, task_type
                 elif canonical == "sgd" and task_type in {None, "classification"} and value == "log":
                     value = "log_loss"
                     _note(notes, "classification SGD loss log renamed to log_loss")
+            if cross_task and key in _CROSS_TASK_VALUE_MAP:
+                replacement = _CROSS_TASK_VALUE_MAP[key].get(task_type, {}).get(str(value))
+                if replacement is not None:
+                    _note(notes, f"cross_task: {key}={value!r} ({source_task}) mapped to "
+                                 f"{replacement!r} ({task_type})")
+                    value = replacement
             if source == "tabrepo" and key == "penalty" and value in ("L1", "L2"):
                 value = value.lower()
                 _note(notes, "TabRepo penalty L1/L2 normalized to l1/l2")

@@ -1,0 +1,26 @@
+# AutoCASH（AC）基线，仅支持分类
+extends: common.yaml
+
+dataset: iris
+max_iterations: 100
+config_file_name: "ac_{dataset}"
+
+paths:
+  # AC 资产目录（meta_learner.pkl / select_features.pkl / all_data.pkl 等）
+  assets_dir: "Methods/AC/assets_cash_kb"
+
+method_options:
+  # 正式留出评估必须为 false；仅在明确做资产冒烟测试时临时开启。
+  allow_target_overlap: false
+  # GA 超参数；population_size / n_generations 为 null 时按 max_iterations 推导。
+  ga:
+    population_size: null
+    n_generations: null
+    tournament_size: 3
+    crossover_prob: 0.8
+    mutation_prob: 0.2
+    elite_ratio: 0.1
+    init_from_history_ratio: 0.6
+  # 历史优先级筛选
+  priority_theta_ratio: 0.3
+  rf_n_estimators: 100

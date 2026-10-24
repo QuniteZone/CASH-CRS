@@ -1,0 +1,75 @@
+{
+  "specs": [
+    {
+      "method": "CASH-CRS",
+      "candidate": "multi_view_tuned",
+      "dataset": "ionosphere_59",
+      "seed": 42,
+      "max_iterations": 3,
+      "profile": "default",
+      "overrides": [
+        "retrieval.top_k_sim=40",
+        "retrieval.top_k_config=50",
+        "retrieval.n_push=2",
+        "retrieval.algorithm_n_push=2",
+        "retrieval.leave_one_out=true",
+        "retrieval.similarity_decay=0.1",
+        "retrieval.similarity_mode=multi_view"
+      ],
+      "tags": {
+        "candidate": "multi_view_tuned",
+        "description": "多视图 + 第18次调参权重（当前默认）",
+        "budget_mode": "fixed",
+        "profile": "default",
+        "retrieval": {
+          "leave_one_out": true,
+          "similarity_decay": 0.1,
+          "similarity_mode": "multi_view",
+          "similarity_coeff_path": null,
+          "view_weights": null,
+          "top_k_sim": 40,
+          "top_k_config": 50,
+          "n_push": 2,
+          "algorithm_n_push": 2
+        },
+        "expected_queue_upper_bound": 50
+      }
+    },
+    {
+      "method": "CASH-CRS",
+      "candidate": "wls_first_Ridge_1_18th",
+      "dataset": "ionosphere_59",
+      "seed": 42,
+      "max_iterations": 3,
+      "profile": "default",
+      "overrides": [
+        "retrieval.top_k_sim=40",
+        "retrieval.top_k_config=50",
+        "retrieval.n_push=2",
+        "retrieval.algorithm_n_push=2",
+        "retrieval.leave_one_out=true",
+        "retrieval.similarity_decay=0.1",
+        "retrieval.similarity_mode=weighted_linear_diff",
+        "retrieval.similarity_coeff_path=/home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Config/assets/weight_configs/first_Ridge_1_18th.json"
+      ],
+      "tags": {
+        "candidate": "wls_first_Ridge_1_18th",
+        "description": "加权线性差分 - 第18次 Ridge α=0.001",
+        "budget_mode": "fixed",
+        "profile": "default",
+        "retrieval": {
+          "leave_one_out": true,
+          "similarity_decay": 0.1,
+          "similarity_mode": "weighted_linear_diff",
+          "similarity_coeff_path": "/home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Config/assets/weight_configs/first_Ridge_1_18th.json",
+          "view_weights": null,
+          "top_k_sim": 40,
+          "top_k_config": 50,
+          "n_push": 2,
+          "algorithm_n_push": 2
+        },
+        "expected_queue_upper_bound": 50
+      }
+    }
+  ]
+}

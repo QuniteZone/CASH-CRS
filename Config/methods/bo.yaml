@@ -1,0 +1,19 @@
+# Bayesian Optimization（BO）基线
+extends: common.yaml
+
+dataset: wine
+max_iterations: 100
+config_file_name: "bo_{dataset}"
+
+method_options:
+  # 正式实验使用 SMAC3 的随机森林代理；`gp` 仅保留给小空间/调试。
+  # gp 后端在本项目 22 个模型、169 个超参数的条件空间上会退化为随机搜索。
+  backend: "smac"
+  # 以下参数仅 GP 后端使用。
+  n_warmup: 20
+  kappa: 2.576
+  n_candidate_samples: 2000
+  gp_kernel_nu: 2.5
+  # 验证损失是离散/有噪声的，不能当作 alpha=1e-6 的无噪声观测。
+  gp_alpha: 1.0e-3
+  gp_n_restarts_optimizer: 2

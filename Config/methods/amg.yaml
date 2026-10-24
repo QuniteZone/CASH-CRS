@@ -1,0 +1,21 @@
+# AutoMHS-GPT（AMG）基线
+#
+# 模型、服务地址、超时、重试与密钥环境变量统一由 Config/llm.yaml 提供；
+# 本文件只保留 AMG 自己的采样与提示词参数。
+extends:
+  - common.yaml
+  - ../llm.yaml
+
+dataset: wine
+# 每轮一次 LLM 调用，预算直接决定 API 成本。
+max_iterations: 100
+config_file_name: "amg_{dataset}"
+
+method_options:
+  # 如确需覆盖 Config/llm.yaml，在此写同名字段（本文件优先）。
+  temperature: 0.8
+  # true 表示只咨询 LLM 一次，后续复用首个推荐。
+  one_shot: false
+  # 默认 false 保持原论文的独立推荐；正式对比计划可开启，让提示词包含
+  # 最近 10 次验证损失和最佳值，避免模型家族枚举而完全不利用反馈。
+  use_feedback: false

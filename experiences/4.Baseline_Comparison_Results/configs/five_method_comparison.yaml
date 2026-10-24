@@ -1,0 +1,96 @@
+# 五方法基线对比计划：RS / BO / AC / AMG / LLM-CASH
+# =====================================================================
+# 预算口径（关键）：
+#   所有方法统一为「验证集上评估 50 个配置」。
+#   50 是当前 CASH-CRS 检索队列的上限（top_k_config=50），也是正在运行的
+#   cash_crs_similarity_comparison_20x50_pymfe_v2 使用的预算。因此 50 是
+#   在不重新生成 CASH-CRS 检索配置的前提下，六个方法可以共享的最大预算。
+#
+#   注意：AMG 每评估一个配置调用一次 LLM；LLM-CASH 每次查询返回
+#   n_configs_per_query=10 个配置，因此同一评估预算下 LLM-CASH 的 API
+#   调用数约为 AMG 的 1/10。这是方法本身的采样方式差异，不是预算不公平；
+#   论文中应同时报告「评估配置数」与「LLM 调用次数」。
+#
+# 数据集：与 CASH-CRS 相似度实验完全相同的 20 个 pilot 数据集
+#   （10 分类 + 10 回归），种子 42，保证逐数据集可直接配对比较。
+#   AC 只支持分类，回归数据集会被记录到 skipped.csv，不计为失败。
+#
+# 若需要更稳的统计结论，优先增加种子或数据集，而不是单独提高某个方法的
+# trial 数：例如 seeds: [42, 43, 44] 或 --preset all；每-run 预算始终保持 50。
+# 若要提高到 100，必须同时为 CASH-CRS 生成 top_k_config>=100 的新检索配置
+# 并重跑，否则预算口径不一致。
+
+experiment: five_method_comparison_20x50
+default_preset: pilot
+seeds: [42]
+
+datasets:
+  pilot:
+    # ── 分类（10）──
+    - ionosphere_59
+    - scene_312
+    - BachChoralHarmony_4552
+    - meta_stream_intervals.arff_279
+    - analcatdata_lawsuit_450
+    - analcatdata_supreme_728
+    - clean2_40666
+    - thyroid-new_40682
+    - wholesale-customers_1511
+    - default-of-credit-card-clients_42477
+    # ── 回归（10）──
+    - pol_201
+    - concrete_compressive_strength_44959
+    - seattlecrime6_42496
+    - 2dplanes_215
+    - elevators_216
+    - house_16H_574
+    - visualizing_soil_688
+    - superconduct_43174
+    - airfoil_self_noise_44957
+    - forest_fires_44962
+  all: []
+
+# AMG / LLM-CASH 会产生付费 API 调用，运行时必须同时提供
+# --include-llm 与 --confirm-llm-cost。
+llm_methods:
+  - AMG
+  - LLM-CASH
+
+default_methods:
+  - RS
+  - BO
+  - AC
+  - AMG
+  - LLM-CASH
+
+methods:
+  RS:
+    max_iterations: 50
+    timeout_seconds: 7200
+
+  BO:
+    max_iterations: 50
+    timeout_seconds: 10800
+    # 默认预热 30 个随机配置，剩余 20 个由 UCB 采集；显式写出避免以后
+    # 修改配置时预算被悄悄改变。
+    overrides:
+      - method_options.n_warmup=30
+
+  AC:
+    max_iterations: 50
+    timeout_seconds: 10800
+    overrides:
+      # 禁止 AC 资产训练数据与当前评估集重叠；这是公平对比的前提。
+      - method_options.allow_target_overlap=false
+
+  AMG:
+    # 每个 trial 一次 LLM 调用，因此 50 个 trial = 50 次 API 调用/数据集。
+    max_iterations: 50
+    timeout_seconds: 10800
+    llm: true
+
+  LLM-CASH:
+    # 每次查询生成 10 个配置，50 个 trial 约需 5 次 API 调用/数据集。
+    max_iterations: 50
+    timeout_seconds: 10800
+    llm: true

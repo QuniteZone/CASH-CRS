@@ -1,0 +1,37 @@
+# ===================================================================
+# 批量运行计划
+# ===================================================================
+# 本文件不是某个方法的参数文件，只决定“批量跑哪些方法、用哪个数据集、
+# 是否统一预算”。各方法的实际参数仍来自 Config/methods/<method>.yaml。
+# ===================================================================
+
+# 要运行的方法，按顺序执行。可用名称见 Config/README.md。
+# 五个固定基线：RS / BO / AC / AMG / LLM-CASH
+# 补充方法：HB（以及需要 torch 的 aCTR）
+# 注意：AMG 与 LLM-CASH 会实时调用付费 LLM API；只跑本地方法可用 --methods 过滤。
+methods: ["RS", "BO", "AC", "AMG", "LLM-CASH"]
+
+# 批量运行统一数据集；null 表示各方法使用自己 YAML 中的 dataset。
+dataset: "iris"
+# null 表示各方法使用自己的 max_iterations；设为整数则统一覆盖。
+max_iterations: null
+# null 表示使用各方法自己的 seed（common.yaml 中为 42）。
+seed: null
+# 仅对 CASH-CRS 生效；null 表示使用 cash_crs.yaml 中的 profile。
+profile: null
+
+# 可选：为个别方法指定另一个方法配置文件（相对项目根目录）。
+# configs:
+#   RS: "Config/methods/rs.yaml"
+configs: {}
+
+# 应用到所有方法的临时覆盖（--set 的 KEY=VALUE 语法）。
+# 例：overrides: ["experiment.test_size=0.3"]
+overrides: []
+# 仅应用到指定方法的覆盖。
+# 例：method_overrides:
+#       BO: ["method_options.kappa=1.96"]
+method_overrides: {}
+
+# 单个方法失败时是否继续运行其余方法。
+stop_on_error: false

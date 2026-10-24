@@ -658,8 +658,10 @@ class GenerationBatchTests(unittest.TestCase):
     def optimizer(self, strict=True):
         from ConfigSpace import ConfigurationSpace
         opt = object.__new__(cash.LLMCASH)
-        opt._stats = {'n_query': 0}
+        opt._stats = {'n_query': 0, 'duplicate_skipped': 0,
+                      'random_refill_exhausted': 0}
         opt._queue = []
+        opt._seen_configs = set()
         opt.cs = ConfigurationSpace(seed=42)
         opt.n_configs_per_query = 10
         opt.require_llm_candidates = strict
@@ -719,18 +721,19 @@ class GenerationBatchTests(unittest.TestCase):
                 opt = self.optimizer(strict=False)
                 builds = [(object(), {'status': 'ok'}) for _ in range(count)]
                 parsed = self.response(count) if count else None
-                random_config = object()
+                random_configs = [object() for _ in range(10 - count)]
                 with patch.object(cash.LLMCASH, '_query_llm', return_value=parsed), \
                      patch.object(cash.LLMCASH, '_build_one', side_effect=builds), \
-                     patch.object(opt.cs, 'sample_configuration', return_value=random_config) as sample:
+                     patch.object(opt.cs, 'sample_configuration',
+                                  side_effect=random_configs) as sample:
                     opt._refill_queue()
                     self.assertEqual(sample.call_count, 10 - count)
                 self.assertEqual(len(opt._queue), 10)
                 self.assertEqual(opt._queue[:count], [(cfg, 'llm', meta) for cfg, meta in builds])
                 reason = ('llm_rows_insufficient_or_unusable' if count
                           else 'llm_call_fail_or_parse_fail')
-                for cfg, source, meta in opt._queue[count:]:
-                    self.assertIs(cfg, random_config)
+                for (cfg, source, meta), expected in zip(opt._queue[count:], random_configs):
+                    self.assertIs(cfg, expected)
                     self.assertEqual(source, 'random')
                     self.assertEqual(meta, {'model': None, 'status': 'random', 'reason': reason})
 

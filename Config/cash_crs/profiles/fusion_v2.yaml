@@ -1,0 +1,63 @@
+# ===================================================================
+# CASH-CRS 检索配置档：fusion_v2
+# ===================================================================
+# 与 fusion_v1 的对照实验：把“训练容量”的权重从 0.70 降到 0.30，
+# 把源内表现分（NPS）的权重从 0.20 提到 0.45，并放宽家族名额
+# （algorithm_n_push 15 → 12、每源每家族 3 → 2）。
+#
+# 目的：区分两种假设
+#   v1：迁移失败主要因为配置在目标数据集上“欠训练”，容量是主信号；
+#   v2：迁移质量主要由源数据集上的相对表现决定，容量只是弱修正。
+# 其余机制（跨任务、NPS 排序、去重、按家族取样）与 v1 完全一致。
+# ===================================================================
+extends: "../../default.yaml"
+
+description: "融合排序（NPS 主导、容量弱修正）+ 跨任务（v2）"
+
+retrieval:
+  similarity_mode: multi_view
+  top_k_sim: 50
+  top_k_config: 50
+  n_push: 2
+  algorithm_n_push: 12
+  leave_one_out: true
+  similarity_decay: 0.1
+
+  cross_task: true
+  selection_mode: fusion
+  quality_field: nps
+  per_source_limit: null
+  per_source_family_limit: 2
+  dedup_configurations: true
+
+  fusion_weights:
+    quality: 0.45
+    rank: 0.15
+    similarity: 0.10
+    capacity: 0.30
+
+  capacity_floor: 3.0
+  capacity_ceiling: 300.0
+
+  family_prior:
+    random_forest: 1.0
+    extra_trees: 1.0
+    hist_gradient_boosting: 0.90
+    gradient_boosting: 0.85
+    mlp: 0.45
+    k_nearest_neighbors: 0.35
+    ridge: 0.30
+    elastic_net: 0.30
+
+  algorithm_bonus:
+    gaussian_nb: -0.25
+    bernoulli_nb: -0.25
+    multinomial_nb: -0.25
+    lda: -0.20
+    qda: -0.20
+    linear_model: -0.15
+    libsvm_svc: -0.15
+    liblinear_svc: -0.15
+    adaboost: -0.15
+    passive_aggressive: -0.15
+    sgd: -0.15

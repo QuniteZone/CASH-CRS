@@ -17,7 +17,7 @@ from threadpoolctl import threadpool_limits
 
 from baselines.core.models import (
     _filter_params_for_task, build_model_from_config, get_model_class,
-    get_model_names_for_task,
+    get_model_names_for_task, get_model_threads,
 )
 from baselines.core.search_space import build_search_space
 
@@ -247,6 +247,29 @@ class SearchSpaceTests(unittest.TestCase):
                     self.assertIs(estimator.early_stopping, expected)
                     self.validate('mlp', estimator)
 
+    def test_historical_mlp_integer_params_are_coerced(self):
+        """历史配置把整数超参存成浮点时仍能构造出合法估计器。
+
+        知识库中的旧配置会把 ``n_iter_no_change`` / ``max_iter`` /
+        ``batch_size`` 序列化成 ``32.0`` 这类浮点数；sklearn 的参数校验
+        只接受 int，未转换时会在 fit 阶段抛 ``InvalidParameterError``。
+        """
+        for task in TASKS:
+            with self.subTest(task=task):
+                params = {'n_iter_no_change': 32.0, 'max_iter': 200.0,
+                          'batch_size': 128.0}
+                before = params.copy()
+                estimator = build_model_from_config('mlp', params, 42,
+                                                    task_type=task)
+                self.assertEqual(params, before)
+                self.assertIs(type(estimator.n_iter_no_change), int)
+                self.assertEqual(estimator.n_iter_no_change, 32)
+                self.assertIs(type(estimator.max_iter), int)
+                self.assertEqual(estimator.max_iter, 200)
+                self.assertIs(type(estimator.batch_size), int)
+                self.assertEqual(estimator.batch_size, 128)
+                self.validate('mlp', estimator)
+
     def test_task_specific_losses_and_criteria_are_not_silently_corrected(self):
         cases = [
             ('decision_tree', 'criterion', ['gini', 'entropy', 'log_loss'],
@@ -328,6 +351,11 @@ class SearchSpaceTests(unittest.TestCase):
                         estimator = build_model_from_config(model, params, 42, task_type=task)
                         expected = get_model_class(model, task)(
                             random_state=42, **params).get_params(deep=False)
+                        # 线程预算由 build_model_from_config 统一注入，
+                        # 参考估计器需按同一口径补齐后才能比较其余默认值。
+                        if model in {"random_forest", "extra_trees",
+                                     "k_nearest_neighbors"}:
+                            expected["n_jobs"] = get_model_threads()
                         self.assertEqual(estimator.get_params(deep=False), expected)
                         self.assertEqual(params, before)
                         self.validate(model, estimator)

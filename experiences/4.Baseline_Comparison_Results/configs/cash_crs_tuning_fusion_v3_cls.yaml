@@ -1,0 +1,44 @@
+# =====================================================================
+# CASH-CRS 分类侧调优：fusion_v3（仅 18 个分类数据集）
+# =====================================================================
+# 回归结果已由 cash_crs_tuning_fusion_v1 固定（7/17 top1），本实验只验证
+# 分类队列的构造策略；数据集与 v2b 的 18 个分类数据集完全一致。
+# 检索配置：Config/cash_crs/profiles/fusion_v3.yaml
+# =====================================================================
+
+experiment: cash_crs_tuning_fusion_v3_cls
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    - scene_312
+    - 2dplanes-cls
+    - dry-bean
+    - in-vehicle-coupon
+    - support2
+    - qsar-oral
+    - students-dropout
+    - iranian-churn
+    - obesity
+    - ova-breast
+    - raisin
+    - diabetic-retinopathy
+    - online-shoppers
+    - dota2
+    - default-of-credit-card-clients_42477
+    - cpu_act_761
+    - delta_ailerons_803
+    - BachChoralHarmony_4552
+  pilot: []
+
+default_methods:
+  - CASH-CRS
+
+methods:
+  CASH-CRS:
+    max_iterations: 50
+    timeout_seconds: 21600
+    profile: fusion_v3
+    overrides:
+      - runtime.model_threads=1

@@ -1,0 +1,235 @@
+generated_at: '2026-10-19T22:15:50+08:00'
+script: decompose_weight_configs.py
+output_dir: Config/assets/weight_configs
+n_configs: 11
+sources:
+- path: Config/assets/model_weight_coeff.first_OLS_All_Features.json
+  sha256: 6651d3b2072077c5eedda9c79b8a13b3374b525ab1a70f72915163d1249edb36
+  requested: true
+  suffix: ''
+  configs:
+  - first_OLS_All_Features
+- path: Config/assets/model_weight_coeff.json
+  sha256: ae298a7e4bae95a70fee851d847dbbb5c2fce1e8be52bc6383d23abc510f013f
+  requested: true
+  suffix: ''
+  configs:
+  - black_box_optimized_real_eval_2
+  - first_Ridge_1
+  - first_Stacking_Feature
+  - black_box_optimized_real_eval
+- path: experiences/2.CRSHyperparameterOptimization/test_原因分析与改进/8.元特征情况分析/第18次结果数据/权重组合_模型系数.json
+  sha256: 30e9610da4fe6ef791e79c73bd280d680e4de37215b0964878f259d6496cd7e2
+  requested: false
+  suffix: _18th
+  configs:
+  - first_OLS_All_Features_18th
+  - first_Ridge_1_18th
+  - first_Ridge_150_18th
+  - first_Ridge_Pair_18th
+  - first_Ridge_Struct_38_18th
+  - first_Stacking_Feature_18th
+configs:
+- name: first_OLS_All_Features
+  file: first_OLS_All_Features.json
+  path: Config/assets/weight_configs/first_OLS_All_Features.json
+  source_file: Config/assets/model_weight_coeff.first_OLS_All_Features.json
+  source_sha256: 6651d3b2072077c5eedda9c79b8a13b3374b525ab1a70f72915163d1249edb36
+  source_key: model_weight_coeff
+  original_name: first_OLS_All_Features
+  description: OLS 全特征线性回归（161个diff_*特征）
+  type: linear_weighted_sum
+  original_type: linear_weighted_sum
+  r: 0.477291
+  intercept: -0.1228075986
+  n_coefficients: 168
+  n_nonzero: 161
+  coefficient_min: -7.4093500737
+  coefficient_max: 8.2230344017
+  requested: true
+  sha256: 957c8a45850e9f743cb508d3cb48129bc488712407b3989ceda0ae985e54cb1a
+- name: black_box_optimized_real_eval_2
+  file: black_box_optimized_real_eval_2.json
+  path: Config/assets/weight_configs/black_box_optimized_real_eval_2.json
+  source_file: Config/assets/model_weight_coeff.json
+  source_sha256: ae298a7e4bae95a70fee851d847dbbb5c2fce1e8be52bc6383d23abc510f013f
+  source_key: model_weight_coeff
+  original_name: black_box_optimized_real_eval_2
+  description: 端到端黑箱优化 (AvgRealPerf@5, 真实评估)
+  type: linear_weighted_sum
+  original_type: linear_weighted_sum
+  r: 0.012
+  intercept: 0.0314923195
+  n_coefficients: 168
+  n_nonzero: 168
+  coefficient_min: -4.573121643381105
+  coefficient_max: 8.301169509859243
+  requested: true
+  sha256: 5b56ea72e9d03d603af77696443246d21770f22903365928321762ae827152b6
+- name: first_Ridge_1
+  file: first_Ridge_1.json
+  path: Config/assets/weight_configs/first_Ridge_1.json
+  source_file: Config/assets/model_weight_coeff.json
+  source_sha256: ae298a7e4bae95a70fee851d847dbbb5c2fce1e8be52bc6383d23abc510f013f
+  source_key: model_weight_coeff_4
+  original_name: first_Ridge_1
+  description: Ridge α=0.001 全特征（161个diff_*特征）
+  type: linear_weighted_sum
+  original_type: linear_weighted_sum
+  r: -0.06
+  intercept: 0.0314923195
+  n_coefficients: 168
+  n_nonzero: 161
+  coefficient_min: -5.2316357797
+  coefficient_max: 6.0187928794
+  requested: true
+  sha256: 4a19a73ea3fc897fb3fe8b374139bf3ba4b785cda29937f18d1fac4d5b470727
+- name: first_Stacking_Feature
+  file: first_Stacking_Feature.json
+  path: Config/assets/weight_configs/first_Stacking_Feature.json
+  source_file: Config/assets/model_weight_coeff.json
+  source_sha256: ae298a7e4bae95a70fee851d847dbbb5c2fce1e8be52bc6383d23abc510f013f
+  source_key: model_weight_coeff_2
+  original_name: first_Stacking_Feature
+  description: 跨视图Stacking展平（α=1.0, stack权重=[0.4381, 0.6664, 0.5232, 0.4017]）
+  type: linear_weighted_sum
+  original_type: linear_weighted_sum
+  r: -0.2125
+  intercept: 0.0462534228
+  n_coefficients: 168
+  n_nonzero: 160
+  coefficient_min: -0.4175916985
+  coefficient_max: 0.3256070292
+  requested: true
+  sha256: f439b844554d999085046e696a4edb3e4d1b021a465b0b57f77977e0416cfd31
+- name: black_box_optimized_real_eval
+  file: black_box_optimized_real_eval.json
+  path: Config/assets/weight_configs/black_box_optimized_real_eval.json
+  source_file: Config/assets/model_weight_coeff.json
+  source_sha256: ae298a7e4bae95a70fee851d847dbbb5c2fce1e8be52bc6383d23abc510f013f
+  source_key: model_weight_coeff_3
+  original_name: black_box_optimized_real_eval
+  description: ''
+  type: linear_weighted_sum
+  original_type: linear_weighted_sum
+  r: 0.15
+  intercept: 0.0314923195
+  n_coefficients: 168
+  n_nonzero: 168
+  coefficient_min: -6.699191556737835
+  coefficient_max: 7.119414804122067
+  requested: true
+  sha256: 1d104251841ef828f1c9fa133ebfdadaa6895e2e363b7bae76ec38c78075175e
+- name: first_OLS_All_Features_18th
+  file: first_OLS_All_Features_18th.json
+  path: Config/assets/weight_configs/first_OLS_All_Features_18th.json
+  source_file: experiences/2.CRSHyperparameterOptimization/test_原因分析与改进/8.元特征情况分析/第18次结果数据/权重组合_模型系数.json
+  source_sha256: 30e9610da4fe6ef791e79c73bd280d680e4de37215b0964878f259d6496cd7e2
+  source_key: first_OLS_All_Features
+  original_name: first_OLS_All_Features
+  description: OLS 全特征线性回归（161个diff_*特征）
+  type: linear_weighted_sum
+  original_type: linear_weighted_sum
+  r: 0.477291
+  intercept: -0.0684342348
+  n_coefficients: 168
+  n_nonzero: 161
+  coefficient_min: -49.9523520269
+  coefficient_max: 53.1269516244
+  requested: false
+  sha256: 54a9cfbfe25a1fdba6c459fc31511b73fb6f08ddffa7c17d15961d84197796a1
+- name: first_Ridge_1_18th
+  file: first_Ridge_1_18th.json
+  path: Config/assets/weight_configs/first_Ridge_1_18th.json
+  source_file: experiences/2.CRSHyperparameterOptimization/test_原因分析与改进/8.元特征情况分析/第18次结果数据/权重组合_模型系数.json
+  source_sha256: 30e9610da4fe6ef791e79c73bd280d680e4de37215b0964878f259d6496cd7e2
+  source_key: first_Ridge_1
+  original_name: first_Ridge_1
+  description: Ridge α=0.001 全特征（161个diff_*特征）
+  type: linear_weighted_sum
+  original_type: linear_weighted_sum
+  r: 0.478275
+  intercept: -0.0685375342
+  n_coefficients: 168
+  n_nonzero: 161
+  coefficient_min: -9.1746661872
+  coefficient_max: 8.1182846053
+  requested: false
+  sha256: d805421368af0b2be4dcda999802e097931a5e01f21a00e38c5750976485502c
+- name: first_Ridge_150_18th
+  file: first_Ridge_150_18th.json
+  path: Config/assets/weight_configs/first_Ridge_150_18th.json
+  source_file: experiences/2.CRSHyperparameterOptimization/test_原因分析与改进/8.元特征情况分析/第18次结果数据/权重组合_模型系数.json
+  source_sha256: 30e9610da4fe6ef791e79c73bd280d680e4de37215b0964878f259d6496cd7e2
+  source_key: first_Ridge_150
+  original_name: first_Ridge_150
+  description: Lasso α=1e-5（150个非零diff_*特征）
+  type: linear_weighted_sum
+  original_type: linear_weighted_sum
+  r: 0.476635
+  intercept: -0.0680921269
+  n_coefficients: 168
+  n_nonzero: 150
+  coefficient_min: -2.5224276784
+  coefficient_max: 2.1683138888
+  requested: false
+  sha256: 8549cd18a63bf4b2ec1fd45115085c122e70c0498f6b129e490448b84329e008
+- name: first_Ridge_Pair_18th
+  file: first_Ridge_Pair_18th.json
+  path: Config/assets/weight_configs/first_Ridge_Pair_18th.json
+  source_file: experiences/2.CRSHyperparameterOptimization/test_原因分析与改进/8.元特征情况分析/第18次结果数据/权重组合_模型系数.json
+  source_sha256: 30e9610da4fe6ef791e79c73bd280d680e4de37215b0964878f259d6496cd7e2
+  source_key: first_Ridge_Pair
+  original_name: first_Ridge_Pair
+  description: Ridge α=0.001 Pair分组CV验证（系数与 first_Ridge_1 完全相同）
+  type: linear_weighted_sum
+  original_type: linear_weighted_sum
+  r: 0.403059
+  intercept: -0.0685375342
+  n_coefficients: 168
+  n_nonzero: 161
+  coefficient_min: -9.1746661872
+  coefficient_max: 8.1182846053
+  requested: false
+  sha256: 28a5ddeae52111dfa623cf9b7a2f0bcb69b74528ac833d90a75715d5ad8ec2c3
+- name: first_Ridge_Struct_38_18th
+  file: first_Ridge_Struct_38_18th.json
+  path: Config/assets/weight_configs/first_Ridge_Struct_38_18th.json
+  source_file: experiences/2.CRSHyperparameterOptimization/test_原因分析与改进/8.元特征情况分析/第18次结果数据/权重组合_模型系数.json
+  source_sha256: 30e9610da4fe6ef791e79c73bd280d680e4de37215b0964878f259d6496cd7e2
+  source_key: first_Ridge_Struct_38
+  original_name: first_Ridge_Struct_38
+  description: 模型结构视图 Ridge 38维复合
+  type: linear_weighted_sum
+  original_type: linear_weighted_sum
+  r: 0.321569
+  intercept: -0.0697750352
+  n_coefficients: 168
+  n_nonzero: 38
+  coefficient_min: -0.6117765996
+  coefficient_max: 0.6032029883
+  requested: false
+  sha256: e212c21ced17e650de55fef656b0d93413b55f14eeb363a781af1c3b0cc7a8bb
+- name: first_Stacking_Feature_18th
+  file: first_Stacking_Feature_18th.json
+  path: Config/assets/weight_configs/first_Stacking_Feature_18th.json
+  source_file: experiences/2.CRSHyperparameterOptimization/test_原因分析与改进/8.元特征情况分析/第18次结果数据/权重组合_模型系数.json
+  source_sha256: 30e9610da4fe6ef791e79c73bd280d680e4de37215b0964878f259d6496cd7e2
+  source_key: first_Stacking_Feature
+  original_name: first_Stacking_Feature
+  description: 跨视图 Stacking（各视图Ridge → 线性叠加）
+  type: linear_weighted_sum
+  original_type: view_stacking
+  r: 0.411703
+  intercept: -0.0714455356326871
+  n_coefficients: 160
+  n_nonzero: 160
+  coefficient_min: -1.6625764395998586
+  coefficient_max: 0.9876141800451228
+  requested: false
+  sha256: 3aec971e41182b194c085dd58162c48943650e2d62de98a98a0263b95fcb7dc9
+notes:
+- 每个 JSON 顶层仍使用 model_weight_coeff 键，兼容单配置 loader。
+- 系数键保留 diff_ 前缀；计算时由 CASH-CRS 剥离前缀。
+- r 与 coefficients 可能来自不同次拟合，实验时应同时记录 intercept 与系数范围。
+- first_OLS_All_Features 的 r=0.477291（第18次）但系数对应第20次拟合（r≈0.5166）。

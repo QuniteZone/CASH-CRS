@@ -9,3 +9,5 @@
 ```bash
 cd Methods && python HB/run.py
 ```
+
+SMAC 预算、初始设计配置数与输出目录在 `Config/methods/hb.yaml` 中配置。

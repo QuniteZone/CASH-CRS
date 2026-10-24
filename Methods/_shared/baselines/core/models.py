@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import dataclasses
 import inspect
+import os
 from typing import Any, Dict, Optional, Type
 
 import numpy as np
@@ -218,6 +219,15 @@ def _map_autosklearn_params(choice: str, params: Dict[str, Any],
         depth = int(depth) if depth is not None else 1
         nodes = int(nodes) if nodes is not None else 32
         mapped.setdefault("hidden_layer_sizes", tuple(nodes for _ in range(depth)))
+
+        # 历史知识库/检索配置可能把整数超参序列化成浮点数（如 32.0）。
+        # sklearn 的参数校验只接受 int（batch_size 另可为 "auto"），
+        # 这里把整数值的浮点还原为 int；非整数浮点保持原样，让 sklearn
+        # 给出明确错误，而不是静默截断。
+        for parameter in ("n_iter_no_change", "max_iter", "batch_size"):
+            value = mapped.get(parameter)
+            if isinstance(value, float) and value.is_integer():
+                mapped[parameter] = int(value)
 
         es = mapped.get("early_stopping")
         if es in ("valid", "train"):
@@ -456,36 +466,56 @@ def _suppress_model_verbosity(choice: str, params: Dict[str, Any]) -> None:
 
 # GBDT 库各自的线程参数名（各库不同）：XGBoost / LightGBM / CatBoost 的线程数
 # 默认都取「全部 CPU 核」，且运行时自行设定，会绕过 OMP_NUM_THREADS 等环境变量。
-# 多进程并行补库时若不钉住，单个 worker 会开 ~N 核线程，造成「N 进程 × N 核」
-# 严重超订（实测 24 worker × ~95 线程 ≈ 2300 线程挤 48 核，loadavg 冲到 170+）。
+# 多进程并行时若不管，单个 worker 会开 ~N 核线程，造成「N 进程 × N 核」严重超订
+# （历史事故：24 worker × ~95 线程 ≈ 2300 线程挤 48 核，loadavg 冲到 170+）。
+# 现在改为统一的、可配置的线程预算，约束为：
+#     workers × model_threads ≤ 物理核数（本机 64）
 # 映射值按「规范参数名在前、别名在后」排列；任一同义参数已被显式设置时即尊重调用方。
-_SINGLE_THREAD_PARAMS: Dict[str, tuple] = {
+_THREAD_PARAMS: Dict[str, tuple] = {
     "xgboost": ("n_jobs", "nthread"),
     "lightgbm": ("num_threads", "n_jobs"),
     "catboost": ("thread_count",),
 }
-# 钉死的线程数（默认 1 最稳；若改小并发数、想让单模型更快可调大）。
-_SINGLE_THREAD_COUNT = 1
+# sklearn 中真正会从多线程获益的模型（RF/ET 的树互相独立；KNN 的预测可并行）。
+# 显式列出而不是扫描构造签名：SGD 等模型虽有 n_jobs 参数，但只影响多分类 OVA，
+# 写进去只会让参数快照产生无意义的差异。
+_N_JOBS_MODELS = frozenset({"random_forest", "extra_trees", "k_nearest_neighbors"})
+# 默认每次 trial 8 线程：RF/ET 的 2000 棵树从 ~14 分钟降到 ~3 分钟；
+# 4 个并发 worker 时共 32 线程，远低于 64 个物理核。
+_DEFAULT_MODEL_THREADS = 8
+_MODEL_THREADS_ENV = "CASH_MODEL_THREADS"
 
 
-def _pin_single_thread(choice: str, params: Dict[str, Any]) -> None:
-    """把 GBDT 库的线程数钉死（默认 1），避免多进程下的线程超订。
+def get_model_threads() -> int:
+    """当前 trial 允许使用的 CPU 线程数（环境变量优先，非法值回落默认）。"""
+    raw = os.environ.get(_MODEL_THREADS_ENV, "")
+    try:
+        threads = int(str(raw).strip())
+    except (TypeError, ValueError):
+        return _DEFAULT_MODEL_THREADS
+    return max(1, threads)
 
-    仅作用于 XGBoost / LightGBM / CatBoost —— 这三个库的线程数默认取「全部
-    CPU 核」且自行设置，不受 ``OMP_NUM_THREADS`` 等环境变量约束。sklearn 自带
-    模型（如 RandomForest）的 ``n_jobs`` 默认即为 1，不在处理范围内。
 
-    若调用方（搜索空间 / 上游）已显式给出该库的任一别名参数，则原样保留、不覆盖；
-    否则写入规范参数名 = ``_SINGLE_THREAD_COUNT``。
+def _apply_thread_budget(choice: str, params: Dict[str, Any]) -> None:
+    """按统一预算设置模型线程数，避免多进程下的线程超订。
+
+    六种方法（RS / BO / AC / AMG / LLM-CASH / CASH-CRS）都经由
+    ``build_model_from_config`` 构建估计器，因此本函数对每个方法的每一次
+    trial 施加完全相同的线程预算，不会造成方法间的资源不对等。
+
+    - XGBoost / LightGBM / CatBoost：写入各自的线程参数；
+    - RandomForest / ExtraTrees / KNeighbors：写入 ``n_jobs``；
+    - 其余模型（单棵树、SVM、MLP 等）本身无法按此并行，保持原样。
+    调用方（搜索空间 / 上游）已显式给出线程参数时原样保留、不覆盖。
     """
-    aliases = _SINGLE_THREAD_PARAMS.get(choice)
-    if not aliases:
+    threads = get_model_threads()
+    aliases = _THREAD_PARAMS.get(choice)
+    if aliases is not None:
+        if not any(alias in params for alias in aliases):
+            params[aliases[0]] = threads
         return
-    if any(alias in params for alias in aliases):
-        return
-    params[aliases[0]] = _SINGLE_THREAD_COUNT
-    log.debug("%s: thread count pinned to %d via %r",
-              choice, _SINGLE_THREAD_COUNT, aliases[0])
+    if choice in _N_JOBS_MODELS and "n_jobs" not in params:
+        params["n_jobs"] = threads
 
 
 def build_model_from_config(choice: str, params: Dict[str, Any],
@@ -544,9 +574,9 @@ def build_model_from_config(choice: str, params: Dict[str, Any],
     # ── Suppress third-party model training noise ──
     _suppress_model_verbosity(choice, params)
 
-    # ── 钉死 GBDT 线程数，避免多进程并行时线程超订 ──
+    # ── 按统一预算设置线程数，避免多进程并行时线程超订 ──
     #    必须在 _filter_params_for_task 之后执行（此处已是最后一步），
     #    否则新增参数可能被过滤掉。
-    _pin_single_thread(choice, params)
+    _apply_thread_budget(choice, params)
 
     return cls(**params)

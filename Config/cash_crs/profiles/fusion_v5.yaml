@@ -1,0 +1,93 @@
+# ===================================================================
+# CASH-CRS 检索配置档：fusion_v5
+# ===================================================================
+# 分类侧的“纯迁移信号”对照：完全去掉容量分与家族惩罚，只用
+# 源内表现（NPS）、历史排名与（归一化后的）相似度排序。
+# 与 fusion_v3 的差别是：v3 保留 32 个容量核心名额 + 18 个探索名额，
+# v5 让所有家族在同一尺度上竞争，检验容量信号对分类到底是正贡献还是噪声。
+# 回归仍沿用 fusion_v1 的容量配方。
+# ===================================================================
+extends: "../../default.yaml"
+
+description: "分类去容量、纯迁移信号排序（v5）"
+
+retrieval:
+  similarity_mode: multi_view
+  top_k_sim: 50
+  top_k_config: 50
+  n_push: 2
+  algorithm_n_push: 10
+  leave_one_out: true
+  similarity_decay: 0.1
+
+  cross_task: true
+  selection_mode: fusion
+  quality_field: nps
+  per_source_limit: null
+  per_source_family_limit: 2
+  dedup_configurations: true
+
+  fusion_weights:
+    quality: 0.20
+    rank: 0.05
+    similarity: 0.05
+    capacity: 0.70
+
+  capacity_floor: 3.0
+  capacity_ceiling: 300.0
+
+  family_prior:
+    random_forest: 1.0
+    extra_trees: 1.0
+    hist_gradient_boosting: 0.90
+    gradient_boosting: 0.85
+    mlp: 0.45
+    k_nearest_neighbors: 0.35
+    ridge: 0.30
+    elastic_net: 0.30
+
+  algorithm_bonus:
+    gaussian_nb: -0.25
+    bernoulli_nb: -0.25
+    multinomial_nb: -0.25
+    lda: -0.20
+    qda: -0.20
+    linear_model: -0.15
+    libsvm_svc: -0.15
+    liblinear_svc: -0.15
+    adaboost: -0.15
+    passive_aggressive: -0.15
+    sgd: -0.15
+
+  task_overrides:
+    regression:
+      capacity_floor: 10.0
+      capacity_ceiling: 300.0
+    classification:
+      fusion_weights:
+        quality: 0.55
+        rank: 0.15
+        similarity: 0.30
+        capacity: 0.0
+      family_prior:
+        random_forest: 0.5
+        extra_trees: 0.5
+        hist_gradient_boosting: 0.5
+        gradient_boosting: 0.5
+        mlp: 0.5
+        k_nearest_neighbors: 0.5
+        decision_tree: 0.5
+        adaboost: 0.5
+        linear_model: 0.5
+        ridge: 0.5
+        elastic_net: 0.5
+        libsvm_svc: 0.5
+        liblinear_svc: 0.5
+        lda: 0.5
+        qda: 0.5
+        gaussian_nb: 0.5
+        bernoulli_nb: 0.5
+        multinomial_nb: 0.5
+        sgd: 0.5
+        passive_aggressive: 0.5
+      algorithm_bonus: {}

@@ -1,0 +1,259 @@
+# CASH-CRS 5×5 检索矩阵：5 个相似度权重 × 5 档检索广度
+# 由 configs/build_5x5_plan.py 生成，请勿手改。
+# 预算固定 50；best@k 由 trial 级结果截断得到（budget>=k 时与预算无关）。
+
+experiment: cash_crs_5x5_breadth_20x50
+default_preset: pilot
+seeds:
+- 42
+budget_mode: fixed
+fixed_budget: 50
+defaults:
+  profile: default
+  leave_one_out: true
+  similarity_decay: 0.1
+  timeout_seconds: 7200
+datasets:
+  pilot:
+  - ionosphere_59
+  - scene_312
+  - BachChoralHarmony_4552
+  - meta_stream_intervals.arff_279
+  - analcatdata_lawsuit_450
+  - analcatdata_supreme_728
+  - clean2_40666
+  - thyroid-new_40682
+  - wholesale-customers_1511
+  - default-of-credit-card-clients_42477
+  - pol_201
+  - concrete_compressive_strength_44959
+  - seattlecrime6_42496
+  - 2dplanes_215
+  - elevators_216
+  - house_16H_574
+  - visualizing_soil_688
+  - superconduct_43174
+  - airfoil_self_noise_44957
+  - forest_fires_44962
+  all: []
+candidates:
+- name: rank_ridge__top5
+  description: "目标内秩 Ridge α=0.01（LOOCV r=+0.322） | 只信最相似的 5 个源，每源深挖 12 个配置"
+  retrieval:
+    top_k_sim: 5
+    top_k_config: 50
+    n_push: 12
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/rank_ridge_18th_a001.json
+- name: rank_ridge__top10
+  description: "目标内秩 Ridge α=0.01（LOOCV r=+0.322） | 窄召回，10 个源 × 6"
+  retrieval:
+    top_k_sim: 10
+    top_k_config: 50
+    n_push: 6
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/rank_ridge_18th_a001.json
+- name: rank_ridge__top25
+  description: "目标内秩 Ridge α=0.01（LOOCV r=+0.322） | 中等召回，25 个源 × 3"
+  retrieval:
+    top_k_sim: 25
+    top_k_config: 50
+    n_push: 3
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/rank_ridge_18th_a001.json
+- name: rank_ridge__top50
+  description: "目标内秩 Ridge α=0.01（LOOCV r=+0.322） | 较宽召回，50 个源 × 2"
+  retrieval:
+    top_k_sim: 50
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/rank_ridge_18th_a001.json
+- name: rank_ridge__top100
+  description: "目标内秩 Ridge α=0.01（LOOCV r=+0.322） | 当前默认宽召回，100 个源 × 2"
+  retrieval:
+    top_k_sim: 100
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/rank_ridge_18th_a001.json
+- name: r1_pos__top5
+  description: "第18次 Ridge-1 符号修正（pipeline 方向 r=+0.304） | 只信最相似的 5 个源，每源深挖 12 个配置"
+  retrieval:
+    top_k_sim: 5
+    top_k_config: 50
+    n_push: 12
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_Ridge_1_18th_pipeline_pos.json
+- name: r1_pos__top10
+  description: "第18次 Ridge-1 符号修正（pipeline 方向 r=+0.304） | 窄召回，10 个源 × 6"
+  retrieval:
+    top_k_sim: 10
+    top_k_config: 50
+    n_push: 6
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_Ridge_1_18th_pipeline_pos.json
+- name: r1_pos__top25
+  description: "第18次 Ridge-1 符号修正（pipeline 方向 r=+0.304） | 中等召回，25 个源 × 3"
+  retrieval:
+    top_k_sim: 25
+    top_k_config: 50
+    n_push: 3
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_Ridge_1_18th_pipeline_pos.json
+- name: r1_pos__top50
+  description: "第18次 Ridge-1 符号修正（pipeline 方向 r=+0.304） | 较宽召回，50 个源 × 2"
+  retrieval:
+    top_k_sim: 50
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_Ridge_1_18th_pipeline_pos.json
+- name: r1_pos__top100
+  description: "第18次 Ridge-1 符号修正（pipeline 方向 r=+0.304） | 当前默认宽召回，100 个源 × 2"
+  retrieval:
+    top_k_sim: 100
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_Ridge_1_18th_pipeline_pos.json
+- name: R1__top5
+  description: "当前线上最优 CASH-CRS 候选（pipeline 方向 r=+0.036） | 只信最相似的 5 个源，每源深挖 12 个配置"
+  retrieval:
+    top_k_sim: 5
+    top_k_config: 50
+    n_push: 12
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_Ridge_1.json
+- name: R1__top10
+  description: "当前线上最优 CASH-CRS 候选（pipeline 方向 r=+0.036） | 窄召回，10 个源 × 6"
+  retrieval:
+    top_k_sim: 10
+    top_k_config: 50
+    n_push: 6
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_Ridge_1.json
+- name: R1__top25
+  description: "当前线上最优 CASH-CRS 候选（pipeline 方向 r=+0.036） | 中等召回，25 个源 × 3"
+  retrieval:
+    top_k_sim: 25
+    top_k_config: 50
+    n_push: 3
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_Ridge_1.json
+- name: R1__top50
+  description: "当前线上最优 CASH-CRS 候选（pipeline 方向 r=+0.036） | 较宽召回，50 个源 × 2"
+  retrieval:
+    top_k_sim: 50
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_Ridge_1.json
+- name: R1__top100
+  description: "当前线上最优 CASH-CRS 候选（pipeline 方向 r=+0.036） | 当前默认宽召回，100 个源 × 2"
+  retrieval:
+    top_k_sim: 100
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_Ridge_1.json
+- name: BB__top5
+  description: "黑箱真实评估优化（pipeline 方向 r=-0.051） | 只信最相似的 5 个源，每源深挖 12 个配置"
+  retrieval:
+    top_k_sim: 5
+    top_k_config: 50
+    n_push: 12
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/black_box_optimized_real_eval.json
+- name: BB__top10
+  description: "黑箱真实评估优化（pipeline 方向 r=-0.051） | 窄召回，10 个源 × 6"
+  retrieval:
+    top_k_sim: 10
+    top_k_config: 50
+    n_push: 6
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/black_box_optimized_real_eval.json
+- name: BB__top25
+  description: "黑箱真实评估优化（pipeline 方向 r=-0.051） | 中等召回，25 个源 × 3"
+  retrieval:
+    top_k_sim: 25
+    top_k_config: 50
+    n_push: 3
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/black_box_optimized_real_eval.json
+- name: BB__top50
+  description: "黑箱真实评估优化（pipeline 方向 r=-0.051） | 较宽召回，50 个源 × 2"
+  retrieval:
+    top_k_sim: 50
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/black_box_optimized_real_eval.json
+- name: BB__top100
+  description: "黑箱真实评估优化（pipeline 方向 r=-0.051） | 当前默认宽召回，100 个源 × 2"
+  retrieval:
+    top_k_sim: 100
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/black_box_optimized_real_eval.json
+- name: multi_view__top5
+  description: "原 pipeline 多视图相似度（调参权重） | 只信最相似的 5 个源，每源深挖 12 个配置"
+  retrieval:
+    top_k_sim: 5
+    top_k_config: 50
+    n_push: 12
+    algorithm_n_push: null
+    similarity_mode: multi_view
+- name: multi_view__top10
+  description: "原 pipeline 多视图相似度（调参权重） | 窄召回，10 个源 × 6"
+  retrieval:
+    top_k_sim: 10
+    top_k_config: 50
+    n_push: 6
+    algorithm_n_push: null
+    similarity_mode: multi_view
+- name: multi_view__top25
+  description: "原 pipeline 多视图相似度（调参权重） | 中等召回，25 个源 × 3"
+  retrieval:
+    top_k_sim: 25
+    top_k_config: 50
+    n_push: 3
+    algorithm_n_push: null
+    similarity_mode: multi_view
+- name: multi_view__top50
+  description: "原 pipeline 多视图相似度（调参权重） | 较宽召回，50 个源 × 2"
+  retrieval:
+    top_k_sim: 50
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: multi_view
+- name: multi_view__top100
+  description: "原 pipeline 多视图相似度（调参权重） | 当前默认宽召回，100 个源 × 2"
+  retrieval:
+    top_k_sim: 100
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: multi_view

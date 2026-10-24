@@ -158,8 +158,17 @@ class MetaFeatureExtractor:
       总计               168
     """
 
-    def __init__(self, enable_implicit=False):
+    def __init__(self, enable_implicit=False, n_jobs=None):
+        """
+        Args:
+            enable_implicit: 是否启用 Dataset2Vec 隐式特征（当前已禁用）。
+            n_jobs: 并行度。None 表示沿用 sklearn 默认（单线程）；CASH-CRS
+                在线抽取时传入与其他方法相同的线程预算（CASH_MODEL_THREADS），
+                保证六种方法使用同一口径。只影响 KNN / 最近邻这类显式支持
+                n_jobs 的估计器，不改变任何数值结果。
+        """
         self.pymfe_available = PYMFE_AVAILABLE
+        self.n_jobs = n_jobs
         self.fixed_features = self._define_feature_schema()
 
         # 隐式特征 (Dataset2Vec) 已禁用
@@ -765,11 +774,11 @@ class MetaFeatureExtractor:
                 
                 # 确保 y_curr 类型正确 (sklearn 需要)
                 if task_type:
-                    model = KNeighborsClassifier(n_neighbors=1)
+                    model = KNeighborsClassifier(n_neighbors=1, n_jobs=self.n_jobs)
                     model.fit(X_feat, y_curr)
                     score = model.score(X_feat, y_curr)
                 else:
-                    model = KNeighborsRegressor(n_neighbors=1)
+                    model = KNeighborsRegressor(n_neighbors=1, n_jobs=self.n_jobs)
                     model.fit(X_feat, y_curr)
                     score = model.score(X_feat, y_curr)
                 
@@ -784,13 +793,13 @@ class MetaFeatureExtractor:
         models = {}
         if task_type:
             models['best_node'] = DummyClassifier(strategy='most_frequent')
-            models['elite_nn'] = KNeighborsClassifier(n_neighbors=1)
-            models['one_nn'] =   KNeighborsClassifier(n_neighbors=1)
+            models['elite_nn'] = KNeighborsClassifier(n_neighbors=1, n_jobs=self.n_jobs)
+            models['one_nn'] =   KNeighborsClassifier(n_neighbors=1, n_jobs=self.n_jobs)
             models['linear_discr'] = LinearDiscriminantAnalysis()
             models['naive_bayes'] = GaussianNB()
             # 新增: 多尺度KNN (反映局部平滑度)
-            models['knn_3'] = KNeighborsClassifier(n_neighbors=3)
-            models['knn_11'] = KNeighborsClassifier(n_neighbors=11)
+            models['knn_3'] = KNeighborsClassifier(n_neighbors=3, n_jobs=self.n_jobs)
+            models['knn_11'] = KNeighborsClassifier(n_neighbors=11, n_jobs=self.n_jobs)
             # 新增: 快速直方图梯度提升 (反映Boosting友好度)
             models['histgb'] = HistGradientBoostingClassifier(random_state=42, max_iter=50, max_depth=3)
             # 新增: 快速线性SVM (与LDA互补, max-margin视角)
@@ -799,13 +808,13 @@ class MetaFeatureExtractor:
             models['random_node'] = DummyClassifier(strategy='stratified', random_state=42)
         else:
             models['best_node'] = DummyRegressor(strategy='mean')
-            models['elite_nn'] = KNeighborsRegressor(n_neighbors=1)
-            models['one_nn'] =   KNeighborsRegressor(n_neighbors=1)
+            models['elite_nn'] = KNeighborsRegressor(n_neighbors=1, n_jobs=self.n_jobs)
+            models['one_nn'] =   KNeighborsRegressor(n_neighbors=1, n_jobs=self.n_jobs)
             models['linear_discr'] = LinearRegression()
             models['naive_bayes'] = Lasso() # 映射为 Lasso (稀疏/独立假设)
             # 新增: 多尺度KNN (反映局部平滑度)
-            models['knn_3'] = KNeighborsRegressor(n_neighbors=3)
-            models['knn_11'] = KNeighborsRegressor(n_neighbors=11)
+            models['knn_3'] = KNeighborsRegressor(n_neighbors=3, n_jobs=self.n_jobs)
+            models['knn_11'] = KNeighborsRegressor(n_neighbors=11, n_jobs=self.n_jobs)
             # 新增: 快速直方图梯度提升 (反映Boosting友好度)
             models['histgb'] = HistGradientBoostingRegressor(random_state=42, max_iter=50, max_depth=3)
             # 新增: 快速线性SVM (epsilon-insensitive, max-margin视角)
@@ -1102,7 +1111,7 @@ class MetaFeatureExtractor:
                 
                 # 寻找 k=5 近邻
                 k = 5
-                nbrs = NearestNeighbors(n_neighbors=k+1).fit(X_norm)
+                nbrs = NearestNeighbors(n_neighbors=k+1, n_jobs=self.n_jobs).fit(X_norm)
                 distances, indices = nbrs.kneighbors(X_norm)
                 
                 # 排除自身

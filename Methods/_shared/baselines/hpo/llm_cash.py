@@ -150,7 +150,7 @@ from baselines.core.data import resolve_task_type
 from baselines.core.llm_client import call_llm
 from baselines.core.search_space import _build_model_subspace, build_search_space
 from baselines.core.types import ExperimentConfig, TrialInfo, TrialValue
-from baselines.core.utils import get_logger
+from baselines.core.utils import derive_dataset_seed, get_logger
 from baselines.hpo.base import HPO
 from baselines.hpo.ac_repro.transfer import (
     ADAPTER_VERSION, adapt_configuration, adaptation_status, canonical_algorithm,
@@ -249,8 +249,8 @@ SAVE_PROMPT: bool = True
 #  与 runner.py 实际使用的划分严格一致（同样 test_size / random_state / stratify）。
 # ══════════════════════════════════════════════════════════════════════════
 
-#: 与 ``core/data.py: load_csv_dataset`` 保持一致的测试集比例。
-TEST_SIZE = 0.3
+#: 兜底测试集比例；正式路径由 ``exp_config.test_size`` 显式传入。
+TEST_SIZE = 0.2
 
 
 def _split_columns(X: pd.DataFrame) -> tuple[list[str], list[str]]:
@@ -280,8 +280,10 @@ def _split_columns(X: pd.DataFrame) -> tuple[list[str], list[str]]:
 
 def _split_sizes(
     n_samples: int, y: pd.Series, task_type: str, seed: int,
+    test_size: Optional[float] = None,
 ) -> tuple[int, int]:
     """复算 runner 的 train/test 划分规模（保证与真实评估一致）。"""
+    split = TEST_SIZE if test_size is None else float(test_size)
     try:
         from sklearn.model_selection import train_test_split
 
@@ -292,13 +294,13 @@ def _split_sizes(
                 stratify = y_arr
         idx = np.arange(n_samples)
         idx_train, idx_test = train_test_split(
-            idx, test_size=TEST_SIZE, random_state=seed, stratify=stratify,
+            idx, test_size=split, random_state=seed, stratify=stratify,
         )
         return int(len(idx_train)), int(len(idx_test))
     except Exception as exc:  # noqa: BLE001 - 仅用于元信息，不应让实验崩溃
         log.warning("Metadata: could not recompute split sizes (%s); "
                     "falling back to ceil approximation", exc)
-        n_test = int(np.ceil(n_samples * TEST_SIZE))
+        n_test = int(np.ceil(n_samples * split))
         return n_samples - n_test, n_test
 
 
@@ -358,6 +360,7 @@ def compute_task_metadata(exp_config: ExperimentConfig) -> dict[str, Any]:
     n_train, n_test = _split_sizes(
         n_samples, y, task_type,
         seed=int(exp_config.random_state) + int(exp_config.fold_index),
+        test_size=getattr(exp_config, "test_size", None),
     )
 
     # ── 特征统计 ──
@@ -1971,6 +1974,20 @@ def _resolve_model(raw_name: Any, alias_map: dict[str, str]) -> Optional[str]:
 #  8. 主类
 # ══════════════════════════════════════════════════════════════════════════
 
+def _config_key(cs, config) -> tuple:
+    """Fingerprint a configuration by its *active* values only."""
+    try:
+        values = dict(config)
+    except (TypeError, ValueError):
+        # Not a Configuration (only happens with test doubles); keep it unique.
+        return ("__non_config__", id(config))
+    try:
+        active = cs.get_active_hyperparameters(config)
+    except Exception:  # pragma: no cover - ConfigSpace API guard
+        active = values.keys()
+    return tuple(sorted((str(name), repr(values[name])) for name in active))
+
+
 @dataclasses.dataclass
 class LLMCASH(HPO):
     """LLM 上下文内元学习 CASH（论文方法在本项目协议下的适配实现）。
@@ -2049,6 +2066,7 @@ class LLMCASH(HPO):
     _meta_tasks: Optional[list] = None
     _pool_note: str = ""
     _queue: list = dataclasses.field(default_factory=list)
+    _seen_configs: set = dataclasses.field(default_factory=set)
     _stats: dict = dataclasses.field(default_factory=lambda: {
         "n_ask": 0,
         "n_query": 0,
@@ -2060,6 +2078,8 @@ class LLMCASH(HPO):
         "build_fail": 0,
         "n_configs_from_llm": 0,
         "random_fallback": 0,
+        "duplicate_skipped": 0,
+        "random_refill_exhausted": 0,
     })
     _audit: list = dataclasses.field(default_factory=list)
 
@@ -2262,7 +2282,9 @@ class LLMCASH(HPO):
             raise HistoryPoolError("历史 task_id 重复；请先按来源和协议组织唯一任务")
         for record in records:
             record.to_prompt_record()
-        rng = random.Random(self.exp_config.random_state)
+        rng = random.Random(derive_dataset_seed(
+            self.exp_config.random_state, self.exp_config.dataset,
+        ))
         if self.mode == MODE_CONTEXT_RANDOM:
             candidates = [(r, c) for r in records for c in r.configs]
             selected = rng.sample(candidates, min(self.context_random_n, len(candidates)))
@@ -2339,6 +2361,11 @@ class LLMCASH(HPO):
             if built is None:
                 continue
             config, meta = built
+            key = _config_key(self.cs, config)
+            if key in self._seen_configs:
+                self._stats["duplicate_skipped"] += 1
+                continue
+            self._seen_configs.add(key)
             batch.append((config, "llm", meta))
             n_from_llm += 1
 
@@ -2354,9 +2381,22 @@ class LLMCASH(HPO):
                 "不修改队列且不使用随机配置补齐"
             )
         while len(batch) < quota:
+            config = None
+            for _ in range(1000):
+                candidate = self.cs.sample_configuration()
+                key = _config_key(self.cs, candidate)
+                if key not in self._seen_configs:
+                    config = candidate
+                    break
+            if config is None:
+                # The discrete space is effectively exhausted at this budget;
+                # keep the queue moving rather than crashing the run.
+                config = self.cs.sample_configuration()
+                key = _config_key(self.cs, config)
+                self._stats["random_refill_exhausted"] += 1
+            self._seen_configs.add(key)
             batch.append((
-                self.cs.sample_configuration(),
-                "random",
+                config, "random",
                 {"model": None, "status": "random", "reason": reason},
             ))
         self._queue.extend(batch)

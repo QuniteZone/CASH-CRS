@@ -1,223 +1,147 @@
-ConfigSpace==1.2.2
-Jinja2==3.1.6
-MarkupSafe==3.0.3
-PyJWT==2.10.1
-PySocks==1.7.1
-PyYAML==6.0.3
-Pygments==2.19.1
-SecretStorage==3.3.1
-absl-py==2.4.0
-aiofiles==24.1.0
-aiohappyeyeballs==2.6.1
-aiohttp==3.13.3
-aiosignal==1.4.0
-altair==6.0.0
-# anaconda-anon-usage==0.7.2  # Conda特有包，无法从PyPI安装
-# anaconda-auth==0.8.6  # Conda特有包，无法从PyPI安装
-# anaconda-cli-base==0.5.2  # Conda特有包，无法从PyPI安装
-annotated-doc==0.0.4
-annotated-types==0.6.0
-anyio==4.13.0
-# archspec==0.2.3  # Conda特有包，无法从PyPI安装
-argon2-cffi-bindings==25.1.0
-argon2-cffi==25.1.0
-attrs==26.1.0
-# audioop-lts==0.2.2  # Requires Python >=3.13，不支持Python 3.10
-black==26.3.1
-boltons==25.0.0
-brotli==1.2.0
-brotlicffi==1.0.9.2
-certifi==2025.8.3
-cffi==1.17.1
-charset-normalizer==3.3.2
-click==8.2.1
-cloudpickle==3.1.2
-colorama==0.4.6
-# conda==25.7.0  # Conda特有包，无法从PyPI安装
-# conda-anaconda-telemetry==0.3.0  # Conda特有包，无法从PyPI安装
-# conda-anaconda-tos==0.2.2  # Conda特有包，无法从PyPI安装
-# conda-content-trust==0.2.0  # Conda特有包，无法从PyPI安装
-# conda-libmamba-solver==25.4.0  # Conda特有包，无法从PyPI安装
-# conda-package-handling==2.4.0  # Conda特有包，无法从PyPI安装
-# conda_package_streaming==0.12.0  # Conda特有包，无法从PyPI安装
-contourpy==1.2.1
-cryptography==45.0.5
-cuda-bindings==13.2.0
-cuda-pathfinder==1.5.0
-cuda-toolkit==13.0.2
-cycler==0.12.1
-datasets==4.8.4
-debtcollector==3.0.0
-dill==0.4.1
-distro==1.9.0
-evaluate==0.4.6
-faiss-cpu==1.13.2
-fastapi==0.135.2
-fasteners==0.20
-fastjsonschema==2.21.2
-ffmpy==1.0.0
-filelock==3.25.2
-fonttools==4.60.1
-frozendict==2.4.2
-frozenlist==1.8.0
-fsspec==2026.2.0
-gradio==6.10.0
-gradio_client==2.4.0
-groovy==0.1.2
-h11==0.16.0
-hf-gradio==0.3.0
-hf-xet==1.4.2
-httpcore==1.0.9
-httpx==0.28.1
-huggingface_hub==1.8.0
-idna==3.7
-ijson==3.5.0
-iniconfig==2.3.0
-iso8601==2.1.0
-jaraco.classes==3.4.0
-# jaraco.context==0.0.0  # Requires Python >=3.11，不支持Python 3.10
-jaraco.functools==4.1.0
-jeepney==0.7.1
-jiter==0.13.0
-joblib==1.5.2
-jsonpatch==1.33
-jsonpointer==3.0.0
-jsonschema-specifications==2025.9.1
-jsonschema==4.26.0
-jupyter_core==5.9.1
-keyring==25.6.0
-kiwisolver==1.4.9
-langchain-core==1.2.23
-langchain==1.2.13
-langgraph-checkpoint==4.0.1
-langgraph-prebuilt==1.0.8
-langgraph-sdk==0.3.12
-langgraph==1.1.3
-langsmith==0.7.22
-liac-arff==2.5.0
-# libmambapy==2.3.2  # Conda特有包（mamba），无法从PyPI安装
-loguru==0.7.3
-lxml==6.0.2
-markdown-it-py==2.2.0
-matplotlib==3.10.7
-mdurl==0.1.0
-# menuinst==2.3.1  # Conda特有包，无法从PyPI安装
-minio==7.2.20
-more-itertools==10.3.0
-mpmath==1.3.0
-multidict==6.7.1
-multiprocess==0.70.19
-mypy_extensions==1.1.0
-narwhals==2.18.1
-nbformat==5.10.4
-netaddr==1.3.0
-networkx==3.4.2
-nltk==3.9.4
-# numpy==2.3.4  # 注释原因：NumPy 2.3.x只支持Python 3.11-3.14，不支持Python 3.10.6。请使用numpy<2.3或numpy 1.26.x版本。
-nvidia-cublas==13.1.0.3
-nvidia-cuda-cupti==13.0.85
-nvidia-cuda-nvrtc==13.0.88
-nvidia-cuda-runtime==13.0.96
-nvidia-cudnn-cu13==9.19.0.56
-nvidia-cufft==12.0.0.61
-nvidia-cufile==1.15.1.6
-nvidia-curand==10.4.0.35
-nvidia-cusolver==12.0.4.66
-nvidia-cusparse==12.6.3.3
-nvidia-cusparselt-cu13==0.8.0
-nvidia-nccl-cu13==2.28.9
-nvidia-nvjitlink==13.0.88
-nvidia-nvshmem-cu13==3.4.5
-nvidia-nvtx==13.0.85
-openai==2.30.0
-openml==0.15.1
-orjson==3.11.7
-ormsgpack==1.12.2
-oslo.concurrency==7.4.0
-oslo.config==10.3.0
-oslo.i18n==6.7.2
-oslo.utils==10.0.0
-packaging==25.0
+# =============================================================================
+# CASH 基线对比实验环境
+# =============================================================================
+# 用途：Methods/ 下六种方法（RS / BO / AC / AMG / LLM-CASH / CASH-CRS）的
+#       正式对比实验，以及 experiences/4.Baseline_Comparison_Results 的调度器。
+#
+# 解释器：Python 3.10.6
+#        /home/qinguozhong/acmis_qgz/python_env/CASH31006_3/bin/python
+#
+# 安装：
+#   python3.10 -m venv <venv>
+#   PYTHONNOUSERSITE=1 <venv>/bin/pip install -r requirements.txt
+#
+# 本文件与上述 venv 的 `pip freeze` 逐行一致（84 个包），可直接复现该环境。
+#
+# ⚠ 必须以 PYTHONNOUSERSITE=1 运行
+#   ~/.local/lib/python3.10/site-packages 里有 243 个包（含一个损坏的 scipy），
+#   不设该变量时用户级包会覆盖 venv 里的同名包，导入直接报
+#   "libscipy_openblas-68440149.so: cannot read file data"。
+#   调度器 run_method_comparison.py 的子进程会自动继承该变量。
+#
+# ⚠ 不要升级这几个包
+#   它们同时决定六种方法共用的搜索空间采样和模型数值结果，升级会让整轮
+#   对比失去可比性：
+#       scikit-learn==1.4.2   numpy==1.26.4   scipy==1.15.3
+#       ConfigSpace==0.7.1    smac==2.1.0
+#   smac 固定 2.1.0 的原因：smac>=2.2 要求 ConfigSpace>=1.0，smac==2.4 还要
+#   求 scikit-learn>=1.6.1，都会连带升级上面几个包。2.1.0 只要求
+#   ConfigSpace>=0.6.1 / scikit-learn>=1.1.2，且 HyperparameterOptimizationFacade
+#   的 ask/tell 接口与 baselines/hpo/bo.py 的用法一致。
+#
+# ⚠ ConfigSpace 的版本字符串不可信
+#   实际安装的是 0.7.1，但包内的 ConfigSpace/__version__.py 仍写着 "0.6.1"
+#   （0.7.1 官方 wheel 就是这样，文件哈希与 dist-info/RECORD 完全一致）。
+#   判断版本请用 `pip show ConfigSpace`，不要用 ConfigSpace.__version__，
+#   否则会误判成装错版本而去"降级"到 0.6.1。
+#
+# 未包含的包
+#   torch / faiss / sentence-transformers / datasets / cuda-* 只被
+#   Methods/_papers/ 下的归档复现代码和 baselines/hpo/aCTR/ 使用；六种正式
+#   方法与调度器都不 import 它们，装进来只会拖慢环境重建。
+# =============================================================================
+
+
+# ── 核心科学计算 ─────────────────────────────────────────────────────────────
+numpy==1.26.4
 pandas==2.3.3
-pathspec==1.0.4
-pbr==7.0.3
-pdfminer.six==20260107
-pillow==12.0.0
-pip==25.1
-pkce==1.0.3
-platformdirs==4.3.7
-pluggy==1.5.0
-portalocker==3.2.0
-propcache==0.4.1
-psutil==7.2.2
-pyarrow==23.0.1
-pycosat==0.6.6
-pycparser==2.21
-pycryptodome==3.23.0
-pydantic-settings==2.6.1
-pydantic==2.11.7
-pydantic_core==2.33.2
-pydub==0.25.1
-pygmo==2.19.5
-pyparsing==3.2.5
-pytest==9.0.2
-python-dateutil==2.9.0.post0
-python-dotenv==1.1.0
-python-multipart==0.0.22
-pytokens==0.4.1
-pytz==2025.2
-readchar==4.0.5
-referencing==0.37.0
-regex==2026.2.28
-requests-toolbelt==1.0.0
-requests==2.32.4
-rfc3986==2.0.0
-rich==13.9.4
-rouge_score==0.1.2
-rpds-py==0.30.0
-ruamel.yaml.clib==0.2.12
-ruamel.yaml==0.18.10
-sacrebleu==2.6.0
-safehttpx==0.1.7
-safetensors==0.7.0
-scikit-learn==1.7.2
 scipy==1.15.3
-seaborn==0.13.2
-semantic-version==2.10.0
-semver==3.0.2
-sentence-transformers==5.3.0
-setuptools==78.1.1
-shellingham==1.5.0
+scikit-learn==1.4.2
+
+# ── 模型（六种方法共用的 build_model_from_config 支持这些家族）───────────────
+xgboost==3.2.0
+lightgbm==4.7.0
+catboost==1.2.10
+
+# ── 搜索空间与超参数优化 ─────────────────────────────────────────────────────
+# ConfigSpace 0.7.1 为实际安装版本，见文件头关于 __version__ 的说明。
+ConfigSpace==0.7.1
+smac==2.1.0
+
+# ── 元特征（CASH-CRS / AC 的 meta-feature 计算）─────────────────────────────
+pymfe==0.4.3
+
+# ── LLM 客户端（AMG / LLM-CASH 调用 DeepSeek 兼容接口）──────────────────────
+openai==3.17.0
+
+# ── 配置、并行与运行时 ──────────────────────────────────────────────────────
+PyYAML==6.0.3
+joblib==1.6.0
+threadpoolctl==3.7.0
+
+# ── 可视化与结果导出 ────────────────────────────────────────────────────────
+matplotlib==3.10.9
+plotly==7.1.0
+openpyxl==3.1.5
+tqdm==4.70.1
+
+# ── 测试 ────────────────────────────────────────────────────────────────────
+pytest==9.1.1
+
+
+# ── 传递依赖（由上面的直接依赖引入，锁定版本以保证可复现；勿手改）───────────
+annotated-types==0.8.0
+anyio==4.15.1
+click==8.5.0
+cloudpickle==3.1.2
+contourpy==1.3.2
+cycler==0.12.1
+dask==2026.8.0
+dask-jobqueue==0.9.0
+distributed==2026.8.0
+emcee==3.1.6
+et_xmlfile==2.0.0
+exceptiongroup==1.3.1
+fonttools==4.65.0
+formulaic==1.2.2
+fsspec==2026.9.0
+gower==0.1.2
+graphviz==0.21
+h11==0.16.0
+httpcore2==2.13.0
+httpx2==2.13.0
+idna==3.20
+igraph==1.0.0
+importlib_metadata==9.0.1
+iniconfig==2.3.0
+interface_meta==2.0.1
+Jinja2==3.1.6
+jiter==0.17.0
+kiwisolver==1.5.1
+locket==1.0.0
+MarkupSafe==3.0.4
+more-itertools==11.1.0
+msgpack==1.2.3
+narwhals==2.26.0
+nvidia-nccl-cu12==2.31.2
+packaging==26.3
+partd==1.4.2
+patsy==1.0.3
+pillow==12.3.0
+pluggy==1.6.0
+psutil==7.2.2
+pydantic==2.13.5
+pydantic_core==2.46.5
+Pygments==2.21.0
+pynisher==1.0.10
+pyparsing==3.3.3
+pyrfr==0.9.0
+python-dateutil==2.9.0.post0
+pytz==2026.3.post1
+regex==2026.9.29
 six==1.17.0
 sniffio==1.3.1
-starlette==0.52.1
-stevedore==5.7.0
-sympy==1.14.0
-tabulate==0.10.0
-tenacity==9.1.4
-threadpoolctl==3.6.0
-tiktoken==0.12.0
-tokenizers==0.22.2
-tomli==2.2.1
-tomlkit==0.13.3
-torch==2.11.0
-tqdm==4.67.1
-traitlets==5.14.3
-transformers==5.4.0
-triton==3.6.0
-truststore==0.10.1
-typer==0.24.1
-typing-inspect==0.9.0
-typing-inspection==0.4.2
-typing_extensions==4.15.0
-tzdata==2025.2
-urllib3==2.5.0
-uuid_utils==0.14.1
-uvicorn==0.42.0
-wheel==0.45.1
-wordcloud==1.9.6
-wrapt==2.1.2
-xmltodict==1.0.4
-xxhash==3.6.0
-yarl==1.23.0
-zstandard==0.25.0
+sortedcontainers==2.4.0
+statsmodels==0.15.0
+tblib==3.2.2
+texttable==1.7.2
+tomli==2.4.1
+toolz==1.2.0
+tornado==6.5.10
+truststore==0.10.4
+typing-inspection==0.4.4
+typing_extensions==4.16.0
+tzdata==2026.4
+wrapt==2.5.1
+zict==3.0.0
+zipp==4.1.1

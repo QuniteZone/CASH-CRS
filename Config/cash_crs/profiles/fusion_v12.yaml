@@ -1,0 +1,41 @@
+extends: "../../default.yaml"
+
+description: "回归容量 + 旧版深候选池（v12）"
+
+retrieval:
+  similarity_mode: multi_view
+  top_k_sim: 50
+  top_k_config: 50
+  n_push: 2
+  algorithm_n_push: null
+  leave_one_out: true
+  similarity_decay: 0.1
+
+  cross_task: true
+  selection_mode: fusion
+  quality_field: nps
+  per_source_limit: 20
+  per_source_family_limit: null
+  dedup_configurations: true
+
+  fusion_weights:
+    quality: 0.2
+    rank: 0.03
+    similarity: 0.02
+    capacity: 0.7
+
+  capacity_floor: 10.0
+  capacity_ceiling: 300.0
+
+  family_prior:
+    random_forest: 1.0
+    extra_trees: 1.0
+    hist_gradient_boosting: 0.90
+    gradient_boosting: 0.85
+    mlp: 0.35
+    k_nearest_neighbors: 0.30
+    ridge: 0.25
+    elastic_net: 0.25
+
+  task_overrides:
+    classification: {}

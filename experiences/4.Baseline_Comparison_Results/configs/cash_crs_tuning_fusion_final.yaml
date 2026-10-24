@@ -1,0 +1,75 @@
+# =====================================================================
+# CASH-CRS 最终配方全量运行：fusion_final
+# =====================================================================
+# 目的：只重跑 CASH-CRS，其余五种方法（RS/BO/AC/AMG/LLM-CASH）沿用
+#       cash_comparison_35ds_v2_b100c50 的固定结果。
+#
+# 数据集与 v2b 完全一致（18 分类 / 17 回归），保证可比性。
+# 预算：max_iterations = 50，与 v2b 的 CASH-CRS 相同。
+# 检索配置：Config/cash_crs/profiles/fusion_final.yaml（分类 v9 配方 / 回归 v1 配方）
+#   - cross_task：分类/回归记录互相可见，仅适配成功的占名额
+#   - quality_field=nps：不再用“NPS - 难度”做跨源排序
+#   - selection_mode=fusion：相似度/源内表现/历史排名/训练容量融合
+#   - per_source_family_limit=3：每个源对每个算法家族取样
+#
+# 结果比较：用 cash_crs_tuning/compare_variants.py 把本实验的 CASH-CRS
+# 分数与 v2b 的五种固定方法逐数据集重新排名。
+#
+# 运行示例：
+#   python run_method_comparison.py --plan configs/cash_crs_tuning_fusion_v1.yaml \
+#       --methods CASH-CRS --workers 35
+# =====================================================================
+
+experiment: cash_crs_tuning_fusion_final
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    - scene_312
+    - BachChoralHarmony_4552
+    - cpu_act_761
+    - delta_ailerons_803
+    - default-of-credit-card-clients_42477
+    - pol_201
+    - elevators_216
+    - houses_537
+    - socmob_541
+    - house_16H_574
+    - delays_zurich_transport_42495
+    - superconduct_43174
+    - airfoil_self_noise_44957
+    - concrete_compressive_strength_44959
+    - dota2
+    - 2dplanes-cls
+    - dry-bean
+    - in-vehicle-coupon
+    - support2
+    - qsar-oral
+    - students-dropout
+    - iranian-churn
+    - obesity
+    - ova-breast
+    - raisin
+    - diabetic-retinopathy
+    - online-shoppers
+    - gas-turbine
+    - beijing-pm25
+    - seoul-bike
+    - tetouan-power
+    - apartment-rent
+    - wine-reviews
+    - appliances-energy
+    - parkinsons-telemonitoring
+  pilot: []
+
+default_methods:
+  - CASH-CRS
+
+methods:
+  CASH-CRS:
+    max_iterations: 50
+    timeout_seconds: 21600
+    profile: fusion_final
+    overrides:
+      - runtime.model_threads=1

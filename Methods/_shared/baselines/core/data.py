@@ -69,13 +69,123 @@ def can_stratify(y, test_size: float = 0.2) -> bool:
     y = np.asarray(y)
     if y.size < 2:
         return False
-    _, counts = np.unique(y, return_counts=True)
+    # 用 pandas 统计类别数：标签可能是 int/str 混合的 object 数组，
+    # numpy 的排序式 unique 会因类型不可比较而报错。
+    counts = pd.Series(y).value_counts().to_numpy()
     n_classes = len(counts)
     if n_classes < 2 or counts.min() < 2:
         return False
     n_test = int(np.floor(len(y) * test_size))
     n_train = len(y) - n_test
     return n_test >= n_classes and n_train >= n_classes
+
+
+def _take_rows(data, mask: np.ndarray):
+    """按布尔掩码取行，同时兼容 pandas 与 numpy。"""
+    return data.loc[mask] if hasattr(data, "loc") else data[mask]
+
+
+def split_train_test(
+    X,
+    y,
+    test_size: float,
+    random_state: int,
+    task_type: str,
+    *,
+    context: str = "split",
+):
+    """切分训练/测试集，并保证测试标签在训练集中出现过。
+
+    普通分类数据集直接使用 ``train_test_split(stratify=y)``。但当某些
+    类别只有 1 条样本时，sklearn 无法分层（``can_stratify`` 为 False），
+    直接随机切分可能把这个唯一标签分进测试集，随后 ``LabelEncoder``
+    只在训练集上 fit，测试集就会出现“previously unseen labels”错误。
+
+    这里的处理策略：
+
+    1. 分层可行时，保持原来的分层切分；
+    2. 存在单样本类别时，把这些稀有类全部划入训练集，其余样本按
+       调整后的测试比例继续分层切分；
+    3. 仍不可行时回退普通随机切分，并记录警告。
+
+    对回归任务等价于原来的随机切分。
+
+    参数
+    ----------
+    X, y :
+        特征与目标；支持 pandas 或 numpy。
+    test_size : float
+        测试集比例。
+    random_state : int
+        随机种子。
+    task_type : str
+        ``"classification"`` / ``"regression"``。
+    context : str
+        日志中的切分场景说明（外层切分、内层验证切分等）。
+
+    返回
+    -------
+    X_train, X_test, y_train, y_test
+        与 ``train_test_split`` 的返回顺序一致。
+    """
+    if task_type != "classification":
+        return train_test_split(
+            X, y, test_size=test_size, random_state=random_state,
+        )
+
+    y_arr = np.asarray(y)
+    if can_stratify(y, test_size):
+        return train_test_split(
+            X, y, test_size=test_size, random_state=random_state, stratify=y,
+        )
+
+    y_series = pd.Series(y_arr)
+    label_counts = y_series.value_counts()
+    counts = label_counts.to_numpy()
+    rare_labels = label_counts.index[counts < 2]
+    if len(rare_labels):
+        rare_mask = y_series.isin(rare_labels).to_numpy()
+        common_mask = ~rare_mask
+        n_total = len(y_arr)
+        n_common = int(common_mask.sum())
+        # 测试集目标大小仍按全量数据计算；稀有类固定留在训练侧。
+        n_test_target = int(np.floor(n_total * test_size))
+        n_test_target = min(n_test_target, n_common - 1)
+        if n_test_target > 0:
+            # 把全量目标测试行数换算到“非稀有类”子集上。
+            adjusted_test_size = n_test_target / n_common
+            y_common = _take_rows(y, common_mask)
+            if can_stratify(y_common, adjusted_test_size):
+                X_common = _take_rows(X, common_mask)
+                X_common_train, X_test, y_common_train, y_test = train_test_split(
+                    X_common, y_common, test_size=adjusted_test_size,
+                    random_state=random_state, stratify=y_common,
+                )
+                X_rare = _take_rows(X, rare_mask)
+                y_rare = _take_rows(y, rare_mask)
+                if isinstance(X, pd.DataFrame):
+                    X_train = pd.concat([X_rare, X_common_train], axis=0)
+                    y_train = pd.concat([y_rare, y_common_train], axis=0)
+                else:
+                    X_train = np.concatenate([X_rare, X_common_train], axis=0)
+                    y_train = np.concatenate([y_rare, y_common_train], axis=0)
+                log.warning(
+                    "%s: %d 个单样本类别全部划入训练集；其余 %d 条按分层切分"
+                    "（test=%.4f, 目标测试行数=%d）",
+                    context, len(rare_labels), n_common,
+                    adjusted_test_size, n_test_target,
+                )
+                return X_train, X_test, y_train, y_test
+
+    log.warning(
+        "%s: 分层切分不可行（n=%d, n_classes=%d, min_class=%d, "
+        "test_size=%.2f），回退随机切分；测试集可能出现训练集未见标签",
+        context, len(y_arr), len(label_counts),
+        int(counts.min()) if len(counts) else 0, test_size,
+    )
+    return train_test_split(
+        X, y, test_size=test_size, random_state=random_state,
+    )
 
 
 def detect_task_type(y: np.ndarray) -> str:
@@ -269,20 +379,10 @@ def load_csv_raw_dataset(
     y, X = df[target_col], df.drop(columns=[target_col])
     task_type = detect_task_type(y.values) if task_type in (None, "auto") else task_type
 
-    stratify = None
-    if task_type == "classification":
-        if can_stratify(y, test_size):
-            stratify = y
-        else:
-            _, _counts = np.unique(np.asarray(y), return_counts=True)
-            log.warning(
-                "Stratified split infeasible for %s (n=%d, n_classes=%d, "
-                "min_class=%d, test_size=%.2f) — falling back to random split",
-                csv_path, len(y), len(_counts), int(_counts.min()), test_size,
-            )
-
-    return (*train_test_split(X, y, test_size=test_size, random_state=seed,
-                              stratify=stratify), task_type)
+    return (*split_train_test(
+        X, y, test_size=test_size, random_state=seed,
+        task_type=task_type, context=f"outer split: {csv_path}",
+    ), task_type)
 
 
 def preprocess_dataset(
@@ -398,24 +498,14 @@ def load_csv_dataset(
                  float(y.min()), float(y.max()), len(y))
 
     # ── 训练/测试拆分（必须先于预处理，避免验证/测试泄漏）──
-    # 仅在类别数 ≤10 且 sklearn 分层条件确实满足时才分层；
-    # 否则回退随机切分，避免稀有类（<2 条）或小测试集直接抛异常。
-    stratify = None
-    if task_type == "classification" and len(np.unique(y)) <= 10:
-        if can_stratify(y, test_size):
-            stratify = y
-        else:
-            _, _counts = np.unique(np.asarray(y), return_counts=True)
-            log.warning(
-                "Stratified split infeasible (n=%d, n_classes=%d, min_class=%d, "
-                "test_size=%.2f) — falling back to random split",
-                len(y), len(_counts), int(_counts.min()), test_size,
-            )
-    X_train_raw, X_test_raw, y_train_raw, y_test_raw = train_test_split(
+    # 分类任务优先分层；单样本类别固定留在训练集，避免测试集
+    # 出现 LabelEncoder 未见过的标签。
+    X_train_raw, X_test_raw, y_train_raw, y_test_raw = split_train_test(
         X, y,
         test_size=test_size,
         random_state=seed + fold_index,
-        stratify=stratify,
+        task_type=task_type,
+        context="load_csv_dataset split",
     )
     X_train, y_train, X_test, y_test = preprocess_train_test(
         X_train_raw, y_train_raw, X_test_raw, y_test_raw, task_type,

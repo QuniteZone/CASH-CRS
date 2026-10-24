@@ -1,0 +1,27 @@
+# ===================================================================
+# CASH-CRS 检索配置档：fusion_v6
+# ===================================================================
+# 对照组：完全保留旧版的“配置质量 = NPS - 源难度”排序（selection_mode=quality），
+# 只叠加 cross_task 与去重两项新机制，不做家族采样、不加容量分。
+# 用途：判断 v2b 旧队列在分类上的 6 个 top1 到底来自“质量排序”还是来自
+# “没有家族采样的候选多样性”。回归同样使用该配方（对照用）。
+# ===================================================================
+extends: "../../default.yaml"
+
+description: "旧版质量排序 + 跨任务 + 去重（v6 对照）"
+
+retrieval:
+  similarity_mode: multi_view
+  top_k_sim: 50
+  top_k_config: 50
+  n_push: 2
+  algorithm_n_push: null
+  leave_one_out: true
+  similarity_decay: 0.1
+
+  cross_task: true
+  selection_mode: quality
+  quality_field: config_quality
+  per_source_limit: 20
+  per_source_family_limit: null
+  dedup_configurations: true

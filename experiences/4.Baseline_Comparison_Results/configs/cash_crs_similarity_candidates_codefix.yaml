@@ -1,0 +1,188 @@
+# CASH-CRS 相似度对比：代码级队列修复后的正式重跑计划
+# =====================================================================
+# 背景：v2 计划固定 40/50/2/2（algorithm_n_push=2）。旧实现有三个语义
+# 问题：
+#   1. algorithm_n_push 在适配前就施加硬上限；候选池中只有约 15 个算法
+#      标签，2 × 15 ≈ 30，队列在适配前就被压到 30 条左右；
+#   2. top_k_config 在适配前截断，适配跳过的记录不回填，最终
+#      queued_count 只有 9~38，runner 的 50 预算根本用不满；
+#   3. 上限按“原始算法名字符串”计数，XGBoost / XGBClassifier / xgb
+#      会被当成不同算法，无法真正表达“每家族最多 N 个”。
+#
+# 代码修复后：
+#   - n_push / algorithm_n_push 只统计成功入队的配置；
+#   - algorithm_n_push 按 canonical 算法家族计数（null 表示不限）；
+#   - 适配失败继续检查后续排名，直到队列达到 top_k_config。
+#
+# 本计划只改检索队列参数，不改相似度定义，因此 13 个候选之间仍然
+# 是受控对比：
+#   top_k_sim=100   Phase 1 取 100 个最相似数据集（与旧 CRS 50 配置
+#                   实验的 top_k_sim=100 对齐）
+#   n_push=2        每个源数据集最多 2 个成功入队配置（与旧实验一致）
+#   algorithm_n_push=null
+#                   不限制算法家族；旧 2_crs_recommend.py 也从未读取
+#                   该字段
+#   top_k_config=50 目标可执行推荐数；失败适配由后续排名回填
+#   fixed_budget=50 runner 仍然只评估验证集上的 50 个配置
+#
+# 预期：填满时每个数据集的 queued_count == 50，n_trials=50；若某个
+# 数据集连 50 个可执行候选都凑不齐，per_run.csv 会如实记录实际队列长度。
+# =====================================================================
+
+experiment: cash_crs_similarity_comparison_20x50_codefix
+default_preset: pilot
+seeds:
+- 42
+budget_mode: fixed
+fixed_budget: 50
+defaults:
+  profile: default
+  leave_one_out: true
+  similarity_decay: 0.1
+  timeout_seconds: 7200
+datasets:
+  pilot:
+  - ionosphere_59
+  - scene_312
+  - BachChoralHarmony_4552
+  - meta_stream_intervals.arff_279
+  - analcatdata_lawsuit_450
+  - analcatdata_supreme_728
+  - clean2_40666
+  - thyroid-new_40682
+  - wholesale-customers_1511
+  - default-of-credit-card-clients_42477
+  - pol_201
+  - concrete_compressive_strength_44959
+  - seattlecrime6_42496
+  - 2dplanes_215
+  - elevators_216
+  - house_16H_574
+  - visualizing_soil_688
+  - superconduct_43174
+  - airfoil_self_noise_44957
+  - forest_fires_44962
+  all: []
+candidates:
+- name: multi_view_tuned
+  description: 多视图 + 第18次调参权重（当前默认）
+  retrieval:
+    top_k_sim: 100
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: multi_view
+- name: multi_view_untuned
+  description: 多视图 + 未调参权重（历史推荐为较优对照）
+  retrieval:
+    top_k_sim: 100
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: multi_view
+    view_weights:
+    - 0.15
+    - 0.25
+    - 0.1
+    - 0.1
+    - 0.25
+    - 0.15
+- name: wls_first_OLS_All_Features
+  description: 加权线性差分 - 全特征 OLS（文件头部 r 与系数版本不一致）
+  retrieval:
+    top_k_sim: 100
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_OLS_All_Features.json
+- name: wls_black_box_optimized_real_eval_2
+  description: 加权线性差分 - 端到端黑箱优化（真实评估）
+  retrieval:
+    top_k_sim: 100
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/black_box_optimized_real_eval_2.json
+- name: wls_first_Ridge_1
+  description: 加权线性差分 - Ridge α=0.001 全特征
+  retrieval:
+    top_k_sim: 100
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_Ridge_1.json
+- name: wls_first_Stacking_Feature
+  description: 加权线性差分 - 四视图 stacking（已展平，160 个特征）
+  retrieval:
+    top_k_sim: 100
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_Stacking_Feature.json
+- name: wls_black_box_optimized_real_eval
+  description: 加权线性差分 - 黑箱优化（真实评估，另一组权重）
+  retrieval:
+    top_k_sim: 100
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/black_box_optimized_real_eval.json
+- name: wls_first_OLS_All_Features_18th
+  description: 加权线性差分 - 第18次 OLS 真系数（推荐重点核对）
+  retrieval:
+    top_k_sim: 100
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_OLS_All_Features_18th.json
+- name: wls_first_Ridge_1_18th
+  description: 加权线性差分 - 第18次 Ridge α=0.001
+  retrieval:
+    top_k_sim: 100
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_Ridge_1_18th.json
+- name: wls_first_Ridge_150_18th
+  description: 加权线性差分 - 第18次 Ridge α=150（150 个非零系数）
+  retrieval:
+    top_k_sim: 100
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_Ridge_150_18th.json
+- name: wls_first_Ridge_Pair_18th
+  description: 加权线性差分 - 第18次 Ridge 成对特征（same_as Ridge_1）
+  retrieval:
+    top_k_sim: 100
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_Ridge_Pair_18th.json
+- name: wls_first_Ridge_Struct_38_18th
+  description: 加权线性差分 - 第18次 Ridge，仅 38 个结构特征
+  retrieval:
+    top_k_sim: 100
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_Ridge_Struct_38_18th.json
+- name: wls_first_Stacking_Feature_18th
+  description: 加权线性差分 - 第18次 stacking 展平（160 个特征）
+  retrieval:
+    top_k_sim: 100
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: null
+    similarity_mode: weighted_linear_diff
+    similarity_coeff_path: Config/assets/weight_configs/first_Stacking_Feature_18th.json

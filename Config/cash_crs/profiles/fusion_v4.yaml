@@ -1,0 +1,65 @@
+# ===================================================================
+# CASH-CRS 检索配置档：fusion_v4
+# ===================================================================
+# 最大来源多样性：每个相似来源只贡献 1 条配置（n_push=1、per_source_limit=1），
+# 50 个队列名额理论上覆盖 50 个不同来源，接近“每个案例给出一个最佳解”的
+# 经典案例推理形态。家族不再额外加权（family_prior 全平），相似度权重提高。
+# 只用于分类任务对照（回归继续使用 fusion_v1/v3 的容量配方）。
+# ===================================================================
+extends: "../../default.yaml"
+
+description: "每源一条、最大来源多样性（v4）"
+
+retrieval:
+  similarity_mode: multi_view
+  top_k_sim: 50
+  top_k_config: 50
+  n_push: 1
+  algorithm_n_push: 6
+  leave_one_out: true
+  similarity_decay: 0.1
+
+  cross_task: true
+  selection_mode: fusion
+  quality_field: nps
+  # 注意：per_source_limit 同时决定“候选池深度”和“入队上限”。这里留空，
+  # 让候选池按每源每家族 2 条取样（约上千条），再由 n_push=1 限制入队。
+  per_source_limit: null
+  per_source_family_limit: 2
+  dedup_configurations: true
+
+  fusion_weights:
+    quality: 0.40
+    rank: 0.10
+    similarity: 0.30
+    capacity: 0.20
+
+  capacity_floor: 3.0
+  capacity_ceiling: 300.0
+
+  family_prior:
+    random_forest: 0.60
+    extra_trees: 0.60
+    hist_gradient_boosting: 0.60
+    gradient_boosting: 0.60
+    mlp: 0.55
+    k_nearest_neighbors: 0.55
+    decision_tree: 0.50
+    adaboost: 0.50
+    linear_model: 0.50
+    ridge: 0.50
+    elastic_net: 0.50
+    libsvm_svc: 0.45
+    liblinear_svc: 0.45
+    lda: 0.45
+    qda: 0.45
+    gaussian_nb: 0.40
+    bernoulli_nb: 0.40
+    multinomial_nb: 0.40
+    sgd: 0.40
+    passive_aggressive: 0.40
+
+  task_overrides:
+    regression:
+      capacity_floor: 10.0
+      capacity_ceiling: 300.0
