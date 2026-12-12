@@ -14,6 +14,9 @@
 # 环境：必须用
 #   PYTHONNOUSERSITE=1 /home/qinguozhong/acmis_qgz/python_env/CASH31006_3/bin/python
 #   先跑 check_paper_environment.py；所有子进程继承同一解释器。
+#   XGBoost 3.2.0 是 CUDA 构建版：CUDA_VISIBLE_DEVICES 必须保持“未设置”，
+#   不能设为空字符串（否则所有 xgboost trial 报 cudaErrorNoDevice）；
+#   models.build_model_from_config 已强制 xgboost device="cpu"。
 # 预计：582 runs；约 1,300–1,500 CPU-hours；约 4.5–5.5 亿 tokens。
 #       30 路并发已实测通过（30/30 短请求与 30/30 长响应），
 #       model_threads 统一为 1，30 进程不会造成线程超订。
