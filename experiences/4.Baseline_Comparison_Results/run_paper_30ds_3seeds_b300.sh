@@ -20,6 +20,8 @@ PYTHON_BIN="/home/qinguozhong/acmis_qgz/python_env/CASH31006_3/bin/python"
 export PYTHONNOUSERSITE=1
 export PYTHONDONTWRITEBYTECODE=1
 export CUDA_VISIBLE_DEVICES=
+# 与计划中的 runtime.model_threads=1 一致；30 进程也不会线程超订。
+export CASH_MODEL_THREADS=1
 
 # 先做环境门禁；不通过就不启动全量。
 "${PYTHON_BIN}" experiences/4.Baseline_Comparison_Results/check_paper_environment.py
@@ -48,5 +50,5 @@ exec "${PYTHON_BIN}" -u \
   --plan experiences/4.Baseline_Comparison_Results/configs/paper_30ds_3seeds_b300.yaml \
   --catalog Config/datasets_benchmark_v3.yaml \
   --include-llm --confirm-llm-cost \
-  --workers "${WORKERS:-8}" \
-  --llm-workers "${LLM_WORKERS:-8}"
+  --workers "${WORKERS:-30}" \
+  --llm-workers "${LLM_WORKERS:-30}"
