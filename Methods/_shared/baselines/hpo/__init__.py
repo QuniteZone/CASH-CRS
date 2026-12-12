@@ -26,6 +26,36 @@ _ALIASES = {
     "cash-crs": "CASH-CRS",
     "cash_crs": "CASH-CRS",
     "cashcrs": "CASH-CRS",
+    "kt-cash": "KT-CASH",
+    "kt_cash": "KT-CASH",
+    "ktcash": "KT-CASH",
+    "ktg-cash": "KTG-CASH",
+    "ktg_cash": "KTG-CASH",
+    "ktgcash": "KTG-CASH",
+    "qg-cash": "QG-CASH",
+    "qg_cash": "QG-CASH",
+    "qgcash": "QG-CASH",
+    "qgen-cash": "QG-CASH",
+    "qgen_cash": "QG-CASH",
+    "qg-cash-v2": "QG-CASH-V2",
+    "qg_cash_v2": "QG-CASH-V2",
+    "qgcashv2": "QG-CASH-V2",
+    "qgen-cash-v2": "QG-CASH-V2",
+    "kamg-cash": "KAMG-CASH",
+    "kamg_cash": "KAMG-CASH",
+    "kamgcash": "KAMG-CASH",
+    "kamg-cash-v8": "KAMG-CASH-V8",
+    "kamg_cash_v8": "KAMG-CASH-V8",
+    "kamgcashv8": "KAMG-CASH-V8",
+    "kamg-cash-8": "KAMG-CASH-V8",
+    "cash-crs-kamg-v9": "CASH-CRS-KAMG-V9",
+    "cash_crs_kamg_v9": "CASH-CRS-KAMG-V9",
+    "cashcrskamgv9": "CASH-CRS-KAMG-V9",
+    "cash-crs-kamg": "CASH-CRS-KAMG-V9",
+    "cash_crs_kamg": "CASH-CRS-KAMG-V9",
+    "lb-mcts": "LB-MCTS",
+    "lb_mcts": "LB-MCTS",
+    "lbmcts": "LB-MCTS",
 }
 
 
@@ -77,6 +107,14 @@ def load_hpo_method(
         raise ValueError("cash_crs_options 仅适用于 CASH-CRS")
     method_options = dict(getattr(exp_config, "method_options", None) or {})
 
+    if resolved == "LB-MCTS":
+        from importlib import import_module
+        options = dict(method_options)
+        options.pop("config", None)
+        cls = import_module("baselines.hpo.LB-MCTS").LBMCTS
+        return cls(history=history, cs=cs, exp_config=exp_config,
+                   training_data=training_data,
+                   **_constructor_options(cls, options))
     if resolved == "CASH-CRS":
         from importlib import import_module
         options = dict(method_options)
@@ -84,6 +122,80 @@ def load_hpo_method(
         if "raw_training_data" in options:
             raise ValueError("raw_training_data 必须由 runner 传入")
         cls = import_module("baselines.hpo.CASH-CRS").CASHCRS
+        return cls(history=history, cs=cs, exp_config=exp_config,
+                   raw_training_data=raw_training_data,
+                   **_constructor_options(cls, options))
+    if resolved == "KT-CASH":
+        from importlib import import_module
+        options = dict(method_options)
+        if "raw_training_data" in options:
+            raise ValueError("raw_training_data 必须由 runner 传入")
+        cls = import_module("baselines.hpo.KT-CASH").KTCASH
+        return cls(history=history, cs=cs, exp_config=exp_config,
+                   raw_training_data=raw_training_data,
+                   **_constructor_options(cls, options))
+    if resolved == "KTG-CASH":
+        from importlib import import_module
+        options = dict(method_options)
+        if "raw_training_data" in options:
+            raise ValueError("raw_training_data 必须由 runner 传入")
+        # v6 两阶段引擎由 second_stage.engine 选择；不写这个键时行为与
+        # P7'@100 逐位相同（仍加载原来的 KTGCASH）。
+        engine = str(
+            ((options.get("config") or {}).get("second_stage") or {}).get("engine")
+            or "").strip().lower()
+        if engine == "v6":
+            cls = import_module("baselines.hpo.KTG-CASH-v6").KTGV6
+        elif engine in {"", "p7"}:
+            cls = import_module("baselines.hpo.KTG-CASH").KTGCASH
+        else:
+            raise ValueError(
+                f"未知的 second_stage.engine={engine!r}；可选 'v6' 或留空")
+        return cls(history=history, cs=cs, exp_config=exp_config,
+                   raw_training_data=raw_training_data,
+                   **_constructor_options(cls, options))
+    if resolved == "QG-CASH":
+        from importlib import import_module
+        options = dict(method_options)
+        if "raw_training_data" in options:
+            raise ValueError("raw_training_data 必须由 runner 传入")
+        cls = import_module("baselines.hpo.QG-CASH").QGCASH
+        return cls(history=history, cs=cs, exp_config=exp_config,
+                   raw_training_data=raw_training_data,
+                   **_constructor_options(cls, options))
+    if resolved == "QG-CASH-V2":
+        from importlib import import_module
+        options = dict(method_options)
+        if "raw_training_data" in options:
+            raise ValueError("raw_training_data 必须由 runner 传入")
+        cls = import_module("baselines.hpo.QG-CASH-v2").QGCASHV2
+        return cls(history=history, cs=cs, exp_config=exp_config,
+                   raw_training_data=raw_training_data,
+                   **_constructor_options(cls, options))
+    if resolved == "KAMG-CASH":
+        from importlib import import_module
+        options = dict(method_options)
+        if "raw_training_data" in options:
+            raise ValueError("raw_training_data 必须由 runner 传入")
+        cls = import_module("baselines.hpo.KAMG-CASH").KAMGCASH
+        return cls(history=history, cs=cs, exp_config=exp_config,
+                   raw_training_data=raw_training_data,
+                   **_constructor_options(cls, options))
+    if resolved == "KAMG-CASH-V8":
+        from importlib import import_module
+        options = dict(method_options)
+        if "raw_training_data" in options:
+            raise ValueError("raw_training_data 必须由 runner 传入")
+        cls = import_module("baselines.hpo.KAMG-CASH-v8").KAMGCASHV8
+        return cls(history=history, cs=cs, exp_config=exp_config,
+                   raw_training_data=raw_training_data,
+                   **_constructor_options(cls, options))
+    if resolved == "CASH-CRS-KAMG-V9":
+        from importlib import import_module
+        options = dict(method_options)
+        if "raw_training_data" in options:
+            raise ValueError("raw_training_data 必须由 runner 传入")
+        cls = import_module("baselines.hpo.CASH-CRS-KAMG-v9").CASHCRSKAMGV9
         return cls(history=history, cs=cs, exp_config=exp_config,
                    raw_training_data=raw_training_data,
                    **_constructor_options(cls, options))
@@ -146,6 +258,8 @@ def load_hpo_method(
     else:
         raise ValueError(
             f"Unknown HPO method '{method_name}'. "
-            f"Available: RS, BO, HB, AC, AMG, ACTR, LLMCASH "
+            f"Available: RS, BO, HB, AC, AMG, ACTR, LLMCASH, CASH-CRS, "
+            f"KT-CASH, KTG-CASH, QG-CASH, QG-CASH-V2, KAMG-CASH, "
+            f"KAMG-CASH-V8, CASH-CRS-KAMG-V9 "
             f"(aliases: {list(_ALIASES.keys())})"
         )

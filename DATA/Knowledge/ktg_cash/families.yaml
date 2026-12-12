@@ -1,0 +1,382 @@
+version: 1
+source: cash_kb.db（排除 35 个基准数据集）
+selection: numeric, >=2 buckets, non-*_mode; top-4 by record coverage
+families:
+  adaboost:
+    task_types:
+    - classification
+    - regression
+    active_params:
+    - learning_rate
+    - n_estimators
+    - max_depth
+    control_params:
+    - loss
+    coverage:
+      learning_rate: 1813
+      n_estimators: 1813
+      max_depth: 1098
+    n_eligible: 3
+    shortfall: 0
+  bernoulli_nb:
+    task_types:
+    - classification
+    active_params:
+    - alpha
+    - binarize
+    control_params:
+    - fit_prior
+    coverage:
+      alpha: 3648
+      binarize: 3546
+    n_eligible: 2
+    shortfall: 1
+  catboost:
+    task_types:
+    - classification
+    - regression
+    active_params:
+    - l2_leaf_reg
+    - learning_rate
+    - border_count
+    - iterations
+    control_params:
+    - depth
+    coverage:
+      l2_leaf_reg: 39936
+      learning_rate: 39936
+      border_count: 1306
+      iterations: 1306
+    n_eligible: 5
+    shortfall: 0
+  decision_tree:
+    task_types:
+    - classification
+    - regression
+    active_params:
+    - min_impurity_decrease
+    - min_samples_leaf
+    - min_samples_split
+    control_params:
+    - criterion
+    - max_depth
+    coverage:
+      min_impurity_decrease: 17861
+      min_samples_leaf: 277
+      min_samples_split: 277
+    n_eligible: 3
+    shortfall: 0
+  elastic_net:
+    task_types:
+    - regression
+    active_params:
+    - alpha
+    - l1_ratio
+    - max_iter
+    - tol
+    control_params:
+    - fit_intercept
+    - selection
+    coverage:
+      alpha: 10
+      l1_ratio: 10
+      max_iter: 10
+      tol: 10
+    n_eligible: 4
+    shortfall: 0
+  extra_trees:
+    task_types:
+    - classification
+    - regression
+    active_params:
+    - min_impurity_decrease
+    - n_estimators
+    - min_samples_leaf
+    - min_samples_split
+    control_params:
+    - bootstrap
+    - criterion
+    coverage:
+      min_impurity_decrease: 102740
+      n_estimators: 102380
+      min_samples_leaf: 20633
+      min_samples_split: 555
+    n_eligible: 4
+    shortfall: 0
+  gaussian_nb:
+    task_types:
+    - classification
+    active_params:
+    - var_smoothing
+    control_params: []
+    coverage:
+      var_smoothing: 439
+    n_eligible: 1
+    shortfall: 2
+  gradient_boosting:
+    task_types:
+    - classification
+    - regression
+    active_params:
+    - learning_rate
+    - min_impurity_decrease
+    - n_estimators
+    - min_samples_leaf
+    control_params:
+    - criterion
+    - loss
+    coverage:
+      learning_rate: 629733
+      min_impurity_decrease: 629579
+      n_estimators: 629579
+      min_samples_leaf: 15934
+    n_eligible: 7
+    shortfall: 0
+  hist_gradient_boosting:
+    task_types:
+    - classification
+    - regression
+    active_params:
+    - learning_rate
+    - max_iter
+    - max_leaf_nodes
+    - min_samples_leaf
+    control_params:
+    - early_stopping
+    - l2_regularization
+    coverage:
+      learning_rate: 10365
+      max_iter: 10365
+      max_leaf_nodes: 10365
+      min_samples_leaf: 10365
+    n_eligible: 8
+    shortfall: 0
+  k_nearest_neighbors:
+    task_types:
+    - classification
+    - regression
+    active_params:
+    - n_neighbors
+    control_params:
+    - p
+    - weights
+    coverage:
+      n_neighbors: 5126
+    n_eligible: 1
+    shortfall: 2
+  lda:
+    task_types:
+    - classification
+    active_params:
+    - tol
+    - shrinkage_factor
+    control_params:
+    - shrinkage
+    coverage:
+      tol: 1089
+      shrinkage_factor: 93
+    n_eligible: 2
+    shortfall: 1
+  liblinear_svc:
+    task_types:
+    - classification
+    - regression
+    active_params:
+    - C
+    - tol
+    - epsilon
+    control_params:
+    - dual
+    - fit_intercept
+    coverage:
+      C: 6136
+      tol: 493
+      epsilon: 11
+    n_eligible: 3
+    shortfall: 0
+  libsvm_svc:
+    task_types:
+    - classification
+    - regression
+    active_params:
+    - C
+    - coef0
+    - degree
+    - max_iter
+    control_params:
+    - epsilon
+    - gamma
+    coverage:
+      C: 47899
+      coef0: 44254
+      degree: 44220
+      max_iter: 772
+    n_eligible: 6
+    shortfall: 0
+  lightgbm:
+    task_types:
+    - classification
+    - regression
+    active_params:
+    - colsample_bytree
+    - learning_rate
+    - min_child_samples
+    - num_leaves
+    control_params:
+    - extra_trees
+    - max_depth
+    coverage:
+      colsample_bytree: 39389
+      learning_rate: 39389
+      min_child_samples: 39389
+      num_leaves: 39389
+    n_eligible: 9
+    shortfall: 0
+  linear_model:
+    task_types:
+    - classification
+    - regression
+    active_params:
+    - C
+    - max_iter
+    - l1_ratio
+    control_params:
+    - fit_intercept
+    - penalty
+    coverage:
+      C: 16160
+      max_iter: 240
+      l1_ratio: 64
+    n_eligible: 3
+    shortfall: 0
+  mlp:
+    task_types:
+    - classification
+    - regression
+    active_params:
+    - learning_rate_init
+    - max_iter
+    - alpha
+    - hidden_layer_depth
+    control_params:
+    - activation
+    - batch_size
+    coverage:
+      learning_rate_init: 432988
+      max_iter: 432833
+      alpha: 424265
+      hidden_layer_depth: 424265
+    n_eligible: 5
+    shortfall: 0
+  multinomial_nb:
+    task_types:
+    - classification
+    active_params:
+    - alpha
+    control_params:
+    - fit_prior
+    coverage:
+      alpha: 713
+    n_eligible: 1
+    shortfall: 2
+  passive_aggressive:
+    task_types:
+    - classification
+    - regression
+    active_params:
+    - C
+    - tol
+    - max_iter
+    control_params:
+    - average
+    - fit_intercept
+    coverage:
+      C: 2217
+      tol: 904
+      max_iter: 870
+    n_eligible: 3
+    shortfall: 0
+  qda:
+    task_types:
+    - classification
+    active_params:
+    - reg_param
+    - tol
+    control_params: []
+    coverage:
+      reg_param: 547
+      tol: 519
+    n_eligible: 2
+    shortfall: 1
+  random_forest:
+    task_types:
+    - classification
+    - regression
+    active_params:
+    - n_estimators
+    - min_samples_leaf
+    - min_samples_split
+    - min_impurity_decrease
+    control_params:
+    - bootstrap
+    - criterion
+    coverage:
+      n_estimators: 528372
+      min_samples_leaf: 429363
+      min_samples_split: 406435
+      min_impurity_decrease: 128438
+    n_eligible: 4
+    shortfall: 0
+  ridge:
+    task_types:
+    - classification
+    - regression
+    active_params:
+    - alpha
+    - tol
+    control_params:
+    - fit_intercept
+    - solver
+    coverage:
+      alpha: 599
+      tol: 599
+    n_eligible: 2
+    shortfall: 1
+  sgd:
+    task_types:
+    - classification
+    - regression
+    active_params:
+    - alpha
+    - eta0
+    - tol
+    - l1_ratio
+    control_params:
+    - average
+    - epsilon
+    coverage:
+      alpha: 14142
+      eta0: 14047
+      tol: 622
+      l1_ratio: 164
+    n_eligible: 6
+    shortfall: 0
+  xgboost:
+    task_types:
+    - classification
+    - regression
+    active_params:
+    - learning_rate
+    - max_depth
+    - n_estimators
+    - subsample
+    control_params:
+    - colsample_bytree
+    - gamma
+    coverage:
+      learning_rate: 1766000
+      max_depth: 1765629
+      n_estimators: 1727904
+      subsample: 1727904
+    n_eligible: 9
+    shortfall: 0

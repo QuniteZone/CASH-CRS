@@ -1,0 +1,48 @@
+# LB-MCTS 论文忠实模式验证：10 数据集 x 1 seed x 300 次
+# 用途：验证“100 次/22 算法下输”不是实现 shortcut 导致的，而是预算/臂数不匹配。
+# 设置：fidelity=paper + paper_algorithm_filter=true（8 算法、Matérn×Hamming、
+#       GP 核 STM、surrogate 先验、3 warmup/算法、paper 叶子语义）。
+# 注意：这是“论文 8 算法设置”的可选参照；主表与 22/18 论文忠实验证不用它。
+# 需要 LLM：export DEEPSEEK_API_KEY=...，并加 --include-llm --confirm-llm-cost。
+# 若要与论文严格对齐 LLM，可在方法 YAML 中把 model 改成 gpt-4o-mini。
+experiment: lb_mcts_paper_10ds_300
+default_preset: all
+seeds:
+- 42
+datasets:
+  all:
+  - scene_312
+  - BachChoralHarmony_4552
+  - dota2
+  - support2
+  - qsar-oral
+  - pol_201
+  - elevators_216
+  - socmob_541
+  - house_16H_574
+  - superconduct_43174
+  pilot:
+  - scene_312
+  - BachChoralHarmony_4552
+  - dota2
+  - support2
+  - qsar-oral
+  - pol_201
+  - elevators_216
+  - socmob_541
+  - house_16H_574
+  - superconduct_43174
+llm_methods:
+- LB-MCTS
+default_methods:
+- LB-MCTS
+methods:
+  LB-MCTS:
+    max_iterations: 300
+    timeout_seconds: 72000
+    overrides:
+    - runtime.model_threads=1
+    - method_options.fidelity=paper
+    - method_options.n_warmup_per_algo=3
+    - method_options.warmup_policy=coverage
+    - method_options.paper_algorithm_filter=true

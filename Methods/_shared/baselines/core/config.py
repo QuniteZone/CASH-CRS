@@ -50,14 +50,43 @@ _METHOD_ALIASES = {
     "actr": "ACTR", "autoctr": "ACTR",
     "llm_cash": "LLMCASH", "llm-cash": "LLMCASH", "llmcash": "LLMCASH",
     "cash-crs": "CASH-CRS", "cash_crs": "CASH-CRS", "cashcrs": "CASH-CRS",
+    "kt-cash": "KT-CASH", "kt_cash": "KT-CASH", "ktcash": "KT-CASH",
+    "ktg-cash": "KTG-CASH", "ktg_cash": "KTG-CASH", "ktgcash": "KTG-CASH",
+    "qg-cash": "QG-CASH", "qg_cash": "QG-CASH", "qgcash": "QG-CASH",
+    "qgen-cash": "QG-CASH", "qgen_cash": "QG-CASH", "qgencash": "QG-CASH",
+    "qg-cash-v2": "QG-CASH-V2", "qg_cash_v2": "QG-CASH-V2",
+    "qgcashv2": "QG-CASH-V2", "qgen-cash-v2": "QG-CASH-V2",
+    "kamg-cash": "KAMG-CASH", "kamg_cash": "KAMG-CASH",
+    "kamgcash": "KAMG-CASH",
+    "kamg-cash-v8": "KAMG-CASH-V8", "kamg_cash_v8": "KAMG-CASH-V8",
+    "kamgcashv8": "KAMG-CASH-V8", "kamg-cash-8": "KAMG-CASH-V8",
+    "cash-crs-kamg-v9": "CASH-CRS-KAMG-V9",
+    "cash_crs_kamg_v9": "CASH-CRS-KAMG-V9",
+    "cashcrskamgv9": "CASH-CRS-KAMG-V9",
+    "cash-crs-kamg": "CASH-CRS-KAMG-V9",
+    "cash_crs_kamg": "CASH-CRS-KAMG-V9",
+    "lb-mcts": "LB-MCTS", "lb_mcts": "LB-MCTS", "lbmcts": "LB-MCTS",
 }
 
 _CONFIG_SLUGS = {
     "RS": "rs", "BO": "bo", "HB": "hb", "AC": "ac", "AMG": "amg",
     "ACTR": "actr", "LLMCASH": "llm_cash", "CASH-CRS": "cash_crs",
+    "KT-CASH": "kt_cash", "KTG-CASH": "ktg_cash", "QG-CASH": "qg_cash",
+    "QG-CASH-V2": "qg_cash_v2", "KAMG-CASH": "kamg_cash",
+    "KAMG-CASH-V8": "kamg_cash_v8",
+    "CASH-CRS-KAMG-V9": "cash_crs_kamg_v9",
+    "LB-MCTS": "lb_mcts",
 }
 
-# CASH-CRS 的 --set 前缀：这些配置属于检索/YAML 层，而不是方法参数层。
+# 需要“检索配置档”（Config/cash_crs/profiles/*.yaml）的方法。
+# KT-CASH / KTG-CASH / QG-CASH / KAMG-CASH 复用同一套检索 profile，只是
+# 第二阶段从“队列耗尽即停”换成规则表 / 知识地形 / 槽位化生成 / 队列+LLM
+# 十轮的在线闭环。
+PROFILE_METHODS = frozenset({"CASH-CRS", "KT-CASH", "KTG-CASH", "QG-CASH",
+                             "QG-CASH-V2", "KAMG-CASH", "KAMG-CASH-V8",
+                             "CASH-CRS-KAMG-V9"})
+
+# 检索方法的 --set 前缀：这些配置属于检索/YAML 层，而不是方法参数层。
 CASH_CRS_CONFIG_ROOTS = frozenset({
     "retrieval", "meta_features", "feature_selection", "normalization", "paths",
 })
@@ -519,6 +548,84 @@ def build_constructor_options(
             if key in allowed and value is not None
         }
 
+    if method_name == "KT-CASH":
+        allowed = {
+            # 第一阶段（与 CASH-CRS 相同）
+            "kb_path", "index_path", "meta_cache_path", "meta_feature_source",
+            "normalization_stats_path", "target_features", "top_k_sim",
+            "top_k_config", "n_push", "algorithm_n_push", "similarity_decay",
+            "leave_one_out", "weights", "config", "feature_selection", "normalization",
+            # 第二阶段
+            "rule_table_path", "intervals_path", "n_initial", "n_rounds",
+            "n_candidates_per_round", "n_rule_per_round", "n_jump_per_round",
+            "n0", "min_local_obs", "conflict_penalty", "min_rule_effect",
+            "rule_policy", "ablation", "llm_seed", "require_llm",
+            "save_prompt", "temperature", "max_tokens",
+        }
+        result = {
+            key: value for key, value in options.items()
+            if key in allowed and value is not None
+        }
+        if "llm_model" not in result and options.get("model"):
+            result["llm_model"] = options["model"]
+        paths = resolve_paths_section(dict(config))
+        if result.get("prompt_dir") is None:
+            result["prompt_dir"] = paths.get("prompts_dir")
+        # 规则表与区间文件按仓库根目录解析，避免依赖当前工作目录。
+        for key in ("rule_table_path", "intervals_path"):
+            if result.get(key):
+                result[key] = str(_resolve_path(result[key]))
+        return result
+
+    if method_name in {"KTG-CASH", "QG-CASH", "QG-CASH-V2", "KAMG-CASH",
+                       "KAMG-CASH-V8", "CASH-CRS-KAMG-V9"}:
+        allowed = {
+            # 第一阶段（与 CASH-CRS 相同）
+            "kb_path", "index_path", "meta_cache_path", "meta_feature_source",
+            "normalization_stats_path", "target_features", "top_k_sim",
+            "top_k_config", "n_push", "algorithm_n_push", "similarity_decay",
+            "leave_one_out", "weights", "config", "feature_selection", "normalization",
+            # 第二阶段：地形 + 生成
+            "landscape_db_path", "families_path", "intervals_path",
+            "family_prior_path", "family_dependence_path",
+            "n_initial", "n_rounds", "n_candidates_per_round",
+            "shrinkage_lambda", "composite_k", "on_llm_failure",
+            "repair_attempts", "llm_seed", "require_llm",
+            "save_prompt", "temperature", "max_tokens",
+            "rule_table_path",
+            # KAMG-CASH 专属：队列热身、窗口、渲染上限、离线元数据。
+            "n_warm", "candidate_window", "candidate_step", "max_families",
+            "max_directions", "max_sparse_regions", "dataset_meta_path",
+            "rules_path", "random_fill",
+            # KAMG-CASH V8 knowledge-layer switches.
+            "compat_v7", "rule_task_filter", "rule_family_filter",
+            "rule_interval_filter", "rule_max_rendered",
+            "rule_evidence_policy", "rule_min_direct", "family_policy",
+            "explore_slots", "anchor_policy", "source_policy", "source_top_k",
+            "aggregate_weight", "record_cap", "skip_empty_families",
+            # 第二阶段预算/生成形状（构造器覆盖用；不属于上面两类的
+            # 名字会被 _constructor_options 里按 dataclass 字段过滤掉）。
+            "n_free", "free_families", "free_first", "free_temperature",
+            "recent_window", "queue_reference", "family_top",
+            "explore_novelty", "selection_rule",
+        }
+        result = {
+            key: value for key, value in options.items()
+            if key in allowed and value is not None
+        }
+        if "llm_model" not in result and options.get("model"):
+            result["llm_model"] = options["model"]
+        paths = resolve_paths_section(dict(config))
+        if result.get("prompt_dir") is None:
+            result["prompt_dir"] = paths.get("prompts_dir")
+        # 地形/族/区间文件按仓库根目录解析，避免依赖当前工作目录。
+        for key in ("landscape_db_path", "families_path", "intervals_path",
+                    "family_prior_path", "family_dependence_path",
+                    "rule_table_path", "rules_path", "dataset_meta_path"):
+            if result.get(key):
+                result[key] = str(_resolve_path(result[key]))
+        return result
+
     return {}
 
 
@@ -541,6 +648,12 @@ def llm_env_names(config: Mapping[str, Any], method: str) -> list[str]:
         return [str(name) for name in configured]
     if canonical_method_name(method) == "AMG":
         return ["AMG_API_KEY", "DEEPSEEK_API_KEY", "OPENAI_API_KEY"]
+    if canonical_method_name(method) in {"KTG-CASH", "QG-CASH", "QG-CASH-V2",
+                                         "KAMG-CASH", "KAMG-CASH-V8",
+                                         "CASH-CRS-KAMG-V9"}:
+        return ["DEEPSEEK_API_KEY", "KTG_CASH_API_KEY", "OPENAI_API_KEY"]
+    if canonical_method_name(method) == "LB-MCTS":
+        return ["LB_MCTS_API_KEY", "DEEPSEEK_API_KEY", "OPENAI_API_KEY"]
     return ["LLM_CASH_API_KEY", "DEEPSEEK_API_KEY", "OPENAI_API_KEY"]
 
 
@@ -592,6 +705,74 @@ def configure_llm_module(method: str, config: Mapping[str, Any]) -> dict:
             llm_cash.N_CONFIGS_PER_QUERY = int(options["n_configs_per_query"])
         if options.get("save_prompt") is not None:
             llm_cash.SAVE_PROMPT = bool(options["save_prompt"])
+
+    elif method_name == "KT-CASH":
+        # 第二阶段的 LLM 只做候选选择；这里先写入模型/服务地址/超时，
+        # 运行期 _ensure_stage2 会用方法参数再覆盖一次。
+        from importlib import import_module
+        kt_llm = import_module("baselines.hpo.KT-CASH.llm")
+        kt_llm.configure(
+            api_key=api_key or None,
+            base_url=options.get("api_base"),
+            model=options.get("model"),
+            temperature=options.get("temperature"),
+            max_tokens=options.get("max_tokens"),
+            timeout=options.get("timeout"),
+            max_retries=options.get("max_retries"),
+            save_prompt=options.get("save_prompt"),
+            prompt_dir=(config.get("paths") or {}).get("prompts_dir"),
+        )
+
+    elif method_name == "LB-MCTS":
+        from importlib import import_module
+        lb = import_module("baselines.hpo.LB-MCTS")
+        lb.configure(
+            api_key=api_key or None,
+            base_url=options.get("api_base"),
+            model=options.get("model"),
+            temperature=options.get("temperature"),
+            max_tokens=options.get("max_tokens"),
+            timeout=options.get("timeout"),
+            max_retries=options.get("max_retries"),
+        )
+
+    elif method_name == "CASH-CRS-KAMG-V9":
+        # V9 使用自己的 vendored transport，不依赖 KTG-CASH 方法包。
+        from importlib import import_module
+        transport = import_module(
+            "baselines.hpo.CASH-CRS-KAMG-v9.ktg_transport")
+        transport.configure(
+            api_key=api_key or None,
+            base_url=options.get("api_base"),
+            model=options.get("model"),
+            temperature=options.get("temperature"),
+            max_tokens=options.get("max_tokens"),
+            timeout=options.get("timeout"),
+            max_retries=options.get("max_retries"),
+            save_prompt=options.get("save_prompt"),
+            prompt_dir=(config.get("paths") or {}).get("prompts_dir"),
+        )
+
+    elif method_name in {"KTG-CASH", "QG-CASH", "QG-CASH-V2", "KAMG-CASH",
+                         "KAMG-CASH-V8"}:
+        # 生成层的凭据同样只从环境变量读取；运行期 _ensure_stage2 会再确认
+        # 一次（require_llm=true 时缺 key 直接失败）。QG-CASH 的 generate
+        # 只是 KTG 调用层的薄封装，configure 落在同一组模块级变量上。
+        from importlib import import_module
+        ktg = import_module("baselines.hpo.KTG-CASH.generate")
+        ktg.configure(
+            # 与 KT-CASH 一致：服务地址必须显式写入，否则 call_llm 会退回
+            # SDK 默认端点（api.openai.com），DeepSeek key 必然连接失败。
+            api_key=api_key or None,
+            base_url=options.get("api_base"),
+            model=options.get("model"),
+            temperature=options.get("temperature"),
+            max_tokens=options.get("max_tokens"),
+            timeout=options.get("timeout"),
+            max_retries=options.get("max_retries"),
+            save_prompt=options.get("save_prompt"),
+            prompt_dir=(config.get("paths") or {}).get("prompts_dir"),
+        )
 
     return {"api_key_set": bool(api_key), "api_key_env": key_source, "candidates": env_names}
 
@@ -704,9 +885,10 @@ def build_parser(method: str) -> argparse.ArgumentParser:
                         help="临时覆盖任意配置项，可重复；例如 --set retrieval.top_k_sim=20")
     parser.add_argument("--print-config", action="store_true",
                         help="打印合并后的有效配置并退出，不执行实验")
-    if method_name == "CASH-CRS":
+    if method_name in PROFILE_METHODS:
         parser.add_argument("--profile", default=None,
-                            help="CASH-CRS 检索配置档名称（Config/cash_crs/profiles/）")
+                            help="检索配置档名称（Config/cash_crs/profiles/），"
+                                 "适用于 CASH-CRS、KT-CASH 与 KTG-CASH")
         parser.add_argument("--list-profiles", action="store_true",
                             help="列出可用检索配置档并退出")
     return parser
@@ -735,7 +917,7 @@ def prepare_run(
 
     config, config_path = load_method_config(args.config or method_name)
 
-    if method_name == "CASH-CRS" and args.profile:
+    if method_name in PROFILE_METHODS and args.profile:
         options = config.get("method_options")
         if not isinstance(options, dict):
             options = {}
@@ -750,7 +932,7 @@ def prepare_run(
     for assignment in args.set:
         key = assignment.split("=", 1)[0].strip()
         root = key.split(".", 1)[0]
-        if method_name == "CASH-CRS" and root in CASH_CRS_CONFIG_ROOTS:
+        if method_name in PROFILE_METHODS and root in CASH_CRS_CONFIG_ROOTS:
             profile_overrides.append(assignment)
             if root == "paths":
                 method_overrides.append(assignment)
@@ -758,7 +940,7 @@ def prepare_run(
             method_overrides.append(assignment)
     config = apply_overrides(config, method_overrides)
 
-    if method_name == "CASH-CRS" and getattr(args, "list_profiles", False):
+    if method_name in PROFILE_METHODS and getattr(args, "list_profiles", False):
         return {"list_profiles": list_cash_crs_profiles(config), "args": args}
 
     exp_config, dataset_entry, method_options = build_experiment_config(
@@ -769,9 +951,16 @@ def prepare_run(
 
     profile_config = None
     profile_path = None
-    if method_name == "CASH-CRS":
+    if method_name in PROFILE_METHODS:
         profile_config, profile_path = load_cash_crs_profile(config)
         profile_config = apply_overrides(profile_config, profile_overrides)
+        if method_name in {"KT-CASH", "KTG-CASH", "QG-CASH", "QG-CASH-V2",
+                           "KAMG-CASH", "KAMG-CASH-V8",
+                           "CASH-CRS-KAMG-V9"}:
+            # 第二阶段设置写在 Config/methods/<slug>.yaml 的 second_stage 段，
+            # 不属于检索 profile；这里合并进运行时配置字典。
+            profile_config = dict(profile_config)
+            profile_config["second_stage"] = dict(config.get("second_stage") or {})
         method_options["config"] = profile_config
 
     constructor_options = build_constructor_options(method_name, config, method_options)
@@ -858,7 +1047,9 @@ def run_method_cli(
 
     # 先写快照，失败时也能看到本次实际使用的配置。
     llm_diagnostics = None
-    if method_name in {"AMG", "LLMCASH"}:
+    if method_name in {"AMG", "LLMCASH", "KT-CASH", "KTG-CASH", "QG-CASH",
+                       "QG-CASH-V2", "KAMG-CASH", "KAMG-CASH-V8",
+                       "CASH-CRS-KAMG-V9", "LB-MCTS"}:
         llm_diagnostics = configure_llm_module(method_name, config)
         if method_name == "LLMCASH":
             # 提示词目录在构造 LLMCASH 时由模块读取；无论是否配置密钥都要先设置。
@@ -887,7 +1078,7 @@ def run_method_cli(
              exp_config.metric, exp_config.task_type)
     log.info("method config: %s", prepared["config_path"])
     if prepared.get("profile_path"):
-        log.info("CASH-CRS profile: %s", prepared["profile_path"])
+        log.info("%s profile: %s", method_name, prepared["profile_path"])
     log.info("effective config snapshot: %s", snapshot)
     log.info("=" * 60)
 
@@ -898,7 +1089,9 @@ def run_method_cli(
         kwargs["llm_cash_options"] = options
     elif method_name == "CASH-CRS":
         kwargs["cash_crs_options"] = dict(prepared["constructor_options"])
-    elif method_name in {"BO", "HB", "AC", "AMG"}:
+    elif method_name in {"BO", "HB", "AC", "AMG", "KT-CASH", "KTG-CASH",
+                         "QG-CASH", "QG-CASH-V2", "KAMG-CASH",
+                         "KAMG-CASH-V8", "CASH-CRS-KAMG-V9"}:
         # 这些方法由工厂从 exp_config.method_options 读取构造参数。
         exp_config.method_options.update(prepared["constructor_options"])
         if method_name == "HB" and prepared["constructor_options"].get("output_dir"):
@@ -908,7 +1101,7 @@ def run_method_cli(
     log.info("Validation history: %s", out)
     log.info("Final test result (if successful): %s",
              out.removesuffix(".csv.gz") + ".final.csv.gz")
-    if method_name == "CASH-CRS":
+    if method_name in PROFILE_METHODS:
         log.info("Recommendation audit: %s",
                  out.removesuffix(".csv.gz") + ".recommendation.json")
     return out

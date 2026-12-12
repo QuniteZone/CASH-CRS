@@ -116,6 +116,19 @@ openml_cache/
 /experiences/4.Baseline_Comparison_Results/runs/
 /experiences/4.Baseline_Comparison_Results/logs/
 
+# KT-CASH 先导实验：runs/ 是逐次运行记录（子进程产物、prompt 快照），
+# 可由 configs/kt_cash_pilot.yaml 重新生成；保留 analysis/、results/ 与日志。
+/experiences/5.KT_CASH_Results/runs/
+
+# KTG-CASH 35 数据集正式跑批：runs/ 含 35×50 trial 明细、LLM prompt 快照
+# 与子进程日志（体积大，可由 configs/ktg_cash_35ds.yaml 重跑）；
+# 保留 results/ 聚合表、analysis/ 报告与 logs/ 顶层日志。
+/experiences/6.KTG_CASH_Results/runs/
+# 顶层 logs/ 只放跑批日志，保留；逐 attempt 的 prompts/ 在 runs/ 下已忽略。
+
+# 地形库构建中间产物（intermediate_records.sqlite 约 860 MB，可重建）
+/DATA/Knowledge/ktg_cash/v1/intermediate_records.sqlite
+
 # ── 基线论文目录：仅保留 Markdown 阅读笔记 ────────────────────
 # 忽略 PDF、解析中间产物(content_list/layout/images/*_model.json)、
 # 嵌套解压仓库与压缩包；仅放行 *_阅读报告.md 与 *阅读笔记.md
@@ -123,3 +136,14 @@ openml_cache/
 !/Methods/_papers/**/
 !/Methods/_papers/**/*_阅读报告.md
 !/Methods/_papers/**/*阅读笔记.md
+
+# Benchmark V3 数据文件（由 V2 复制，可通过 catalog/lock 重建；仅提交目录说明与索引）
+/DATA/Benchmark_v3/datasets/
+
+# 知识库大型二进制（可重建；保留 JSON/YAML/build 脚本）
+/DATA/Knowledge/**/*.db
+/DATA/Knowledge/**/*.sqlite
+/DATA/Knowledge/**/__pycache__/
+
+# 本地 Claude 会话/配置
+/.claude/

@@ -22,6 +22,7 @@ Config/
 │   ├── amg.yaml
 │   ├── llm_cash.yaml
 │   ├── cash_crs.yaml
+│   ├── kt_cash.yaml             # 方案 B：检索队列 + 规则表/账本/LLM 第二阶段
 │   └── run_all.yaml             # 批量运行计划（跑哪些方法、统一数据集/预算）
 └── cash_crs/
     ├── README.md
@@ -58,6 +59,8 @@ pip install -r requirements.txt
 | AMG | `python Methods/AMG/run.py` | wine / 25（付费 API） |
 | LLM-CASH | `python Methods/LLM-CASH/run.py` | iris / 25（付费 API） |
 | CASH-CRS | `python Methods/CASH-CRS/run.py` | iris_61 / 50 |
+| KT-CASH | `python Methods/KT-CASH/run.py` | iris_61 / 50（付费 API） |
+| LB-MCTS | `python Methods/LB-MCTS/run.py` | wine / 100（付费 API，可退化为 BO） |
 
 默认值来自 `Config/methods/<method>.yaml`。临时改数据集、预算或种子：
 
@@ -65,12 +68,14 @@ pip install -r requirements.txt
 python Methods/RS/run.py --dataset iris --max-iterations 20
 python Methods/BO/run.py --dataset diabetes --max-iterations 40 --seed 7
 python Methods/CASH-CRS/run.py --dataset iris_61 --profile fast --max-iterations 10
+python Methods/KT-CASH/run.py --dataset iris_61 --max-iterations 20 \
+  --set second_stage.ablation=no_llm          # 不调 LLM，用贪心选择
 ```
 
 ### LLM 统一配置与密钥
 
 模型、服务地址、超时、重试和密钥变量名统一写在
-[`llm.yaml`](llm.yaml)；AMG 与 LLM-CASH 通过 `extends` 引用，不再各自重复：
+[`llm.yaml`](llm.yaml)；AMG、LLM-CASH 与 KT-CASH 通过 `extends` 引用，不再各自重复：
 
 ```yaml
 # Config/llm.yaml
@@ -135,7 +140,7 @@ python experiences/2.CRSHyperparameterOptimization/run_pipeline.py \
 ```
 默认值（代码）
   < extends 继承链（common.yaml → 方法 YAML）
-  < CASH-CRS profile（仅 CASH-CRS，可覆盖 Config/default.yaml 的检索设置）
+  < CASH-CRS profile（CASH-CRS / KT-CASH，可覆盖 Config/default.yaml 的检索设置）
   < 命令行参数（--dataset / --max-iterations / --seed ...）
   < --set KEY=VALUE（最后应用，优先级最高）
 ```
@@ -192,6 +197,8 @@ method_options:                      # 方法专属参数
 | AMG | `methods/amg.yaml` | `model`、`api_base`、`temperature`、`timeout`、`max_retries`、`one_shot` |
 | LLM-CASH | `methods/llm_cash.yaml` | `mode`、`n_configs_per_query`、模型参数、历史池上限 |
 | CASH-CRS | `methods/cash_crs.yaml` + profile | 检索参数见 `cash_crs/README.md` |
+| KT-CASH | `methods/kt_cash.yaml` + profile + `second_stage` | 检索沿用 profile；第二阶段参数在 `second_stage` 下，见下节 |
+| LB-MCTS | `methods/lb_mcts.yaml` | `n_warmup_per_algo`、`warmup_policy`、`c_puct`、`n_candidates`、`local_ratio`、`use_stm`、`use_reflection`、`p_bo_*`、`alternative_mode`、模型参数 |
 
 ### 搜索空间裁剪
 
@@ -247,6 +254,40 @@ python CASH-CRS/run.py --profile fast \
 方法配置和 profile（如 `paths.results_dir` 改输出目录、`paths.kb_index` 改检索
 索引）；其他键写入方法配置。
 
+KT-CASH 同样支持 `--profile` / `--list-profiles`（第一阶段完全复用 CASH-CRS
+的检索配方），第二阶段参数单独放在 `second_stage` 下：
+
+```yaml
+# Config/methods/kt_cash.yaml
+method_options:
+  profile: default
+  profiles_dir: "Config/cash_crs/profiles"
+
+second_stage:
+  rule_table_path: "DATA/Knowledge/kt_cash/v1/rule_table.holdout.json"
+  intervals_path: "DATA/Knowledge/kt_cash/intervals.yaml"
+  n_initial: 10               # 第一阶段直接评估的检索队列条数
+  n_candidates_per_round: 4   # 每轮 = 2 规则 + 1 跨族跳转 + 1 探索
+  n_rule_per_round: 2
+  n_jump_per_round: 1
+  rule_policy: llm            # llm | greedy
+  require_llm: true           # true：无 key / LLM 失败直接报错，不静默降级
+  ablation: none              # none | no_knowledge | no_llm | shuffle_rules | family_only
+```
+
+预算换算：`n_rounds = ceil((budget - n_initial) / n_candidates_per_round)`，
+默认 50 = 10 + 10×4。修改 `max_iterations` 后总预算仍会被用满。
+
+```bash
+python Methods/KT-CASH/run.py --print-config
+python Methods/KT-CASH/run.py --set second_stage.ablation=no_knowledge
+python Methods/KT-CASH/run.py --set second_stage.rule_policy=greedy
+```
+
+每次运行会在 `recommendation.json` 与 effective-config 快照里写出
+`second_stage` 审计块：配额、规则表摘要、LLM 调用次数/失败次数、每轮选择
+与最终账本。LLM 只记录 `api_key_set`，不记录密钥值。
+
 ## 批量运行
 
 `methods/run_all.yaml` 决定批量计划，各方法参数仍来自各自 YAML：
@@ -294,7 +335,7 @@ python _shared/tools/run_all_baselines.py --dry-run       # 只打印各方法�
 |------|----------|
 | 实验结果 | `Methods/_results/outputs/` |
 | 日志 | `Methods/_results/logs/` |
-| LLM prompt（LLM-CASH） | `Methods/_results/prompts/` |
+| LLM prompt（LLM-CASH / KT-CASH） | `Methods/_results/prompts/` |
 | SMAC 运行目录（HB） | `Methods/_results/outputs/smac3/` |
 
 自检命令（不训练模型、不调用 API）：
@@ -317,6 +358,10 @@ python Methods/AC/run.py --dataset iris --max-iterations 2 \
   --output-dir /tmp/cash-smoke/ac
 python Methods/CASH-CRS/run.py --dataset iris_61 --profile fast --max-iterations 2 \
   --output-dir /tmp/cash-smoke/cash-crs
+# KT-CASH 的第二阶段默认调 LLM；加 rule_policy=greedy 即可零成本冒烟。
+python Methods/KT-CASH/run.py --dataset iris_61 --max-iterations 6 \
+  --set second_stage.rule_policy=greedy \
+  --output-dir /tmp/cash-smoke/kt-cash
 ```
 
 LLM 方法冒烟会调用付费 API，确认密钥已设置后再执行：
@@ -334,9 +379,9 @@ python Methods/LLM-CASH/run.py --dataset iris --max-iterations 2 \
 
 ## 凭据
 
-- Methods 的 API key 只从环境变量读取：`AMG_API_KEY`、`LLM_CASH_API_KEY`，
-  或回退到 `DEEPSEEK_API_KEY` / `OPENAI_API_KEY`；具体候选列表见各方法 YAML
-  的 `llm.api_key_env`。
+- Methods 的 API key 只从环境变量读取：`AMG_API_KEY`、`LLM_CASH_API_KEY`、
+  `KT_CASH_API_KEY`，或回退到 `DEEPSEEK_API_KEY` / `OPENAI_API_KEY`；具体
+  候选列表见各方法 YAML 的 `llm.api_key_env`。
 - 根目录流水线（`Utils/`、`experiences/`）读取 `default.yaml` 的
   `llm.api_key: "${CASH_LLM_API_KEY}"`，因此需要单独设置
   `export CASH_LLM_API_KEY="..."`。

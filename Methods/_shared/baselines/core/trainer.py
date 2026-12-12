@@ -390,6 +390,30 @@ def train_model(run_job: RunJob) -> RunValue:
         )
 
 
+def predict_with_config(config, X_train, y_train, X_test, y_test,
+                        task_type: str, seed: int, dataset: str = ""):
+    """用与 ``train_model`` 相同的预处理/建模路径训练并返回测试预测。
+
+    专供最终选择阶段的配对检验：对 floor / best 两个配置分别重训一次，
+    在同一验证集上得到逐样本预测，再做 McNemar / 配对 t。不写历史、
+    不改变搜索状态。
+    """
+    choice = config.get("__choice__", "random_forest")
+    model_params = _extract_model_params(config, choice)
+    X_train, X_test, model_params, y_train, y_test = preprocess_for_model(
+        choice, X_train, X_test, model_params, y_train, y_test,
+        task_type=task_type, dataset=dataset,
+    )
+    n_classes = (_class_count_stats(y_train)[0]
+                 if task_type == "classification" else None)
+    model = build_model_from_config(
+        choice, model_params, seed, task_type=task_type,
+        n_features=X_train.shape[1], n_classes=n_classes,
+    )
+    model.fit(X_train, y_train)
+    return model.predict(X_test), y_test
+
+
 # ──────────────────────────────────────────────
 #  分类指标计算
 # ──────────────────────────────────────────────

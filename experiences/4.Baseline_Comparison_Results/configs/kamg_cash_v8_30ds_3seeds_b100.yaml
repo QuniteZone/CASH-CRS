@@ -1,0 +1,110 @@
+# =====================================================================
+# KAMG-CASH V8 × 30 数据集 × 3 seeds × 100 次评估
+# =====================================================================
+# 数据集：Config/datasets_benchmark_v2.yaml 的 30 个数据集
+#         （14 分类 / 16 回归），与 V7 主表、LB-MCTS 30ds 同集。
+# 方法：KAMG-CASH-V8（50 条队列 + 10 轮 × 5 条 LLM；V8 知识层）
+# 预算：max_iterations = 100
+# 种子：42 / 43 / 44
+# 说明：V8 的开关显式写入 overrides，保证 results/<exp>/specs.json
+#       可以独立审计；默认值与 Config/methods/kamg_cash_v8.yaml 一致。
+# =====================================================================
+experiment: kamg_cash_v8_30ds_3seeds_b100
+default_preset: all
+seeds: [42, 43, 44]
+
+llm_methods:
+  - KAMG-CASH-V8
+
+datasets:
+  all:
+    # ── 分类 14 ──
+    - default-of-credit-card-clients_42477
+    - 2dplanes-cls
+    - dry-bean
+    - in-vehicle-coupon
+    - online-shoppers
+    - support2
+    - cpu_act_761
+    - delta_ailerons_803
+    - iranian-churn
+    - scene_312
+    - obesity
+    - ova-breast
+    - diabetic-retinopathy
+    - raisin
+    # ── 回归 16 ──
+    - apartment-rent
+    - wine-reviews
+    - tetouan-power
+    - beijing-pm25
+    - gas-turbine
+    - delays_zurich_transport_42495
+    - superconduct_43174
+    - houses_537
+    - appliances-energy
+    - elevators_216
+    - pol_201
+    - seoul-bike
+    - parkinsons-telemonitoring
+    - airfoil_self_noise_44957
+    - socmob_541
+    - concrete_compressive_strength_44959
+  pilot:
+    - iranian-churn
+    - scene_312
+    - pol_201
+    - socmob_541
+
+default_methods:
+  - KAMG-CASH-V8
+
+methods:
+  KAMG-CASH-V8:
+    max_iterations: 100
+    timeout_seconds: 28800
+    profile: default
+    llm: true
+    overrides:
+      - runtime.model_threads=1
+      - method_options.model=deepseek-flash
+
+      # ── 预算形状：50 条队列 + 10 轮 × 5 条 ──
+      - second_stage.n_warm=50
+      - second_stage.n_rounds=10
+      - second_stage.n_candidates_per_round=5
+      - second_stage.candidate_window=10
+      - second_stage.candidate_step=5
+
+      # ── 地形渲染上限 ──
+      - second_stage.max_families=3
+      - second_stage.max_directions=8
+      - second_stage.max_sparse_regions=2
+      - second_stage.shrinkage_lambda=3.0
+      - second_stage.composite_k=3
+
+      # ── V8 知识层（与 kamg_cash_v8.yaml 一致）──
+      - second_stage.compat_v7=false
+      - second_stage.rule_task_filter=true
+      - second_stage.rule_family_filter=true
+      - second_stage.rule_interval_filter=true
+      - second_stage.rule_max_rendered=18
+      - second_stage.rule_evidence_policy=annotate
+      - second_stage.rule_min_direct=2
+      - second_stage.family_policy=competitive
+      - second_stage.explore_slots=1
+      - second_stage.anchor_policy=best_coverable
+      - second_stage.source_policy=expanded
+      - second_stage.source_top_k=6
+      - second_stage.aggregate_weight=similarity
+      - second_stage.record_cap=200
+      - second_stage.skip_empty_families=true
+
+      # ── 生成与失败处理 ──
+      - second_stage.random_fill=true
+      - second_stage.on_llm_failure=abort
+      - second_stage.repair_attempts=1
+      - second_stage.require_llm=true
+      - second_stage.temperature=0.8
+      - second_stage.max_tokens=8192
+      - second_stage.save_prompt=true

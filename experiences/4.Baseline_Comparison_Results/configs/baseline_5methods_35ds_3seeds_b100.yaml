@@ -1,0 +1,116 @@
+# 35 数据集 × 5 基线 × 3 随机种子 完整对比计划
+# =====================================================================
+# 方法：RS / BO / AC / AMG / LLM-CASH（五个固定基线）
+# 数据集：Config/datasets_benchmark_v2.yaml 的全部 35 个基准数据集
+#   （18 分类 / 17 回归），与 v2b 完全一致，不替换、不筛除。
+# 预算：五种方法统一 max_iterations = 100。
+# 种子：42 / 43 / 44；同一 (dataset, seed) 下五种方法共享完全相同的
+#       60/20/20 数据划分（split_seed = seed + fold_index，fold=0）。
+# 公平性：统一 runner、统一搜索空间、runtime.model_threads=1、
+#       统一隐藏 GPU、统一 BLAS/OMP 线程数；每个方法一个阶段，
+#       阶段之间串行，阶段内 --workers 35 / --llm-workers 35。
+# 统计：每方法每数据集在 3 个 seed 上汇报 mean ± std（ddof=1）。
+# 说明：AC 只支持分类，17 个回归数据集会被跳过并记录，不计为失败。
+# 因此本计划共 35×4×3 + 18×3 = 474 次有效运行。
+# AMG / LLM-CASH 会产生付费 API 调用，运行时必须提供
+# --include-llm 与 --confirm-llm-cost，并设置 DEEPSEEK_API_KEY。
+# =====================================================================
+
+experiment: baseline_5methods_35ds_3seeds_b100
+default_preset: all
+seeds: [42, 43, 44]
+
+datasets:
+  all:
+    # ── 保留自 v1（14）──
+    - scene_312
+    - BachChoralHarmony_4552
+    - cpu_act_761
+    - delta_ailerons_803
+    - default-of-credit-card-clients_42477
+    - pol_201
+    - elevators_216
+    - houses_537
+    - socmob_541
+    - house_16H_574
+    - delays_zurich_transport_42495
+    - superconduct_43174
+    - airfoil_self_noise_44957
+    - concrete_compressive_strength_44959
+    # ── 新增分类（13）──
+    - dota2
+    - 2dplanes-cls
+    - dry-bean
+    - in-vehicle-coupon
+    - support2
+    - qsar-oral
+    - students-dropout
+    - iranian-churn
+    - obesity
+    - ova-breast
+    - raisin
+    - diabetic-retinopathy
+    - online-shoppers
+    # ── 新增回归（8）──
+    - gas-turbine
+    - beijing-pm25
+    - seoul-bike
+    - tetouan-power
+    - apartment-rent
+    - wine-reviews
+    - appliances-energy
+    - parkinsons-telemonitoring
+  pilot: []
+
+llm_methods:
+  - AMG
+  - LLM-CASH
+
+# 阶段顺序由启动器控制：每个方法单独调用一次 --methods <名称>，
+# 阶段之间严格串行。这里的顺序与启动器保持一致。
+default_methods:
+  - RS
+  - BO
+  - AC
+  - AMG
+  - LLM-CASH
+
+methods:
+  RS:
+    max_iterations: 100
+    timeout_seconds: 36000
+    overrides:
+      - runtime.model_threads=1
+
+  BO:
+    max_iterations: 100
+    timeout_seconds: 36000
+    overrides:
+      - method_options.backend=smac
+      - runtime.model_threads=1
+
+  AC:
+    max_iterations: 100
+    timeout_seconds: 21600
+    overrides:
+      # 禁止 AC 资产训练数据与当前评估集重叠；公平对比的前提。
+      - method_options.allow_target_overlap=false
+      - runtime.model_threads=1
+
+  AMG:
+    # 每个 trial 一次 LLM 调用，100 trial = 100 次 API 调用/数据集。
+    max_iterations: 100
+    timeout_seconds: 28800
+    llm: true
+    overrides:
+      - method_options.use_feedback=true
+      - runtime.model_threads=1
+
+  LLM-CASH:
+    # 每次查询生成 10 个配置，100 trial 约需 10 次 API 调用/数据集。
+    max_iterations: 100
+    timeout_seconds: 21600
+    llm: true
+    overrides:
+      - method_options.require_llm_candidates=false
+      - runtime.model_threads=1

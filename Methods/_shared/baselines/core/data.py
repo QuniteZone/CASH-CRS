@@ -363,15 +363,68 @@ def preprocess_train_test(
     return train_x, train_y, test_x, test_y
 
 
+def _restore_string_dtypes(df: pd.DataFrame) -> pd.DataFrame:
+    """把 pandas 3 的 ``str`` dtype 还原成 object。
+
+    pandas 3 默认把文本列读成 ``str`` dtype；sklearn 1.8 的
+    ``SimpleImputer(strategy="most_frequent")`` 在“文本 + bool/数值”混合
+    的列块上会尝试整体转 float，遇到字符串直接报错（实测
+    online-shoppers：``could not convert string to float: 'May'``）。
+    pandas 2 时代这些列是 object，预处理一直可用；这里显式还原，避免
+    因 pandas 版本升级改变既有预处理行为。
+    """
+    for column in df.columns:
+        dtype = df[column].dtype
+        if (pd.api.types.is_string_dtype(dtype)
+                and not pd.api.types.is_object_dtype(dtype)):
+            df[column] = df[column].astype(object)
+    return df
+
+
+def _deduplicate_frame(df: pd.DataFrame, context: str,
+                       audit: Optional[dict] = None) -> pd.DataFrame:
+    """Drop exact duplicate rows before splitting.
+
+    The benchmark has several datasets with byte-identical duplicate rows; a
+    random split can put the same row into train/dev and test.  Dropping exact
+    duplicates before the split prevents this leakage.  The raw CSV hash stays
+    unchanged; the number removed is written to the run audit.
+    """
+    n_before = int(len(df))
+    deduped = df.drop_duplicates(keep="first").reset_index(drop=True)
+    n_after = int(len(deduped))
+    n_removed = n_before - n_after
+    if n_removed:
+        log.info("Deduplicated %s: removed %d exact duplicate rows (%d -> %d)",
+                 context, n_removed, n_before, n_after)
+    else:
+        log.info("Deduplicated %s: no exact duplicate rows (%d rows)",
+                 context, n_before)
+    if audit is not None:
+        audit.update({
+            "n_rows_before_dedup": n_before,
+            "n_rows_after_dedup": n_after,
+            "n_duplicates_removed": n_removed,
+            "dedup_context": context,
+        })
+    return deduped
+
+
 def load_csv_raw_dataset(
     csv_path: str, seed: int = 42, test_size: float = 0.3,
     target_col: Optional[str] = "target", drop_cols: Optional[list[str]] = None,
     task_type: Optional[str] = None,
+    audit: Optional[dict] = None,
 ):
-    """Load and split raw frames; preprocessing is deliberately deferred."""
-    df = pd.read_csv(csv_path)
+    """Load and split raw frames; preprocessing is deliberately deferred.
+
+    ``audit`` is an optional mutable dict; when provided it receives
+    ``n_rows_before_dedup / n_rows_after_dedup / n_duplicates_removed``.
+    """
+    df = _restore_string_dtypes(pd.read_csv(csv_path))
     if drop_cols:
         df = df.drop(columns=[c for c in drop_cols if c in df.columns])
+    df = _deduplicate_frame(df, f"raw dataset {csv_path}", audit)
     if target_col is None:
         target_col = df.columns[-1]
     if target_col not in df.columns:
@@ -461,7 +514,7 @@ def load_csv_dataset(
     X_train, y_train, X_test, y_test, task_type : np.ndarray, np.ndarray, np.ndarray, np.ndarray, str
     """
     # ── 读取 CSV ──
-    df = pd.read_csv(csv_path)
+    df = _restore_string_dtypes(pd.read_csv(csv_path))
     log.info("Loaded CSV: %s  shape=%s", csv_path, df.shape)
 
     # ── 丢弃非特征列（先于目标列检测，确保 auto-select 拿到正确的最后一列）──
@@ -470,6 +523,7 @@ def load_csv_dataset(
         if cols_to_drop:
             log.info("Dropping columns: %s", cols_to_drop)
             df = df.drop(columns=cols_to_drop)
+    df = _deduplicate_frame(df, f"dataset {csv_path}")
 
     # ── 目标列自动降级 ──
     if target_col is None:

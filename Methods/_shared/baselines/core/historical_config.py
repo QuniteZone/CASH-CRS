@@ -463,6 +463,25 @@ def adapt_configuration(algorithm, params, source="", n_features=None, task_type
     except Exception as exc:
         return None, notes + [f"configuration is not valid in target space: {exc}"]
     config = {name: values[name] for name in values}
+    # ConfigSpace 1.2 的 ``Configuration`` 以归一化向量存值，构造
+    # （``deactivate_inactive_hyperparameters``）会把浮点值截到约 1e-13 的
+    # 归一化精度：实测 mlp__alpha 7.74263710923151e-08 → 7.74264e-08、
+    # mlp__learning_rate_init 0.0016681005945429206 → 0.0016681005945。
+    # 对 MLP 这类对初值/早停敏感的学习器，这点差别足以让同一知识库配置
+    # 的验证分数偏移 0.4 个百分点（dry-bean mlp: 0.0598 vs 0.0639），
+    # 从而破坏“同一队列配置逐条可复现”的前提。这里把适配得到的精确值
+    # 覆盖回去；仍在 ConfigSpace 目标空间内（上面已逐项 is_legal 检查）。
+    for key, value in mapped.items():
+        if key not in config:
+            continue
+        hyperparameter = hyperparameters.get(key)
+        if (isinstance(value, float) and not isinstance(value, bool)
+                and hasattr(hyperparameter, "lower") and hasattr(hyperparameter, "upper")):
+            value = min(max(value, float(hyperparameter.lower)),
+                        float(hyperparameter.upper))
+            if isinstance(hyperparameter, IntegerHyperparameter):
+                value = int(round(value))
+        config[key] = value
     for key, value in mapped.items():
         if key not in config:
             _note(notes, f"projected: conditionally inactive model value {key}={value!r}; removed by target conditions")

@@ -15,11 +15,16 @@
 llm:
   provider: deepseek
   # 按顺序取第一个非空环境变量作为 API key；不要在 YAML 中写密钥。
+  # 优先使用自建中转站的 ANTHROPIC_AUTH_TOKEN，保留 DEEPSEEK_API_KEY 兜底。
   api_key_env:
+    - ANTHROPIC_AUTH_TOKEN
+    - ANTHROPIC_API_KEY
     - DEEPSEEK_API_KEY
 
 method_options:
   model: "deepseek-flash"
-  api_base: "https://api.deepseek.com"
+  # 自建中转站（OpenAI 兼容接口）；原 DeepSeek 官方地址为
+  # https://api.deepseek.com，恢复后可改回。
+  api_base: "http://162.14.108.122:2503/v1"
   timeout: 300
   max_retries: 3

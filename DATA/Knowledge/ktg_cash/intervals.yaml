@@ -1,0 +1,4166 @@
+# KT-CASH 参数区间定义（自动生成，请勿手工编辑）
+# 生成命令: python DATA/Knowledge/kt_cash/build/derive_intervals.py --buckets 5
+# 数据来源: Methods/_shared/baselines/core/search_space.py 的共享搜索空间
+# 说明: edges 为桶边界（左闭右开，末桶含上界）；representative 是
+#       ADJUST 推进一档时写入的代表值；guard 表示该参数只在
+#       guard.param 取 guard.values 时激活；categories 是
+#       mixed 参数的常量桶。
+
+version: 1
+buckets: 5
+description: KT-CASH 参数区间定义：由共享搜索空间自动导出，离线分桶与在线 ADJUST 共用同一套边界与代表值。
+families:
+  adaboost:
+    task_types:
+    - classification
+    - regression
+    params:
+      learning_rate:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 0.010000000000000004
+          - 0.06309573444801937
+          - 0.39810717055349754
+          - 2.5118864315095815
+          - 15.84893192461115
+          - 100.00000000000013
+          labels:
+          - '[0.01,0.0631)'
+          - '[0.0631,0.3981)'
+          - '[0.3981,2.512)'
+          - '[2.512,15.85)'
+          - '[15.85,100]'
+          representative:
+          - 0.025118864315095815
+          - 0.15848931924611148
+          - 1.0000000000000007
+          - 6.309573444801937
+          - 39.81071705534977
+          integer: false
+          lower: 0.01
+          upper: 100.0
+          default: 0.1
+        task_scope:
+        - classification
+        - regression
+      max_depth:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 1.0
+          - 3.0
+          - 5.0
+          - 6.0
+          - 8.0
+          - 10.0
+          labels:
+          - '[1,3)'
+          - '[3,5)'
+          - '[5,6)'
+          - '[6,8)'
+          - '[8,10]'
+          representative:
+          - 2.0
+          - 4.0
+          - 5.0
+          - 7.0
+          - 9.0
+          integer: true
+          lower: 1.0
+          upper: 10.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      n_estimators:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 10.0
+          - 22.0
+          - 48.0
+          - 105.0
+          - 229.0
+          - 500.0
+          labels:
+          - '[10,22)'
+          - '[22,48)'
+          - '[48,105)'
+          - '[105,229)'
+          - '[229,500]'
+          representative:
+          - 15.0
+          - 32.0
+          - 71.0
+          - 155.0
+          - 338.0
+          integer: true
+          lower: 10.0
+          upper: 500.0
+          default: 50.0
+        task_scope:
+        - classification
+        - regression
+      loss:
+        kind: categorical
+        categories:
+        - linear
+        - square
+        - exponential
+        default: linear
+        guard: null
+        task_scope:
+        - regression
+    skipped_params: {}
+  bernoulli_nb:
+    task_types:
+    - classification
+    params:
+      alpha:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.0
+          - 20.0
+          - 40.0
+          - 60.0
+          - 80.0
+          - 100.0
+          labels:
+          - '[0,20)'
+          - '[20,40)'
+          - '[40,60)'
+          - '[60,80)'
+          - '[80,100]'
+          representative:
+          - 10.0
+          - 30.0
+          - 50.0
+          - 70.0
+          - 90.0
+          integer: false
+          lower: 0.0
+          upper: 100.0
+          default: 1.0
+        task_scope:
+        - classification
+      binarize:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.0
+          - 0.2
+          - 0.4
+          - 0.6
+          - 0.8
+          - 1.0
+          labels:
+          - '[0,0.2)'
+          - '[0.2,0.4)'
+          - '[0.4,0.6)'
+          - '[0.6,0.8)'
+          - '[0.8,1]'
+          representative:
+          - 0.1
+          - 0.30000000000000004
+          - 0.5
+          - 0.7
+          - 0.9
+          integer: false
+          lower: 0.0
+          upper: 1.0
+          default: 0.0
+        task_scope:
+        - classification
+      fit_prior:
+        kind: categorical
+        categories:
+        - 'True'
+        - 'False'
+        default: 'True'
+        guard: null
+        task_scope:
+        - classification
+    skipped_params: {}
+  catboost:
+    task_types:
+    - classification
+    - regression
+    params:
+      border_count:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 32.0
+          - 77.0
+          - 121.0
+          - 166.0
+          - 210.0
+          - 255.0
+          labels:
+          - '[32,77)'
+          - '[77,121)'
+          - '[121,166)'
+          - '[166,210)'
+          - '[210,255]'
+          representative:
+          - 54.0
+          - 99.0
+          - 144.0
+          - 188.0
+          - 232.0
+          integer: true
+          lower: 32.0
+          upper: 255.0
+          default: 128.0
+        task_scope:
+        - classification
+        - regression
+      depth:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 1.0
+          - 3.0
+          - 5.0
+          - 6.0
+          - 8.0
+          - 10.0
+          labels:
+          - '[1,3)'
+          - '[3,5)'
+          - '[5,6)'
+          - '[6,8)'
+          - '[8,10]'
+          representative:
+          - 2.0
+          - 4.0
+          - 5.0
+          - 7.0
+          - 9.0
+          integer: true
+          lower: 1.0
+          upper: 10.0
+          default: 6.0
+        task_scope:
+        - classification
+        - regression
+      iterations:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 10.0
+          - 29.0
+          - 83.0
+          - 240.0
+          - 693.0
+          - 2000.0
+          labels:
+          - '[10,29)'
+          - '[29,83)'
+          - '[83,240)'
+          - '[240,693)'
+          - '[693,2000]'
+          representative:
+          - 17.0
+          - 49.0
+          - 141.0
+          - 408.0
+          - 1177.0
+          integer: true
+          lower: 10.0
+          upper: 2000.0
+          default: 100.0
+        task_scope:
+        - classification
+        - regression
+      l2_leaf_reg:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 0.010000000000000004
+          - 0.06309573444801937
+          - 0.39810717055349754
+          - 2.5118864315095815
+          - 15.84893192461115
+          - 100.00000000000013
+          labels:
+          - '[0.01,0.0631)'
+          - '[0.0631,0.3981)'
+          - '[0.3981,2.512)'
+          - '[2.512,15.85)'
+          - '[15.85,100]'
+          representative:
+          - 0.025118864315095815
+          - 0.15848931924611148
+          - 1.0000000000000007
+          - 6.309573444801937
+          - 39.81071705534977
+          integer: false
+          lower: 0.01
+          upper: 100.0
+          default: 3.0
+        task_scope:
+        - classification
+        - regression
+      learning_rate:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 0.0010000000000000002
+          - 0.003981071705534972
+          - 0.01584893192461114
+          - 0.06309573444801932
+          - 0.2511886431509581
+          - 1.0
+          labels:
+          - '[0.001,0.003981)'
+          - '[0.003981,0.01585)'
+          - '[0.01585,0.0631)'
+          - '[0.0631,0.2512)'
+          - '[0.2512,1]'
+          representative:
+          - 0.00199526231496888
+          - 0.007943282347242816
+          - 0.0316227766016838
+          - 0.12589254117941676
+          - 0.5011872336272724
+          integer: false
+          lower: 0.001
+          upper: 1.0
+          default: 0.1
+        task_scope:
+        - classification
+        - regression
+    skipped_params: {}
+  decision_tree:
+    task_types:
+    - classification
+    - regression
+    params:
+      criterion:
+        kind: categorical
+        categories:
+        - gini
+        - entropy
+        - log_loss
+        - squared_error
+        - absolute_error
+        - friedman_mse
+        default: gini
+        guard: null
+        task_scope:
+        - classification
+        - regression
+        categories_by_task:
+          classification:
+          - gini
+          - entropy
+          - log_loss
+          regression:
+          - squared_error
+          - absolute_error
+          - friedman_mse
+      min_impurity_decrease:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.0
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          labels:
+          - '[0,0.1)'
+          - '[0.1,0.2)'
+          - '[0.2,0.3)'
+          - '[0.3,0.4)'
+          - '[0.4,0.5]'
+          representative:
+          - 0.05
+          - 0.15000000000000002
+          - 0.25
+          - 0.35
+          - 0.45
+          integer: false
+          lower: 0.0
+          upper: 0.5
+          default: 0.0
+        task_scope:
+        - classification
+        - regression
+      min_samples_leaf:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 1.0
+          - 3.0
+          - 8.0
+          - 24.0
+          - 69.0
+          - 200.0
+          labels:
+          - '[1,3)'
+          - '[3,8)'
+          - '[8,24)'
+          - '[24,69)'
+          - '[69,200]'
+          representative:
+          - 2.0
+          - 5.0
+          - 14.0
+          - 41.0
+          - 117.0
+          integer: true
+          lower: 1.0
+          upper: 200.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      min_samples_split:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 2.0
+          - 5.0
+          - 11.0
+          - 24.0
+          - 56.0
+          - 128.0
+          labels:
+          - '[2,5)'
+          - '[5,11)'
+          - '[11,24)'
+          - '[24,56)'
+          - '[56,128]'
+          representative:
+          - 3.0
+          - 7.0
+          - 16.0
+          - 37.0
+          - 85.0
+          integer: true
+          lower: 2.0
+          upper: 128.0
+          default: 2.0
+        task_scope:
+        - classification
+        - regression
+      max_depth:
+        kind: mixed
+        categories:
+        - None
+        guard:
+          param: max_depth_mode
+          values:
+          - value
+        numeric:
+          scale: log
+          edges:
+          - 1.0
+          - 2.0
+          - 5.0
+          - 10.0
+          - 23.0
+          - 50.0
+          labels:
+          - '[1,2)'
+          - '[2,5)'
+          - '[5,10)'
+          - '[10,23)'
+          - '[23,50]'
+          representative:
+          - 1.0
+          - 3.0
+          - 7.0
+          - 15.0
+          - 34.0
+          integer: true
+          lower: 1.0
+          upper: 50.0
+          default: 10.0
+        task_scope:
+        - classification
+        - regression
+      max_features:
+        kind: mixed
+        categories:
+        - sqrt
+        - log2
+        - None
+        guard:
+          param: max_features_mode
+          values:
+          - fraction
+        numeric:
+          scale: linear
+          edges:
+          - 1.0e-06
+          - 0.2000008
+          - 0.4000006
+          - 0.6000004
+          - 0.8000002
+          - 1.0
+          labels:
+          - '[1e-06,0.2)'
+          - '[0.2,0.4)'
+          - '[0.4,0.6)'
+          - '[0.6,0.8)'
+          - '[0.8,1]'
+          representative:
+          - 0.1000009
+          - 0.3000007
+          - 0.5000005
+          - 0.7000003
+          - 0.9000001
+          integer: false
+          lower: 1.0e-06
+          upper: 1.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      max_leaf_nodes:
+        kind: mixed
+        categories:
+        - None
+        guard:
+          param: max_leaf_nodes_mode
+          values:
+          - value
+        numeric:
+          scale: log
+          edges:
+          - 2.0
+          - 16.0
+          - 128.0
+          - 1024.0
+          - 8192.0
+          - 65536.0
+          labels:
+          - '[2,16)'
+          - '[16,128)'
+          - '[128,1024)'
+          - '[1024,8192)'
+          - '[8192,65536]'
+          representative:
+          - 6.0
+          - 45.0
+          - 362.0
+          - 2896.0
+          - 23170.0
+          integer: true
+          lower: 2.0
+          upper: 65536.0
+          default: 31.0
+        task_scope:
+        - classification
+        - regression
+    skipped_params: {}
+  elastic_net:
+    task_types:
+    - regression
+    params:
+      alpha:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 0.00010000000000000009
+          - 0.0010000000000000002
+          - 0.010000000000000004
+          - 0.10000000000000006
+          - 1.0
+          - 9.999999999999993
+          labels:
+          - '[0.0001,0.001)'
+          - '[0.001,0.01)'
+          - '[0.01,0.1)'
+          - '[0.1,1)'
+          - '[1,10]'
+          representative:
+          - 0.0003162277660168381
+          - 0.0031622776601683803
+          - 0.031622776601683805
+          - 0.31622776601683805
+          - 3.162277660168378
+          integer: false
+          lower: 0.0001
+          upper: 10.0
+          default: 1.0
+        task_scope:
+        - regression
+      fit_intercept:
+        kind: categorical
+        categories:
+        - 'True'
+        - 'False'
+        default: 'True'
+        guard: null
+        task_scope:
+        - regression
+      l1_ratio:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.0
+          - 0.2
+          - 0.4
+          - 0.6
+          - 0.8
+          - 1.0
+          labels:
+          - '[0,0.2)'
+          - '[0.2,0.4)'
+          - '[0.4,0.6)'
+          - '[0.6,0.8)'
+          - '[0.8,1]'
+          representative:
+          - 0.1
+          - 0.30000000000000004
+          - 0.5
+          - 0.7
+          - 0.9
+          integer: false
+          lower: 0.0
+          upper: 1.0
+          default: 0.5
+        task_scope:
+        - regression
+      max_iter:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 100.0
+          - 251.0
+          - 631.0
+          - 1585.0
+          - 3981.0
+          - 10000.0
+          labels:
+          - '[100,251)'
+          - '[251,631)'
+          - '[631,1585)'
+          - '[1585,3981)'
+          - '[3981,10000]'
+          representative:
+          - 158.0
+          - 398.0
+          - 1000.0
+          - 2512.0
+          - 6310.0
+          integer: true
+          lower: 100.0
+          upper: 10000.0
+          default: 1000.0
+        task_scope:
+        - regression
+      selection:
+        kind: categorical
+        categories:
+        - cyclic
+        - random
+        default: cyclic
+        guard: null
+        task_scope:
+        - regression
+      tol:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 9.999999999999997e-06
+          - 6.309573444801928e-05
+          - 0.00039810717055349746
+          - 0.00251188643150958
+          - 0.01584893192461114
+          - 0.10000000000000006
+          labels:
+          - '[1e-05,6.31e-05)'
+          - '[6.31e-05,0.0003981)'
+          - '[0.0003981,0.002512)'
+          - '[0.002512,0.01585)'
+          - '[0.01585,0.1]'
+          representative:
+          - 2.5118864315095788e-05
+          - 0.00015848931924611134
+          - 0.0010000000000000002
+          - 0.006309573444801933
+          - 0.03981071705534975
+          integer: false
+          lower: 1.0e-05
+          upper: 0.1
+          default: 0.0001
+        task_scope:
+        - regression
+    skipped_params: {}
+  extra_trees:
+    task_types:
+    - classification
+    - regression
+    params:
+      bootstrap:
+        kind: categorical
+        categories:
+        - 'True'
+        - 'False'
+        default: 'False'
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      criterion:
+        kind: categorical
+        categories:
+        - gini
+        - entropy
+        - log_loss
+        - squared_error
+        - absolute_error
+        - friedman_mse
+        default: gini
+        guard: null
+        task_scope:
+        - classification
+        - regression
+        categories_by_task:
+          classification:
+          - gini
+          - entropy
+          - log_loss
+          regression:
+          - squared_error
+          - absolute_error
+          - friedman_mse
+      min_impurity_decrease:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.0
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          labels:
+          - '[0,0.1)'
+          - '[0.1,0.2)'
+          - '[0.2,0.3)'
+          - '[0.3,0.4)'
+          - '[0.4,0.5]'
+          representative:
+          - 0.05
+          - 0.15000000000000002
+          - 0.25
+          - 0.35
+          - 0.45
+          integer: false
+          lower: 0.0
+          upper: 0.5
+          default: 0.0
+        task_scope:
+        - classification
+        - regression
+      min_samples_leaf:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 1.0
+          - 3.0
+          - 8.0
+          - 24.0
+          - 69.0
+          - 200.0
+          labels:
+          - '[1,3)'
+          - '[3,8)'
+          - '[8,24)'
+          - '[24,69)'
+          - '[69,200]'
+          representative:
+          - 2.0
+          - 5.0
+          - 14.0
+          - 41.0
+          - 117.0
+          integer: true
+          lower: 1.0
+          upper: 200.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      min_samples_split:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 2.0
+          - 5.0
+          - 11.0
+          - 24.0
+          - 56.0
+          - 128.0
+          labels:
+          - '[2,5)'
+          - '[5,11)'
+          - '[11,24)'
+          - '[24,56)'
+          - '[56,128]'
+          representative:
+          - 3.0
+          - 7.0
+          - 16.0
+          - 37.0
+          - 85.0
+          integer: true
+          lower: 2.0
+          upper: 128.0
+          default: 2.0
+        task_scope:
+        - classification
+        - regression
+      n_estimators:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 10.0
+          - 29.0
+          - 83.0
+          - 240.0
+          - 693.0
+          - 2000.0
+          labels:
+          - '[10,29)'
+          - '[29,83)'
+          - '[83,240)'
+          - '[240,693)'
+          - '[693,2000]'
+          representative:
+          - 17.0
+          - 49.0
+          - 141.0
+          - 408.0
+          - 1177.0
+          integer: true
+          lower: 10.0
+          upper: 2000.0
+          default: 100.0
+        task_scope:
+        - classification
+        - regression
+      max_depth:
+        kind: mixed
+        categories:
+        - None
+        guard:
+          param: max_depth_mode
+          values:
+          - value
+        numeric:
+          scale: log
+          edges:
+          - 1.0
+          - 2.0
+          - 5.0
+          - 10.0
+          - 23.0
+          - 50.0
+          labels:
+          - '[1,2)'
+          - '[2,5)'
+          - '[5,10)'
+          - '[10,23)'
+          - '[23,50]'
+          representative:
+          - 1.0
+          - 3.0
+          - 7.0
+          - 15.0
+          - 34.0
+          integer: true
+          lower: 1.0
+          upper: 50.0
+          default: 10.0
+        task_scope:
+        - classification
+        - regression
+      max_features:
+        kind: mixed
+        categories:
+        - sqrt
+        - log2
+        - None
+        guard:
+          param: max_features_mode
+          values:
+          - fraction
+        numeric:
+          scale: linear
+          edges:
+          - 1.0e-06
+          - 0.2000008
+          - 0.4000006
+          - 0.6000004
+          - 0.8000002
+          - 1.0
+          labels:
+          - '[1e-06,0.2)'
+          - '[0.2,0.4)'
+          - '[0.4,0.6)'
+          - '[0.6,0.8)'
+          - '[0.8,1]'
+          representative:
+          - 0.1000009
+          - 0.3000007
+          - 0.5000005
+          - 0.7000003
+          - 0.9000001
+          integer: false
+          lower: 1.0e-06
+          upper: 1.0
+          default: 0.5
+        task_scope:
+        - classification
+        - regression
+      max_leaf_nodes:
+        kind: mixed
+        categories:
+        - None
+        guard:
+          param: max_leaf_nodes_mode
+          values:
+          - value
+        numeric:
+          scale: log
+          edges:
+          - 2.0
+          - 16.0
+          - 128.0
+          - 1024.0
+          - 8192.0
+          - 65536.0
+          labels:
+          - '[2,16)'
+          - '[16,128)'
+          - '[128,1024)'
+          - '[1024,8192)'
+          - '[8192,65536]'
+          representative:
+          - 6.0
+          - 45.0
+          - 362.0
+          - 2896.0
+          - 23170.0
+          integer: true
+          lower: 2.0
+          upper: 65536.0
+          default: 31.0
+        task_scope:
+        - classification
+        - regression
+    skipped_params: {}
+  gaussian_nb:
+    task_types:
+    - classification
+    params:
+      var_smoothing:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 1.000000000000001e-12
+          - 1.0000000000000031e-10
+          - 1.0000000000000018e-08
+          - 1.0000000000000004e-06
+          - 0.00010000000000000026
+          - 0.010000000000000014
+          labels:
+          - '[1e-12,1e-10)'
+          - '[1e-10,1e-08)'
+          - '[1e-08,1e-06)'
+          - '[1e-06,0.0001)'
+          - '[0.0001,0.01]'
+          representative:
+          - 1.000000000000002e-11
+          - 1.0000000000000025e-09
+          - 1.0000000000000011e-07
+          - 1.0000000000000014e-05
+          - 0.001000000000000002
+          integer: false
+          lower: 1.0e-12
+          upper: 0.01
+          default: 1.0e-09
+        task_scope:
+        - classification
+    skipped_params: {}
+  gradient_boosting:
+    task_types:
+    - classification
+    - regression
+    params:
+      criterion:
+        kind: categorical
+        categories:
+        - friedman_mse
+        - squared_error
+        default: friedman_mse
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      learning_rate:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 9.999999999999997e-06
+          - 0.00025118864315095774
+          - 0.00630957344480193
+          - 0.15848931924611115
+          - 3.981071705534971
+          - 100.00000000000004
+          labels:
+          - '[1e-05,0.0002512)'
+          - '[0.0002512,0.00631)'
+          - '[0.00631,0.1585)'
+          - '[0.1585,3.981)'
+          - '[3.981,100]'
+          representative:
+          - 5.011872336272719e-05
+          - 0.0012589254117941662
+          - 0.031622776601683764
+          - 0.7943282347242808
+          - 19.952623149688797
+          integer: false
+          lower: 1.0e-05
+          upper: 100.0
+          default: 0.1
+        task_scope:
+        - classification
+        - regression
+      max_depth:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 1.0
+          - 2.0
+          - 3.0
+          - 6.0
+          - 11.0
+          - 20.0
+          labels:
+          - '[1,2)'
+          - '[2,3)'
+          - '[3,6)'
+          - '[6,11)'
+          - '[11,20]'
+          representative:
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 15.0
+          integer: true
+          lower: 1.0
+          upper: 20.0
+          default: 3.0
+        task_scope:
+        - classification
+        - regression
+      min_impurity_decrease:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.0
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          labels:
+          - '[0,0.1)'
+          - '[0.1,0.2)'
+          - '[0.2,0.3)'
+          - '[0.3,0.4)'
+          - '[0.4,0.5]'
+          representative:
+          - 0.05
+          - 0.15000000000000002
+          - 0.25
+          - 0.35
+          - 0.45
+          integer: false
+          lower: 0.0
+          upper: 0.5
+          default: 0.0
+        task_scope:
+        - classification
+        - regression
+      min_samples_leaf:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 1.0
+          - 3.0
+          - 8.0
+          - 24.0
+          - 69.0
+          - 200.0
+          labels:
+          - '[1,3)'
+          - '[3,8)'
+          - '[8,24)'
+          - '[24,69)'
+          - '[69,200]'
+          representative:
+          - 2.0
+          - 5.0
+          - 14.0
+          - 41.0
+          - 117.0
+          integer: true
+          lower: 1.0
+          upper: 200.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      min_samples_split:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 2.0
+          - 4.0
+          - 10.0
+          - 21.0
+          - 46.0
+          - 100.0
+          labels:
+          - '[2,4)'
+          - '[4,10)'
+          - '[10,21)'
+          - '[21,46)'
+          - '[46,100]'
+          representative:
+          - 3.0
+          - 6.0
+          - 14.0
+          - 31.0
+          - 68.0
+          integer: true
+          lower: 2.0
+          upper: 100.0
+          default: 2.0
+        task_scope:
+        - classification
+        - regression
+      n_estimators:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 10.0
+          - 29.0
+          - 83.0
+          - 240.0
+          - 693.0
+          - 2000.0
+          labels:
+          - '[10,29)'
+          - '[29,83)'
+          - '[83,240)'
+          - '[240,693)'
+          - '[693,2000]'
+          representative:
+          - 17.0
+          - 49.0
+          - 141.0
+          - 408.0
+          - 1177.0
+          integer: true
+          lower: 10.0
+          upper: 2000.0
+          default: 100.0
+        task_scope:
+        - classification
+        - regression
+      subsample:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.5
+          - 0.6
+          - 0.7
+          - 0.8
+          - 0.9
+          - 1.0
+          labels:
+          - '[0.5,0.6)'
+          - '[0.6,0.7)'
+          - '[0.7,0.8)'
+          - '[0.8,0.9)'
+          - '[0.9,1]'
+          representative:
+          - 0.55
+          - 0.6499999999999999
+          - 0.75
+          - 0.8500000000000001
+          - 0.95
+          integer: false
+          lower: 0.5
+          upper: 1.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      max_features:
+        kind: mixed
+        categories:
+        - sqrt
+        - log2
+        - None
+        guard:
+          param: max_features_mode
+          values:
+          - fraction
+        numeric:
+          scale: linear
+          edges:
+          - 1.0e-06
+          - 0.2000008
+          - 0.4000006
+          - 0.6000004
+          - 0.8000002
+          - 1.0
+          labels:
+          - '[1e-06,0.2)'
+          - '[0.2,0.4)'
+          - '[0.4,0.6)'
+          - '[0.6,0.8)'
+          - '[0.8,1]'
+          representative:
+          - 0.1000009
+          - 0.3000007
+          - 0.5000005
+          - 0.7000003
+          - 0.9000001
+          integer: false
+          lower: 1.0e-06
+          upper: 1.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      max_leaf_nodes:
+        kind: mixed
+        categories:
+        - None
+        guard:
+          param: max_leaf_nodes_mode
+          values:
+          - value
+        numeric:
+          scale: log
+          edges:
+          - 2.0
+          - 16.0
+          - 128.0
+          - 1024.0
+          - 8192.0
+          - 65536.0
+          labels:
+          - '[2,16)'
+          - '[16,128)'
+          - '[128,1024)'
+          - '[1024,8192)'
+          - '[8192,65536]'
+          representative:
+          - 6.0
+          - 45.0
+          - 362.0
+          - 2896.0
+          - 23170.0
+          integer: true
+          lower: 2.0
+          upper: 65536.0
+          default: 31.0
+        task_scope:
+        - classification
+        - regression
+      n_iter_no_change:
+        kind: mixed
+        categories:
+        - None
+        guard:
+          param: n_iter_no_change_mode
+          values:
+          - value
+        numeric:
+          scale: log
+          edges:
+          - 1.0
+          - 3.0
+          - 6.0
+          - 16.0
+          - 40.0
+          - 100.0
+          labels:
+          - '[1,3)'
+          - '[3,6)'
+          - '[6,16)'
+          - '[16,40)'
+          - '[40,100]'
+          representative:
+          - 2.0
+          - 4.0
+          - 10.0
+          - 25.0
+          - 63.0
+          integer: true
+          lower: 1.0
+          upper: 100.0
+          default: 10.0
+        task_scope:
+        - classification
+        - regression
+      validation_fraction:
+        kind: mixed
+        categories:
+        - None
+        guard:
+          param: n_iter_no_change_mode
+          values:
+          - value
+        numeric:
+          scale: linear
+          edges:
+          - 0.05
+          - 0.1
+          - 0.15000000000000002
+          - 0.2
+          - 0.25
+          - 0.3
+          labels:
+          - '[0.05,0.1)'
+          - '[0.1,0.15)'
+          - '[0.15,0.2)'
+          - '[0.2,0.25)'
+          - '[0.25,0.3]'
+          representative:
+          - 0.07500000000000001
+          - 0.125
+          - 0.17500000000000002
+          - 0.225
+          - 0.275
+          integer: false
+          lower: 0.05
+          upper: 0.3
+          default: 0.1
+        task_scope:
+        - classification
+        - regression
+      loss:
+        kind: categorical
+        categories:
+        - squared_error
+        - huber
+        - absolute_error
+        - quantile
+        default: squared_error
+        guard: null
+        task_scope:
+        - regression
+    skipped_params: {}
+  hist_gradient_boosting:
+    task_types:
+    - classification
+    - regression
+    params:
+      early_stopping:
+        kind: categorical
+        categories:
+        - auto
+        - 'True'
+        - 'False'
+        default: auto
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      l2_regularization:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.0
+          - 2.0
+          - 4.0
+          - 6.0
+          - 8.0
+          - 10.0
+          labels:
+          - '[0,2)'
+          - '[2,4)'
+          - '[4,6)'
+          - '[6,8)'
+          - '[8,10]'
+          representative:
+          - 1.0
+          - 3.0
+          - 5.0
+          - 7.0
+          - 9.0
+          integer: false
+          lower: 0.0
+          upper: 10.0
+          default: 1.0e-08
+        task_scope:
+        - classification
+        - regression
+      learning_rate:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 0.00010000000000000009
+          - 0.0007247796636776959
+          - 0.005253055608807539
+          - 0.03807307877431758
+          - 0.2759459322922431
+          - 2.0
+          labels:
+          - '[0.0001,0.0007248)'
+          - '[0.0007248,0.005253)'
+          - '[0.005253,0.03807)'
+          - '[0.03807,0.2759)'
+          - '[0.2759,2]'
+          representative:
+          - 0.0002692173218196958
+          - 0.0019512323996468902
+          - 0.014142135623730958
+          - 0.1024993230105208
+          - 0.7428942485875673
+          integer: false
+          lower: 0.0001
+          upper: 2.0
+          default: 0.1
+        task_scope:
+        - classification
+        - regression
+      max_bins:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 32.0
+          - 77.0
+          - 121.0
+          - 166.0
+          - 210.0
+          - 255.0
+          labels:
+          - '[32,77)'
+          - '[77,121)'
+          - '[121,166)'
+          - '[166,210)'
+          - '[210,255]'
+          representative:
+          - 54.0
+          - 99.0
+          - 144.0
+          - 188.0
+          - 232.0
+          integer: true
+          lower: 32.0
+          upper: 255.0
+          default: 255.0
+        task_scope:
+        - classification
+        - regression
+      max_iter:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 10.0
+          - 29.0
+          - 83.0
+          - 240.0
+          - 693.0
+          - 2000.0
+          labels:
+          - '[10,29)'
+          - '[29,83)'
+          - '[83,240)'
+          - '[240,693)'
+          - '[693,2000]'
+          representative:
+          - 17.0
+          - 49.0
+          - 141.0
+          - 408.0
+          - 1177.0
+          integer: true
+          lower: 10.0
+          upper: 2000.0
+          default: 100.0
+        task_scope:
+        - classification
+        - regression
+      max_leaf_nodes:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 2.0
+          - 5.0
+          - 14.0
+          - 37.0
+          - 97.0
+          - 255.0
+          labels:
+          - '[2,5)'
+          - '[5,14)'
+          - '[14,37)'
+          - '[37,97)'
+          - '[97,255]'
+          representative:
+          - 3.0
+          - 8.0
+          - 23.0
+          - 60.0
+          - 157.0
+          integer: true
+          lower: 2.0
+          upper: 255.0
+          default: 31.0
+        task_scope:
+        - classification
+        - regression
+      min_samples_leaf:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 1.0
+          - 3.0
+          - 8.0
+          - 24.0
+          - 69.0
+          - 200.0
+          labels:
+          - '[1,3)'
+          - '[3,8)'
+          - '[8,24)'
+          - '[24,69)'
+          - '[69,200]'
+          representative:
+          - 2.0
+          - 5.0
+          - 14.0
+          - 41.0
+          - 117.0
+          integer: true
+          lower: 1.0
+          upper: 200.0
+          default: 20.0
+        task_scope:
+        - classification
+        - regression
+      n_iter_no_change:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 5.0
+          - 14.0
+          - 23.0
+          - 32.0
+          - 41.0
+          - 50.0
+          labels:
+          - '[5,14)'
+          - '[14,23)'
+          - '[23,32)'
+          - '[32,41)'
+          - '[41,50]'
+          representative:
+          - 10.0
+          - 18.0
+          - 28.0
+          - 36.0
+          - 46.0
+          integer: true
+          lower: 5.0
+          upper: 50.0
+          default: 10.0
+        task_scope:
+        - classification
+        - regression
+      max_depth:
+        kind: mixed
+        categories:
+        - None
+        guard:
+          param: max_depth_mode
+          values:
+          - value
+        numeric:
+          scale: log
+          edges:
+          - 1.0
+          - 2.0
+          - 5.0
+          - 10.0
+          - 23.0
+          - 50.0
+          labels:
+          - '[1,2)'
+          - '[2,5)'
+          - '[5,10)'
+          - '[10,23)'
+          - '[23,50]'
+          representative:
+          - 1.0
+          - 3.0
+          - 7.0
+          - 15.0
+          - 34.0
+          integer: true
+          lower: 1.0
+          upper: 50.0
+          default: 10.0
+        task_scope:
+        - classification
+        - regression
+      validation_fraction:
+        kind: numeric
+        categories: null
+        guard:
+          param: early_stopping
+          values:
+          - auto
+          - 'True'
+        numeric:
+          scale: linear
+          edges:
+          - 0.05
+          - 0.1
+          - 0.15000000000000002
+          - 0.2
+          - 0.25
+          - 0.3
+          labels:
+          - '[0.05,0.1)'
+          - '[0.1,0.15)'
+          - '[0.15,0.2)'
+          - '[0.2,0.25)'
+          - '[0.25,0.3]'
+          representative:
+          - 0.07500000000000001
+          - 0.125
+          - 0.17500000000000002
+          - 0.225
+          - 0.275
+          integer: false
+          lower: 0.05
+          upper: 0.3
+          default: 0.1
+        task_scope:
+        - classification
+        - regression
+      loss:
+        kind: categorical
+        categories:
+        - squared_error
+        - absolute_error
+        default: squared_error
+        guard: null
+        task_scope:
+        - regression
+    skipped_params: {}
+  k_nearest_neighbors:
+    task_types:
+    - classification
+    - regression
+    params:
+      n_neighbors:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 1.0
+          - 3.0
+          - 6.0
+          - 16.0
+          - 40.0
+          - 100.0
+          labels:
+          - '[1,3)'
+          - '[3,6)'
+          - '[6,16)'
+          - '[16,40)'
+          - '[40,100]'
+          representative:
+          - 2.0
+          - 4.0
+          - 10.0
+          - 25.0
+          - 63.0
+          integer: true
+          lower: 1.0
+          upper: 100.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      p:
+        kind: categorical
+        categories:
+        - '1'
+        - '2'
+        default: '2'
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      weights:
+        kind: categorical
+        categories:
+        - uniform
+        - distance
+        default: uniform
+        guard: null
+        task_scope:
+        - classification
+        - regression
+    skipped_params: {}
+  lda:
+    task_types:
+    - classification
+    params:
+      shrinkage:
+        kind: categorical
+        categories:
+        - None
+        - auto
+        - manual
+        default: None
+        guard: null
+        task_scope:
+        - classification
+      tol:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 9.999999999999997e-06
+          - 6.309573444801928e-05
+          - 0.00039810717055349746
+          - 0.00251188643150958
+          - 0.01584893192461114
+          - 0.10000000000000006
+          labels:
+          - '[1e-05,6.31e-05)'
+          - '[6.31e-05,0.0003981)'
+          - '[0.0003981,0.002512)'
+          - '[0.002512,0.01585)'
+          - '[0.01585,0.1]'
+          representative:
+          - 2.5118864315095788e-05
+          - 0.00015848931924611134
+          - 0.0010000000000000002
+          - 0.006309573444801933
+          - 0.03981071705534975
+          integer: false
+          lower: 1.0e-05
+          upper: 0.1
+          default: 0.0001
+        task_scope:
+        - classification
+      shrinkage_factor:
+        kind: numeric
+        categories: null
+        guard:
+          param: shrinkage
+          values:
+          - manual
+        numeric:
+          scale: linear
+          edges:
+          - 0.0
+          - 0.2
+          - 0.4
+          - 0.6
+          - 0.8
+          - 1.0
+          labels:
+          - '[0,0.2)'
+          - '[0.2,0.4)'
+          - '[0.4,0.6)'
+          - '[0.6,0.8)'
+          - '[0.8,1]'
+          representative:
+          - 0.1
+          - 0.30000000000000004
+          - 0.5
+          - 0.7
+          - 0.9
+          integer: false
+          lower: 0.0
+          upper: 1.0
+          default: 0.5
+        task_scope:
+        - classification
+    skipped_params: {}
+  liblinear_svc:
+    task_types:
+    - classification
+    - regression
+    params:
+      C:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 0.03125
+          - 0.49999999999999994
+          - 7.999999999999998
+          - 127.99999999999986
+          - 2047.9999999999984
+          - 32767.999999999985
+          labels:
+          - '[0.03125,0.5)'
+          - '[0.5,8)'
+          - '[8,128)'
+          - '[128,2048)'
+          - '[2048,3.277e+04]'
+          representative:
+          - 0.12499999999999999
+          - 1.9999999999999996
+          - 31.99999999999998
+          - 511.9999999999995
+          - 8191.9999999999945
+          integer: false
+          lower: 0.03125
+          upper: 32768.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      dual:
+        kind: categorical
+        categories:
+        - 'False'
+        - 'True'
+        default: 'False'
+        guard: null
+        task_scope:
+        - classification
+      fit_intercept:
+        kind: categorical
+        categories:
+        - 'True'
+        - 'False'
+        default: 'True'
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      loss:
+        kind: categorical
+        categories:
+        - hinge
+        - squared_hinge
+        - epsilon_insensitive
+        - squared_epsilon_insensitive
+        default: squared_hinge
+        guard: null
+        task_scope:
+        - classification
+        - regression
+        categories_by_task:
+          classification:
+          - hinge
+          - squared_hinge
+          regression:
+          - epsilon_insensitive
+          - squared_epsilon_insensitive
+      penalty:
+        kind: categorical
+        categories:
+        - l1
+        - l2
+        default: l2
+        guard: null
+        task_scope:
+        - classification
+      tol:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 9.999999999999997e-06
+          - 6.309573444801928e-05
+          - 0.00039810717055349746
+          - 0.00251188643150958
+          - 0.01584893192461114
+          - 0.10000000000000006
+          labels:
+          - '[1e-05,6.31e-05)'
+          - '[6.31e-05,0.0003981)'
+          - '[0.0003981,0.002512)'
+          - '[0.002512,0.01585)'
+          - '[0.01585,0.1]'
+          representative:
+          - 2.5118864315095788e-05
+          - 0.00015848931924611134
+          - 0.0010000000000000002
+          - 0.006309573444801933
+          - 0.03981071705534975
+          integer: false
+          lower: 1.0e-05
+          upper: 0.1
+          default: 0.0001
+        task_scope:
+        - classification
+        - regression
+      epsilon:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 9.999999999999997e-06
+          - 6.309573444801928e-05
+          - 0.00039810717055349746
+          - 0.00251188643150958
+          - 0.01584893192461114
+          - 0.10000000000000006
+          labels:
+          - '[1e-05,6.31e-05)'
+          - '[6.31e-05,0.0003981)'
+          - '[0.0003981,0.002512)'
+          - '[0.002512,0.01585)'
+          - '[0.01585,0.1]'
+          representative:
+          - 2.5118864315095788e-05
+          - 0.00015848931924611134
+          - 0.0010000000000000002
+          - 0.006309573444801933
+          - 0.03981071705534975
+          integer: false
+          lower: 1.0e-05
+          upper: 0.1
+          default: 0.0001
+        task_scope:
+        - regression
+    skipped_params: {}
+  libsvm_svc:
+    task_types:
+    - classification
+    - regression
+    params:
+      C:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 0.007812500000000002
+          - 0.16493848884661175
+          - 3.482202253184494
+          - 73.51669471981022
+          - 1552.093764106645
+          - 32767.999999999985
+          labels:
+          - '[0.007813,0.1649)'
+          - '[0.1649,3.482)'
+          - '[3.482,73.52)'
+          - '[73.52,1552)'
+          - '[1552,3.277e+04]'
+          representative:
+          - 0.03589682359365734
+          - 0.7578582832551987
+          - 15.999999999999991
+          - 337.79402515786063
+          - 7131.550214521842
+          integer: false
+          lower: 0.0078125
+          upper: 32768.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      kernel:
+        kind: categorical
+        categories:
+        - rbf
+        - poly
+        - sigmoid
+        - linear
+        default: rbf
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      max_iter:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 1000.0
+          - 2800.0
+          - 4600.0
+          - 6400.0
+          - 8200.0
+          - 10000.0
+          labels:
+          - '[1000,2800)'
+          - '[2800,4600)'
+          - '[4600,6400)'
+          - '[6400,8200)'
+          - '[8200,10000]'
+          representative:
+          - 1900.0
+          - 3700.0
+          - 5500.0
+          - 7300.0
+          - 9100.0
+          integer: true
+          lower: 1000.0
+          upper: 10000.0
+          default: 2000.0
+        task_scope:
+        - classification
+        - regression
+      shrinking:
+        kind: categorical
+        categories:
+        - 'True'
+        - 'False'
+        default: 'True'
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      tol:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 9.999999999999997e-06
+          - 6.309573444801928e-05
+          - 0.00039810717055349746
+          - 0.00251188643150958
+          - 0.01584893192461114
+          - 0.10000000000000006
+          labels:
+          - '[1e-05,6.31e-05)'
+          - '[6.31e-05,0.0003981)'
+          - '[0.0003981,0.002512)'
+          - '[0.002512,0.01585)'
+          - '[0.01585,0.1]'
+          representative:
+          - 2.5118864315095788e-05
+          - 0.00015848931924611134
+          - 0.0010000000000000002
+          - 0.006309573444801933
+          - 0.03981071705534975
+          integer: false
+          lower: 1.0e-05
+          upper: 0.1
+          default: 0.001
+        task_scope:
+        - classification
+        - regression
+      coef0:
+        kind: numeric
+        categories: null
+        guard:
+          param: kernel
+          values:
+          - poly
+          - sigmoid
+        numeric:
+          scale: linear
+          edges:
+          - -1.0
+          - 19.2
+          - 39.4
+          - 59.6
+          - 79.8
+          - 100.0
+          labels:
+          - '[-1,19.2)'
+          - '[19.2,39.4)'
+          - '[39.4,59.6)'
+          - '[59.6,79.8)'
+          - '[79.8,100]'
+          representative:
+          - 9.1
+          - 29.299999999999997
+          - 49.5
+          - 69.7
+          - 89.9
+          integer: false
+          lower: -1.0
+          upper: 100.0
+          default: 0.0
+        task_scope:
+        - classification
+        - regression
+      degree:
+        kind: numeric
+        categories: null
+        guard:
+          param: kernel
+          values:
+          - poly
+        numeric:
+          scale: linear
+          edges:
+          - 2.0
+          - 3.0
+          - 4.0
+          - 5.0
+          labels:
+          - '[2,3)'
+          - '[3,4)'
+          - '[4,5]'
+          representative:
+          - 2.0
+          - 3.0
+          - 4.0
+          integer: true
+          lower: 2.0
+          upper: 5.0
+          default: 3.0
+        task_scope:
+        - classification
+        - regression
+      gamma:
+        kind: mixed
+        categories:
+        - scale
+        - auto
+        guard:
+          param: gamma_mode
+          values:
+          - value
+        numeric:
+          scale: log
+          edges:
+          - 1.0000000000000004e-06
+          - 6.339572769844452e-05
+          - 0.0040190182904153325
+          - 0.25478858915423835
+          - 16.15250801869297
+          - 1024.000000000001
+          labels:
+          - '[1e-06,6.34e-05)'
+          - '[6.34e-05,0.004019)'
+          - '[0.004019,0.2548)'
+          - '[0.2548,16.15)'
+          - '[16.15,1024]'
+          representative:
+          - 7.962143411069945e-06
+          - 0.0005047658755841548
+          - 0.03200000000000002
+          - 2.0286632863502274
+          - 128.60858529329064
+          integer: false
+          lower: 1.0e-06
+          upper: 1024.0
+          default: 0.1
+        task_scope:
+        - classification
+        - regression
+      epsilon:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 9.999999999999997e-06
+          - 9.999999999999991e-05
+          - 0.0010000000000000002
+          - 0.009999999999999995
+          - 0.10000000000000006
+          - 1.0
+          labels:
+          - '[1e-05,0.0001)'
+          - '[0.0001,0.001)'
+          - '[0.001,0.01)'
+          - '[0.01,0.1)'
+          - '[0.1,1]'
+          representative:
+          - 3.1622776601683775e-05
+          - 0.00031622776601683783
+          - 0.003162277660168379
+          - 0.03162277660168379
+          - 0.31622776601683805
+          integer: false
+          lower: 1.0e-05
+          upper: 1.0
+          default: 0.1
+        task_scope:
+        - regression
+    skipped_params: {}
+  lightgbm:
+    task_types:
+    - classification
+    - regression
+    params:
+      colsample_bytree:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.3
+          - 0.43999999999999995
+          - 0.58
+          - 0.72
+          - 0.8599999999999999
+          - 1.0
+          labels:
+          - '[0.3,0.44)'
+          - '[0.44,0.58)'
+          - '[0.58,0.72)'
+          - '[0.72,0.86)'
+          - '[0.86,1]'
+          representative:
+          - 0.37
+          - 0.51
+          - 0.6499999999999999
+          - 0.7899999999999999
+          - 0.9299999999999999
+          integer: false
+          lower: 0.3
+          upper: 1.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      extra_trees:
+        kind: categorical
+        categories:
+        - 'True'
+        - 'False'
+        default: 'False'
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      learning_rate:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 0.0010000000000000002
+          - 0.003981071705534972
+          - 0.01584893192461114
+          - 0.06309573444801932
+          - 0.2511886431509581
+          - 1.0
+          labels:
+          - '[0.001,0.003981)'
+          - '[0.003981,0.01585)'
+          - '[0.01585,0.0631)'
+          - '[0.0631,0.2512)'
+          - '[0.2512,1]'
+          representative:
+          - 0.00199526231496888
+          - 0.007943282347242816
+          - 0.0316227766016838
+          - 0.12589254117941676
+          - 0.5011872336272724
+          integer: false
+          lower: 0.001
+          upper: 1.0
+          default: 0.1
+        task_scope:
+        - classification
+        - regression
+      max_depth:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - -1.0
+          - 2.0
+          - 5.0
+          - 9.0
+          - 12.0
+          - 15.0
+          labels:
+          - '[-1,2)'
+          - '[2,5)'
+          - '[5,9)'
+          - '[9,12)'
+          - '[12,15]'
+          representative:
+          - 0.0
+          - 4.0
+          - 7.0
+          - 10.0
+          - 14.0
+          integer: true
+          lower: -1.0
+          upper: 15.0
+          default: -1.0
+        task_scope:
+        - classification
+        - regression
+      min_child_samples:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 1.0
+          - 3.0
+          - 8.0
+          - 24.0
+          - 69.0
+          - 200.0
+          labels:
+          - '[1,3)'
+          - '[3,8)'
+          - '[8,24)'
+          - '[24,69)'
+          - '[69,200]'
+          representative:
+          - 2.0
+          - 5.0
+          - 14.0
+          - 41.0
+          - 117.0
+          integer: true
+          lower: 1.0
+          upper: 200.0
+          default: 20.0
+        task_scope:
+        - classification
+        - regression
+      n_estimators:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 10.0
+          - 29.0
+          - 83.0
+          - 240.0
+          - 693.0
+          - 2000.0
+          labels:
+          - '[10,29)'
+          - '[29,83)'
+          - '[83,240)'
+          - '[240,693)'
+          - '[693,2000]'
+          representative:
+          - 17.0
+          - 49.0
+          - 141.0
+          - 408.0
+          - 1177.0
+          integer: true
+          lower: 10.0
+          upper: 2000.0
+          default: 100.0
+        task_scope:
+        - classification
+        - regression
+      num_leaves:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 2.0
+          - 5.0
+          - 14.0
+          - 37.0
+          - 97.0
+          - 255.0
+          labels:
+          - '[2,5)'
+          - '[5,14)'
+          - '[14,37)'
+          - '[37,97)'
+          - '[97,255]'
+          representative:
+          - 3.0
+          - 8.0
+          - 23.0
+          - 60.0
+          - 157.0
+          integer: true
+          lower: 2.0
+          upper: 255.0
+          default: 31.0
+        task_scope:
+        - classification
+        - regression
+      reg_alpha:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.0
+          - 0.2
+          - 0.4
+          - 0.6
+          - 0.8
+          - 1.0
+          labels:
+          - '[0,0.2)'
+          - '[0.2,0.4)'
+          - '[0.4,0.6)'
+          - '[0.6,0.8)'
+          - '[0.8,1]'
+          representative:
+          - 0.1
+          - 0.30000000000000004
+          - 0.5
+          - 0.7
+          - 0.9
+          integer: false
+          lower: 0.0
+          upper: 1.0
+          default: 1.0e-08
+        task_scope:
+        - classification
+        - regression
+      reg_lambda:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.0
+          - 0.2
+          - 0.4
+          - 0.6
+          - 0.8
+          - 1.0
+          labels:
+          - '[0,0.2)'
+          - '[0.2,0.4)'
+          - '[0.4,0.6)'
+          - '[0.6,0.8)'
+          - '[0.8,1]'
+          representative:
+          - 0.1
+          - 0.30000000000000004
+          - 0.5
+          - 0.7
+          - 0.9
+          integer: false
+          lower: 0.0
+          upper: 1.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      subsample:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.5
+          - 0.6
+          - 0.7
+          - 0.8
+          - 0.9
+          - 1.0
+          labels:
+          - '[0.5,0.6)'
+          - '[0.6,0.7)'
+          - '[0.7,0.8)'
+          - '[0.8,0.9)'
+          - '[0.9,1]'
+          representative:
+          - 0.55
+          - 0.6499999999999999
+          - 0.75
+          - 0.8500000000000001
+          - 0.95
+          integer: false
+          lower: 0.5
+          upper: 1.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+    skipped_params: {}
+  linear_model:
+    task_types:
+    - classification
+    - regression
+    params:
+      C:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 0.03125
+          - 0.49999999999999994
+          - 7.999999999999998
+          - 127.99999999999986
+          - 2047.9999999999984
+          - 32767.999999999985
+          labels:
+          - '[0.03125,0.5)'
+          - '[0.5,8)'
+          - '[8,128)'
+          - '[128,2048)'
+          - '[2048,3.277e+04]'
+          representative:
+          - 0.12499999999999999
+          - 1.9999999999999996
+          - 31.99999999999998
+          - 511.9999999999995
+          - 8191.9999999999945
+          integer: false
+          lower: 0.03125
+          upper: 32768.0
+          default: 1.0
+        task_scope:
+        - classification
+      fit_intercept:
+        kind: categorical
+        categories:
+        - 'True'
+        - 'False'
+        default: 'True'
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      max_iter:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 100.0
+          - 251.0
+          - 631.0
+          - 1585.0
+          - 3981.0
+          - 10000.0
+          labels:
+          - '[100,251)'
+          - '[251,631)'
+          - '[631,1585)'
+          - '[1585,3981)'
+          - '[3981,10000]'
+          representative:
+          - 158.0
+          - 398.0
+          - 1000.0
+          - 2512.0
+          - 6310.0
+          integer: true
+          lower: 100.0
+          upper: 10000.0
+          default: 1000.0
+        task_scope:
+        - classification
+      penalty:
+        kind: categorical
+        categories:
+        - l1
+        - l2
+        - elasticnet
+        default: l2
+        guard: null
+        task_scope:
+        - classification
+      solver:
+        kind: categorical
+        categories:
+        - lbfgs
+        - sag
+        - saga
+        - newton-cg
+        - newton-cholesky
+        default: lbfgs
+        guard: null
+        task_scope:
+        - classification
+      l1_ratio:
+        kind: numeric
+        categories: null
+        guard:
+          param: penalty
+          values:
+          - elasticnet
+        numeric:
+          scale: log
+          edges:
+          - 1.0000000000000007e-09
+          - 6.30957344480194e-08
+          - 3.9810717055349725e-06
+          - 0.00025118864315095817
+          - 0.015848931924611127
+          - 1.0
+          labels:
+          - '[1e-09,6.31e-08)'
+          - '[6.31e-08,3.981e-06)'
+          - '[3.981e-06,0.0002512)'
+          - '[0.0002512,0.01585)'
+          - '[0.01585,1]'
+          representative:
+          - 7.943282347242824e-09
+          - 5.011872336272726e-07
+          - 3.16227766016838e-05
+          - 0.00199526231496888
+          - 0.1258925411794167
+          integer: false
+          lower: 1.0e-09
+          upper: 1.0
+          default: 0.15
+        task_scope:
+        - classification
+    skipped_params: {}
+  mlp:
+    task_types:
+    - classification
+    - regression
+    params:
+      activation:
+        kind: categorical
+        categories:
+        - tanh
+        - relu
+        default: relu
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      alpha:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 9.999999999999982e-09
+          - 3.981071705534968e-07
+          - 1.584893192461113e-05
+          - 0.0006309573444801923
+          - 0.025118864315095784
+          - 1.0
+          labels:
+          - '[1e-08,3.981e-07)'
+          - '[3.981e-07,1.585e-05)'
+          - '[1.585e-05,0.000631)'
+          - '[0.000631,0.02512)'
+          - '[0.02512,1]'
+          representative:
+          - 6.309573444801923e-08
+          - 2.5118864315095785e-06
+          - 9.999999999999992e-05
+          - 0.003981071705534968
+          - 0.1584893192461113
+          integer: false
+          lower: 1.0e-08
+          upper: 1.0
+          default: 0.0001
+        task_scope:
+        - classification
+        - regression
+      early_stopping:
+        kind: categorical
+        categories:
+        - valid
+        - train
+        default: valid
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      hidden_layer_depth:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 1.0
+          - 2.0
+          - 3.0
+          - 4.0
+          - 5.0
+          labels:
+          - '[1,2)'
+          - '[2,3)'
+          - '[3,4)'
+          - '[4,5]'
+          representative:
+          - 1.0
+          - 2.0
+          - 3.0
+          - 4.0
+          integer: true
+          lower: 1.0
+          upper: 5.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      learning_rate_init:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 1.0000000000000004e-06
+          - 1.584893192461113e-05
+          - 0.00025118864315095817
+          - 0.003981071705534972
+          - 0.06309573444801937
+          - 1.0
+          labels:
+          - '[1e-06,1.585e-05)'
+          - '[1.585e-05,0.0002512)'
+          - '[0.0002512,0.003981)'
+          - '[0.003981,0.0631)'
+          - '[0.0631,1]'
+          representative:
+          - 3.9810717055349725e-06
+          - 6.309573444801933e-05
+          - 0.0010000000000000002
+          - 0.01584893192461114
+          - 0.2511886431509581
+          integer: false
+          lower: 1.0e-06
+          upper: 1.0
+          default: 0.001
+        task_scope:
+        - classification
+        - regression
+      max_iter:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 1.0
+          - 4.0
+          - 16.0
+          - 63.0
+          - 251.0
+          - 1000.0
+          labels:
+          - '[1,4)'
+          - '[4,16)'
+          - '[16,63)'
+          - '[63,251)'
+          - '[251,1000]'
+          representative:
+          - 2.0
+          - 8.0
+          - 32.0
+          - 126.0
+          - 501.0
+          integer: true
+          lower: 1.0
+          upper: 1000.0
+          default: 200.0
+        task_scope:
+        - classification
+        - regression
+      num_nodes_per_layer:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 8.0
+          - 21.0
+          - 56.0
+          - 147.0
+          - 388.0
+          - 1024.0
+          labels:
+          - '[8,21)'
+          - '[21,56)'
+          - '[56,147)'
+          - '[147,388)'
+          - '[388,1024]'
+          representative:
+          - 13.0
+          - 34.0
+          - 91.0
+          - 239.0
+          - 630.0
+          integer: true
+          lower: 8.0
+          upper: 1024.0
+          default: 32.0
+        task_scope:
+        - classification
+        - regression
+      batch_size:
+        kind: mixed
+        categories:
+        - auto
+        guard:
+          param: batch_size_mode
+          values:
+          - value
+        numeric:
+          scale: log
+          edges:
+          - 4.0
+          - 12.0
+          - 37.0
+          - 111.0
+          - 338.0
+          - 1024.0
+          labels:
+          - '[4,12)'
+          - '[12,37)'
+          - '[37,111)'
+          - '[111,338)'
+          - '[338,1024]'
+          representative:
+          - 7.0
+          - 21.0
+          - 64.0
+          - 194.0
+          - 588.0
+          integer: true
+          lower: 4.0
+          upper: 1024.0
+          default: 200.0
+        task_scope:
+        - classification
+        - regression
+    skipped_params: {}
+  multinomial_nb:
+    task_types:
+    - classification
+    params:
+      alpha:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.0
+          - 20.0
+          - 40.0
+          - 60.0
+          - 80.0
+          - 100.0
+          labels:
+          - '[0,20)'
+          - '[20,40)'
+          - '[40,60)'
+          - '[60,80)'
+          - '[80,100]'
+          representative:
+          - 10.0
+          - 30.0
+          - 50.0
+          - 70.0
+          - 90.0
+          integer: false
+          lower: 0.0
+          upper: 100.0
+          default: 1.0
+        task_scope:
+        - classification
+      fit_prior:
+        kind: categorical
+        categories:
+        - 'True'
+        - 'False'
+        default: 'True'
+        guard: null
+        task_scope:
+        - classification
+    skipped_params: {}
+  passive_aggressive:
+    task_types:
+    - classification
+    - regression
+    params:
+      C:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 1.0000000000000004e-06
+          - 6.309573444801939e-05
+          - 0.003981071705534972
+          - 0.2511886431509581
+          - 15.848931924611122
+          - 999.9999999999998
+          labels:
+          - '[1e-06,6.31e-05)'
+          - '[6.31e-05,0.003981)'
+          - '[0.003981,0.2512)'
+          - '[0.2512,15.85)'
+          - '[15.85,1000]'
+          representative:
+          - 7.94328234724282e-06
+          - 0.0005011872336272725
+          - 0.0316227766016838
+          - 1.9952623149688793
+          - 125.89254117941665
+          integer: false
+          lower: 1.0e-06
+          upper: 1000.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      average:
+        kind: categorical
+        categories:
+        - 'False'
+        - 'True'
+        default: 'False'
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      fit_intercept:
+        kind: categorical
+        categories:
+        - 'True'
+        - 'False'
+        default: 'True'
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      loss:
+        kind: categorical
+        categories:
+        - hinge
+        - squared_hinge
+        - epsilon_insensitive
+        - squared_epsilon_insensitive
+        default: hinge
+        guard: null
+        task_scope:
+        - classification
+        - regression
+        categories_by_task:
+          classification:
+          - hinge
+          - squared_hinge
+          regression:
+          - epsilon_insensitive
+          - squared_epsilon_insensitive
+      max_iter:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 100.0
+          - 251.0
+          - 631.0
+          - 1585.0
+          - 3981.0
+          - 10000.0
+          labels:
+          - '[100,251)'
+          - '[251,631)'
+          - '[631,1585)'
+          - '[1585,3981)'
+          - '[3981,10000]'
+          representative:
+          - 158.0
+          - 398.0
+          - 1000.0
+          - 2512.0
+          - 6310.0
+          integer: true
+          lower: 100.0
+          upper: 10000.0
+          default: 1000.0
+        task_scope:
+        - classification
+        - regression
+      tol:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 9.999999999999997e-06
+          - 6.309573444801928e-05
+          - 0.00039810717055349746
+          - 0.00251188643150958
+          - 0.01584893192461114
+          - 0.10000000000000006
+          labels:
+          - '[1e-05,6.31e-05)'
+          - '[6.31e-05,0.0003981)'
+          - '[0.0003981,0.002512)'
+          - '[0.002512,0.01585)'
+          - '[0.01585,0.1]'
+          representative:
+          - 2.5118864315095788e-05
+          - 0.00015848931924611134
+          - 0.0010000000000000002
+          - 0.006309573444801933
+          - 0.03981071705534975
+          integer: false
+          lower: 1.0e-05
+          upper: 0.1
+          default: 0.0001
+        task_scope:
+        - classification
+        - regression
+    skipped_params: {}
+  qda:
+    task_types:
+    - classification
+    params:
+      reg_param:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.0
+          - 0.2
+          - 0.4
+          - 0.6
+          - 0.8
+          - 1.0
+          labels:
+          - '[0,0.2)'
+          - '[0.2,0.4)'
+          - '[0.4,0.6)'
+          - '[0.6,0.8)'
+          - '[0.8,1]'
+          representative:
+          - 0.1
+          - 0.30000000000000004
+          - 0.5
+          - 0.7
+          - 0.9
+          integer: false
+          lower: 0.0
+          upper: 1.0
+          default: 0.0
+        task_scope:
+        - classification
+      tol:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 1.0000000000000004e-06
+          - 1.0000000000000016e-05
+          - 0.00010000000000000009
+          - 0.0010000000000000002
+          - 0.010000000000000014
+          - 0.10000000000000006
+          labels:
+          - '[1e-06,1e-05)'
+          - '[1e-05,0.0001)'
+          - '[0.0001,0.001)'
+          - '[0.001,0.01)'
+          - '[0.01,0.1]'
+          representative:
+          - 3.1622776601683826e-06
+          - 3.1622776601683836e-05
+          - 0.0003162277660168381
+          - 0.003162277660168382
+          - 0.031622776601683826
+          integer: false
+          lower: 1.0e-06
+          upper: 0.1
+          default: 0.0001
+        task_scope:
+        - classification
+    skipped_params: {}
+  random_forest:
+    task_types:
+    - classification
+    - regression
+    params:
+      bootstrap:
+        kind: categorical
+        categories:
+        - 'True'
+        - 'False'
+        default: 'True'
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      criterion:
+        kind: categorical
+        categories:
+        - gini
+        - entropy
+        - log_loss
+        - squared_error
+        - absolute_error
+        default: gini
+        guard: null
+        task_scope:
+        - classification
+        - regression
+        categories_by_task:
+          classification:
+          - gini
+          - entropy
+          - log_loss
+          regression:
+          - squared_error
+          - absolute_error
+      min_impurity_decrease:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.0
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          labels:
+          - '[0,0.1)'
+          - '[0.1,0.2)'
+          - '[0.2,0.3)'
+          - '[0.3,0.4)'
+          - '[0.4,0.5]'
+          representative:
+          - 0.05
+          - 0.15000000000000002
+          - 0.25
+          - 0.35
+          - 0.45
+          integer: false
+          lower: 0.0
+          upper: 0.5
+          default: 0.0
+        task_scope:
+        - classification
+        - regression
+      min_samples_leaf:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 1.0
+          - 3.0
+          - 8.0
+          - 24.0
+          - 69.0
+          - 200.0
+          labels:
+          - '[1,3)'
+          - '[3,8)'
+          - '[8,24)'
+          - '[24,69)'
+          - '[69,200]'
+          representative:
+          - 2.0
+          - 5.0
+          - 14.0
+          - 41.0
+          - 117.0
+          integer: true
+          lower: 1.0
+          upper: 200.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      min_samples_split:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 2.0
+          - 5.0
+          - 11.0
+          - 24.0
+          - 56.0
+          - 128.0
+          labels:
+          - '[2,5)'
+          - '[5,11)'
+          - '[11,24)'
+          - '[24,56)'
+          - '[56,128]'
+          representative:
+          - 3.0
+          - 7.0
+          - 16.0
+          - 37.0
+          - 85.0
+          integer: true
+          lower: 2.0
+          upper: 128.0
+          default: 2.0
+        task_scope:
+        - classification
+        - regression
+      n_estimators:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 10.0
+          - 29.0
+          - 83.0
+          - 240.0
+          - 693.0
+          - 2000.0
+          labels:
+          - '[10,29)'
+          - '[29,83)'
+          - '[83,240)'
+          - '[240,693)'
+          - '[693,2000]'
+          representative:
+          - 17.0
+          - 49.0
+          - 141.0
+          - 408.0
+          - 1177.0
+          integer: true
+          lower: 10.0
+          upper: 2000.0
+          default: 100.0
+        task_scope:
+        - classification
+        - regression
+      max_depth:
+        kind: mixed
+        categories:
+        - None
+        guard:
+          param: max_depth_mode
+          values:
+          - value
+        numeric:
+          scale: log
+          edges:
+          - 1.0
+          - 2.0
+          - 5.0
+          - 10.0
+          - 23.0
+          - 50.0
+          labels:
+          - '[1,2)'
+          - '[2,5)'
+          - '[5,10)'
+          - '[10,23)'
+          - '[23,50]'
+          representative:
+          - 1.0
+          - 3.0
+          - 7.0
+          - 15.0
+          - 34.0
+          integer: true
+          lower: 1.0
+          upper: 50.0
+          default: 10.0
+        task_scope:
+        - classification
+        - regression
+      max_features:
+        kind: mixed
+        categories:
+        - sqrt
+        - log2
+        - None
+        guard:
+          param: max_features_mode
+          values:
+          - fraction
+        numeric:
+          scale: linear
+          edges:
+          - 1.0e-06
+          - 0.2000008
+          - 0.4000006
+          - 0.6000004
+          - 0.8000002
+          - 1.0
+          labels:
+          - '[1e-06,0.2)'
+          - '[0.2,0.4)'
+          - '[0.4,0.6)'
+          - '[0.6,0.8)'
+          - '[0.8,1]'
+          representative:
+          - 0.1000009
+          - 0.3000007
+          - 0.5000005
+          - 0.7000003
+          - 0.9000001
+          integer: false
+          lower: 1.0e-06
+          upper: 1.0
+          default: 0.5
+        task_scope:
+        - classification
+        - regression
+      max_leaf_nodes:
+        kind: mixed
+        categories:
+        - None
+        guard:
+          param: max_leaf_nodes_mode
+          values:
+          - value
+        numeric:
+          scale: log
+          edges:
+          - 2.0
+          - 16.0
+          - 128.0
+          - 1024.0
+          - 8192.0
+          - 65536.0
+          labels:
+          - '[2,16)'
+          - '[16,128)'
+          - '[128,1024)'
+          - '[1024,8192)'
+          - '[8192,65536]'
+          representative:
+          - 6.0
+          - 45.0
+          - 362.0
+          - 2896.0
+          - 23170.0
+          integer: true
+          lower: 2.0
+          upper: 65536.0
+          default: 31.0
+        task_scope:
+        - classification
+        - regression
+    skipped_params: {}
+  ridge:
+    task_types:
+    - classification
+    - regression
+    params:
+      alpha:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 0.010000000000000004
+          - 0.06309573444801937
+          - 0.39810717055349754
+          - 2.5118864315095815
+          - 15.84893192461115
+          - 100.00000000000013
+          labels:
+          - '[0.01,0.0631)'
+          - '[0.0631,0.3981)'
+          - '[0.3981,2.512)'
+          - '[2.512,15.85)'
+          - '[15.85,100]'
+          representative:
+          - 0.025118864315095815
+          - 0.15848931924611148
+          - 1.0000000000000007
+          - 6.309573444801937
+          - 39.81071705534977
+          integer: false
+          lower: 0.01
+          upper: 100.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      fit_intercept:
+        kind: categorical
+        categories:
+        - 'True'
+        - 'False'
+        default: 'True'
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      solver:
+        kind: categorical
+        categories:
+        - auto
+        - svd
+        - cholesky
+        - lsqr
+        - sag
+        - saga
+        default: auto
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      tol:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 9.999999999999997e-06
+          - 6.309573444801928e-05
+          - 0.00039810717055349746
+          - 0.00251188643150958
+          - 0.01584893192461114
+          - 0.10000000000000006
+          labels:
+          - '[1e-05,6.31e-05)'
+          - '[6.31e-05,0.0003981)'
+          - '[0.0003981,0.002512)'
+          - '[0.002512,0.01585)'
+          - '[0.01585,0.1]'
+          representative:
+          - 2.5118864315095788e-05
+          - 0.00015848931924611134
+          - 0.0010000000000000002
+          - 0.006309573444801933
+          - 0.03981071705534975
+          integer: false
+          lower: 1.0e-05
+          upper: 0.1
+          default: 0.0001
+        task_scope:
+        - classification
+        - regression
+    skipped_params: {}
+  sgd:
+    task_types:
+    - classification
+    - regression
+    params:
+      alpha:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 9.999999999999994e-08
+          - 2.5118864315095806e-06
+          - 6.309573444801928e-05
+          - 0.0015848931924611108
+          - 0.03981071705534969
+          - 1.0
+          labels:
+          - '[1e-07,2.512e-06)'
+          - '[2.512e-06,6.31e-05)'
+          - '[6.31e-05,0.001585)'
+          - '[0.001585,0.03981)'
+          - '[0.03981,1]'
+          representative:
+          - 5.011872336272722e-07
+          - 1.258925411794167e-05
+          - 0.00031622776601683756
+          - 0.007943282347242805
+          - 0.1995262314968879
+          integer: false
+          lower: 1.0e-07
+          upper: 1.0
+          default: 0.0001
+        task_scope:
+        - classification
+        - regression
+      average:
+        kind: categorical
+        categories:
+        - 'False'
+        - 'True'
+        default: 'False'
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      eta0:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 9.999999999999994e-08
+          - 2.5118864315095806e-06
+          - 6.309573444801928e-05
+          - 0.0015848931924611108
+          - 0.03981071705534969
+          - 1.0
+          labels:
+          - '[1e-07,2.512e-06)'
+          - '[2.512e-06,6.31e-05)'
+          - '[6.31e-05,0.001585)'
+          - '[0.001585,0.03981)'
+          - '[0.03981,1]'
+          representative:
+          - 5.011872336272722e-07
+          - 1.258925411794167e-05
+          - 0.00031622776601683756
+          - 0.007943282347242805
+          - 0.1995262314968879
+          integer: false
+          lower: 1.0e-07
+          upper: 1.0
+          default: 0.01
+        task_scope:
+        - classification
+        - regression
+      learning_rate:
+        kind: categorical
+        categories:
+        - optimal
+        - invscaling
+        - constant
+        - adaptive
+        default: invscaling
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      loss:
+        kind: categorical
+        categories:
+        - hinge
+        - log_loss
+        - modified_huber
+        - squared_hinge
+        - perceptron
+        - squared_error
+        - huber
+        - epsilon_insensitive
+        - squared_epsilon_insensitive
+        default: log_loss
+        guard: null
+        task_scope:
+        - classification
+        - regression
+        categories_by_task:
+          classification:
+          - hinge
+          - log_loss
+          - modified_huber
+          - squared_hinge
+          - perceptron
+          regression:
+          - squared_error
+          - huber
+          - epsilon_insensitive
+          - squared_epsilon_insensitive
+      penalty:
+        kind: categorical
+        categories:
+        - l1
+        - l2
+        - elasticnet
+        default: l2
+        guard: null
+        task_scope:
+        - classification
+        - regression
+      tol:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 9.999999999999997e-06
+          - 6.309573444801928e-05
+          - 0.00039810717055349746
+          - 0.00251188643150958
+          - 0.01584893192461114
+          - 0.10000000000000006
+          labels:
+          - '[1e-05,6.31e-05)'
+          - '[6.31e-05,0.0003981)'
+          - '[0.0003981,0.002512)'
+          - '[0.002512,0.01585)'
+          - '[0.01585,0.1]'
+          representative:
+          - 2.5118864315095788e-05
+          - 0.00015848931924611134
+          - 0.0010000000000000002
+          - 0.006309573444801933
+          - 0.03981071705534975
+          integer: false
+          lower: 1.0e-05
+          upper: 0.1
+          default: 0.0001
+        task_scope:
+        - classification
+        - regression
+      l1_ratio:
+        kind: numeric
+        categories: null
+        guard:
+          param: penalty
+          values:
+          - elasticnet
+        numeric:
+          scale: log
+          edges:
+          - 1.0000000000000007e-09
+          - 6.30957344480194e-08
+          - 3.9810717055349725e-06
+          - 0.00025118864315095817
+          - 0.015848931924611127
+          - 1.0
+          labels:
+          - '[1e-09,6.31e-08)'
+          - '[6.31e-08,3.981e-06)'
+          - '[3.981e-06,0.0002512)'
+          - '[0.0002512,0.01585)'
+          - '[0.01585,1]'
+          representative:
+          - 7.943282347242824e-09
+          - 5.011872336272726e-07
+          - 3.16227766016838e-05
+          - 0.00199526231496888
+          - 0.1258925411794167
+          integer: false
+          lower: 1.0e-09
+          upper: 1.0
+          default: 0.15
+        task_scope:
+        - classification
+        - regression
+      power_t:
+        kind: numeric
+        categories: null
+        guard:
+          param: learning_rate
+          values:
+          - invscaling
+        numeric:
+          scale: linear
+          edges:
+          - 1.0e-05
+          - 0.20000800000000002
+          - 0.40000600000000003
+          - 0.600004
+          - 0.800002
+          - 1.0
+          labels:
+          - '[1e-05,0.2)'
+          - '[0.2,0.4)'
+          - '[0.4,0.6)'
+          - '[0.6,0.8)'
+          - '[0.8,1]'
+          representative:
+          - 0.10000900000000001
+          - 0.300007
+          - 0.500005
+          - 0.7000029999999999
+          - 0.900001
+          integer: false
+          lower: 1.0e-05
+          upper: 1.0
+          default: 0.5
+        task_scope:
+        - classification
+        - regression
+      epsilon:
+        kind: numeric
+        categories: null
+        guard:
+          param: loss
+          values:
+          - huber
+          - epsilon_insensitive
+          - squared_epsilon_insensitive
+        numeric:
+          scale: log
+          edges:
+          - 9.999999999999997e-06
+          - 6.309573444801928e-05
+          - 0.00039810717055349746
+          - 0.00251188643150958
+          - 0.01584893192461114
+          - 0.10000000000000006
+          labels:
+          - '[1e-05,6.31e-05)'
+          - '[6.31e-05,0.0003981)'
+          - '[0.0003981,0.002512)'
+          - '[0.002512,0.01585)'
+          - '[0.01585,0.1]'
+          representative:
+          - 2.5118864315095788e-05
+          - 0.00015848931924611134
+          - 0.0010000000000000002
+          - 0.006309573444801933
+          - 0.03981071705534975
+          integer: false
+          lower: 1.0e-05
+          upper: 0.1
+          default: 0.0001
+        task_scope:
+        - regression
+    skipped_params: {}
+  xgboost:
+    task_types:
+    - classification
+    - regression
+    params:
+      colsample_bytree:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.1
+          - 0.28
+          - 0.45999999999999996
+          - 0.64
+          - 0.82
+          - 1.0
+          labels:
+          - '[0.1,0.28)'
+          - '[0.28,0.46)'
+          - '[0.46,0.64)'
+          - '[0.64,0.82)'
+          - '[0.82,1]'
+          representative:
+          - 0.19
+          - 0.37
+          - 0.55
+          - 0.73
+          - 0.9099999999999999
+          integer: false
+          lower: 0.1
+          upper: 1.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      gamma:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.0
+          - 10.0
+          - 20.0
+          - 30.0
+          - 40.0
+          - 50.0
+          labels:
+          - '[0,10)'
+          - '[10,20)'
+          - '[20,30)'
+          - '[30,40)'
+          - '[40,50]'
+          representative:
+          - 5.0
+          - 15.0
+          - 25.0
+          - 35.0
+          - 45.0
+          integer: false
+          lower: 0.0
+          upper: 50.0
+          default: 0.0
+        task_scope:
+        - classification
+        - regression
+      learning_rate:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 9.999999999999997e-06
+          - 0.00025118864315095774
+          - 0.00630957344480193
+          - 0.15848931924611115
+          - 3.981071705534971
+          - 100.00000000000004
+          labels:
+          - '[1e-05,0.0002512)'
+          - '[0.0002512,0.00631)'
+          - '[0.00631,0.1585)'
+          - '[0.1585,3.981)'
+          - '[3.981,100]'
+          representative:
+          - 5.011872336272719e-05
+          - 0.0012589254117941662
+          - 0.031622776601683764
+          - 0.7943282347242808
+          - 19.952623149688797
+          integer: false
+          lower: 1.0e-05
+          upper: 100.0
+          default: 0.1
+        task_scope:
+        - classification
+        - regression
+      max_depth:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 1.0
+          - 2.0
+          - 5.0
+          - 10.0
+          - 23.0
+          - 50.0
+          labels:
+          - '[1,2)'
+          - '[2,5)'
+          - '[5,10)'
+          - '[10,23)'
+          - '[23,50]'
+          representative:
+          - 1.0
+          - 3.0
+          - 7.0
+          - 15.0
+          - 34.0
+          integer: true
+          lower: 1.0
+          upper: 50.0
+          default: 6.0
+        task_scope:
+        - classification
+        - regression
+      min_child_weight:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.0
+          - 20.0
+          - 40.0
+          - 60.0
+          - 80.0
+          - 100.0
+          labels:
+          - '[0,20)'
+          - '[20,40)'
+          - '[40,60)'
+          - '[60,80)'
+          - '[80,100]'
+          representative:
+          - 10.0
+          - 30.0
+          - 50.0
+          - 70.0
+          - 90.0
+          integer: false
+          lower: 0.0
+          upper: 100.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      n_estimators:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: log
+          edges:
+          - 10.0
+          - 29.0
+          - 83.0
+          - 240.0
+          - 693.0
+          - 2000.0
+          labels:
+          - '[10,29)'
+          - '[29,83)'
+          - '[83,240)'
+          - '[240,693)'
+          - '[693,2000]'
+          representative:
+          - 17.0
+          - 49.0
+          - 141.0
+          - 408.0
+          - 1177.0
+          integer: true
+          lower: 10.0
+          upper: 2000.0
+          default: 100.0
+        task_scope:
+        - classification
+        - regression
+      reg_alpha:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.0
+          - 20.0
+          - 40.0
+          - 60.0
+          - 80.0
+          - 100.0
+          labels:
+          - '[0,20)'
+          - '[20,40)'
+          - '[40,60)'
+          - '[60,80)'
+          - '[80,100]'
+          representative:
+          - 10.0
+          - 30.0
+          - 50.0
+          - 70.0
+          - 90.0
+          integer: false
+          lower: 0.0
+          upper: 100.0
+          default: 0.0
+        task_scope:
+        - classification
+        - regression
+      reg_lambda:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.0
+          - 204.8
+          - 409.6
+          - 614.4
+          - 819.2
+          - 1024.0
+          labels:
+          - '[0,204.8)'
+          - '[204.8,409.6)'
+          - '[409.6,614.4)'
+          - '[614.4,819.2)'
+          - '[819.2,1024]'
+          representative:
+          - 102.4
+          - 307.20000000000005
+          - 512.0
+          - 716.8
+          - 921.6
+          integer: false
+          lower: 0.0
+          upper: 1024.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+      subsample:
+        kind: numeric
+        categories: null
+        guard: null
+        numeric:
+          scale: linear
+          edges:
+          - 0.0
+          - 0.2
+          - 0.4
+          - 0.6
+          - 0.8
+          - 1.0
+          labels:
+          - '[0,0.2)'
+          - '[0.2,0.4)'
+          - '[0.4,0.6)'
+          - '[0.6,0.8)'
+          - '[0.8,1]'
+          representative:
+          - 0.1
+          - 0.30000000000000004
+          - 0.5
+          - 0.7
+          - 0.9
+          integer: false
+          lower: 0.0
+          upper: 1.0
+          default: 1.0
+        task_scope:
+        - classification
+        - regression
+    skipped_params: {}

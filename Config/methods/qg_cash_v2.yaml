@@ -1,0 +1,147 @@
+# ===================================================================
+# QG-CASH v2 默认配置：V5-C + 四组可独立开关的改进
+# ===================================================================
+# 依据：experiences/7.QG_CASH_Results/方案_QG-CASH_v2_分类第一改进路线.md
+#
+# 与 qg_cash.yaml（V5-C，**保持不动**）的差别全部集中在 second_stage 的
+# 下面这组键上；除 T 两段式外，把每个键设回 V5-C 的取值，v2 与 V5-C
+# 行为逐位相同。
+#
+# 2026-11-09 起，v2 的默认行为改为**两段式**（T 开关，默认打开）：
+#   第一阶段（前 50 次评估）：严格按 queue_index 把 CASH-CRS 推荐队列
+#       整条评估完；不施加 V5-C 的同族≤2/同源≤2 筛选。
+#   第二阶段（后 50 次评估）：队列耗尽后才开始 LLM 生成。
+#   incumbent 从第一条队列配置开始维护，跨阶段延续；判据与最终对比表
+#   一致——分类 accuracy、回归 r2（同一验证集上等价于 MSE）。
+#   CASH-CRS 的推荐配置完全复用 profiles/default.yaml（top_k_config=50），
+#   v2 只消费队列，不修改推荐器配置。
+#   要退回 V5-C 的 15/85 多样性热启动：warm_mode: "diverse"，
+#   n_initial: 15，n_free: 85。
+#
+#   A 选择去偏   selection_mode: loss_first（默认关闭）
+#       阶段 1 离线回放（2026-11-09）显示 one_se 不改善 accuracy/第一数，
+#       反而使严格第一 R6 4→2、R7 2→0，故默认保持 V5-C 的 loss_first。
+#       备选：logloss_first（改善 log_loss/平均名次，但第一数净减）/ one_se。
+#       原依据：QG 分类验证→测试 gap 中位 0.0065，CASH-CRS 只有 0.0037。
+#
+#   B 队列补位   queue_slots: 20, queue_slot_policy: even,
+#                queue_slot_patience: 8
+#       从 85 个生成槽里划出 20 个，换成“下一条未评估的检索队列配置”
+#       （确定性动作，不调用 LLM），总预算仍是 100。
+#       依据：QG 输给 CASH-CRS 的 4 个分类数据集，CRS 的最优配置出现在它
+#       第 33/33/34/41 次评估；QG 的 15 条热启动最深只摸到队列第 17 位。
+#       耐心 8：连续 8 条补位槽没刷新最优就永久关闭，剩余槽还给 LLM。
+#
+#   C 换族覆盖   switch_rule: least_evaluated
+#       switch 槽只允许评估次数最少的族，保证被冷落的族一定再试一次。
+#       依据：obesity 上 lightgbm 29 次 / extra_trees 2 次，赢家是 extra_trees。
+#       family_cap=0 关闭（它是另一条备选规则，做消融时再打开）。
+#
+#   D 槽位配比   cycle_classification: 3:1:1
+#       依据：exploit 槽命中率 10.8%、switch 2.7%、explore 1.0%。
+#
+#   E 精修锚点   exploit_anchor: best（缺省，与 V5-C 相同）
+#       改为 queue 时，精修槽以“队列来源的验证最优”为起点。证据较弱，
+#       默认关闭，留作消融。
+#
+# 失败处理与 V5-C 相同：不可执行提议带原因修复一次；仍失败用下一条未评估
+# 队列配置补位，不用随机配置顶替。
+# ===================================================================
+extends:
+  - common.yaml
+  - ../llm.yaml
+
+dataset: iris_61
+max_iterations: 100
+config_file_name: "qg_cash_v2_{dataset}"
+
+paths:
+  prompts_dir: "Methods/_results/prompts"
+
+method_options:
+  profile: default
+  profiles_dir: "Config/cash_crs/profiles"
+  meta_feature_source: "auto"
+  model: "deepseek-flash"
+
+second_stage:
+  engine: "qgen_v2"
+  policy: "queue_ladder"      # 父类校验用；QGCASH 内部改为 qgen
+
+  landscape_db_path: "DATA/Knowledge/ktg_cash/v1/blocks.holdout.db"
+  families_path: "DATA/Knowledge/ktg_cash/families.yaml"
+  intervals_path: "DATA/Knowledge/ktg_cash/intervals.yaml"
+  family_prior_path: "DATA/Knowledge/ktg_cash/v1/family_prior.json"
+  family_dependence_path: "DATA/Knowledge/ktg_cash/v1/family_dependence.json"
+
+  # ── 预算形状：WARM 50 / GENERATE 50（两段式，T 开关）──
+  # 第一阶段把 CASH-CRS 的 50 条推荐队列全部评估完；队列不足 50 条时，
+  # 剩余预算自动转给 LLM，不补随机配置。
+  # 退回 V5-C：n_initial: 15 / n_free: 85，并把 warm_mode 设为 "diverse"。
+  n_initial: 50
+  n_free: 50
+  n_queue_per_round: 4        # 被 QGCASH 清零
+  n_perturb_per_round: 1      # 被 QGCASH 清零
+  n_terrain_per_round: 0
+  n_candidates_per_round: 1
+  queue_limit: null
+  queue_patience: 0
+  coverage_evals: 0
+  coverage_family_cap: 0
+  coverage_all_families: false
+  exploit_families: 0
+  scale_first: false
+  edge_first: false
+  enable_recombine: false
+  enable_joint: false
+
+  # ── v2 改进开关 ──
+  # T 两段式：整条队列先评估完，再进 LLM。默认打开。
+  # "diverse" = 退回 V5-C 的 15 条多样性热启动。
+  warm_mode: "full_queue"
+  # B 队列补位与两段式冲突（队列已在第一阶段全部评估），默认关闭；
+  # 只在 warm_mode: "diverse" 的消融里才打开。
+  queue_slots: 0
+  queue_slot_policy: "even"
+  queue_slot_patience: 8
+  # C 默认关闭，保持 V5-C 行为；消融时改 "least_evaluated"。
+  switch_rule: "any"
+  family_cap: 0.0
+  exploit_anchor: "best"
+  # 2026-11-09 阶段 1 离线回放后改回：one_se 使严格第一 R6 4→2、R7 2→0，
+  # log_loss 虽改善但不解决 accuracy/第一数问题；loss_first = 原 V5-C 行为。
+  # 证据见 experiences/7.QG_CASH_Results/报告_QG-CASH_v2_阶段1_离线选择回放.md
+  selection_mode: "loss_first"
+  # D 默认关闭（保持 V5-C）：分类 2:2:1、回归 3:1:1。
+  # 消融时再改 cycle_classification: "3:1:1"。
+  # 必须加引号：--set 的值走 yaml.safe_load，"2:2:1" 会被当成 60 进制整数。
+  cycle_classification: "2:2:1"
+  cycle_regression: "3:1:1"
+  warm_family_cap: 2
+  warm_source_cap: 2
+
+  # ── 生成上下文 ──
+  free_first: true
+  free_families: 0
+  free_temperature: 0.8
+  recent_window: 8
+  queue_reference: 25
+  family_top: 12
+  explore_novelty: 3
+
+  # ── 选择口径：runner 会读 selection_mode；这里的 selection_rule 仍是父类
+  #    v5 的族提示开关，保持 argmin 不启用。──
+  selection_rule: "argmin"
+  selection_band: 0.02
+
+  shrinkage_lambda: 3.0
+  composite_k: 3
+
+  on_llm_failure: "abort"
+  repair_attempts: 1
+  require_llm: true
+
+  temperature: 0.2
+  max_tokens: 8192
+  llm_seed: null
+  save_prompt: true

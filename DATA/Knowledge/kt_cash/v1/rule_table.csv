@@ -1,0 +1,653 @@
+rule_id,family,param,from_bucket,to_bucket,from_label,to_label,direction,condition,effect_z,effect_iqr,support_datasets,sign_consistency,n_observations,status,reason
+adaboost|learning_rate|b0>b1,adaboost,learning_rate,b0,b1,"[0.01,0.0631)","[0.0631,0.3981)",increase,,0.002722,0.378053,52,0.538462,836,no_rule,跨数据集效应绝对值 0.003 低于阈值 0.1
+adaboost|learning_rate|b1>b2,adaboost,learning_rate,b1,b2,"[0.0631,0.3981)","[0.3981,2.512)",increase,,0.017076,0.468144,64,0.59375,891,no_rule,跨数据集效应绝对值 0.017 低于阈值 0.1
+adaboost|learning_rate|b2>b3,adaboost,learning_rate,b2,b3,"[0.3981,2.512)","[2.512,15.85)",increase,,-3.733555,4.396889,9,0.777778,108,confirmed,
+adaboost|learning_rate|b2>b3@nr_inst:low,adaboost,learning_rate,b2,b3,"[0.3981,2.512)","[2.512,15.85)",increase,nr_inst:low,-2.367459,4.478282,8,0.75,96,confirmed,nr_inst=low 分层效应与全局中位数相差 1.37
+adaboost|learning_rate|b3>b4,adaboost,learning_rate,b3,b4,"[2.512,15.85)","[15.85,100]",increase,,1.896346,3.721406,7,0.857143,84,confirmed,
+adaboost|loss|c:linear>c:exponential,adaboost,loss,c:linear,c:exponential,linear,exponential,switch,,-0.578054,0.117424,2,1.0,19,no_rule,支持数据集 2 个，低于最低要求 3
+adaboost|loss|c:linear>c:square,adaboost,loss,c:linear,c:square,linear,square,switch,,-0.059576,0.276022,2,0.5,23,no_rule,跨数据集效应绝对值 0.060 低于阈值 0.1
+adaboost|loss|c:square>c:exponential,adaboost,loss,c:square,c:exponential,square,exponential,switch,,-0.518478,0.393446,2,1.0,22,no_rule,支持数据集 2 个，低于最低要求 3
+adaboost|max_depth|b0>b1,adaboost,max_depth,b0,b1,"[1,3)","[3,5)",increase,,-0.000844,0.660073,9,0.555556,145,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+adaboost|max_depth|b0>b1@nr_inst:mid,adaboost,max_depth,b0,b1,"[1,3)","[3,5)",increase,nr_inst:mid,0.471397,0.885432,4,0.75,62,tentative,nr_inst=mid 分层效应与全局中位数相差 0.47
+adaboost|max_depth|b1>b2,adaboost,max_depth,b1,b2,"[3,5)","[5,6)",increase,,0.000649,0.058951,18,0.555556,257,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+adaboost|max_depth|b2>b3,adaboost,max_depth,b2,b3,"[5,6)","[6,8)",increase,,0.0,0.029672,16,0.5625,239,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+adaboost|max_depth|b3>b4,adaboost,max_depth,b3,b4,"[6,8)","[8,10]",increase,,0.006165,0.049201,22,0.636364,372,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+adaboost|n_estimators|b0>b1,adaboost,n_estimators,b0,b1,"[10,22)","[22,48)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+adaboost|n_estimators|b1>b2,adaboost,n_estimators,b1,b2,"[22,48)","[48,105)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+adaboost|n_estimators|b2>b3,adaboost,n_estimators,b2,b3,"[48,105)","[105,229)",increase,,-0.014421,0.41527,15,0.733333,223,no_rule,跨数据集效应绝对值 0.014 低于阈值 0.1
+adaboost|n_estimators|b2>b3@nr_inst:low,adaboost,n_estimators,b2,b3,"[48,105)","[105,229)",increase,nr_inst:low,-0.844079,0.994144,4,1.0,57,tentative,nr_inst=low 分层效应与全局中位数相差 0.83
+adaboost|n_estimators|b3>b4,adaboost,n_estimators,b3,b4,"[105,229)","[229,500]",increase,,0.000604,0.082716,38,0.552632,830,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+bernoulli_nb|alpha|b0>b1,bernoulli_nb,alpha,b0,b1,"[0,20)","[20,40)",increase,,-0.109952,0.378477,32,0.71875,2877,confirmed,
+bernoulli_nb|alpha|b1>b2,bernoulli_nb,alpha,b1,b2,"[20,40)","[40,60)",increase,,-0.093721,0.212703,29,0.827586,555,no_rule,跨数据集效应绝对值 0.094 低于阈值 0.1
+bernoulli_nb|alpha|b2>b3,bernoulli_nb,alpha,b2,b3,"[40,60)","[60,80)",increase,,1.422025,0.0,1,1.0,12,no_rule,支持数据集 1 个，低于最低要求 3
+bernoulli_nb|alpha|b3>b4,bernoulli_nb,alpha,b3,b4,"[60,80)","[80,100]",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+bernoulli_nb|binarize|b0>b1,bernoulli_nb,binarize,b0,b1,"[0,0.2)","[0.2,0.4)",increase,,0.136854,0.451361,34,0.764706,1584,confirmed,
+bernoulli_nb|binarize|b1>b2,bernoulli_nb,binarize,b1,b2,"[0.2,0.4)","[0.4,0.6)",increase,,-0.048236,0.71559,34,0.705882,1143,no_rule,跨数据集效应绝对值 0.048 低于阈值 0.1
+bernoulli_nb|binarize|b1>b2@nr_inst:high,bernoulli_nb,binarize,b1,b2,"[0.2,0.4)","[0.4,0.6)",increase,nr_inst:high,-0.366191,0.767458,4,1.0,129,tentative,nr_inst=high 分层效应与全局中位数相差 0.32
+bernoulli_nb|binarize|b2>b3,bernoulli_nb,binarize,b2,b3,"[0.4,0.6)","[0.6,0.8)",increase,,0.0,0.353671,32,0.53125,1070,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+bernoulli_nb|binarize|b2>b3@nr_inst:high,bernoulli_nb,binarize,b2,b3,"[0.4,0.6)","[0.6,0.8)",increase,nr_inst:high,-0.205505,0.267555,4,0.75,129,tentative,nr_inst=high 分层效应与全局中位数相差 0.21
+bernoulli_nb|binarize|b3>b4,bernoulli_nb,binarize,b3,b4,"[0.6,0.8)","[0.8,1]",increase,,-0.192464,0.580241,29,0.758621,1126,confirmed,
+bernoulli_nb|fit_prior|c:True>c:False,bernoulli_nb,fit_prior,c:True,c:False,True,False,switch,,-0.005839,0.265645,42,0.595238,3477,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+catboost|border_count|b0>b1,catboost,border_count,b0,b1,"[32,77)","[77,121)",increase,,0.006958,0.054878,21,0.714286,341,no_rule,跨数据集效应绝对值 0.007 低于阈值 0.1
+catboost|border_count|b1>b2,catboost,border_count,b1,b2,"[77,121)","[121,166)",increase,,-0.007889,0.063929,20,0.7,277,no_rule,跨数据集效应绝对值 0.008 低于阈值 0.1
+catboost|border_count|b2>b3,catboost,border_count,b2,b3,"[121,166)","[166,210)",increase,,-0.000715,0.08637,19,0.526316,313,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+catboost|border_count|b3>b4,catboost,border_count,b3,b4,"[166,210)","[210,255]",increase,,0.0,0.025103,33,0.515152,448,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+catboost|depth|b0>b1,catboost,depth,b0,b1,"[1,3)","[3,5)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+catboost|depth|b1>b2,catboost,depth,b1,b2,"[3,5)","[5,6)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+catboost|depth|b2>b3,catboost,depth,b2,b3,"[5,6)","[6,8)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+catboost|depth|b3>b4,catboost,depth,b3,b4,"[6,8)","[8,10]",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+catboost|iterations|b0>b1,catboost,iterations,b0,b1,"[10,29)","[29,83)",increase,,-0.003538,0.023866,16,0.625,329,no_rule,跨数据集效应绝对值 0.004 低于阈值 0.1
+catboost|iterations|b1>b2,catboost,iterations,b1,b2,"[29,83)","[83,240)",increase,,0.016226,0.088177,23,0.652174,394,no_rule,跨数据集效应绝对值 0.016 低于阈值 0.1
+catboost|iterations|b2>b3,catboost,iterations,b2,b3,"[83,240)","[240,693)",increase,,0.001613,0.065915,21,0.52381,280,no_rule,跨数据集效应绝对值 0.002 低于阈值 0.1
+catboost|iterations|b3>b4,catboost,iterations,b3,b4,"[240,693)","[693,2000]",increase,,-0.016054,0.044153,22,0.681818,322,no_rule,跨数据集效应绝对值 0.016 低于阈值 0.1
+catboost|l2_leaf_reg|b0>b1,catboost,l2_leaf_reg,b0,b1,"[0.01,0.0631)","[0.0631,0.3981)",increase,,0.001411,0.022016,25,0.56,432,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+catboost|l2_leaf_reg|b1>b2,catboost,l2_leaf_reg,b1,b2,"[0.0631,0.3981)","[0.3981,2.512)",increase,,1.287793,1.927456,35,0.8,2119,confirmed,
+catboost|l2_leaf_reg|b1>b2@nr_inst:high,catboost,l2_leaf_reg,b1,b2,"[0.0631,0.3981)","[0.3981,2.512)",increase,nr_inst:high,1.538814,1.197494,16,0.9375,1015,confirmed,nr_inst=high 分层效应与全局中位数相差 0.25
+catboost|l2_leaf_reg|b2>b3,catboost,l2_leaf_reg,b2,b3,"[0.3981,2.512)","[2.512,15.85)",increase,,-0.006107,0.09064,220,0.577273,39248,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+catboost|l2_leaf_reg|b3>b4,catboost,l2_leaf_reg,b3,b4,"[2.512,15.85)","[15.85,100]",increase,,-1.362429,1.94551,28,0.892857,2356,confirmed,
+catboost|l2_leaf_reg|b3>b4@nr_inst:high,catboost,l2_leaf_reg,b3,b4,"[2.512,15.85)","[15.85,100]",increase,nr_inst:high,-2.223081,0.661867,9,1.0,1009,confirmed,nr_inst=high 分层效应与全局中位数相差 0.86
+catboost|learning_rate|b0>b1,catboost,learning_rate,b0,b1,"[0.001,0.003981)","[0.003981,0.01585)",increase,,1.915906,1.950777,18,0.777778,1299,confirmed,
+catboost|learning_rate|b0>b1@nr_inst:high,catboost,learning_rate,b0,b1,"[0.001,0.003981)","[0.003981,0.01585)",increase,nr_inst:high,2.148039,0.361574,6,1.0,574,confirmed,nr_inst=high 分层效应与全局中位数相差 0.23
+catboost|learning_rate|b1>b2,catboost,learning_rate,b1,b2,"[0.003981,0.01585)","[0.01585,0.0631)",increase,,0.043528,0.332861,208,0.668269,33157,no_rule,跨数据集效应绝对值 0.044 低于阈值 0.1
+catboost|learning_rate|b1>b2@nr_inst:high,catboost,learning_rate,b1,b2,"[0.003981,0.01585)","[0.01585,0.0631)",increase,nr_inst:high,0.247919,0.666186,78,0.820513,12818,confirmed,nr_inst=high 分层效应与全局中位数相差 0.20
+catboost|learning_rate|b2>b3,catboost,learning_rate,b2,b3,"[0.01585,0.0631)","[0.0631,0.2512)",increase,,-0.003763,0.132571,224,0.571429,24518,no_rule,跨数据集效应绝对值 0.004 低于阈值 0.1
+catboost|learning_rate|b3>b4,catboost,learning_rate,b3,b4,"[0.0631,0.2512)","[0.2512,1]",increase,,-1.50184,1.851762,47,0.808511,1511,confirmed,
+catboost|learning_rate|b3>b4@nr_inst:high,catboost,learning_rate,b3,b4,"[0.0631,0.2512)","[0.2512,1]",increase,nr_inst:high,-1.738352,1.112531,24,0.833333,805,confirmed,nr_inst=high 分层效应与全局中位数相差 0.24
+decision_tree|criterion|c:absolute_error>c:friedman_mse,decision_tree,criterion,c:absolute_error,c:friedman_mse,absolute_error,friedman_mse,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|criterion|c:entropy>c:absolute_error,decision_tree,criterion,c:entropy,c:absolute_error,entropy,absolute_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|criterion|c:entropy>c:friedman_mse,decision_tree,criterion,c:entropy,c:friedman_mse,entropy,friedman_mse,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|criterion|c:entropy>c:log_loss,decision_tree,criterion,c:entropy,c:log_loss,entropy,log_loss,switch,,0.095565,0.095565,2,0.5,53,no_rule,跨数据集效应绝对值 0.096 低于阈值 0.1
+decision_tree|criterion|c:entropy>c:squared_error,decision_tree,criterion,c:entropy,c:squared_error,entropy,squared_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|criterion|c:gini>c:absolute_error,decision_tree,criterion,c:gini,c:absolute_error,gini,absolute_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|criterion|c:gini>c:entropy,decision_tree,criterion,c:gini,c:entropy,gini,entropy,switch,,-0.030117,0.368632,72,0.527778,17565,no_rule,跨数据集效应绝对值 0.030 低于阈值 0.1
+decision_tree|criterion|c:gini>c:friedman_mse,decision_tree,criterion,c:gini,c:friedman_mse,gini,friedman_mse,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|criterion|c:gini>c:log_loss,decision_tree,criterion,c:gini,c:log_loss,gini,log_loss,switch,,0.0,0.0,2,1.0,65,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+decision_tree|criterion|c:gini>c:squared_error,decision_tree,criterion,c:gini,c:squared_error,gini,squared_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|criterion|c:log_loss>c:absolute_error,decision_tree,criterion,c:log_loss,c:absolute_error,log_loss,absolute_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|criterion|c:log_loss>c:friedman_mse,decision_tree,criterion,c:log_loss,c:friedman_mse,log_loss,friedman_mse,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|criterion|c:log_loss>c:squared_error,decision_tree,criterion,c:log_loss,c:squared_error,log_loss,squared_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|criterion|c:squared_error>c:absolute_error,decision_tree,criterion,c:squared_error,c:absolute_error,squared_error,absolute_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|criterion|c:squared_error>c:friedman_mse,decision_tree,criterion,c:squared_error,c:friedman_mse,squared_error,friedman_mse,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|max_depth|b0>b1,decision_tree,max_depth,b0,b1,"[1,2)","[2,5)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|max_depth|b1>b2,decision_tree,max_depth,b1,b2,"[2,5)","[5,10)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|max_depth|b2>b3,decision_tree,max_depth,b2,b3,"[5,10)","[10,23)",increase,,0.0,0.0,1,1.0,9,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+decision_tree|max_depth|b3>b4,decision_tree,max_depth,b3,b4,"[10,23)","[23,50]",increase,,0.0,0.0,1,1.0,24,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+decision_tree|max_features|b0>b1,decision_tree,max_features,b0,b1,"[1e-06,0.2)","[0.2,0.4)",increase,,0.172581,0.418935,36,0.611111,3519,tentative,方向一致但支持数据集仅 36 个
+decision_tree|max_features|b0>b1@nr_inst:high,decision_tree,max_features,b0,b1,"[1e-06,0.2)","[0.2,0.4)",increase,nr_inst:high,0.597837,0.622058,4,1.0,511,tentative,nr_inst=high 分层效应与全局中位数相差 0.43
+decision_tree|max_features|b1>b2,decision_tree,max_features,b1,b2,"[0.2,0.4)","[0.4,0.6)",increase,,0.052521,0.843188,48,0.5625,4630,no_rule,跨数据集效应绝对值 0.053 低于阈值 0.1
+decision_tree|max_features|b2>b3,decision_tree,max_features,b2,b3,"[0.4,0.6)","[0.6,0.8)",increase,,0.054992,0.416329,55,0.581818,5607,no_rule,跨数据集效应绝对值 0.055 低于阈值 0.1
+decision_tree|max_features|b3>b4,decision_tree,max_features,b3,b4,"[0.6,0.8)","[0.8,1]",increase,,1.157056,0.392987,2,1.0,184,no_rule,支持数据集 2 个，低于最低要求 3
+decision_tree|max_features|c:log2>c:None,decision_tree,max_features,c:log2,c:None,log2,None,switch,,0.146591,0.86825,47,0.680851,5164,tentative,方向一致但支持数据集仅 47 个
+decision_tree|max_features|c:log2>c:None@nr_inst:mid,decision_tree,max_features,c:log2,c:None,log2,None,switch,nr_inst:mid,0.473832,1.059479,8,0.75,341,confirmed,nr_inst=mid 分层效应与全局中位数相差 0.33
+decision_tree|max_features|c:sqrt>c:None,decision_tree,max_features,c:sqrt,c:None,sqrt,None,switch,,0.177739,0.891792,47,0.702128,5219,confirmed,
+decision_tree|max_features|c:sqrt>c:None@nr_inst:mid,decision_tree,max_features,c:sqrt,c:None,sqrt,None,switch,nr_inst:mid,0.587249,1.173701,8,0.75,381,confirmed,nr_inst=mid 分层效应与全局中位数相差 0.41
+decision_tree|max_features|c:sqrt>c:log2,decision_tree,max_features,c:sqrt,c:log2,sqrt,log2,switch,,0.0,0.0,48,0.895833,4597,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+decision_tree|max_leaf_nodes|b0>b1,decision_tree,max_leaf_nodes,b0,b1,"[2,16)","[16,128)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|max_leaf_nodes|b1>b2,decision_tree,max_leaf_nodes,b1,b2,"[16,128)","[128,1024)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|max_leaf_nodes|b2>b3,decision_tree,max_leaf_nodes,b2,b3,"[128,1024)","[1024,8192)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|max_leaf_nodes|b3>b4,decision_tree,max_leaf_nodes,b3,b4,"[1024,8192)","[8192,65536]",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|min_impurity_decrease|b0>b1,decision_tree,min_impurity_decrease,b0,b1,"[0,0.1)","[0.1,0.2)",increase,,-0.417773,0.766562,26,0.807692,10189,confirmed,
+decision_tree|min_impurity_decrease|b1>b2,decision_tree,min_impurity_decrease,b1,b2,"[0.1,0.2)","[0.2,0.3)",increase,,0.0,0.0,19,0.894737,792,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+decision_tree|min_impurity_decrease|b2>b3,decision_tree,min_impurity_decrease,b2,b3,"[0.2,0.3)","[0.3,0.4)",increase,,0.0,0.0,16,0.8125,690,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+decision_tree|min_impurity_decrease|b3>b4,decision_tree,min_impurity_decrease,b3,b4,"[0.3,0.4)","[0.4,0.5]",increase,,0.0,0.0,15,0.8,766,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+decision_tree|min_samples_leaf|b0>b1,decision_tree,min_samples_leaf,b0,b1,"[1,3)","[3,8)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|min_samples_leaf|b1>b2,decision_tree,min_samples_leaf,b1,b2,"[3,8)","[8,24)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|min_samples_leaf|b2>b3,decision_tree,min_samples_leaf,b2,b3,"[8,24)","[24,69)",increase,,0.12926,0.143348,3,0.666667,37,tentative,方向一致但支持数据集仅 3 个
+decision_tree|min_samples_leaf|b3>b4,decision_tree,min_samples_leaf,b3,b4,"[24,69)","[69,200]",increase,,0.0,0.0,2,0.5,77,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+decision_tree|min_samples_split|b0>b1,decision_tree,min_samples_split,b0,b1,"[2,5)","[5,11)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+decision_tree|min_samples_split|b1>b2,decision_tree,min_samples_split,b1,b2,"[5,11)","[11,24)",increase,,-0.022886,0.022886,2,1.0,21,no_rule,跨数据集效应绝对值 0.023 低于阈值 0.1
+decision_tree|min_samples_split|b2>b3,decision_tree,min_samples_split,b2,b3,"[11,24)","[24,56)",increase,,0.0,0.0,1,1.0,30,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+decision_tree|min_samples_split|b3>b4,decision_tree,min_samples_split,b3,b4,"[24,56)","[56,128]",increase,,0.0,0.0,2,1.0,71,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+elastic_net|alpha|b0>b1,elastic_net,alpha,b0,b1,"[0.0001,0.001)","[0.001,0.01)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+elastic_net|alpha|b1>b2,elastic_net,alpha,b1,b2,"[0.001,0.01)","[0.01,0.1)",increase,,0.126071,0.0,1,1.0,6,no_rule,支持数据集 1 个，低于最低要求 3
+elastic_net|alpha|b2>b3,elastic_net,alpha,b2,b3,"[0.01,0.1)","[0.1,1)",increase,,-1.031838,0.0,1,1.0,6,no_rule,支持数据集 1 个，低于最低要求 3
+elastic_net|alpha|b3>b4,elastic_net,alpha,b3,b4,"[0.1,1)","[1,10]",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+elastic_net|fit_intercept|c:True>c:False,elastic_net,fit_intercept,c:True,c:False,True,False,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+elastic_net|l1_ratio|b0>b1,elastic_net,l1_ratio,b0,b1,"[0,0.2)","[0.2,0.4)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+elastic_net|l1_ratio|b1>b2,elastic_net,l1_ratio,b1,b2,"[0.2,0.4)","[0.4,0.6)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+elastic_net|l1_ratio|b2>b3,elastic_net,l1_ratio,b2,b3,"[0.4,0.6)","[0.6,0.8)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+elastic_net|l1_ratio|b3>b4,elastic_net,l1_ratio,b3,b4,"[0.6,0.8)","[0.8,1]",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+elastic_net|max_iter|b0>b1,elastic_net,max_iter,b0,b1,"[100,251)","[251,631)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+elastic_net|max_iter|b1>b2,elastic_net,max_iter,b1,b2,"[251,631)","[631,1585)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+elastic_net|max_iter|b2>b3,elastic_net,max_iter,b2,b3,"[631,1585)","[1585,3981)",increase,,-1.316853,0.0,1,1.0,7,no_rule,支持数据集 1 个，低于最低要求 3
+elastic_net|max_iter|b3>b4,elastic_net,max_iter,b3,b4,"[1585,3981)","[3981,10000]",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+elastic_net|selection|c:cyclic>c:random,elastic_net,selection,c:cyclic,c:random,cyclic,random,switch,,-1.603204,0.0,1,1.0,10,no_rule,支持数据集 1 个，低于最低要求 3
+elastic_net|tol|b0>b1,elastic_net,tol,b0,b1,"[1e-05,6.31e-05)","[6.31e-05,0.0003981)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+elastic_net|tol|b1>b2,elastic_net,tol,b1,b2,"[6.31e-05,0.0003981)","[0.0003981,0.002512)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+elastic_net|tol|b2>b3,elastic_net,tol,b2,b3,"[0.0003981,0.002512)","[0.002512,0.01585)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+elastic_net|tol|b3>b4,elastic_net,tol,b3,b4,"[0.002512,0.01585)","[0.01585,0.1]",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|bootstrap|c:True>c:False,extra_trees,bootstrap,c:True,c:False,True,False,switch,,0.009196,0.098972,4,0.75,154,no_rule,跨数据集效应绝对值 0.009 低于阈值 0.1
+extra_trees|criterion|c:absolute_error>c:friedman_mse,extra_trees,criterion,c:absolute_error,c:friedman_mse,absolute_error,friedman_mse,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|criterion|c:entropy>c:absolute_error,extra_trees,criterion,c:entropy,c:absolute_error,entropy,absolute_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|criterion|c:entropy>c:friedman_mse,extra_trees,criterion,c:entropy,c:friedman_mse,entropy,friedman_mse,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|criterion|c:entropy>c:log_loss,extra_trees,criterion,c:entropy,c:log_loss,entropy,log_loss,switch,,-0.006893,0.041788,6,0.5,146,no_rule,跨数据集效应绝对值 0.007 低于阈值 0.1
+extra_trees|criterion|c:entropy>c:squared_error,extra_trees,criterion,c:entropy,c:squared_error,entropy,squared_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|criterion|c:gini>c:absolute_error,extra_trees,criterion,c:gini,c:absolute_error,gini,absolute_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|criterion|c:gini>c:entropy,extra_trees,criterion,c:gini,c:entropy,gini,entropy,switch,,0.026225,0.188642,111,0.594595,102315,no_rule,跨数据集效应绝对值 0.026 低于阈值 0.1
+extra_trees|criterion|c:gini>c:friedman_mse,extra_trees,criterion,c:gini,c:friedman_mse,gini,friedman_mse,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|criterion|c:gini>c:log_loss,extra_trees,criterion,c:gini,c:log_loss,gini,log_loss,switch,,-0.003046,0.14311,4,0.75,93,no_rule,跨数据集效应绝对值 0.003 低于阈值 0.1
+extra_trees|criterion|c:gini>c:squared_error,extra_trees,criterion,c:gini,c:squared_error,gini,squared_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|criterion|c:log_loss>c:absolute_error,extra_trees,criterion,c:log_loss,c:absolute_error,log_loss,absolute_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|criterion|c:log_loss>c:friedman_mse,extra_trees,criterion,c:log_loss,c:friedman_mse,log_loss,friedman_mse,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|criterion|c:log_loss>c:squared_error,extra_trees,criterion,c:log_loss,c:squared_error,log_loss,squared_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|criterion|c:squared_error>c:absolute_error,extra_trees,criterion,c:squared_error,c:absolute_error,squared_error,absolute_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|criterion|c:squared_error>c:friedman_mse,extra_trees,criterion,c:squared_error,c:friedman_mse,squared_error,friedman_mse,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|max_depth|b0>b1,extra_trees,max_depth,b0,b1,"[1,2)","[2,5)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|max_depth|b1>b2,extra_trees,max_depth,b1,b2,"[2,5)","[5,10)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|max_depth|b2>b3,extra_trees,max_depth,b2,b3,"[5,10)","[10,23)",increase,,-0.318578,0.318578,2,1.0,17,no_rule,支持数据集 2 个，低于最低要求 3
+extra_trees|max_depth|b3>b4,extra_trees,max_depth,b3,b4,"[10,23)","[23,50]",increase,,0.0,0.169649,3,0.666667,39,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+extra_trees|max_features|b0>b1,extra_trees,max_features,b0,b1,"[1e-06,0.2)","[0.2,0.4)",increase,,0.05514,0.540786,93,0.655914,24429,no_rule,跨数据集效应绝对值 0.055 低于阈值 0.1
+extra_trees|max_features|b1>b2,extra_trees,max_features,b1,b2,"[0.2,0.4)","[0.4,0.6)",increase,,0.066649,0.508054,101,0.613861,30271,no_rule,跨数据集效应绝对值 0.067 低于阈值 0.1
+extra_trees|max_features|b2>b3,extra_trees,max_features,b2,b3,"[0.4,0.6)","[0.6,0.8)",increase,,0.122638,0.332678,247,0.708502,41152,confirmed,
+extra_trees|max_features|b3>b4,extra_trees,max_features,b3,b4,"[0.6,0.8)","[0.8,1]",increase,,0.094039,0.366628,175,0.68,13141,no_rule,跨数据集效应绝对值 0.094 低于阈值 0.1
+extra_trees|max_features|c:log2>c:None,extra_trees,max_features,c:log2,c:None,log2,None,switch,,0.040921,0.617741,95,0.6,30261,no_rule,跨数据集效应绝对值 0.041 低于阈值 0.1
+extra_trees|max_features|c:sqrt>c:None,extra_trees,max_features,c:sqrt,c:None,sqrt,None,switch,,0.014163,0.661286,95,0.547368,30619,no_rule,跨数据集效应绝对值 0.014 低于阈值 0.1
+extra_trees|max_features|c:sqrt>c:log2,extra_trees,max_features,c:sqrt,c:log2,sqrt,log2,switch,,-0.000266,0.131729,203,0.763547,34630,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+extra_trees|max_leaf_nodes|b0>b1,extra_trees,max_leaf_nodes,b0,b1,"[2,16)","[16,128)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|max_leaf_nodes|b1>b2,extra_trees,max_leaf_nodes,b1,b2,"[16,128)","[128,1024)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|max_leaf_nodes|b2>b3,extra_trees,max_leaf_nodes,b2,b3,"[128,1024)","[1024,8192)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|max_leaf_nodes|b3>b4,extra_trees,max_leaf_nodes,b3,b4,"[1024,8192)","[8192,65536]",increase,,0.094627,0.317111,149,0.724832,18745,no_rule,跨数据集效应绝对值 0.095 低于阈值 0.1
+extra_trees|min_impurity_decrease|b0>b1,extra_trees,min_impurity_decrease,b0,b1,"[0,0.1)","[0.1,0.2)",increase,,-0.275227,0.799838,32,0.875,51492,confirmed,
+extra_trees|min_impurity_decrease|b1>b2,extra_trees,min_impurity_decrease,b1,b2,"[0.1,0.2)","[0.2,0.3)",increase,,0.0,0.088828,25,0.68,3489,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+extra_trees|min_impurity_decrease|b2>b3,extra_trees,min_impurity_decrease,b2,b3,"[0.2,0.3)","[0.3,0.4)",increase,,0.0,0.057444,19,0.789474,2935,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+extra_trees|min_impurity_decrease|b3>b4,extra_trees,min_impurity_decrease,b3,b4,"[0.3,0.4)","[0.4,0.5]",increase,,-0.0,0.025431,17,0.705882,3161,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+extra_trees|min_samples_leaf|b0>b1,extra_trees,min_samples_leaf,b0,b1,"[1,3)","[3,8)",increase,,-0.127911,0.523431,170,0.664706,14496,tentative,方向一致但支持数据集仅 170 个
+extra_trees|min_samples_leaf|b1>b2,extra_trees,min_samples_leaf,b1,b2,"[3,8)","[8,24)",increase,,-0.408937,0.92269,132,0.780303,11995,confirmed,
+extra_trees|min_samples_leaf|b1>b2@nr_inst:low,extra_trees,min_samples_leaf,b1,b2,"[3,8)","[8,24)",increase,nr_inst:low,-0.770472,0.956053,29,0.862069,2707,confirmed,nr_inst=low 分层效应与全局中位数相差 0.36
+extra_trees|min_samples_leaf|b2>b3,extra_trees,min_samples_leaf,b2,b3,"[8,24)","[24,69)",increase,,-0.389705,0.594569,76,0.802632,4158,confirmed,
+extra_trees|min_samples_leaf|b2>b3@nr_inst:low,extra_trees,min_samples_leaf,b2,b3,"[8,24)","[24,69)",increase,nr_inst:low,-0.593272,0.527746,14,1.0,824,confirmed,nr_inst=low 分层效应与全局中位数相差 0.20
+extra_trees|min_samples_leaf|b3>b4,extra_trees,min_samples_leaf,b3,b4,"[24,69)","[69,200]",increase,,-0.38133,0.654154,55,0.890909,2160,confirmed,
+extra_trees|min_samples_split|b0>b1,extra_trees,min_samples_split,b0,b1,"[2,5)","[5,11)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+extra_trees|min_samples_split|b1>b2,extra_trees,min_samples_split,b1,b2,"[5,11)","[11,24)",increase,,-0.901071,0.906081,2,0.5,26,no_rule,支持数据集 2 个，低于最低要求 3
+extra_trees|min_samples_split|b2>b3,extra_trees,min_samples_split,b2,b3,"[11,24)","[24,56)",increase,,0.083,0.276757,4,0.5,57,no_rule,跨数据集效应绝对值 0.083 低于阈值 0.1
+extra_trees|min_samples_split|b3>b4,extra_trees,min_samples_split,b3,b4,"[24,56)","[56,128]",increase,,0.0,0.05658,5,0.6,122,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+extra_trees|n_estimators|b0>b1,extra_trees,n_estimators,b0,b1,"[10,29)","[29,83)",increase,,0.133002,0.455442,101,0.792079,48066,confirmed,
+extra_trees|n_estimators|b1>b2,extra_trees,n_estimators,b1,b2,"[29,83)","[83,240)",increase,,0.01904,0.097408,107,0.64486,52746,no_rule,跨数据集效应绝对值 0.019 低于阈值 0.1
+extra_trees|n_estimators|b2>b3,extra_trees,n_estimators,b2,b3,"[83,240)","[240,693)",increase,,0.005829,0.07991,110,0.645455,53727,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+extra_trees|n_estimators|b3>b4,extra_trees,n_estimators,b3,b4,"[240,693)","[693,2000]",increase,,-0.003106,0.203723,3,1.0,60,no_rule,跨数据集效应绝对值 0.003 低于阈值 0.1
+gaussian_nb|var_smoothing|b0>b1,gaussian_nb,var_smoothing,b0,b1,"[1e-12,1e-10)","[1e-10,1e-08)",increase,,0.0,0.001417,14,0.571429,203,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+gaussian_nb|var_smoothing|b1>b2,gaussian_nb,var_smoothing,b1,b2,"[1e-10,1e-08)","[1e-08,1e-06)",increase,,-0.015735,0.031338,13,0.846154,208,no_rule,跨数据集效应绝对值 0.016 低于阈值 0.1
+gaussian_nb|var_smoothing|b2>b3,gaussian_nb,var_smoothing,b2,b3,"[1e-08,1e-06)","[1e-06,0.0001)",increase,,0.0,0.055215,6,0.833333,105,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+gaussian_nb|var_smoothing|b3>b4,gaussian_nb,var_smoothing,b3,b4,"[1e-06,0.0001)","[0.0001,0.01]",increase,,0.0,0.076199,5,0.6,95,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+gradient_boosting|criterion|c:friedman_mse>c:squared_error,gradient_boosting,criterion,c:friedman_mse,c:squared_error,friedman_mse,squared_error,switch,,-0.008638,0.113093,26,0.576923,15525,no_rule,跨数据集效应绝对值 0.009 低于阈值 0.1
+gradient_boosting|learning_rate|b0>b1,gradient_boosting,learning_rate,b0,b1,"[1e-05,0.0002512)","[0.0002512,0.00631)",increase,,0.361758,0.407255,6,0.833333,1307,confirmed,
+gradient_boosting|learning_rate|b0>b1@nr_inst:high,gradient_boosting,learning_rate,b0,b1,"[1e-05,0.0002512)","[0.0002512,0.00631)",increase,nr_inst:high,0.150404,0.326627,4,0.75,935,tentative,nr_inst=high 分层效应与全局中位数相差 0.21
+gradient_boosting|learning_rate|b1>b2,gradient_boosting,learning_rate,b1,b2,"[0.0002512,0.00631)","[0.00631,0.1585)",increase,,0.061996,0.236397,36,0.777778,13516,no_rule,跨数据集效应绝对值 0.062 低于阈值 0.1
+gradient_boosting|learning_rate|b2>b3,gradient_boosting,learning_rate,b2,b3,"[0.00631,0.1585)","[0.1585,3.981)",increase,,-0.028884,0.397569,147,0.585034,515094,no_rule,跨数据集效应绝对值 0.029 低于阈值 0.1
+gradient_boosting|learning_rate|b3>b4,gradient_boosting,learning_rate,b3,b4,"[0.1585,3.981)","[3.981,100]",increase,,-1.13079,1.268486,36,0.805556,264000,confirmed,
+gradient_boosting|loss|c:absolute_error>c:quantile,gradient_boosting,loss,c:absolute_error,c:quantile,absolute_error,quantile,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+gradient_boosting|loss|c:huber>c:absolute_error,gradient_boosting,loss,c:huber,c:absolute_error,huber,absolute_error,switch,,-0.081545,0.406987,10,0.6,6125,no_rule,跨数据集效应绝对值 0.082 低于阈值 0.1
+gradient_boosting|loss|c:huber>c:quantile,gradient_boosting,loss,c:huber,c:quantile,huber,quantile,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+gradient_boosting|loss|c:squared_error>c:absolute_error,gradient_boosting,loss,c:squared_error,c:absolute_error,squared_error,absolute_error,switch,,-0.110438,0.22354,10,0.8,6362,confirmed,
+gradient_boosting|loss|c:squared_error>c:huber,gradient_boosting,loss,c:squared_error,c:huber,squared_error,huber,switch,,-0.007359,0.141713,14,0.571429,7596,no_rule,跨数据集效应绝对值 0.007 低于阈值 0.1
+gradient_boosting|loss|c:squared_error>c:quantile,gradient_boosting,loss,c:squared_error,c:quantile,squared_error,quantile,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+gradient_boosting|max_depth|b0>b1,gradient_boosting,max_depth,b0,b1,"[1,2)","[2,3)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+gradient_boosting|max_depth|b1>b2,gradient_boosting,max_depth,b1,b2,"[2,3)","[3,6)",increase,,0.096361,0.127441,17,0.764706,13153,no_rule,跨数据集效应绝对值 0.096 低于阈值 0.1
+gradient_boosting|max_depth|b2>b3,gradient_boosting,max_depth,b2,b3,"[3,6)","[6,11)",increase,,0.053089,0.024613,2,1.0,18,no_rule,跨数据集效应绝对值 0.053 低于阈值 0.1
+gradient_boosting|max_depth|b3>b4,gradient_boosting,max_depth,b3,b4,"[6,11)","[11,20]",increase,,-0.004871,0.055006,14,0.5,200,no_rule,跨数据集效应绝对值 0.005 低于阈值 0.1
+gradient_boosting|max_features|b0>b1,gradient_boosting,max_features,b0,b1,"[1e-06,0.2)","[0.2,0.4)",increase,,0.013403,0.235102,106,0.509434,166409,no_rule,跨数据集效应绝对值 0.013 低于阈值 0.1
+gradient_boosting|max_features|b1>b2,gradient_boosting,max_features,b1,b2,"[0.2,0.4)","[0.4,0.6)",increase,,0.005036,0.307288,108,0.518519,178460,no_rule,跨数据集效应绝对值 0.005 低于阈值 0.1
+gradient_boosting|max_features|b2>b3,gradient_boosting,max_features,b2,b3,"[0.4,0.6)","[0.6,0.8)",increase,,0.009352,0.22786,108,0.555556,181795,no_rule,跨数据集效应绝对值 0.009 低于阈值 0.1
+gradient_boosting|max_features|b3>b4,gradient_boosting,max_features,b3,b4,"[0.6,0.8)","[0.8,1]",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+gradient_boosting|max_features|c:log2>c:None,gradient_boosting,max_features,c:log2,c:None,log2,None,switch,,0.041844,0.538067,105,0.580952,175462,no_rule,跨数据集效应绝对值 0.042 低于阈值 0.1
+gradient_boosting|max_features|c:sqrt>c:None,gradient_boosting,max_features,c:sqrt,c:None,sqrt,None,switch,,0.034275,0.525518,105,0.552381,177149,no_rule,跨数据集效应绝对值 0.034 低于阈值 0.1
+gradient_boosting|max_features|c:sqrt>c:log2,gradient_boosting,max_features,c:sqrt,c:log2,sqrt,log2,switch,,0.0,0.0,112,0.848214,175405,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+gradient_boosting|max_leaf_nodes|b0>b1,gradient_boosting,max_leaf_nodes,b0,b1,"[2,16)","[16,128)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+gradient_boosting|max_leaf_nodes|b1>b2,gradient_boosting,max_leaf_nodes,b1,b2,"[16,128)","[128,1024)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+gradient_boosting|max_leaf_nodes|b2>b3,gradient_boosting,max_leaf_nodes,b2,b3,"[128,1024)","[1024,8192)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+gradient_boosting|max_leaf_nodes|b3>b4,gradient_boosting,max_leaf_nodes,b3,b4,"[1024,8192)","[8192,65536]",increase,,-0.014651,0.0,1,1.0,17,no_rule,跨数据集效应绝对值 0.015 低于阈值 0.1
+gradient_boosting|min_impurity_decrease|b0>b1,gradient_boosting,min_impurity_decrease,b0,b1,"[0,0.1)","[0.1,0.2)",increase,,-0.046016,0.295874,112,0.75,528114,no_rule,跨数据集效应绝对值 0.046 低于阈值 0.1
+gradient_boosting|min_impurity_decrease|b1>b2,gradient_boosting,min_impurity_decrease,b1,b2,"[0.1,0.2)","[0.2,0.3)",increase,,-0.024547,0.13703,106,0.603774,49008,no_rule,跨数据集效应绝对值 0.025 低于阈值 0.1
+gradient_boosting|min_impurity_decrease|b2>b3,gradient_boosting,min_impurity_decrease,b2,b3,"[0.2,0.3)","[0.3,0.4)",increase,,-0.037076,0.111708,91,0.725275,47454,no_rule,跨数据集效应绝对值 0.037 低于阈值 0.1
+gradient_boosting|min_impurity_decrease|b3>b4,gradient_boosting,min_impurity_decrease,b3,b4,"[0.3,0.4)","[0.4,0.5]",increase,,-0.027265,0.152542,88,0.681818,58039,no_rule,跨数据集效应绝对值 0.027 低于阈值 0.1
+gradient_boosting|min_samples_leaf|b0>b1,gradient_boosting,min_samples_leaf,b0,b1,"[1,3)","[3,8)",increase,,0.010899,0.079782,21,0.619048,7079,no_rule,跨数据集效应绝对值 0.011 低于阈值 0.1
+gradient_boosting|min_samples_leaf|b1>b2,gradient_boosting,min_samples_leaf,b1,b2,"[3,8)","[8,24)",increase,,-0.011998,0.105442,23,0.652174,9934,no_rule,跨数据集效应绝对值 0.012 低于阈值 0.1
+gradient_boosting|min_samples_leaf|b2>b3,gradient_boosting,min_samples_leaf,b2,b3,"[8,24)","[24,69)",increase,,0.00066,0.055339,22,0.5,8344,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+gradient_boosting|min_samples_leaf|b2>b3@nr_inst:mid,gradient_boosting,min_samples_leaf,b2,b3,"[8,24)","[24,69)",increase,nr_inst:mid,-0.207053,0.309886,4,0.75,780,tentative,nr_inst=mid 分层效应与全局中位数相差 0.21
+gradient_boosting|min_samples_leaf|b3>b4,gradient_boosting,min_samples_leaf,b3,b4,"[24,69)","[69,200]",increase,,0.014992,1.09175,14,0.642857,440,no_rule,跨数据集效应绝对值 0.015 低于阈值 0.1
+gradient_boosting|min_samples_split|b0>b1,gradient_boosting,min_samples_split,b0,b1,"[2,4)","[4,10)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+gradient_boosting|min_samples_split|b1>b2,gradient_boosting,min_samples_split,b1,b2,"[4,10)","[10,21)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+gradient_boosting|min_samples_split|b2>b3,gradient_boosting,min_samples_split,b2,b3,"[10,21)","[21,46)",increase,,0.244453,0.241184,2,1.0,22,no_rule,支持数据集 2 个，低于最低要求 3
+gradient_boosting|min_samples_split|b3>b4,gradient_boosting,min_samples_split,b3,b4,"[21,46)","[46,100]",increase,,0.046791,0.058286,12,0.75,199,no_rule,跨数据集效应绝对值 0.047 低于阈值 0.1
+gradient_boosting|n_estimators|b0>b1,gradient_boosting,n_estimators,b0,b1,"[10,29)","[29,83)",increase,,0.223703,0.4533,94,0.851064,263017,confirmed,
+gradient_boosting|n_estimators|b1>b2,gradient_boosting,n_estimators,b1,b2,"[29,83)","[83,240)",increase,,0.035939,0.212385,111,0.657658,317301,no_rule,跨数据集效应绝对值 0.036 低于阈值 0.1
+gradient_boosting|n_estimators|b2>b3,gradient_boosting,n_estimators,b2,b3,"[83,240)","[240,693)",increase,,0.086674,0.188602,116,0.698276,343935,no_rule,跨数据集效应绝对值 0.087 低于阈值 0.1
+gradient_boosting|n_estimators|b3>b4,gradient_boosting,n_estimators,b3,b4,"[240,693)","[693,2000]",increase,,0.00708,0.056889,14,0.642857,323,no_rule,跨数据集效应绝对值 0.007 低于阈值 0.1
+gradient_boosting|n_iter_no_change|b0>b1,gradient_boosting,n_iter_no_change,b0,b1,"[1,3)","[3,6)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+gradient_boosting|n_iter_no_change|b1>b2,gradient_boosting,n_iter_no_change,b1,b2,"[3,6)","[6,16)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+gradient_boosting|n_iter_no_change|b2>b3,gradient_boosting,n_iter_no_change,b2,b3,"[6,16)","[16,40)",increase,,0.024925,0.0,1,1.0,9,no_rule,跨数据集效应绝对值 0.025 低于阈值 0.1
+gradient_boosting|n_iter_no_change|b3>b4,gradient_boosting,n_iter_no_change,b3,b4,"[16,40)","[40,100]",increase,,0.109563,0.559628,7,0.714286,575,confirmed,
+gradient_boosting|n_iter_no_change|b3>b4@nr_inst:high,gradient_boosting,n_iter_no_change,b3,b4,"[16,40)","[40,100]",increase,nr_inst:high,0.603397,1.411728,4,0.75,541,tentative,nr_inst=high 分层效应与全局中位数相差 0.49
+gradient_boosting|subsample|b0>b1,gradient_boosting,subsample,b0,b1,"[0.5,0.6)","[0.6,0.7)",increase,,0.013772,0.052405,31,0.645161,6316,no_rule,跨数据集效应绝对值 0.014 低于阈值 0.1
+gradient_boosting|subsample|b1>b2,gradient_boosting,subsample,b1,b2,"[0.6,0.7)","[0.7,0.8)",increase,,-0.003523,0.072493,33,0.515152,6347,no_rule,跨数据集效应绝对值 0.004 低于阈值 0.1
+gradient_boosting|subsample|b2>b3,gradient_boosting,subsample,b2,b3,"[0.7,0.8)","[0.8,0.9)",increase,,-0.003709,0.078292,24,0.625,6240,no_rule,跨数据集效应绝对值 0.004 低于阈值 0.1
+gradient_boosting|subsample|b3>b4,gradient_boosting,subsample,b3,b4,"[0.8,0.9)","[0.9,1]",increase,,-0.002665,0.067857,24,0.541667,6048,no_rule,跨数据集效应绝对值 0.003 低于阈值 0.1
+gradient_boosting|validation_fraction|b0>b1,gradient_boosting,validation_fraction,b0,b1,"[0.05,0.1)","[0.1,0.15)",increase,,-0.004028,0.0,1,1.0,11,no_rule,跨数据集效应绝对值 0.004 低于阈值 0.1
+gradient_boosting|validation_fraction|b1>b2,gradient_boosting,validation_fraction,b1,b2,"[0.1,0.15)","[0.15,0.2)",increase,,0.290463,0.292301,2,0.5,15,no_rule,支持数据集 2 个，低于最低要求 3
+gradient_boosting|validation_fraction|b2>b3,gradient_boosting,validation_fraction,b2,b3,"[0.15,0.2)","[0.2,0.25)",increase,,0.006333,0.0,1,1.0,10,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+gradient_boosting|validation_fraction|b3>b4,gradient_boosting,validation_fraction,b3,b4,"[0.2,0.25)","[0.25,0.3]",increase,,0.008444,0.0,1,1.0,15,no_rule,跨数据集效应绝对值 0.008 低于阈值 0.1
+hist_gradient_boosting|early_stopping|c:True>c:False,hist_gradient_boosting,early_stopping,c:True,c:False,True,False,switch,,0.007687,0.03915,36,0.694444,665,no_rule,跨数据集效应绝对值 0.008 低于阈值 0.1
+hist_gradient_boosting|early_stopping|c:auto>c:False,hist_gradient_boosting,early_stopping,c:auto,c:False,auto,False,switch,,0.001189,0.04278,44,0.568182,905,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+hist_gradient_boosting|early_stopping|c:auto>c:True,hist_gradient_boosting,early_stopping,c:auto,c:True,auto,True,switch,,-0.001957,0.044129,36,0.611111,809,no_rule,跨数据集效应绝对值 0.002 低于阈值 0.1
+hist_gradient_boosting|l2_regularization|b0>b1,hist_gradient_boosting,l2_regularization,b0,b1,"[0,2)","[2,4)",increase,,-9.9e-05,0.032342,34,0.529412,446,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+hist_gradient_boosting|l2_regularization|b1>b2,hist_gradient_boosting,l2_regularization,b1,b2,"[2,4)","[4,6)",increase,,0.0,0.054237,33,0.545455,475,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+hist_gradient_boosting|l2_regularization|b2>b3,hist_gradient_boosting,l2_regularization,b2,b3,"[4,6)","[6,8)",increase,,0.0,0.042156,35,0.514286,466,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+hist_gradient_boosting|l2_regularization|b3>b4,hist_gradient_boosting,l2_regularization,b3,b4,"[6,8)","[8,10]",increase,,0.000623,0.036332,37,0.540541,458,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+hist_gradient_boosting|learning_rate|b0>b1,hist_gradient_boosting,learning_rate,b0,b1,"[0.0001,0.0007248)","[0.0007248,0.005253)",increase,,0.979951,1.593462,3,1.0,860,tentative,方向一致但支持数据集仅 3 个
+hist_gradient_boosting|learning_rate|b1>b2,hist_gradient_boosting,learning_rate,b1,b2,"[0.0007248,0.005253)","[0.005253,0.03807)",increase,,0.014246,0.378317,28,0.678571,5440,no_rule,跨数据集效应绝对值 0.014 低于阈值 0.1
+hist_gradient_boosting|learning_rate|b2>b3,hist_gradient_boosting,learning_rate,b2,b3,"[0.005253,0.03807)","[0.03807,0.2759)",increase,,0.003156,0.087777,55,0.618182,7706,no_rule,跨数据集效应绝对值 0.003 低于阈值 0.1
+hist_gradient_boosting|learning_rate|b3>b4,hist_gradient_boosting,learning_rate,b3,b4,"[0.03807,0.2759)","[0.2759,2]",increase,,-0.040148,0.117998,49,0.836735,4353,no_rule,跨数据集效应绝对值 0.040 低于阈值 0.1
+hist_gradient_boosting|loss|c:squared_error>c:absolute_error,hist_gradient_boosting,loss,c:squared_error,c:absolute_error,squared_error,absolute_error,switch,,-0.021542,0.308566,9,0.888889,6124,no_rule,跨数据集效应绝对值 0.022 低于阈值 0.1
+hist_gradient_boosting|max_bins|b0>b1,hist_gradient_boosting,max_bins,b0,b1,"[32,77)","[77,121)",increase,,0.007359,0.07624,11,0.727273,175,no_rule,跨数据集效应绝对值 0.007 低于阈值 0.1
+hist_gradient_boosting|max_bins|b1>b2,hist_gradient_boosting,max_bins,b1,b2,"[77,121)","[121,166)",increase,,-0.014935,0.056221,12,0.583333,171,no_rule,跨数据集效应绝对值 0.015 低于阈值 0.1
+hist_gradient_boosting|max_bins|b2>b3,hist_gradient_boosting,max_bins,b2,b3,"[121,166)","[166,210)",increase,,0.001669,0.037531,37,0.621622,532,no_rule,跨数据集效应绝对值 0.002 低于阈值 0.1
+hist_gradient_boosting|max_bins|b3>b4,hist_gradient_boosting,max_bins,b3,b4,"[166,210)","[210,255]",increase,,0.000445,0.038575,37,0.567568,549,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+hist_gradient_boosting|max_depth|b0>b1,hist_gradient_boosting,max_depth,b0,b1,"[1,2)","[2,5)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+hist_gradient_boosting|max_depth|b1>b2,hist_gradient_boosting,max_depth,b1,b2,"[2,5)","[5,10)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+hist_gradient_boosting|max_depth|b2>b3,hist_gradient_boosting,max_depth,b2,b3,"[5,10)","[10,23)",increase,,0.023941,0.052239,8,0.75,91,no_rule,跨数据集效应绝对值 0.024 低于阈值 0.1
+hist_gradient_boosting|max_depth|b3>b4,hist_gradient_boosting,max_depth,b3,b4,"[10,23)","[23,50]",increase,,0.002009,0.034193,36,0.555556,586,no_rule,跨数据集效应绝对值 0.002 低于阈值 0.1
+hist_gradient_boosting|max_iter|b0>b1,hist_gradient_boosting,max_iter,b0,b1,"[10,29)","[29,83)",increase,,0.025179,0.044745,16,0.8125,217,no_rule,跨数据集效应绝对值 0.025 低于阈值 0.1
+hist_gradient_boosting|max_iter|b1>b2,hist_gradient_boosting,max_iter,b1,b2,"[29,83)","[83,240)",increase,,0.002226,0.043709,31,0.645161,378,no_rule,跨数据集效应绝对值 0.002 低于阈值 0.1
+hist_gradient_boosting|max_iter|b2>b3,hist_gradient_boosting,max_iter,b2,b3,"[83,240)","[240,693)",increase,,0.0,0.042933,36,0.527778,521,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+hist_gradient_boosting|max_iter|b3>b4,hist_gradient_boosting,max_iter,b3,b4,"[240,693)","[693,2000]",increase,,4.3e-05,0.047057,40,0.5,649,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+hist_gradient_boosting|max_leaf_nodes|b0>b1,hist_gradient_boosting,max_leaf_nodes,b0,b1,"[2,5)","[5,14)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+hist_gradient_boosting|max_leaf_nodes|b1>b2,hist_gradient_boosting,max_leaf_nodes,b1,b2,"[5,14)","[14,37)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+hist_gradient_boosting|max_leaf_nodes|b2>b3,hist_gradient_boosting,max_leaf_nodes,b2,b3,"[14,37)","[37,97)",increase,,0.003689,0.085366,49,0.612245,9448,no_rule,跨数据集效应绝对值 0.004 低于阈值 0.1
+hist_gradient_boosting|max_leaf_nodes|b3>b4,hist_gradient_boosting,max_leaf_nodes,b3,b4,"[37,97)","[97,255]",increase,,-0.001993,0.050266,42,0.619048,1054,no_rule,跨数据集效应绝对值 0.002 低于阈值 0.1
+hist_gradient_boosting|min_samples_leaf|b0>b1,hist_gradient_boosting,min_samples_leaf,b0,b1,"[1,3)","[3,8)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+hist_gradient_boosting|min_samples_leaf|b1>b2,hist_gradient_boosting,min_samples_leaf,b1,b2,"[3,8)","[8,24)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+hist_gradient_boosting|min_samples_leaf|b2>b3,hist_gradient_boosting,min_samples_leaf,b2,b3,"[8,24)","[24,69)",increase,,-0.003017,0.129426,14,0.5,8977,no_rule,跨数据集效应绝对值 0.003 低于阈值 0.1
+hist_gradient_boosting|min_samples_leaf|b3>b4,hist_gradient_boosting,min_samples_leaf,b3,b4,"[24,69)","[69,200]",increase,,0.001167,0.029808,42,0.571429,1141,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+hist_gradient_boosting|n_iter_no_change|b0>b1,hist_gradient_boosting,n_iter_no_change,b0,b1,"[5,14)","[14,23)",increase,,-0.002859,0.045428,35,0.657143,524,no_rule,跨数据集效应绝对值 0.003 低于阈值 0.1
+hist_gradient_boosting|n_iter_no_change|b1>b2,hist_gradient_boosting,n_iter_no_change,b1,b2,"[14,23)","[23,32)",increase,,-0.000552,0.040154,34,0.558824,412,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+hist_gradient_boosting|n_iter_no_change|b2>b3,hist_gradient_boosting,n_iter_no_change,b2,b3,"[23,32)","[32,41)",increase,,-0.006108,0.065834,9,0.555556,120,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+hist_gradient_boosting|n_iter_no_change|b3>b4,hist_gradient_boosting,n_iter_no_change,b3,b4,"[32,41)","[41,50]",increase,,-0.021577,0.097878,9,0.666667,137,no_rule,跨数据集效应绝对值 0.022 低于阈值 0.1
+hist_gradient_boosting|validation_fraction|b0>b1,hist_gradient_boosting,validation_fraction,b0,b1,"[0.05,0.1)","[0.1,0.15)",increase,,-0.005529,0.074007,30,0.566667,321,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+hist_gradient_boosting|validation_fraction|b1>b2,hist_gradient_boosting,validation_fraction,b1,b2,"[0.1,0.15)","[0.15,0.2)",increase,,-0.027258,0.09076,20,0.75,177,no_rule,跨数据集效应绝对值 0.027 低于阈值 0.1
+hist_gradient_boosting|validation_fraction|b2>b3,hist_gradient_boosting,validation_fraction,b2,b3,"[0.15,0.2)","[0.2,0.25)",increase,,0.001706,0.067343,21,0.571429,173,no_rule,跨数据集效应绝对值 0.002 低于阈值 0.1
+hist_gradient_boosting|validation_fraction|b3>b4,hist_gradient_boosting,validation_fraction,b3,b4,"[0.2,0.25)","[0.25,0.3]",increase,,0.012716,0.07939,23,0.826087,250,no_rule,跨数据集效应绝对值 0.013 低于阈值 0.1
+k_nearest_neighbors|n_neighbors|b0>b1,k_nearest_neighbors,n_neighbors,b0,b1,"[1,3)","[3,6)",increase,,0.147369,0.64519,52,0.653846,577,tentative,方向一致但支持数据集仅 52 个
+k_nearest_neighbors|n_neighbors|b1>b2,k_nearest_neighbors,n_neighbors,b1,b2,"[3,6)","[6,16)",increase,,-0.028338,0.647189,98,0.571429,2793,no_rule,跨数据集效应绝对值 0.028 低于阈值 0.1
+k_nearest_neighbors|n_neighbors|b2>b3,k_nearest_neighbors,n_neighbors,b2,b3,"[6,16)","[16,40)",increase,,-0.170749,0.616732,95,0.673684,3242,tentative,方向一致但支持数据集仅 95 个
+k_nearest_neighbors|n_neighbors|b3>b4,k_nearest_neighbors,n_neighbors,b3,b4,"[16,40)","[40,100]",increase,,-0.16517,0.865394,66,0.712121,1202,confirmed,
+k_nearest_neighbors|n_neighbors|b3>b4@nr_inst:low,k_nearest_neighbors,n_neighbors,b3,b4,"[16,40)","[40,100]",increase,nr_inst:low,-0.501478,0.89224,23,0.73913,481,confirmed,nr_inst=low 分层效应与全局中位数相差 0.34
+k_nearest_neighbors|p|c:1>c:2,k_nearest_neighbors,p,c:1,c:2,1,2,switch,,-0.092224,0.543639,70,0.614286,2235,no_rule,跨数据集效应绝对值 0.092 低于阈值 0.1
+k_nearest_neighbors|weights|c:uniform>c:distance,k_nearest_neighbors,weights,c:uniform,c:distance,uniform,distance,switch,,0.104973,0.345304,120,0.708333,4880,confirmed,
+lda|shrinkage_factor|b0>b1,lda,shrinkage_factor,b0,b1,"[0,0.2)","[0.2,0.4)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+lda|shrinkage_factor|b1>b2,lda,shrinkage_factor,b1,b2,"[0.2,0.4)","[0.4,0.6)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+lda|shrinkage_factor|b2>b3,lda,shrinkage_factor,b2,b3,"[0.4,0.6)","[0.6,0.8)",increase,,0.0,0.003741,8,0.625,56,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+lda|shrinkage_factor|b3>b4,lda,shrinkage_factor,b3,b4,"[0.6,0.8)","[0.8,1]",increase,,0.0,0.05058,7,0.714286,52,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+lda|shrinkage|c:None>c:auto,lda,shrinkage,c:None,c:auto,None,auto,switch,,0.001412,0.064244,19,0.578947,766,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+lda|shrinkage|c:None>c:manual,lda,shrinkage,c:None,c:manual,None,manual,switch,,0.169974,0.497234,8,0.625,256,tentative,方向一致但支持数据集仅 8 个
+lda|shrinkage|c:auto>c:manual,lda,shrinkage,c:auto,c:manual,auto,manual,switch,,0.000379,0.090689,9,0.555556,240,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+lda|tol|b0>b1,lda,tol,b0,b1,"[1e-05,6.31e-05)","[6.31e-05,0.0003981)",increase,,-0.000213,0.000987,21,0.666667,349,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+lda|tol|b1>b2,lda,tol,b1,b2,"[6.31e-05,0.0003981)","[0.0003981,0.002512)",increase,,0.00013,0.001069,21,0.571429,326,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+lda|tol|b2>b3,lda,tol,b2,b3,"[0.0003981,0.002512)","[0.002512,0.01585)",increase,,0.014526,0.045345,23,0.652174,456,no_rule,跨数据集效应绝对值 0.015 低于阈值 0.1
+lda|tol|b3>b4,lda,tol,b3,b4,"[0.002512,0.01585)","[0.01585,0.1]",increase,,0.000457,0.073119,20,0.5,358,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+liblinear_svc|C|b0>b1,liblinear_svc,C,b0,b1,"[0.03125,0.5)","[0.5,8)",increase,,0.000626,0.222757,76,0.5,4850,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+liblinear_svc|C|b1>b2,liblinear_svc,C,b1,b2,"[0.5,8)","[8,128)",increase,,0.001855,0.086323,73,0.575342,4506,no_rule,跨数据集效应绝对值 0.002 低于阈值 0.1
+liblinear_svc|C|b2>b3,liblinear_svc,C,b2,b3,"[8,128)","[128,2048)",increase,,0.00037,0.009329,18,0.5,196,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+liblinear_svc|C|b3>b4,liblinear_svc,C,b3,b4,"[128,2048)","[2048,3.277e+04]",increase,,0.0,0.015932,19,0.631579,243,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+liblinear_svc|dual|c:False>c:True,liblinear_svc,dual,c:False,c:True,False,True,switch,,-0.002642,0.063504,79,0.582278,6062,no_rule,跨数据集效应绝对值 0.003 低于阈值 0.1
+liblinear_svc|epsilon|b0>b1,liblinear_svc,epsilon,b0,b1,"[1e-05,6.31e-05)","[6.31e-05,0.0003981)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+liblinear_svc|epsilon|b1>b2,liblinear_svc,epsilon,b1,b2,"[6.31e-05,0.0003981)","[0.0003981,0.002512)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+liblinear_svc|epsilon|b2>b3,liblinear_svc,epsilon,b2,b3,"[0.0003981,0.002512)","[0.002512,0.01585)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+liblinear_svc|epsilon|b3>b4,liblinear_svc,epsilon,b3,b4,"[0.002512,0.01585)","[0.01585,0.1]",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+liblinear_svc|fit_intercept|c:True>c:False,liblinear_svc,fit_intercept,c:True,c:False,True,False,switch,,-0.00251,0.300432,63,0.507937,5353,no_rule,跨数据集效应绝对值 0.003 低于阈值 0.1
+liblinear_svc|loss|c:epsilon_insensitive>c:squared_epsilon_insensitive,liblinear_svc,loss,c:epsilon_insensitive,c:squared_epsilon_insensitive,epsilon_insensitive,squared_epsilon_insensitive,switch,,0.548095,0.0,1,1.0,11,no_rule,支持数据集 1 个，低于最低要求 3
+liblinear_svc|loss|c:hinge>c:epsilon_insensitive,liblinear_svc,loss,c:hinge,c:epsilon_insensitive,hinge,epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+liblinear_svc|loss|c:hinge>c:squared_epsilon_insensitive,liblinear_svc,loss,c:hinge,c:squared_epsilon_insensitive,hinge,squared_epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+liblinear_svc|loss|c:hinge>c:squared_hinge,liblinear_svc,loss,c:hinge,c:squared_hinge,hinge,squared_hinge,switch,,0.016142,0.089347,10,0.6,267,no_rule,跨数据集效应绝对值 0.016 低于阈值 0.1
+liblinear_svc|loss|c:squared_hinge>c:epsilon_insensitive,liblinear_svc,loss,c:squared_hinge,c:epsilon_insensitive,squared_hinge,epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+liblinear_svc|loss|c:squared_hinge>c:squared_epsilon_insensitive,liblinear_svc,loss,c:squared_hinge,c:squared_epsilon_insensitive,squared_hinge,squared_epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+liblinear_svc|penalty|c:l1>c:l2,liblinear_svc,penalty,c:l1,c:l2,l1,l2,switch,,0.0,0.081499,79,0.506329,6052,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+liblinear_svc|tol|b0>b1,liblinear_svc,tol,b0,b1,"[1e-05,6.31e-05)","[6.31e-05,0.0003981)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+liblinear_svc|tol|b1>b2,liblinear_svc,tol,b1,b2,"[6.31e-05,0.0003981)","[0.0003981,0.002512)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+liblinear_svc|tol|b2>b3,liblinear_svc,tol,b2,b3,"[0.0003981,0.002512)","[0.002512,0.01585)",increase,,-0.000952,0.019394,16,0.625,186,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+liblinear_svc|tol|b3>b4,liblinear_svc,tol,b3,b4,"[0.002512,0.01585)","[0.01585,0.1]",increase,,-0.003723,0.033524,17,0.588235,259,no_rule,跨数据集效应绝对值 0.004 低于阈值 0.1
+libsvm_svc|C|b0>b1,libsvm_svc,C,b0,b1,"[0.007813,0.1649)","[0.1649,3.482)",increase,,0.013002,0.178707,113,0.584071,25904,no_rule,跨数据集效应绝对值 0.013 低于阈值 0.1
+libsvm_svc|C|b1>b2,libsvm_svc,C,b1,b2,"[0.1649,3.482)","[3.482,73.52)",increase,,0.040079,0.179573,119,0.663866,27600,no_rule,跨数据集效应绝对值 0.040 低于阈值 0.1
+libsvm_svc|C|b2>b3,libsvm_svc,C,b2,b3,"[3.482,73.52)","[73.52,1552)",increase,,0.0,0.116345,117,0.504274,21120,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+libsvm_svc|C|b3>b4,libsvm_svc,C,b3,b4,"[73.52,1552)","[1552,3.277e+04]",increase,,0.0,0.060446,20,0.6,392,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+libsvm_svc|coef0|b0>b1,libsvm_svc,coef0,b0,b1,"[-1,19.2)","[19.2,39.4)",increase,,-0.03454,0.057999,15,0.866667,520,no_rule,跨数据集效应绝对值 0.035 低于阈值 0.1
+libsvm_svc|coef0|b1>b2,libsvm_svc,coef0,b1,b2,"[19.2,39.4)","[39.4,59.6)",increase,,0.0,0.020887,13,0.615385,180,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+libsvm_svc|coef0|b2>b3,libsvm_svc,coef0,b2,b3,"[39.4,59.6)","[59.6,79.8)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+libsvm_svc|coef0|b3>b4,libsvm_svc,coef0,b3,b4,"[59.6,79.8)","[79.8,100]",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+libsvm_svc|degree|b0>b1,libsvm_svc,degree,b0,b1,"[2,3)","[3,4)",increase,,-0.015736,0.464238,97,0.505155,43803,no_rule,跨数据集效应绝对值 0.016 低于阈值 0.1
+libsvm_svc|degree|b0>b1@nr_inst:high,libsvm_svc,degree,b0,b1,"[2,3)","[3,4)",increase,nr_inst:high,0.226053,0.195879,8,1.0,4016,confirmed,nr_inst=high 分层效应与全局中位数相差 0.24
+libsvm_svc|degree|b1>b2,libsvm_svc,degree,b1,b2,"[3,4)","[4,5]",increase,,0.005757,0.029246,15,0.666667,477,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+libsvm_svc|epsilon|b0>b1,libsvm_svc,epsilon,b0,b1,"[1e-05,0.0001)","[0.0001,0.001)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+libsvm_svc|epsilon|b1>b2,libsvm_svc,epsilon,b1,b2,"[0.0001,0.001)","[0.001,0.01)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+libsvm_svc|epsilon|b2>b3,libsvm_svc,epsilon,b2,b3,"[0.001,0.01)","[0.01,0.1)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+libsvm_svc|epsilon|b3>b4,libsvm_svc,epsilon,b3,b4,"[0.01,0.1)","[0.1,1]",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+libsvm_svc|gamma|b0>b1,libsvm_svc,gamma,b0,b1,"[1e-06,6.34e-05)","[6.34e-05,0.004019)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+libsvm_svc|gamma|b1>b2,libsvm_svc,gamma,b1,b2,"[6.34e-05,0.004019)","[0.004019,0.2548)",increase,,0.234732,0.383086,15,0.666667,2465,tentative,方向一致但支持数据集仅 15 个
+libsvm_svc|gamma|b2>b3,libsvm_svc,gamma,b2,b3,"[0.004019,0.2548)","[0.2548,16.15)",increase,,0.006033,0.439509,103,0.514563,29085,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+libsvm_svc|gamma|b3>b4,libsvm_svc,gamma,b3,b4,"[0.2548,16.15)","[16.15,1024]",increase,,-0.06029,0.348891,85,0.647059,28926,no_rule,跨数据集效应绝对值 0.060 低于阈值 0.1
+libsvm_svc|gamma|c:scale>c:auto,libsvm_svc,gamma,c:scale,c:auto,scale,auto,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+libsvm_svc|kernel|c:poly>c:linear,libsvm_svc,kernel,c:poly,c:linear,poly,linear,switch,,-0.028778,0.279506,17,0.823529,498,no_rule,跨数据集效应绝对值 0.029 低于阈值 0.1
+libsvm_svc|kernel|c:poly>c:sigmoid,libsvm_svc,kernel,c:poly,c:sigmoid,poly,sigmoid,switch,,-0.239151,1.095401,53,0.679245,28862,tentative,方向一致但支持数据集仅 53 个
+libsvm_svc|kernel|c:rbf>c:linear,libsvm_svc,kernel,c:rbf,c:linear,rbf,linear,switch,,-0.002279,0.042008,14,0.571429,294,no_rule,跨数据集效应绝对值 0.002 低于阈值 0.1
+libsvm_svc|kernel|c:rbf>c:poly,libsvm_svc,kernel,c:rbf,c:poly,rbf,poly,switch,,0.017528,0.524488,106,0.528302,36951,no_rule,跨数据集效应绝对值 0.018 低于阈值 0.1
+libsvm_svc|kernel|c:rbf>c:sigmoid,libsvm_svc,kernel,c:rbf,c:sigmoid,rbf,sigmoid,switch,,-0.198229,0.863665,51,0.745098,7058,confirmed,
+libsvm_svc|kernel|c:sigmoid>c:linear,libsvm_svc,kernel,c:sigmoid,c:linear,sigmoid,linear,switch,,0.023212,0.386995,3,0.666667,59,no_rule,跨数据集效应绝对值 0.023 低于阈值 0.1
+libsvm_svc|max_iter|b0>b1,libsvm_svc,max_iter,b0,b1,"[1000,2800)","[2800,4600)",increase,,-0.018385,0.03959,18,0.833333,196,no_rule,跨数据集效应绝对值 0.018 低于阈值 0.1
+libsvm_svc|max_iter|b1>b2,libsvm_svc,max_iter,b1,b2,"[2800,4600)","[4600,6400)",increase,,-0.000215,0.018348,18,0.611111,222,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+libsvm_svc|max_iter|b2>b3,libsvm_svc,max_iter,b2,b3,"[4600,6400)","[6400,8200)",increase,,0.0,0.008062,20,0.55,264,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+libsvm_svc|max_iter|b3>b4,libsvm_svc,max_iter,b3,b4,"[6400,8200)","[8200,10000]",increase,,0.000399,0.010803,20,0.6,236,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+libsvm_svc|shrinking|c:True>c:False,libsvm_svc,shrinking,c:True,c:False,True,False,switch,,-0.001052,0.053972,28,0.571429,662,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+libsvm_svc|tol|b0>b1,libsvm_svc,tol,b0,b1,"[1e-05,6.31e-05)","[6.31e-05,0.0003981)",increase,,-0.002774,0.024842,20,0.6,255,no_rule,跨数据集效应绝对值 0.003 低于阈值 0.1
+libsvm_svc|tol|b1>b2,libsvm_svc,tol,b1,b2,"[6.31e-05,0.0003981)","[0.0003981,0.002512)",increase,,0.0,0.015647,19,0.578947,268,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+libsvm_svc|tol|b2>b3,libsvm_svc,tol,b2,b3,"[0.0003981,0.002512)","[0.002512,0.01585)",increase,,0.005707,0.028215,17,0.647059,250,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+libsvm_svc|tol|b3>b4,libsvm_svc,tol,b3,b4,"[0.002512,0.01585)","[0.01585,0.1]",increase,,0.001438,0.032678,10,0.5,140,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+lightgbm|colsample_bytree|b0>b1,lightgbm,colsample_bytree,b0,b1,"[0.3,0.44)","[0.44,0.58)",increase,,0.040373,0.270446,213,0.58216,9188,no_rule,跨数据集效应绝对值 0.040 低于阈值 0.1
+lightgbm|colsample_bytree|b1>b2,lightgbm,colsample_bytree,b1,b2,"[0.44,0.58)","[0.58,0.72)",increase,,0.048029,0.26846,216,0.615741,18713,no_rule,跨数据集效应绝对值 0.048 低于阈值 0.1
+lightgbm|colsample_bytree|b2>b3,lightgbm,colsample_bytree,b2,b3,"[0.58,0.72)","[0.72,0.86)",increase,,-0.003504,0.12095,216,0.518519,22839,no_rule,跨数据集效应绝对值 0.004 低于阈值 0.1
+lightgbm|colsample_bytree|b3>b4,lightgbm,colsample_bytree,b3,b4,"[0.72,0.86)","[0.86,1]",increase,,-0.039134,0.162231,215,0.655814,19035,no_rule,跨数据集效应绝对值 0.039 低于阈值 0.1
+lightgbm|extra_trees|c:True>c:False,lightgbm,extra_trees,c:True,c:False,True,False,switch,,-0.062798,0.602844,217,0.585253,38838,no_rule,跨数据集效应绝对值 0.063 低于阈值 0.1
+lightgbm|learning_rate|b0>b1,lightgbm,learning_rate,b0,b1,"[0.001,0.003981)","[0.003981,0.01585)",increase,,1.610475,0.63516,14,0.785714,874,confirmed,
+lightgbm|learning_rate|b1>b2,lightgbm,learning_rate,b1,b2,"[0.003981,0.01585)","[0.01585,0.0631)",increase,,-0.003044,0.114997,218,0.509174,32119,no_rule,跨数据集效应绝对值 0.003 低于阈值 0.1
+lightgbm|learning_rate|b2>b3,lightgbm,learning_rate,b2,b3,"[0.01585,0.0631)","[0.0631,0.2512)",increase,,-0.00944,0.115253,224,0.589286,25192,no_rule,跨数据集效应绝对值 0.009 低于阈值 0.1
+lightgbm|learning_rate|b3>b4,lightgbm,learning_rate,b3,b4,"[0.0631,0.2512)","[0.2512,1]",increase,,-1.643037,1.756693,21,0.857143,729,confirmed,
+lightgbm|learning_rate|b3>b4@nr_inst:high,lightgbm,learning_rate,b3,b4,"[0.0631,0.2512)","[0.2512,1]",increase,nr_inst:high,-2.032083,0.649101,12,1.0,460,confirmed,nr_inst=high 分层效应与全局中位数相差 0.39
+lightgbm|max_depth|b0>b1,lightgbm,max_depth,b0,b1,"[-1,2)","[2,5)",increase,,-0.006495,0.027606,23,0.73913,229,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+lightgbm|max_depth|b1>b2,lightgbm,max_depth,b1,b2,"[2,5)","[5,9)",increase,,-2e-05,0.02284,22,0.545455,225,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+lightgbm|max_depth|b2>b3,lightgbm,max_depth,b2,b3,"[5,9)","[9,12)",increase,,0.016315,0.066554,27,0.777778,311,no_rule,跨数据集效应绝对值 0.016 低于阈值 0.1
+lightgbm|max_depth|b3>b4,lightgbm,max_depth,b3,b4,"[9,12)","[12,15]",increase,,-0.003152,0.039158,31,0.709677,394,no_rule,跨数据集效应绝对值 0.003 低于阈值 0.1
+lightgbm|min_child_samples|b0>b1,lightgbm,min_child_samples,b0,b1,"[1,3)","[3,8)",increase,,-0.044718,0.281571,185,0.594595,4793,no_rule,跨数据集效应绝对值 0.045 低于阈值 0.1
+lightgbm|min_child_samples|b1>b2,lightgbm,min_child_samples,b1,b2,"[3,8)","[8,24)",increase,,0.040552,0.232752,205,0.634146,15324,no_rule,跨数据集效应绝对值 0.041 低于阈值 0.1
+lightgbm|min_child_samples|b2>b3,lightgbm,min_child_samples,b2,b3,"[8,24)","[24,69)",increase,,-0.001356,0.23983,210,0.509524,33537,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+lightgbm|min_child_samples|b3>b4,lightgbm,min_child_samples,b3,b4,"[24,69)","[69,200]",increase,,-2.006548,1.993354,41,0.95122,4267,confirmed,
+lightgbm|min_child_samples|b3>b4@nr_inst:mid,lightgbm,min_child_samples,b3,b4,"[24,69)","[69,200]",increase,nr_inst:mid,-1.677549,2.246046,15,0.866667,1388,confirmed,nr_inst=mid 分层效应与全局中位数相差 0.33
+lightgbm|n_estimators|b0>b1,lightgbm,n_estimators,b0,b1,"[10,29)","[29,83)",increase,,0.041801,0.034942,11,0.818182,161,no_rule,跨数据集效应绝对值 0.042 低于阈值 0.1
+lightgbm|n_estimators|b1>b2,lightgbm,n_estimators,b1,b2,"[29,83)","[83,240)",increase,,-0.028172,0.110692,11,0.727273,123,no_rule,跨数据集效应绝对值 0.028 低于阈值 0.1
+lightgbm|n_estimators|b2>b3,lightgbm,n_estimators,b2,b3,"[83,240)","[240,693)",increase,,0.000168,0.028766,34,0.529412,446,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+lightgbm|n_estimators|b3>b4,lightgbm,n_estimators,b3,b4,"[240,693)","[693,2000]",increase,,0.003874,0.08522,37,0.648649,530,no_rule,跨数据集效应绝对值 0.004 低于阈值 0.1
+lightgbm|num_leaves|b0>b1,lightgbm,num_leaves,b0,b1,"[2,5)","[5,14)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+lightgbm|num_leaves|b1>b2,lightgbm,num_leaves,b1,b2,"[5,14)","[14,37)",increase,,1.594696,0.545965,8,0.875,188,confirmed,
+lightgbm|num_leaves|b1>b2@nr_inst:high,lightgbm,num_leaves,b1,b2,"[5,14)","[14,37)",increase,nr_inst:high,1.838103,0.458277,4,1.0,105,tentative,nr_inst=high 分层效应与全局中位数相差 0.24
+lightgbm|num_leaves|b2>b3,lightgbm,num_leaves,b2,b3,"[14,37)","[37,97)",increase,,0.008015,0.242417,208,0.524038,14042,no_rule,跨数据集效应绝对值 0.008 低于阈值 0.1
+lightgbm|num_leaves|b3>b4,lightgbm,num_leaves,b3,b4,"[37,97)","[97,255]",increase,,-0.013484,0.101845,226,0.575221,35091,no_rule,跨数据集效应绝对值 0.013 低于阈值 0.1
+lightgbm|reg_alpha|b0>b1,lightgbm,reg_alpha,b0,b1,"[0,0.2)","[0.2,0.4)",increase,,-5.9e-05,0.029945,34,0.558824,473,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+lightgbm|reg_alpha|b1>b2,lightgbm,reg_alpha,b1,b2,"[0.2,0.4)","[0.4,0.6)",increase,,-0.012814,0.035578,27,0.703704,329,no_rule,跨数据集效应绝对值 0.013 低于阈值 0.1
+lightgbm|reg_alpha|b2>b3,lightgbm,reg_alpha,b2,b3,"[0.4,0.6)","[0.6,0.8)",increase,,0.02765,0.037193,19,0.789474,216,no_rule,跨数据集效应绝对值 0.028 低于阈值 0.1
+lightgbm|reg_alpha|b3>b4,lightgbm,reg_alpha,b3,b4,"[0.6,0.8)","[0.8,1]",increase,,-0.026556,0.097201,19,0.842105,191,no_rule,跨数据集效应绝对值 0.027 低于阈值 0.1
+lightgbm|reg_lambda|b0>b1,lightgbm,reg_lambda,b0,b1,"[0,0.2)","[0.2,0.4)",increase,,0.0,0.05353,29,0.517241,306,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+lightgbm|reg_lambda|b1>b2,lightgbm,reg_lambda,b1,b2,"[0.2,0.4)","[0.4,0.6)",increase,,0.001205,0.057613,29,0.62069,358,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+lightgbm|reg_lambda|b2>b3,lightgbm,reg_lambda,b2,b3,"[0.4,0.6)","[0.6,0.8)",increase,,-0.001476,0.020653,27,0.592593,304,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+lightgbm|reg_lambda|b3>b4,lightgbm,reg_lambda,b3,b4,"[0.6,0.8)","[0.8,1]",increase,,0.001763,0.030805,30,0.533333,351,no_rule,跨数据集效应绝对值 0.002 低于阈值 0.1
+lightgbm|subsample|b0>b1,lightgbm,subsample,b0,b1,"[0.5,0.6)","[0.6,0.7)",increase,,0.006037,0.077146,10,0.6,138,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+lightgbm|subsample|b1>b2,lightgbm,subsample,b1,b2,"[0.6,0.7)","[0.7,0.8)",increase,,-0.000312,0.066599,9,0.666667,88,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+lightgbm|subsample|b2>b3,lightgbm,subsample,b2,b3,"[0.7,0.8)","[0.8,0.9)",increase,,0.017529,0.063169,13,0.692308,206,no_rule,跨数据集效应绝对值 0.018 低于阈值 0.1
+lightgbm|subsample|b3>b4,lightgbm,subsample,b3,b4,"[0.8,0.9)","[0.9,1]",increase,,0.000138,0.019491,31,0.516129,473,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+linear_model|C|b0>b1,linear_model,C,b0,b1,"[0.03125,0.5)","[0.5,8)",increase,,-0.005108,0.815245,7,0.571429,97,no_rule,跨数据集效应绝对值 0.005 低于阈值 0.1
+linear_model|C|b1>b2,linear_model,C,b1,b2,"[0.5,8)","[8,128)",increase,,0.029869,0.293574,65,0.569231,11847,no_rule,跨数据集效应绝对值 0.030 低于阈值 0.1
+linear_model|C|b2>b3,linear_model,C,b2,b3,"[8,128)","[128,2048)",increase,,-0.00132,0.170241,87,0.54023,5901,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+linear_model|C|b3>b4,linear_model,C,b3,b4,"[128,2048)","[2048,3.277e+04]",increase,,-1.48152,2.100818,9,0.666667,290,tentative,方向一致但支持数据集仅 9 个
+linear_model|fit_intercept|c:True>c:False,linear_model,fit_intercept,c:True,c:False,True,False,switch,,-0.029956,0.678712,55,0.654545,10565,no_rule,跨数据集效应绝对值 0.030 低于阈值 0.1
+linear_model|fit_intercept|c:True>c:False@nr_inst:high,linear_model,fit_intercept,c:True,c:False,True,False,switch,nr_inst:high,-0.417057,0.598227,5,0.8,930,tentative,nr_inst=high 分层效应与全局中位数相差 0.39
+linear_model|l1_ratio|b0>b1,linear_model,l1_ratio,b0,b1,"[1e-09,6.31e-08)","[6.31e-08,3.981e-06)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+linear_model|l1_ratio|b1>b2,linear_model,l1_ratio,b1,b2,"[6.31e-08,3.981e-06)","[3.981e-06,0.0002512)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+linear_model|l1_ratio|b2>b3,linear_model,l1_ratio,b2,b3,"[3.981e-06,0.0002512)","[0.0002512,0.01585)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+linear_model|l1_ratio|b3>b4,linear_model,l1_ratio,b3,b4,"[0.0002512,0.01585)","[0.01585,1]",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+linear_model|max_iter|b0>b1,linear_model,max_iter,b0,b1,"[100,251)","[251,631)",increase,,0.077702,0.10929,7,0.714286,57,no_rule,跨数据集效应绝对值 0.078 低于阈值 0.1
+linear_model|max_iter|b1>b2,linear_model,max_iter,b1,b2,"[251,631)","[631,1585)",increase,,-0.003677,0.222891,5,0.6,35,no_rule,跨数据集效应绝对值 0.004 低于阈值 0.1
+linear_model|max_iter|b2>b3,linear_model,max_iter,b2,b3,"[631,1585)","[1585,3981)",increase,,0.00293,0.074379,7,0.714286,69,no_rule,跨数据集效应绝对值 0.003 低于阈值 0.1
+linear_model|max_iter|b3>b4,linear_model,max_iter,b3,b4,"[1585,3981)","[3981,10000]",increase,,-0.001078,0.162723,5,0.6,45,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+linear_model|penalty|c:l1>c:elasticnet,linear_model,penalty,c:l1,c:elasticnet,l1,elasticnet,switch,,0.000139,0.136158,5,0.6,84,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+linear_model|penalty|c:l1>c:l2,linear_model,penalty,c:l1,c:l2,l1,l2,switch,,-0.023888,0.223474,64,0.609375,11763,no_rule,跨数据集效应绝对值 0.024 低于阈值 0.1
+linear_model|penalty|c:l2>c:elasticnet,linear_model,penalty,c:l2,c:elasticnet,l2,elasticnet,switch,,0.000445,0.246165,11,0.545455,303,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+linear_model|solver|c:lbfgs>c:newton-cg,linear_model,solver,c:lbfgs,c:newton-cg,lbfgs,newton-cg,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+linear_model|solver|c:lbfgs>c:newton-cholesky,linear_model,solver,c:lbfgs,c:newton-cholesky,lbfgs,newton-cholesky,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+linear_model|solver|c:lbfgs>c:sag,linear_model,solver,c:lbfgs,c:sag,lbfgs,sag,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+linear_model|solver|c:lbfgs>c:saga,linear_model,solver,c:lbfgs,c:saga,lbfgs,saga,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+linear_model|solver|c:newton-cg>c:newton-cholesky,linear_model,solver,c:newton-cg,c:newton-cholesky,newton-cg,newton-cholesky,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+linear_model|solver|c:sag>c:newton-cg,linear_model,solver,c:sag,c:newton-cg,sag,newton-cg,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+linear_model|solver|c:sag>c:newton-cholesky,linear_model,solver,c:sag,c:newton-cholesky,sag,newton-cholesky,switch,,-0.005639,0.04134,5,0.8,45,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+linear_model|solver|c:sag>c:saga,linear_model,solver,c:sag,c:saga,sag,saga,switch,,0.000359,0.106959,10,0.6,137,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+linear_model|solver|c:saga>c:newton-cg,linear_model,solver,c:saga,c:newton-cg,saga,newton-cg,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+linear_model|solver|c:saga>c:newton-cholesky,linear_model,solver,c:saga,c:newton-cholesky,saga,newton-cholesky,switch,,-0.007355,0.120083,5,0.8,67,no_rule,跨数据集效应绝对值 0.007 低于阈值 0.1
+mlp|activation|c:tanh>c:relu,mlp,activation,c:tanh,c:relu,tanh,relu,switch,,-0.002294,0.043979,30,0.6,667,no_rule,跨数据集效应绝对值 0.002 低于阈值 0.1
+mlp|alpha|b0>b1,mlp,alpha,b0,b1,"[1e-08,3.981e-07)","[3.981e-07,1.585e-05)",increase,,-0.00306,0.017675,28,0.714286,188664,no_rule,跨数据集效应绝对值 0.003 低于阈值 0.1
+mlp|alpha|b1>b2,mlp,alpha,b1,b2,"[3.981e-07,1.585e-05)","[1.585e-05,0.000631)",increase,,-0.000734,0.034848,25,0.6,188594,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+mlp|alpha|b2>b3,mlp,alpha,b2,b3,"[1.585e-05,0.000631)","[0.000631,0.02512)",increase,,-0.013733,0.120675,24,0.75,184555,no_rule,跨数据集效应绝对值 0.014 低于阈值 0.1
+mlp|alpha|b3>b4,mlp,alpha,b3,b4,"[0.000631,0.02512)","[0.02512,1]",increase,,-0.000278,0.347634,24,0.541667,141011,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+mlp|batch_size|b0>b1,mlp,batch_size,b0,b1,"[4,12)","[12,37)",increase,,-0.007786,0.022883,8,0.625,209226,no_rule,跨数据集效应绝对值 0.008 低于阈值 0.1
+mlp|batch_size|b1>b2,mlp,batch_size,b1,b2,"[12,37)","[37,111)",increase,,-0.034357,0.041809,9,0.777778,220111,no_rule,跨数据集效应绝对值 0.034 低于阈值 0.1
+mlp|batch_size|b2>b3,mlp,batch_size,b2,b3,"[37,111)","[111,338)",increase,,-0.025482,0.042713,11,0.636364,214372,no_rule,跨数据集效应绝对值 0.025 低于阈值 0.1
+mlp|batch_size|b3>b4,mlp,batch_size,b3,b4,"[111,338)","[338,1024]",increase,,-0.016032,0.042751,21,0.809524,24834,no_rule,跨数据集效应绝对值 0.016 低于阈值 0.1
+mlp|early_stopping|c:valid>c:train,mlp,early_stopping,c:valid,c:train,valid,train,switch,,0.0,0.116613,32,0.53125,682,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+mlp|hidden_layer_depth|b0>b1,mlp,hidden_layer_depth,b0,b1,"[1,2)","[2,3)",increase,,-0.005002,0.233294,25,0.56,278703,no_rule,跨数据集效应绝对值 0.005 低于阈值 0.1
+mlp|hidden_layer_depth|b1>b2,mlp,hidden_layer_depth,b1,b2,"[2,3)","[3,4)",increase,,0.0,0.11351,30,0.533333,290627,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+mlp|hidden_layer_depth|b2>b3,mlp,hidden_layer_depth,b2,b3,"[3,4)","[4,5]",increase,,0.002253,0.030688,25,0.6,406,no_rule,跨数据集效应绝对值 0.002 低于阈值 0.1
+mlp|learning_rate_init|b0>b1,mlp,learning_rate_init,b0,b1,"[1e-06,1.585e-05)","[1.585e-05,0.0002512)",increase,,0.144,0.317685,22,0.818182,97048,confirmed,
+mlp|learning_rate_init|b0>b1@nr_inst:low,mlp,learning_rate_init,b0,b1,"[1e-06,1.585e-05)","[1.585e-05,0.0002512)",increase,nr_inst:low,0.437232,0.065539,4,1.0,64405,tentative,nr_inst=low 分层效应与全局中位数相差 0.29
+mlp|learning_rate_init|b1>b2,mlp,learning_rate_init,b1,b2,"[1.585e-05,0.0002512)","[0.0002512,0.003981)",increase,,0.032883,0.125718,26,0.807692,227195,no_rule,跨数据集效应绝对值 0.033 低于阈值 0.1
+mlp|learning_rate_init|b1>b2@nr_inst:low,mlp,learning_rate_init,b1,b2,"[1.585e-05,0.0002512)","[0.0002512,0.003981)",increase,nr_inst:low,0.284102,0.173105,4,1.0,145155,tentative,nr_inst=low 分层效应与全局中位数相差 0.25
+mlp|learning_rate_init|b2>b3,mlp,learning_rate_init,b2,b3,"[0.0002512,0.003981)","[0.003981,0.0631)",increase,,-0.011657,0.09738,51,0.666667,288223,no_rule,跨数据集效应绝对值 0.012 低于阈值 0.1
+mlp|learning_rate_init|b3>b4,mlp,learning_rate_init,b3,b4,"[0.003981,0.0631)","[0.0631,1]",increase,,-0.125934,0.626499,23,0.782609,188533,confirmed,
+mlp|learning_rate_init|b3>b4@nr_inst:low,mlp,learning_rate_init,b3,b4,"[0.003981,0.0631)","[0.0631,1]",increase,nr_inst:low,-0.644893,0.643331,8,1.0,143888,confirmed,nr_inst=low 分层效应与全局中位数相差 0.52
+mlp|max_iter|b0>b1,mlp,max_iter,b0,b1,"[1,4)","[4,16)",increase,,0.350811,0.200142,6,1.0,96100,confirmed,
+mlp|max_iter|b1>b2,mlp,max_iter,b1,b2,"[4,16)","[16,63)",increase,,0.259377,0.214172,7,1.0,151913,confirmed,
+mlp|max_iter|b2>b3,mlp,max_iter,b2,b3,"[16,63)","[63,251)",increase,,0.166385,0.398738,8,1.0,326893,confirmed,
+mlp|max_iter|b3>b4,mlp,max_iter,b3,b4,"[63,251)","[251,1000]",increase,,-0.020413,0.074893,22,0.727273,42555,no_rule,跨数据集效应绝对值 0.020 低于阈值 0.1
+mlp|num_nodes_per_layer|b0>b1,mlp,num_nodes_per_layer,b0,b1,"[8,21)","[21,56)",increase,,0.022929,0.120846,29,0.551724,102179,no_rule,跨数据集效应绝对值 0.023 低于阈值 0.1
+mlp|num_nodes_per_layer|b1>b2,mlp,num_nodes_per_layer,b1,b2,"[21,56)","[56,147)",increase,,0.044931,0.136348,27,0.62963,153196,no_rule,跨数据集效应绝对值 0.045 低于阈值 0.1
+mlp|num_nodes_per_layer|b2>b3,mlp,num_nodes_per_layer,b2,b3,"[56,147)","[147,388)",increase,,0.013919,0.10692,22,0.681818,172442,no_rule,跨数据集效应绝对值 0.014 低于阈值 0.1
+mlp|num_nodes_per_layer|b3>b4,mlp,num_nodes_per_layer,b3,b4,"[147,388)","[388,1024]",increase,,0.01727,0.09069,25,0.76,239858,no_rule,跨数据集效应绝对值 0.017 低于阈值 0.1
+multinomial_nb|alpha|b0>b1,multinomial_nb,alpha,b0,b1,"[0,20)","[20,40)",increase,,0.0,0.004048,3,0.666667,147,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+multinomial_nb|alpha|b1>b2,multinomial_nb,alpha,b1,b2,"[20,40)","[40,60)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+multinomial_nb|alpha|b2>b3,multinomial_nb,alpha,b2,b3,"[40,60)","[60,80)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+multinomial_nb|alpha|b3>b4,multinomial_nb,alpha,b3,b4,"[60,80)","[80,100]",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+multinomial_nb|fit_prior|c:True>c:False,multinomial_nb,fit_prior,c:True,c:False,True,False,switch,,0.033692,0.648816,29,0.517241,612,no_rule,跨数据集效应绝对值 0.034 低于阈值 0.1
+passive_aggressive|C|b0>b1,passive_aggressive,C,b0,b1,"[1e-06,6.31e-05)","[6.31e-05,0.003981)",increase,,0.007417,0.184247,38,0.578947,622,no_rule,跨数据集效应绝对值 0.007 低于阈值 0.1
+passive_aggressive|C|b1>b2,passive_aggressive,C,b1,b2,"[6.31e-05,0.003981)","[0.003981,0.2512)",increase,,0.074815,0.573635,49,0.612245,848,no_rule,跨数据集效应绝对值 0.075 低于阈值 0.1
+passive_aggressive|C|b1>b2@nr_inst:low,passive_aggressive,C,b1,b2,"[6.31e-05,0.003981)","[0.003981,0.2512)",increase,nr_inst:low,0.283447,0.742281,29,0.724138,479,confirmed,nr_inst=low 分层效应与全局中位数相差 0.21
+passive_aggressive|C|b2>b3,passive_aggressive,C,b2,b3,"[0.003981,0.2512)","[0.2512,15.85)",increase,,-0.005539,0.3508,52,0.557692,983,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+passive_aggressive|C|b3>b4,passive_aggressive,C,b3,b4,"[0.2512,15.85)","[15.85,1000]",increase,,-0.041926,0.114918,50,0.78,897,no_rule,跨数据集效应绝对值 0.042 低于阈值 0.1
+passive_aggressive|average|c:False>c:True,passive_aggressive,average,c:False,c:True,False,True,switch,,0.039743,0.12174,21,0.761905,861,no_rule,跨数据集效应绝对值 0.040 低于阈值 0.1
+passive_aggressive|fit_intercept|c:True>c:False,passive_aggressive,fit_intercept,c:True,c:False,True,False,switch,,-0.023732,0.257396,57,0.631579,2038,no_rule,跨数据集效应绝对值 0.024 低于阈值 0.1
+passive_aggressive|loss|c:epsilon_insensitive>c:squared_epsilon_insensitive,passive_aggressive,loss,c:epsilon_insensitive,c:squared_epsilon_insensitive,epsilon_insensitive,squared_epsilon_insensitive,switch,,-0.06008,0.0,1,1.0,11,no_rule,跨数据集效应绝对值 0.060 低于阈值 0.1
+passive_aggressive|loss|c:hinge>c:epsilon_insensitive,passive_aggressive,loss,c:hinge,c:epsilon_insensitive,hinge,epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+passive_aggressive|loss|c:hinge>c:squared_epsilon_insensitive,passive_aggressive,loss,c:hinge,c:squared_epsilon_insensitive,hinge,squared_epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+passive_aggressive|loss|c:hinge>c:squared_hinge,passive_aggressive,loss,c:hinge,c:squared_hinge,hinge,squared_hinge,switch,,0.0272,0.108786,65,0.630769,2137,no_rule,跨数据集效应绝对值 0.027 低于阈值 0.1
+passive_aggressive|loss|c:squared_hinge>c:epsilon_insensitive,passive_aggressive,loss,c:squared_hinge,c:epsilon_insensitive,squared_hinge,epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+passive_aggressive|loss|c:squared_hinge>c:squared_epsilon_insensitive,passive_aggressive,loss,c:squared_hinge,c:squared_epsilon_insensitive,squared_hinge,squared_epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+passive_aggressive|max_iter|b0>b1,passive_aggressive,max_iter,b0,b1,"[100,251)","[251,631)",increase,,0.011659,0.019617,18,0.777778,338,no_rule,跨数据集效应绝对值 0.012 低于阈值 0.1
+passive_aggressive|max_iter|b1>b2,passive_aggressive,max_iter,b1,b2,"[251,631)","[631,1585)",increase,,0.005324,0.068091,18,0.555556,317,no_rule,跨数据集效应绝对值 0.005 低于阈值 0.1
+passive_aggressive|max_iter|b2>b3,passive_aggressive,max_iter,b2,b3,"[631,1585)","[1585,3981)",increase,,0.000807,0.061261,19,0.526316,341,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+passive_aggressive|max_iter|b3>b4,passive_aggressive,max_iter,b3,b4,"[1585,3981)","[3981,10000]",increase,,0.000991,0.032227,19,0.526316,365,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+passive_aggressive|tol|b0>b1,passive_aggressive,tol,b0,b1,"[1e-05,6.31e-05)","[6.31e-05,0.0003981)",increase,,0.005933,0.027513,17,0.588235,280,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+passive_aggressive|tol|b1>b2,passive_aggressive,tol,b1,b2,"[6.31e-05,0.0003981)","[0.0003981,0.002512)",increase,,0.000727,0.060989,18,0.555556,288,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+passive_aggressive|tol|b2>b3,passive_aggressive,tol,b2,b3,"[0.0003981,0.002512)","[0.002512,0.01585)",increase,,7.3e-05,0.052993,18,0.5,301,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+passive_aggressive|tol|b3>b4,passive_aggressive,tol,b3,b4,"[0.002512,0.01585)","[0.01585,0.1]",increase,,-0.002395,0.028366,19,0.578947,404,no_rule,跨数据集效应绝对值 0.002 低于阈值 0.1
+qda|reg_param|b0>b1,qda,reg_param,b0,b1,"[0,0.2)","[0.2,0.4)",increase,,0.0,0.016462,7,0.571429,187,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+qda|reg_param|b1>b2,qda,reg_param,b1,b2,"[0.2,0.4)","[0.4,0.6)",increase,,-0.002023,0.153287,7,0.857143,205,no_rule,跨数据集效应绝对值 0.002 低于阈值 0.1
+qda|reg_param|b2>b3,qda,reg_param,b2,b3,"[0.4,0.6)","[0.6,0.8)",increase,,-0.00068,0.128071,6,0.5,236,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+qda|reg_param|b3>b4,qda,reg_param,b3,b4,"[0.6,0.8)","[0.8,1]",increase,,-0.004364,0.200404,6,0.833333,183,no_rule,跨数据集效应绝对值 0.004 低于阈值 0.1
+qda|tol|b0>b1,qda,tol,b0,b1,"[1e-06,1e-05)","[1e-05,0.0001)",increase,,-0.0,0.014324,7,0.571429,161,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+qda|tol|b1>b2,qda,tol,b1,b2,"[1e-05,0.0001)","[0.0001,0.001)",increase,,0.0,0.020518,7,0.571429,193,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+qda|tol|b2>b3,qda,tol,b2,b3,"[0.0001,0.001)","[0.001,0.01)",increase,,6.6e-05,0.010535,7,0.571429,220,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+qda|tol|b3>b4,qda,tol,b3,b4,"[0.001,0.01)","[0.01,0.1]",increase,,-0.010116,0.035485,8,0.625,211,no_rule,跨数据集效应绝对值 0.010 低于阈值 0.1
+random_forest|bootstrap|c:True>c:False,random_forest,bootstrap,c:True,c:False,True,False,switch,,-0.005887,0.127845,29,0.551724,6268,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+random_forest|criterion|c:entropy>c:absolute_error,random_forest,criterion,c:entropy,c:absolute_error,entropy,absolute_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+random_forest|criterion|c:entropy>c:log_loss,random_forest,criterion,c:entropy,c:log_loss,entropy,log_loss,switch,,0.007772,0.032245,6,0.5,117,no_rule,跨数据集效应绝对值 0.008 低于阈值 0.1
+random_forest|criterion|c:entropy>c:squared_error,random_forest,criterion,c:entropy,c:squared_error,entropy,squared_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+random_forest|criterion|c:gini>c:absolute_error,random_forest,criterion,c:gini,c:absolute_error,gini,absolute_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+random_forest|criterion|c:gini>c:entropy,random_forest,criterion,c:gini,c:entropy,gini,entropy,switch,,0.030481,0.241762,121,0.61157,124765,no_rule,跨数据集效应绝对值 0.030 低于阈值 0.1
+random_forest|criterion|c:gini>c:log_loss,random_forest,criterion,c:gini,c:log_loss,gini,log_loss,switch,,0.0,0.595446,3,1.0,67,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+random_forest|criterion|c:gini>c:squared_error,random_forest,criterion,c:gini,c:squared_error,gini,squared_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+random_forest|criterion|c:log_loss>c:absolute_error,random_forest,criterion,c:log_loss,c:absolute_error,log_loss,absolute_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+random_forest|criterion|c:log_loss>c:squared_error,random_forest,criterion,c:log_loss,c:squared_error,log_loss,squared_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+random_forest|criterion|c:squared_error>c:absolute_error,random_forest,criterion,c:squared_error,c:absolute_error,squared_error,absolute_error,switch,,-0.132151,0.212252,14,0.928571,3428,confirmed,
+random_forest|max_depth|b0>b1,random_forest,max_depth,b0,b1,"[1,2)","[2,5)",increase,,0.180822,0.161461,3,1.0,32405,tentative,方向一致但支持数据集仅 3 个
+random_forest|max_depth|b1>b2,random_forest,max_depth,b1,b2,"[2,5)","[5,10)",increase,,0.460613,0.364061,6,1.0,65607,confirmed,
+random_forest|max_depth|b2>b3,random_forest,max_depth,b2,b3,"[5,10)","[10,23)",increase,,0.381945,0.406223,21,0.952381,182287,confirmed,
+random_forest|max_depth|b3>b4,random_forest,max_depth,b3,b4,"[10,23)","[23,50]",increase,,0.036072,0.254385,29,0.896552,292171,no_rule,跨数据集效应绝对值 0.036 低于阈值 0.1
+random_forest|max_features|b0>b1,random_forest,max_features,b0,b1,"[1e-06,0.2)","[0.2,0.4)",increase,,0.021632,0.31025,130,0.576923,146850,no_rule,跨数据集效应绝对值 0.022 低于阈值 0.1
+random_forest|max_features|b1>b2,random_forest,max_features,b1,b2,"[0.2,0.4)","[0.4,0.6)",increase,,0.082164,0.442037,139,0.633094,193517,no_rule,跨数据集效应绝对值 0.082 低于阈值 0.1
+random_forest|max_features|b2>b3,random_forest,max_features,b2,b3,"[0.4,0.6)","[0.6,0.8)",increase,,0.024342,0.286829,257,0.540856,236099,no_rule,跨数据集效应绝对值 0.024 低于阈值 0.1
+random_forest|max_features|b3>b4,random_forest,max_features,b3,b4,"[0.6,0.8)","[0.8,1]",increase,,-0.033153,0.334158,179,0.541899,212292,no_rule,跨数据集效应绝对值 0.033 低于阈值 0.1
+random_forest|max_features|c:log2>c:None,random_forest,max_features,c:log2,c:None,log2,None,switch,,-0.002896,0.724581,93,0.516129,35376,no_rule,跨数据集效应绝对值 0.003 低于阈值 0.1
+random_forest|max_features|c:sqrt>c:None,random_forest,max_features,c:sqrt,c:None,sqrt,None,switch,,-0.052633,0.785398,93,0.526882,35647,no_rule,跨数据集效应绝对值 0.053 低于阈值 0.1
+random_forest|max_features|c:sqrt>c:log2,random_forest,max_features,c:sqrt,c:log2,sqrt,log2,switch,,0.0,0.123028,230,0.713043,45045,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+random_forest|max_leaf_nodes|b0>b1,random_forest,max_leaf_nodes,b0,b1,"[2,16)","[16,128)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+random_forest|max_leaf_nodes|b1>b2,random_forest,max_leaf_nodes,b1,b2,"[16,128)","[128,1024)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+random_forest|max_leaf_nodes|b2>b3,random_forest,max_leaf_nodes,b2,b3,"[128,1024)","[1024,8192)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+random_forest|max_leaf_nodes|b3>b4,random_forest,max_leaf_nodes,b3,b4,"[1024,8192)","[8192,65536]",increase,,-0.006811,0.250057,163,0.509202,22215,no_rule,跨数据集效应绝对值 0.007 低于阈值 0.1
+random_forest|min_impurity_decrease|b0>b1,random_forest,min_impurity_decrease,b0,b1,"[0,0.1)","[0.1,0.2)",increase,,-0.680635,1.125087,42,0.880952,68543,confirmed,
+random_forest|min_impurity_decrease|b0>b1@nr_inst:high,random_forest,min_impurity_decrease,b0,b1,"[0,0.1)","[0.1,0.2)",increase,nr_inst:high,-0.27268,0.986327,4,1.0,6808,tentative,nr_inst=high 分层效应与全局中位数相差 0.41
+random_forest|min_impurity_decrease|b1>b2,random_forest,min_impurity_decrease,b1,b2,"[0.1,0.2)","[0.2,0.3)",increase,,-0.037675,0.372974,32,0.84375,3987,no_rule,跨数据集效应绝对值 0.038 低于阈值 0.1
+random_forest|min_impurity_decrease|b2>b3,random_forest,min_impurity_decrease,b2,b3,"[0.2,0.3)","[0.3,0.4)",increase,,0.0,0.154499,21,0.714286,3058,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+random_forest|min_impurity_decrease|b3>b4,random_forest,min_impurity_decrease,b3,b4,"[0.3,0.4)","[0.4,0.5]",increase,,-0.0,0.083742,19,0.736842,3233,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+random_forest|min_samples_leaf|b0>b1,random_forest,min_samples_leaf,b0,b1,"[1,3)","[3,8)",increase,,-0.101012,0.497537,182,0.626374,198897,tentative,方向一致但支持数据集仅 182 个
+random_forest|min_samples_leaf|b1>b2,random_forest,min_samples_leaf,b1,b2,"[3,8)","[8,24)",increase,,-0.361015,0.625101,162,0.814815,369926,confirmed,
+random_forest|min_samples_leaf|b2>b3,random_forest,min_samples_leaf,b2,b3,"[8,24)","[24,69)",increase,,-0.274753,0.968473,98,0.704082,124001,confirmed,
+random_forest|min_samples_leaf|b2>b3@nr_inst:low,random_forest,min_samples_leaf,b2,b3,"[8,24)","[24,69)",increase,nr_inst:low,-0.684606,0.832354,17,0.941176,22133,confirmed,nr_inst=low 分层效应与全局中位数相差 0.41
+random_forest|min_samples_leaf|b3>b4,random_forest,min_samples_leaf,b3,b4,"[24,69)","[69,200]",increase,,-0.192039,0.77568,66,0.651515,3131,tentative,方向一致但支持数据集仅 66 个
+random_forest|min_samples_split|b0>b1,random_forest,min_samples_split,b0,b1,"[2,5)","[5,11)",increase,,-0.017914,0.023371,27,0.925926,178880,no_rule,跨数据集效应绝对值 0.018 低于阈值 0.1
+random_forest|min_samples_split|b1>b2,random_forest,min_samples_split,b1,b2,"[5,11)","[11,24)",increase,,-0.065947,0.079438,28,1.0,176778,no_rule,跨数据集效应绝对值 0.066 低于阈值 0.1
+random_forest|min_samples_split|b2>b3,random_forest,min_samples_split,b2,b3,"[11,24)","[24,56)",increase,,-0.26792,0.252735,29,1.0,167033,confirmed,
+random_forest|min_samples_split|b3>b4,random_forest,min_samples_split,b3,b4,"[24,56)","[56,128]",increase,,-0.29658,0.458445,28,0.892857,131013,confirmed,
+random_forest|n_estimators|b0>b1,random_forest,n_estimators,b0,b1,"[10,29)","[29,83)",increase,,0.155972,0.260072,120,0.875,252027,confirmed,
+random_forest|n_estimators|b1>b2,random_forest,n_estimators,b1,b2,"[29,83)","[83,240)",increase,,0.027508,0.086066,129,0.72093,265583,no_rule,跨数据集效应绝对值 0.028 低于阈值 0.1
+random_forest|n_estimators|b2>b3,random_forest,n_estimators,b2,b3,"[83,240)","[240,693)",increase,,0.019557,0.075137,129,0.697674,270729,no_rule,跨数据集效应绝对值 0.020 低于阈值 0.1
+random_forest|n_estimators|b3>b4,random_forest,n_estimators,b3,b4,"[240,693)","[693,2000]",increase,,-0.008437,0.258081,3,1.0,44,no_rule,跨数据集效应绝对值 0.008 低于阈值 0.1
+ridge|alpha|b0>b1,ridge,alpha,b0,b1,"[0.01,0.0631)","[0.0631,0.3981)",increase,,0.033851,0.146263,11,0.545455,241,no_rule,跨数据集效应绝对值 0.034 低于阈值 0.1
+ridge|alpha|b1>b2,ridge,alpha,b1,b2,"[0.0631,0.3981)","[0.3981,2.512)",increase,,0.00025,0.010687,20,0.55,267,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+ridge|alpha|b2>b3,ridge,alpha,b2,b3,"[0.3981,2.512)","[2.512,15.85)",increase,,-0.0,0.088067,11,0.545455,155,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+ridge|alpha|b3>b4,ridge,alpha,b3,b4,"[2.512,15.85)","[15.85,100]",increase,,0.000212,0.072788,12,0.5,159,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+ridge|fit_intercept|c:True>c:False,ridge,fit_intercept,c:True,c:False,True,False,switch,,-0.009812,0.6442,11,0.727273,471,no_rule,跨数据集效应绝对值 0.010 低于阈值 0.1
+ridge|fit_intercept|c:True>c:False@nr_inst:mid,ridge,fit_intercept,c:True,c:False,True,False,switch,nr_inst:mid,-0.239477,0.344459,4,0.75,144,tentative,nr_inst=mid 分层效应与全局中位数相差 0.23
+ridge|solver|c:auto>c:cholesky,ridge,solver,c:auto,c:cholesky,auto,cholesky,switch,,0.0,0.009929,9,0.555556,178,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+ridge|solver|c:auto>c:lsqr,ridge,solver,c:auto,c:lsqr,auto,lsqr,switch,,0.02258,0.160959,10,0.8,160,no_rule,跨数据集效应绝对值 0.023 低于阈值 0.1
+ridge|solver|c:auto>c:sag,ridge,solver,c:auto,c:sag,auto,sag,switch,,-0.208825,0.342028,2,0.5,21,no_rule,支持数据集 2 个，低于最低要求 3
+ridge|solver|c:auto>c:saga,ridge,solver,c:auto,c:saga,auto,saga,switch,,0.002667,0.132153,9,0.777778,125,no_rule,跨数据集效应绝对值 0.003 低于阈值 0.1
+ridge|solver|c:auto>c:svd,ridge,solver,c:auto,c:svd,auto,svd,switch,,0.000117,0.013373,10,0.5,152,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+ridge|solver|c:cholesky>c:lsqr,ridge,solver,c:cholesky,c:lsqr,cholesky,lsqr,switch,,0.002036,0.137256,11,0.636364,233,no_rule,跨数据集效应绝对值 0.002 低于阈值 0.1
+ridge|solver|c:cholesky>c:sag,ridge,solver,c:cholesky,c:sag,cholesky,sag,switch,,0.493113,0.393211,2,1.0,26,no_rule,支持数据集 2 个，低于最低要求 3
+ridge|solver|c:cholesky>c:saga,ridge,solver,c:cholesky,c:saga,cholesky,saga,switch,,0.001359,0.176656,11,0.727273,203,no_rule,跨数据集效应绝对值 0.001 低于阈值 0.1
+ridge|solver|c:lsqr>c:sag,ridge,solver,c:lsqr,c:sag,lsqr,sag,switch,,-0.05325,0.160837,2,0.5,24,no_rule,跨数据集效应绝对值 0.053 低于阈值 0.1
+ridge|solver|c:lsqr>c:saga,ridge,solver,c:lsqr,c:saga,lsqr,saga,switch,,0.0,0.226298,11,0.545455,180,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+ridge|solver|c:sag>c:saga,ridge,solver,c:sag,c:saga,sag,saga,switch,,0.285698,0.285698,2,1.0,19,no_rule,支持数据集 2 个，低于最低要求 3
+ridge|solver|c:svd>c:cholesky,ridge,solver,c:svd,c:cholesky,svd,cholesky,switch,,-0.000198,0.007573,20,0.55,297,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+ridge|solver|c:svd>c:lsqr,ridge,solver,c:svd,c:lsqr,svd,lsqr,switch,,0.021871,0.221788,12,0.75,202,no_rule,跨数据集效应绝对值 0.022 低于阈值 0.1
+ridge|solver|c:svd>c:sag,ridge,solver,c:svd,c:sag,svd,sag,switch,,-0.382424,0.530764,2,0.5,24,no_rule,支持数据集 2 个，低于最低要求 3
+ridge|solver|c:svd>c:saga,ridge,solver,c:svd,c:saga,svd,saga,switch,,0.00219,0.196695,11,0.636364,166,no_rule,跨数据集效应绝对值 0.002 低于阈值 0.1
+ridge|tol|b0>b1,ridge,tol,b0,b1,"[1e-05,6.31e-05)","[6.31e-05,0.0003981)",increase,,-0.013457,0.148587,12,0.666667,179,no_rule,跨数据集效应绝对值 0.013 低于阈值 0.1
+ridge|tol|b1>b2,ridge,tol,b1,b2,"[6.31e-05,0.0003981)","[0.0003981,0.002512)",increase,,0.01695,0.081974,12,0.666667,212,no_rule,跨数据集效应绝对值 0.017 低于阈值 0.1
+ridge|tol|b2>b3,ridge,tol,b2,b3,"[0.0003981,0.002512)","[0.002512,0.01585)",increase,,0.00047,0.12874,20,0.55,304,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+ridge|tol|b2>b3@nr_inst:low,ridge,tol,b2,b3,"[0.0003981,0.002512)","[0.002512,0.01585)",increase,nr_inst:low,-0.23959,0.526347,6,0.833333,136,confirmed,nr_inst=low 分层效应与全局中位数相差 0.24
+ridge|tol|b3>b4,ridge,tol,b3,b4,"[0.002512,0.01585)","[0.01585,0.1]",increase,,-0.015759,0.177671,10,0.8,183,no_rule,跨数据集效应绝对值 0.016 低于阈值 0.1
+sgd|alpha|b0>b1,sgd,alpha,b0,b1,"[1e-07,2.512e-06)","[2.512e-06,6.31e-05)",increase,,0.008219,0.053389,16,0.6875,197,no_rule,跨数据集效应绝对值 0.008 低于阈值 0.1
+sgd|alpha|b1>b2,sgd,alpha,b1,b2,"[2.512e-06,6.31e-05)","[6.31e-05,0.001585)",increase,,-0.004176,0.022993,30,0.6,7592,no_rule,跨数据集效应绝对值 0.004 低于阈值 0.1
+sgd|alpha|b2>b3,sgd,alpha,b2,b3,"[6.31e-05,0.001585)","[0.001585,0.03981)",increase,,-0.004999,0.1322,24,0.583333,8446,no_rule,跨数据集效应绝对值 0.005 低于阈值 0.1
+sgd|alpha|b3>b4,sgd,alpha,b3,b4,"[0.001585,0.03981)","[0.03981,1]",increase,,-0.025756,0.237949,13,0.769231,6001,no_rule,跨数据集效应绝对值 0.026 低于阈值 0.1
+sgd|average|c:False>c:True,sgd,average,c:False,c:True,False,True,switch,,-0.00734,0.04004,20,0.65,478,no_rule,跨数据集效应绝对值 0.007 低于阈值 0.1
+sgd|epsilon|b0>b1,sgd,epsilon,b0,b1,"[1e-05,6.31e-05)","[6.31e-05,0.0003981)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|epsilon|b1>b2,sgd,epsilon,b1,b2,"[6.31e-05,0.0003981)","[0.0003981,0.002512)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|epsilon|b2>b3,sgd,epsilon,b2,b3,"[0.0003981,0.002512)","[0.002512,0.01585)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|epsilon|b3>b4,sgd,epsilon,b3,b4,"[0.002512,0.01585)","[0.01585,0.1]",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|eta0|b0>b1,sgd,eta0,b0,b1,"[1e-07,2.512e-06)","[2.512e-06,6.31e-05)",increase,,-0.007349,0.030096,14,0.642857,195,no_rule,跨数据集效应绝对值 0.007 低于阈值 0.1
+sgd|eta0|b1>b2,sgd,eta0,b1,b2,"[2.512e-06,6.31e-05)","[6.31e-05,0.001585)",increase,,0.007567,0.141962,24,0.625,7288,no_rule,跨数据集效应绝对值 0.008 低于阈值 0.1
+sgd|eta0|b2>b3,sgd,eta0,b2,b3,"[6.31e-05,0.001585)","[0.001585,0.03981)",increase,,-0.005752,0.041876,23,0.695652,9768,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+sgd|eta0|b3>b4,sgd,eta0,b3,b4,"[0.001585,0.03981)","[0.03981,1]",increase,,-0.068217,0.278717,13,0.846154,5765,no_rule,跨数据集效应绝对值 0.068 低于阈值 0.1
+sgd|l1_ratio|b0>b1,sgd,l1_ratio,b0,b1,"[1e-09,6.31e-08)","[6.31e-08,3.981e-06)",increase,,0.042042,0.129012,4,0.75,33,no_rule,跨数据集效应绝对值 0.042 低于阈值 0.1
+sgd|l1_ratio|b1>b2,sgd,l1_ratio,b1,b2,"[6.31e-08,3.981e-06)","[3.981e-06,0.0002512)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|l1_ratio|b2>b3,sgd,l1_ratio,b2,b3,"[3.981e-06,0.0002512)","[0.0002512,0.01585)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|l1_ratio|b3>b4,sgd,l1_ratio,b3,b4,"[0.0002512,0.01585)","[0.01585,1]",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|learning_rate|c:constant>c:adaptive,sgd,learning_rate,c:constant,c:adaptive,constant,adaptive,switch,,-0.011103,0.034642,17,0.764706,305,no_rule,跨数据集效应绝对值 0.011 低于阈值 0.1
+sgd|learning_rate|c:invscaling>c:adaptive,sgd,learning_rate,c:invscaling,c:adaptive,invscaling,adaptive,switch,,0.022256,0.038191,13,0.692308,211,no_rule,跨数据集效应绝对值 0.022 低于阈值 0.1
+sgd|learning_rate|c:invscaling>c:constant,sgd,learning_rate,c:invscaling,c:constant,invscaling,constant,switch,,0.004872,0.054799,13,0.538462,159,no_rule,跨数据集效应绝对值 0.005 低于阈值 0.1
+sgd|learning_rate|c:optimal>c:adaptive,sgd,learning_rate,c:optimal,c:adaptive,optimal,adaptive,switch,,0.0,0.281899,11,0.545455,189,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+sgd|learning_rate|c:optimal>c:adaptive@nr_inst:mid,sgd,learning_rate,c:optimal,c:adaptive,optimal,adaptive,switch,nr_inst:mid,0.565193,0.764761,4,0.75,67,tentative,nr_inst=mid 分层效应与全局中位数相差 0.57
+sgd|learning_rate|c:optimal>c:constant,sgd,learning_rate,c:optimal,c:constant,optimal,constant,switch,,0.006333,0.331734,9,0.555556,126,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+sgd|learning_rate|c:optimal>c:invscaling,sgd,learning_rate,c:optimal,c:invscaling,optimal,invscaling,switch,,0.011314,0.312014,8,0.5,95,no_rule,跨数据集效应绝对值 0.011 低于阈值 0.1
+sgd|loss|c:epsilon_insensitive>c:squared_epsilon_insensitive,sgd,loss,c:epsilon_insensitive,c:squared_epsilon_insensitive,epsilon_insensitive,squared_epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:hinge>c:epsilon_insensitive,sgd,loss,c:hinge,c:epsilon_insensitive,hinge,epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:hinge>c:huber,sgd,loss,c:hinge,c:huber,hinge,huber,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:hinge>c:log_loss,sgd,loss,c:hinge,c:log_loss,hinge,log_loss,switch,,0.007875,0.060658,15,0.6,188,no_rule,跨数据集效应绝对值 0.008 低于阈值 0.1
+sgd|loss|c:hinge>c:modified_huber,sgd,loss,c:hinge,c:modified_huber,hinge,modified_huber,switch,,-0.003228,0.06748,14,0.5,147,no_rule,跨数据集效应绝对值 0.003 低于阈值 0.1
+sgd|loss|c:hinge>c:perceptron,sgd,loss,c:hinge,c:perceptron,hinge,perceptron,switch,,-0.084692,0.564521,12,0.916667,146,no_rule,跨数据集效应绝对值 0.085 低于阈值 0.1
+sgd|loss|c:hinge>c:perceptron@nr_inst:low,sgd,loss,c:hinge,c:perceptron,hinge,perceptron,switch,nr_inst:low,-0.61328,0.476372,4,1.0,49,tentative,nr_inst=low 分层效应与全局中位数相差 0.53
+sgd|loss|c:hinge>c:squared_epsilon_insensitive,sgd,loss,c:hinge,c:squared_epsilon_insensitive,hinge,squared_epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:hinge>c:squared_error,sgd,loss,c:hinge,c:squared_error,hinge,squared_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:hinge>c:squared_hinge,sgd,loss,c:hinge,c:squared_hinge,hinge,squared_hinge,switch,,0.006997,0.091951,14,0.642857,150,no_rule,跨数据集效应绝对值 0.007 低于阈值 0.1
+sgd|loss|c:huber>c:epsilon_insensitive,sgd,loss,c:huber,c:epsilon_insensitive,huber,epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:huber>c:squared_epsilon_insensitive,sgd,loss,c:huber,c:squared_epsilon_insensitive,huber,squared_epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:log_loss>c:epsilon_insensitive,sgd,loss,c:log_loss,c:epsilon_insensitive,log_loss,epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:log_loss>c:huber,sgd,loss,c:log_loss,c:huber,log_loss,huber,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:log_loss>c:modified_huber,sgd,loss,c:log_loss,c:modified_huber,log_loss,modified_huber,switch,,-0.022602,0.04716,14,0.642857,173,no_rule,跨数据集效应绝对值 0.023 低于阈值 0.1
+sgd|loss|c:log_loss>c:perceptron,sgd,loss,c:log_loss,c:perceptron,log_loss,perceptron,switch,,-0.038409,0.395762,12,0.75,164,no_rule,跨数据集效应绝对值 0.038 低于阈值 0.1
+sgd|loss|c:log_loss>c:squared_epsilon_insensitive,sgd,loss,c:log_loss,c:squared_epsilon_insensitive,log_loss,squared_epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:log_loss>c:squared_error,sgd,loss,c:log_loss,c:squared_error,log_loss,squared_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:log_loss>c:squared_hinge,sgd,loss,c:log_loss,c:squared_hinge,log_loss,squared_hinge,switch,,0.008659,0.043479,14,0.642857,176,no_rule,跨数据集效应绝对值 0.009 低于阈值 0.1
+sgd|loss|c:modified_huber>c:epsilon_insensitive,sgd,loss,c:modified_huber,c:epsilon_insensitive,modified_huber,epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:modified_huber>c:huber,sgd,loss,c:modified_huber,c:huber,modified_huber,huber,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:modified_huber>c:perceptron,sgd,loss,c:modified_huber,c:perceptron,modified_huber,perceptron,switch,,-0.016578,0.120741,11,0.727273,130,no_rule,跨数据集效应绝对值 0.017 低于阈值 0.1
+sgd|loss|c:modified_huber>c:squared_epsilon_insensitive,sgd,loss,c:modified_huber,c:squared_epsilon_insensitive,modified_huber,squared_epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:modified_huber>c:squared_error,sgd,loss,c:modified_huber,c:squared_error,modified_huber,squared_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:modified_huber>c:squared_hinge,sgd,loss,c:modified_huber,c:squared_hinge,modified_huber,squared_hinge,switch,,0.04256,0.124405,13,0.846154,137,no_rule,跨数据集效应绝对值 0.043 低于阈值 0.1
+sgd|loss|c:perceptron>c:epsilon_insensitive,sgd,loss,c:perceptron,c:epsilon_insensitive,perceptron,epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:perceptron>c:huber,sgd,loss,c:perceptron,c:huber,perceptron,huber,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:perceptron>c:squared_epsilon_insensitive,sgd,loss,c:perceptron,c:squared_epsilon_insensitive,perceptron,squared_epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:perceptron>c:squared_error,sgd,loss,c:perceptron,c:squared_error,perceptron,squared_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:squared_error>c:epsilon_insensitive,sgd,loss,c:squared_error,c:epsilon_insensitive,squared_error,epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:squared_error>c:huber,sgd,loss,c:squared_error,c:huber,squared_error,huber,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:squared_error>c:squared_epsilon_insensitive,sgd,loss,c:squared_error,c:squared_epsilon_insensitive,squared_error,squared_epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:squared_hinge>c:epsilon_insensitive,sgd,loss,c:squared_hinge,c:epsilon_insensitive,squared_hinge,epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:squared_hinge>c:huber,sgd,loss,c:squared_hinge,c:huber,squared_hinge,huber,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:squared_hinge>c:perceptron,sgd,loss,c:squared_hinge,c:perceptron,squared_hinge,perceptron,switch,,-0.051401,0.321574,11,0.818182,127,no_rule,跨数据集效应绝对值 0.051 低于阈值 0.1
+sgd|loss|c:squared_hinge>c:perceptron@nr_inst:low,sgd,loss,c:squared_hinge,c:perceptron,squared_hinge,perceptron,switch,nr_inst:low,-0.356856,0.753383,4,1.0,43,tentative,nr_inst=low 分层效应与全局中位数相差 0.31
+sgd|loss|c:squared_hinge>c:squared_epsilon_insensitive,sgd,loss,c:squared_hinge,c:squared_epsilon_insensitive,squared_hinge,squared_epsilon_insensitive,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|loss|c:squared_hinge>c:squared_error,sgd,loss,c:squared_hinge,c:squared_error,squared_hinge,squared_error,switch,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|penalty|c:l1>c:elasticnet,sgd,penalty,c:l1,c:elasticnet,l1,elasticnet,switch,,-0.004795,0.065052,19,0.631579,298,no_rule,跨数据集效应绝对值 0.005 低于阈值 0.1
+sgd|penalty|c:l1>c:l2,sgd,penalty,c:l1,c:l2,l1,l2,switch,,-0.012861,0.039242,20,0.65,328,no_rule,跨数据集效应绝对值 0.013 低于阈值 0.1
+sgd|penalty|c:l2>c:elasticnet,sgd,penalty,c:l2,c:elasticnet,l2,elasticnet,switch,,0.004397,0.043845,19,0.578947,316,no_rule,跨数据集效应绝对值 0.004 低于阈值 0.1
+sgd|power_t|b0>b1,sgd,power_t,b0,b1,"[1e-05,0.2)","[0.2,0.4)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|power_t|b1>b2,sgd,power_t,b1,b2,"[0.2,0.4)","[0.4,0.6)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|power_t|b2>b3,sgd,power_t,b2,b3,"[0.4,0.6)","[0.6,0.8)",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|power_t|b3>b4,sgd,power_t,b3,b4,"[0.6,0.8)","[0.8,1]",increase,,0.0,0.0,0,0.0,0,no_rule,没有同时覆盖两个区间的数据集
+sgd|tol|b0>b1,sgd,tol,b0,b1,"[1e-05,6.31e-05)","[6.31e-05,0.0003981)",increase,,0.006845,0.08118,14,0.5,149,no_rule,跨数据集效应绝对值 0.007 低于阈值 0.1
+sgd|tol|b1>b2,sgd,tol,b1,b2,"[6.31e-05,0.0003981)","[0.0003981,0.002512)",increase,,0.013615,0.262374,11,0.545455,114,no_rule,跨数据集效应绝对值 0.014 低于阈值 0.1
+sgd|tol|b2>b3,sgd,tol,b2,b3,"[0.0003981,0.002512)","[0.002512,0.01585)",increase,,-0.006147,0.151608,15,0.6,197,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+sgd|tol|b3>b4,sgd,tol,b3,b4,"[0.002512,0.01585)","[0.01585,0.1]",increase,,0.005862,0.300696,15,0.6,191,no_rule,跨数据集效应绝对值 0.006 低于阈值 0.1
+xgboost|colsample_bytree|b0>b1,xgboost,colsample_bytree,b0,b1,"[0.1,0.28)","[0.28,0.46)",increase,,0.094125,0.268978,19,0.736842,200971,no_rule,跨数据集效应绝对值 0.094 低于阈值 0.1
+xgboost|colsample_bytree|b1>b2,xgboost,colsample_bytree,b1,b2,"[0.28,0.46)","[0.46,0.64)",increase,,0.056383,0.147033,21,0.761905,228453,no_rule,跨数据集效应绝对值 0.056 低于阈值 0.1
+xgboost|colsample_bytree|b2>b3,xgboost,colsample_bytree,b2,b3,"[0.46,0.64)","[0.64,0.82)",increase,,-0.003952,0.205712,223,0.529148,271018,no_rule,跨数据集效应绝对值 0.004 低于阈值 0.1
+xgboost|colsample_bytree|b3>b4,xgboost,colsample_bytree,b3,b4,"[0.64,0.82)","[0.82,1]",increase,,-0.0282,0.172063,220,0.609091,278546,no_rule,跨数据集效应绝对值 0.028 低于阈值 0.1
+xgboost|gamma|b0>b1,xgboost,gamma,b0,b1,"[0,10)","[10,20)",increase,,0.043437,0.047633,3,0.666667,40,no_rule,跨数据集效应绝对值 0.043 低于阈值 0.1
+xgboost|gamma|b1>b2,xgboost,gamma,b1,b2,"[10,20)","[20,30)",increase,,0.0,0.0,1,1.0,20,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+xgboost|gamma|b2>b3,xgboost,gamma,b2,b3,"[20,30)","[30,40)",increase,,0.0,0.0,1,1.0,16,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+xgboost|gamma|b3>b4,xgboost,gamma,b3,b4,"[30,40)","[40,50]",increase,,0.0,0.0,1,1.0,19,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+xgboost|learning_rate|b0>b1,xgboost,learning_rate,b0,b1,"[1e-05,0.0002512)","[0.0002512,0.00631)",increase,,0.229757,0.320479,5,1.0,11944,confirmed,
+xgboost|learning_rate|b1>b2,xgboost,learning_rate,b1,b2,"[0.0002512,0.00631)","[0.00631,0.1585)",increase,,0.004697,0.231417,207,0.531401,566284,no_rule,跨数据集效应绝对值 0.005 低于阈值 0.1
+xgboost|learning_rate|b2>b3,xgboost,learning_rate,b2,b3,"[0.00631,0.1585)","[0.1585,3.981)",increase,,-0.147991,0.508548,154,0.668831,1366839,tentative,方向一致但支持数据集仅 154 个
+xgboost|learning_rate|b3>b4,xgboost,learning_rate,b3,b4,"[0.1585,3.981)","[3.981,100]",increase,,-0.994139,1.044371,45,0.866667,492852,confirmed,
+xgboost|learning_rate|b3>b4@nr_inst:mid,xgboost,learning_rate,b3,b4,"[0.1585,3.981)","[3.981,100]",increase,nr_inst:mid,-1.710198,0.61967,5,1.0,39716,tentative,nr_inst=mid 分层效应与全局中位数相差 0.72
+xgboost|max_depth|b0>b1,xgboost,max_depth,b0,b1,"[1,2)","[2,5)",increase,,0.193554,0.455561,110,0.754545,627696,confirmed,
+xgboost|max_depth|b1>b2,xgboost,max_depth,b1,b2,"[2,5)","[5,10)",increase,,0.069691,0.502282,295,0.59661,866810,no_rule,跨数据集效应绝对值 0.070 低于阈值 0.1
+xgboost|max_depth|b2>b3,xgboost,max_depth,b2,b3,"[5,10)","[10,23)",increase,,-0.020736,0.240058,291,0.573883,777822,no_rule,跨数据集效应绝对值 0.021 低于阈值 0.1
+xgboost|max_depth|b3>b4,xgboost,max_depth,b3,b4,"[10,23)","[23,50]",increase,,-0.0,0.020073,129,0.550388,744253,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+xgboost|min_child_weight|b0>b1,xgboost,min_child_weight,b0,b1,"[0,20)","[20,40)",increase,,-0.454097,0.922278,26,0.692308,13566,tentative,方向一致但支持数据集仅 26 个
+xgboost|min_child_weight|b1>b2,xgboost,min_child_weight,b1,b2,"[20,40)","[40,60)",increase,,-0.068253,0.186144,24,0.75,3023,no_rule,跨数据集效应绝对值 0.068 低于阈值 0.1
+xgboost|min_child_weight|b2>b3,xgboost,min_child_weight,b2,b3,"[40,60)","[60,80)",increase,,-0.008929,0.178225,22,0.636364,1834,no_rule,跨数据集效应绝对值 0.009 低于阈值 0.1
+xgboost|min_child_weight|b3>b4,xgboost,min_child_weight,b3,b4,"[60,80)","[80,100]",increase,,-0.024532,0.21078,17,0.647059,1203,no_rule,跨数据集效应绝对值 0.025 低于阈值 0.1
+xgboost|n_estimators|b0>b1,xgboost,n_estimators,b0,b1,"[10,29)","[29,83)",increase,,0.142739,0.335367,107,0.775701,569724,confirmed,
+xgboost|n_estimators|b1>b2,xgboost,n_estimators,b1,b2,"[29,83)","[83,240)",increase,,0.049884,0.140076,130,0.730769,840128,no_rule,跨数据集效应绝对值 0.050 低于阈值 0.1
+xgboost|n_estimators|b2>b3,xgboost,n_estimators,b2,b3,"[83,240)","[240,693)",increase,,0.051849,0.159487,127,0.732283,899933,no_rule,跨数据集效应绝对值 0.052 低于阈值 0.1
+xgboost|n_estimators|b3>b4,xgboost,n_estimators,b3,b4,"[240,693)","[693,2000]",increase,,0.154622,0.216946,21,0.857143,332358,confirmed,
+xgboost|reg_alpha|b0>b1,xgboost,reg_alpha,b0,b1,"[0,20)","[20,40)",increase,,-0.027894,0.204475,18,0.611111,11334,no_rule,跨数据集效应绝对值 0.028 低于阈值 0.1
+xgboost|reg_alpha|b1>b2,xgboost,reg_alpha,b1,b2,"[20,40)","[40,60)",increase,,-0.077333,0.304902,14,0.642857,437,no_rule,跨数据集效应绝对值 0.077 低于阈值 0.1
+xgboost|reg_alpha|b2>b3,xgboost,reg_alpha,b2,b3,"[40,60)","[60,80)",increase,,-0.003915,0.463282,13,0.692308,229,no_rule,跨数据集效应绝对值 0.004 低于阈值 0.1
+xgboost|reg_alpha|b3>b4,xgboost,reg_alpha,b3,b4,"[60,80)","[80,100]",increase,,-0.019434,0.479115,11,0.727273,175,no_rule,跨数据集效应绝对值 0.019 低于阈值 0.1
+xgboost|reg_alpha|b3>b4@nr_inst:high,xgboost,reg_alpha,b3,b4,"[60,80)","[80,100]",increase,nr_inst:high,-0.224742,0.458038,7,0.857143,133,confirmed,nr_inst=high 分层效应与全局中位数相差 0.21
+xgboost|reg_lambda|b0>b1,xgboost,reg_lambda,b0,b1,"[0,204.8)","[204.8,409.6)",increase,,-0.532797,0.585216,24,1.0,528447,confirmed,
+xgboost|reg_lambda|b0>b1@nr_inst:low,xgboost,reg_lambda,b0,b1,"[0,204.8)","[204.8,409.6)",increase,nr_inst:low,-0.755703,0.408653,5,1.0,154259,tentative,nr_inst=low 分层效应与全局中位数相差 0.22
+xgboost|reg_lambda|b1>b2,xgboost,reg_lambda,b1,b2,"[204.8,409.6)","[409.6,614.4)",increase,,0.0,0.0,1,1.0,18,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+xgboost|reg_lambda|b2>b3,xgboost,reg_lambda,b2,b3,"[409.6,614.4)","[614.4,819.2)",increase,,0.0,0.0,1,1.0,21,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+xgboost|reg_lambda|b3>b4,xgboost,reg_lambda,b3,b4,"[614.4,819.2)","[819.2,1024]",increase,,0.0,0.0,1,1.0,20,no_rule,跨数据集效应绝对值 0.000 低于阈值 0.1
+xgboost|subsample|b0>b1,xgboost,subsample,b0,b1,"[0,0.2)","[0.2,0.4)",increase,,0.163292,0.602001,93,0.784946,296971,confirmed,
+xgboost|subsample|b1>b2,xgboost,subsample,b1,b2,"[0.2,0.4)","[0.4,0.6)",increase,,0.111033,0.272258,110,0.718182,436113,confirmed,
+xgboost|subsample|b2>b3,xgboost,subsample,b2,b3,"[0.4,0.6)","[0.6,0.8)",increase,,0.015499,0.166131,139,0.604317,484090,no_rule,跨数据集效应绝对值 0.015 低于阈值 0.1
+xgboost|subsample|b3>b4,xgboost,subsample,b3,b4,"[0.6,0.8)","[0.8,1]",increase,,0.013558,0.17431,138,0.586957,830770,no_rule,跨数据集效应绝对值 0.014 低于阈值 0.1

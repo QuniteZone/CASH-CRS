@@ -106,6 +106,12 @@ def _call_llm(prompt: str, temperature: float = 0.7, model: Optional[str] = None
                     {"role": "user", "content": prompt},
                 ], temperature=temperature,
             )
+            try:
+                from baselines.core.llm_client import record_usage
+                record_usage(completion, model=model or LLM_MODEL_NAME,
+                             prompt=prompt)
+            except Exception:  # noqa: BLE001 - usage logging must not break AMG
+                pass
             return completion.choices[0].message.content
         except Exception as exc:
             last_error = exc

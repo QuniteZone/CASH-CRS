@@ -2043,6 +2043,11 @@ class LLMCASH(HPO):
     history_kb_path: Optional[str] = None
     history_dataset_dir: Optional[str] = None
     require_llm_candidates: bool = False
+    # 不足配额时，允许用“已用配置”约束提示词重查的次数；默认 0 保持旧的
+    # 非严格补齐行为，论文模式在 Config/methods/llm_cash.yaml 显式设 2。
+    duplicate_retry: int = 0
+    # 是否允许随机补齐。默认 True 保持旧行为；论文模式显式设 false。
+    random_fill: bool = True
     history_dataset_catalog: Optional[dict] = None
     history_configuration_adapter: Optional[Callable] = None
     history_excluded_task_ids: Sequence[str] = ()
@@ -2067,6 +2072,8 @@ class LLMCASH(HPO):
     _pool_note: str = ""
     _queue: list = dataclasses.field(default_factory=list)
     _seen_configs: set = dataclasses.field(default_factory=set)
+    # 已接受的 LLM 原始行，用于“不要重复”约束下的重查提示词。
+    _llm_seen_rows: list = dataclasses.field(default_factory=list)
     _stats: dict = dataclasses.field(default_factory=lambda: {
         "n_ask": 0,
         "n_query": 0,
@@ -2079,6 +2086,7 @@ class LLMCASH(HPO):
         "n_configs_from_llm": 0,
         "random_fallback": 0,
         "duplicate_skipped": 0,
+        "duplicate_retry": 0,
         "random_refill_exhausted": 0,
     })
     _audit: list = dataclasses.field(default_factory=list)
@@ -2110,6 +2118,10 @@ class LLMCASH(HPO):
         if self.n_configs_per_query <= 0:
             raise ValueError(
                 f"n_configs_per_query 必须为正，得到 {self.n_configs_per_query}"
+            )
+        if int(self.duplicate_retry) < 0:
+            raise ValueError(
+                f"duplicate_retry 必须 >= 0，得到 {self.duplicate_retry}"
             )
 
         csv_path = getattr(self.exp_config, "csv_path", None)
@@ -2338,79 +2350,141 @@ class LLMCASH(HPO):
         return s["n_configs_from_llm"] / max(s["n_ask"], 1)
 
     def _refill_queue(self) -> None:
-        """查询并暂存一批配置；严格模式仅接收达到请求数量的可用 LLM 配置。
+        """查询并暂存一批配置。
 
-        不足时整批拒绝，不修改队列。仅非严格模式允许随机补齐，并标记来源；
-        随机补齐不等同于 LLM 生成了完整批次。
+        首次查询不足 10 条时，不立刻随机补齐；先用“已评估配置清单”约束提示词
+        重查（``duplicate_retry`` 次）。论文模式应设 ``random_fill=false``，
+        这样随机配置永远不会冒充 LLM-CASH；若重查后仍不足，只接收可用的 LLM
+        配置并记录，交由下一次 ``ask`` 继续查询。
         """
-        self._stats["n_query"] += 1
-        parsed = self._query_llm()
-        rows = self._collect_rows(parsed) if parsed is not None else []
-
-        quota = self.n_configs_per_query
-        batch = []
+        quota = int(self.n_configs_per_query)
+        batch: list = []
         n_from_llm = 0
-        for raw_model, columns, row in rows:
-            if n_from_llm >= quota:
-                log.warning(
-                    "LLM-CASH: LLM 返回的行数多于请求的 %d 个，多余部分被忽略",
-                    quota,
-                )
-                break
-            built = self._build_one(raw_model, columns, row)
-            if built is None:
-                continue
-            config, meta = built
-            key = _config_key(self.cs, config)
-            if key in self._seen_configs:
-                self._stats["duplicate_skipped"] += 1
-                continue
-            self._seen_configs.add(key)
-            batch.append((config, "llm", meta))
-            n_from_llm += 1
+        reason = "quota"
+        retries = 0
+        # 兼容测试/旧对象：允许未走 dataclass __post_init__ 的实例。
+        self._llm_seen_rows = getattr(self, "_llm_seen_rows", [])
+        self._stats = getattr(self, "_stats", {
+            "n_ask": 0, "n_query": 0, "llm_call_fail": 0, "parse_fail": 0,
+            "model_unknown": 0, "build_ok": 0, "build_partial": 0,
+            "build_fail": 0, "n_configs_from_llm": 0, "random_fallback": 0,
+            "duplicate_skipped": 0, "duplicate_retry": 0,
+            "random_refill_exhausted": 0,
+        })
+        self._stats.setdefault("duplicate_retry", 0)
 
-        if parsed is None:
-            reason = "llm_call_fail_or_parse_fail"
-        elif n_from_llm < quota:
-            reason = "llm_rows_insufficient_or_unusable"
-        else:
-            reason = "quota"
+        while True:
+            self._stats["n_query"] += 1
+            prompt = self._user_prompt if retries == 0 else self._retry_user_prompt()
+            parsed = self._query_llm(prompt=prompt)
+            rows = self._collect_rows(parsed) if parsed is not None else []
+
+            for raw_model, columns, row in rows:
+                if n_from_llm >= quota:
+                    log.warning(
+                        "LLM-CASH: LLM 返回的行数多于请求的 %d 个，多余部分被忽略",
+                        quota,
+                    )
+                    break
+                built = self._build_one(raw_model, columns, row)
+                if built is None:
+                    continue
+                config, meta = built
+                key = _config_key(self.cs, config)
+                if key in self._seen_configs:
+                    self._stats["duplicate_skipped"] += 1
+                    continue
+                self._seen_configs.add(key)
+                # 保存原始行，供“不要重复”重查提示词使用。
+                self._llm_seen_rows.append((str(raw_model), list(row)))
+                batch.append((config, "llm", meta))
+                n_from_llm += 1
+
+            if n_from_llm >= quota:
+                reason = "quota"
+                break
+            reason = (
+                "llm_call_fail_or_parse_fail"
+                if parsed is None
+                else "llm_rows_insufficient_or_unusable"
+            )
+            if retries >= int(self.duplicate_retry):
+                break
+            retries += 1
+            self._stats["duplicate_retry"] += 1
+            log.info(
+                "LLM-CASH: 首次查询仅 %d/%d 条可用，带“已用配置”约束重查（%d/%d）",
+                n_from_llm, quota, retries, int(self.duplicate_retry),
+            )
+
         if self.require_llm_candidates and n_from_llm < quota:
             raise RuntimeError(
                 f"LLM 仅返回 {n_from_llm}/{quota} 条可用配置；严格模式整批拒绝，"
                 "不修改队列且不使用随机配置补齐"
             )
-        while len(batch) < quota:
-            config = None
-            for _ in range(1000):
-                candidate = self.cs.sample_configuration()
-                key = _config_key(self.cs, candidate)
-                if key not in self._seen_configs:
-                    config = candidate
-                    break
-            if config is None:
-                # The discrete space is effectively exhausted at this budget;
-                # keep the queue moving rather than crashing the run.
-                config = self.cs.sample_configuration()
-                key = _config_key(self.cs, config)
-                self._stats["random_refill_exhausted"] += 1
-            self._seen_configs.add(key)
-            batch.append((
-                config, "random",
-                {"model": None, "status": "random", "reason": reason},
-            ))
-        self._queue.extend(batch)
 
+        if n_from_llm < quota and self.random_fill:
+            while len(batch) < quota:
+                config = None
+                for _ in range(1000):
+                    candidate = self.cs.sample_configuration()
+                    key = _config_key(self.cs, candidate)
+                    if key not in self._seen_configs:
+                        config = candidate
+                        break
+                if config is None:
+                    # The discrete space is effectively exhausted at this budget;
+                    # keep the queue moving rather than crashing the run.
+                    config = self.cs.sample_configuration()
+                    key = _config_key(self.cs, config)
+                    self._stats["random_refill_exhausted"] += 1
+                self._seen_configs.add(key)
+                batch.append((
+                    config, "random",
+                    {"model": None, "status": "random", "reason": reason},
+                ))
+        elif n_from_llm < quota:
+            if not batch:
+                raise RuntimeError(
+                    "LLM-CASH: 重查后仍没有可用 LLM 配置；"
+                    "random_fill=false，拒绝用随机配置冒充 LLM-CASH。"
+                )
+            log.warning(
+                "LLM-CASH: 重查后仅 %d/%d 条可用 LLM 配置；"
+                "random_fill=false，先接收可用配置，剩余槽位留待下一次查询",
+                n_from_llm, quota,
+            )
+
+        self._queue.extend(batch)
         log.info(
-            "LLM-CASH: 第 %d 次查询 → %d/%d 个槽位由 LLM 配置填充",
-            self._stats["n_query"], n_from_llm, quota,
+            "LLM-CASH: 第 %d 次查询（重查 %d 次）→ %d/%d 个槽位由 LLM 配置填充",
+            self._stats["n_query"], retries, n_from_llm, quota,
         )
 
-    def _query_llm(self) -> Optional[dict]:
+    def _retry_user_prompt(self) -> str:
+        """在原始 user prompt 后附加“已评估配置”约束，供重复查询使用。"""
+        rows = getattr(self, "_llm_seen_rows", [])
+        if not rows:
+            return self._user_prompt
+        lines = [
+            f"- {model}: {json.dumps(row, ensure_ascii=False)}"
+            for model, row in rows[-30:]
+        ]
+        return (
+            self._user_prompt
+            + "\n\n=== ADDITIONAL CONSTRAINT ===\n"
+            + "The following configurations have already been evaluated in this run; "
+              "do not propose them again:\n"
+            + "\n".join(lines)
+            + f"\nPropose {int(self.n_configs_per_query)} new, distinct configurations "
+              "not in this list."
+        )
+
+    def _query_llm(self, prompt: Optional[str] = None) -> Optional[dict]:
         """调用 LLM 并解析出 ``{"models": {...}}``（失败返回 None 并计数）。"""
         try:
             raw = call_llm(
-                self._user_prompt,
+                self._user_prompt if prompt is None else prompt,
                 model=self.llm_model or LLM_MODEL_NAME,
                 system_prompt=self._system_prompt,
                 api_key=LLM_API_KEY,

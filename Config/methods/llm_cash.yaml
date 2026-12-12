@@ -35,9 +35,12 @@ method_options:
   history_max_configs_per_task: 10
   history_max_chars: 40000
   # 严格模式要求每次查询都有 10 条可用 LLM 配置；一旦模型少返回一条就整批
-  # 拒绝并崩溃。正式实验改为按可用条数接收、随机补齐并记录来源，避免把
-  # “LLM 输出波动”误当成实验失败。
+  # 拒绝并崩溃。论文模式不随机补齐：不足时先带“已用配置”约束重查 2 次，
+  # 仍不足则只接收可用 LLM 配置，剩余槽位留到下一次查询；随机兜底不是
+  # LLM-CASH 的一部分，random_fill 必须保持 false。
   require_llm_candidates: false
+  duplicate_retry: 2
+  random_fill: false
   save_prompt: true
   # 传给 LLM 的 seed；null 表示不固定（靠 temperature 产生多样性）。
   llm_seed: null

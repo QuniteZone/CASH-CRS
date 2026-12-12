@@ -1058,8 +1058,12 @@ class CASHCRS(HPO):
                 raise ValueError(f"{name} must be a mapping")
         if self.meta_feature_source is not None:
             if (not isinstance(self.meta_feature_source, str)
-                    or self.meta_feature_source.lower() not in {"auto", "cache", "extract"}):
-                raise ValueError("meta_feature_source must be 'auto', 'cache' or 'extract'")
+                    or self.meta_feature_source.lower()
+                    not in {"auto", "cache", "extract", "extract_full"}):
+                raise ValueError(
+                    "meta_feature_source must be 'auto', 'cache', 'extract' "
+                    "or 'extract_full'"
+                )
         if self.target_features is not None and (
             not isinstance(self.target_features, Mapping) or not self.target_features or "error" in self.target_features
         ):
@@ -1175,13 +1179,14 @@ class CASHCRS(HPO):
         self._normalized_cache = cache
         return cache
 
-    def _extraction_frames(self):
+    def _extraction_frames(self, force_full=False):
         """返回用于实时抽取的 (X, y, source)。
 
-        优先使用 runner 提供的原始训练集划分，确保目标/测试行不会影响元特征。
-        没有该划分时，完整读取配置的 CSV，与知识库构建方式一致。
+        默认优先使用 runner 提供的原始训练集划分。``force_full=True`` 时
+        忽略该划分，直接读取完整 CSV——这是 ``extract_full`` 的口径：与
+        知识库 344 个数据集的元特征构建方式（100% 数据、10k 行上限）一致。
         """
-        if self.raw_training_data is not None:
+        if self.raw_training_data is not None and not force_full:
             X, y = self.raw_training_data
             return X, y, "raw_training_split"
         csv_path = self.exp_config.csv_path
@@ -1222,9 +1227,10 @@ class CASHCRS(HPO):
             raise ValueError("Normalization statistics must be a nonempty mapping")
         return stats, stats_path
 
-    def _extract_target_metadata(self, paths, clip_min=0.0, clip_max=1.0):
+    def _extract_target_metadata(self, paths, clip_min=0.0, clip_max=1.0,
+                                 force_full=False):
         start = time.perf_counter()
-        X, y, data_source = self._extraction_frames()
+        X, y, data_source = self._extraction_frames(force_full=force_full)
         features = _extract_meta_features(
             X, y, self.exp_config.task_type, seed=self.exp_config.random_state
         )
@@ -1236,6 +1242,7 @@ class CASHCRS(HPO):
             "metadata_source": f"extracted_{split}",
             "metadata_path": str(stats_path),
             "train_only_metadata": split == "train_split",
+            "fair_isolation_claim": split == "train_split",
             "extraction_data_source": data_source,
             "extraction_seed": self.exp_config.random_state,
             "extracted_feature_count": len(features),
@@ -1251,7 +1258,7 @@ class CASHCRS(HPO):
             }
         mode = (self.meta_feature_source or "auto").lower()
         cache_info = None
-        if mode != "extract":
+        if mode not in {"extract", "extract_full"}:
             features, cache_info = self._cached_metadata(
                 name, paths, allow_raw=(mode == "cache")
             )
@@ -1260,11 +1267,12 @@ class CASHCRS(HPO):
         if mode == "cache":
             raise ValueError(
                 f"No usable metadata for {name!r} in {cache_info['cache_path']}; "
-                "provide target_features, use meta_feature_source='extract', or add "
-                "a suitable cache entry"
+                "provide target_features, use meta_feature_source='extract' or "
+                "'extract_full', or add a suitable cache entry"
             )
         features, diagnostics = self._extract_target_metadata(
             paths, clip_min=clip_min, clip_max=clip_max,
+            force_full=(mode == "extract_full"),
         )
         if cache_info is not None:
             diagnostics["cache_miss"] = cache_info
@@ -1823,6 +1831,17 @@ class CASHCRS(HPO):
                     complete.update(values)
                     executable = deactivate_inactive_hyperparameters(complete, self.cs)
                     validate_configuration(executable)
+                    # ConfigSpace 1.2 的 Configuration 以归一化向量存值，构造时
+                    # 会截掉约 1e-13 的归一化精度（mlp alpha 7.7426371e-08 →
+                    # 7.74264e-08）。对 MLP 等对初值/早停敏感的模型足以改变
+                    # 结果，因此把适配得到的精确值覆盖回队列配置。
+                    executable = {
+                        name: (adapted[name[len(canonical) + 2:]]
+                               if name.startswith(canonical + "__")
+                               and name[len(canonical) + 2:] in adapted
+                               else executable[name])
+                        for name in executable
+                    }
                 except (TypeError, ValueError) as exc:
                     audit["reason"] = f"Not representable in supplied ConfigurationSpace: {exc}"
                     skip_reasons["not_representable"] += 1

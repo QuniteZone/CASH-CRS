@@ -1,0 +1,64 @@
+# LB-MCTS 35 数据集 x 3 seed x 100 次评估
+# 搜索空间：Config/datasets_benchmark_v2.yaml 对应的统一空间（22 分类 / 18 回归）
+# warmup：1/算法；coverage 先保证每个算法至少 1 次。
+# 需要 LLM 时：export DEEPSEEK_API_KEY=...，并加 --include-llm --confirm-llm-cost
+# 无 key 时自动退化为纯 BO/随机。
+experiment: lb_mcts_35ds_3seeds_b100
+default_preset: all
+seeds:
+- 42
+- 43
+- 44
+datasets:
+  all:
+  - scene_312
+  - BachChoralHarmony_4552
+  - cpu_act_761
+  - delta_ailerons_803
+  - default-of-credit-card-clients_42477
+  - pol_201
+  - elevators_216
+  - houses_537
+  - socmob_541
+  - house_16H_574
+  - delays_zurich_transport_42495
+  - superconduct_43174
+  - airfoil_self_noise_44957
+  - concrete_compressive_strength_44959
+  - dota2
+  - 2dplanes-cls
+  - dry-bean
+  - in-vehicle-coupon
+  - support2
+  - qsar-oral
+  - students-dropout
+  - iranian-churn
+  - obesity
+  - ova-breast
+  - raisin
+  - diabetic-retinopathy
+  - online-shoppers
+  - gas-turbine
+  - beijing-pm25
+  - seoul-bike
+  - tetouan-power
+  - apartment-rent
+  - wine-reviews
+  - appliances-energy
+  - parkinsons-telemonitoring
+  pilot:
+  - scene_312
+  - pol_201
+  - socmob_541
+llm_methods:
+- LB-MCTS
+default_methods:
+- LB-MCTS
+methods:
+  LB-MCTS:
+    max_iterations: 100
+    timeout_seconds: 36000
+    overrides:
+    - runtime.model_threads=1
+    - method_options.n_warmup_per_algo=1
+    - method_options.warmup_policy=coverage

@@ -13,7 +13,11 @@ Methods/
 ├── AC/              # Auto-CASH（含 AC 运行资产）
 ├── AMG/             # AutoMHS-GPT
 ├── LLM-CASH/        # LLM as In-Context Meta-Learner
-├── CASH-CRS/        # 本研究的 CASH-CRS 方法
+├── CASH-CRS/        # 本研究的 CASH-CRS 方法（方案 A：检索队列）
+├── KT-CASH/         # 方案 B：检索队列 + 规则表/账本/LLM 在线闭环
+├── LB-MCTS/         # NeurIPS 2026：树结构 + 每算法 GP + LLM 提案/反思
+├── KAMG-CASH-V8/    # 第二阶段：状态化规则 + 地形 + LLM 生成
+├── CASH-CRS-KAMG-v9/# 第一阶段 CASH-CRS + 第二阶段 KAMG-CASH V8（合并入口）
 ├── aCTR/            # AutoCTR（补充方法，暂无独立入口）
 ├── _shared/         # 共享内核：core、evaluation、hpo/base 与各方法实现
 ├── _tests/          # 契约测试与端到端测试
@@ -37,6 +41,8 @@ python AC/run.py
 python AMG/run.py
 python LLM-CASH/run.py
 python CASH-CRS/run.py
+python KT-CASH/run.py
+python LB-MCTS/run.py
 
 # 全部基线统一跑批（计划见 Config/methods/run_all.yaml）
 python _shared/tools/run_all_baselines.py
@@ -46,7 +52,8 @@ python _shared/tools/run_all_baselines.py
 
 - 数据集：`Config/datasets.yaml`，用 `--dataset <name>` 选择
 - 方法参数：`Config/methods/<method>.yaml`，继承 `common.yaml`
-- CASH-CRS 检索：`Config/cash_crs/profiles/*.yaml`，用 `--profile <name>` 切换
+- CASH-CRS / KT-CASH 检索：`Config/cash_crs/profiles/*.yaml`，用 `--profile <name>` 切换
+- KT-CASH 第二阶段：`Config/methods/kt_cash.yaml` 的 `second_stage` 段
 - 完整说明：`Config/README.md`
 
 常用覆盖方式：
@@ -55,6 +62,8 @@ python _shared/tools/run_all_baselines.py
 python BO/run.py --dataset diabetes --max-iterations 60
 python CASH-CRS/run.py --list-profiles
 python CASH-CRS/run.py --profile wide_recall
+python KT-CASH/run.py --set second_stage.ablation=no_llm      # 规则表照用，贪心选择
+python KT-CASH/run.py --set second_stage.rule_policy=greedy
 python RS/run.py --set experiment.test_size=0.3
 python RS/run.py --print-config          # 只打印合并后的有效配置
 ```

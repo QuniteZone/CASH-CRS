@@ -1,0 +1,18 @@
+# LB-MCTS 的“论文 8 算法设置”可选参照（不是主表）
+#
+# 在 lb_mcts_paper.yaml 的基础上显式打开 paper_algorithm_filter：
+#   - 分类：CatBoost / GB / LightGBM / XGBoost / AdaBoost / RF /
+#           linear_model(LogisticRegression) / ExtraTrees
+#   - 回归：CatBoost / GB / LightGBM / XGBoost / AdaBoost / RF /
+#           ridge / ExtraTrees
+#
+# 用途：只在需要回答“论文 8 算法/300 次设置下它能不能恢复”时使用；
+# 主表与 22/18 的论文忠实验证都用 lb_mcts_paper.yaml。
+extends:
+  - lb_mcts_paper.yaml
+
+dataset: wine
+config_file_name: "lb_mcts_paper8_{dataset}"
+
+method_options:
+  paper_algorithm_filter: true

@@ -318,7 +318,17 @@ def _build_specs(
         supported = METHOD_REGISTRY[name]["task_types"]
         budget = _method_budget(name, config, llm_set)
         timeout = _method_timeout(name, config, args)
-        profile = _validate_cash_crs_profile(config) if name == "CASH-CRS" else None
+        # 所有检索系方法（CASH-CRS / KT / KTG / QG / KAMG / V8 / V9）都需要
+        # 把 profile 传给子进程；不能只给 CASH-CRS 传，否则 plan 里的
+        # `profile: cash_crs_kamg_v9` 会被 build_argv 的默认 "default" 覆盖。
+        profile_value = (
+            config.get("profile")
+            or (config.get("method_options") or {}).get("profile")
+        )
+        profile = (
+            _validate_cash_crs_profile({"profile": profile_value})
+            if profile_value else None
+        )
 
         overrides = [str(item) for item in config.get("overrides") or []]
         if name == "AC":
@@ -383,7 +393,11 @@ def _estimate_llm_calls(
     datasets: Sequence[str],
     seeds: Sequence[int],
 ) -> int:
-    """粗略估计 LLM trial 数（每个 trial 至少一次调用）。"""
+    """粗略估计 LLM trial 数（每个 trial 至少一次调用）。
+
+    KT-CASH 例外：它不是每个 trial 调一次，而是每轮候选池（默认 4 条）
+    调一次，因此按 ``max_iterations / n_candidates_per_round`` 折算。
+    """
     llm_set = set(llm_methods)
     total = 0
     for name in selected:
@@ -394,7 +408,12 @@ def _estimate_llm_calls(
             1 for dataset in datasets
             if str(catalog[dataset].get("task_type") or "auto").lower() in supported
         )
-        total += count * len(seeds) * _method_budget(name, method_configs[name], llm_set)
+        budget = _method_budget(name, method_configs[name], llm_set)
+        if name == "KT-CASH":
+            # 与 Config/methods/kt_cash.yaml 的默认切分一致：
+            # n_initial 条检索配置不调 LLM，其余每 4 条一轮。
+            budget = max(1, -(-(budget - 10) // 4))
+        total += count * len(seeds) * budget
     return total
 
 

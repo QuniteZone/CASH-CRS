@@ -107,6 +107,70 @@ METHOD_REGISTRY: Dict[str, Dict[str, Any]] = {
         "kind": "knowledge",
         "task_types": {"classification", "regression"},
     },
+    # 方案 B：第一阶段与 CASH-CRS 相同，第二阶段用规则表 + 账本 + LLM 选择。
+    # kind 记为 llm：每轮一次 API 调用，必须与其它 LLM 方法一样显式确认费用。
+    "KT-CASH": {
+        "display": "KT-CASH",
+        "run_py": PROJECT_ROOT / "Methods" / "KT-CASH" / "run.py",
+        "kind": "llm",
+        "task_types": {"classification", "regression"},
+    },
+    # 方案 A：第一阶段与 CASH-CRS 相同，第二阶段用地形块（节点/邻域边/
+    # 参数依赖/族先验）+ LLM 生成完整候选，确定性代码实例化与校验。
+    "KTG-CASH": {
+        "display": "KTG-CASH",
+        "run_py": PROJECT_ROOT / "Methods" / "KTG-CASH" / "run.py",
+        "kind": "llm",
+        "task_types": {"classification", "regression"},
+    },
+    # QGen-CASH：第一阶段与 CASH-CRS 相同（WARM 15 条），第二阶段没有
+    # 知识地形层，全部预算交给槽位化的 LLM 自由生成。
+    "QG-CASH": {
+        "display": "QG-CASH",
+        "run_py": PROJECT_ROOT / "Methods" / "QG-CASH" / "run.py",
+        "kind": "llm",
+        "task_types": {"classification", "regression"},
+    },
+    # QG-CASH v2：V5-C + 选择去偏 / 队列补位 / 族覆盖 / 精修锚点。
+    # 默认配置与 V5-C 等价，只有显式打开 second_stage 的 v2 开关才改变行为。
+    "QG-CASH-V2": {
+        "display": "QG-CASH-v2",
+        "run_py": PROJECT_ROOT / "Methods" / "QG-CASH-V2" / "run.py",
+        "kind": "llm",
+        "task_types": {"classification", "regression"},
+    },
+    # KAMG-CASH v6：前 50 条 CASH-CRS 队列按序评估 + 10 轮 × 5 条 LLM 生成。
+    # 与 QG-CASH-V2 共用 CASH-CRS 检索 profile 与 LLM API（deepseek-flash）。
+    "KAMG-CASH": {
+        "display": "KAMG-CASH",
+        "run_py": PROJECT_ROOT / "Methods" / "KAMG-CASH" / "run.py",
+        "kind": "llm",
+        "task_types": {"classification", "regression"},
+    },
+    # KAMG-CASH V8：V7 + 状态化知识注入（规则按任务/竞争族/区间筛选，
+    # 地形 best-coverable 锚点、竞争力分槽、相似度×数据集数加权）。
+    "KAMG-CASH-V8": {
+        "display": "KAMG-CASH-v8",
+        "run_py": PROJECT_ROOT / "Methods" / "KAMG-CASH-V8" / "run.py",
+        "kind": "llm",
+        "task_types": {"classification", "regression"},
+    },
+    # CASH-CRS-KAMG-v9：第一阶段 CASH-CRS 队列 + 第二阶段 KAMG-CASH V8。
+    # 数值行为与 V8 相同；单独入口，便于论文中把它作为合并方法。
+    "CASH-CRS-KAMG-V9": {
+        "display": "CASH-CRS-KAMG-v9",
+        "run_py": PROJECT_ROOT / "Methods" / "CASH-CRS-KAMG-v9" / "run.py",
+        "kind": "llm",
+        "task_types": {"classification", "regression"},
+    },
+    # LB-MCTS：树结构 + 每算法 GP + LLM 提案/反思（NeurIPS 2026）。
+    # 无 key 时会自动退化为纯 BO/随机，但仍按 LLM 方法计费口径需要显式确认。
+    "LB-MCTS": {
+        "display": "LB-MCTS",
+        "run_py": PROJECT_ROOT / "Methods" / "LB-MCTS" / "run.py",
+        "kind": "llm",
+        "task_types": {"classification", "regression"},
+    },
 }
 
 _PRINT_LOCK = threading.Lock()
@@ -664,8 +728,17 @@ def build_argv(
         argv.extend(["--set", f"paths.smac_dir={attempt_dir / 'smac3'}"])
     if method_name == "LLMCASH":
         argv.extend(["--set", f"paths.prompts_dir={attempt_dir / 'prompts'}"])
-    if method_name == "CASH-CRS":
+    # QG-CASH-V2 与 QG-CASH 共用同一套 profile 与提示词目录；v2 的 run.py
+    # 同样需要 --profile，否则只会读到 YAML 里的默认值，且提示词会落到共享
+    # 目录，无法按 attempt 审计（2026-11-09 阶段 2 消融前补上）。
+    if method_name in {"CASH-CRS", "KT-CASH", "KTG-CASH", "QG-CASH",
+                       "QG-CASH-V2", "KAMG-CASH", "KAMG-CASH-V8",
+                       "CASH-CRS-KAMG-V9"}:
         argv.extend(["--profile", spec.profile or "default"])
+    if method_name in {"KT-CASH", "KTG-CASH", "QG-CASH", "QG-CASH-V2",
+                       "KAMG-CASH", "KAMG-CASH-V8", "CASH-CRS-KAMG-V9"}:
+        # 每个 attempt 独立保存提示词，便于事后审计 LLM 输入。
+        argv.extend(["--set", f"paths.prompts_dir={attempt_dir / 'prompts'}"])
 
     for assignment in spec.overrides:
         argv.extend(["--set", str(assignment)])
@@ -681,12 +754,21 @@ def _environment(seed: int) -> Dict[str, str]:
     """
     env = os.environ.copy()
     env.update({
+        # XGBoost 3.2.0 在 fit 时会探测 CUDA（即使 device="cpu"）；共享机器上
+        # GPU 被别的任务占满时，这个探测会阻塞在驱动层，单次 fit 从 0.07s
+        # 变成永远不返回。搜索空间没有 device 参数，本基准本来就该跑 CPU，
+        # 所以统一隐藏 GPU，保证六种方法在同一后端上比较。
+        "CUDA_VISIBLE_DEVICES": "",
         "OMP_NUM_THREADS": "1",
         "OPENBLAS_NUM_THREADS": "1",
         "MKL_NUM_THREADS": "1",
         "BLAS_NUM_THREADS": "1",
         "NUMEXPR_NUM_THREADS": "1",
         "PYTHONUNBUFFERED": "1",
+        # 论文标准环境必须隔离 ~/.local/lib/python3.10/site-packages；
+        # 否则用户级 sklearn/ConfigSpace 会覆盖 venv，导致同一命令在不同
+        # shell 下跑出不同结果。
+        "PYTHONNOUSERSITE": "1",
         "PYTHONHASHSEED": str(int(seed)),
     })
     return env
@@ -695,12 +777,14 @@ def _environment(seed: int) -> Dict[str, str]:
 def _pinned_environment(seed: int) -> Dict[str, str]:
     """只返回我们主动设置的变量，供 command.json 记录（不转储完整环境）。"""
     return {
+        "CUDA_VISIBLE_DEVICES": "",
         "OMP_NUM_THREADS": "1",
         "OPENBLAS_NUM_THREADS": "1",
         "MKL_NUM_THREADS": "1",
         "BLAS_NUM_THREADS": "1",
         "NUMEXPR_NUM_THREADS": "1",
         "PYTHONUNBUFFERED": "1",
+        "PYTHONNOUSERSITE": "1",
         "PYTHONHASHSEED": str(int(seed)),
     }
 
@@ -846,6 +930,8 @@ def execute_run(
     result_dir.mkdir(parents=True, exist_ok=True)
     log_dir.mkdir(parents=True, exist_ok=True)
 
+    pinned_env = _pinned_environment(spec.seed)
+    pinned_env["CASH_RUN_ID"] = run_id
     write_json(attempt_dir / "command.json", {
         "run_id": run_id,
         "method": spec.method_name,
@@ -858,7 +944,7 @@ def execute_run(
         "tags": dict(spec.tags),
         "cwd": str(PROJECT_ROOT),
         "argv": redacted_argv,
-        "environment": _pinned_environment(spec.seed),
+        "environment": pinned_env,
         "timeout_seconds": int(spec.timeout),
         "created_at": now_iso(),
     })
@@ -872,10 +958,16 @@ def execute_run(
     with (attempt_dir / "stdout.log").open("w", encoding="utf-8") as stdout, \
             (attempt_dir / "stderr.log").open("w", encoding="utf-8") as stderr:
         try:
+            proc_env = _environment(spec.seed)
+            proc_env["CASH_RUN_ID"] = run_id
+            # AMG / LB-MCTS 自己不保存 prompt；在通用 LLM 客户端里做
+            # best-effort 快照，目录仍按 attempt 隔离。
+            if spec.method_name in {"AMG", "LB-MCTS"}:
+                proc_env["CASH_LLM_PROMPT_DIR"] = str(attempt_dir / "prompts")
             proc = subprocess.Popen(
                 argv,
                 cwd=str(PROJECT_ROOT),
-                env=_environment(spec.seed),
+                env=proc_env,
                 stdout=stdout,
                 stderr=stderr,
                 text=True,

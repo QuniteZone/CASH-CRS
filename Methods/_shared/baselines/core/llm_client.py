@@ -19,6 +19,7 @@ import json
 import os
 import re
 import time
+from pathlib import Path
 from typing import Any, Optional, Sequence
 
 from baselines.core.utils import get_logger
@@ -28,6 +29,9 @@ log = get_logger()
 #: 默认超时（秒）与重试次数。
 DEFAULT_TIMEOUT = 300
 DEFAULT_MAX_RETRIES = 3
+#: TCP 握手超时。服务端解析到多个 IP 时，个别 IP 会吞 SYN（不回复），
+#: 单靠读超时会让整个 run 卡住数分钟。
+CONNECT_TIMEOUT = 15.0
 
 #: 凭据兜底用的环境变量名（调用方可传自己的名字覆盖）。
 DEFAULT_KEY_ENV = ("OPENAI_API_KEY",)
@@ -55,6 +59,70 @@ def resolve_credential(
             f"本模块刻意不在源码里硬编码密钥。"
         )
     return ""
+
+
+def record_usage(completion: Any, *, model: str, prompt: str,
+                 max_tokens: Optional[int] = None) -> None:
+    """Append token usage to ``$CASH_LLM_USAGE_LOG`` when configured.
+
+    Only aggregate counters and prompt/output lengths are written; prompt text
+    and credentials are never logged.  Failures to write must not break the
+    LLM call.
+    """
+    path = os.environ.get("CASH_LLM_USAGE_LOG")
+    if not path:
+        return
+    usage = getattr(completion, "usage", None)
+    content = ""
+    try:
+        content = completion.choices[0].message.content or ""
+    except Exception:  # noqa: BLE001 - usage logging is best effort
+        pass
+    record = {
+        "ts": time.time(),
+        "run_id": os.environ.get("CASH_RUN_ID") or None,
+        "model": model,
+        "prompt_tokens": getattr(usage, "prompt_tokens", None),
+        "completion_tokens": getattr(usage, "completion_tokens", None),
+        "total_tokens": getattr(usage, "total_tokens", None),
+        "prompt_cache_hit_tokens": getattr(usage, "prompt_cache_hit_tokens", None),
+        "prompt_cache_miss_tokens": getattr(usage, "prompt_cache_miss_tokens", None),
+        "prompt_chars": len(prompt or ""),
+        "completion_chars": len(content or ""),
+        "max_tokens": max_tokens,
+    }
+    try:
+        with open(path, "a", encoding="utf-8") as stream:
+            stream.write(json.dumps(record, ensure_ascii=False) + "\n")
+    except Exception as exc:  # noqa: BLE001
+        log.warning("record_usage: 写入 %s 失败: %s", path, exc)
+
+
+def _save_exchange(system_prompt: str, user_prompt: str, content: str,
+                   model: str) -> None:
+    """Best-effort prompt/response snapshot for methods that do not save it.
+
+    Enabled only when ``CASH_LLM_PROMPT_DIR`` is set.  The runner sets it for
+    AMG / LB-MCTS so their raw prompts and responses are auditable without
+    changing the methods themselves.
+    """
+    directory = os.environ.get("CASH_LLM_PROMPT_DIR")
+    if not directory:
+        return
+    try:
+        path = Path(directory)
+        path.mkdir(parents=True, exist_ok=True)
+        stamp = time.strftime("%Y%m%d_%H%M%S")
+        name = f"llm_{stamp}_{os.getpid()}_{time.time_ns()}.txt"
+        (path / name).write_text(
+            f"=== MODEL ===\n{model}\n\n"
+            f"=== SYSTEM PROMPT ===\n{system_prompt or ''}\n\n"
+            f"=== USER PROMPT ===\n{user_prompt or ''}\n\n"
+            f"=== RESPONSE ===\n{content or ''}\n",
+            encoding="utf-8",
+        )
+    except Exception as exc:  # noqa: BLE001 - audit logging must not break runs
+        log.warning("_save_exchange: 写入 %s 失败: %s", directory, exc)
 
 
 def call_llm(
@@ -111,7 +179,30 @@ def call_llm(
     api_key = resolve_credential(api_key, key_env, "api_key")
     base_url = resolve_credential(base_url, url_env, "base_url")
 
-    client_kwargs: dict[str, Any] = {"api_key": api_key, "timeout": timeout}
+    # connect 单独设短超时：服务端有多个 IP，个别 IP 会被路由黑洞吞掉
+    # SYN（实测 300 秒的读超时覆盖不到握手阶段，进程会卡在 SYN-SENT）。
+    # 握手失败由下面的重试重新解析/换连接，比整体长时间挂起更安全。
+    # openai>=3 实际依赖 httpx2；老版本依赖 httpx，两个都试一下。
+    client_timeout: Any = float(timeout)
+    for module_name in ("httpx2", "httpx"):
+        try:
+            http_module = __import__(module_name)
+        except ImportError:
+            continue
+        try:
+            client_timeout = http_module.Timeout(
+                float(timeout), connect=min(CONNECT_TIMEOUT, float(timeout)))
+        except TypeError:  # pragma: no cover - 老版本的 Timeout 签名不同
+            client_timeout = float(timeout)
+        break
+    client_kwargs: dict[str, Any] = {
+        "api_key": api_key,
+        "timeout": client_timeout,
+        # openai>=3 在部分环境依赖 httpx2；某些 OpenAI 兼容中转站返回的压缩流
+        # 会让 httpx2 触发 "incorrect header check" / APIConnectionError。
+        # 显式要求不压缩，避免把“客户端解压兼容性”误判成网络故障。
+        "default_headers": {"Accept-Encoding": "identity"},
+    }
     if base_url:
         client_kwargs["base_url"] = base_url
     client = OpenAI(**client_kwargs)
@@ -136,7 +227,11 @@ def call_llm(
     for attempt in range(1, max_retries + 1):
         try:
             completion = client.chat.completions.create(**request_kwargs)
-            return completion.choices[0].message.content or ""
+            content = completion.choices[0].message.content or ""
+            record_usage(completion, model=model, prompt=user_prompt,
+                         max_tokens=max_tokens)
+            _save_exchange(system_prompt or "", user_prompt, content, model)
+            return content
         except Exception as exc:  # noqa: BLE001 - 网络/超时/额度/参数各类错误
             last_error = exc
             if attempt < max_retries:

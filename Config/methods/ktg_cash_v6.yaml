@@ -1,0 +1,95 @@
+# ===================================================================
+# KTG-CASH v6 默认配置：两阶段 50/50
+# ===================================================================
+# 与 P7'@100（ktg_cash.yaml）共用第一阶段检索与第二阶段算子，区别只有三点：
+#
+#   1) Stage A 评估**完整**的 CASH-CRS 推荐队列（50 条），而不是 10 初始 +
+#      12 覆盖就关闭队列。结构参数在 KTG-CASH-v6.py 里强制，写在这里只为
+#      可读性——改这里不会生效。
+#   2) Stage B 用剩下的 50 槽做生成式深挖：40 次 FREE + 10 次确定性算子。
+#   3) 最终选择加**晋级门**：Stage B 的验证分必须相对优于队列最优超过
+#      promotion_margin 才允许替换，否则退回队列最优配置。
+#
+# 证据（34 数据集）：
+#   * 分类 CASH-CRS@50 平均名次 2.806（8 个并列第一）已优于 P7'@100 的
+#     2.944；回归 P7' 2.062 明显优于队列 2.375。
+#   * P7' 在分类上与队列同族 5 胜 2 负、换族 1 胜 8 负；验证分更优 13/18
+#     但测试只 6 胜 6 负 —— 所以分类必须门控，回归（14 胜 2 负）不门控。
+#   * P7' 第 50 次时最优族已在 33/34 数据集锁定，后 50 次只换来 0.4%–0.7%
+#     的相对验证改善。
+#
+# 设计文档：文档资料/KTG-CASH v6 两阶段50-50设计说明.md
+# ===================================================================
+extends:
+  - common.yaml
+  - ../llm.yaml
+
+dataset: iris_61
+max_iterations: 100
+config_file_name: "ktg_cash_v6_{dataset}"
+
+paths:
+  prompts_dir: "Methods/_results/prompts"
+
+method_options:
+  profile: default
+  profiles_dir: "Config/cash_crs/profiles"
+  meta_feature_source: "auto"
+  model: "deepseek-flash"
+
+second_stage:
+  # 引擎开关：v6 = 两阶段 50/50 + 晋级门；留空或写 p7 走原来的 P7'@100。
+  engine: "v6"
+
+  landscape_db_path: "DATA/Knowledge/ktg_cash/v1/blocks.holdout.db"
+  families_path: "DATA/Knowledge/ktg_cash/families.yaml"
+  intervals_path: "DATA/Knowledge/ktg_cash/intervals.yaml"
+  family_prior_path: "DATA/Knowledge/ktg_cash/v1/family_prior.json"
+  family_dependence_path: "DATA/Knowledge/ktg_cash/v1/family_dependence.json"
+
+  policy: "queue_ladder"
+
+  # ── Stage A：完整队列（以下五项由 KTG-CASH-v6.py 强制）──
+  n_initial: 10
+  coverage_evals: 0
+  coverage_family_cap: 0
+  coverage_all_families: false
+  n_queue_per_round: 5
+  n_perturb_per_round: 0
+  n_candidates_per_round: 5
+  queue_limit: null
+  queue_patience: 0
+
+  # ── Stage B：半预算生成式深挖 ──
+  n_free: 40
+  free_families: 5
+  free_first: true
+  free_temperature: 0.8
+  exploit_families: 1
+
+  scale_first: true
+  edge_first: false
+  enable_recombine: false
+  perturb_scale: 0.5
+  enable_joint: true
+  joint_after_scale: true
+  joint_order: "DEPTH,REG,CAPACITY"
+
+  # ── 最终选择：argmin + 晋级门 ──
+  selection_rule: "argmin"
+  selection_band: 0.02
+  # Stage B 必须相对改善超过该比例才可替换队列最优。
+  # 分类生效；回归自动按 0 处理（验证→测试传导率 14:2，门控会挡掉真收益）。
+  promotion_margin: 0.02
+
+  shrinkage_lambda: 3.0
+  composite_k: 3
+
+  on_llm_failure: "abort"
+  repair_attempts: 1
+  require_llm: true
+
+  temperature: 0.2
+  max_tokens: 8192
+  llm_seed: null
+  save_prompt: true

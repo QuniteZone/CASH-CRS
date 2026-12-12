@@ -1,0 +1,50 @@
+# LB-MCTS 基线（NeurIPS 2026, arXiv:2601.12355）
+#
+# 本文件只放 LB-MCTS 自己的树/GP/STM/提案器参数；LLM 的模型、服务地址、
+# 超时与密钥环境变量统一由 Config/llm.yaml 提供。
+#
+# 预算说明：论文是 8 算法 × 300 次。本项目默认 22 分类 / 18 回归算法，
+# 因此默认 n_warmup_per_algo=1，并采用 coverage 策略保证每个算法至少被
+# 根节点访问一次；若只想做论文 8 算法/300 次的对照，把 n_warmup_per_algo
+# 设为 3、warmup_policy 设为 lazy，并用 experiment.search_space.include
+# 限定到 8 个算法。
+extends:
+  - common.yaml
+  - ../llm.yaml
+
+dataset: wine
+max_iterations: 100
+config_file_name: "lb_mcts_{dataset}"
+
+method_options:
+  # ── 树 / 预算 ──
+  n_warmup_per_algo: 1
+  warmup_policy: "coverage"        # coverage / lazy / none
+  c_puct: 1.414
+  # ── 每算法 GP / EI（默认按论文口径）──
+  n_candidates: 32
+  local_ratio: 0.5
+  gp_alpha: 1.0e-3
+  gp_n_restarts: 1
+  # 论文：Matérn-5/2（连续）× Hamming（类别），两个 length_scale 由 GP 拟合。
+  kernel_mode: "mixed"
+  hamming_length_scale: 1.0
+  # 论文：STM 用该算法的 GP 核相似度。
+  stm_similarity: "gp_kernel"
+  # 论文：HP 层停在“未完全扩展”的节点，而不是递归到最深叶子。
+  leaf_policy: "paper"
+  # 论文：根节点先验 = 各算法 surrogate 预测均值的 softmax。
+  use_algo_prior: true
+  prior_samples: 8
+  # ── LLM 提案 / 反思 / STM ──
+  use_llm: true
+  use_reflection: true
+  use_stm: true
+  stm_top_k: 5
+  temperature: 0.8
+  # deepseek-flash 的 reasoning 会占用输出 token；512 会导致 content 为空。
+  max_tokens: 16384
+  # ── 动态提案器（论文 Eq. p_BO = max(eps, (tau+1)/2)）──
+  p_bo_eps: 0.05
+  p_bo_update_every: 5
+  alternative_mode: "adaptive"     # adaptive / fixed_0.5 / pure_bo / pure_llm

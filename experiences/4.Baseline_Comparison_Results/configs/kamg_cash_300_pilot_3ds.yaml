@@ -1,0 +1,101 @@
+# =====================================================================
+# 300 轮 pilot：4 个 LLM 方法 × 3 数据集 × 1 seed
+# =====================================================================
+# 目的：在正式 30×3 之前，测量 300 轮下的单 run 时间、token/费用、
+#       超时与空响应行为。数据集覆盖快/中/慢：
+#   pol_201（回归，快）、scene_312（分类，中）、ova-breast（分类，极慢）。
+# 方法：KAMG-CASH-V8 / AMG / LLM-CASH / LB-MCTS
+# 预算：300 次评估；单 run 超时 24h（ova-breast 100 轮已需 6h+）。
+# 种子：仅 42。
+# =====================================================================
+experiment: kamg_cash_300_pilot_3ds
+default_preset: all
+seeds: [42]
+
+llm_methods:
+  - KAMG-CASH-V8
+  - AMG
+  - LLM-CASH
+  - LB-MCTS
+
+datasets:
+  all:
+    - ova-breast
+    - scene_312
+    - pol_201
+  pilot: []
+
+default_methods:
+  - KAMG-CASH-V8
+  - AMG
+  - LLM-CASH
+  - LB-MCTS
+
+methods:
+  KAMG-CASH-V8:
+    max_iterations: 300
+    timeout_seconds: 86400
+    profile: default
+    llm: true
+    overrides:
+      - runtime.model_threads=1
+      - method_options.model=deepseek-flash
+      - second_stage.n_warm=50
+      - second_stage.n_rounds=50
+      - second_stage.n_candidates_per_round=5
+      - second_stage.candidate_window=10
+      - second_stage.candidate_step=5
+      - second_stage.max_families=3
+      - second_stage.max_directions=8
+      - second_stage.max_sparse_regions=2
+      - second_stage.shrinkage_lambda=3.0
+      - second_stage.composite_k=3
+      - second_stage.compat_v7=false
+      - second_stage.rule_task_filter=true
+      - second_stage.rule_family_filter=true
+      - second_stage.rule_interval_filter=true
+      - second_stage.rule_max_rendered=18
+      - second_stage.rule_evidence_policy=annotate
+      - second_stage.rule_min_direct=2
+      - second_stage.family_policy=competitive
+      - second_stage.explore_slots=1
+      - second_stage.anchor_policy=best_coverable
+      - second_stage.source_policy=expanded
+      - second_stage.source_top_k=6
+      - second_stage.aggregate_weight=similarity
+      - second_stage.record_cap=200
+      - second_stage.skip_empty_families=true
+      - second_stage.random_fill=true
+      - second_stage.on_llm_failure=abort
+      - second_stage.repair_attempts=1
+      - second_stage.require_llm=true
+      - second_stage.temperature=0.8
+      - second_stage.max_tokens=8192
+      - second_stage.save_prompt=true
+
+  AMG:
+    max_iterations: 300
+    timeout_seconds: 86400
+    llm: true
+    overrides:
+      - runtime.model_threads=1
+      - method_options.model=deepseek-flash
+
+  LLM-CASH:
+    max_iterations: 300
+    timeout_seconds: 86400
+    llm: true
+    overrides:
+      - runtime.model_threads=1
+      - method_options.model=deepseek-flash
+      - method_options.n_configs_per_query=10
+
+  LB-MCTS:
+    max_iterations: 300
+    timeout_seconds: 86400
+    llm: true
+    overrides:
+      - runtime.model_threads=1
+      - method_options.model=deepseek-flash
+      - method_options.n_warmup_per_algo=1
+      - method_options.warmup_policy=coverage

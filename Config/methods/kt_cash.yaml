@@ -1,0 +1,83 @@
+# ===================================================================
+# KT-CASH（方案 B：规则表引导的知识迁移 CASH）
+# ===================================================================
+# 第一阶段与 CASH-CRS 完全相同：按多视图相似度检索推荐队列，直接评估前
+# n_initial 条配置。第二阶段不再“队列耗尽即停”，而是：
+#
+#   每轮 4 条候选 = 2 条规则驱动（ADJUST/VERIFY）
+#                 + 1 条跨族跳转（JUMP）
+#                 + 1 条探索（EXPLORE）
+#
+# 规则来自离线冻结的规则表（DATA/Knowledge/kt_cash/v1/rule_table.holdout.json
+# + intervals.yaml），效应按任务账本收缩；LLM 只在候选表上选 candidate_id，
+# 不生成配置。LLM 不可用时自动退化为贪心补位，预算始终跑满 50 次。
+#
+# 预算换算：50 = 10 初始 + 10 轮 × 4。修改 max_iterations 时请同步检查
+# n_initial；n_rounds 由程序按 ceil((budget - n_initial) / 4) 自动计算。
+#
+# 运行前加载密钥（不要写进任何 YAML）：
+#   set -a; source Config/.env.local; set +a
+# ===================================================================
+extends:
+  - common.yaml
+  - ../llm.yaml
+
+dataset: iris_61
+max_iterations: 50
+config_file_name: "kt_cash_{dataset}"
+
+paths:
+  prompts_dir: "Methods/_results/prompts"
+
+method_options:
+  # 检索配置档：KT-CASH 复用 CASH-CRS 的 profile 体系。
+  # 换成 fusion_final / wide_recall 等即可对比不同检索配方。
+  profile: default
+  profiles_dir: "Config/cash_crs/profiles"
+  # 可选的检索参数覆盖；null 表示完全使用 profile。
+  # top_k_sim: null
+  # n_push: null
+  # algorithm_n_push: null
+
+# ── 第二阶段 ──
+# 这里的键会被 build_constructor_options 忽略（不走 method_options），
+# 由 KTCASH._stage2_settings 直接读取；也可以用
+#   --set second_stage.n_initial=12
+# 临时覆盖。
+second_stage:
+  # 离线规则表与参数区间（相对仓库根目录）。
+  # 默认使用 holdout 表：构建时排除 Config/datasets_benchmark.yaml 与
+  # DATA/Benchmark{,_v2}/datasets 中出现的数据集。
+  rule_table_path: "DATA/Knowledge/kt_cash/v1/rule_table.holdout.json"
+  intervals_path: "DATA/Knowledge/kt_cash/intervals.yaml"
+
+  # 预算切分。
+  n_initial: 10
+  n_candidates_per_round: 4
+  n_rule_per_round: 2
+  n_jump_per_round: 1
+
+  # 账本收缩：E = n0/(n0+n)·effect_z + n/(n0+n)·mean_local_delta。
+  n0: 3.0
+  min_local_obs: 3
+  conflict_penalty: 0.35
+  # 收缩后效应低于该值的规则不产生 ADJUST（方向不明时宁可不动）。
+  min_rule_effect: 0.05
+
+  # llm：LLM 只从候选表里选 id；不可用/输出非法时按贪心补位。
+  # greedy：完全不用 LLM（与 no_llm 消融等价）。
+  rule_policy: "llm"
+  # 没有密钥或调用失败时是否直接报错；正式实验设为 true，避免静默降级。
+  require_llm: true
+
+  # 消融：none / no_knowledge / no_llm / shuffle_rules / family_only。
+  ablation: "none"
+
+  # LLM 输出较稳定，温度调低。max_tokens 要留足推理模型的思考余量：
+  # deepseek-flash 会先输出 reasoning_content，1600 时实测偶发“思考占满
+  # 配额、正文被截断”，解析不到 JSON（require_llm=true 下整轮运行失败）。
+  temperature: 0.2
+  max_tokens: 4096
+  # null 表示不固定 LLM 采样种子。
+  llm_seed: null
+  save_prompt: true
