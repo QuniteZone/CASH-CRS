@@ -574,6 +574,16 @@ def build_model_from_config(choice: str, params: Dict[str, Any],
     # ── Suppress third-party model training noise ──
     _suppress_model_verbosity(choice, params)
 
+    # XGBoost 3.2.0 是 CUDA 构建版。即使 CUDA_VISIBLE_DEVICES 未设置、GPU
+    # 空闲，也不允许它走 GPU：论文基准必须是同一 CPU 后端；同时避免 GPU
+    # 被其他任务占满时 fit() 阻塞。历史 AC 资产可能显式带 device='cuda'，
+    # 这里统一覆盖为 CPU（tree_method=gpu_hist 也降级为 hist）。
+    if choice == "xgboost":
+        params["device"] = "cpu"
+        params.pop("gpu_id", None)
+        if str(params.get("tree_method", "")).lower() in {"gpu_hist", "gpu_exact"}:
+            params["tree_method"] = "hist"
+
     # ── 按统一预算设置线程数，避免多进程并行时线程超订 ──
     #    必须在 _filter_params_for_task 之后执行（此处已是最后一步），
     #    否则新增参数可能被过滤掉。

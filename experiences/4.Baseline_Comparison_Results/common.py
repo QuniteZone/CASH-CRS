@@ -753,12 +753,12 @@ def _environment(seed: int) -> Dict[str, str]:
     统一注入，六种方法共用同一预算。
     """
     env = os.environ.copy()
+    # XGBoost 3.2.0 是 CUDA 构建版：把 CUDA_VISIBLE_DEVICES 设为空字符串会让
+    # 它的 fit() 直接报 cudaErrorNoDevice（device="cpu" / tree_method="hist"
+    # 都无法阻止），所有 xgboost trial 都会 CRASH。正确做法是保持该变量
+    # **未设置**，并由 models.build_model_from_config 强制 device="cpu"。
+    env.pop("CUDA_VISIBLE_DEVICES", None)
     env.update({
-        # XGBoost 3.2.0 在 fit 时会探测 CUDA（即使 device="cpu"）；共享机器上
-        # GPU 被别的任务占满时，这个探测会阻塞在驱动层，单次 fit 从 0.07s
-        # 变成永远不返回。搜索空间没有 device 参数，本基准本来就该跑 CPU，
-        # 所以统一隐藏 GPU，保证六种方法在同一后端上比较。
-        "CUDA_VISIBLE_DEVICES": "",
         "OMP_NUM_THREADS": "1",
         "OPENBLAS_NUM_THREADS": "1",
         "MKL_NUM_THREADS": "1",
@@ -775,9 +775,12 @@ def _environment(seed: int) -> Dict[str, str]:
 
 
 def _pinned_environment(seed: int) -> Dict[str, str]:
-    """只返回我们主动设置的变量，供 command.json 记录（不转储完整环境）。"""
+    """只返回我们主动设置的变量，供 command.json 记录（不转储完整环境）。
+
+    ``CUDA_VISIBLE_DEVICES`` 故意不写入：XGBoost 3.2.0 在空字符串下会
+    cudaErrorNoDevice，正确状态是“未设置”；模型层另行强制 device="cpu"。
+    """
     return {
-        "CUDA_VISIBLE_DEVICES": "",
         "OMP_NUM_THREADS": "1",
         "OPENBLAS_NUM_THREADS": "1",
         "MKL_NUM_THREADS": "1",

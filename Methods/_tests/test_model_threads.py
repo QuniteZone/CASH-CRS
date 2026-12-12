@@ -93,6 +93,24 @@ class ThreadBudgetTests(unittest.TestCase):
                               {"n_estimators": 10, "n_jobs": 2})
         self.assertEqual(est.n_jobs, 2)
 
+    # ── XGBoost 3.2.0 CUDA 构建版必须强制走 CPU ──
+
+    def test_xgboost_forced_to_cpu(self):
+        est = self._build("xgboost", {"n_estimators": 10})
+        self.assertEqual(est.get_params()["device"], "cpu")
+
+    def test_xgboost_historical_cuda_params_are_overridden(self):
+        est = self._build("xgboost", {
+            "n_estimators": 10,
+            "device": "cuda",
+            "tree_method": "gpu_hist",
+            "gpu_id": 0,
+        })
+        params = est.get_params()
+        self.assertEqual(params["device"], "cpu")
+        self.assertEqual(params["tree_method"], "hist")
+        self.assertNotIn("gpu_id", params)
+
 
 class CashCrsRetrievalBudgetTests(unittest.TestCase):
     """CASH-CRS 的检索阶段也使用同一预算（不经过 build_model_from_config）。"""

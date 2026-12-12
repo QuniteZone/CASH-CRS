@@ -19,7 +19,9 @@ cd "${PROJECT_ROOT}"
 PYTHON_BIN="/home/qinguozhong/acmis_qgz/python_env/CASH31006_3/bin/python"
 export PYTHONNOUSERSITE=1
 export PYTHONDONTWRITEBYTECODE=1
-export CUDA_VISIBLE_DEVICES=
+# XGBoost 3.2.0 是 CUDA 构建版：空字符串会 cudaErrorNoDevice。
+# 必须保持该变量未设置；模型层会强制 device="cpu"。
+unset CUDA_VISIBLE_DEVICES
 # 与计划中的 runtime.model_threads=1 一致；30 进程也不会线程超订。
 export CASH_MODEL_THREADS=1
 
