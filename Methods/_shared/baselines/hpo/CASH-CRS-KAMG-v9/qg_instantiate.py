@@ -177,10 +177,19 @@ def coerce_value(hp, value: Any) -> tuple[Any, Optional[str]]:
     return None, f"不支持的参数类型 {type(hp).__name__}"
 
 
+def _has_hyperparameter(cs, name: str) -> bool:
+    """ConfigSpace 0.6.1 的 ``in`` 会走 ``__getitem__`` 并抛异常，不能直接用。"""
+    try:
+        cs[name]
+    except Exception:  # noqa: BLE001 - 未知参数按“不存在”处理
+        return False
+    return True
+
+
 def guard_value(cs, name: str) -> Any:
     """条件参数开关的取值；``False`` 表示该族无法表达（整条作废）。"""
     guard_name = f"{name}_mode"
-    if guard_name not in cs:
+    if not _has_hyperparameter(cs, guard_name):
         return None
     choices = [str(choice) for choice in getattr(cs[guard_name], "choices", ())]
     if "fraction" in choices:
@@ -210,7 +219,7 @@ def build_config(cs, family: str,
             errors.append(f"{short} 是条件开关，由系统自动设置，请删除")
             continue
         name = prefix + short
-        if name not in cs:
+        if not _has_hyperparameter(cs, name):
             errors.append(f"{short} 不是族 {family} 的参数")
             continue
         coerced, error = coerce_value(cs[name], raw_value)

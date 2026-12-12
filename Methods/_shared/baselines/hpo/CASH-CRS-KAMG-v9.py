@@ -116,6 +116,15 @@ def _bool_value(value: Any, default: bool = False) -> bool:
     return bool(value)
 
 
+def _has_hyperparameter(cs, name: str) -> bool:
+    """ConfigSpace 0.6.1 的 ``in`` 会走 ``__getitem__`` 并抛异常，不能直接用。"""
+    try:
+        cs[name]
+    except Exception:  # noqa: BLE001 - 未知参数按“不存在”处理
+        return False
+    return True
+
+
 def _strict_hyperparameter_errors(cs, family: str,
                                   hyperparameters: Mapping[str, Any]) -> list[str]:
     """Reject out-of-range values instead of silently clipping them.
@@ -135,7 +144,7 @@ def _strict_hyperparameter_errors(cs, family: str,
                           f"and must not be written")
             continue
         name = prefix + short
-        if name not in cs:
+        if not _has_hyperparameter(cs, name):
             errors.append(f"{short} is not a parameter of family {family}")
             continue
         hp = cs[name]
