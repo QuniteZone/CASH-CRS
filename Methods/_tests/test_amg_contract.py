@@ -1,5 +1,6 @@
 """AMG contract tests; no network access or dataset file reads."""
 import json
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -198,7 +199,9 @@ class AMGContractTests(unittest.TestCase):
                     choices=[SimpleNamespace(message=message)], usage=None)
 
         with patch('openai.OpenAI', FakeClient), \
-                patch.object(amg, 'LLM_BASE_URL', 'http://relay.example/v1'):
+                patch.object(amg, 'LLM_BASE_URL', 'http://relay.example/v1'), \
+                patch.dict(os.environ, {"CASH_LLM_USAGE_LOG": "",
+                                        "CASH_LLM_PROMPT_DIR": ""}, clear=False):
             raw = amg._call_llm('hello', model='deepseek-flash')
         self.assertEqual(raw, '{"model":"toy"}')
         self.assertEqual(captured.get('default_headers'),
@@ -224,7 +227,9 @@ class AMGContractTests(unittest.TestCase):
                     choices=[SimpleNamespace(message=message)], usage=None)
 
         with patch('openai.OpenAI', FakeClient), \
-                patch.object(amg, 'LLM_BASE_URL', ''):
+                patch.object(amg, 'LLM_BASE_URL', ''), \
+                patch.dict(os.environ, {"CASH_LLM_USAGE_LOG": "",
+                                        "CASH_LLM_PROMPT_DIR": ""}, clear=False):
             amg._call_llm('hello')
         self.assertNotIn('base_url', captured)
         self.assertEqual(captured.get('max_retries'), 0)

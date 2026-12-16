@@ -555,7 +555,7 @@ common.yaml  →  llm.yaml  →  amg.yaml  →  --set 覆盖
 | `dataset` | `wine`（默认，可 `--dataset` 覆盖） | `amg.yaml` |
 | `max_iterations` | `100` | `amg.yaml` |
 | `method_options.model` | `deepseek-flash` | `llm.yaml` |
-| `method_options.api_base` | `https://api.deepseek.com` | `llm.yaml` |
+| `method_options.api_base` | `http://162.14.108.122:2503/v1` | `llm.yaml`（自建中转站） |
 | `method_options.timeout` | `300` | `llm.yaml` |
 | `method_options.max_retries` | `3` | `llm.yaml` |
 | `method_options.temperature` | `0.8` | `amg.yaml` |
@@ -567,11 +567,12 @@ common.yaml  →  llm.yaml  →  amg.yaml  →  --set 覆盖
 `configure_llm_module` 写入 `amg` 的模块级变量；`temperature` 同时作为
 `AutoMHSGPT` 的构造参数传入，实际采样使用构造参数。
 
-`amg.py` 顶部还有一组硬编码兜底值（`LLM_BASE_URL =
-https://api.openai-proxy.org/v1`、`LLM_MODEL_NAME = deepseek-flash`、
-`LLM_TEMPERATURE = 0.7`、`LLM_TIMEOUT = 120`）。通过 `run.py` 运行时它们
-都会被上述配置覆盖，只有直接导入模块、不经过 `run_method_cli` 时才作为
-默认值生效。
+`amg.py` 顶部还有一组兜底值（`LLM_BASE_URL = ""`（空表示不硬编码地址，
+使用 `OPENAI_BASE_URL` 或 SDK 默认端点）、`LLM_MODEL_NAME = deepseek-flash`、
+`LLM_TEMPERATURE = 0.7`、`LLM_TIMEOUT = 120`）。通过 `run.py` 运行时
+`LLM_BASE_URL` 等都会被上述配置覆盖，只有直接导入模块、不经过
+`run_method_cli` 时才作为默认值生效。`_call_llm` 的 OpenAI 客户端显式设置
+`Accept-Encoding: identity` 与 `max_retries=0`（仅保留 AMG 外层重试）。
 
 ### 7.2 常用命令
 
