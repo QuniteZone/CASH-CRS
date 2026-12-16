@@ -328,7 +328,11 @@ class AutoMHSGPT(HPO):
         for index, (values, cost) in enumerate(self._feedback, 1):
             model = values.get("__choice__", "unknown")
             prefix = str(model) + "__"
-            hps = {key: value for key, value in values.items() if key.startswith(prefix)}
+            # 反馈里的参数名必须与提示词要求一致（无族前缀），否则 LLM 会
+            # 模仿反馈示例输出 `<family>__<param>`，被 _make_gpt_config 判为
+            # 未知参数而整条作废（build_fail → 随机兜底）。
+            hps = {key[len(prefix):]: value for key, value in values.items()
+                   if key.startswith(prefix)}
             lines.append(
                 f"- trial {index}: model={model}, loss={cost:.6f}, "
                 f"hyperparameters={json.dumps(hps, sort_keys=True, default=str)}"

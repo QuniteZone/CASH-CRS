@@ -182,6 +182,17 @@ class AMGContractTests(unittest.TestCase):
                 for key, value in params.items():
                     self.assertEqual(cfg[model + '__' + key], value)
 
+    def test_feedback_block_uses_unprefixed_parameter_names(self):
+        """反馈示例必须用无族前缀参数名，否则 LLM 照抄带前缀 key 会 build_fail。"""
+        opt = self.optimizer(use_feedback=True)
+        opt._feedback = [({'__choice__': 'toy', 'toy__n': 5,
+                           'toy__rate': 0.3}, 0.25)]
+        block = opt._feedback_block()
+        self.assertIn('"n": 5', block)
+        self.assertIn('"rate": 0.3', block)
+        self.assertNotIn('toy__n', block)
+        self.assertNotIn('toy__rate', block)
+
     def test_call_llm_requests_identity_encoding(self):
         """中转站响应在 httpx2 下解压失败；AMG 直连客户端必须显式要求不压缩。"""
         captured = {}
