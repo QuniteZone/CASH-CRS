@@ -198,6 +198,10 @@ def call_llm(
     client_kwargs: dict[str, Any] = {
         "api_key": api_key,
         "timeout": client_timeout,
+        # 关闭 OpenAI SDK 内置重试，只保留本函数外层 max_retries 次重试；
+        # SDK 默认 max_retries=2 会让一次调用在真实网络错误时最多发出
+        # max_retries × 3 次 HTTP 请求（重复计费放大）。
+        "max_retries": 0,
         # openai>=3 在部分环境依赖 httpx2；某些 OpenAI 兼容中转站返回的压缩流
         # 会让 httpx2 触发 "incorrect header check" / APIConnectionError。
         # 显式要求不压缩，避免把“客户端解压兼容性”误判成网络故障。

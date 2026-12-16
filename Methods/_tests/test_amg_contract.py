@@ -181,6 +181,55 @@ class AMGContractTests(unittest.TestCase):
                 for key, value in params.items():
                     self.assertEqual(cfg[model + '__' + key], value)
 
+    def test_call_llm_requests_identity_encoding(self):
+        """中转站响应在 httpx2 下解压失败；AMG 直连客户端必须显式要求不压缩。"""
+        captured = {}
+
+        class FakeClient:
+            def __init__(self, **kwargs):
+                captured.update(kwargs)
+                self.chat = SimpleNamespace(
+                    completions=SimpleNamespace(create=self._create))
+
+            @staticmethod
+            def _create(**kwargs):
+                message = SimpleNamespace(content='{"model":"toy"}')
+                return SimpleNamespace(
+                    choices=[SimpleNamespace(message=message)], usage=None)
+
+        with patch('openai.OpenAI', FakeClient), \
+                patch.object(amg, 'LLM_BASE_URL', 'http://relay.example/v1'):
+            raw = amg._call_llm('hello', model='deepseek-flash')
+        self.assertEqual(raw, '{"model":"toy"}')
+        self.assertEqual(captured.get('default_headers'),
+                         {'Accept-Encoding': 'identity'})
+        # SDK 内层重试必须关闭，只保留 AMG 自己的 LLM_MAX_RETRIES 次外层重试。
+        self.assertEqual(captured.get('max_retries'), 0)
+        self.assertEqual(captured.get('base_url'), 'http://relay.example/v1')
+
+    def test_call_llm_omits_empty_base_url(self):
+        """默认不再硬编码服务地址：LLM_BASE_URL 为空时不传 base_url。"""
+        captured = {}
+
+        class FakeClient:
+            def __init__(self, **kwargs):
+                captured.update(kwargs)
+                self.chat = SimpleNamespace(
+                    completions=SimpleNamespace(create=self._create))
+
+            @staticmethod
+            def _create(**kwargs):
+                message = SimpleNamespace(content='{}')
+                return SimpleNamespace(
+                    choices=[SimpleNamespace(message=message)], usage=None)
+
+        with patch('openai.OpenAI', FakeClient), \
+                patch.object(amg, 'LLM_BASE_URL', ''):
+            amg._call_llm('hello')
+        self.assertNotIn('base_url', captured)
+        self.assertEqual(captured.get('max_retries'), 0)
+        self.assertEqual(amg.LLM_BASE_URL, '')
+
 
 if __name__ == '__main__':
     unittest.main()

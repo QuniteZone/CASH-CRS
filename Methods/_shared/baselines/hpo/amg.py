@@ -30,7 +30,9 @@ from baselines.core.utils import get_logger
 log = get_logger()
 
 LLM_API_KEY = os.environ.get("AMG_API_KEY") or os.environ.get("OPENAI_API_KEY", "")
-LLM_BASE_URL = "https://api.openai-proxy.org/v1"
+# 默认不硬编码服务地址；正式运行由 config.configure_llm_module 注入 Config/llm.yaml 的
+# api_base。留空时 call 使用 OPENAI_BASE_URL 环境变量或 SDK 默认端点。
+LLM_BASE_URL = ""
 LLM_MODEL_NAME = "deepseek-flash"
 LLM_TIMEOUT = 120
 LLM_MAX_RETRIES = 3
@@ -93,7 +95,21 @@ def _build_search_space_description(cs: ConfigurationSpace) -> str:
 def _call_llm(prompt: str, temperature: float = 0.7, model: Optional[str] = None) -> str:
     """调用 LLM API，保留原有超时和重试设置。"""
     from openai import OpenAI
-    client = OpenAI(base_url=LLM_BASE_URL, api_key=LLM_API_KEY, timeout=LLM_TIMEOUT)
+    # 与 baselines.core.llm_client 相同的传输层兼容处理：openai>=3 使用的
+    # httpx2 在解压部分 OpenAI 兼容中转站的响应时会报
+    # "incorrect header check"（被包装成 APIConnectionError: Connection error.），
+    # 显式要求不压缩即可。仅影响 HTTP 传输，不改变提示词、模型参数或重试逻辑。
+    # 同样关闭 SDK 内置重试（max_retries=0），避免“外层 LLM_MAX_RETRIES 次 ×
+    # SDK 默认 2 次”在真实网络错误时最多发出 9 次请求、造成重复计费。
+    client_kwargs = {
+        "api_key": LLM_API_KEY,
+        "timeout": LLM_TIMEOUT,
+        "max_retries": 0,
+        "default_headers": {"Accept-Encoding": "identity"},
+    }
+    if LLM_BASE_URL:
+        client_kwargs["base_url"] = LLM_BASE_URL
+    client = OpenAI(**client_kwargs)
     last_error = None
     for attempt in range(1, LLM_MAX_RETRIES + 1):
         try:
