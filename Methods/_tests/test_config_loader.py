@@ -16,7 +16,7 @@ from baselines.core.config import (
     prepare_run,
 )
 
-METHODS = ["RS", "BO", "HB", "AC", "AMG", "LLM-CASH", "LB-MCTS", "KRG-CASH"]
+METHODS = ["RS", "BO", "AC", "AMG", "LLM-CASH", "LB-MCTS", "KRG-CASH"]
 
 
 # ── YAML 继承与覆盖 ──────────────────────────────────────────────────────

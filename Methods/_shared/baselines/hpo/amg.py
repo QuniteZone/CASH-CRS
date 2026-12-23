@@ -110,27 +110,47 @@ def _call_llm(prompt: str, temperature: float = 0.7, model: Optional[str] = None
     }
     if LLM_BASE_URL:
         client_kwargs["base_url"] = LLM_BASE_URL
+    extra_body = None
+    extra_body_raw = os.environ.get("CASH_LLM_EXTRA_BODY_JSON", "").strip()
+    if extra_body_raw:
+        try:
+            extra_body = json.loads(extra_body_raw)
+        except json.JSONDecodeError as exc:
+            raise RuntimeError(
+                f"CASH_LLM_EXTRA_BODY_JSON 不是合法 JSON: {exc}") from exc
+        if not isinstance(extra_body, dict):
+            raise RuntimeError("CASH_LLM_EXTRA_BODY_JSON 必须是 JSON 对象")
     client = OpenAI(**client_kwargs)
     last_error = None
     for attempt in range(1, LLM_MAX_RETRIES + 1):
         try:
-            completion = client.chat.completions.create(
-                model=model or LLM_MODEL_NAME,
-                messages=[
+            request_kwargs = {
+                "model": model or LLM_MODEL_NAME,
+                "messages": [
                     {"role": "system", "content": "You are an AutoML assistant. "
                      "Recommend diverse models and hyperparameters for tabular data. "
                      "Explore different algorithm families across different queries."},
                     {"role": "user", "content": prompt},
-                ], temperature=temperature,
-                max_tokens=LLM_MAX_TOKENS,
-            )
+                ],
+                "temperature": temperature,
+                "max_tokens": LLM_MAX_TOKENS,
+            }
+            if extra_body is not None:
+                request_kwargs["extra_body"] = extra_body
+            completion = client.chat.completions.create(**request_kwargs)
+            content = completion.choices[0].message.content or ""
             try:
-                from baselines.core.llm_client import record_usage
+                from baselines.core.llm_client import record_usage, _save_exchange
                 record_usage(completion, model=model or LLM_MODEL_NAME,
                              prompt=prompt, max_tokens=LLM_MAX_TOKENS)
+                _save_exchange(
+                    "You are an AutoML assistant. Recommend diverse models and "
+                    "hyperparameters for tabular data. Explore different algorithm "
+                    "families across different queries.",
+                    prompt, content, model or LLM_MODEL_NAME)
             except Exception:  # noqa: BLE001 - usage logging must not break AMG
                 pass
-            return completion.choices[0].message.content
+            return content
         except Exception as exc:
             last_error = exc
             if attempt < LLM_MAX_RETRIES:
