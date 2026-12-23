@@ -490,6 +490,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             catalog, applicable, [name],
             check_kb=args.check_kb and not audit_done,
             check_source=args.audit_source and not audit_done,
+            llm_config=plan,
         ))
         audit_done = audit_done or args.check_kb or args.audit_source
     report = _merge_preflight_reports(reports)

@@ -342,14 +342,18 @@ def audit_source_overlap(
     return rows
 
 
-def audit_llm_keys(methods: Iterable[str]) -> Dict[str, Dict[str, Any]]:
+def audit_llm_keys(
+    methods: Iterable[str],
+    config: Optional[Mapping[str, Any]] = None,
+) -> Dict[str, Dict[str, Any]]:
     """检查 LLM 方法的 API key 是否就绪；只返回变量名，不返回值。"""
+    if config is None:
+        config, _ = load_method_config("AMG")
     report: Dict[str, Dict[str, Any]] = {}
     for method in methods:
         method_name = canonical_method_name(method)
         if METHOD_REGISTRY.get(method_name, {}).get("kind") != "llm":
             continue
-        config, _ = load_method_config(method_name)
         candidates = llm_env_names(config, method_name)
         _, source = first_env(candidates)
         report[METHOD_REGISTRY[method_name]["display"]] = {
@@ -369,6 +373,7 @@ def preflight(
     check_source: bool = False,
     kb_index_path: str | os.PathLike | None = None,
     source_dir: str | os.PathLike | None = None,
+    llm_config: Optional[Mapping[str, Any]] = None,
 ) -> Dict[str, Any]:
     """运行前的轻量审计：文件、目标列、任务类型、重复行与 API key。
 
@@ -446,7 +451,7 @@ def preflight(
                     f"（仅支持 {sorted(supported)}）"
                 )
 
-    llm_report = audit_llm_keys(methods)
+    llm_report = audit_llm_keys(methods, config=llm_config)
     for display, row in llm_report.items():
         if not row["ok"]:
             errors.append(

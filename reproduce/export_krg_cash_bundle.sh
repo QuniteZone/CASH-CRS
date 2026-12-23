@@ -18,7 +18,7 @@ done
 cp -a "$ROOT/Methods/_shared" "$TARGET/Methods/"
 # Configs
 mkdir -p "$TARGET/Config/experiments" "$TARGET/Config/profiles" "$TARGET/Config/assets"
-for f in default.yaml llm.yaml datasets.yaml; do
+for f in default.yaml datasets.yaml; do
   cp -a "$ROOT/Config/$f" "$TARGET/Config/"
 done
 cp -a "$ROOT/Config/experiments/." "$TARGET/Config/experiments/"

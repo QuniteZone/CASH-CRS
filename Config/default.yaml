@@ -98,8 +98,11 @@ normalization:
 
 
 meta_features:
-  # weights: [0.15,0.25,0.10,0.10,0.25,0.15]  #未调参 比较优秀
-  weights: [0.5147,0.5068,-0.9821,1.4397,1.9147,-0.9397]  #调参  值越大，重要性越高
+  # ★ 当前实际生效的检索权重（KRG-CASH multi_view 主实验与 MFAP 消融使用本段）。
+  # 六个视图顺序：landmark / information_theoretic / complexity /
+  #                model_structure / simple_statistical / statistical_distribution
+  # weights: [0.15,0.25,0.10,0.10,0.25,0.15]  # 未调参参考
+  weights: [0.5147,0.5068,-0.9821,1.4397,1.9147,-0.9397]  # 当前生效权重
   # 六个视图的权重，依次是landmark、信息论（information_theoretic）、复杂度（complexity）、模型结构（model_structure）、简单统计（simple_statistical）、统计分布（statistical_distribution）
   exp_decay_weight: 0.05 # 指数衰减权重
   feature_views:

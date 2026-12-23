@@ -53,7 +53,7 @@ experiences/4.Baseline_Comparison_Results/run_method_comparison.py
 Methods/<Method>/run.py  --->  baselines.core.config.run_method_cli(method)
   │
   ├─ prepare_run(method, argv)
-  │    ├─ load_method_config method -> Config/experiments/<experiment>.yaml 的 methods[method] + extends(llm.yaml)
+  │    ├─ load_method_config method -> Config/experiments/<experiment>.yaml 的 methods[method]（共享顶层 llm 段）
   │    ├─ build_experiment_config: 数据集目录解析 + overrides -> ExperimentConfig
   │    ├─ 若 method in PROFILE_METHODS（含 KRG-CASH）:
   │    │    load_retrieval_profile -> Config/profiles/<profile>.yaml
@@ -133,7 +133,7 @@ Methods/<Method>/run.py  --->  baselines.core.config.run_method_cli(method)
 - 迁移时最小代码集合：
   - `Methods/KRG-CASH/`、`Methods/RS/`、`Methods/BO/`、`Methods/AC/`、`Methods/AMG/`、`Methods/LLM-CASH/`、`Methods/LB-MCTS/`；
   - `Methods/_shared/`；
-  - `Config/default.yaml`、`Config/llm.yaml`、`Config/datasets.yaml`、`Config/experiments/`、`Config/profiles/krg_cash.yaml`；
+  - `Config/default.yaml`、`Config/datasets.yaml`、`Config/experiments/`、`Config/profiles/krg_cash.yaml`；
   - `experiences/4.Baseline_Comparison_Results/{run_method_comparison.py,common.py,aggregate_results.py,run_krg_cash_main_7methods.sh,run_krg_cash_mfap_ablation.sh}`；
   - `MetaFeatures/*.py` 与上节列出的知识/数据资产。
 

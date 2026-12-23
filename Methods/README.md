@@ -90,7 +90,7 @@ pytest _tests -q
 
 ## 凭据
 
-LLM 方法需要 API key，脚本只从环境变量读取（具体候选名见方法 YAML 的 `llm.api_key_env`）。`Config/llm.yaml` 默认依次读取 `ANTHROPIC_AUTH_TOKEN`、`ANTHROPIC_API_KEY`、`DEEPSEEK_API_KEY`。不要将密钥写入 YAML、源码或日志。
+LLM 方法需要 API key，脚本只从环境变量读取；候选变量名在实验 YAML 顶层 `llm.api_key_env` 统一设置（默认依次读取 `ANTHROPIC_AUTH_TOKEN`、`ANTHROPIC_API_KEY`、`DEEPSEEK_API_KEY`）。不要将密钥写入 YAML、源码或日志。
 
 ## 数据与资产
 

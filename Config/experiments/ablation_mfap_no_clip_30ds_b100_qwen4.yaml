@@ -1,10 +1,20 @@
 # ===================================================================
 # 实验配置：krg_cash_mfap_ablation_no_clip_30ds_b100_qwen4
 # 一个实验一个 YAML；methods 块内含各方法的完整配置。
-# 全局 LLM 凭据由 extends ../llm.yaml 提供；默认数据集目录为 Config/datasets.yaml。
+# LLM 连接与解码默认值统一在本文件顶层 llm 段设置一次，供所有 LLM 方法共享。
+# 默认数据集目录为 Config/datasets.yaml。
 # ===================================================================
-extends: ../llm.yaml
 experiment: krg_cash_mfap_ablation_no_clip_30ds_b100_qwen4
+llm:
+  api_key_env:
+  - ANTHROPIC_AUTH_TOKEN
+  - ANTHROPIC_API_KEY
+  - DEEPSEEK_API_KEY
+  model: qwen4-35b-a3b
+  api_base: http://210.40.16.205:36542/v1
+  timeout: 600
+  max_retries: 3
+  temperature: 0.0
 default_preset: all
 seeds:
 - 42
@@ -44,18 +54,12 @@ methods:
   KRG-CASH:
     max_iterations: 100
     timeout_seconds: 172800
-    profile: krg_cash
     method_options:
-      model: qwen4-35b-a3b
-      api_base: http://210.40.16.205:36542/v1
-      timeout: 600
-      max_retries: 3
       profile: krg_cash
       profiles_dir: Config/profiles
       meta_feature_source: auto
       preprocess_variant: no_clip
       clip_factor: 1.5
-      temperature: 0.0
       max_trial_seconds: 900
     second_stage:
       n_warm: 30
@@ -96,7 +100,6 @@ methods:
       prompt_variant: full_memory
       repair_variant: full
       tried_scope: llm
-      temperature: 0.0
       max_tokens: 8192
       llm_seed: null
       save_prompt: true

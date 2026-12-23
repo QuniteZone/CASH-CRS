@@ -30,7 +30,7 @@ from baselines.core.utils import get_logger
 log = get_logger()
 
 LLM_API_KEY = os.environ.get("AMG_API_KEY") or os.environ.get("OPENAI_API_KEY", "")
-# 默认不硬编码服务地址；正式运行由 config.configure_llm_module 注入 Config/llm.yaml 的
+# 默认不硬编码服务地址；正式运行由 config.configure_llm_module 注入实验配置顶层 llm 段的
 # api_base。留空时 call 使用 OPENAI_BASE_URL 环境变量或 SDK 默认端点。
 LLM_BASE_URL = ""
 LLM_MODEL_NAME = "deepseek-flash"

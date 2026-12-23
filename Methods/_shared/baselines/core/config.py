@@ -67,6 +67,10 @@ _CONFIG_SLUGS = {
 # 需要“检索配置档”（Config/profiles/*.yaml）的方法。
 PROFILE_METHODS = frozenset({"KRG-CASH"})
 
+# 需要从实验配置顶层 llm 段继承连接/解码默认值的方法。
+LLM_METHODS = frozenset({"AMG", "LLMCASH", "LB-MCTS", "KRG-CASH"})
+_LLM_SHARED_OPTION_KEYS = ("model", "api_base", "timeout", "max_retries", "temperature")
+
 # 检索方法的 --set 前缀：这些配置属于检索/YAML 层，而不是方法参数层。
 RETRIEVAL_CONFIG_ROOTS = frozenset({
     "retrieval", "meta_features", "feature_selection", "normalization", "paths",
@@ -198,6 +202,15 @@ def _extract_method_config(
     if isinstance(top_llm, Mapping):
         config["llm"] = deep_merge(config.get("llm") or {}, top_llm)
     config = deep_merge(config, normalized[method_name])
+    if isinstance(top_llm, Mapping) and method_name in LLM_METHODS:
+        shared_llm = {
+            key: top_llm[key]
+            for key in _LLM_SHARED_OPTION_KEYS
+            if key in top_llm
+        }
+        config["method_options"] = deep_merge(
+            shared_llm, dict(config.get("method_options") or {})
+        )
     config["__config_path__"] = str(path)
     return config, path
 

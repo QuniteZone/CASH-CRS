@@ -7,7 +7,6 @@
 ```text
 Config/
 ├── default.yaml                     # 检索基座：知识库路径、元特征、归一化、检索默认值
-├── llm.yaml                         # 所有实验共享的 LLM 凭据环境变量名
 ├── datasets.yaml                    # 唯一数据集目录：30 个基准数据集（14 分类 / 16 回归）
 ├── experiments/                     # 按实验组织的完整配置（一个实验一个 YAML）
 │   ├── main_7methods_30ds_b100_qwen4.yaml
@@ -59,7 +58,6 @@ python experiences/4.Baseline_Comparison_Results/run_method_comparison.py --meth
 
 ```text
 实验级 YAML（method_defaults + methods[method]）
-  + 全局 LLM 凭据（extends: ../llm.yaml 的 llm 段）
   + 检索 profile（仅 KRG-CASH：Config/profiles/krg_cash.yaml）
   < 命令行参数（--dataset / --max-iterations / --seed ...）
   < --set KEY=VALUE（优先级最高）
@@ -69,6 +67,10 @@ python experiences/4.Baseline_Comparison_Results/run_method_comparison.py --meth
 - `experiment` / `default_preset` / `seeds` / `datasets` / `llm_methods` / `default_methods` 描述实验级运行范围；`datasets.all: []` 表示使用 `Config/datasets.yaml` 全部 30 个数据集，`pilot` 用于小范围验证。
 - `extends` 的相对路径以当前 YAML 所在目录为基准；普通路径以项目根目录为基准；`${ENV_VAR}` 在加载时替换。
 - KRG-CASH 的检索 profile 位于 `Config/profiles/krg_cash.yaml`，`Config/methods/krg_cash.yaml` 已不再存在。
+
+## 当前实际生效的权重
+
+KRG-CASH 当前使用 `multi_view` 检索，实际权重来自 `Config/default.yaml` 的 `meta_features.weights`（六视图权重），不是 `Config/assets/` 下的历史 JSON。详见 [`assets/README.md`](assets/README.md)。
 
 ## 数据集目录：datasets.yaml
 
@@ -88,7 +90,7 @@ datasets:
 
 ## LLM 凭据与参数
 
-`Config/llm.yaml` 只保存密钥环境变量读取顺序（`ANTHROPIC_AUTH_TOKEN`、`ANTHROPIC_API_KEY`、`DEEPSEEK_API_KEY`），不保存密钥；各实验 YAML 的方法块中显式给出模型、服务地址、超时、重试与生成参数（当前标准协议为 `qwen4-35b-a3b`、`temperature=0.0`、`max_tokens=8192` 等）。
+每个实验 YAML 在顶层 `llm` 段统一设置一次 `api_key_env`、`model`、`api_base`、`timeout`、`max_retries`、`temperature`，所有 LLM 方法共用，不再在每个方法块重复；方法块只保留各方法独有的生成参数（如 `max_tokens`、`mode`、`n_configs_per_query`、`one_shot` 等）。当前标准协议为 `qwen4-35b-a3b`、`temperature=0.0`。
 
 本地凭据可放在 `Config/.env.local`（应由 git 忽略、权限 600）：
 

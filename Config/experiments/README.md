@@ -10,4 +10,4 @@
 - `ablation_mfap_no_clip_30ds_b100_qwen4.yaml`：MFAP 消融 - `no_clip` 臂
 - `ablation_mfap_mfap_30ds_b100_qwen4.yaml`：MFAP 消融 - `mfap` 臂
 
-全局 LLM 凭据由 `extends: ../llm.yaml` 提供；数据集统一使用 `Config/datasets.yaml`（30 个基准数据集）。
+LLM 连接与解码默认值（`api_key_env`、`model`、`api_base`、`timeout`、`max_retries`、`temperature`）在各实验文件顶层 `llm` 段设置一次，由所有 LLM 方法共享；数据集统一使用 `Config/datasets.yaml`（30 个基准数据集）。
