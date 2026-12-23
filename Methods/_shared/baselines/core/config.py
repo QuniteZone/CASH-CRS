@@ -69,7 +69,10 @@ PROFILE_METHODS = frozenset({"KRG-CASH"})
 
 # 需要从实验配置顶层 llm 段继承连接/解码默认值的方法。
 LLM_METHODS = frozenset({"AMG", "LLMCASH", "LB-MCTS", "KRG-CASH"})
-_LLM_SHARED_OPTION_KEYS = ("model", "api_base", "timeout", "max_retries", "temperature")
+_LLM_SHARED_OPTION_KEYS = (
+    "model", "api_base", "timeout", "max_retries", "temperature",
+    "max_tokens", "save_prompt", "llm_seed",
+)
 
 # 检索方法的 --set 前缀：这些配置属于检索/YAML 层，而不是方法参数层。
 RETRIEVAL_CONFIG_ROOTS = frozenset({
@@ -688,6 +691,8 @@ def configure_llm_module(method: str, config: Mapping[str, Any]) -> dict:
             amg.LLM_MODEL_NAME = str(options["model"])
         if options.get("temperature") is not None:
             amg.LLM_TEMPERATURE = float(options["temperature"])
+        if options.get("max_tokens") is not None:
+            amg.LLM_MAX_TOKENS = int(options["max_tokens"])
         if timeout is not None:
             amg.LLM_TIMEOUT = int(timeout)
         if max_retries is not None:
