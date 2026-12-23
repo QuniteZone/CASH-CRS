@@ -1,4 +1,4 @@
-"""Config/ 配置层测试：继承、数据集解析、方法参数与 CASH-CRS profile。"""
+"""Config/ 配置层测试：继承、数据集解析、方法参数与 KRG-CASH 检索 profile。"""
 
 from pathlib import Path
 
@@ -16,7 +16,7 @@ from baselines.core.config import (
     prepare_run,
 )
 
-METHODS = ["RS", "BO", "HB", "AC", "AMG", "LLM-CASH", "CASH-CRS"]
+METHODS = ["RS", "BO", "HB", "AC", "AMG", "LLM-CASH", "LB-MCTS", "KRG-CASH"]
 
 
 # ── YAML 继承与覆盖 ──────────────────────────────────────────────────────
@@ -169,14 +169,12 @@ def test_invalid_sizes_are_rejected():
         prepare_run("RS", ["--test-size", "1.5"])
 
 
-# ── CASH-CRS profile ─────────────────────────────────────────────────────
+# ── KRG-CASH 检索 profile ────────────────────────────────────────────────
 
-def test_cash_crs_default_profile_is_composed():
-    prepared = prepare_run("CASH-CRS", ["--print-config"])
+def test_krg_cash_profile_is_composed():
+    prepared = prepare_run("KRG-CASH", ["--profile", "krg_cash", "--print-config"])
     profile = prepared["profile"]
-    assert prepared["profile_path"].name == "default.yaml"
-    # 2026-10-24：default 切换为调优后的最终配方（= fusion_final），
-    # 关键字段变成跨任务 + 融合排序 + 分任务覆盖；这里只校验接口关键项。
+    assert prepared["profile_path"].name == "krg_cash.yaml"
     retrieval = profile["retrieval"]
     assert retrieval["similarity_mode"] == "multi_view"
     assert retrieval["top_k_sim"] == 50
@@ -193,47 +191,22 @@ def test_cash_crs_default_profile_is_composed():
     assert profile["meta_features"]["weights"]
 
 
-def test_cash_crs_fusion_final_is_an_alias_of_default():
-    """fusion_final 只 extends default，不复制参数，两者检索设置必须一致。"""
-    default = prepare_run(
-        "CASH-CRS", ["--profile", "default", "--print-config"])["profile"]
-    alias = prepare_run(
-        "CASH-CRS", ["--profile", "fusion_final", "--print-config"])["profile"]
-    assert alias["retrieval"] == default["retrieval"]
-
-
-def test_cash_crs_wide_recall_restores_quality_semantics():
-    """wide_recall 扩大召回，但必须显式关闭 default 的融合/跨任务/家族限制。"""
-    profile = prepare_run(
-        "CASH-CRS", ["--profile", "wide_recall", "--print-config"])["profile"]
-    retrieval = profile["retrieval"]
-    assert retrieval["top_k_sim"] == 80
-    assert retrieval["top_k_config"] == 100
-    assert retrieval["n_push"] == 3
-    assert retrieval["selection_mode"] == "quality"
-    assert retrieval["quality_field"] == "config_quality"
-    assert retrieval["cross_task"] is False
-    assert retrieval["per_source_family_limit"] is None
-    assert retrieval["dedup_configurations"] is False
-
-
-def test_cash_crs_profile_can_be_switched_and_overridden():
+def test_krg_cash_profile_can_be_overridden():
     prepared = prepare_run(
-        "CASH-CRS",
-        ["--profile", "fast", "--print-config",
+        "KRG-CASH",
+        ["--profile", "krg_cash", "--print-config",
          "--set", "retrieval.top_k_sim=7"],
     )
     profile = prepared["profile"]
-    assert prepared["profile_path"].name == "fast.yaml"
+    assert prepared["profile_path"].name == "krg_cash.yaml"
     assert profile["retrieval"]["top_k_sim"] == 7
-    assert profile["retrieval"]["top_k_config"] == 25
     # 方法参数层收到组合后的 profile
     assert prepared["constructor_options"]["config"]["retrieval"]["top_k_sim"] == 7
 
 
-def test_cash_crs_unknown_profile_lists_available():
+def test_krg_cash_unknown_profile_lists_available():
     with pytest.raises(FileNotFoundError, match="可用"):
-        prepare_run("CASH-CRS", ["--profile", "does_not_exist", "--print-config"])
+        prepare_run("KRG-CASH", ["--profile", "does_not_exist", "--print-config"])
 
 
 # ── 快照与敏感信息 ────────────────────────────────────────────────────────

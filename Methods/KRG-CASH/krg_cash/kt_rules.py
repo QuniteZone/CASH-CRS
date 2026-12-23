@@ -12,7 +12,7 @@
 分桶公式必须与离线构建一致：``intervals.yaml`` 里的 ``edges`` 是
 **左闭右开**，末桶含上界，越界值夹到首/末桶。离线侧实现见
 ``DATA/Knowledge/kt_cash/build/kt_common.py``；两边的契约由
-``Methods/_tests/test_kt_cash_rules.py`` 用代表值交叉校验。
+``Methods/_tests/test_krg_cash_rules.py`` 用代表值交叉校验。
 """
 from __future__ import annotations
 

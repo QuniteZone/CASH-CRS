@@ -1976,7 +1976,7 @@ class KRGRetrievalRuntime(HPO):
     def _stage2_settings(self):
         """把构造参数与 YAML ``second_stage`` 段合并成运行时设置。
 
-        优先级：构造参数（``Config/methods/kt_cash.yaml`` 的 ``method_options``
+        优先级：构造参数（``Config/methods/krg_cash.yaml`` 的 ``method_options``
         经工厂传入）> YAML ``second_stage`` > 方法默认值。消融模式会改写
         规则/跳转名额：``no_knowledge`` 全部退化为随机与队列配置，
         ``family_only`` 只保留跨族跳转与探索，``no_llm`` 用贪心替代 LLM。

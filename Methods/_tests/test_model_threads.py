@@ -1,10 +1,9 @@
 """Uniform per-trial thread budget contract (no fitting, no network).
 
 The budget lives in ``build_model_from_config`` so every method
-(RS / BO / AC / AMG / LLM-CASH / CASH-CRS) receives exactly the same
+(RS / BO / AC / AMG / LLM-CASH / LB-MCTS / KRG-CASH) receives the same
 thread count for the same model. These tests pin that contract down.
 """
-import importlib
 import os
 import unittest
 from unittest import mock
@@ -112,42 +111,8 @@ class ThreadBudgetTests(unittest.TestCase):
         self.assertNotIn("gpu_id", params)
 
 
-class CashCrsRetrievalBudgetTests(unittest.TestCase):
-    """CASH-CRS 的检索阶段也使用同一预算（不经过 build_model_from_config）。"""
-
-    def test_meta_feature_extraction_uses_shared_budget(self):
-        import sys
-        from pathlib import Path
-
-        import pandas as pd
-
-        root = str(Path(__file__).resolve().parents[2])
-        if root not in sys.path:
-            sys.path.insert(0, root)
-
-        import MetaFeatures.extractor as extractor_module
-
-        crs = importlib.import_module("baselines.hpo.CASH-CRS")
-
-        captured = {}
-
-        class _FakeExtractor:
-            def __init__(self, enable_implicit=False, n_jobs=None):
-                captured["n_jobs"] = n_jobs
-
-            def run(self, X, y, task_type=None):
-                return {"meta_features": {"nr_inst": 3.0}}, None
-
-        X = pd.DataFrame({"a": [1.0, 2.0, 3.0], "b": [0.0, 1.0, 2.0]})
-        y = pd.Series([0, 1, 0])
-
-        with mock.patch.dict(os.environ, {ENV: "5"}), \
-                mock.patch.object(extractor_module, "MetaFeatureExtractor",
-                                  _FakeExtractor):
-            features = crs._extract_meta_features(X, y, "classification")
-
-        self.assertEqual(captured["n_jobs"], 5)
-        self.assertEqual(features, {"nr_inst": 3.0})
+class MetaFeatureThreadTests(unittest.TestCase):
+    """共享元特征抽取器默认使用串行线程预算。"""
 
     def test_extractor_defaults_to_serial(self):
         import sys

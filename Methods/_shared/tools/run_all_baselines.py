@@ -53,7 +53,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--seed", type=int, default=None,
                         help="统一随机种子")
     parser.add_argument("--profile", default=None,
-                        help="CASH-CRS / KT-CASH：检索配置档名称")
+                        help="KRG-CASH：检索配置档名称")
     parser.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
                         help="对所有方法生效的临时覆盖，可重复")
     parser.add_argument("--stop-on-error", dest="stop_on_error",
@@ -110,7 +110,7 @@ def _build_method_argv(
     if seed is not None:
         argv.extend(["--seed", str(seed)])
 
-    if method in {"CASH-CRS", "KT-CASH"}:
+    if method == "KRG-CASH":
         profile = args.profile if args.profile is not None else plan.get("profile")
         if profile:
             argv.extend(["--profile", str(profile)])

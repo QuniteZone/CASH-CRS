@@ -499,7 +499,7 @@ def get_model_threads() -> int:
 def _apply_thread_budget(choice: str, params: Dict[str, Any]) -> None:
     """按统一预算设置模型线程数，避免多进程下的线程超订。
 
-    六种方法（RS / BO / AC / AMG / LLM-CASH / CASH-CRS）都经由
+    所有方法（六基线与 KRG-CASH）都经由
     ``build_model_from_config`` 构建估计器，因此本函数对每个方法的每一次
     trial 施加完全相同的线程预算，不会造成方法间的资源不对等。
 

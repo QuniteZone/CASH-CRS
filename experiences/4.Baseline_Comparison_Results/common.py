@@ -1,9 +1,8 @@
 #!/usr/bin/env python
 """基准对比实验的公共工具：数据集审计、运行编排、结果定位。
 
-本模块被同目录下的三个入口复用：
+本模块被同目录下的入口复用：
 
-- ``run_cash_crs_configs.py``：对比 CASH-CRS 的不同检索参数；
 - ``run_method_comparison.py``：一键运行多方法、多数据集基线对比；
 - ``aggregate_results.py``：汇总 CSV、统计检验与图表。
 
@@ -98,44 +97,6 @@ METHOD_REGISTRY: Dict[str, Dict[str, Any]] = {
     "LLMCASH": {
         "display": "LLM-CASH",
         "run_py": PROJECT_ROOT / "Methods" / "LLM-CASH" / "run.py",
-        "kind": "llm",
-        "task_types": {"classification", "regression"},
-    },
-    "CASH-CRS": {
-        "display": "CASH-CRS",
-        "run_py": PROJECT_ROOT / "Methods" / "CASH-CRS" / "run.py",
-        "kind": "knowledge",
-        "task_types": {"classification", "regression"},
-    },
-    # 方案 B：第一阶段与 CASH-CRS 相同，第二阶段用规则表 + 账本 + LLM 选择。
-    # kind 记为 llm：每轮一次 API 调用，必须与其它 LLM 方法一样显式确认费用。
-    "KT-CASH": {
-        "display": "KT-CASH",
-        "run_py": PROJECT_ROOT / "Methods" / "KT-CASH" / "run.py",
-        "kind": "llm",
-        "task_types": {"classification", "regression"},
-    },
-    # 方案 A：第一阶段与 CASH-CRS 相同，第二阶段用地形块（节点/邻域边/
-    # 参数依赖/族先验）+ LLM 生成完整候选，确定性代码实例化与校验。
-    "KTG-CASH": {
-        "display": "KTG-CASH",
-        "run_py": PROJECT_ROOT / "Methods" / "KTG-CASH" / "run.py",
-        "kind": "llm",
-        "task_types": {"classification", "regression"},
-    },
-    # QGen-CASH：第一阶段与 CASH-CRS 相同（WARM 15 条），第二阶段没有
-    # 知识地形层，全部预算交给槽位化的 LLM 自由生成。
-    "QG-CASH": {
-        "display": "QG-CASH",
-        "run_py": PROJECT_ROOT / "Methods" / "QG-CASH" / "run.py",
-        "kind": "llm",
-        "task_types": {"classification", "regression"},
-    },
-    # QG-CASH v2：V5-C + 选择去偏 / 队列补位 / 族覆盖 / 精修锚点。
-    # 默认配置与 V5-C 等价，只有显式打开 second_stage 的 v2 开关才改变行为。
-    "QG-CASH-V2": {
-        "display": "QG-CASH-v2",
-        "run_py": PROJECT_ROOT / "Methods" / "QG-CASH-V2" / "run.py",
         "kind": "llm",
         "task_types": {"classification", "regression"},
     },
@@ -498,7 +459,7 @@ def preflight(
     if kb_report and kb_report.get("available"):
         if kb_report["exact"]:
             warnings.append(
-                "以下目标数据集与知识库同名（CASH-CRS leave_one_out 会排除）: "
+                "以下目标数据集与知识库同名（KRG-CASH leave_one_out 会排除）: "
                 f"{kb_report['exact']}"
             )
         if kb_report["series"]:
@@ -564,8 +525,8 @@ class RunSpec:
     dataset: str
     seed: int = 42
     max_iterations: int = 50
-    label: str = ""                   # 方法内部变体名，例如 CASH-CRS 配置名
-    profile: Optional[str] = None     # 仅 CASH-CRS
+    label: str = ""                   # 方法内部变体名（可选）
+    profile: Optional[str] = None     # 仅 KRG-CASH 检索 profile
     overrides: List[str] = field(default_factory=list)
     timeout: int = DEFAULT_TIMEOUT_SECONDS
     tags: Dict[str, Any] = field(default_factory=dict)
@@ -708,15 +669,10 @@ def build_argv(
         argv.extend(["--set", f"paths.smac_dir={attempt_dir / 'smac3'}"])
     if method_name == "LLMCASH":
         argv.extend(["--set", f"paths.prompts_dir={attempt_dir / 'prompts'}"])
-    # QG-CASH-V2 与 QG-CASH 共用同一套 profile 与提示词目录；v2 的 run.py
-    # 同样需要 --profile，否则只会读到 YAML 里的默认值，且提示词会落到共享
-    # 目录，无法按 attempt 审计（2026-11-09 阶段 2 消融前补上）。
-    if method_name in {"CASH-CRS", "KT-CASH", "KTG-CASH", "QG-CASH",
-                       "QG-CASH-V2", "KRG-CASH"}:
-        argv.extend(["--profile", spec.profile or "default"])
-    if method_name in {"KT-CASH", "KTG-CASH", "QG-CASH", "QG-CASH-V2",
-                       "KRG-CASH"}:
-        # 每个 attempt 独立保存提示词，便于事后审计 LLM 输入。
+    if method_name == "KRG-CASH":
+        # KRG-CASH 使用独立检索 profile，且每个 attempt 单独保存提示词，
+        # 便于事后审计 LLM 输入。
+        argv.extend(["--profile", spec.profile or "krg_cash"])
         argv.extend(["--set", f"paths.prompts_dir={attempt_dir / 'prompts'}"])
 
     for assignment in spec.overrides:
@@ -1097,7 +1053,7 @@ def read_final_row(result_dir: str | os.PathLike) -> Optional[Dict[str, Any]]:
 
 
 def read_recommendation(result_dir: str | os.PathLike) -> Optional[Dict[str, Any]]:
-    """读取 CASH-CRS 的 ``*.recommendation.json``；其他方法返回 None。"""
+    """读取推荐审计文件 ``*.recommendation.json``；不存在时返回 None。"""
     path = _recommendation_file(Path(result_dir))
     if path is None:
         return None

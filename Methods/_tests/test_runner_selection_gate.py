@@ -1,4 +1,4 @@
-"""runner 侧晋级门的单元测试（KTG-CASH v6）。
+"""runner 侧晋级门函数的单元测试。
 
 门控的**成员清单**由优化器给出，但"队列最优"必须由 runner 用自己
 ``(loss, log_loss/mae)`` 的选择键在成员内重算。这里直接测这个纯函数，
@@ -85,7 +85,6 @@ def test_accepts_when_improvement_exceeds_margin():
 def test_floor_uses_runner_tie_break_not_optimizer_cost():
     """主指标并列时，回退必须落在次级指标更好的那条上。
 
-    这正是 diabetic-retinopathy 上归档 CASH-CRS(0.7913) 与 v6(0.7826)
     分歧的机制：优化器按纯 cost 取第一条，runner 用 log_loss 去偏。
     """
     tidier = _cfg("rf", 1)     # cost 并列，log_loss 更好

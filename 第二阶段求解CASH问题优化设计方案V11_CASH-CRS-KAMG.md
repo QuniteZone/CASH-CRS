@@ -6,21 +6,21 @@
 
 ## 1. 研究背景
 
-CASH（Combined Algorithm Selection and Hyperparameter optimization）[1] 要求在给定数据集与有限评估预算下，同时决定使用哪一类算法以及该算法使用什么超参数配置。算法与超参数的联合空间远大于单一算法的超参数空间，直接把全部候选交给通用优化器搜索的代价很高。围绕这一困难，已有工作形成了三种不同的组织方式。
+CASH（Combined Algorithm Selection and Hyperparameter optimization）\[1\] 要求在给定数据集与有限评估预算下，同时决定使用哪一类算法以及该算法使用什么超参数配置。算法与超参数的联合空间远大于单一算法的超参数空间，直接把全部候选交给通用优化器搜索的代价很高。围绕这一困难，已有工作形成了三种不同的组织方式。
 
-其一，**先缩小算法范围，再优化超参数**。Auto-Model [2] 与 Auto-CASH [3] 先在历史任务上训练元学习器、为新任务推荐算法，再把超参数优化限制在被推荐的算法内；Auto-TSF [4] 同样以元学习器完成算法选择，随后用异步并行 HPO 优化所选算法的超参数。这一路线把 CASH 拆成“算法选择 + 超参数优化”两个先后阶段，是本文最直接参照的框架。
+其一，**先缩小算法范围，再优化超参数**。Auto-Model \[2\] 与 Auto-CASH \[3\] 先在历史任务上训练元学习器、为新任务推荐算法，再把超参数优化限制在被推荐的算法内；Auto-TSF \[4\] 同样以元学习器完成算法选择，随后用异步并行 HPO 优化所选算法的超参数。这一路线把 CASH 拆成“算法选择 + 超参数优化”两个先后阶段，是本文最直接参照的框架。
 
-其二，**在算法与超参数的联合空间上直接搜索**。以随机搜索 [5]、贝叶斯优化 [6, 7] 或进化算法在联合空间内迭代采样，不在结构上显式区分两个阶段；其代价是联合空间维度高、冷启动慢。
+其二，**在算法与超参数的联合空间上直接搜索**。以随机搜索 \[5\]、贝叶斯优化 \[6, 7\] 或进化算法在联合空间内迭代采样，不在结构上显式区分两个阶段；其代价是联合空间维度高、冷启动慢。
 
-其三，**用 LLM 一次生成完整配置**。LLM-CASH [8] 与 AutoMHS-GPT [9] 主张取消迭代搜索，由模型直接输出“算法 + 超参数”；其代价是提议只依赖模型先验，不利用本任务的实测反馈。
+其三，**用 LLM 一次生成完整配置**。LLM-CASH \[8\] 与 AutoMHS-GPT \[9\] 主张取消迭代搜索，由模型直接输出“算法 + 超参数”；其代价是提议只依赖模型先验，不利用本任务的实测反馈。
 
-此外，以 OPRO（Large Language Models as Optimizers）[10] 为代表的 LLM 优化研究表明，大语言模型可以依据上下文中的历史解与目标值迭代提出新解，在提示优化及若干黑盒优化任务上表现出类似局部搜索或梯度下降的行为。但 OPRO 的优化对象主要是自然语言提示或低维连续变量，并不直接处理 CASH 的异构模型族选择、条件参数空间、配置合法性约束与验证集选择问题；本文借鉴其“历史—提议—评估”的迭代范式，并将其与结构化知识层、候选合法性校验和任务内实测反馈结合。
+此外，以 OPRO（Large Language Models as Optimizers）\[10\] 为代表的 LLM 优化研究表明，大语言模型可以依据上下文中的历史解与目标值迭代提出新解，在提示优化及若干黑盒优化任务上表现出类似局部搜索或梯度下降的行为。但 OPRO 的优化对象主要是自然语言提示或低维连续变量，并不直接处理 CASH 的异构模型族选择、条件参数空间、配置合法性约束与验证集选择问题；本文借鉴其“历史—提议—评估”的迭代范式，并将其与结构化知识层、候选合法性校验和任务内实测反馈结合。
 
 本文沿用第一条路线的两阶段结构，但两个阶段的内容与上述工作不同：第一阶段不是一次性锁定算法，而是从历史配置中检索出一批完整配置作为起点；第二阶段不是对单一算法做 HPO，而是在这批起点附近做知识引导的邻域生成。
 
 本文提出的方法称为 **KRG-CASH**（Knowledge-guided Retrieval and Generation for CASH，知识引导的检索与生成方法）。其第一阶段检索模块从 168 个原始元特征中按 6 个视图选取 35 维视图特征，经带符号权重加权融合计算数据集相似度，再经分任务候选池构造、ConfigSpace 适配、融合排序与去重回填，为目标任务生成 Top-50 可执行配置队列；每个条目同时携带源数据集、相似度、配置质量分、组内排名与 `queue_index`。在 Benchmark V3 的 30 个基准数据集（14 分类、16 回归）上，所有候选算法、数据划分与评估口径统一，第一阶段队列与后续第二阶段共享同一训练/验证矩阵。第二阶段知识引导生成模块在队列热启动之后，利用离线构建的两类知识对象——**共性知识**（KT 参数规则表，回答参数在跨数据集意义上应往哪调）与**个性知识**（KTG 族级地形，回答在相似数据集上当前族参数移动一档的实测效应）——装配每轮提示词，由 LLM 每轮生成 5 条候选配置并实测，形成“生成—实测—更新”的闭环。该两阶段结构把历史配置迁移、离线统计知识与任务内反馈统一在同一个 100 次评估预算内。
 
-进一步分析端到端搜索过程后发现了一个易被搜索算法本身掩盖的结构性问题。**共享预处理管线对所有模型族统一执行训练集拟合的 IQR 离群值裁剪。** 该操作最初用于抑制长尾特征对距离、梯度和正则化的影响，对线性模型、SVM、KNN、MLP 等尺度敏感模型有保护作用；但同一裁剪同样作用于 RandomForest [11]、ExtraTrees [12]、GBDT [13]、XGBoost [14]、LightGBM [15]、CatBoost [16] 与 HistGradientBoosting 等树模型。离线同配置对照实验显示，移除树模型的 IQR 裁剪可以在多个数据集上带来大幅改善：`online-shoppers` 分类 Accuracy 提升约 6.06pp，`pol_201` 回归 $R^2$ 提升约 0.1064，`socmob_541` 提升约 0.04\~0.20，`elevators_216` 提升约 0.015\~0.028，`airfoil_self_noise` 提升约 0.006\~0.015；与此同时，`diabetic-retinopathy` 上的非树模型 `linear_model` 在移除裁剪后下降约 2.6pp。这一对照直接揭示了 CASH 共享预处理的结构性矛盾：**同一套裁剪规则对不同模型族具有相反的归纳偏置，既可能压掉树模型依赖的尾部信号，也可能削弱非树模型需要的尺度保护。** 为此，本文将模型族自适应预处理模块 MFAP（实现名 `mfap`）作为 KRG-CASH 方法的组成部分：共享数据准备统一执行划分、插补与编码，MFAP 则在模型族确定后按树族/非树族选择 IQR 裁剪策略。该区分既保证基线之间采用一致的数据处理标准，也使模型族相关的预处理差异被显式限定在 KRG-CASH 方法内部。
+进一步分析端到端搜索过程后发现了一个易被搜索算法本身掩盖的结构性问题。**共享预处理管线对所有模型族统一执行训练集拟合的 IQR 离群值裁剪。** 该操作最初用于抑制长尾特征对距离、梯度和正则化的影响，对线性模型、SVM、KNN、MLP 等尺度敏感模型有保护作用；但同一裁剪同样作用于 RandomForest \[11\]、ExtraTrees \[12\]、GBDT \[13\]、XGBoost \[14\]、LightGBM \[15\]、CatBoost \[16\] 与 HistGradientBoosting 等树模型。离线同配置对照实验显示，移除树模型的 IQR 裁剪可以在多个数据集上带来大幅改善：`online-shoppers` 分类 Accuracy 提升约 6.06pp，`pol_201` 回归 $R^2$ 提升约 0.1064，`socmob_541` 提升约 0.04\~0.20，`elevators_216` 提升约 0.015\~0.028，`airfoil_self_noise` 提升约 0.006\~0.015；与此同时，`diabetic-retinopathy` 上的非树模型 `linear_model` 在移除裁剪后下降约 2.6pp。这一对照直接揭示了 CASH 共享预处理的结构性矛盾：**同一套裁剪规则对不同模型族具有相反的归纳偏置，既可能压掉树模型依赖的尾部信号，也可能削弱非树模型需要的尺度保护。** 为此，本文将模型族自适应预处理模块 MFAP（实现名 `mfap`）作为 KRG-CASH 方法的组成部分：共享数据准备统一执行划分、插补与编码，MFAP 则在模型族确定后按树族/非树族选择 IQR 裁剪策略。该区分既保证基线之间采用一致的数据处理标准，也使模型族相关的预处理差异被显式限定在 KRG-CASH 方法内部。
 
 本文在 100 次评估的统一预算下给出完整方法与全量验证：KRG-CASH 在 30 个数据集 × 3 个随机种子上 90/90 成功，分类平均 Accuracy 0.885988、回归平均 $R^2$ 0.782015；相对同架构但未启用 MFAP 的基础配置，分类提升 +0.5469pp（10 胜 4 负，Wilcoxon $p=0.1487$），回归提升 +0.019108（12 胜 4 负，Wilcoxon $p=0.02899$）；在六个公开基线与同架构基础配置的全部对比中，本文方法两个平均主指标均最高，回归对全部可配对基线经 Holm 校正后显著，分类均值与平均名次更优但统计证据有限。全文按问题分析、方法设计、实验验证与边界讨论的顺序展开。
 
@@ -28,7 +28,7 @@ CASH（Combined Algorithm Selection and Hyperparameter optimization）[1] 要求
 
 ### 2.1 CASH 问题定义
 
-CASH（Combined Algorithm Selection and Hyperparameter Optimization）[1] 是 AutoML 中的核心问题之一[20, 21]，要求在有限的计算或评估预算下，同时选择学习算法（或模型族）并确定其超参数配置。与仅优化单一算法超参数的传统 HPO 不同，CASH 需要在多个候选模型族之间进行选择；此外，不同模型族对数据与特征的处理需求并不相同，例如 SVM、KNN 等尺度敏感模型通常依赖特征标准化，而树模型通常不需要此类变换；AutoML 系统通常将预处理、模型选择与超参数优化组织为相互关联的 pipeline 决策[20, 21]。前期实验观察表明，部分处理环节的效果并非与模型族无关：同一处理策略在不同模型族上可能产生不同甚至相反的影响，模型族与处理策略之间存在条件依赖。若将此类处理环节固定为与模型族无关的统一操作，配置评估结果将混杂模型族与处理策略之间的交互效应，难以反映算法选择与超参数优化的真实差异。因此，本文将模型族相关处理策略纳入 CASH 的候选配置定义，将候选配置表示为三元组
+CASH（Combined Algorithm Selection and Hyperparameter Optimization）\[1\] 是 AutoML 中的核心问题之一\[20, 21\]，要求在有限的计算或评估预算下，同时选择学习算法（或模型族）并确定其超参数配置。与仅优化单一算法超参数的传统 HPO 不同，CASH 需要在多个候选模型族之间进行选择；此外，不同模型族对数据与特征的处理需求并不相同，例如 SVM、KNN 等尺度敏感模型通常依赖特征标准化，而树模型通常不需要此类变换；AutoML 系统通常将预处理、模型选择与超参数优化组织为相互关联的 pipeline 决策\[20, 21\]。前期实验观察表明，部分处理环节的效果并非与模型族无关：同一处理策略在不同模型族上可能产生不同甚至相反的影响，模型族与处理策略之间存在条件依赖。若将此类处理环节固定为与模型族无关的统一操作，配置评估结果将混杂模型族与处理策略之间的交互效应，难以反映算法选择与超参数优化的真实差异。因此，本文将模型族相关处理策略纳入 CASH 的候选配置定义，将候选配置表示为三元组
 
 $$
 c=(f,\theta,P_f),
@@ -69,7 +69,7 @@ CASH 的第二阶段要回答的问题是：**在评估预算有限、且目标�
 
 **第二、知识库里的经验没有被提取成可注入的形式。** 知识库能回答“某算法族的某参数，在什么条件下往哪个方向调整更好”，但这些结论有三个固有缺陷：尺度不可比（不同数据集的配置质量分量纲不同）、方向未必一致（同一参数在不同数据集上可能反向）、强弱差异巨大。若把原始统计直接写进提示词，LLM 无法区分“支撑数据集数为 162、一致率 0.81”与“支撑数据集数为 5、一致率 0.60”的差别。因此知识必须先经过数据集内标准化、跨数据集汇总、按证据强度分级三步，转成带方向、效应量、支持数据集数与一致率的结构化规则，再按当前搜索状态筛选注入；每一轮的方向建议还必须可追溯、可消融。
 
-**第三、LLM 的提议缺少任务内实测参照，且在多轮低温度生成下需要防止重复提议与修复漂移。** AMG [9] 与 LLM-CASH [8] 的提示词包含任务描述、搜索空间与通用经验，但不包含当前搜索状态的局部结构：哪些配置已经评估、当前最优位于哪个参数区间、与其相差一个参数档位的邻居在相似数据集上的实测效应是多少。缺少这些参照，模型只能依据预训练分布提出“通常表现不错”的配置，而无法估计“从当前配置出发、沿某个参数方向移动一档的期望收益”。本方法通过历史块、族统计、共性规则与个性地形提供这些参照。在 `temperature=0.0` 的设置下，LLM 仍可能重复提出与历史相同的配置；如果仅展示 best-10 与 recent-10，模型看不到此前全部 LLM 提议的完整去重记忆。另一方面，若一次响应中的某些配置越过 ConfigSpace 约束，仅发送问题列表进行修复容易丢失原任务的上下文。因此本方法使用 llm-only 的紧凑 tried memory 记录此前全部 LLM 提议以避免重复，并采用 `repair_variant=full`：把完整原提示词与问题清单一并重发，减少修复漂移。
+**第三、LLM 的提议缺少任务内实测参照，且在多轮低温度生成下需要防止重复提议与修复漂移。** AMG \[9\] 与 LLM-CASH \[8\] 的提示词包含任务描述、搜索空间与通用经验，但不包含当前搜索状态的局部结构：哪些配置已经评估、当前最优位于哪个参数区间、与其相差一个参数档位的邻居在相似数据集上的实测效应是多少。缺少这些参照，模型只能依据预训练分布提出“通常表现不错”的配置，而无法估计“从当前配置出发、沿某个参数方向移动一档的期望收益”。本方法通过历史块、族统计、共性规则与个性地形提供这些参照。在 `temperature=0.0` 的设置下，LLM 仍可能重复提出与历史相同的配置；如果仅展示 best-10 与 recent-10，模型看不到此前全部 LLM 提议的完整去重记忆。另一方面，若一次响应中的某些配置越过 ConfigSpace 约束，仅发送问题列表进行修复容易丢失原任务的上下文。因此本方法使用 llm-only 的紧凑 tried memory 记录此前全部 LLM 提议以避免重复，并采用 `repair_variant=full`：把完整原提示词与问题清单一并重发，减少修复漂移。
 
 **第四、共享预处理中的统一 IQR 离群值裁剪与模型族特性不匹配。** 现有共享预处理对数值列先做均值插补，再对所有模型统一执行训练集拟合的 `_OutlierClipper(factor=1.5)`：
 
@@ -93,17 +93,17 @@ $$
 
 第二，**固定面向 100 次预算的邻域搜索协议**：前 30 条队列评估作为热启动，后 14 轮 × 5 条 LLM 候选承担局部精修与换族探索；使用 llm-only tried memory 与 `full repair`，在 qwen4 上统一采用 `temperature=0.0`、thinking off；单 trial 超过 900 秒记为 CRASHED，防止长尾配置拖垮整个 run。
 
-第三，**引入模型族自适应预处理模块 MFAP（实现名 `mfap`）**：将 IQR 裁剪从共享数据准备层移到模型族相关预处理层；共享数据准备对所有方法统一执行划分、插补与编码，MFAP 在候选模型族确定后按模型族分流——树族不裁剪，非树族在当前训练集上拟合 `_OutlierClipper(factor=1.5)` 后变换 train/val/test；拟合过程不接触测试数据，最终 train+val 重拟合沿用同一逻辑。`preprocess_variant=default` 保持历史行为，`no_clip` 为全不裁剪，`mfap` 是 MFAP 的方法配置名。
+第三，**引入模型族自适应预处理模块 MFAP（实现名** `mfap`**）**：将 IQR 裁剪从共享数据准备层移到模型族相关预处理层；共享数据准备对所有方法统一执行划分、插补与编码，MFAP 在候选模型族确定后按模型族分流——树族不裁剪，非树族在当前训练集上拟合 `_OutlierClipper(factor=1.5)` 后变换 train/val/test；拟合过程不接触测试数据，最终 train+val 重拟合沿用同一逻辑。`preprocess_variant=default` 保持历史行为，`no_clip` 为全不裁剪，`mfap` 是 MFAP 的方法配置名。
 
 第四，**全链路审计与可复核**：每轮 prompt/response、规则/地形审计、候选 `source`、`rule_ids`、`active_families`、选择结果与 `recommendation.json` 全部落盘；对本文方法与基础配置、全部基线的差异按数据集级与 seed 级配对口径报告，明确哪些差异来自预处理、哪些来自搜索与知识层，并将 MFAP 三臂消融列为最终补充实验。
 
 ## 3. 设计目的
 
-本文以第一阶段检索队列为起点，利用 **KT/KTG 知识层、llm-only 记忆与完整修复契约，以及模型族自适应预处理模块 MFAP（实现名 `mfap`）**，完成有限预算内的算法选择与超参数继续优化，最终输出经真实评估验证的算法参数配置。验证方式围绕四个可检验子目标展开。
+本文以第一阶段检索队列为起点，利用 **KT/KTG 知识层、llm-only 记忆与完整修复契约，以及模型族自适应预处理模块 MFAP（实现名** `mfap`**）**，完成有限预算内的算法选择与超参数继续优化，最终输出经真实评估验证的算法参数配置。验证方式围绕四个可检验子目标展开。
 
 **第一，整体方法是否在控制预处理影响的条件下产生可解释的增量。** 判断标准是：在 30 个数据集 × 3 个随机种子、相同数据划分与 100 次评估协议下，将本文方法（启用 MFAP）与未启用 MFAP 的同架构基础配置 `KRG-CASH-Base` 进行配对比较，并检查提升是否伴随可解释的数据集与模型族变化（特别是树模型受益的数据集）。
 
-**第二，方法与全部基线的相对位置。** 判断标准是：本文方法与 RS [5]、BO [6, 7]、AC [3]、AMG [9]、LLM-CASH [8]、LB-MCTS [17] 六个基线在平均主指标、数据集级平均名次、Top-1 次数、配对 Wilcoxon 检验 [18] 与 Holm 校正 [19] 后的显著性上的比较；同时报告基础配置对基线的相同比较，以区分“知识层已有能力”与“MFAP 新增改进”。
+**第二，方法与全部基线的相对位置。** 判断标准是：本文方法与 RS \[5\]、BO \[6, 7\]、AC \[3\]、AMG \[9\]、LLM-CASH \[8\]、LB-MCTS \[17\] 六个基线在平均主指标、数据集级平均名次、Top-1 次数、配对 Wilcoxon 检验 \[18\] 与 Holm 校正 \[19\] 后的显著性上的比较；同时报告基础配置对基线的相同比较，以区分“知识层已有能力”与“MFAP 新增改进”。
 
 **第三，MFAP（**`mfap`**）是否真正解决了预处理偏差。** 判断标准是：离线同配置探针应显示树族数据集在移除裁剪后改善、非树族保留裁剪；全量结果中最终模型族分布应以树模型为主；最终需通过 `default / no_clip / mfap`（MFAP）三臂消融把模块增量与搜索增量分离。本文报告已完成的离线证据与全量结果，三臂消融作为最终补充实验，不把未验证部分写成结论。
 
@@ -230,7 +230,7 @@ $$
 
 每轮以固定模板组织上下文，调用大语言模型生成 5 条候选配置，经合法性校验、修复与验证集实测后更新历史，形成“生成—实测—更新”的闭环。上下文由搜索空间、训练集概况、历史配置（最好 10 条与最近 10 条）、llm-only 紧凑记忆、族统计、共性知识规则与个性知识地形按固定模板拼接；不同信息块的定义、System 约束与修复契约见附录 E。提示词中的证据优先级固定为“本数据集历史 &gt; 个性知识 &gt; 共性知识”，当知识与本任务历史冲突时以历史为准；所有模型、参数与取值必须落入当前 ConfigurationSpace。
 
-**LLM 邻域生成与校验修复。** 每轮借鉴上下文优化循环（OPRO）[10] 的“历史—提议—评估”范式，由 LLM 在给定上下文中生成 5 条候选配置。候选逐项检查模型名、参数名、参数取值域、配置可实例化性与历史重复性；校验失败的条目触发一次完整修复（重发原提示词与问题清单），修复后仍不足 5 条时以随机合法配置补位，并将补位比例写入日志。若 LLM 调用本身失败（空响应、超时或鉴权错误），本次运行显式中止而不静默退化为随机搜索，以保证失败可审计、可重跑。完整修复规则与示例见附录 E。
+**LLM 邻域生成与校验修复。** 每轮借鉴上下文优化循环（OPRO）\[10\] 的“历史—提议—评估”范式，由 LLM 在给定上下文中生成 5 条候选配置。候选逐项检查模型名、参数名、参数取值域、配置可实例化性与历史重复性；校验失败的条目触发一次完整修复（重发原提示词与问题清单），修复后仍不足 5 条时以随机合法配置补位，并将补位比例写入日志。若 LLM 调用本身失败（空响应、超时或鉴权错误），本次运行显式中止而不静默退化为随机搜索，以保证失败可审计、可重跑。完整修复规则与示例见附录 E。
 
 **实测反馈与终止。** 每条合法候选在训练集上训练并在验证集上评估，非法与重复条目不消耗评估预算；评估后更新完整历史、当前最优配置与族统计，并进入下一轮。搜索在 14 轮结束或 100 次评估预算用尽时终止；若队列不足或去重导致热启动预算减少，代码自适应增加 LLM 轮次以填满总预算。单次 trial 设有超时保护，超时记为 CRASHED 并继续搜索；每轮 prompt、响应、合法/无效/补位条数与知识审计信息落盘，候选字段定义与运行统计见附录 C.3。
 
@@ -292,9 +292,9 @@ $$
 <colgroup><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"><col style="min-width: 25px;"></colgroup><tbody><tr><th colspan="1" rowspan="1"><p>方法</p></th><th colspan="1" rowspan="1" data-align="right" align="right" style="text-align: right;"><p>预算</p></th><th colspan="1" rowspan="1"><p>机制</p></th><th colspan="1" rowspan="1"><p>数据与预处理口径</p></th><th colspan="1" rowspan="1"><p>在本实验中的角色</p></th></tr><tr><td colspan="1" rowspan="1"><p>RS [5]</p></td><td colspan="1" rowspan="1" data-align="right" align="right" style="text-align: right;"><p>100</p></td><td colspan="1" rowspan="1"><p>均匀随机采样</p></td><td colspan="1" rowspan="1"><p>既有 100 轮结果（复用）</p></td><td colspan="1" rowspan="1"><p>无信息下界</p></td></tr><tr><td colspan="1" rowspan="1"><p>BO [6, 7]</p></td><td colspan="1" rowspan="1" data-align="right" align="right" style="text-align: right;"><p>100</p></td><td colspan="1" rowspan="1"><p>高斯过程贝叶斯优化（SMAC）</p></td><td colspan="1" rowspan="1"><p>既有 100 轮结果（复用）</p></td><td colspan="1" rowspan="1"><p>经典优化器对照</p></td></tr><tr><td colspan="1" rowspan="1"><p>AC [3]</p></td><td colspan="1" rowspan="1" data-align="right" align="right" style="text-align: right;"><p>100</p></td><td colspan="1" rowspan="1"><p>Auto-CASH，元学习一次性锁定算法族</p></td><td colspan="1" rowspan="1"><p>既有 100 轮结果（仅分类）</p></td><td colspan="1" rowspan="1"><p>族级锁定对照（分类）</p></td></tr><tr><td colspan="1" rowspan="1"><p>AMG [9]</p></td><td colspan="1" rowspan="1" data-align="right" align="right" style="text-align: right;"><p>100</p></td><td colspan="1" rowspan="1"><p>元学习 + LLM 生成（qwen4，temp=0）</p></td><td colspan="1" rowspan="1"><p>本文实验，默认预处理</p></td><td colspan="1" rowspan="1"><p>知识型 LLM 基线</p></td></tr><tr><td colspan="1" rowspan="1"><p>LLM-CASH [8]</p></td><td colspan="1" rowspan="1" data-align="right" align="right" style="text-align: right;"><p>100</p></td><td colspan="1" rowspan="1"><p>纯 LLM 生成，无本任务反馈（qwen4，temp=0）</p></td><td colspan="1" rowspan="1"><p>本文实验，默认预处理</p></td><td colspan="1" rowspan="1"><p>纯生成对照</p></td></tr><tr><td colspan="1" rowspan="1"><p>LB-MCTS [17]</p></td><td colspan="1" rowspan="1" data-align="right" align="right" style="text-align: right;"><p>100</p></td><td colspan="1" rowspan="1"><p>树搜索 + 每算法 GP + LLM 提案/反思（qwen4，temp=0）</p></td><td colspan="1" rowspan="1"><p>本文实验，默认预处理</p></td><td colspan="1" rowspan="1"><p>更接近的第二阶段基线</p></td></tr><tr><td colspan="1" rowspan="1"><p>KRG-CASH-Base</p><p>（基础配置）</p></td><td colspan="1" rowspan="1" data-align="right" align="right" style="text-align: right;"><p>100</p></td><td colspan="1" rowspan="1"><p>第一阶段检索队列 + 知识引导生成（50+10×5）</p></td><td colspan="1" rowspan="1"><p>全量实跑，默认预处理</p></td><td colspan="1" rowspan="1"><p>同架构基础配置对照</p></td></tr><tr><td colspan="1" rowspan="1"><p><strong>KRG-CASH（本文方法）</strong></p></td><td colspan="1" rowspan="1" data-align="right" align="right" style="text-align: right;"><p><strong>100</strong></p></td><td colspan="1" rowspan="1"><p><strong>30 队列 + 14×5 知识引导 LLM + MFAP</strong></p></td><td colspan="1" rowspan="1"><p><strong>全量实跑，MFAP</strong></p></td><td colspan="1" rowspan="1"><p><strong>本文方法</strong></p></td></tr></tbody>
 </table>
 
-> **公平性口径**：AMG [9]/LLM-CASH [8]/LB-MCTS [17] 本文实验使用 qwen4-35b-a3b、temperature=0、thinking off、100 iterations；RS [5]/BO [6, 7]/AC [3] 复用既有 100 轮结果（数据文件 SHA-256 已核对一致）。六基线均采用统一标准预处理语义（`preprocess_variant=default`：共享阶段仅插补与编码，模型适配阶段对数值特征列执行 IQR 裁剪），基线之间不存在逐方法预处理差异；基础配置 `KRG-CASH-Base` 采用同一标准预处理。本文方法采用 KRG-CASH 完整流水线，其中 MFAP（实现名 `mfap`）属于方法内部模块。因此本文主表定位为“基线标准预处理 vs KRG-CASH 完整方法”的完整方法对比，不将全部差异归因于搜索算法；第 3.7 节说明该边界，第 3.1 节逐项记录可用 run 与缺失单元。
+> **公平性口径**：AMG \[9\]/LLM-CASH \[8\]/LB-MCTS \[17\] 本文实验使用 qwen4-35b-a3b、temperature=0、thinking off、100 iterations；RS \[5\]/BO \[6, 7\]/AC \[3\] 复用既有 100 轮结果（数据文件 SHA-256 已核对一致）。六基线均采用统一标准预处理语义（`preprocess_variant=default`：共享阶段仅插补与编码，模型适配阶段对数值特征列执行 IQR 裁剪），基线之间不存在逐方法预处理差异；基础配置 `KRG-CASH-Base` 采用同一标准预处理。本文方法采用 KRG-CASH 完整流水线，其中 MFAP（实现名 `mfap`）属于方法内部模块。因此本文主表定位为“基线标准预处理 vs KRG-CASH 完整方法”的完整方法对比，不将全部差异归因于搜索算法；第 3.7 节说明该边界，第 3.1 节逐项记录可用 run 与缺失单元。
 
-**指标与统计。** 分类取 Accuracy，回归取 $R^2$，均为越高越好。单元格为 3 个随机种子的均值 ± 样本标准差（ddof=1）；主表中**粗体**为该数据集可用方法中的最优，<u>下划线</u>为次优，`†` 表示该单元格不足 3 个随机种子，`—` 表示无成功结果。方法级名次按数据集 4 位小数显示值计算，并列同名次；基础配置与六个基线、本文方法与六个基线各构成独立排名族：分类每组 7 个方法，回归每组 6 个方法（AC 只支持分类，不参与回归）；某方法在某数据集无可用结果时不参与该数据集排名，其平均名次按有结果的数据集取平均。显著性采用逐数据集配对的 Wilcoxon 符号秩检验 [18]；本文方法与基线、基础配置与基线的比较分别构成同任务的检验族，分类每个参考方法对 6 个基线（$m=6$），回归每个参考方法对 5 个基线（$m=5$），采用 Holm 逐步法校正 [19]；本文方法与基础配置的直接对比作为单一预设假设单独报告。
+**指标与统计。** 分类取 Accuracy，回归取 $R^2$，均为越高越好。单元格为 3 个随机种子的均值 ± 样本标准差（ddof=1）；主表中**粗体**为该数据集可用方法中的最优，<u>下划线</u>为次优，`†` 表示该单元格不足 3 个随机种子，`—` 表示无成功结果。方法级名次按数据集 4 位小数显示值计算，并列同名次；基础配置与六个基线、本文方法与六个基线各构成独立排名族：分类每组 7 个方法，回归每组 6 个方法（AC 只支持分类，不参与回归）；某方法在某数据集无可用结果时不参与该数据集排名，其平均名次按有结果的数据集取平均。显著性采用逐数据集配对的 Wilcoxon 符号秩检验 \[18\]；本文方法与基线、基础配置与基线的比较分别构成同任务的检验族，分类每个参考方法对 6 个基线（$m=6$），回归每个参考方法对 5 个基线（$m=5$），采用 Holm 逐步法校正 \[19\]；本文方法与基础配置的直接对比作为单一预设假设单独报告。
 
 **消融设计。** 本文最终仅补充 MFAP 消融实验：在同一 KRG-CASH 搜索主干、相同数据划分、预算与随机种子下比较 `preprocess_variant=default`、`no_clip`、`mfap`（MFAP）三臂，记录分类/回归主指标、平均名次、配对统计与按模型族分层结果；离线同配置探针（表 1）只作为机制诊断，不替代完整搜索消融。本文方法相对基础配置 `KRG-CASH-Base` 的配对比较（见第 3.4 节）沿用现有全量结果，不再新增其他实验。
 
@@ -392,7 +392,7 @@ $$
 
 ## 5. 与全部基线的配对显著性与多重比较校正
 
-本节按统一的 30 个数据集口径比较本文方法与六个基线：对每个共同数据集取 3 个随机种子主指标均值（分类为 Accuracy，回归为 $R^2$，均越高越好），以本文方法减基线得到逐数据集差值；按 4 位小数显示值统计胜 / 平 / 负，并用逐数据集双侧配对 Wilcoxon 符号秩检验 [18] 评估整体差异，最后在六个基线的比较族内统一进行 Holm 逐步法校正 [19]。由于基线覆盖度不同，AMG 缺 2 个回归数据集（可配对 28 个数据集），AC 仅支持分类（可配对 13 个分类数据集）；LLM-CASH、LB-MCTS、RS、BO 均覆盖全部 30 个数据集。
+本节按统一的 30 个数据集口径比较本文方法与六个基线：对每个共同数据集取 3 个随机种子主指标均值（分类为 Accuracy，回归为 $R^2$，均越高越好），以本文方法减基线得到逐数据集差值；按 4 位小数显示值统计胜 / 平 / 负，并用逐数据集双侧配对 Wilcoxon 符号秩检验 \[18\] 评估整体差异，最后在六个基线的比较族内统一进行 Holm 逐步法校正 \[19\]。由于基线覆盖度不同，AMG 缺 2 个回归数据集（可配对 28 个数据集），AC 仅支持分类（可配对 13 个分类数据集）；LLM-CASH、LB-MCTS、RS、BO 均覆盖全部 30 个数据集。
 
 **表 3-3：本文方法与六个基线的统一 30 个数据集配对比较**
 
@@ -440,7 +440,7 @@ $$
 
 ## 2. 研究启发
 
-**启发一：CASH 的问题定义应从“算法 + 超参数”扩展到“算法 + 超参数 + 模型族相关处理策略”。** 传统 CASH 通常将配置写成 $c=(f,\theta)$，把数据预处理视为搜索之前的统一步骤；但前期实验表明，部分处理环节的效果依赖模型族，同一处理策略可能在不同模型族上产生不同甚至相反的作用。因此，更一般的形式是 $c=(f,\theta,P_f)$，其中 $P_f$ 表示与模型族 $f$ 相关的处理策略。AutoML 系统已开始将预处理与模型选择组织为 pipeline 决策[20]，AutoML 综述也将 CASH 视为有限预算下的联合优化问题[21]；本文实验进一步说明，在 CASH 中显式建模“模型族—处理策略”的依赖关系具有必要性。未来 CASH 基准可将处理策略纳入配置审计与搜索空间，而不再把它当作与模型无关的固定前置步骤。
+**启发一：CASH 的问题定义应从“算法 + 超参数”扩展到“算法 + 超参数 + 模型族相关处理策略”。** 传统 CASH 通常将配置写成 $c=(f,\theta)$，把数据预处理视为搜索之前的统一步骤；但前期实验表明，部分处理环节的效果依赖模型族，同一处理策略可能在不同模型族上产生不同甚至相反的作用。因此，更一般的形式是 $c=(f,\theta,P_f)$，其中 $P_f$ 表示与模型族 $f$ 相关的处理策略。AutoML 系统已开始将预处理与模型选择组织为 pipeline 决策\[20\]，AutoML 综述也将 CASH 视为有限预算下的联合优化问题\[21\]；本文实验进一步说明，在 CASH 中显式建模“模型族—处理策略”的依赖关系具有必要性。未来 CASH 基准可将处理策略纳入配置审计与搜索空间，而不再把它当作与模型无关的固定前置步骤。
 
 **启发二：统一评测协议与方法模块需要分层设计。** 所有方法共享与模型无关的数据准备（划分、插补、编码、预算和指标），以保证基线之间的可复现性和公平性；与模型族相关的处理策略则属于方法模块，应在方法定义、实验协议和消融实验中显式声明。MFAP 的设计说明：对树模型族保留未裁剪特征、对非树尺度敏感族保留训练集拟合的 IQR 裁剪，比 `default` 的全局统一裁剪或 `no_clip` 的全不裁剪更符合不同模型族的归纳偏置。
 
@@ -456,47 +456,47 @@ $$
 
 # 参考文献
 
-[1] Thornton C, Hutter F, Hoos H H, et al. Auto-WEKA: Combined selection and hyperparameter optimization of classification algorithms[C]//Proceedings of the 19th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining. New York: ACM, 2013: 847-855. DOI: 10.1145/2487575.2487629.
+\[1\] Thornton C, Hutter F, Hoos H H, et al. Auto-WEKA: Combined selection and hyperparameter optimization of classification algorithms\[C\]//Proceedings of the 19th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining. New York: ACM, 2013: 847-855. DOI: 10.1145/2487575.2487629.
 
-[2] Wang C, Wang H, Mu T, et al. Auto-Model: Utilizing research papers and HPO techniques to deal with the CASH problem[C]//2020 IEEE 36th International Conference on Data Engineering (ICDE). IEEE, 2020: 1906-1909. DOI: 10.1109/ICDE48307.2020.00200.
+\[2\] Wang C, Wang H, Mu T, et al. Auto-Model: Utilizing research papers and HPO techniques to deal with the CASH problem\[C\]//2020 IEEE 36th International Conference on Data Engineering (ICDE). IEEE, 2020: 1906-1909. DOI: 10.1109/ICDE48307.2020.00200.
 
-[3] Mu T, Wang H, Wang C, et al. Auto-CASH: A meta-learning embedding approach for autonomous classification algorithm selection[J]. Information Sciences, 2022, 591: 344-364.
+\[3\] Mu T, Wang H, Wang C, et al. Auto-CASH: A meta-learning embedding approach for autonomous classification algorithm selection\[J\]. Information Sciences, 2022, 591: 344-364.
 
-[4] Mu T, Wang H, Liang C, et al. Auto-TSF: Towards proxy-model-based meta-learning for automatic time series forecasting algorithm selection[C]//2025 IEEE 41st International Conference on Data Engineering (ICDE). IEEE, 2025: 487-500.
+\[4\] Mu T, Wang H, Liang C, et al. Auto-TSF: Towards proxy-model-based meta-learning for automatic time series forecasting algorithm selection\[C\]//2025 IEEE 41st International Conference on Data Engineering (ICDE). IEEE, 2025: 487-500.
 
-[5] Bergstra J, Bengio Y. Random search for hyper-parameter optimization[J]. Journal of Machine Learning Research, 2012, 13(2): 281-305.
+\[5\] Bergstra J, Bengio Y. Random search for hyper-parameter optimization\[J\]. Journal of Machine Learning Research, 2012, 13(2): 281-305.
 
-[6] Garrido-Merchán E C, Hernández-Lobato D. Dealing with categorical and integer-valued variables in Bayesian optimization with Gaussian processes[J]. Neurocomputing, 2020, 380: 20-35.
+\[6\] Garrido-Merchán E C, Hernández-Lobato D. Dealing with categorical and integer-valued variables in Bayesian optimization with Gaussian processes\[J\]. Neurocomputing, 2020, 380: 20-35.
 
-[7] Lindauer M, Eggensperger K, Feurer M, et al. SMAC3: A versatile Bayesian optimization package for hyperparameter optimization[J]. Journal of Machine Learning Research, 2022, 23(54): 1-9.
+\[7\] Lindauer M, Eggensperger K, Feurer M, et al. SMAC3: A versatile Bayesian optimization package for hyperparameter optimization\[J\]. Journal of Machine Learning Research, 2022, 23(54): 1-9.
 
-[8] El Hili Y A, Thomas A, Tiomoko M, et al. LLMs as in-context meta-learners for model and hyperparameter selection[EB/OL]. arXiv:2510.26510, 2025. https://arxiv.org/abs/2510.26510.
+\[8\] El Hili Y A, Thomas A, Tiomoko M, et al. LLMs as in-context meta-learners for model and hyperparameter selection\[EB/OL\]. arXiv:2510.26510, 2025. https://arxiv.org/abs/2510.26510.
 
-[9] de Souza L A C, Sammarco M, Achir N, et al. AutoMHS-GPT: Automated model and hyperparameter selection with generative pre-trained model[C]//2024 IEEE 13th International Conference on Cloud Networking (CloudNet). IEEE, 2024: 1-8.
+\[9\] de Souza L A C, Sammarco M, Achir N, et al. AutoMHS-GPT: Automated model and hyperparameter selection with generative pre-trained model\[C\]//2024 IEEE 13th International Conference on Cloud Networking (CloudNet). IEEE, 2024: 1-8.
 
-[10] Yang C, Wang X, Lu Y, et al. Large language models as optimizers[C]//The Twelfth International Conference on Learning Representations (ICLR). 2024. arXiv:2309.03409. https://arxiv.org/abs/2309.03409.
+\[10\] Yang C, Wang X, Lu Y, et al. Large language models as optimizers\[C\]//The Twelfth International Conference on Learning Representations (ICLR). 2024. arXiv:2309.03409. https://arxiv.org/abs/2309.03409.
 
-[11] Breiman L. Random forests[J]. Machine Learning, 2001, 45(1): 5-32.
+\[11\] Breiman L. Random forests\[J\]. Machine Learning, 2001, 45(1): 5-32.
 
-[12] Geurts P, Ernst D, Wehenkel L. Extremely randomized trees[J]. Machine Learning, 2006, 63(1): 3-42.
+\[12\] Geurts P, Ernst D, Wehenkel L. Extremely randomized trees\[J\]. Machine Learning, 2006, 63(1): 3-42.
 
-[13] Friedman J H. Greedy function approximation: A gradient boosting machine[J]. The Annals of Statistics, 2001, 29(5): 1189-1232.
+\[13\] Friedman J H. Greedy function approximation: A gradient boosting machine\[J\]. The Annals of Statistics, 2001, 29(5): 1189-1232.
 
-[14] Chen T, Guestrin C. XGBoost: A scalable tree boosting system[C]//Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining. New York: ACM, 2016: 785-794.
+\[14\] Chen T, Guestrin C. XGBoost: A scalable tree boosting system\[C\]//Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining. New York: ACM, 2016: 785-794.
 
-[15] Ke G, Meng Q, Finley T, et al. LightGBM: A highly efficient gradient boosting decision tree[C]//Advances in Neural Information Processing Systems 30 (NeurIPS). 2017: 3146-3154.
+\[15\] Ke G, Meng Q, Finley T, et al. LightGBM: A highly efficient gradient boosting decision tree\[C\]//Advances in Neural Information Processing Systems 30 (NeurIPS). 2017: 3146-3154.
 
-[16] Prokhorenkova L, Gusev G, Vorobev A, et al. CatBoost: Unbiased boosting with categorical features[C]//Advances in Neural Information Processing Systems 31 (NeurIPS). 2018: 6638-6648.
+\[16\] Prokhorenkova L, Gusev G, Vorobev A, et al. CatBoost: Unbiased boosting with categorical features\[C\]//Advances in Neural Information Processing Systems 31 (NeurIPS). 2018: 6638-6648.
 
-[17] Xu B, Qian W, Tung L, et al. Tree-structured synergy of large language models and Bayesian optimization for efficient CASH[C]//Advances in Neural Information Processing Systems (NeurIPS). 2026. arXiv:2601.12355. https://arxiv.org/abs/2601.12355.
+\[17\] Xu B, Qian W, Tung L, et al. Tree-structured synergy of large language models and Bayesian optimization for efficient CASH\[C\]//Advances in Neural Information Processing Systems (NeurIPS). 2026. arXiv:2601.12355. https://arxiv.org/abs/2601.12355.
 
-[18] Wilcoxon F. Individual comparisons by ranking methods[J]. Biometrics Bulletin, 1945, 1(6): 80-83.
+\[18\] Wilcoxon F. Individual comparisons by ranking methods\[J\]. Biometrics Bulletin, 1945, 1(6): 80-83.
 
-[19] Holm S. A simple sequentially rejective multiple test procedure[J]. Scandinavian Journal of Statistics, 1979, 6(2): 65-70.
+\[19\] Holm S. A simple sequentially rejective multiple test procedure\[J\]. Scandinavian Journal of Statistics, 1979, 6(2): 65-70.
 
-[20] Feurer M, Klein A, Eggensperger K, et al. Efficient and robust automated machine learning[C]//Advances in Neural Information Processing Systems 28 (NeurIPS). 2015: 2962-2970.
+\[20\] Feurer M, Klein A, Eggensperger K, et al. Efficient and robust automated machine learning\[C\]//Advances in Neural Information Processing Systems 28 (NeurIPS). 2015: 2962-2970.
 
-[21] Hutter F, Kotthoff L, Vanschoren J, eds. Automated Machine Learning: Methods, Systems, Challenges[M]. Cham: Springer, 2019. DOI: 10.1007/978-3-030-05318-5.
+\[21\] Hutter F, Kotthoff L, Vanschoren J, eds. Automated Machine Learning: Methods, Systems, Challenges\[M\]. Cham: Springer, 2019. DOI: 10.1007/978-3-030-05318-5.
 
 ---
 
@@ -603,7 +603,7 @@ xgboost
  1. **数据划分与评估**：test 占 20%，其余 80% 按 75/25 划分为 train 与 val（约 60/20/20）；`split_seed = seed + fold_index`（fold=0）；所有方法在同一 `(dataset, seed)` 上共享划分；val 用于训练期打分与最终选择，test 只在最终配置上评估一次，最终配置在 train+val 上重新拟合。
  2. **主指标与选择准则**：分类 Accuracy、回归 $R^2$，均越高越好；分类 loss 为 $1-\mathrm{Accuracy}$，回归 loss 为 MSE；最终选择 $J(c)$ 在分类为 $(1-\mathrm{Accuracy},\mathrm{LogLoss})$，回归为 $(\mathrm{MSE},\mathrm{MAE})$，按字典序比较。
  3. **单元格与名次**：3 个随机种子（42/43/44）的均值 ± 样本标准差（ddof=1）；`**粗体**` 为该数据集可用方法中的最优，<u>下划线</u>为次优，`†` 表示不足 3 个随机种子，`—` 表示无可用结果；名次按 4 位小数显示值计算、并列同名次；基础配置组与本文方法组分别独立计算名次，分类每组为 7 个方法（含 AC，仅在其 13 个分类数据集上参与），回归每组为 6 个方法（无 AC）；某方法在某数据集缺失不参与该数据集名次，其平均名次在自身可用数据集上取平均。
- 4. **配对显著性**：逐数据集配对 Wilcoxon 符号秩检验 [18]（差值为 0 的数据集按标准做法剔除）；统一按 30 个数据集口径比较本文方法与六个基线，在六个基线的比较族内进行 Holm 逐步法校正 [19]；AMG 缺 2 个回归数据集（28 个共同数据集）、AC 仅分类（13 个共同数据集），其余四个基线覆盖 30 个数据集。表 3-1 与表 3-2 的平均名次、图 2、图 3 与图 5 的排名统计均使用各自独立对比组的排名口径。
+ 4. **配对显著性**：逐数据集配对 Wilcoxon 符号秩检验 \[18\]（差值为 0 的数据集按标准做法剔除）；统一按 30 个数据集口径比较本文方法与六个基线，在六个基线的比较族内进行 Holm 逐步法校正 \[19\]；AMG 缺 2 个回归数据集（28 个共同数据集）、AC 仅分类（13 个共同数据集），其余四个基线覆盖 30 个数据集。表 3-1 与表 3-2 的平均名次、图 2、图 3 与图 5 的排名统计均使用各自独立对比组的排名口径。
  5. **基线与预处理口径**：AMG/LLM-CASH/LB-MCTS 本文实验使用 qwen4-35b-a3b、temperature=0、thinking off、100 iterations 实跑；RS/BO/AC 复用既有 100 轮结果（数据文件 SHA-256 已核对）；六基线统一采用 `preprocess_variant=default`（共享阶段仅插补与编码，模型适配阶段对数值特征列执行 IQR 裁剪；与历史标准预处理数值等价），基线之间不存在逐方法预处理差异；基础配置 `KRG-CASH-Base` 亦采用该标准语义。KRG-CASH 完整方法在内部流水线中启用 MFAP（实现名 `mfap`）；主表按第 2.4 节与第 3.7 节声明该协议边界。
  6. **标准协议**：`n_warm=30`、`n_rounds=14`、`n_candidates_per_round=5`（总预算 100）；`prompt_variant=v9mem`、`tried_scope=llm`、`repair_variant=full`；`temperature=0.0`、thinking off、`max_tokens=8192`；MFAP（实现名 `mfap`，`clip_factor=1.5`）；`max_trial_seconds=900`；LLM `timeout=600`、`max_retries=3`。`Config/methods/krg_cash.yaml` 与最新主实验计划 `experiences/4.Baseline_Comparison_Results/configs/krg_cash/main_7methods_30ds_b100_qwen4.yaml` 已按上述标准协议设置（`n_warm=30`、`n_rounds=14`、`temperature=0.0` 等）；正式复现仍以全量计划文件为准。
  7. **产物与复现脚本**：
@@ -614,7 +614,7 @@ xgboost
     - 汇总 CSV：`v11_vs_v9_baselines_per_dataset.csv`、`v11_vs_v9_baselines_method_summary.csv`、`v11_vs_v9_baselines_paired.csv`、`v11_vs_v9_direct_paired.csv`
     - 图：`文档资料/图/KRG-CASH_框架图_v10_v9改_加第二阶段标题.png`（图 1）、`文档资料/图/KRG-CASH_实验对比/fig_main_total_rank_7methods.png`（图 2）、`candidate_D_rank_vs_top1.png`（图 3）、`fig1_primary_metric_bars.png`（图 4）、`fig2_average_rank_bars.png`（图 5）、`candidate_C_combined_3panel_with_V8.png`（图 6）、`fig3_delta_vs_baselines.png`（图 7）
  8. **平台与环境**：LLM 为 `qwen4-35b-a3b`，thinking off，API key 仅由环境变量注入；`runtime.model_threads=1`、`CASH_MODEL_THREADS=1`；`CUDA_VISIBLE_DEVICES` 不设置（避免 XGBoost CUDA 探测造成单 trial 极慢）。
- 9. **第一阶段检索模块复现口径**：实际 profile 为 `Config/cash_crs/profiles/krg_cash.yaml`，其有效 YAML 内容与 `Config/cash_crs/profiles/default.yaml` 一致（`default` 等价 `fusion_final`，来自 35 数据集调优，存在 tuning-on-benchmark）；六视图权重取 `Config/default.yaml` 的 `meta_features.weights`（带符号，和约为 2.4541），`exp_decay_weight` 不生效，实际衰减由 `similarity_decay=0.1` 控制。目标元特征在 `meta_feature_source=auto` 下实际来源逐 run 写入 `diagnostics.metadata_source`、`train_only_metadata` 与 `fair_isolation_claim`：正式 90 次运行 中 66 个为 `extracted_train_split`（训练分区实时抽取，168 个原始特征），24 个为 `normalized_full_dataset_cache`（8 个数据集 × 3 个随机种子命中全数据集缓存；其中 `pol_201` 因缓存 `task_type` 标记与回归任务不一致而被拒绝并回退训练集抽取）。复现严格训练集元特征须显式设置 `meta_feature_source=extract` 或清理缓存中的 benchmark 条目，并重跑受影响 run。
+ 9. **第一阶段检索模块复现口径**：实际 profile 为 `Config/cash_crs/profiles/krg_cash.yaml`（冻结的检索配方，源自 35 个开发数据集的调优结果，存在 tuning-on-benchmark 偏差）；六视图权重取 `Config/default.yaml` 的 `meta_features.weights`（带符号，和约为 2.4541），`exp_decay_weight` 不生效，实际衰减由 `similarity_decay=0.1` 控制。目标元特征在 `meta_feature_source=auto` 下实际来源逐 run 写入 `diagnostics.metadata_source`、`train_only_metadata` 与 `fair_isolation_claim`：正式 90 次运行 中 66 个为 `extracted_train_split`（训练分区实时抽取，168 个原始特征），24 个为 `normalized_full_dataset_cache`（8 个数据集 × 3 个随机种子命中全数据集缓存；其中 `pol_201` 因缓存 `task_type` 标记与回归任务不一致而被拒绝并回退训练集抽取）。复现严格训练集元特征须显式设置 `meta_feature_source=extract` 或清理缓存中的 benchmark 条目，并重跑受影响 run。
 10. **第一阶段队列与运行审计**：正式 90 次运行中，候选池规模为 829–1025 条（均值约 950）；90/90 次运行的队列均填满 50 条（`queued_count=50`、`queue_filled=true`）。42 次分类正式运行的 50 条队列覆盖 11–16 个算法家族，且每个队列均包含 8 条位于 `queue_index=0–7` 的多样性探索槽；48 次回归正式运行的 50 条队列均只包含 5 个树家族（`extra_trees`、`random_forest`、`xgboost`、`lightgbm`、`catboost`）。全部 90 次正式运行均满足 `QUEUE=30`、`queue_warmup=30`、`served=100`、`llm_rounds=14`。队列条目记录 `config_id`、`dataset_name`、`s_sim`、`s_config_quality`、`s_rank`、`rank`、`queue_index` 与 `selection` 分项；`crs_score` 保存的是 `selection_quality`，真正用于排序的融合分在 `selection.selection_score`。
 
 ---
@@ -629,7 +629,7 @@ xgboost
 | --- | --- |
 | 方法运行时 | `Methods/KRG-CASH/krg_cash/`（`optimizer.py`、`retrieval_runtime.py`、`rules.py`、`rule_evidence.py`、`terrain.py`、`prompt.py`、`generate.py`、`landscape.py`、`space.py`、`profile.py` 等；自包含，不继承其他方法包） |
 | 历史知识库构建 | `DATA/raw_sources/pipelines/1.VerifyDocumentConsistency.py`、`1.2.CheckDatasetTaskType.py`、`1.3.FilterRecords.py`、`2.0.PrecomputeDatasetScores.py`、`2.1.ProcessRecordData.py`、`2.5.Extract_Data_FE.py`、`2.6.FeatureJsonNormalize.py`、`9_01_data_balancing.py`、`9_02_RunResult_exchange.py`、`3.Build_CASH_KB.py`（共享归一化与评分逻辑见 `_pipeline_common.py`）；产物为 `DATA/Storage/cash_kb.db`、`DATA/Storage/kb_index.pkl` 与 `DATA/raw_sources/data/Meta_Features_Norm_Cache_20260629_041033.json` |
-| 第一阶段检索模块 | `Methods/KRG-CASH/krg_cash/retrieval_runtime.py`（六视图相似度、候选池、融合排序、适配与队列构建）；`Methods/_shared/baselines/hpo/CASH-CRS.py`（独立检索实现；文件名沿用仓库既有命名）；`DATA/Storage/cash_kb.db` 与 `DATA/Storage/kb_index.pkl`（历史配置库）；`MetaFeatures/extractor.py`（目标元特征抽取）；`Methods/_shared/baselines/core/historical_config.py`（历史配置适配层）；`Config/default.yaml`（元特征视图与权重） |
+| 第一阶段检索模块 | `Methods/KRG-CASH/krg_cash/retrieval_runtime.py`（六视图相似度、候选池、融合排序、适配与队列构建）；`DATA/Storage/cash_kb.db` 与 `DATA/Storage/kb_index.pkl`（历史配置库）；`MetaFeatures/extractor.py`（目标元特征抽取）；`Methods/_shared/baselines/core/historical_config.py`（历史配置适配层）；`Config/default.yaml`（元特征视图与权重） |
 | 方法入口与配置 | `Methods/KRG-CASH/run.py`；`Config/methods/krg_cash.yaml`（方法默认配置）；`Config/cash_crs/profiles/krg_cash.yaml`（检索 profile）；`Config/default.yaml`（元特征基座） |
 | 标准全量实验计划 | `experiences/4.Baseline_Comparison_Results/configs/krg_cash/main_7methods_30ds_b100_qwen4.yaml`（7 方法统一计划；MFAP 三臂消融见同目录 `ablation_*.yaml`） |
 | MFAP 实现 | `Methods/_shared/baselines/core/mfap.py`（`TREE_MODEL_FAMILIES`、`normalize_variant`、`resolve_clip_policy`、`apply_mfap_clipping`：模型适配阶段按 `default/no_clip/mfap` 决定是否裁剪数值特征列）；`Methods/_shared/baselines/core/data.py`（共享阶段仅 `SimpleImputer + OrdinalEncoder`，`feature_layout` 记录数值列边界；`_OutlierClipper` 作为 MFAP 工具保留）；`Methods/_shared/baselines/core/trainer.py`（`train_model` / `predict_with_config` 调用 MFAP）；`Methods/_shared/baselines/evaluation/runner.py`（把 `feature_layout` 的 `numeric_feature_count` 传给 `RunJob`，记录 policy 与数值特征数） |

@@ -68,7 +68,7 @@ def _selection_key_for(task_type: str, rule: str):
 
     默认（``loss_first``）与历史口径逐位相同：主指标 ``default``，分类用
     log_loss、回归用 MAE 打破并列。``logloss_first`` / ``one_se`` 只改变
-    **分类**的主键顺序，由优化器显式请求（QG-CASH v2 的 selection_policy），
+    **分类**的主键顺序，可由优化器通过 selection_policy 显式请求，
     其它方法拿不到这个钩子，行为完全不变。
     """
     rule = str(rule or "").strip().lower()
@@ -228,7 +228,6 @@ def _apply_selection_gate(successful, selection_gate, selection_key,
 def run_experiment(
     exp_config: ExperimentConfig, output_dir: Optional[str] = None,
     *, llm_cash_options: Optional[dict] = None,
-    cash_crs_options: Optional[dict] = None,
 ) -> str:
     """Return validation history path; write held-out results to *.final.csv.gz."""
     enable_numpy_reproduce(exp_config.random_state)
@@ -292,10 +291,8 @@ def run_experiment(
         training_data=(optimizer_training_x, y_train),
         raw_training_data=(X_train_raw, y_train_raw),
         **({"llm_cash_options": llm_cash_options} if llm_cash_options is not None else {}),
-        **({"cash_crs_options": cash_crs_options} if cash_crs_options is not None else {}),
     )
-    # 数据依赖的晋级门（QG-CASH v2 的 1-SE）需要验证集大小；其它方法没有
-    # 这个属性，写入也不会改变行为。
+    # 部分优化器可以使用验证集大小信息；没有该属性的方法不受影响。
     try:
         setattr(optimizer, "_n_val", int(len(y_val)))
     except Exception:
@@ -307,13 +304,7 @@ def run_experiment(
         except StopIteration:
             from baselines.hpo.ac import AutoCASH
             is_crs = exp_config.hpo_method.lower() in {
-                "cash-crs", "cash_crs", "cashcrs",
-                "kt-cash", "kt_cash", "ktcash",
-                "ktg-cash", "ktg_cash", "ktgcash",
-                # QG-CASH 在队列与生成槽都耗尽时会提前 StopIteration，
-                # 这是预算缺口（审计会记录），不应让整个 run 崩掉。
-                "qg-cash", "qg_cash", "qgcash",
-                "qg-cash-v2", "qg_cash_v2", "qgcashv2",
+                # KRG-CASH 在候选队列耗尽时提前结束搜索，不视为运行失败。
                 "krg-cash", "krg_cash", "krgcash"}
             if not isinstance(optimizer, AutoCASH) and not is_crs:
                 raise
@@ -346,9 +337,8 @@ def run_experiment(
             log.info("Iter %d/%d | best loss=%s", iteration + 1,
                      exp_config.max_iterations, min(t.default for t in history.targets))
     watch.stop(Steps.OPTIMIZATION)
-    # 方法可以给出“最终该在哪个族里选”的约束（KTG-CASH v5 的
-    # selection_hint）。它只收窄候选族，族内仍沿用下面的 (loss, secondary)
-    # 口径；没有这个方法的方法行为完全不变。
+    # 方法可以给出“最终该在哪个族里选”的约束（selection_hint）。
+    # 它只收窄候选族，族内仍沿用下面的 (loss, secondary) 口径。
     selection_hint = None
     hint_getter = getattr(optimizer, "selection_hint", None)
     if callable(hint_getter):
@@ -357,9 +347,8 @@ def run_experiment(
         except Exception as exc:  # noqa: BLE001 - 提示失败不得影响主流程
             log.warning("selection_hint failed: %s", exc)
             selection_hint = None
-    # KTG-CASH v6 的晋级门：优化器给出"队列最优"这条下界，只有当最终候选
-    # 的相对验证改善超过 margin 时才允许替换它。没有 selection_gate 的方法
-    # 行为完全不变。
+    # 可选的晋级门：优化器给出基准候选，只有当最终候选的相对验证改善
+    # 超过 margin 时才允许替换它；没有 selection_gate 的方法行为不变。
     selection_gate = None
     gate_getter = getattr(optimizer, "selection_gate", None)
     if callable(gate_getter):
@@ -474,9 +463,6 @@ def run_experiment(
         log.warning("No successful finite validation trial; skipping final training")
     # 审计文件放在最终选择之后写，这样能把晋级门的决策一并落盘。
     if exp_config.hpo_method.lower() in {
-            "cash-crs", "cash_crs", "cashcrs", "kt-cash", "kt_cash", "ktcash",
-            "ktg-cash", "ktg_cash", "ktgcash", "qg-cash", "qg_cash", "qgcash",
-            "qg-cash-v2", "qg_cash_v2", "qgcashv2",
             "krg-cash", "krg_cash", "krgcash"}:
         audit_path = out_path.removesuffix(".csv.gz") + ".recommendation.json"
         with open(audit_path, "w", encoding="utf-8") as stream:

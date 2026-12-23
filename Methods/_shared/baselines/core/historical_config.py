@@ -1,6 +1,6 @@
 """Historical-configuration transfer into the shared Methods search spaces.
 
-This module is the CASH-CRS migration's **core-only** replacement for the
+This module is the shared **core-only** replacement for the
 earlier ``baselines.hpo.ac_repro.transfer`` helper.  It is intentionally kept
 inside :mod:`baselines.core` so that a retrieval method never has to import
 ``baselines.Utils``, ``experiences``, ``DATA/Storage`` or ``MetaFeatures``.

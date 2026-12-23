@@ -1,9 +1,9 @@
-"""KT-CASH 规则表契约：离线分桶 ↔ 运行期分桶必须逐桶一致。
+"""KRG-CASH 规则表契约：离线分桶 ↔ 运行期分桶必须逐桶一致。
 
 离线构建（``DATA/Knowledge/kt_cash/build/kt_common.py``）与运行期
-（``Methods/_shared/baselines/hpo/KT-CASH/rules.py``）各自实现了一份分桶
-逻辑。这里用 ``intervals.yaml`` 的桶代表值做交叉校验：任意数值桶的代表值
-必须落回同一个桶，类别桶必须给出同一个 ``c:<label>``。
+（``Methods/KRG-CASH/krg_cash/kt_rules.py``）各自实现了一份分桶逻辑。
+这里用 ``intervals.yaml`` 的桶代表值做交叉校验：任意数值桶的代表值必须
+落回同一个桶，类别桶必须给出同一个 ``c:<label>``。
 """
 import importlib
 import sys
@@ -12,11 +12,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "DATA" / "Knowledge" / "kt_cash" / "build"))
+sys.path.insert(0, str(ROOT / "Methods" / "KRG-CASH"))
 
 import kt_common  # noqa: E402  （离线构建脚本，仅测试用）
 
-rules = importlib.import_module("baselines.hpo.KT-CASH.rules")
-policy = importlib.import_module("baselines.hpo.KT-CASH.policy")
+rules = importlib.import_module("krg_cash.kt_rules")
+_policy = importlib.import_module("krg_cash.ktg_instantiate")
 
 from baselines.core.search_space import build_search_space  # noqa: E402
 
@@ -142,7 +143,7 @@ class ApplyRuleTest(unittest.TestCase):
         cls.cs = build_search_space(task_type="classification")
 
     def test_apply_rule_moves_to_target_bucket(self):
-        config = policy.family_default("random_forest", self.cs)
+        config = _policy.family_default("random_forest", self.cs)
         self.assertIsNotNone(config)
         applied = 0
         for rule in TABLE.rules_for("random_forest", "classification"):
@@ -162,7 +163,7 @@ class ApplyRuleTest(unittest.TestCase):
         self.assertGreater(applied, 0)
 
     def test_apply_rule_returns_none_for_unknown_param(self):
-        config = policy.family_default("random_forest", self.cs)
+        config = _policy.family_default("random_forest", self.cs)
         self.assertIsNone(TABLE.apply_rule("random_forest", "not_a_param", "b0",
                                            config, self.cs))
 
@@ -171,7 +172,7 @@ class CandidatesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.cs = build_search_space(task_type="classification")
-        cls.config = policy.family_default("random_forest", cls.cs)
+        cls.config = _policy.family_default("random_forest", cls.cs)
 
     def test_effects_map_has_entry_per_rule(self):
         effects = {rule["rule_id"]: abs(float(rule["effect_z"])) * 2 + 0.5

@@ -36,7 +36,6 @@ default_methods:
   - RS
   - BO
   - AC
-  - CASH-CRS
 
 methods:
   RS:
@@ -60,11 +59,6 @@ methods:
     overrides:
       # 禁止 AC 资产训练数据与当前评估集重叠；这是公平对比的前提。
       - method_options.allow_target_overlap=false
-
-  CASH-CRS:
-    max_iterations: 50
-    profile: default
-    timeout_seconds: 7200
 
   AMG:
     max_iterations: 25

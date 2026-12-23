@@ -22,7 +22,7 @@ Methods/KRG-CASH/
 - 方法名：`KRG-CASH`；方法配置：`Config/methods/krg_cash.yaml`；
 - 检索 profile：`Config/cash_crs/profiles/krg_cash.yaml`；
 - `KRG-CASH` 不导入其他注册方法的实现包，也不继承 V8/V9/V10/V11 等旧类；
-- 删除其他旧方法/旧版本目录不会影响 `KRG-CASH` 自身运行（共享 `Methods/_shared` 框架保留即可）；
+- 旧版生成式方法（KT-CASH / KTG-CASH / QG-CASH / QG-CASH-V2 / CASH-CRS）及其共享实现已移除；删除其他旧方法/旧版本目录不会影响 `KRG-CASH` 自身运行（共享 `Methods/_shared` 框架保留即可）；
 - 独立性测试：`Methods/_tests/test_krg_cash_independence.py`。
 
 ### 六个基线方法

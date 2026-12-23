@@ -133,11 +133,10 @@ def _strict_hyperparameter_errors(cs, family: str,
                                   hyperparameters: Mapping[str, Any]) -> list[str]:
     """Reject out-of-range values instead of silently clipping them.
 
-    ``QG-CASH.instantiate.build_config`` clips numeric values to the
-    hyperparameter bounds.  The V6 contract says an out-of-range item is
-    discarded entirely, so name/range/choice errors must be reported before
-    that shared helper runs.  Conditional combinations are still checked by
-    ``build_config`` afterwards.
+    The shared instantiation helper clips numeric values to the
+    hyperparameter bounds.  Out-of-range items must instead be discarded
+    entirely, so name/range/choice errors are reported before that helper
+    runs.  Conditional combinations are still checked afterwards.
     """
     prefix = f"{family}__"
     errors: list[str] = []
@@ -193,9 +192,9 @@ def _has_cjk(text: str) -> bool:
 
 
 def _english_instantiate_errors(family: str, errors: list[str]) -> list[str]:
-    """Translate the remaining QG-CASH instantiation errors to English.
+    """Translate the remaining configuration-instantiation errors to English.
 
-    ``build_config`` is shared with QG-CASH and reports in Chinese.  Strict
+    The shared ``build_config`` helper reports some errors in Chinese.  Strict
     range/name checks already catch most problems in English; this only
     handles activation-condition failures that remain after those checks.
     """

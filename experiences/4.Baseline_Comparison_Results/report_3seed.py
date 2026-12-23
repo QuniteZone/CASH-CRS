@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-METHOD_ORDER = ["RS", "BO", "AC", "AMG", "LLM-CASH", "QG-CASH-V2", "KAMG-CASH"]
+METHOD_ORDER = ["RS", "BO", "AC", "AMG", "LLM-CASH", "LB-MCTS", "KRG-CASH"]
 TASK_METRIC = {"classification": "accuracy", "regression": "r2"}
 TASK_METRIC_LABEL = {"classification": "Accuracy", "regression": "R²"}
 TASK_LABEL = {"classification": "分类", "regression": "回归"}

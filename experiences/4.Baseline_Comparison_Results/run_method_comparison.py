@@ -1,10 +1,10 @@
 #!/usr/bin/env python
-"""一键启动多方法基线对比（RS / BO / HB / AC / AMG / LLM-CASH / CASH-CRS）。
+"""一键启动多方法基线对比（RS / BO / HB / AC / AMG / LLM-CASH / LB-MCTS / KRG-CASH）。
 
 公平性由“统一 runner + 统一数据划分 + 显式预算”保证：
 
 - 每个方法、数据集、种子都是独立子进程，互不共享模型缓存或全局随机状态；
-- 局部搜索方法与 CASH-CRS 默认 50 trial；LLM 方法默认 25 trial；
+- 局部搜索方法默认 50 trial；LLM 方法默认 25 trial；
 - AC 只支持分类，回归数据集会被跳过并记录原因；
 - AC 强制 ``allow_target_overlap=false``，禁止运行资产与评估集重叠；
 - LLM 方法默认不运行，必须显式 ``--include-llm --confirm-llm-cost``；
@@ -20,7 +20,7 @@
     # 先看命令
     python experiences/4.Baseline_Comparison_Results/run_method_comparison.py --dry-run
 
-    # pilot：RS/BO/AC/CASH-CRS × 6 数据集 × 1 种子
+    # pilot：RS/BO/AC/KRG-CASH × 6 数据集 × 1 种子
     python experiences/4.Baseline_Comparison_Results/run_method_comparison.py
 
     # 加入 LLM 方法（会产生 API 费用）
@@ -65,7 +65,6 @@ from common import (
 
 DEFAULT_PLAN_PATH = EXPERIENCE_ROOT / "configs" / "comparison_plan.yaml"
 LLM_DEFAULT_BUDGET = 25
-CASH_CRS_DEFAULT_BUDGET = 25
 LOCAL_DEFAULT_BUDGET = 50
 
 
@@ -212,8 +211,6 @@ def _method_budget(name: str, config: Mapping[str, Any], llm_set: set[str]) -> i
         return int(config["max_iterations"])
     if name in llm_set:
         return LLM_DEFAULT_BUDGET
-    if name == "CASH-CRS":
-        return CASH_CRS_DEFAULT_BUDGET
     return LOCAL_DEFAULT_BUDGET
 
 
@@ -263,11 +260,11 @@ def _ac_overrides(config: Mapping[str, Any]) -> List[str]:
     return overrides + [prefix + "false"]
 
 
-def _validate_cash_crs_profile(config: Mapping[str, Any]) -> str:
-    profile = str(config.get("profile") or "default")
+def _validate_retrieval_profile(config: Mapping[str, Any]) -> str:
+    profile = str(config.get("profile") or "krg_cash")
     path = PROJECT_ROOT / "Config" / "cash_crs" / "profiles" / f"{profile}.yaml"
     if not path.is_file():
-        raise FileNotFoundError(f"CASH-CRS profile 不存在: {path}")
+        raise FileNotFoundError(f"检索 profile 不存在: {path}")
     return profile
 
 
@@ -318,15 +315,13 @@ def _build_specs(
         supported = METHOD_REGISTRY[name]["task_types"]
         budget = _method_budget(name, config, llm_set)
         timeout = _method_timeout(name, config, args)
-        # 所有检索系方法（CASH-CRS / KT / KTG / QG / KRG-CASH）都需要
-        # 把 profile 传给子进程；不能只给 CASH-CRS 传，否则 plan 里的
-        # `profile: cash_crs_kamg_v9` 会被 build_argv 的默认 "default" 覆盖。
+        # KRG-CASH 使用检索 profile；其他方法不需要 profile。
         profile_value = (
             config.get("profile")
             or (config.get("method_options") or {}).get("profile")
         )
         profile = (
-            _validate_cash_crs_profile({"profile": profile_value})
+            _validate_retrieval_profile({"profile": profile_value})
             if profile_value else None
         )
 
@@ -393,11 +388,7 @@ def _estimate_llm_calls(
     datasets: Sequence[str],
     seeds: Sequence[int],
 ) -> int:
-    """粗略估计 LLM trial 数（每个 trial 至少一次调用）。
-
-    KT-CASH 例外：它不是每个 trial 调一次，而是每轮候选池（默认 4 条）
-    调一次，因此按 ``max_iterations / n_candidates_per_round`` 折算。
-    """
+    """粗略估计 LLM trial 数（每个 trial 至少一次调用）。"""
     llm_set = set(llm_methods)
     total = 0
     for name in selected:
@@ -409,10 +400,6 @@ def _estimate_llm_calls(
             if str(catalog[dataset].get("task_type") or "auto").lower() in supported
         )
         budget = _method_budget(name, method_configs[name], llm_set)
-        if name == "KT-CASH":
-            # 与 Config/methods/kt_cash.yaml 的默认切分一致：
-            # n_initial 条检索配置不调 LLM，其余每 4 条一轮。
-            budget = max(1, -(-(budget - 10) // 4))
         total += count * len(seeds) * budget
     return total
 

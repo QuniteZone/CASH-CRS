@@ -23,24 +23,6 @@ _ALIASES = {
     "llm_cash": "LLMCASH",
     "llm-cash": "LLMCASH",
     "llmcash": "LLMCASH",
-    "cash-crs": "CASH-CRS",
-    "cash_crs": "CASH-CRS",
-    "cashcrs": "CASH-CRS",
-    "kt-cash": "KT-CASH",
-    "kt_cash": "KT-CASH",
-    "ktcash": "KT-CASH",
-    "ktg-cash": "KTG-CASH",
-    "ktg_cash": "KTG-CASH",
-    "ktgcash": "KTG-CASH",
-    "qg-cash": "QG-CASH",
-    "qg_cash": "QG-CASH",
-    "qgcash": "QG-CASH",
-    "qgen-cash": "QG-CASH",
-    "qgen_cash": "QG-CASH",
-    "qg-cash-v2": "QG-CASH-V2",
-    "qg_cash_v2": "QG-CASH-V2",
-    "qgcashv2": "QG-CASH-V2",
-    "qgen-cash-v2": "QG-CASH-V2",
     "krg-cash": "KRG-CASH",
     "krg_cash": "KRG-CASH",
     "krgcash": "KRG-CASH",
@@ -73,7 +55,6 @@ def load_hpo_method(
     training_data: tuple | None = None,
     *,
     llm_cash_options: dict | None = None,
-    cash_crs_options: dict | None = None,
     raw_training_data: tuple | None = None,
 ) -> HPO:
     """工厂函数：根据名称实例化 HPO 方法。
@@ -94,8 +75,6 @@ def load_hpo_method(
     if llm_cash_options is not None and resolved != "LLMCASH":
         raise ValueError("llm_cash_options 仅适用于 LLMCASH")
 
-    if cash_crs_options is not None and resolved != "CASH-CRS":
-        raise ValueError("cash_crs_options 仅适用于 CASH-CRS")
     method_options = dict(getattr(exp_config, "method_options", None) or {})
 
     if resolved == "LB-MCTS":
@@ -105,63 +84,6 @@ def load_hpo_method(
         cls = import_module("baselines.hpo.LB-MCTS").LBMCTS
         return cls(history=history, cs=cs, exp_config=exp_config,
                    training_data=training_data,
-                   **_constructor_options(cls, options))
-    if resolved == "CASH-CRS":
-        from importlib import import_module
-        options = dict(method_options)
-        options.update(cash_crs_options or {})
-        if "raw_training_data" in options:
-            raise ValueError("raw_training_data 必须由 runner 传入")
-        cls = import_module("baselines.hpo.CASH-CRS").CASHCRS
-        return cls(history=history, cs=cs, exp_config=exp_config,
-                   raw_training_data=raw_training_data,
-                   **_constructor_options(cls, options))
-    if resolved == "KT-CASH":
-        from importlib import import_module
-        options = dict(method_options)
-        if "raw_training_data" in options:
-            raise ValueError("raw_training_data 必须由 runner 传入")
-        cls = import_module("baselines.hpo.KT-CASH").KTCASH
-        return cls(history=history, cs=cs, exp_config=exp_config,
-                   raw_training_data=raw_training_data,
-                   **_constructor_options(cls, options))
-    if resolved == "KTG-CASH":
-        from importlib import import_module
-        options = dict(method_options)
-        if "raw_training_data" in options:
-            raise ValueError("raw_training_data 必须由 runner 传入")
-        # v6 两阶段引擎由 second_stage.engine 选择；不写这个键时行为与
-        # P7'@100 逐位相同（仍加载原来的 KTGCASH）。
-        engine = str(
-            ((options.get("config") or {}).get("second_stage") or {}).get("engine")
-            or "").strip().lower()
-        if engine == "v6":
-            cls = import_module("baselines.hpo.KTG-CASH-v6").KTGV6
-        elif engine in {"", "p7"}:
-            cls = import_module("baselines.hpo.KTG-CASH").KTGCASH
-        else:
-            raise ValueError(
-                f"未知的 second_stage.engine={engine!r}；可选 'v6' 或留空")
-        return cls(history=history, cs=cs, exp_config=exp_config,
-                   raw_training_data=raw_training_data,
-                   **_constructor_options(cls, options))
-    if resolved == "QG-CASH":
-        from importlib import import_module
-        options = dict(method_options)
-        if "raw_training_data" in options:
-            raise ValueError("raw_training_data 必须由 runner 传入")
-        cls = import_module("baselines.hpo.QG-CASH").QGCASH
-        return cls(history=history, cs=cs, exp_config=exp_config,
-                   raw_training_data=raw_training_data,
-                   **_constructor_options(cls, options))
-    if resolved == "QG-CASH-V2":
-        from importlib import import_module
-        options = dict(method_options)
-        if "raw_training_data" in options:
-            raise ValueError("raw_training_data 必须由 runner 传入")
-        cls = import_module("baselines.hpo.QG-CASH-v2").QGCASHV2
-        return cls(history=history, cs=cs, exp_config=exp_config,
-                   raw_training_data=raw_training_data,
                    **_constructor_options(cls, options))
     if resolved == "KRG-CASH":
         from importlib import import_module
@@ -236,7 +158,6 @@ def load_hpo_method(
     else:
         raise ValueError(
             f"Unknown HPO method '{method_name}'. "
-            f"Available: RS, BO, HB, AC, AMG, ACTR, LLMCASH, CASH-CRS, "
-            f"KT-CASH, KTG-CASH, QG-CASH, QG-CASH-V2, KRG-CASH "
+            f"Available: RS, BO, HB, AC, AMG, ACTR, LLMCASH, KRG-CASH, LB-MCTS "
             f"(aliases: {list(_ALIASES.keys())})"
         )
