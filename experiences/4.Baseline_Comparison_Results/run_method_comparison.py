@@ -63,6 +63,8 @@ from common import (
     write_json,
 )
 
+from baselines.core.config import deep_merge
+
 DEFAULT_PLAN_PATH = PROJECT_ROOT / "Config" / "experiments" / "main_7methods_30ds_b100_qwen4.yaml"
 LLM_DEFAULT_BUDGET = 25
 LOCAL_DEFAULT_BUDGET = 50
@@ -146,6 +148,9 @@ def _canonical_plan(
 
     返回 ``(methods, default_methods, llm_methods)``，全部使用 canonical 名。
     """
+    defaults = plan.get("method_defaults") or {}
+    if not isinstance(defaults, Mapping):
+        raise ValueError("plan.method_defaults 必须是映射")
     methods: Dict[str, Dict[str, Any]] = {}
     for raw_name, raw_config in (plan.get("methods") or {}).items():
         name = canonical_method_name(raw_name)
@@ -153,7 +158,7 @@ def _canonical_plan(
             raise ValueError(f"plan 中有未知方法 {raw_name!r}")
         if name in methods:
             raise ValueError(f"plan 中方法重复: {raw_name!r}")
-        methods[name] = dict(raw_config or {})
+        methods[name] = deep_merge(defaults, dict(raw_config or {}))
 
     def _canonical_list(values: Any, label: str) -> List[str]:
         result = []

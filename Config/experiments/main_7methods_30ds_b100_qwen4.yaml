@@ -1,5 +1,5 @@
 # 实验配置：krg_cash_7methods_30ds_b100_qwen4
-# 顶层 llm 统一设置连接/解码默认值；methods 为各方法完整配置；数据集见 Config/datasets.yaml。
+# 顶层 llm 统一设置连接/解码默认值；method_defaults 为公共默认；methods 只写方法差异。
 experiment: krg_cash_7methods_30ds_b100_qwen4
 llm:
   api_key_env:
@@ -55,16 +55,14 @@ method_defaults:
     prompts_dir: Methods/_results/prompts
     smac_dir: Methods/_results/outputs/smac3
   config_file_name: '{method}_{dataset}'
+  max_iterations: 100
+  timeout_seconds: 36000
+  method_options:
+    clip_factor: 1.5
+    preprocess_variant: default
 methods:
-  RS:
-    max_iterations: 100
-    timeout_seconds: 36000
-    method_options:
-      preprocess_variant: default
-      clip_factor: 1.5
+  RS: {}
   BO:
-    max_iterations: 100
-    timeout_seconds: 36000
     method_options:
       backend: smac
       n_warmup: 20
@@ -73,10 +71,7 @@ methods:
       gp_kernel_nu: 2.5
       gp_alpha: 0.001
       gp_n_restarts_optimizer: 2
-      preprocess_variant: default
-      clip_factor: 1.5
   AC:
-    max_iterations: 100
     timeout_seconds: 21600
     method_options:
       allow_target_overlap: false
@@ -90,20 +85,14 @@ methods:
         init_from_history_ratio: 0.6
       priority_theta_ratio: 0.3
       rf_n_estimators: 100
-      preprocess_variant: default
-      clip_factor: 1.5
     paths:
       assets_dir: Methods/AC/assets_cash_kb
   AMG:
-    max_iterations: 100
     timeout_seconds: 28800
     method_options:
       one_shot: false
       use_feedback: true
-      preprocess_variant: default
-      clip_factor: 1.5
   LLM-CASH:
-    max_iterations: 100
     timeout_seconds: 21600
     method_options:
       mode: meta_informed
@@ -120,14 +109,10 @@ methods:
       random_fill: false
       save_prompt: true
       llm_seed: null
-      preprocess_variant: default
-      clip_factor: 1.5
     history:
       kb_path: DATA/Storage/cash_kb.db
       dataset_dir: DATA/SourceDatasets
   LB-MCTS:
-    max_iterations: 100
-    timeout_seconds: 36000
     method_options:
       n_warmup_per_algo: 1
       warmup_policy: coverage
@@ -150,18 +135,14 @@ methods:
       p_bo_eps: 0.05
       p_bo_update_every: 5
       alternative_mode: adaptive
-      preprocess_variant: default
-      clip_factor: 1.5
       max_trial_seconds: 180
   KRG-CASH:
-    max_iterations: 100
     timeout_seconds: 172800
     method_options:
       profile: krg_cash
       profiles_dir: Config/profiles
       meta_feature_source: auto
       preprocess_variant: mfap
-      clip_factor: 1.5
       max_trial_seconds: 900
     second_stage:
       n_warm: 30

@@ -1,5 +1,5 @@
 # 实验配置：krg_cash_mfap_ablation_default_30ds_b100_qwen4
-# 顶层 llm 统一设置连接/解码默认值；methods 为各方法完整配置；数据集见 Config/datasets.yaml。
+# 顶层 llm 统一设置连接/解码默认值；method_defaults 为公共默认；methods 只写方法差异。
 experiment: krg_cash_mfap_ablation_default_30ds_b100_qwen4
 llm:
   api_key_env:
@@ -46,17 +46,17 @@ method_defaults:
     prompts_dir: Methods/_results/prompts
     smac_dir: Methods/_results/outputs/smac3
   config_file_name: '{method}_{dataset}'
+  max_iterations: 100
+  timeout_seconds: 172800
+  method_options:
+    clip_factor: 1.5
+    max_trial_seconds: 900
+    meta_feature_source: auto
+    preprocess_variant: default
+    profile: krg_cash
+    profiles_dir: Config/profiles
 methods:
   KRG-CASH:
-    max_iterations: 100
-    timeout_seconds: 172800
-    method_options:
-      profile: krg_cash
-      profiles_dir: Config/profiles
-      meta_feature_source: auto
-      preprocess_variant: default
-      clip_factor: 1.5
-      max_trial_seconds: 900
     second_stage:
       n_warm: 30
       n_rounds: 14

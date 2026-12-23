@@ -1,6 +1,6 @@
 # 实验配置
 
-本目录按**实验**组织完整配置：每个 YAML 是一个可独立启动的实验，`methods` 块中包含该方法全部运行参数，`method_defaults` 为所有方法共享的数据划分、线程、路径与文件名默认值。
+本目录按**实验**组织完整配置：每个 YAML 是一个可独立启动的实验；`method_defaults` 保存所有方法共享的预算、超时、预处理、数据划分、线程、路径与文件名默认值，`methods` 块只写各方法的差异。
 
 - `main_7methods_30ds_b100_qwen4.yaml`：
   - 7 个方法：`RS / BO / AC / AMG / LLM-CASH / LB-MCTS / KRG-CASH`
