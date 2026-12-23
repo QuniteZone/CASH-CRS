@@ -45,7 +45,7 @@ _VARIANT_ALIASES = {
 
 
 def normalize_variant(value: Any) -> str:
-    """Normalize ``preprocess_variant`` into default/no_clip/smart_clip."""
+    """Normalize ``preprocess_variant`` into default/no_clip/mfap."""
     if value is None:
         return "default"
     key = str(value).strip().lower()

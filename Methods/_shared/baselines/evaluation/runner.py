@@ -314,11 +314,6 @@ def run_experiment(
                 # 这是预算缺口（审计会记录），不应让整个 run 崩掉。
                 "qg-cash", "qg_cash", "qgcash",
                 "qg-cash-v2", "qg_cash_v2", "qgcashv2",
-                "kamg-cash", "kamg_cash", "kamgcash",
-                "kamg-cash-v8", "kamg_cash_v8", "kamgcashv8",
-                "cash-crs-kamg-v9", "cash_crs_kamg_v9",
-                "cash-crs-kamg-v10", "cash_crs_kamg_v10", "cashcrskamgv10",
-                "cash-crs-kamg-v11", "cash_crs_kamg_v11", "cashcrskamgv11",
                 "krg-cash", "krg_cash", "krgcash"}
             if not isinstance(optimizer, AutoCASH) and not is_crs:
                 raise
@@ -482,11 +477,6 @@ def run_experiment(
             "cash-crs", "cash_crs", "cashcrs", "kt-cash", "kt_cash", "ktcash",
             "ktg-cash", "ktg_cash", "ktgcash", "qg-cash", "qg_cash", "qgcash",
             "qg-cash-v2", "qg_cash_v2", "qgcashv2",
-            "kamg-cash", "kamg_cash", "kamgcash",
-            "kamg-cash-v8", "kamg_cash_v8", "kamgcashv8",
-            "cash-crs-kamg-v9", "cash_crs_kamg_v9", "cashcrskamgv9",
-            "cash-crs-kamg-v10", "cash_crs_kamg_v10", "cashcrskamgv10",
-            "cash-crs-kamg-v11", "cash_crs_kamg_v11", "cashcrskamgv11",
             "krg-cash", "krg_cash", "krgcash"}:
         audit_path = out_path.removesuffix(".csv.gz") + ".recommendation.json"
         with open(audit_path, "w", encoding="utf-8") as stream:

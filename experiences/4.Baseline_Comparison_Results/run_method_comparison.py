@@ -318,7 +318,7 @@ def _build_specs(
         supported = METHOD_REGISTRY[name]["task_types"]
         budget = _method_budget(name, config, llm_set)
         timeout = _method_timeout(name, config, args)
-        # 所有检索系方法（CASH-CRS / KT / KTG / QG / KAMG / V8 / V9）都需要
+        # 所有检索系方法（CASH-CRS / KT / KTG / QG / KRG-CASH）都需要
         # 把 profile 传给子进程；不能只给 CASH-CRS 传，否则 plan 里的
         # `profile: cash_crs_kamg_v9` 会被 build_argv 的默认 "default" 覆盖。
         profile_value = (

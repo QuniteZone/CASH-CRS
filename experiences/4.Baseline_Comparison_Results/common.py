@@ -139,44 +139,6 @@ METHOD_REGISTRY: Dict[str, Dict[str, Any]] = {
         "kind": "llm",
         "task_types": {"classification", "regression"},
     },
-    # KAMG-CASH v6：前 50 条 CASH-CRS 队列按序评估 + 10 轮 × 5 条 LLM 生成。
-    # 与 QG-CASH-V2 共用 CASH-CRS 检索 profile 与 LLM API（deepseek-flash）。
-    "KAMG-CASH": {
-        "display": "KAMG-CASH",
-        "run_py": PROJECT_ROOT / "Methods" / "KAMG-CASH" / "run.py",
-        "kind": "llm",
-        "task_types": {"classification", "regression"},
-    },
-    # KAMG-CASH V8：V7 + 状态化知识注入（规则按任务/竞争族/区间筛选，
-    # 地形 best-coverable 锚点、竞争力分槽、相似度×数据集数加权）。
-    "KAMG-CASH-V8": {
-        "display": "KAMG-CASH-v8",
-        "run_py": PROJECT_ROOT / "Methods" / "KAMG-CASH-V8" / "run.py",
-        "kind": "llm",
-        "task_types": {"classification", "regression"},
-    },
-    # CASH-CRS-KAMG-v9：第一阶段 CASH-CRS 队列 + 第二阶段 KAMG-CASH V8。
-    # 数值行为与 V8 相同；单独入口，便于论文中把它作为合并方法。
-    "CASH-CRS-KAMG-V9": {
-        "display": "CASH-CRS-KAMG-v9",
-        "run_py": PROJECT_ROOT / "Methods" / "CASH-CRS-KAMG-v9" / "run.py",
-        "kind": "llm",
-        "task_types": {"classification", "regression"},
-    },
-    # LB-MCTS：树结构 + 每算法 GP + LLM 提案/反思（NeurIPS 2026）。
-    # 无 key 时会自动退化为纯 BO/随机，但仍按 LLM 方法计费口径需要显式确认。
-    "CASH-CRS-KAMG-V10": {
-        "display": "CASH-CRS-KAMG-v10",
-        "run_py": PROJECT_ROOT / "Methods" / "CASH-CRS-KAMG-v10" / "run.py",
-        "kind": "llm",
-        "task_types": {"classification", "regression"},
-    },
-    "CASH-CRS-KAMG-V11": {
-        "display": "CASH-CRS-KAMG-v11",
-        "run_py": PROJECT_ROOT / "Methods" / "CASH-CRS-KAMG-v11" / "run.py",
-        "kind": "llm",
-        "task_types": {"classification", "regression"},
-    },
     "KRG-CASH": {
         "display": "KRG-CASH",
         "run_py": PROJECT_ROOT / "Methods" / "KRG-CASH" / "run.py",
@@ -750,13 +712,10 @@ def build_argv(
     # 同样需要 --profile，否则只会读到 YAML 里的默认值，且提示词会落到共享
     # 目录，无法按 attempt 审计（2026-11-09 阶段 2 消融前补上）。
     if method_name in {"CASH-CRS", "KT-CASH", "KTG-CASH", "QG-CASH",
-                       "QG-CASH-V2", "KAMG-CASH", "KAMG-CASH-V8",
-                       "CASH-CRS-KAMG-V9", "CASH-CRS-KAMG-V10", "CASH-CRS-KAMG-V11",
-                       "KRG-CASH"}:
+                       "QG-CASH-V2", "KRG-CASH"}:
         argv.extend(["--profile", spec.profile or "default"])
     if method_name in {"KT-CASH", "KTG-CASH", "QG-CASH", "QG-CASH-V2",
-                       "KAMG-CASH", "KAMG-CASH-V8", "CASH-CRS-KAMG-V9",
-                       "CASH-CRS-KAMG-V10", "CASH-CRS-KAMG-V11", "KRG-CASH"}:
+                       "KRG-CASH"}:
         # 每个 attempt 独立保存提示词，便于事后审计 LLM 输入。
         argv.extend(["--set", f"paths.prompts_dir={attempt_dir / 'prompts'}"])
 

@@ -16,8 +16,7 @@ Methods/
 ├── CASH-CRS/        # 本研究的 CASH-CRS 方法（方案 A：检索队列）
 ├── KT-CASH/         # 方案 B：检索队列 + 规则表/账本/LLM 在线闭环
 ├── LB-MCTS/         # NeurIPS 2026：树结构 + 每算法 GP + LLM 提案/反思
-├── KAMG-CASH-V8/    # 第二阶段：状态化规则 + 地形 + LLM 生成
-├── CASH-CRS-KAMG-v9/# 第一阶段 CASH-CRS + 第二阶段 KAMG-CASH V8（合并入口）
+├── KRG-CASH/        # 知识引导检索与生成（Knowledge-guided Retrieval and Generation）
 ├── aCTR/            # AutoCTR（补充方法，暂无独立入口）
 ├── _shared/         # 共享内核：core、evaluation、hpo/base 与各方法实现
 ├── _tests/          # 契约测试与端到端测试
@@ -42,6 +41,7 @@ python AMG/run.py
 python LLM-CASH/run.py
 python CASH-CRS/run.py
 python KT-CASH/run.py
+python KRG-CASH/run.py
 python LB-MCTS/run.py
 
 # 全部基线统一跑批（计划见 Config/methods/run_all.yaml）

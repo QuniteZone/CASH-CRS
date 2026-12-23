@@ -56,21 +56,6 @@ _METHOD_ALIASES = {
     "qgen-cash": "QG-CASH", "qgen_cash": "QG-CASH", "qgencash": "QG-CASH",
     "qg-cash-v2": "QG-CASH-V2", "qg_cash_v2": "QG-CASH-V2",
     "qgcashv2": "QG-CASH-V2", "qgen-cash-v2": "QG-CASH-V2",
-    "kamg-cash": "KAMG-CASH", "kamg_cash": "KAMG-CASH",
-    "kamgcash": "KAMG-CASH",
-    "kamg-cash-v8": "KAMG-CASH-V8", "kamg_cash_v8": "KAMG-CASH-V8",
-    "kamgcashv8": "KAMG-CASH-V8", "kamg-cash-8": "KAMG-CASH-V8",
-    "cash-crs-kamg-v9": "CASH-CRS-KAMG-V9",
-    "cash_crs_kamg_v9": "CASH-CRS-KAMG-V9",
-    "cashcrskamgv9": "CASH-CRS-KAMG-V9",
-    "cash-crs-kamg": "CASH-CRS-KAMG-V9",
-    "cash_crs_kamg": "CASH-CRS-KAMG-V9",
-    "cash-crs-kamg-v10": "CASH-CRS-KAMG-V10",
-    "cash_crs_kamg_v10": "CASH-CRS-KAMG-V10",
-    "cashcrskamgv10": "CASH-CRS-KAMG-V10",
-    "cash-crs-kamg-v11": "CASH-CRS-KAMG-V11",
-    "cash_crs_kamg_v11": "CASH-CRS-KAMG-V11",
-    "cashcrskamgv11": "CASH-CRS-KAMG-V11",
     "krg-cash": "KRG-CASH",
     "krg_cash": "KRG-CASH",
     "krgcash": "KRG-CASH",
@@ -81,23 +66,17 @@ _CONFIG_SLUGS = {
     "RS": "rs", "BO": "bo", "HB": "hb", "AC": "ac", "AMG": "amg",
     "ACTR": "actr", "LLMCASH": "llm_cash", "CASH-CRS": "cash_crs",
     "KT-CASH": "kt_cash", "KTG-CASH": "ktg_cash", "QG-CASH": "qg_cash",
-    "QG-CASH-V2": "qg_cash_v2", "KAMG-CASH": "kamg_cash",
-    "KAMG-CASH-V8": "kamg_cash_v8",
-    "CASH-CRS-KAMG-V9": "cash_crs_kamg_v9",
-    "CASH-CRS-KAMG-V10": "cash_crs_kamg_v10",
-    "CASH-CRS-KAMG-V11": "cash_crs_kamg_v11",
+    "QG-CASH-V2": "qg_cash_v2",
     "KRG-CASH": "krg_cash",
     "LB-MCTS": "lb_mcts",
 }
 
 # 需要“检索配置档”（Config/cash_crs/profiles/*.yaml）的方法。
-# KT-CASH / KTG-CASH / QG-CASH / KAMG-CASH 复用同一套检索 profile，只是
+# KT-CASH / KTG-CASH / QG-CASH / KRG-CASH 复用同一套检索 profile，只是
 # 第二阶段从“队列耗尽即停”换成规则表 / 知识地形 / 槽位化生成 / 队列+LLM
 # 十轮的在线闭环。
 PROFILE_METHODS = frozenset({"CASH-CRS", "KT-CASH", "KTG-CASH", "QG-CASH",
-                             "QG-CASH-V2", "KAMG-CASH", "KAMG-CASH-V8",
-                             "CASH-CRS-KAMG-V9", "CASH-CRS-KAMG-V10",
-                             "CASH-CRS-KAMG-V11", "KRG-CASH"})
+                             "QG-CASH-V2", "KRG-CASH"})
 
 KRG_CASH_METHOD_DIR = PROJECT_ROOT / "Methods" / "KRG-CASH"
 
@@ -600,9 +579,7 @@ def build_constructor_options(
                 result[key] = str(_resolve_path(result[key]))
         return result
 
-    if method_name in {"KTG-CASH", "QG-CASH", "QG-CASH-V2", "KAMG-CASH",
-                       "KAMG-CASH-V8", "CASH-CRS-KAMG-V9", "CASH-CRS-KAMG-V10",
-                       "CASH-CRS-KAMG-V11", "KRG-CASH"}:
+    if method_name in {"KTG-CASH", "QG-CASH", "QG-CASH-V2", "KRG-CASH"}:
         allowed = {
             # 第一阶段（与 CASH-CRS 相同）
             "kb_path", "index_path", "meta_cache_path", "meta_feature_source",
@@ -617,11 +594,11 @@ def build_constructor_options(
             "repair_attempts", "llm_seed", "require_llm",
             "save_prompt", "temperature", "max_tokens",
             "rule_table_path",
-            # KAMG-CASH 专属：队列热身、窗口、渲染上限、离线元数据。
+            # KRG-CASH 专属：队列热身、窗口、渲染上限、离线元数据。
             "n_warm", "candidate_window", "candidate_step", "max_families",
             "max_directions", "max_sparse_regions", "dataset_meta_path",
             "rules_path", "random_fill",
-            # KAMG-CASH V8 knowledge-layer switches.
+            # 知识层开关。
             "compat_v7", "rule_task_filter", "rule_family_filter",
             "rule_interval_filter", "rule_max_rendered",
             "rule_evidence_policy", "rule_min_direct", "family_policy",
@@ -673,9 +650,7 @@ def llm_env_names(config: Mapping[str, Any], method: str) -> list[str]:
     if canonical_method_name(method) == "AMG":
         return ["AMG_API_KEY", "DEEPSEEK_API_KEY", "OPENAI_API_KEY"]
     if canonical_method_name(method) in {"KTG-CASH", "QG-CASH", "QG-CASH-V2",
-                                         "KAMG-CASH", "KAMG-CASH-V8",
-                                         "CASH-CRS-KAMG-V9", "CASH-CRS-KAMG-V10",
-                                         "CASH-CRS-KAMG-V11", "KRG-CASH"}:
+                                         "KRG-CASH"}:
         return ["DEEPSEEK_API_KEY", "KTG_CASH_API_KEY", "OPENAI_API_KEY"]
     if canonical_method_name(method) == "LB-MCTS":
         return ["LB_MCTS_API_KEY", "DEEPSEEK_API_KEY", "OPENAI_API_KEY"]
@@ -778,28 +753,7 @@ def configure_llm_module(method: str, config: Mapping[str, Any]) -> dict:
             prompt_dir=(config.get("paths") or {}).get("prompts_dir"),
         )
 
-    elif method_name in {"CASH-CRS-KAMG-V9", "CASH-CRS-KAMG-V10", "CASH-CRS-KAMG-V11"}:
-        # V9/V10/V11 使用自己的 vendored transport，不依赖 KTG-CASH 方法包。
-        from importlib import import_module
-        _pkg = ("CASH-CRS-KAMG-v9" if method_name == "CASH-CRS-KAMG-V9"
-                else "CASH-CRS-KAMG-v10" if method_name == "CASH-CRS-KAMG-V10"
-                else "CASH-CRS-KAMG-v11")
-        transport = import_module(
-            f"baselines.hpo.{_pkg}.ktg_transport")
-        transport.configure(
-            api_key=api_key or None,
-            base_url=options.get("api_base"),
-            model=options.get("model"),
-            temperature=options.get("temperature"),
-            max_tokens=options.get("max_tokens"),
-            timeout=options.get("timeout"),
-            max_retries=options.get("max_retries"),
-            save_prompt=options.get("save_prompt"),
-            prompt_dir=(config.get("paths") or {}).get("prompts_dir"),
-        )
-
-    elif method_name in {"KTG-CASH", "QG-CASH", "QG-CASH-V2", "KAMG-CASH",
-                         "KAMG-CASH-V8"}:
+    elif method_name in {"KTG-CASH", "QG-CASH", "QG-CASH-V2"}:
         # 生成层的凭据同样只从环境变量读取；运行期 _ensure_stage2 会再确认
         # 一次（require_llm=true 时缺 key 直接失败）。QG-CASH 的 generate
         # 只是 KTG 调用层的薄封装，configure 落在同一组模块级变量上。
@@ -1000,9 +954,7 @@ def prepare_run(
         profile_config, profile_path = load_cash_crs_profile(config)
         profile_config = apply_overrides(profile_config, profile_overrides)
         if method_name in {"KT-CASH", "KTG-CASH", "QG-CASH", "QG-CASH-V2",
-                           "KAMG-CASH", "KAMG-CASH-V8",
-                           "CASH-CRS-KAMG-V9", "CASH-CRS-KAMG-V10",
-                           "CASH-CRS-KAMG-V11", "KRG-CASH"}:
+                           "KRG-CASH"}:
             # 第二阶段设置写在 Config/methods/<slug>.yaml 的 second_stage 段，
             # 不属于检索 profile；这里合并进运行时配置字典。
             profile_config = dict(profile_config)
@@ -1094,9 +1046,7 @@ def run_method_cli(
     # 先写快照，失败时也能看到本次实际使用的配置。
     llm_diagnostics = None
     if method_name in {"AMG", "LLMCASH", "KT-CASH", "KTG-CASH", "QG-CASH",
-                       "QG-CASH-V2", "KAMG-CASH", "KAMG-CASH-V8",
-                       "CASH-CRS-KAMG-V9", "CASH-CRS-KAMG-V10",
-                       "CASH-CRS-KAMG-V11", "KRG-CASH", "LB-MCTS"}:
+                       "QG-CASH-V2", "KRG-CASH", "LB-MCTS"}:
         llm_diagnostics = configure_llm_module(method_name, config)
         if method_name == "LLMCASH":
             # 提示词目录在构造 LLMCASH 时由模块读取；无论是否配置密钥都要先设置。
@@ -1137,9 +1087,7 @@ def run_method_cli(
     elif method_name == "CASH-CRS":
         kwargs["cash_crs_options"] = dict(prepared["constructor_options"])
     elif method_name in {"BO", "HB", "AC", "AMG", "KT-CASH", "KTG-CASH",
-                         "QG-CASH", "QG-CASH-V2", "KAMG-CASH",
-                         "KAMG-CASH-V8", "CASH-CRS-KAMG-V9", "CASH-CRS-KAMG-V10",
-                         "CASH-CRS-KAMG-V11", "KRG-CASH"}:
+                         "QG-CASH", "QG-CASH-V2", "KRG-CASH"}:
         # 这些方法由工厂从 exp_config.method_options 读取构造参数。
         exp_config.method_options.update(prepared["constructor_options"])
         if method_name == "HB" and prepared["constructor_options"].get("output_dir"):
