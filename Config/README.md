@@ -6,7 +6,7 @@
 
 ```text
 Config/
-├── default.yaml                     # 检索基座：知识库路径、元特征、归一化、检索默认值
+├── default.yaml                     # KRG-CASH profile 基座：路径、元特征权重、归一化
 ├── datasets.yaml                    # 唯一数据集目录：30 个基准数据集（14 分类 / 16 回归）
 ├── experiments/                     # 按实验组织的完整配置（一个实验一个 YAML）
 │   ├── main_7methods_30ds_b100_qwen4.yaml
@@ -16,12 +16,11 @@ Config/
 ├── profiles/                        # KRG-CASH 检索 profile
 │   ├── krg_cash.yaml
 │   └── README.md
-├── assets/                          # 只读资产（相似度系数等历史资产）
-├── settings.py                      # 早期兼容设置
+├── assets/                          # 权重说明（实际权重在 default.yaml）
 └── environment.paper.json           # 复现环境记录
 ```
 
-所有实验配置都采用**实验级**组织方式：主实验在一个 YAML 中给出全部 7 个方法的完整配置，MFAP 消融按 `default / no_clip / mfap` 三臂分别放在 `Config/experiments/` 中，不再维护 `Config/methods/<method>.yaml`。
+实验配置按实验组织：主实验与 MFAP 三臂消融各一个 YAML。
 
 ## 快速启动
 

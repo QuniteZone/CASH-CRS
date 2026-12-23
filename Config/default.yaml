@@ -1,112 +1,22 @@
-# ===================================================================
-# CASH 项目全局配置
-# ===================================================================
-# 此文件集中管理所有配置项，替代散落在各处的硬编码常量。
-# 路径支持相对路径（相对于项目根目录）。
-# 敏感信息使用 ${ENV_VAR} 占位符，由环境变量注入。
-# ===================================================================
-# 注意：experiences 子目录中的实验配置已合并至此文件。
-# 旧文件 experiences/*/config/default.yaml 不再维护，请勿创建重复配置。
-#
-# Config/ 目录分工：
-#   default.yaml            项目级流水线（知识库、元特征、检索、数据集划分）
-#   datasets.yaml           Methods 使用的数据集目录
-#   experiments/*.yaml      按实验组织的完整方法配置（主实验 / 消融）
-#   profiles/*.yaml  KRG-CASH 检索配置档（继承本文件）
-#   assets/                 模型权重系数等只读资产
-# ===================================================================
+# KRG-CASH 检索 profile 公共基座（Config/profiles/krg_cash.yaml 继承本文件）。
+# 只保留当前运行实际读取的字段；旧项目配置见 文档资料/旧配置备份/。
 
-# ── 项目 / 实验信息 ──
-experiment:
-  name: "CASH Research - CRS Hyperparameter Optimization"
-  version: "3.0"
-  description: "网格搜索确定最优(α, β, γ)"
-
-# ── 目录路径 ──
 paths:
-  data_dir: "DATA"
-  source_datasets_dir: "DATA/SourceDatasets"
-  storage_dir: "DATA/Storage"
-  meta_features_dir: "MetaFeatures"
   sqlite_db: "DATA/Storage/cash_kb.db"
-  faiss_index: "DATA/Storage/faiss_index/cash_kb.index"
-  parquet_store: "DATA/Storage/parquet_store"
+  kb_index: "DATA/Storage/kb_index.pkl"
   meta_cache: "DATA/raw_sources/data/Meta_Features_Cache_20260629_024012.json"
   meta_norm_cache: "DATA/raw_sources/data/Meta_Features_Norm_Cache_20260629_041033.json"
   raw_sources_data: "DATA/raw_sources/data"
-  kb_index: "DATA/Storage/kb_index.pkl"
-  model_weight_coeff: "Config/assets/model_weight_coeff.json"
 
-  # ── CRS 实验路径(相对于项目根目录) ──
-  Experimental_HPO_Results_OutPut: "experiences/2.CRSHyperparameterOptimization/EX_Results"
-  OutPut_Filename: "20260719第三十一次实验_35多视图_2_50_100_调参_新知识库2"
-  EX_Cache: "cache" #元数据缓存（均存入上述Results_OutPut目录下）
-  test_sets: "test_sets.json" #均存入上述Results_OutPut目录下
-  weight_groups: "weight_groups.json" #均存入上述Results_OutPut目录下
-  pipeline_status: "pipeline_status.json" #均存入上述Results_OutPut目录下
-  phase2_dir: "phase2_recommendations" #均存入上述Results_OutPut目录下
-  phase3_dir: "phase3_evaluations" #均存入上述Results_OutPut目录下
-  phase4_dir: "phase4_results" #均存入上述Results_OutPut目录下
-  log_dir: "logs" #均存入上述Results_OutPut目录下
-
-# ── LLM 配置 ──
-llm:
-  api_key: "${CASH_LLM_API_KEY}"
-  api_base: "https://api.openai-proxy.org/v1"
-  model: "gpt-5-mini-2025-08-07"
-  max_tokens: 16000
-  temperature: 0.5
-
-
-
-# ── 数据集配置 ──
-datasets:
-  #是否启动难度因素评估
-  difficulty_evaluation:
-    enabled: true
-    EVmodel_config:
-      # 评估协议与 Baselines 完全一致（见 baselines/evaluation/runner.py）：
-      # dev 80% / test 20%，单 seed（与 9_01_data_balancing.py 的
-      # random_state=42 统一）。不做降采样、列数上限、PCA 或标准化。
-      seed: 42
-      test_size: 0.2
-      parallel_workers: 32
-      XGBoost:
-        n_estimators: 100
-        max_depth: 6
-        learning_rate: 0.1
-        random_state: 42
-      RandomForest:
-        n_estimators: 100
-        max_depth: 10
-        random_state: 42
-  source_dir: "DATA/SourceDatasets"
-  total_count: 423
-  test_count: 100 # 测试集数量，常规是100，当大于total_count时，则全部数据作为测试集
-  random_seed: 42
-
-# ── 并行处理配置 ──
-processing:
-  n_workers: 24  # 元特征提取/归一化并行 Worker 数
-
-# ── 元特征归一化配置 ──
 normalization:
-  lower_percentile: 1     # 去极值下限百分位
-  upper_percentile: 99    # 去极值上限百分位
   clip_min: 0.0
   clip_max: 1.0
 
-
+# 当前生效的六视图权重（landmark / information_theoretic / complexity /
+# model_structure / simple_statistical / statistical_distribution）。
 meta_features:
-  # ★ 当前实际生效的检索权重（KRG-CASH multi_view 主实验与 MFAP 消融使用本段）。
-  # 六个视图顺序：landmark / information_theoretic / complexity /
-  #                model_structure / simple_statistical / statistical_distribution
-  # weights: [0.15,0.25,0.10,0.10,0.25,0.15]  # 未调参参考
-  weights: [0.5147,0.5068,-0.9821,1.4397,1.9147,-0.9397]  # 当前生效权重
-  # 六个视图的权重，依次是landmark、信息论（information_theoretic）、复杂度（complexity）、模型结构（model_structure）、简单统计（simple_statistical）、统计分布（statistical_distribution）
-  exp_decay_weight: 0.05 # 指数衰减权重
+  weights: [0.5147, 0.5068, -0.9821, 1.4397, 1.9147, -0.9397]
   feature_views:
-    feature_nums: 35
     landmark_view:
       feature: elite_nn_p3, linear_discr_p3, naive_bayes_p3, decision_tree_p3, random_node_p2
     information_theoretic_views:
@@ -120,71 +30,5 @@ meta_features:
     statistical_distribution_views:
       feature: skewness_sd, mean_min, sd_sd, var_min, cor_median, cov_mean, cov_sd, cov_median
 
-
-# ── 元特征维度精简配置 ──
-# enabled: false → 使用全部特征（加权线性差分仅使用 model_weight_coeff 中有权重的特征）
 feature_selection:
   enabled: false
-
-# ── CRS 检索配置 ──
-# 方法运行时的默认检索参数；KRG-CASH 可通过 Config/profiles/*.yaml 覆盖。
-retrieval:
-  top_k_sim: 50          # Phase 1: 按相似度检索最相似的多少个数据集
-  top_k_config: 50       # 目标可执行推荐数；适配失败会从后续排名回填
-  n_push: 2              # 每个源数据集最多几个“成功入队”的配置（失败不占名额）
-  algorithm_n_push: null # 每个 canonical 算法家族最多几个“成功入队”配置；null 表示不限制
-  leave_one_out: true    # 是否开启 Leave-One-Out（排除目标同系列数据集）
-  similarity_decay: 0.1  # 多视图相似度的指数衰减系数（原始实现为 0.1）
-
-# ── 基线算法 ──
-baseline:
-  default_algorithms: ["RandomForest", "XGBoost", "SVM", "LogisticRegression", "MLP"]
-  algorithm_configs:
-    XGBoost:
-      n_estimators: 100
-      max_depth: 6
-      learning_rate: 0.1
-      random_state: 42
-    RandomForest:
-      n_estimators: 100
-      max_depth: 10
-      random_state: 42
-    SVM:
-      C: 1.0
-      kernel: rbf
-      random_state: 42
-    LogisticRegression:
-      C: 1.0
-      max_iter: 1000
-      random_state: 42
-    MLP:
-      hidden_layer_sizes: [100]
-      max_iter: 300
-      random_state: 42
-  random_samples: 3
-
-# ── 模型评估配置（⚠️ 已废弃）──
-# 仅被 Utils/algorithm_evaluator.py（旧评估器）读取。
-# 正式难度评估请使用 datasets.difficulty_evaluation.EVmodel_config；
-# 2.0 已改为直接复用 Baselines 框架，不再读取本节。
-evaluation:
-  n_repeats: 3
-  n_jobs: 2
-  seeds: [42, 7, 15]
-  test_size: 0.2
-  timeout_minutes: 25
-  parallel_workers: 32
-  device: "cpu"
-  max_rows: 10000
-  max_cols: 300
-  random_samples: 3
-
-
-# ── 评分配置 ──
-scoring:
-  primary_metric: "AvgRealPerf@5"
-  metrics: ["AvgRealPerf@1", "AvgRealPerf@3", "AvgRealPerf@5", "AvgRealPerf@10",
-            "BestRealPerf@1", "BestRealPerf@3", "BestRealPerf@5", "BestRealPerf@10"]
-  normalization: "min_max"
-
-

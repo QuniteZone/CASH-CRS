@@ -13,14 +13,14 @@ KRG-CASH 在 `Config/experiments/main_7methods_30ds_b100_qwen4.yaml` 的 `method
 ## 覆盖关系
 
 ```
-Config/default.yaml 的 retrieval / meta_features / feature_selection / normalization / paths
-        ↓ 被 profile 覆盖
-Config/profiles/krg_cash.yaml
+Config/default.yaml 的 paths / meta_features / normalization / feature_selection
+        ↓ 被 profile 继承
+Config/profiles/krg_cash.yaml（定义 retrieval 参数）
         ↓ 被命令行覆盖
 --set retrieval.top_k_sim=...
 ```
 
-知识库、元特征权重、归一化设置只在 `Config/default.yaml` 维护一份，profile 通过 `extends` 继承。
+路径、元特征权重、归一化与特征选择设置在 `Config/default.yaml` 维护；检索参数在 `krg_cash.yaml` 维护。
 
 ## 使用方法
 
