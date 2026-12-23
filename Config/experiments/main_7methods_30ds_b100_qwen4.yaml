@@ -60,6 +60,7 @@ method_defaults:
   method_options:
     clip_factor: 1.5
     preprocess_variant: default
+    max_trial_seconds: 900
 methods:
   RS: {}
   BO:
@@ -72,7 +73,6 @@ methods:
       gp_alpha: 0.001
       gp_n_restarts_optimizer: 2
   AC:
-    timeout_seconds: 21600
     method_options:
       allow_target_overlap: false
       ga:
@@ -88,12 +88,10 @@ methods:
     paths:
       assets_dir: Methods/AC/assets_cash_kb
   AMG:
-    timeout_seconds: 28800
     method_options:
       one_shot: false
       use_feedback: true
   LLM-CASH:
-    timeout_seconds: 21600
     method_options:
       mode: meta_informed
       n_configs_per_query: 10
@@ -135,15 +133,12 @@ methods:
       p_bo_eps: 0.05
       p_bo_update_every: 5
       alternative_mode: adaptive
-      max_trial_seconds: 180
   KRG-CASH:
-    timeout_seconds: 172800
     method_options:
       profile: krg_cash
       profiles_dir: Config/profiles
       meta_feature_source: auto
       preprocess_variant: mfap
-      max_trial_seconds: 900
     second_stage:
       n_warm: 30
       n_rounds: 14

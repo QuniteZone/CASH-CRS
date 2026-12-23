@@ -697,7 +697,7 @@ xgboost
 | 第一阶段检索与队列 | `profile=krg_cash`；`similarity_mode=multi_view`；`top_k_sim=50`；`top_k_config=50`；`n_push=2`；`leave_one_out=true`；`similarity_decay=0.1`；`cross_task=true`；`selection_mode=fusion`；`dedup_configurations=true`；`quality_field=nps`（回归）/ `config_quality`（分类）；`per_source_limit=20`（分类，回归为 `null`）；`per_source_family_limit=3`（回归，分类为 `null`）；`algorithm_n_push=15`（回归，分类为 `null`）；分类融合权重 0.97/0.02/0.01/0.00 + 8 个跨家族多样性槽；回归融合权重 0.20/0.05/0.05/0.70，容量区间 `[10,300]`；`second_stage.n_warm=30` |
 | 知识层渲染 | `max_families=3`、`max_directions=8`、`max_sparse_regions=2`、`shrinkage_lambda=3.0`、`explore_slots=1`、`rule_max_rendered=18`、`rule_evidence_policy=annotate`、`family_policy=competitive`、`anchor_policy=best_coverable`、`source_policy=expanded`、`source_top_k=6`、`aggregate_weight=similarity`、`record_cap=200`、`skip_empty_families=true` |
 | 预处理（MFAP） | `method_options.preprocess_variant=mfap`（MFAP 实现名）；`clip_factor=1.5`；共享阶段仅插补/编码；MFAP 在模型适配阶段仅对数值特征列裁剪：树族不裁剪，非树族拟合 `_OutlierClipper` |
-| 超时与重试 | `method_options.max_trial_seconds=900`；LLM `timeout=600`；`max_retries=3`；全量运行级 `timeout_seconds=172800` |
+| 超时与重试 | `method_options.max_trial_seconds=900`（所有方法统一）；LLM `timeout=600`；`max_retries=3`；运行级 `timeout_seconds=36000`（所有方法统一） |
 | 运行资源 | `runtime.model_threads=1`；`CASH_MODEL_THREADS=1`；`CUDA_VISIBLE_DEVICES` **不设置**（避免 XGBoost CUDA 探测导致单 trial 极慢） |
 | 选择准则 | 分类 $(1-\mathrm{Accuracy},\mathrm{LogLoss})$；回归 $(\mathrm{MSE},\mathrm{MAE})$ |
 | 全量完成情况 | 本文方法：90/90 成功，0 失败，0 超时；三 LLM 基线在本文实验中 270/270 完成，成功 255 / 失败 3 / 超时 12（复制 RS/BO/AC 后共 471 个成功运行） |
