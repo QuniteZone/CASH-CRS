@@ -456,47 +456,89 @@ $$
 
 # 参考文献
 
-\[1\] Thornton C, Hutter F, Hoos H H, et al. Auto-WEKA: Combined selection and hyperparameter optimization of classification algorithms\[C\]//Proceedings of the 19th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining. New York: ACM, 2013: 847-855. DOI: 10.1145/2487575.2487629.
+\[
+1
+\]
 
-\[2\] Wang C, Wang H, Mu T, et al. Auto-Model: Utilizing research papers and HPO techniques to deal with the CASH problem\[C\]//2020 IEEE 36th International Conference on Data Engineering (ICDE). IEEE, 2020: 1906-1909. DOI: 10.1109/ICDE48307.2020.00200.
+\[
+2
+\]
 
-\[3\] Mu T, Wang H, Wang C, et al. Auto-CASH: A meta-learning embedding approach for autonomous classification algorithm selection\[J\]. Information Sciences, 2022, 591: 344-364.
+\[
+3
+\]
 
-\[4\] Mu T, Wang H, Liang C, et al. Auto-TSF: Towards proxy-model-based meta-learning for automatic time series forecasting algorithm selection\[C\]//2025 IEEE 41st International Conference on Data Engineering (ICDE). IEEE, 2025: 487-500.
+\[
+4
+\]
 
-\[5\] Bergstra J, Bengio Y. Random search for hyper-parameter optimization\[J\]. Journal of Machine Learning Research, 2012, 13(2): 281-305.
+\[
+5
+\]
 
-\[6\] Garrido-Merchán E C, Hernández-Lobato D. Dealing with categorical and integer-valued variables in Bayesian optimization with Gaussian processes\[J\]. Neurocomputing, 2020, 380: 20-35.
+\[
+6
+\]
 
-\[7\] Lindauer M, Eggensperger K, Feurer M, et al. SMAC3: A versatile Bayesian optimization package for hyperparameter optimization\[J\]. Journal of Machine Learning Research, 2022, 23(54): 1-9.
+\[
+7
+\]
 
-\[8\] El Hili Y A, Thomas A, Tiomoko M, et al. LLMs as in-context meta-learners for model and hyperparameter selection\[EB/OL\]. arXiv:2510.26510, 2025. https://arxiv.org/abs/2510.26510.
+\[
+8
+\]
 
-\[9\] de Souza L A C, Sammarco M, Achir N, et al. AutoMHS-GPT: Automated model and hyperparameter selection with generative pre-trained model\[C\]//2024 IEEE 13th International Conference on Cloud Networking (CloudNet). IEEE, 2024: 1-8.
+\[
+9
+\]
 
-\[10\] Yang C, Wang X, Lu Y, et al. Large language models as optimizers\[C\]//The Twelfth International Conference on Learning Representations (ICLR). 2024. arXiv:2309.03409. https://arxiv.org/abs/2309.03409.
+\[
+10
+\]
 
-\[11\] Breiman L. Random forests\[J\]. Machine Learning, 2001, 45(1): 5-32.
+\[
+11
+\]
 
-\[12\] Geurts P, Ernst D, Wehenkel L. Extremely randomized trees\[J\]. Machine Learning, 2006, 63(1): 3-42.
+\[
+12
+\]
 
-\[13\] Friedman J H. Greedy function approximation: A gradient boosting machine\[J\]. The Annals of Statistics, 2001, 29(5): 1189-1232.
+\[
+13
+\]
 
-\[14\] Chen T, Guestrin C. XGBoost: A scalable tree boosting system\[C\]//Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining. New York: ACM, 2016: 785-794.
+\[
+14
+\]
 
-\[15\] Ke G, Meng Q, Finley T, et al. LightGBM: A highly efficient gradient boosting decision tree\[C\]//Advances in Neural Information Processing Systems 30 (NeurIPS). 2017: 3146-3154.
+\[
+15
+\]
 
-\[16\] Prokhorenkova L, Gusev G, Vorobev A, et al. CatBoost: Unbiased boosting with categorical features\[C\]//Advances in Neural Information Processing Systems 31 (NeurIPS). 2018: 6638-6648.
+\[
+16
+\]
 
-\[17\] Xu B, Qian W, Tung L, et al. Tree-structured synergy of large language models and Bayesian optimization for efficient CASH\[C\]//Advances in Neural Information Processing Systems (NeurIPS). 2026. arXiv:2601.12355. https://arxiv.org/abs/2601.12355.
+\[
+17
+\]
 
-\[18\] Wilcoxon F. Individual comparisons by ranking methods\[J\]. Biometrics Bulletin, 1945, 1(6): 80-83.
+\[
+18
+\]
 
-\[19\] Holm S. A simple sequentially rejective multiple test procedure\[J\]. Scandinavian Journal of Statistics, 1979, 6(2): 65-70.
+\[
+19
+\]
 
-\[20\] Feurer M, Klein A, Eggensperger K, et al. Efficient and robust automated machine learning\[C\]//Advances in Neural Information Processing Systems 28 (NeurIPS). 2015: 2962-2970.
+\[
+20
+\]
 
-\[21\] Hutter F, Kotthoff L, Vanschoren J, eds. Automated Machine Learning: Methods, Systems, Challenges\[M\]. Cham: Springer, 2019. DOI: 10.1007/978-3-030-05318-5.
+\[
+21
+\]
 
 ---
 
@@ -627,9 +669,9 @@ xgboost
 
 | 环节 | 实现 |
 | --- | --- |
-| 方法运行时 | `Methods/KRG-CASH/krg_cash/`（`optimizer.py`、`retrieval_runtime.py`、`rules.py`、`rule_evidence.py`、`terrain.py`、`prompt.py`、`generate.py`、`landscape.py`、`space.py`、`profile.py` 等；自包含，不继承其他方法包） |
+| 方法运行时 | `Methods/_shared/baselines/hpo/krg_cash/`（`optimizer.py`、`retrieval_runtime.py`、`rules.py`、`rule_evidence.py`、`terrain.py`、`prompt.py`、`generate.py`、`landscape.py`、`space.py`、`profile.py` 等）；共享适配入口 `Methods/_shared/baselines/hpo/KRG-CASH.py`；入口 `Methods/KRG-CASH/run.py`（与其他方法一致，调用共享 `run_method_cli`） |
 | 历史知识库构建 | `DATA/raw_sources/pipelines/1.VerifyDocumentConsistency.py`、`1.2.CheckDatasetTaskType.py`、`1.3.FilterRecords.py`、`2.0.PrecomputeDatasetScores.py`、`2.1.ProcessRecordData.py`、`2.5.Extract_Data_FE.py`、`2.6.FeatureJsonNormalize.py`、`9_01_data_balancing.py`、`9_02_RunResult_exchange.py`、`3.Build_CASH_KB.py`（共享归一化与评分逻辑见 `_pipeline_common.py`）；产物为 `DATA/Storage/cash_kb.db`、`DATA/Storage/kb_index.pkl` 与 `DATA/raw_sources/data/Meta_Features_Norm_Cache_20260629_041033.json` |
-| 第一阶段检索模块 | `Methods/KRG-CASH/krg_cash/retrieval_runtime.py`（六视图相似度、候选池、融合排序、适配与队列构建）；`DATA/Storage/cash_kb.db` 与 `DATA/Storage/kb_index.pkl`（历史配置库）；`MetaFeatures/extractor.py`（目标元特征抽取）；`Methods/_shared/baselines/core/historical_config.py`（历史配置适配层）；`Config/default.yaml`（元特征视图与权重） |
+| 第一阶段检索模块 | `Methods/_shared/baselines/hpo/krg_cash/retrieval_runtime.py`（六视图相似度、候选池、融合排序、适配与队列构建）；`DATA/Storage/cash_kb.db` 与 `DATA/Storage/kb_index.pkl`（历史配置库）；`MetaFeatures/extractor.py`（目标元特征抽取）；`Methods/_shared/baselines/core/historical_config.py`（历史配置适配层）；`Config/default.yaml`（元特征视图与权重） |
 | 方法入口与配置 | `Methods/KRG-CASH/run.py`；`Config/methods/krg_cash.yaml`（方法默认配置）；`Config/cash_crs/profiles/krg_cash.yaml`（检索 profile）；`Config/default.yaml`（元特征基座） |
 | 标准全量实验计划 | `experiences/4.Baseline_Comparison_Results/configs/krg_cash/main_7methods_30ds_b100_qwen4.yaml`（7 方法统一计划；MFAP 三臂消融见同目录 `ablation_*.yaml`） |
 | MFAP 实现 | `Methods/_shared/baselines/core/mfap.py`（`TREE_MODEL_FAMILIES`、`normalize_variant`、`resolve_clip_policy`、`apply_mfap_clipping`：模型适配阶段按 `default/no_clip/mfap` 决定是否裁剪数值特征列）；`Methods/_shared/baselines/core/data.py`（共享阶段仅 `SimpleImputer + OrdinalEncoder`，`feature_layout` 记录数值列边界；`_OutlierClipper` 作为 MFAP 工具保留）；`Methods/_shared/baselines/core/trainer.py`（`train_model` / `predict_with_config` 调用 MFAP）；`Methods/_shared/baselines/evaluation/runner.py`（把 `feature_layout` 的 `numeric_feature_count` 传给 `RunJob`，记录 policy 与数值特征数） |
@@ -646,7 +688,7 @@ xgboost
 
 | 项 | 取值 |
 | --- | --- |
-| 方法名 | `KRG-CASH`（论文方法名；代码目录 `Methods/KRG-CASH`，配置与 profile 统一为 `krg_cash`） |
+| 方法名 | `KRG-CASH`（论文方法名；入口 `Methods/KRG-CASH/run.py`，共享实现 `Methods/_shared/baselines/hpo/krg_cash/`，配置与 profile 统一为 `krg_cash`） |
 | 总预算 | 100 次验证评估 = **队列 30 + 14 轮 × 5 条 LLM** |
 | 数据集与种子 | Benchmark V3 固定 30 个数据集（14 分类 / 16 回归）；随机种子 42 / 43 / 44 |
 | 模型与接口 | `qwen4-35b-a3b`，OpenAI 兼容端点；API key 仅由环境变量注入，不写入配置文件/日志/prompt |

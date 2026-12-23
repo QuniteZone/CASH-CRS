@@ -22,7 +22,7 @@ from typing import Any, Iterable, Mapping, Optional
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[5]
 DEFAULT_DB = ROOT / "DATA" / "Knowledge" / "ktg_cash" / "v1" / "blocks.holdout.db"
 DEFAULT_FAMILIES = ROOT / "DATA" / "Knowledge" / "ktg_cash" / "families.yaml"
 DEFAULT_INTERVALS = ROOT / "DATA" / "Knowledge" / "ktg_cash" / "intervals.yaml"

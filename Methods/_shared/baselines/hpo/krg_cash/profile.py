@@ -11,7 +11,7 @@ from typing import Any, Mapping, Optional
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[5]
 DEFAULT_META_PATH = ROOT / "DATA" / "Knowledge" / "kamg_cash" / "dataset_meta.yaml"
 
 

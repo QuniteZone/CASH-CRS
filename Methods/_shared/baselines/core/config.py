@@ -65,15 +65,6 @@ _CONFIG_SLUGS = {
 # 需要“检索配置档”（Config/cash_crs/profiles/*.yaml）的方法。
 PROFILE_METHODS = frozenset({"KRG-CASH"})
 
-KRG_CASH_METHOD_DIR = PROJECT_ROOT / "Methods" / "KRG-CASH"
-
-
-def ensure_krg_cash_importable() -> None:
-    """Put Methods/KRG-CASH on sys.path so ``krg_cash`` can be imported."""
-    import sys
-    path = str(KRG_CASH_METHOD_DIR)
-    if path not in sys.path:
-        sys.path.insert(0, path)
 
 # 检索方法的 --set 前缀：这些配置属于检索/YAML 层，而不是方法参数层。
 CASH_CRS_CONFIG_ROOTS = frozenset({
@@ -665,10 +656,9 @@ def configure_llm_module(method: str, config: Mapping[str, Any]) -> dict:
         )
 
     elif method_name == "KRG-CASH":
-        # KRG-CASH 自有包内的 transport，不依赖其他方法包。
-        ensure_krg_cash_importable()
+        # KRG-CASH 的共享 HPO 包内 transport；与其他方法使用同一加载方式。
         from importlib import import_module
-        transport = import_module("krg_cash.ktg_transport")
+        transport = import_module("baselines.hpo.krg_cash.ktg_transport")
         transport.configure(
             api_key=api_key or None,
             base_url=options.get("api_base"),

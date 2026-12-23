@@ -297,4 +297,4 @@ def novelty_errors(family: str, config: Mapping[str, Any], slot_type: str,
 
 
 # 族默认配置的构造与缓存与共享实现完全相同，直接复用。
-family_default = import_module("krg_cash.ktg_instantiate").family_default
+family_default = import_module("baselines.hpo.krg_cash.ktg_instantiate").family_default

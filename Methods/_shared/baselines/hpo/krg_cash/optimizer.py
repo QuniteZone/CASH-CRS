@@ -3,9 +3,9 @@
 Stage 1 builds the historical-configuration retrieval queue (multi-view
 similarity + fusion ranking + deduplication/backfill).  Stage 2 runs the
 knowledge-guided LLM neighbourhood search loop using the KT rule table, KTG
-family-level terrain, tried-memory and full repair.  The implementation is
-self-contained inside the ``Methods/KRG-CASH/krg_cash`` package and does
-not import or inherit any other registered HPO method.
+family-level terrain, tried-memory and full repair.  The implementation lives in
+``Methods/_shared/baselines/hpo/krg_cash`` as a shared HPO method module and
+does not import or inherit other registered HPO method packages.
 
 Budget is ``max_iterations``; the standard config uses 30 queue warm-up
 + 14 LLM rounds x 5 candidates = 100.  The runner selects the validation argmin and evaluates the
@@ -34,10 +34,10 @@ from ConfigSpace.hyperparameters import (
     UniformIntegerHyperparameter,
 )
 
-KRGRetrievalRuntime = import_module("krg_cash.retrieval_runtime").KRGRetrievalRuntime
-_LANDSCAPE = import_module("krg_cash.landscape")
-_QG_INSTANTIATE = import_module("krg_cash.qg_instantiate")
-_KB_MCTS = import_module("krg_cash.kb_mcts")
+KRGRetrievalRuntime = import_module("baselines.hpo.krg_cash.retrieval_runtime").KRGRetrievalRuntime
+_LANDSCAPE = import_module("baselines.hpo.krg_cash.landscape")
+_QG_INSTANTIATE = import_module("baselines.hpo.krg_cash.qg_instantiate")
+_KB_MCTS = import_module("baselines.hpo.krg_cash.kb_mcts")
 
 from . import prompt as prompt_module  # noqa: E402  (package, not module file)
 from . import space as space_module
@@ -47,7 +47,7 @@ from . import rule_evidence as evidence_module
 from . import terrain as terrain_module
 from . import generate as generate_module
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[5]
 
 _DEFAULT_RULES = "DATA/Knowledge/kt_cash/v1/rule_table.holdout.json"
 _DEFAULT_META = "DATA/Knowledge/kamg_cash/dataset_meta.yaml"

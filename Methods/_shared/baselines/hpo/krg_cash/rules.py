@@ -21,7 +21,7 @@ import math
 from pathlib import Path
 from typing import Any, Mapping, Optional, Sequence
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[5]
 DEFAULT_RULE_PATH = ROOT / "DATA" / "Knowledge" / "kt_cash" / "v1" / "rule_table.holdout.json"
 
 READING_GUIDE = """[How to read]

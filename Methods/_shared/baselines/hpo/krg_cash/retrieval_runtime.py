@@ -49,7 +49,7 @@ from baselines.hpo.base import HPO
 
 # 该文件位于 Methods/_shared/baselines/hpo/，向上 4 层才是项目根目录，
 # 也就是 Config/、DATA/ 所在的位置（_shared 是整理后新增的一层）。
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[5]
 
 # 原 CRS 知识库 / Utils 注册表中出现的算法家族对应的 core 规范名。
 # 这只是兼容性策略，不是第二份模型注册表：成员资格始终与
@@ -2074,7 +2074,7 @@ class KRGRetrievalRuntime(HPO):
         }
         return {
             name: import_module(
-                f"krg_cash.{module_name}")
+                f"baselines.hpo.krg_cash.{module_name}")
             for name, module_name in vendored.items()
         }
 

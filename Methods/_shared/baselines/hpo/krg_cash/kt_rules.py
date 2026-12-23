@@ -24,7 +24,7 @@ from typing import Any, Iterable, Mapping, Optional
 from ConfigSpace.util import deactivate_inactive_hyperparameters
 from baselines.core.historical_config import validate_configuration
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[5]
 DEFAULT_RULE_TABLE = ROOT / "DATA" / "Knowledge" / "kt_cash" / "v1" / "rule_table.holdout.json"
 DEFAULT_INTERVALS = ROOT / "DATA" / "Knowledge" / "kt_cash" / "intervals.yaml"
 

@@ -17,7 +17,7 @@ from baselines.core.llm_client import extract_json, strip_thinking
 
 from . import prompt as prompt_module
 
-_BASE = import_module("krg_cash.ktg_transport")
+_BASE = import_module("baselines.hpo.krg_cash.ktg_transport")
 
 ALLOWED_SOURCES = frozenset({"history", "common", "local", "explore"})
 

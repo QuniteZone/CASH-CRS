@@ -29,7 +29,7 @@ from baselines.core.historical_config import validate_configuration
 
 from importlib import import_module
 
-_rules_module = import_module("krg_cash.kt_rules")
+_rules_module = import_module("baselines.hpo.krg_cash.kt_rules")
 RuleTable = _rules_module.RuleTable
 
 ABLATIONS = ("none", "no_knowledge", "no_llm", "shuffle_rules", "family_only")

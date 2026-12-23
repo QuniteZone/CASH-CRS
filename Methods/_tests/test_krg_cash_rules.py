@@ -1,7 +1,7 @@
 """KRG-CASH 规则表契约：离线分桶 ↔ 运行期分桶必须逐桶一致。
 
 离线构建（``DATA/Knowledge/kt_cash/build/kt_common.py``）与运行期
-（``Methods/KRG-CASH/krg_cash/kt_rules.py``）各自实现了一份分桶逻辑。
+（``Methods/_shared/baselines/hpo/krg_cash/kt_rules.py``）各自实现了一份分桶逻辑。
 这里用 ``intervals.yaml`` 的桶代表值做交叉校验：任意数值桶的代表值必须
 落回同一个桶，类别桶必须给出同一个 ``c:<label>``。
 """
@@ -12,12 +12,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "DATA" / "Knowledge" / "kt_cash" / "build"))
-sys.path.insert(0, str(ROOT / "Methods" / "KRG-CASH"))
 
 import kt_common  # noqa: E402  （离线构建脚本，仅测试用）
 
-rules = importlib.import_module("krg_cash.kt_rules")
-_policy = importlib.import_module("krg_cash.ktg_instantiate")
+rules = importlib.import_module("baselines.hpo.krg_cash.kt_rules")
+_policy = importlib.import_module("baselines.hpo.krg_cash.ktg_instantiate")
 
 from baselines.core.search_space import build_search_space  # noqa: E402
 

@@ -1,26 +1,30 @@
-# KRG-CASH (standalone method)
+# KRG-CASH
 
-This folder contains the self-contained KRG-CASH method implementation.
+KRG-CASH（Knowledge-guided Retrieval and Generation for CASH）的入口目录。
+方法实现已统一放到共享 HPO 目录，与六基线使用同一套配置、runner、输出与评估代码。
 
 ```
 Methods/KRG-CASH/
-├── run.py                 # CLI entry point
-├── krg_cash/              # retrieval runtime, KT/KTG knowledge layer, LLM loop
-│   ├── optimizer.py       # KRGCASH optimizer class
-│   ├── retrieval_runtime.py
-│   └── ...                # rules / terrain / prompt / generate helpers
-└── README.md
+└── run.py                 # 薄入口：调用共享 run_method_cli("KRG-CASH")
+
+Methods/_shared/baselines/hpo/
+├── KRG-CASH.py            # 共享 HPO 适配/导出
+└── krg_cash/              # 方法实现包
+    ├── optimizer.py       # KRGCASH 优化器类
+    ├── retrieval_runtime.py
+    └── ...                # rules / terrain / prompt / generate 等模块
 ```
 
-- Method config: `Config/methods/krg_cash.yaml`
-- Retrieval profile: `Config/cash_crs/profiles/krg_cash.yaml`
-- Preprocessing module: shared `Methods/_shared/baselines/core/mfap.py`
-  (MFAP: tree families unclipped; non-tree families keep IQR clipping).
-- Shared framework: `Methods/_shared/baselines/core`, `evaluation/runner.py`
-  and `Methods/_shared/baselines/hpo/base.py`.
-- Does not import or inherit any other registered HPO method package.
+- 方法配置：`Config/methods/krg_cash.yaml`
+- 检索 profile：`Config/cash_crs/profiles/krg_cash.yaml`
+- 预处理模块：共享 `Methods/_shared/baselines/core/mfap.py`
+  （MFAP：树族不裁剪，非树族保留 IQR 裁剪）
+- 共享评估：`Methods/_shared/baselines/core/config.py`、
+  `Methods/_shared/baselines/evaluation/runner.py`、
+  `Methods/_shared/baselines/core/trainer.py`
+- 共享 HPO 接口：`Methods/_shared/baselines/hpo/base.py`
 
-Example:
+示例：
 
 ```bash
 cd <PROJECT_ROOT>

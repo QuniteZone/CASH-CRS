@@ -67,6 +67,8 @@ def load_hpo_method(
         "amg" / "automhs_gpt" / "AMG"        → AutoMHS-GPT（GPT 推荐）
         "actr" / "autoctr" / "ACTR"          → AutoCTR（元学习 CASH）
         "llm_cash" / "llmcash" / "LLMCASH"   → LLM-CASH（LLM 上下文内元学习）
+        "krg-cash" / "krg_cash" / "KRG-CASH" → KRG-CASH（知识引导检索与生成）
+        "lb-mcts" / "lb_mcts" / "LB-MCTS"    → LB-MCTS（树搜索 + LLM/BO）
 
     ``llm_cash_options`` 将历史池、只读知识库参数及模式显式传给 LLMCASH。
     未指定的选项沿用该类及模块默认值；其他方法不接受此参数。
@@ -87,15 +89,10 @@ def load_hpo_method(
                    **_constructor_options(cls, options))
     if resolved == "KRG-CASH":
         from importlib import import_module
-        import sys
-        from pathlib import Path
-        method_dir = Path(__file__).resolve().parents[3] / "KRG-CASH"
-        if str(method_dir) not in sys.path:
-            sys.path.insert(0, str(method_dir))
         options = dict(method_options)
         if "raw_training_data" in options:
             raise ValueError("raw_training_data 必须由 runner 传入")
-        cls = import_module("krg_cash.optimizer").KRGCASH
+        cls = import_module("baselines.hpo.KRG-CASH").KRGCASH
         return cls(history=history, cs=cs, exp_config=exp_config,
                    raw_training_data=raw_training_data,
                    **_constructor_options(cls, options))

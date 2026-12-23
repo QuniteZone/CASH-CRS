@@ -8,8 +8,11 @@
 
 ```
 Methods/KRG-CASH/
-├── run.py              # 命令行入口；调用 run_method_cli("KRG-CASH")
-├── README.md
+├── run.py              # 命令行入口（与六基线一致）；调用 run_method_cli("KRG-CASH")
+└── README.md
+
+Methods/_shared/baselines/hpo/
+├── KRG-CASH.py         # 共享 HPO 适配/导出
 └── krg_cash/
     ├── optimizer.py            # KRGCASH 优化器类（两阶段搜索）
     ├── retrieval_runtime.py    # 第一阶段检索运行时
@@ -21,9 +24,10 @@ Methods/KRG-CASH/
 
 - 方法名：`KRG-CASH`；方法配置：`Config/methods/krg_cash.yaml`；
 - 检索 profile：`Config/cash_crs/profiles/krg_cash.yaml`；
+- KRG-CASH 实现放在共享 `Methods/_shared/baselines/hpo/` 下，由共享 HPO 工厂加载；数据划分、输出、训练、最终 refit 与 test 评估全部走与六基线相同的共享代码；
 - `KRG-CASH` 不导入其他注册方法的实现包，也不继承 V8/V9/V10/V11 等旧类；
-- 旧版生成式方法（KT-CASH / KTG-CASH / QG-CASH / QG-CASH-V2 / CASH-CRS）及其共享实现已移除；删除其他旧方法/旧版本目录不会影响 `KRG-CASH` 自身运行（共享 `Methods/_shared` 框架保留即可）；
-- 独立性测试：`Methods/_tests/test_krg_cash_independence.py`。
+- 旧版生成式方法（KT-CASH / KTG-CASH / QG-CASH / QG-CASH-V2 / CASH-CRS）及其共享实现已移除；
+- 边界与独立性测试：`Methods/_tests/test_krg_cash_independence.py`。
 
 ### 六个基线方法
 
@@ -69,7 +73,7 @@ Methods/<Method>/run.py  --->  baselines.core.config.run_method_cli(method)
        │    ├─ AMG -> amg.AutoMHSGPT
        │    ├─ LLM-CASH -> llm_cash.LLMCASH
        │    ├─ LB-MCTS -> LB-MCTS.LBMCTS
-       │    └─ KRG-CASH -> krg_cash.optimizer.KRGCASH
+       │    └─ KRG-CASH -> baselines.hpo.KRG-CASH.KRGCASH
        │
        └─ for iteration in range(max_iterations):
             ├─ info = optimizer.ask()

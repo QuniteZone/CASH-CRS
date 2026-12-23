@@ -6,7 +6,7 @@ CASH 问题方法与基线的统一实现。所有方法共用同一套搜索空
 
 ```
 Methods/
-├── KRG-CASH/        # 本文方法：知识引导检索与生成（Knowledge-guided Retrieval and Generation）
+├── KRG-CASH/        # 本文方法入口：知识引导检索与生成（实现位于 _shared/baselines/hpo/krg_cash）
 ├── RS/              # Random Search
 ├── BO/              # Bayesian Optimization
 ├── AC/              # Auto-CASH（仅分类，含运行资产）
