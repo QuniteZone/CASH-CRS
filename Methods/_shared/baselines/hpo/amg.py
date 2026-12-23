@@ -37,7 +37,7 @@ LLM_MODEL_NAME = "deepseek-flash"
 LLM_TIMEOUT = 120
 LLM_MAX_RETRIES = 3
 LLM_TEMPERATURE = 0.7
-LLM_MAX_TOKENS = 8192
+LLM_MAX_TOKENS = 32768
 
 
 def _compute_meta_features(exp_config: ExperimentConfig, training_data=None) -> dict:

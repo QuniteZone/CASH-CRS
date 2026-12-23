@@ -89,7 +89,7 @@ datasets:
 
 ## LLM 凭据与参数
 
-每个实验 YAML 在顶层 `llm` 段统一设置一次 `api_key_env`、`model`、`api_base`、`timeout`、`max_retries`、`temperature`、`max_tokens`、`save_prompt`、`llm_seed`，所有 LLM 方法共用。当前标准协议：`qwen4-35b-a3b`、`temperature=0.0`、`max_tokens=8192`、`timeout=600`、`max_retries=3`。方法块只保留各方法独有参数（如 `mode`、`n_configs_per_query`、`one_shot` 等）。
+每个实验 YAML 在顶层 `llm` 段统一设置一次 `api_key_env`、`model`、`api_base`、`timeout`、`max_retries`、`temperature`、`max_tokens`、`save_prompt`、`llm_seed`，所有 LLM 方法共用。当前标准协议：`qwen4-35b-a3b`、`temperature=0.0`、`max_tokens=32768`、`timeout=600`、`max_retries=3`。方法块只保留各方法独有参数（如 `mode`、`n_configs_per_query`、`one_shot` 等）。
 
 本地凭据可放在 `Config/.env.local`（应由 git 忽略、权限 600）：
 

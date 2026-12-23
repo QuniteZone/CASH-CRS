@@ -647,7 +647,7 @@ xgboost
  3. **单元格与名次**：3 个随机种子（42/43/44）的均值 ± 样本标准差（ddof=1）；`**粗体**` 为该数据集可用方法中的最优，<u>下划线</u>为次优，`†` 表示不足 3 个随机种子，`—` 表示无可用结果；名次按 4 位小数显示值计算、并列同名次；基础配置组与本文方法组分别独立计算名次，分类每组为 7 个方法（含 AC，仅在其 13 个分类数据集上参与），回归每组为 6 个方法（无 AC）；某方法在某数据集缺失不参与该数据集名次，其平均名次在自身可用数据集上取平均。
  4. **配对显著性**：逐数据集配对 Wilcoxon 符号秩检验 \[18\]（差值为 0 的数据集按标准做法剔除）；统一按 30 个数据集口径比较本文方法与六个基线，在六个基线的比较族内进行 Holm 逐步法校正 \[19\]；AMG 缺 2 个回归数据集（28 个共同数据集）、AC 仅分类（13 个共同数据集），其余四个基线覆盖 30 个数据集。表 3-1 与表 3-2 的平均名次、图 2、图 3 与图 5 的排名统计均使用各自独立对比组的排名口径。
  5. **基线与预处理口径**：AMG/LLM-CASH/LB-MCTS 本文实验使用 qwen4-35b-a3b、temperature=0、thinking off、100 iterations 实跑；RS/BO/AC 复用既有 100 轮结果（数据文件 SHA-256 已核对）；六基线统一采用 `preprocess_variant=default`（共享阶段仅插补与编码，模型适配阶段对数值特征列执行 IQR 裁剪；与历史标准预处理数值等价），基线之间不存在逐方法预处理差异；基础配置 `KRG-CASH-Base` 亦采用该标准语义。KRG-CASH 完整方法在内部流水线中启用 MFAP（实现名 `mfap`）；主表按第 2.4 节与第 3.7 节声明该协议边界。
- 6. **标准协议**：`n_warm=30`、`n_rounds=14`、`n_candidates_per_round=5`（总预算 100）；`prompt_variant=v9mem`、`tried_scope=llm`、`repair_variant=full`；`temperature=0.0`、thinking off、`max_tokens=8192`（LLM 方法统一）；MFAP（实现名 `mfap`，`clip_factor=1.5`）；`max_trial_seconds=900`；LLM `timeout=600`、`max_retries=3`。`Config/experiments/main_7methods_30ds_b100_qwen4.yaml`（`methods.KRG-CASH`）已按上述标准协议设置（`n_warm=30`、`n_rounds=14`、`temperature=0.0` 等）；正式复现仍以全量计划文件为准。
+ 6. **标准协议**：`n_warm=30`、`n_rounds=14`、`n_candidates_per_round=5`（总预算 100）；`prompt_variant=v9mem`、`tried_scope=llm`、`repair_variant=full`；`temperature=0.0`、thinking off、`max_tokens=32768`（LLM 方法统一）；MFAP（实现名 `mfap`，`clip_factor=1.5`）；`max_trial_seconds=900`；LLM `timeout=600`、`max_retries=3`。`Config/experiments/main_7methods_30ds_b100_qwen4.yaml`（`methods.KRG-CASH`）已按上述标准协议设置（`n_warm=30`、`n_rounds=14`、`temperature=0.0` 等）；正式复现仍以全量计划文件为准。
  7. **产物与复现脚本**：
     - 本文方法聚合：`experiences/4.Baseline_Comparison_Results/results/paper_30ds_3seeds_b100_qwen4_v11/aggregate/`
     - 基础配置聚合：`experiences/4.Baseline_Comparison_Results/results/paper_30ds_3seeds_b100_qwen4_v9/aggregate/`
@@ -692,7 +692,7 @@ xgboost
 | 总预算 | 100 次验证评估 = **队列 30 + 14 轮 × 5 条 LLM** |
 | 数据集与种子 | Benchmark V3 固定 30 个数据集（14 分类 / 16 回归）；随机种子 42 / 43 / 44 |
 | 模型与接口 | `qwen4-35b-a3b`，OpenAI 兼容端点；API key 仅由环境变量注入，不写入配置文件/日志/prompt |
-| LLM 解码参数 | `temperature=0.0`（`method_options.temperature` 与 `second_stage.temperature` 均为 0.0）；`max_tokens=8192`；thinking off |
+| LLM 解码参数 | `temperature=0.0`（`method_options.temperature` 与 `second_stage.temperature` 均为 0.0）；`max_tokens=32768`；thinking off |
 | 提示词与修复 | `prompt_variant=v9mem`；`tried_scope=llm`；`repair_variant=full`；`repair_attempts=1`；`random_fill=true`；`on_llm_failure=abort`；`require_llm=true`；`save_prompt=true` |
 | 第一阶段检索与队列 | `profile=krg_cash`；`similarity_mode=multi_view`；`top_k_sim=50`；`top_k_config=50`；`n_push=2`；`leave_one_out=true`；`similarity_decay=0.1`；`cross_task=true`；`selection_mode=fusion`；`dedup_configurations=true`；`quality_field=nps`（回归）/ `config_quality`（分类）；`per_source_limit=20`（分类，回归为 `null`）；`per_source_family_limit=3`（回归，分类为 `null`）；`algorithm_n_push=15`（回归，分类为 `null`）；分类融合权重 0.97/0.02/0.01/0.00 + 8 个跨家族多样性槽；回归融合权重 0.20/0.05/0.05/0.70，容量区间 `[10,300]`；`second_stage.n_warm=30` |
 | 知识层渲染 | `max_families=3`、`max_directions=8`、`max_sparse_regions=2`、`shrinkage_lambda=3.0`、`explore_slots=1`、`rule_max_rendered=18`、`rule_evidence_policy=annotate`、`family_policy=competitive`、`anchor_policy=best_coverable`、`source_policy=expanded`、`source_top_k=6`、`aggregate_weight=similarity`、`record_cap=200`、`skip_empty_families=true` |
@@ -702,7 +702,7 @@ xgboost
 | 选择准则 | 分类 $(1-\mathrm{Accuracy},\mathrm{LogLoss})$；回归 $(\mathrm{MSE},\mathrm{MAE})$ |
 | 全量完成情况 | 本文方法：90/90 成功，0 失败，0 超时；三 LLM 基线在本文实验中 270/270 完成，成功 255 / 失败 3 / 超时 12（复制 RS/BO/AC 后共 471 个成功运行） |
 
-> **方法默认 YAML 与标准全量协议的关系**：`Config/experiments/main_7methods_30ds_b100_qwen4.yaml` 的 `methods.KRG-CASH` 已采用上表标准协议（`n_warm=30`、`n_rounds=14`、`prompt_variant=full_memory`、`repair_variant=full`、`temperature=0.0`、`max_tokens=8192`、MFAP 实现名 `mfap`、`max_trial_seconds=900`）。正式复现仍建议使用全量实验计划文件，以确保 30 数据集 × 3 随机种子及所有方法级 override 完全一致。
+> **方法默认 YAML 与标准全量协议的关系**：`Config/experiments/main_7methods_30ds_b100_qwen4.yaml` 的 `methods.KRG-CASH` 已采用上表标准协议（`n_warm=30`、`n_rounds=14`、`prompt_variant=full_memory`、`repair_variant=full`、`temperature=0.0`、`max_tokens=32768`、MFAP 实现名 `mfap`、`max_trial_seconds=900`）。正式复现仍建议使用全量实验计划文件，以确保 30 数据集 × 3 随机种子及所有方法级 override 完全一致。
 
 ### C.2.1 第一阶段检索与融合排序补充参数
 
@@ -921,4 +921,4 @@ Use only the models, parameters, and values listed in the search space; do not p
 3. 修复仍不足 `expected=5` 时，以随机合法配置补位（`random_fill=true`），并把补位条数、`action` 与来源写入日志；
 4. LLM 调用本身失败（空响应、超时、鉴权错误）时，设置 `on_llm_failure=abort`、`require_llm=true`，该 run 显式中止而不静默退化为随机搜索，以便失败可被看见并可重跑。
 
-全量实验使用 `max_tokens=8192`；qwen4-35b-a3b 关闭 thinking（通过请求体 `chat_template_kwargs.enable_thinking=false`），`temperature=0.0`。低温度降低了生成多样性，因此 llm-only 完整记忆块是必要的防重复机制；实验中的 seed 维度主要通过数据划分体现，而不是依赖 LLM 温度采样。
+全量实验使用 `max_tokens=32768`；qwen4-35b-a3b 关闭 thinking（通过请求体 `chat_template_kwargs.enable_thinking=false`），`temperature=0.0`。低温度降低了生成多样性，因此 llm-only 完整记忆块是必要的防重复机制；实验中的 seed 维度主要通过数据划分体现，而不是依赖 LLM 温度采样。

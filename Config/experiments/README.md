@@ -12,4 +12,4 @@
 
 所有方法统一运行级超时 `timeout_seconds: 36000`、trial 级超时 `max_trial_seconds: 900`。
 
-LLM 统一协议在实验顶层 `llm` 段设置一次，所有 LLM 方法共享：`model=qwen4-35b-a3b`、`temperature=0.0`、`max_tokens=8192`、`timeout=600`、`max_retries=3`、`save_prompt=true`、`llm_seed=null`；数据集统一使用 `Config/datasets.yaml`（30 个基准数据集）。
+LLM 统一协议在实验顶层 `llm` 段设置一次，所有 LLM 方法共享：`model=qwen4-35b-a3b`、`temperature=0.0`、`max_tokens=32768`、`timeout=600`、`max_retries=3`、`save_prompt=true`、`llm_seed=null`；数据集统一使用 `Config/datasets.yaml`（30 个基准数据集）。
