@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "Best family is xgboost (trial 95, loss 0.4978). Refining gamma, reg_lambda, and colsample around best config; exploring lightgbm and gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.45,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 0.8,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "History: gamma 0.35 best so far; exploring higher gamma",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.35,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 0.8,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.8,
+        "subsample": 0.9
+      },
+      "why": "History: best gamma with lower reg_lambda (0.85 was worse, try 0.8)",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.35,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 0.8,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.2,
+        "subsample": 0.9
+      },
+      "why": "History: best gamma with slightly higher reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 1000,
+        "num_leaves": 120,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.95,
+        "subsample_freq": 1
+      },
+      "why": "History: best lightgbm config; exploring more leaves",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "n_estimators": 2000,
+        "subsample": 0.9
+      },
+      "why": "Explore: untested family; mirroring xgboost best params",
+      "source": "explore"
+    }
+  ]
+}
+```

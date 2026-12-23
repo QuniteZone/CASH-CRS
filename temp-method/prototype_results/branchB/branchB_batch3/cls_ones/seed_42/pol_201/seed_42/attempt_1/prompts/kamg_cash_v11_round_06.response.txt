@@ -1,0 +1,69 @@
+{
+  "analysis": "Catboost dominates (best MSE 17.19). Exploring depth=10 with lower lr, higher l2, and more iterations. Trying xgboost and mlp as new families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.025
+      },
+      "why": "History: best config with slightly lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 4.0,
+        "learning_rate": 0.03
+      },
+      "why": "History: best config with l2 between 3 and 5",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.025
+      },
+      "why": "History: best config with lower l2 and lr",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "learning_rate": 0.03,
+        "max_depth": 10,
+        "n_estimators": 2000,
+        "colsample_bytree": 0.8,
+        "subsample": 0.9,
+        "reg_alpha": 1,
+        "reg_lambda": 3,
+        "min_child_weight": 2
+      },
+      "why": "Explore: untuned xgboost with catboost-like params",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "hidden_layer_depth": 3,
+        "num_nodes_per_layer": 256,
+        "learning_rate_init": 0.001,
+        "max_iter": 500,
+        "alpha": 0.0001,
+        "activation": "relu"
+      },
+      "why": "Explore: untried family, deep net for 48 features",
+      "source": "explore"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "analysis": "Catboost dominates (best loss 0.4593-0.4614). Refining around depth=6, lr~0.085, l2~4.5. Also exploring xgboost terrain directions.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 125,
+        "l2_leaf_reg": 4.5,
+        "learning_rate": 0.084
+      },
+      "why": "history: fine-tune lr between 0.083-0.085 around best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 120,
+        "l2_leaf_reg": 4.4,
+        "learning_rate": 0.086
+      },
+      "why": "history: interpolate between trials 66,68,72",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 130,
+        "l2_leaf_reg": 4.3,
+        "learning_rate": 0.082
+      },
+      "why": "history: explore l2=4.3 with lr~0.082, iter=130",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0,
+        "learning_rate": 0.028,
+        "max_depth": 12,
+        "min_child_weight": 1.1,
+        "n_estimators": 80,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "local: terrain says raise depth, lower n_est",
+      "source": "local"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.9,
+        "min_impurity_decrease": 0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 16,
+        "min_weight_fraction_leaf": 0,
+        "n_estimators": 1000
+      },
+      "why": "history: best ET config with more trees (1000)",
+      "source": "history"
+    }
+  ]
+}

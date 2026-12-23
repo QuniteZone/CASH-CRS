@@ -1,0 +1,92 @@
+```json
+{
+  "analysis": "Best: xgboost 6.4052, lightgbm 6.4077. Local terrain suggests xgboost max_depth 10 may help. Trying depth increase and lightgbm refinements.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 10,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says max_depth 10 better (+0.162)",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "history: explore subsample 0.85 with best config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9,
+        "colsample_bylevel": 0.8
+      },
+      "why": "history: refine best xgboost with colsample_bylevel",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_samples": 20,
+        "n_estimators": 2000,
+        "num_leaves": 100,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.6,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "history: best lightgbm config (trial 78) repeated",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_samples": 20,
+        "n_estimators": 2000,
+        "num_leaves": 110,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.6,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "history: explore num_leaves 110 near best 100",
+      "source": "history"
+    }
+  ]
+}
+```

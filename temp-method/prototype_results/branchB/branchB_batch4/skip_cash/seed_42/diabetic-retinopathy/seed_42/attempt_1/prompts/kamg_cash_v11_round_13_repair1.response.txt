@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.4855 at C=0.24). 3 configs refine around C=0.24; 2 explore untried families.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.232, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: fine-tune C near best 0.24",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.248, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: fine-tune C near best 0.24",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "sag"},
+      "why": "history: try sag solver at best C",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"activation": "relu", "alpha": 0.0001, "hidden_layer_depth": 2, "learning_rate_init": 0.001, "max_iter": 500, "num_nodes_per_layer": 128},
+      "why": "explore: deeper MLP with more nodes",
+      "source": "explore"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 4, "iterations": 600, "l2_leaf_reg": 10, "learning_rate": 0.01},
+      "why": "history: stronger regularization, lower lr",
+      "source": "history"
+    }
+  ]
+}
+```

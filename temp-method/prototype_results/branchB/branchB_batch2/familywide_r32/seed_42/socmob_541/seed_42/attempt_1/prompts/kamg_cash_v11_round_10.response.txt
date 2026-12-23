@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MSE 159). Refining around best: depth=2, lr=0.05, l2_leaf_reg~0.1. Trying slight variations and one unexplored family.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.08, "learning_rate": 0.05},
+     "why": "history: fine-tune l2_leaf_reg near best 0.1",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.15, "learning_rate": 0.05},
+     "why": "history: explore l2_leaf_reg slightly above best",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.1, "learning_rate": 0.06},
+     "why": "history: test lr slightly above best 0.05",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 200, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.1, "learning_rate": 0.05},
+     "why": "history: vary border_count from 128",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 1.0, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "explore: untested linear family for baseline",
+     "source": "explore"}
+  ]
+}

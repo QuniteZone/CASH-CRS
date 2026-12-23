@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 151). Refining around best config (depth=2, lr~0.048, l2~0.02). Exploring untried families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.02, "learning_rate": 0.046},
+      "why": "History: best config has lr=0.048; try slightly lower",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.022, "learning_rate": 0.048},
+      "why": "History: best l2=0.02; try slightly higher l2",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.019, "learning_rate": 0.049},
+      "why": "History: fine-tune around best (l2=0.02, lr=0.048)",
+      "source": "history"
+    },
+    {
+      "model": "decision_tree",
+      "hyperparameters": {"criterion": "squared_error", "max_depth": 3, "max_features": 1, "max_leaf_nodes": 15, "min_samples_leaf": 5, "min_samples_split": 2},
+      "why": "Explore: untried family; shallow tree for small data",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.0001, "eta0": 0.01, "learning_rate": "constant", "loss": "squared_error", "penalty": "l2"},
+      "why": "Explore: untried family; linear model for 5 features",
+      "source": "explore"
+    }
+  ]
+}
+```

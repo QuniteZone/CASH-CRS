@@ -1,0 +1,86 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.2320). Refining around num_leaves=50, n_estimators=450-500. Exploring catboost and gradient_boosting.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 450,
+        "num_leaves": 55,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: fine-tune num_leaves between 50-60 at n=450",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 500,
+        "num_leaves": 50,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: lower lr with more estimators for stability",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 500,
+        "num_leaves": 50,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: reduce colsample to add regularization",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 500,
+        "l2_leaf_reg": 3,
+        "learning_rate": 0.05
+      },
+      "why": "history: catboost 3rd best family; tune depth/lr",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "n_estimators": 500,
+        "subsample": 0.8,
+        "validation_fraction": 0.1
+      },
+      "why": "explore: untested boosting family with tuned params",
+      "source": "explore"
+    }
+  ]
+}
+```

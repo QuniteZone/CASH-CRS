@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "libsvm_svc dominates (best loss 0.2420). Refining around C=5-8, gamma=0.003-0.005. Lightgbm terrain suggests colsample_bytree~0.65. Exploring untried families.",
+  "configs": [
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 6.5, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 1e-05},
+     "why": "history: interpolate C=6/7, gamma=0.003, tight tol",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 8.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 1e-05},
+     "why": "history: C=8 good, combine with best gamma/tol",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 7.0, "gamma": 0.002, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.0001},
+     "why": "history: explore lower gamma near best C=7",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.65, "extra_trees": "True", "learning_rate": 0.01, "max_depth": -1, "min_child_samples": 30, "n_estimators": 1200, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1, "subsample": 1, "subsample_freq": 1},
+     "why": "local: colsample 0.65 better; n_est=1200 new",
+     "source": "local"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 4, "iterations": 500, "l2_leaf_reg": 5, "learning_rate": 0.03},
+     "why": "explore: catboost unexplored region, moderate depth",
+     "source": "explore"}
+  ]
+}
+```

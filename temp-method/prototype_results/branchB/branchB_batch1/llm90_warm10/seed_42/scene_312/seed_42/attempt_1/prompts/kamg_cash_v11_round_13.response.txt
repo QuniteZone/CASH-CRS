@@ -1,0 +1,77 @@
+{
+  "analysis": "Best families: libsvm_svc (0.2551) and xgboost (0.2699). Exploring libsvm_svc C/gamma variations and xgboost refinements.",
+  "configs": [
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 300.0,
+        "gamma": 0.001,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.001
+      },
+      "why": "history: C=100 best; try higher C for further gain",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 100.0,
+        "gamma": 0.002,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.001
+      },
+      "why": "history: gamma=0.001 best; test slightly higher gamma",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 100.0,
+        "gamma": 0.0005,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.001
+      },
+      "why": "history: C=100 best; test lower gamma with high C",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 400,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "history: subsample=0.85 improved; try 0.9",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 400,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.85,
+        "colsample_bylevel": 0.8
+      },
+      "why": "history: best xgb config; add colsample_bylevel",
+      "source": "history"
+    }
+  ]
+}

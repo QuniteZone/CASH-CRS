@@ -1,0 +1,78 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MSE 250.56). Refining around lr=0.3, depth=2, n=2000, subsample=0.5. Catboost 2nd best. Trying minor xgboost tweaks and exploring untested families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 0.75,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: min_child_weight 0.5 and 1.0 tie; try 0.75",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: subsample 0.5 best; test slightly lower 0.45",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.55
+      },
+      "why": "History: subsample 0.5 best; test slightly higher 0.55",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 4,
+        "iterations": 2000,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.03
+      },
+      "why": "History: catboost best at depth=4,lr=0.05; try lr=0.03",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "fit_intercept": "True",
+        "solver": "auto",
+        "tol": 0.0001
+      },
+      "why": "Explore: untested family; baseline linear model",
+      "source": "explore"
+    }
+  ]
+}
+```

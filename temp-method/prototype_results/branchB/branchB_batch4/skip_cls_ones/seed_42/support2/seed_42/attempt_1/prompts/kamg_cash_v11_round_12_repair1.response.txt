@@ -1,0 +1,68 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4589). Refining around l2_leaf_reg=5, lr=0.042, depth=6. RF close second. Exploring untried families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.046
+      },
+      "why": "Fine-tune lr between best 0.042 and 0.045",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 250,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.043
+      },
+      "why": "More iters at lr near best 0.042",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 4.0,
+        "learning_rate": 0.042
+      },
+      "why": "Lower l2_leaf_reg; common knowledge favors 0.4-2.5 range",
+      "source": "common"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_depth": 20,
+        "max_features": 0.5,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "n_estimators": 1800
+      },
+      "why": "Interpolate between best 2000 and 1500 trees",
+      "source": "history"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 1.0,
+        "loss": "squared_hinge",
+        "max_iter": 5000
+      },
+      "why": "Untried family; squared_hinge for calibration",
+      "source": "explore"
+    }
+  ]
+}
+```

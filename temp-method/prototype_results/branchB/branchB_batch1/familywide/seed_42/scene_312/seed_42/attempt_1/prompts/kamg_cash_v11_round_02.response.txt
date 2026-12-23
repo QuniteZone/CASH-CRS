@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "LightGBM dominates (best loss 0.1104, 11 evals). MLP has single best loss 0.1062. Focusing 3 on LightGBM, 1 MLP, 1 exploration.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 150,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "History: best config with n_estimators=150 midpoint",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 100,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "History: lower LR from best; common: LR>0.25 worse",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 35,
+        "n_estimators": 200,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "History: best config with more trees for stability",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.006,
+        "max_iter": 300,
+        "num_nodes_per_layer": 128
+      },
+      "why": "History: best loss 0.1062; explore deeper net",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 200,
+        "l2_leaf_reg": 0.2,
+        "learning_rate": 0.03
+      },
+      "why": "Common: lower l2_reg better; history: best 0.1271",
+      "source": "common"
+    }
+  ]
+}
+```

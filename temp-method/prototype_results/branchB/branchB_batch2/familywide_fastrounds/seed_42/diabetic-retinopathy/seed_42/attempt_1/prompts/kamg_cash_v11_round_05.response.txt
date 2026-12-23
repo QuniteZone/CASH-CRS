@@ -1,0 +1,39 @@
+Looking at the history, linear_model with elasticnet/saga is the best family (loss 0.4859–0.4876). I'll focus 3 configs there, refining around the best C and l1_ratio values, plus 2 exploratory configs in untried families.
+
+```json
+{
+  "analysis": "linear_model elasticnet is best family (loss ~0.486). Refining C/l1_ratio around best; exploring liblinear_svc and ridge.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 1.5, "fit_intercept": "True", "l1_ratio": 0.2, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: interpolate between best C=0.5/l1=0.3 and C=2/l1=0.1",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 3.0, "fit_intercept": "True", "l1_ratio": 0.1, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: best l1_ratio=0.1 with higher C to explore",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 1.0, "fit_intercept": "True", "l1_ratio": 0.25, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: mid-range C with l1_ratio between 0.15 and 0.3",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 1.0, "dual": "False", "loss": "squared_hinge", "penalty": "l2"},
+      "why": "explore: untried family, linear model similar to best",
+      "source": "explore"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 1.0, "fit_intercept": "True", "solver": "auto"},
+      "why": "explore: untried linear family with defaults",
+      "source": "explore"
+    }
+  ]
+}
+```

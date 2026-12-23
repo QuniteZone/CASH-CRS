@@ -1,0 +1,69 @@
+{
+  "analysis": "Best families: catboost (26.21, 1 trial) and extra_trees (26.95, 15 trials). Exploring catboost further and refining extra_trees; trying hist_gradient_boosting as new family.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 1200,
+        "l2_leaf_reg": 8.45,
+        "learning_rate": 0.04
+      },
+      "why": "History: best overall; lower lr + more iters to refine",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 800,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.06
+      },
+      "why": "History: explore shallower depth, lower l2 reg",
+      "source": "explore"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 1.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 1000
+      },
+      "why": "History: best ET had 500 trees; try 1000 for more",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.75,
+        "max_depth": 30,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 500
+      },
+      "why": "History: best ET config; add depth limit for control",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 7,
+        "max_iter": 500,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 5,
+        "l2_regularization": 0.1
+      },
+      "why": "Explore: untested family; boosting suits tabular regression",
+      "source": "explore"
+    }
+  ]
+}

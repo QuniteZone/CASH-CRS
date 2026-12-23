@@ -1,0 +1,178 @@
+```json
+{
+  "analysis": "Best: xgboost (6.4112) and lightgbm (6.4113). Refining around both with minor param tweaks; exploring catboost.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0003,
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "min_child_weight": 2.75,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "History: interpolate min_child_weight between 2.5 and 3.0",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0003,
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "History: try lower reg_lambda (1.5 vs best 2.0)",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_samples": 25,
+        "n_estimators": 2000,
+        "num_leaves": 100,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.5,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: exact best lightgbm config (trial 68) for reference",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_samples": 25,
+        "n_estimators": 2000,
+        "num_leaves": 100,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.5,
+        "subsample": 0.75,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.6
+      },
+      "why": "History: try colsample 0.6 vs best 0.55 for lightgbm",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 2000,
+        "l2_leaf_reg": 3,
+        "learning_rate": 0.02
+      },
+      "why": "Explore: lower depth and lr matching xgb/lightgbm success",
+      "source": "explore"
+    }
+  ]
+}
+```
+
+Wait, I made an error in config 4 - I have a duplicate `colsample_bytree` key. Let me fix that.
+
+```json
+{
+  "analysis": "Best: xgboost (6.4112) and lightgbm (6.4113). Refining around both with minor param tweaks; exploring catboost.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0003,
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "min_child_weight": 2.75,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "History: interpolate min_child_weight between 2.5 and 3.0",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0003,
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "History: try lower reg_lambda (1.5 vs best 2.0)",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_samples": 25,
+        "n_estimators": 2000,
+        "num_leaves": 100,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.5,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: exact best lightgbm config (trial 68) for reference",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_samples": 25,
+        "n_estimators": 2000,
+        "num_leaves": 100,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.5,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: try colsample 0.6 vs best 0.55 for lightgbm",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 2000,
+        "l2_leaf_reg": 3,
+        "learning_rate": 0.02
+      },
+      "why": "Explore: lower depth and lr matching xgb/lightgbm success",
+      "source": "explore"
+    }
+  ]
+}
+```

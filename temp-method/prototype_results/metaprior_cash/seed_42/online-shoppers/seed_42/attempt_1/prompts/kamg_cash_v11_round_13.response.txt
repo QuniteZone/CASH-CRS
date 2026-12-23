@@ -1,0 +1,82 @@
+{
+  "analysis": "XGBoost dominates history (best loss 0.2475). Terrain says current params are near-optimal; exploring n_estimators↑, reg_lambda, colsample, and lightgbm/catboost refinements.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.055,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 650,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "History: 450 best; common: higher n_estimators helps",
+      "source": "common"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.055,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 450,
+        "reg_alpha": 0,
+        "reg_lambda": 0.5,
+        "subsample": 0.7
+      },
+      "why": "History: reg_lambda=1 best; try lower for less reg",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.98,
+        "gamma": 0,
+        "learning_rate": 0.055,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 450,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "History: 0.97 best colsample; try slightly higher",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 3,
+        "min_child_samples": 10,
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8
+      },
+      "why": "History: lightgbm 2nd best family; tune toward xgb style",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 500,
+        "l2_leaf_reg": 0.2,
+        "learning_rate": 0.05
+      },
+      "why": "History: catboost 3rd; common: lower l2_leaf_reg helps",
+      "source": "common"
+    }
+  ]
+}

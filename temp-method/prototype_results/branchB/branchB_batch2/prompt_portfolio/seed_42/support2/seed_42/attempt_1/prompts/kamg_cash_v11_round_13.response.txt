@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best loss 0.4586). Refining around l2_leaf_reg=7, lr~0.05, iter=250. Trying 2 non-catboost configs.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 250, "l2_leaf_reg": 7.0, "learning_rate": 0.046},
+      "why": "Fine-tune lr between 0.045 and 0.047 around best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 275, "l2_leaf_reg": 7.0, "learning_rate": 0.046},
+      "why": "Slightly more iters with lr near best 0.046",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 250, "l2_leaf_reg": 6.5, "learning_rate": 0.047},
+      "why": "Explore l2=6.5 with lr=0.047 near best region",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.025, "max_depth": 6, "min_child_samples": 10, "n_estimators": 400, "num_leaves": 48, "reg_alpha": 0.01, "reg_lambda": 1.0, "subsample": 0.85, "subsample_freq": 1},
+      "why": "Tune num_leaves to 48, keep best lgbm config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.55, "gamma": 0.0, "learning_rate": 0.018, "max_depth": 10, "min_child_weight": 1.15, "n_estimators": 280, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.85},
+      "why": "Slightly lower lr and more trees for xgboost",
+      "source": "history"
+    }
+  ]
+}

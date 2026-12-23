@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MAE=0.0015). Refining around best config (depth=7, lr~0.04, l2~6, iter~1800). Exploring lightgbm and mlp.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 160, "depth": 7, "iterations": 2000, "l2_leaf_reg": 6.0, "learning_rate": 0.038},
+      "why": "History: best config; push iterations higher, lower lr slightly",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 180, "depth": 7, "iterations": 1900, "l2_leaf_reg": 5.0, "learning_rate": 0.042},
+      "why": "History: explore higher border_count and more iterations",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 160, "depth": 7, "iterations": 1800, "l2_leaf_reg": 8.0, "learning_rate": 0.04},
+      "why": "History: best config with higher l2_leaf_reg regularization",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.035, "max_depth": 7, "min_child_samples": 10, "n_estimators": 1800, "num_leaves": 63, "reg_alpha": 0.01, "reg_lambda": 1.0, "subsample": 0.8},
+      "why": "History: lightgbm close 2nd; lower lr, more estimators",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"activation": "relu", "alpha": 0.0001, "batch_size": 128, "early_stopping": "valid", "hidden_layer_depth": 2, "learning_rate_init": 0.001, "max_iter": 500, "num_nodes_per_layer": 128},
+      "why": "Explore: untried family; moderate network for 18-feature regression",
+      "source": "explore"
+    }
+  ]
+}
+```

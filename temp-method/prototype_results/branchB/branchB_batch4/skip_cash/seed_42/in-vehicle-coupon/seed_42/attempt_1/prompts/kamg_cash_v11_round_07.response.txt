@@ -1,0 +1,81 @@
+```json
+{
+  "analysis": "Best families: xgboost (0.2304) and catboost (0.2300). Exploring refinements around top configs with minor parameter tweaks.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.04,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 3.0,
+        "subsample": 0.85
+      },
+      "why": "history: lower lr from best trial 56 config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 4.0,
+        "subsample": 0.85
+      },
+      "why": "history: interpolate reg_lambda between 3 and 5",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 1000,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.025
+      },
+      "why": "history: more iters + lower lr from best trial 59",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 800,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.03
+      },
+      "why": "history: try depth 7 near best depth 8 config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 1000,
+        "num_leaves": 64,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "common: lower min_child_samples, fewer leaves",
+      "source": "common"
+    }
+  ]
+}
+```

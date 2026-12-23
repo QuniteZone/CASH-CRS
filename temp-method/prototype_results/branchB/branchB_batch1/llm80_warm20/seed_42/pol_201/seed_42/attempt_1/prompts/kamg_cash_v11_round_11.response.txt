@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 16.87). Fine-tune around best config; try 2 untried families (elastic_net, sgd).",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.0, "learning_rate": 0.037},
+      "why": "History: lr 0.037 between best 0.04 and 0.035",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.5, "learning_rate": 0.04},
+      "why": "History: l2 3.5 between best 3.0 and 4.0",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.0, "learning_rate": 0.04},
+      "why": "History: border_count 115 untested between 105,128",
+      "source": "history"
+    },
+    {
+      "model": "elastic_net",
+      "hyperparameters": {"alpha": 0.5, "l1_ratio": 0.3, "max_iter": 5000},
+      "why": "Explore: untried linear family, moderate regularization",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.0001, "eta0": 0.01, "loss": "squared_error", "learning_rate": "optimal", "penalty": "l2"},
+      "why": "Explore: untried linear family with optimal lr",
+      "source": "explore"
+    }
+  ]
+}
+```

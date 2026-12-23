@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best MSE 17.31). Refining around best config with l2_reg/iterations tweaks; trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1600, "l2_leaf_reg": 4.0, "learning_rate": 0.045},
+      "why": "History: best region; l2=4 with more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1200, "l2_leaf_reg": 5.0, "learning_rate": 0.048},
+      "why": "History: fine-tune lr near best 0.05",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1400, "l2_leaf_reg": 4.5, "learning_rate": 0.042},
+      "why": "History: interpolate between top configs",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 1.0, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+      "why": "Explore: untried linear baseline for regression",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.0001, "eta0": 0.01, "learning_rate": "optimal", "loss": "squared_error", "penalty": "l2"},
+      "why": "Explore: untried linear model with optimal lr",
+      "source": "explore"
+    }
+  ]
+}

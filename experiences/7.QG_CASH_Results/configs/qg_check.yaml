@@ -1,0 +1,54 @@
+# =====================================================================
+# QG-CASH 终检：预算 25（15 WARM + 10 生成）
+# =====================================================================
+# 专门覆盖两个刚修的边界：
+#   1) YAML 仍写 n_free=85，但预算只有 25 —— 必须在调用父类前裁剪成 10，
+#      旧实现会直接抛 “n_free=85 超过总预算 25”；
+#   2) recommendation.json 必须真正落盘（runner 白名单此前漏了 QG-CASH）。
+#
+# 启动（项目根目录）：
+#   set -a; source Config/.env.local; set +a
+#   python3 experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/7.QG_CASH_Results/configs/qg_check.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/7.QG_CASH_Results/runs \
+#       --results-dir experiences/7.QG_CASH_Results/results/qg_check \
+#       --methods QG-CASH --workers 1 --llm-workers 1 \
+#       --include-llm --confirm-llm-cost
+# =====================================================================
+experiment: qg_check
+default_preset: all
+seeds: [42]
+llm_methods:
+  - QG-CASH
+
+datasets:
+  all:
+    - obesity
+
+default_methods:
+  - QG-CASH
+
+methods:
+  QG-CASH:
+    max_iterations: 25
+    timeout_seconds: 3600
+    profile: default
+    llm: true
+    overrides:
+      - runtime.model_threads=1
+      - second_stage.policy=queue_ladder
+      - second_stage.require_llm=true
+      - method_options.model=deepseek-flash
+      - second_stage.free_temperature=0.8
+      - second_stage.max_tokens=8192
+      - second_stage.engine=qgen
+      - second_stage.n_initial=15
+      - second_stage.n_free=85
+      - second_stage.n_candidates_per_round=1
+      - second_stage.recent_window=8
+      - second_stage.queue_reference=25
+      - second_stage.family_top=12
+      - second_stage.explore_novelty=3
+      - second_stage.on_llm_failure=abort
+      - second_stage.repair_attempts=1

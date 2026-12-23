@@ -1,0 +1,77 @@
+{
+  "analysis": "Catboost dominates (best 5 trials). Refining around depth=7, lr=0.025, l2=0.7. Lightgbm close second.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 1800,
+        "l2_leaf_reg": 0.7,
+        "learning_rate": 0.022
+      },
+      "why": "History: best trial 47 with depth=7, refine lr/iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 1500,
+        "l2_leaf_reg": 0.6,
+        "learning_rate": 0.025
+      },
+      "why": "History: trial 42 l2=0.6 was good at depth=6, try at 7",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.8,
+        "learning_rate": 0.02
+      },
+      "why": "History: trial 41 pattern at depth=6, extend to depth=7",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 9,
+        "min_child_samples": 30,
+        "n_estimators": 2000,
+        "num_leaves": 70,
+        "reg_alpha": 0.005,
+        "reg_lambda": 0.8,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: trial 49 base, try num_leaves=70 (between 63-80)",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": 10,
+        "min_child_samples": 30,
+        "n_estimators": 2000,
+        "num_leaves": 80,
+        "reg_alpha": 0.005,
+        "reg_lambda": 0.8,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: combine best lightgbm params with more iters",
+      "source": "history"
+    }
+  ]
+}

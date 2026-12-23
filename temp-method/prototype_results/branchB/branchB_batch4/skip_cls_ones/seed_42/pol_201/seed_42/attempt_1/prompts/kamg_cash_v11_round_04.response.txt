@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best MSE 20.13). Exploring depth 10, higher l2, and more iterations around best config. Trying lightgbm and mlp as new families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1000, "l2_leaf_reg": 10.0, "learning_rate": 0.05},
+      "why": "History: depth 9>8>7; try depth 10",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 9, "iterations": 1500, "l2_leaf_reg": 10.0, "learning_rate": 0.04},
+      "why": "History: best depth+lr; more iters, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 9, "iterations": 1000, "l2_leaf_reg": 20.0, "learning_rate": 0.05},
+      "why": "History: l2=10 best; test higher reg",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 9, "n_estimators": 1000, "num_leaves": 127, "min_child_samples": 5, "reg_lambda": 0.5, "subsample": 0.8},
+      "why": "Explore: untuned lgbm with catboost-like params",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"hidden_layer_depth": 3, "num_nodes_per_layer": 256, "learning_rate_init": 0.001, "max_iter": 500, "alpha": 0.001, "activation": "relu"},
+      "why": "Explore: MLP untested; moderate capacity",
+      "source": "explore"
+    }
+  ]
+}

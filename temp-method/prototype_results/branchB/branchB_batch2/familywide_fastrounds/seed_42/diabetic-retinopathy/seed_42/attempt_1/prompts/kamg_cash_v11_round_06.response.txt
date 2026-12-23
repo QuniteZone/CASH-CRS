@@ -1,0 +1,66 @@
+```json
+{
+  "analysis": "linear_model elasticnet dominates history (best loss 0.2489). Refining C/l1_ratio around best; exploring 2 untried families.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.5,
+        "fit_intercept": "True",
+        "l1_ratio": 0.2,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: refine C=0.5 with mid l1_ratio",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.7,
+        "fit_intercept": "True",
+        "l1_ratio": 0.25,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: interpolate between trials 45/49",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.3,
+        "fit_intercept": "True",
+        "l1_ratio": 0.35,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: explore lower C, higher l1_ratio",
+      "source": "history"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 0.5,
+        "loss": "hinge",
+        "max_iter": 5000
+      },
+      "why": "explore: untried family, linear model",
+      "source": "explore"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "fit_intercept": "True",
+        "solver": "auto"
+      },
+      "why": "explore: untried family, default config",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,85 @@
+{
+  "analysis": "Lightgbm dominates history (best loss 0.1042). libsvm_svc also strong. Exploring lightgbm refinements and libsvm_svc variations.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.02,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 600,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "History: lr=0.03 best; try lr=0.02 with more trees",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "True",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 25,
+        "n_estimators": 500,
+        "num_leaves": 180,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "History: refine around best trial 47 with slight variations",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.04,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 400,
+        "num_leaves": 211,
+        "reg_alpha": 0.001,
+        "reg_lambda": 1.0,
+        "subsample": 0.95,
+        "subsample_freq": 1
+      },
+      "why": "History: interpolate between lr=0.03 and 0.05 configs",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 5.0,
+        "gamma": 0.005,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.0001
+      },
+      "why": "History: trial 59 best non-lgbm; explore lower C/gamma",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 20.0,
+        "gamma": 0.02,
+        "kernel": "rbf",
+        "max_iter": 3000,
+        "shrinking": "True",
+        "tol": 0.001
+      },
+      "why": "History: explore higher C/gamma around trial 59",
+      "source": "history"
+    }
+  ]
+}

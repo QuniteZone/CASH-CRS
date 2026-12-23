@@ -1,0 +1,72 @@
+{
+  "analysis": "Catboost dominates (best MSE 17.23). Refining around best config (depth=10, lr~0.048, l2~6, iter~1400). Exploring 2 new families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 1600,
+        "l2_leaf_reg": 5.5,
+        "learning_rate": 0.042
+      },
+      "why": "History: best config neighborhood; more iters, lower lr, l2 between 5-6",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 1300,
+        "l2_leaf_reg": 6.5,
+        "learning_rate": 0.048
+      },
+      "why": "History: fine-tune around best (17.23); l2 slightly higher, iters between 1200-1400",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 1500,
+        "l2_leaf_reg": 5.5,
+        "learning_rate": 0.052
+      },
+      "why": "History: explore lr slightly above 0.05 with l2=5.5 and more iters",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "early_stopping": "True",
+        "l2_regularization": 0.5,
+        "learning_rate": 0.05,
+        "loss": "squared_error",
+        "max_bins": 255,
+        "max_depth": 10,
+        "max_iter": 1500,
+        "max_leaf_nodes": 127,
+        "min_samples_leaf": 5,
+        "n_iter_no_change": 20,
+        "validation_fraction": 0.1
+      },
+      "why": "Explore: prior attempt failed; retry with early_stopping=True and tuned params",
+      "source": "explore"
+    },
+    {
+      "model": "elastic_net",
+      "hyperparameters": {
+        "alpha": 0.5,
+        "fit_intercept": "True",
+        "l1_ratio": 0.3,
+        "max_iter": 5000,
+        "selection": "cyclic",
+        "tol": 0.0001
+      },
+      "why": "Explore: untested linear family; moderate alpha and l1_ratio for sparse data",
+      "source": "explore"
+    }
+  ]
+}

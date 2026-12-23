@@ -1,0 +1,74 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.20). Refining around best config with minor parameter tweaks; trying xgboost and lightgbm as alternatives.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 220,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.78,
+        "learning_rate": 0.015
+      },
+      "why": "History: refine best trial 63 with slightly higher lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 222,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.76,
+        "learning_rate": 0.014
+      },
+      "why": "History: explore depth=10 with l2 between best values",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 218,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.8,
+        "learning_rate": 0.0145
+      },
+      "why": "History: depth=10 variant near best lr and l2",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.1,
+        "learning_rate": 0.008,
+        "max_depth": 10,
+        "min_child_weight": 1.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.05,
+        "reg_lambda": 2,
+        "subsample": 0.85
+      },
+      "why": "Explore: xgboost best was 2.76; tune depth and reg",
+      "source": "explore"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "True",
+        "learning_rate": 0.008,
+        "max_depth": 10,
+        "min_child_samples": 8,
+        "n_estimators": 2000,
+        "num_leaves": 100,
+        "reg_alpha": 0.005,
+        "reg_lambda": 0.5,
+        "subsample": 0.85
+      },
+      "why": "Explore: lightgbm best 2.88; try extra_trees mode",
+      "source": "explore"
+    }
+  ]
+}

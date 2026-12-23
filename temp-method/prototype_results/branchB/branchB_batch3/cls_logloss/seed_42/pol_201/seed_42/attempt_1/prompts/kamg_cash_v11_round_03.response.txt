@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 21.5). Exploring depth 8-9, lower l2_reg, and more iterations around best config.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 8, "iterations": 1500, "l2_leaf_reg": 2.0, "learning_rate": 0.05},
+      "why": "history: best config with lower l2_reg and more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 9, "iterations": 1000, "l2_leaf_reg": 3.0, "learning_rate": 0.05},
+      "why": "history: depth 8 beat 7; try depth 9",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 8, "iterations": 2000, "l2_leaf_reg": 3.0, "learning_rate": 0.03},
+      "why": "history: best depth/l2 with lower lr and more iters",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 1.0, "max_leaf_nodes": 18704, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 2000},
+      "why": "history: best ET config with more estimators",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 8, "iterations": 1000, "l2_leaf_reg": 1.0, "learning_rate": 0.04},
+      "why": "history: best config with lower l2 and lr",
+      "source": "history"
+    }
+  ]
+}
+```

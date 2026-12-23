@@ -1,0 +1,72 @@
+{
+  "analysis": "linear_model (best loss 0.4871) is the top family; exploring its neighborhood plus sgd and passive_aggressive refinements.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.1,
+        "fit_intercept": "True",
+        "l1_ratio": 0.15,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: lower C may improve regularization",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 2.0,
+        "fit_intercept": "True",
+        "l1_ratio": 0.3,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: explore higher C and l1_ratio",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.5,
+        "fit_intercept": "True",
+        "l1_ratio": 0.5,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: vary l1_ratio around best config",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.001,
+        "average": "False",
+        "eta0": 0.01,
+        "fit_intercept": "True",
+        "learning_rate": "optimal",
+        "loss": "log_loss",
+        "penalty": "l2",
+        "tol": 0.0001
+      },
+      "why": "history: try log_loss instead of hinge",
+      "source": "history"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 0.5,
+        "average": "False",
+        "fit_intercept": "True",
+        "loss": "hinge",
+        "max_iter": 5000,
+        "tol": 0.0001
+      },
+      "why": "history: higher C around best PA config",
+      "source": "history"
+    }
+  ]
+}

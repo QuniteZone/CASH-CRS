@@ -1,0 +1,75 @@
+```json
+{
+  "analysis": "MLP (best loss 0.1021) and lightgbm (0.1062) lead. Refining both; exploring extra_trees and xgboost.",
+  "configs": [
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.006,
+        "max_iter": 500,
+        "num_nodes_per_layer": 48
+      },
+      "why": "History: 64 nodes best; try 48 nearby",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.008,
+        "max_iter": 500,
+        "num_nodes_per_layer": 64
+      },
+      "why": "History: lr 0.006 best; try 0.008 nearby",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 150,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "History: best lightgbm config (trial 43)",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "n_estimators": 500
+      },
+      "why": "Explore: extra_trees best 0.1187; try entropy",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "n_estimators": 300,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7
+      },
+      "why": "Explore: xgboost best 0.1292; tune params",
+      "source": "explore"
+    }
+  ]
+}
+```

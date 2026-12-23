@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 17.19). Refining around l2_leaf_reg~2.5-3, lr~0.025-0.03, depth=10. Trying 3 catboost + 2 lightgbm.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.5, "learning_rate": 0.027},
+      "why": "History: fine-tune lr between 0.025-0.03 near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.8, "learning_rate": 0.026},
+      "why": "History: interpolate between best l2/lr values",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.2, "learning_rate": 0.027},
+      "why": "History: explore l2 slightly lower with tuned lr",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.9, "extra_trees": "False", "learning_rate": 0.02, "max_depth": 10, "min_child_samples": 5, "n_estimators": 2000, "num_leaves": 128, "reg_alpha": 0.01, "reg_lambda": 0.5, "subsample": 0.9},
+      "why": "History: best lgbm had colsample 0.9; try lr 0.02",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.9, "extra_trees": "False", "learning_rate": 0.015, "max_depth": 10, "min_child_samples": 5, "n_estimators": 2000, "num_leaves": 128, "reg_alpha": 0.01, "reg_lambda": 0.5, "subsample": 0.9},
+      "why": "History: lower lr with best lgbm colsample/subsample",
+      "source": "history"
+    }
+  ]
+}
+```

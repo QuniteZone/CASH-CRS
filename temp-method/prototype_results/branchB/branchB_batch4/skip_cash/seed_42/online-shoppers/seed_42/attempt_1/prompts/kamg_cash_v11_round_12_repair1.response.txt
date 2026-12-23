@@ -1,0 +1,87 @@
+```json
+{
+  "analysis": "Best families: xgboost (0.0963) and lightgbm (0.0971). Terrain suggests xgboost: lower subsample, max_depth 2-5, more estimators. Lightgbm: lower learning_rate. Exploring catboost and hist_gradient_boosting as alternatives.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 4,
+        "min_child_weight": 1.4,
+        "n_estimators": 550,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "local: terrain suggests max_depth 2-5, n_estimators 240-693, subsample 0.6-0.8",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 600,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "local: terrain suggests max_depth 2-5, n_estimators 240-693, subsample 0.6-0.8",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": 3,
+        "min_child_samples": 25,
+        "n_estimators": 1000,
+        "num_leaves": 20,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "local: terrain suggests lower learning_rate to [0.01585,0.0631)",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_child_samples": 25,
+        "n_estimators": 1000,
+        "num_leaves": 20,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 79 best at lr=0.03, trying more estimators",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 1000,
+        "l2_leaf_reg": 1,
+        "learning_rate": 0.025
+      },
+      "why": "history: exploring catboost with lr between 0.02-0.03, l2=1",
+      "source": "history"
+    }
+  ]
+}
+```

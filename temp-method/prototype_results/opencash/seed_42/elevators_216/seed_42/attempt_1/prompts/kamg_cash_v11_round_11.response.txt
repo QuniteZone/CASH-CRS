@@ -1,0 +1,74 @@
+```json
+{
+  "analysis": "Best families are catboost and mlp (both mse=0.0000, mae=0.0015). Refining around their best configs; exploring lightgbm.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 130,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 7.0,
+        "learning_rate": 0.045
+      },
+      "why": "History: refine best catboost with lower l2_reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 125,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.5,
+        "learning_rate": 0.043
+      },
+      "why": "History: explore lower border_count near best",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "hidden_layer_depth": 3,
+        "learning_rate_init": 0.00025,
+        "max_iter": 1000,
+        "num_nodes_per_layer": 256
+      },
+      "why": "History: refine best mlp lr between 0.0002-0.0003",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "hidden_layer_depth": 3,
+        "learning_rate_init": 0.0003,
+        "max_iter": 1000,
+        "num_nodes_per_layer": 320
+      },
+      "why": "History: try intermediate node count 320",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.01,
+        "max_depth": 7,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 100,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.9,
+        "subsample": 0.8
+      },
+      "why": "History: lower lr from 0.012 toward 0.01",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,91 @@
+```json
+{
+  "analysis": "XGBoost best (6.4063). Local terrain suggests max_depth 10-23 may help. Exploring min_child_weight, reg_lambda, and LightGBM tuning.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 7,
+        "min_child_weight": 5.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says max_depth 10+ better; try 7 as step",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 6.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "history: min_child_weight 5 best; explore 6",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 3.0,
+        "subsample": 0.9
+      },
+      "why": "history: best config; explore higher reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 2000,
+        "num_leaves": 64,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: best LGBM ~6.4145; try fewer leaves",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_samples": 25,
+        "n_estimators": 2000,
+        "num_leaves": 128,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: explore lower min_child_samples & reg_alpha",
+      "source": "history"
+    }
+  ]
+}
+```

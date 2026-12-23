@@ -1,0 +1,94 @@
+```json
+{
+  "analysis": "Best families: xgboost (0.2296) and lightgbm (0.2296). Terrain says all single-param moves from xgb best are worse; lightgbm terrain suggests higher num_leaves. Exploring lightgbm with more leaves and xgboost with reg_lambda tuning.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 1000,
+        "num_leaves": 150,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "local: terrain says num_leaves 97-255 better than 37-97",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 1200,
+        "num_leaves": 150,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "history: combine best lr=0.04 with higher num_leaves",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.035,
+        "max_depth": 6,
+        "min_child_weight": 1.0,
+        "n_estimators": 700,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "subsample": 0.85
+      },
+      "why": "explore: increase reg_lambda for regularization",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.035,
+        "max_depth": 6,
+        "min_child_weight": 1.0,
+        "n_estimators": 700,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "colsample_bylevel": 0.9
+      },
+      "why": "explore: add colsample_bylevel for more regularization",
+      "source": "explore"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 1000,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.5,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "history: lower reg_lambda around best config trial 49",
+      "source": "history"
+    }
+  ]
+}
+```

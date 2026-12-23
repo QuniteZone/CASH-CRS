@@ -1,0 +1,49 @@
+# v5 冒烟：验证全族覆盖 + 选择去偏的管线真的接上。
+#   obesity                —— 分类；v4.3/P7' 的赢家在队列里（extra_trees），
+#                             全族覆盖不得把它挤掉。
+#   parkinsons-telemonitoring —— 回归；P7'@100 在这里从未试到 AMG 最优的
+#                             hist_gradient_boosting，是方案 1 的靶点。
+# 预算压到 45：10 初始 + 22 覆盖 + 13 深挖（8 FREE + 5 确定性）。
+# 验收：recommendation JSON 里 coverage_plan.families 含全部任务族、
+# selection_hint.rule=support；最终分数不比 P7'@100 明显变差。
+experiment: ktg_v5_smoke
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    - obesity
+    - parkinsons-telemonitoring
+
+default_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 45
+    timeout_seconds: 7200
+    profile: default
+    llm: true
+    overrides:
+      - runtime.model_threads=1
+      - second_stage.policy=queue_ladder
+      - second_stage.require_llm=true
+      - method_options.model=deepseek-flash
+      - second_stage.free_temperature=0.8
+      - second_stage.max_tokens=8192
+      - second_stage.n_initial=10
+      - second_stage.n_queue_per_round=4
+      - second_stage.n_perturb_per_round=1
+      - second_stage.n_candidates_per_round=5
+      - second_stage.coverage_evals=22
+      - second_stage.coverage_all_families=true
+      - second_stage.coverage_family_cap=0
+      - second_stage.n_free=8
+      - second_stage.free_families=3
+      - second_stage.free_first=true
+      - second_stage.exploit_families=1
+      - second_stage.enable_joint=true
+      - second_stage.joint_after_scale=true
+      - second_stage.joint_order=DEPTH,REG,CAPACITY
+      - second_stage.selection_rule=support
+      - second_stage.selection_band=0.02

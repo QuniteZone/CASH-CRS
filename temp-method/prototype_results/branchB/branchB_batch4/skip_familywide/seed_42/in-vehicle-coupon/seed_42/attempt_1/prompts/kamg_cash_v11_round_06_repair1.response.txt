@@ -1,0 +1,91 @@
+```json
+{
+  "analysis": "Best families: lightgbm (0.2296) and xgboost (0.2300). Terrain suggests xgboost max_depth 10-23 and lightgbm num_leaves 97-255. Exploring these directions plus minor variations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0,
+        "learning_rate": 0.04,
+        "max_depth": 10,
+        "min_child_weight": 1,
+        "n_estimators": 700,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.85
+      },
+      "why": "local: terrain says max_depth 10-23 better than 6",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0,
+        "learning_rate": 0.045,
+        "max_depth": 6,
+        "min_child_weight": 1,
+        "n_estimators": 700,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.85
+      },
+      "why": "history: best xgboost had lr=0.04, trying 0.045",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 1000,
+        "num_leaves": 97,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "local: terrain says num_leaves 97-255 better than 63",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 1000,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "history: best lightgbm had lr=0.05, trying 0.04",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0,
+        "learning_rate": 0.04,
+        "max_depth": 6,
+        "min_child_weight": 1,
+        "n_estimators": 900,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.85
+      },
+      "why": "history: exploring n_estimators between 700 and 1000",
+      "source": "history"
+    }
+  ]
+}
+```

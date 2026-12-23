@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "xgboost dominates (best loss 0.2300). Refining around trial 37/33 sweet spot; exploring catboost and gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.06,
+        "max_depth": 9,
+        "min_child_weight": 0.5,
+        "n_estimators": 250,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.85
+      },
+      "why": "history: interpolate lr between best trials 33/37",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_weight": 0.5,
+        "n_estimators": 300,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.85
+      },
+      "why": "history: try depth 8 near best depth 9",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.07,
+        "max_depth": 9,
+        "min_child_weight": 0.6,
+        "n_estimators": 300,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.85
+      },
+      "why": "history: nudge min_child_weight up from 0.5",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 500,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.04
+      },
+      "why": "common: lower l2_leaf_reg from 1 to 0.5",
+      "source": "common"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "n_estimators": 300,
+        "subsample": 0.85,
+        "min_samples_leaf": 10
+      },
+      "why": "explore: untested family, mirror xgb settings",
+      "source": "explore"
+    }
+  ]
+}
+```

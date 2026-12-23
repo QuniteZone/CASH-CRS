@@ -1,0 +1,12 @@
+```json
+{
+  "analysis": "Best families: extra_trees (305), xgboost (335), catboost (409). Exploring gradient_boosting as new family. Tuning around best configs.",
+  "configs": [
+    {"model": "extra_trees", "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.75, "n_estimators": 10, "min_samples_leaf": 1, "min_samples_split": 2, "min_impurity_decrease": 0.0}, "why": "history: best config; try max_depth constraint", "source": "history"},
+    {"model": "extra_trees", "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.6, "n_estimators": 15, "min_samples_leaf": 1, "min_samples_split": 2, "min_impurity_decrease": 0.0}, "why": "history: interpolate between best configs", "source": "history"},
+    {"model": "xgboost", "hyperparameters": {"learning_rate": 0.3, "max_depth": 2, "n_estimators": 500, "subsample": 0.5, "colsample_bytree": 1.0, "gamma": 0.0, "min_child_weight": 1.0, "reg_alpha": 0.0, "reg_lambda": 1.0}, "why": "history: tune lr between 0.1 and 0.5", "source": "history"},
+    {"model": "catboost", "hyperparameters": {"depth": 7, "iterations": 1071, "l2_leaf_reg": 1.4, "learning_rate": 0.028, "border_count": 71}, "why": "history: best catboost; try higher lr", "source": "history"},
+    {"model": "gradient_boosting", "hyperparameters": {"learning_rate": 0.05, "max_depth": 3, "n_estimators": 500, "subsample": 0.8, "loss": "squared_error", "criterion": "friedman_mse"}, "why": "explore: untested family with reasonable defaults", "source": "explore"}
+  ]
+}
+```

@@ -1,0 +1,90 @@
+{
+  "analysis": "XGBoost dominates (best 6.4097). Refining around best config with minor param tweaks; exploring lightgbm and gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.75,
+        "subsample": 0.95
+      },
+      "why": "History: fine-tune reg_lambda between 1.5 and 2.0",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.001,
+        "reg_lambda": 2.0,
+        "subsample": 0.95
+      },
+      "why": "History: explore higher reg_alpha near best config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.95,
+        "colsample_bytree": 0.55
+      },
+      "why": "History: test lower colsample_bytree around 0.55",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 1500,
+        "num_leaves": 63,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.95,
+        "subsample_freq": 1
+      },
+      "why": "History: lightgbm best at subsample 0.9; try 0.95",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.03,
+        "loss": "squared_error",
+        "max_depth": 5,
+        "max_features": 0.61,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 1500,
+        "subsample": 0.95,
+        "max_leaf_nodes": 63
+      },
+      "why": "History: GB close to XGB; try more leaf nodes",
+      "source": "history"
+    }
+  ]
+}

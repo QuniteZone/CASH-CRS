@@ -1,0 +1,91 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.0959). Refining around trial 55 config. Xgboost trial 67 (loss 0.0995) also promising. Exploring untried families.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.038,
+        "max_depth": 4,
+        "min_child_samples": 25,
+        "n_estimators": 550,
+        "num_leaves": 22,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: num_leaves=22 untested with best config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.038,
+        "max_depth": 4,
+        "min_child_samples": 25,
+        "n_estimators": 550,
+        "num_leaves": 24,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.7,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: combine num_leaves=24 with reg_lambda=0.7",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.038,
+        "max_depth": 4,
+        "min_child_samples": 25,
+        "n_estimators": 550,
+        "num_leaves": 23,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "max_depth": 5
+      },
+      "why": "History: test max_depth=5 with best lr/n_estimators",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 2.0,
+        "n_estimators": 800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "subsample": 0.8
+      },
+      "why": "History: trial 67 best xgb; try reg_lambda=10",
+      "source": "history"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 1.0,
+        "average": "False",
+        "fit_intercept": "True",
+        "loss": "hinge",
+        "max_iter": 5000,
+        "tol": 0.0001
+      },
+      "why": "Explore: untried family, linear model for imbalanced data",
+      "source": "explore"
+    }
+  ]
+}
+```

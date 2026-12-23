@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "Best family is xgboost (6.4201). Local terrain suggests max_depth 10-23 may help. CatBoost is close second. Trying xgboost refinements and catBoost variations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.0635,
+        "max_depth": 12,
+        "min_child_weight": 3.5,
+        "n_estimators": 1200,
+        "reg_alpha": 1e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "local: max_depth 10-23 shows +0.162 gain; testing depth 12",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 1400,
+        "reg_alpha": 1e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "history: refining best config with lower min_child_weight",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.0635,
+        "max_depth": 5,
+        "min_child_weight": 3.5,
+        "n_estimators": 1000,
+        "reg_alpha": 1e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "history: testing lower subsample around best config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 1800,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.025
+      },
+      "why": "history: extending iterations with lower learning rate",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 8,
+        "iterations": 1500,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.03
+      },
+      "why": "history: testing depth 8 with lower l2 regularization",
+      "source": "history"
+    }
+  ]
+}
+```

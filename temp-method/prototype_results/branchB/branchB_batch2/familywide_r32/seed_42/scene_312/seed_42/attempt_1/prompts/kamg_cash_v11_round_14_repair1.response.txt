@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "libsvm_svc dominates history (best loss 0.0833). Refining around C=120-150, gamma=0.003. Lightgbm second best. Exploring xgboost per terrain.",
+  "configs": [
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 145.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 2000, "shrinking": "True", "tol": 0.001},
+     "why": "history: fine-tune C between best 140 and 150",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 130.0, "gamma": 0.0032, "kernel": "rbf", "max_iter": 2000, "shrinking": "True", "tol": 0.001},
+     "why": "history: micro-adjust gamma near best 0.003",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 125.0, "gamma": 0.0028, "kernel": "rbf", "max_iter": 2000, "shrinking": "True", "tol": 0.001},
+     "why": "history: explore C=125 with gamma=0.0028",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5667, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 20, "n_estimators": 300, "num_leaves": 120, "reg_alpha": 1e-08, "reg_lambda": 1, "subsample": 0.8, "subsample_freq": 1},
+     "why": "local: terrain suggests lower num_leaves region",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.7, "gamma": 0, "learning_rate": 0.05, "max_depth": 1, "min_child_weight": 3, "n_estimators": 150, "reg_alpha": 0, "reg_lambda": 2, "subsample": 0.8},
+     "why": "local: terrain says lower depth and fewer trees",
+     "source": "local"}
+  ]
+}
+```

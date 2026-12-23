@@ -1,0 +1,72 @@
+{
+  "analysis": "xgboost dominates (best=253.7). Push n_estimators higher, tune subsample/depth. Try catboost and extra_trees refinements.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.
+      },
+      "why": "history: more estimators improved from 500→1500",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "history: depth=2 best but try 3 with more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.6
+      },
+      "why": "history: subsample 0.5 best, try 0.6 nearby",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 4,
+        "iterations": 1000,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.05
+      },
+      "why": "history: catboost best at 304, try more iters",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.6,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 50
+      },
+      "why": "history: 20 trees best so far, try 50 for more",
+      "source": "history"
+    }
+  ]
+}

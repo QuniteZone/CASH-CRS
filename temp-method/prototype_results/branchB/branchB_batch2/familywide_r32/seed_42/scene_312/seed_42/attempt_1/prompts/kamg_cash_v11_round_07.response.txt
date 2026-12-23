@@ -1,0 +1,87 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.0979). libsvm_svc trial 59 has lowest log_loss 0.2532. Exploring lightgbm reg_lambda and libsvm_svc gamma further.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 300,
+        "num_leaves": 150,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: best config with lower reg_lambda for less regularization",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 300,
+        "num_leaves": 150,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 2.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: best config with higher reg_lambda to test regularization",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 350,
+        "num_leaves": 165,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: interpolate between best trials 42 and 57",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 10.0,
+        "gamma": 0.0005,
+        "kernel": "rbf",
+        "max_iter": 2000,
+        "shrinking": "True",
+        "tol": 0.001
+      },
+      "why": "History: trial 59 best log_loss 0.2532; explore lower gamma",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 100.0,
+        "gamma": 0.001,
+        "kernel": "rbf",
+        "max_iter": 2000,
+        "shrinking": "True",
+        "tol": 0.001
+      },
+      "why": "History: trial 59 best log_loss; explore higher C for more capacity",
+      "source": "history"
+    }
+  ]
+}
+```

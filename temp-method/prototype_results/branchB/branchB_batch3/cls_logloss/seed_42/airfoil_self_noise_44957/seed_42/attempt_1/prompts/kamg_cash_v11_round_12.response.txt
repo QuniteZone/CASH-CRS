@@ -1,0 +1,73 @@
+```json
+{
+  "analysis": "Catboost dominates (best 2.2983). Fine-tuning around best config with slight parameter variations; exploring lightgbm and sgd as alternatives.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 194,
+        "depth": 9,
+        "iterations": 1380,
+        "l2_leaf_reg": 1.02,
+        "learning_rate": 0.0182
+      },
+      "why": "history: fine-tune around best trial 73 (mse=2.2983)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 193,
+        "depth": 9,
+        "iterations": 1390,
+        "l2_leaf_reg": 1.01,
+        "learning_rate": 0.0185
+      },
+      "why": "history: explore near best with slight lr increase",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 195,
+        "depth": 9,
+        "iterations": 1360,
+        "l2_leaf_reg": 1.04,
+        "learning_rate": 0.0181
+      },
+      "why": "history: micro-adjust l2 and lr around best region",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "False",
+        "learning_rate": 0.012,
+        "max_depth": 9,
+        "min_child_samples": 10,
+        "n_estimators": 1800,
+        "num_leaves": 150,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "local: raise num_leaves to 150 (gain +0.028)",
+      "source": "local"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0001,
+        "eta0": 0.01,
+        "loss": "squared_error",
+        "penalty": "l2",
+        "learning_rate": "optimal",
+        "max_iter": 1000
+      },
+      "why": "explore: untested family, simple linear baseline",
+      "source": "explore"
+    }
+  ]
+}
+```

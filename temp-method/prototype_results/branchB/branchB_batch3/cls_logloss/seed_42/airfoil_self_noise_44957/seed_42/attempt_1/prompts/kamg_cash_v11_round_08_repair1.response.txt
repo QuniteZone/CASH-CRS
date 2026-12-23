@@ -1,0 +1,77 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.31). Refining around best config (depth=9, lr~0.018, l2~0.95, iter~1420). Trying 2 lightgbm variants as second-best family.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 198,
+        "depth": 9,
+        "iterations": 1450,
+        "l2_leaf_reg": 0.92,
+        "learning_rate": 0.0176
+      },
+      "why": "Fine-tune around best: slightly lower l2_reg and lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 196,
+        "depth": 9,
+        "iterations": 1480,
+        "l2_leaf_reg": 0.98,
+        "learning_rate": 0.0172
+      },
+      "why": "More iterations with slightly lower lr for stability",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 9,
+        "iterations": 1380,
+        "l2_leaf_reg": 0.88,
+        "learning_rate": 0.0185
+      },
+      "why": "Lower l2_reg per common knowledge reverse rule",
+      "source": "common"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "False",
+        "learning_rate": 0.008,
+        "max_depth": 9,
+        "min_child_samples": 15,
+        "n_estimators": 1600,
+        "num_leaves": 80,
+        "reg_alpha": 0.02,
+        "reg_lambda": 1.2,
+        "subsample": 0.85
+      },
+      "why": "Lower lr, more trees; num_leaves in better range per common",
+      "source": "common"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "True",
+        "learning_rate": 0.012,
+        "max_depth": 8,
+        "min_child_samples": 12,
+        "n_estimators": 1400,
+        "num_leaves": 64,
+        "reg_alpha": 0.015,
+        "reg_lambda": 0.8,
+        "subsample": 0.82
+      },
+      "why": "Extra trees mode with moderate depth and regularization",
+      "source": "history"
+    }
+  ]
+}
+```

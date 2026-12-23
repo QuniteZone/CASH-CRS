@@ -1,0 +1,72 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.55). 3 catboost variants around best config, 1 xgboost, 1 hist_gradient_boosting exploration.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 8,
+        "iterations": 1500,
+        "l2_leaf_reg": 1.5,
+        "learning_rate": 0.012
+      },
+      "why": "History: refine best config with slight param tweaks",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 250,
+        "depth": 9,
+        "iterations": 1200,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.02
+      },
+      "why": "History: explore higher depth, lower l2 reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 150,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.01
+      },
+      "why": "History: more iterations, lower LR, moderate reg",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.01,
+        "learning_rate": 0.04,
+        "max_depth": 6,
+        "min_child_weight": 3,
+        "n_estimators": 1500,
+        "reg_alpha": 0.01,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "History: tune around best xgboost (MSE 3.39)",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "max_iter": 500,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 5,
+        "l2_regularization": 0.1
+      },
+      "why": "Explore: untried family, similar to top performers",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "Xgboost best (189.99) with depth=2, lr=0.3, subsample=0.35. Catboost second (232.92). Exploring xgboost variations and lightgbm.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 0.2,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.35
+      },
+      "why": "History: min_child_weight 0.1-0.5 all tied; try 0.2",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 0.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.32
+      },
+      "why": "History: subsample 0.35 best; try 0.32 nearby",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 0.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.38
+      },
+      "why": "History: subsample 0.35 best; try 0.38 nearby",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 1800,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.038
+      },
+      "why": "History: lr 0.04 best; try 0.038 nearby",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 7,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.35
+      },
+      "why": "Explore: lightgbm with xgboost-like shallow config",
+      "source": "explore"
+    }
+  ]
+}
+```

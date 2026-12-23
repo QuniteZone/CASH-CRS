@@ -1,0 +1,73 @@
+```json
+{
+  "analysis": "Catboost dominates (best=2.26). Refining around best: l2_leaf_reg~0.95, lr~0.013, depth=10, border~240. Trying minor variations and one lightgbm tweak.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 240,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.95,
+        "learning_rate": 0.0127
+      },
+      "why": "History: fine-tune lr between 0.0125-0.013 around best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 240,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.94,
+        "learning_rate": 0.013
+      },
+      "why": "History: slight l2 tweak near best 0.95, lr=0.013",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 238,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.96,
+        "learning_rate": 0.0131
+      },
+      "why": "History: micro-explore border/l2/lr near best region",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.011,
+        "max_depth": 10,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 75,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "History: best lgbm=2.60; try lr=0.011, leaves=75",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 240,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.92,
+        "learning_rate": 0.0133
+      },
+      "why": "History: explore lower l2=0.92 with lr=0.0133",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,76 @@
+{
+  "analysis": "XGBoost dominates history (best loss 0.2477). Local terrain suggests lower subsample, depth 2-5, more trees. Exploring catboost and linear_model.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_weight": 1.2,
+        "n_estimators": 700,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "history: refine best xgb config with 700 trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.04,
+        "max_depth": 4,
+        "min_child_weight": 1.0,
+        "n_estimators": 500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.65
+      },
+      "why": "local: depth 2-5 better, lower subsample helps",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_child_weight": 1.5,
+        "n_estimators": 800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75
+      },
+      "why": "history: lower lr with more trees, higher mcw",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 600,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.04
+      },
+      "why": "history: catboost close 2nd; lower l2 per CK",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.5,
+        "l1_ratio": 0.3,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "explore: untested family, elasticnet for imbalanced",
+      "source": "explore"
+    }
+  ]
+}

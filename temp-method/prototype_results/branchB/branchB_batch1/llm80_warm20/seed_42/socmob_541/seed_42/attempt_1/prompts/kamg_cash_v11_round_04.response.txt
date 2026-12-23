@@ -1,0 +1,82 @@
+```json
+{
+  "analysis": "Best family is xgboost (MSE 250.56). Exploring lower learning_rate, higher n_estimators, and reg_lambda tuning around best config.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.15,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: lower LR (0.15) with 2000 trees may improve over 0.3",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.2,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: LR=0.2 interpolates between best 0.3 and 0.5",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.5,
+        "subsample": 0.5
+      },
+      "why": "History: best config with lower reg_lambda (0.5 vs 1.0)",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.5
+      },
+      "why": "History: best config with higher reg_lambda (2.0 vs 1.0)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "depth": 2,
+        "iterations": 2000,
+        "learning_rate": 0.01,
+        "l2_leaf_reg": 0.2
+      },
+      "why": "Common: lower LR and l2_leaf_reg; shallow depth like xgb",
+      "source": "common"
+    }
+  ]
+}
+```

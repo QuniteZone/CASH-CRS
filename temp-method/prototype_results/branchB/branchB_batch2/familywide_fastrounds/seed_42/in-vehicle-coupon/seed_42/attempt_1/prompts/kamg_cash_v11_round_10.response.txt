@@ -1,0 +1,88 @@
+{
+  "analysis": "Best families: xgboost (0.2252) and lightgbm (0.2300). Lightgbm terrain suggests raising lr and lowering colsample. Xgboost terrain says all single moves worse from best.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.08,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 1000,
+        "num_leaves": 100,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.95
+      },
+      "why": "local: terrain says lr 0.03->0.08 is better (+0.082)",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.80,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 1000,
+        "num_leaves": 100,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.95
+      },
+      "why": "local: terrain says colsample 0.91->0.80 better (+0.024)",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.80,
+        "extra_trees": "False",
+        "learning_rate": 0.08,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 1000,
+        "num_leaves": 100,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.95
+      },
+      "why": "local: combine two positive terrain directions",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 0.8,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.95
+      },
+      "why": "history: best xgb had subsample=0.9; try 0.95",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 13,
+        "min_child_weight": 0.8,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "history: explore max_depth 13 near best 12",
+      "source": "history"
+    }
+  ]
+}

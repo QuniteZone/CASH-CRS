@@ -1,0 +1,89 @@
+{
+  "analysis": "Xgboost dominates (47 evals, best loss 0.2482). Lightgbm trial 85 (0.2471) is best overall. Focusing on xgboost refinements and lightgbm tuning.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.04,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75
+      },
+      "why": "History: lr=0.04+mcw=1.4 untested combo near best",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.045,
+        "max_depth": 3,
+        "min_child_weight": 1.2,
+        "n_estimators": 500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75
+      },
+      "why": "History: interpolate between best lr/mcw values",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_weight": 1.2,
+        "n_estimators": 500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75
+      },
+      "why": "History: explore colsample 0.95 between 0.9/0.976",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 3,
+        "min_child_samples": 30,
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "Local: lower lr better; trial 85 best at lr=0.03",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_child_samples": 20,
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: trial 85 best lgbm; try lower min_child",
+      "source": "history"
+    }
+  ]
+}

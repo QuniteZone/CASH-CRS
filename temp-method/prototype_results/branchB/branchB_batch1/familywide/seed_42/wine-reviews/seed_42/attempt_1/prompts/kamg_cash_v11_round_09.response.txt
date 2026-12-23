@@ -1,0 +1,91 @@
+```json
+{
+  "analysis": "XGBoost dominates (best 6.4072). Refining around best config with small param tweaks; trying lightgbm and gradient_boosting variants.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 4.0,
+        "subsample": 0.9
+      },
+      "why": "history: best config with reg_lambda increased to 4.0",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 3.0,
+        "subsample": 0.9
+      },
+      "why": "history: best config with colsample_bytree raised to 0.65",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 3.0,
+        "subsample": 0.9
+      },
+      "why": "history: best config with learning_rate lowered to 0.03",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 1500,
+        "num_leaves": 63,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: lightgbm best config with lr matched to xgb best",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.035,
+        "loss": "squared_error",
+        "max_depth": 5,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 10,
+        "min_samples_split": 2,
+        "n_estimators": 1500,
+        "subsample": 0.9,
+        "max_leaf_nodes": 63
+      },
+      "why": "history: gradient_boosting with increased max_leaf_nodes",
+      "source": "history"
+    }
+  ]
+}
+```

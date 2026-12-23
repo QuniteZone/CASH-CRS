@@ -1,0 +1,63 @@
+# =====================================================================
+# QG-CASH 补跑：只含首轮被 kill 的 2 个数据集
+# =====================================================================
+# 原因：XGBoost 3.2.0 的 CUDA 探测在共享 GPU 被 vLLM 占满时阻塞在驱动层，
+# 两个数据集的 fit 永不返回，超时被人工 kill（done.json status=failed）。
+# common.py 的 _environment() 现在统一设置 CUDA_VISIBLE_DEVICES=""，
+# 新起的 harness 进程会让子进程继承该变量；首轮 harness 在修改前导入
+# common.py，因此必须重新启动一次才会生效。
+#
+# experiment 名保持与首轮一致：run 目录与 done.json 的 experiment 字段
+# 都落在 qg_full_35ds_b100 下，聚合时能直接合并进首轮结果。
+# results-dir 用单独目录，避免与仍在跑的父进程抢写 manifest。
+#
+# 启动（项目根目录）：
+#   set -a; source Config/.env.local; set +a
+#   export PYTHONNOUSERSITE=1
+#   nohup python3 experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/7.QG_CASH_Results/configs/qg_retry_failed.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/7.QG_CASH_Results/runs \
+#       --results-dir experiences/7.QG_CASH_Results/results/qg_full_35ds_b100_retry \
+#       --methods QG-CASH --workers 2 --llm-workers 2 \
+#       --include-llm --confirm-llm-cost \
+#       > experiences/7.QG_CASH_Results/logs/qg_retry_failed.log 2>&1 &
+# =====================================================================
+experiment: qg_full_35ds_b100
+default_preset: all
+seeds: [42]
+llm_methods:
+  - QG-CASH
+
+datasets:
+  all:
+    - delays_zurich_transport_42495
+    - house_16H_574
+
+default_methods:
+  - QG-CASH
+
+methods:
+  QG-CASH:
+    max_iterations: 100
+    timeout_seconds: 28800
+    profile: default
+    llm: true
+    overrides:
+      - runtime.model_threads=1
+      - second_stage.policy=queue_ladder
+      - second_stage.require_llm=true
+      - method_options.model=deepseek-flash
+      - second_stage.free_temperature=0.8
+      - second_stage.max_tokens=8192
+      - second_stage.engine=qgen
+      - second_stage.n_initial=15
+      - second_stage.n_free=85
+      - second_stage.n_candidates_per_round=1
+      - second_stage.recent_window=8
+      - second_stage.queue_reference=25
+      - second_stage.family_top=12
+      - second_stage.explore_novelty=3
+      - second_stage.selection_rule=argmin
+      - second_stage.on_llm_failure=abort
+      - second_stage.repair_attempts=1

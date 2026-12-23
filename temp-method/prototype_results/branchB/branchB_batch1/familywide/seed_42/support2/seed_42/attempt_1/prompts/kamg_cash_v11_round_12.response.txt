@@ -1,0 +1,75 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4563). Refining around trial 83's sweet spot (depth=6, lr~0.06, l2~5.5, iter~145). Xgboost terrain suggests deeper trees + fewer estimators.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 145,
+        "l2_leaf_reg": 5.5,
+        "learning_rate": 0.0605
+      },
+      "why": "History: micro-tune lr around best trial 83 (0.061)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 140,
+        "l2_leaf_reg": 5.3,
+        "learning_rate": 0.0615
+      },
+      "why": "History: explore lr/l2 tradeoff near best config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 150,
+        "l2_leaf_reg": 5.8,
+        "learning_rate": 0.0595
+      },
+      "why": "History: slightly more iters, higher l2 near best",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.3,
+        "learning_rate": 0.02,
+        "max_depth": 25,
+        "min_child_weight": 1.5,
+        "n_estimators": 60,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.75
+      },
+      "why": "Local: terrain says deeper trees + fewer ests better",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.3,
+        "learning_rate": 0.015,
+        "max_depth": 18,
+        "min_child_weight": 1.5,
+        "n_estimators": 100,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.75
+      },
+      "why": "Local: moderate depth increase, lower lr, more trees",
+      "source": "local"
+    }
+  ]
+}
+```

@@ -1,0 +1,61 @@
+# =====================================================================
+# KTG-CASH v4.1 试点（10 个数据集，50 次评估）
+# =====================================================================
+# 目的：把 v4 的**两个改动拆开**分别归因。
+#
+#   v4   = 预算形状（覆盖→深挖） + 联合算子
+#   v4.1 = 只换算子：队列覆盖完全沿用 v3（10 初始 + 32 条顺序队列），
+#          最后 8 个局部名额改由 CAPACITY/DEPTH/REG 联合算子承担
+#          （单参数 SCALE/PERTURB 降级为兜底）。
+#
+# 为了保持单变量，`exploit_families=1`：深挖的父配置仍然是**全局最优**
+# （与 v3 的 `_current_reference()` 完全一致），没有引入“前 2 族轮换”。
+# 前 2 族轮换属于 v4 的预算重排，留给 v4 试点单独归因。
+#
+# 这样 v4.1 与 v3 只差 8 次评估，是干净的单变量对照；v4 与 v4.1 的差
+# 则完全来自“队列覆盖的 30 条预算被挪去深挖”。
+#
+# 启动（在项目根目录）：
+#   set -a; source Config/.env.local; set +a
+#   export PYTHONNOUSERSITE=1
+#   nohup python experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/6.KTG_CASH_Results/configs/ktg_cash_v41_pilot.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/6.KTG_CASH_Results/runs \
+#       --results-dir experiences/6.KTG_CASH_Results/results/ktg_cash_v41_pilot \
+#       --methods KTG-CASH --workers 10 \
+#       > experiences/6.KTG_CASH_Results/logs/ktg_cash_v41_pilot.log 2>&1 &
+# =====================================================================
+
+experiment: ktg_cash_v41_pilot
+default_preset: pilot
+seeds: [42]
+
+datasets:
+  pilot:
+    # 与 ktg_cash_v4_pilot.yaml 完全相同的 10 个数据集
+    - house_16H_574
+    - delays_zurich_transport_42495
+    - beijing-pm25
+    - concrete_compressive_strength_44959
+    - in-vehicle-coupon
+    - appliances-energy
+    - tetouan-power
+    - airfoil_self_noise_44957
+    - dry-bean
+    - obesity
+
+default_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 50
+    timeout_seconds: 21600
+    profile: default
+    llm: false
+    overrides:
+      - runtime.model_threads=1
+      # 不设 coverage_evals：走 v3 的顺序队列覆盖（32 条）
+      - second_stage.exploit_families=1
+      - second_stage.enable_joint=true

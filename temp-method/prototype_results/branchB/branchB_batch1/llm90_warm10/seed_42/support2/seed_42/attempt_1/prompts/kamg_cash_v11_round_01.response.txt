@@ -1,0 +1,25 @@
+{
+  "analysis": "Random forest is best (0.4687). Tuning it further per common knowledge rules; exploring lightgbm and extra_trees.",
+  "configs": [
+    {"model": "random_forest",
+     "hyperparameters": {"bootstrap": "True", "criterion": "gini", "max_features": 0.5, "max_leaf_nodes": 16100, "min_impurity_decrease": 0.0, "min_samples_leaf": 5, "min_samples_split": 2, "n_estimators": 100},
+     "why": "common: lower min_samples_leaf improves RF",
+     "source": "common"},
+    {"model": "random_forest",
+     "hyperparameters": {"bootstrap": "True", "criterion": "gini", "max_features": 0.3, "max_leaf_nodes": 16100, "min_impurity_decrease": 0.0, "min_samples_leaf": 10, "min_samples_split": 2, "n_estimators": 200},
+     "why": "common: more trees help; lower max_features",
+     "source": "common"},
+    {"model": "random_forest",
+     "hyperparameters": {"bootstrap": "True", "criterion": "entropy", "max_features": 0.5, "max_leaf_nodes": 16100, "min_impurity_decrease": 0.0, "min_samples_leaf": 5, "min_samples_split": 2, "n_estimators": 150},
+     "why": "history: try entropy criterion with tuned params",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"learning_rate": 0.05, "max_depth": 5, "n_estimators": 300, "num_leaves": 31, "min_child_samples": 10, "subsample": 0.8, "colsample_bytree": 0.8},
+     "why": "explore: strong gradient boosting for tabular data",
+     "source": "explore"},
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "True", "criterion": "gini", "max_features": 0.5, "max_leaf_nodes": 16100, "min_samples_leaf": 5, "min_samples_split": 2, "n_estimators": 500},
+     "why": "explore: extra_trees similar to best RF family",
+     "source": "explore"}
+  ]
+}

@@ -1,0 +1,93 @@
+```json
+{
+  "analysis": "LightGBM best (6.4166). Refining around trial 46 with small param tweaks; xgboost terrain suggests max_depth 10-23.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.065,
+        "max_depth": 5,
+        "min_child_samples": 22,
+        "n_estimators": 1000,
+        "num_leaves": 100,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.6,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: fine-tune min_child_samples near best trial 46",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.065,
+        "max_depth": 5,
+        "min_child_samples": 25,
+        "n_estimators": 1000,
+        "num_leaves": 95,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.6,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: slightly reduce num_leaves from best config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.065,
+        "max_depth": 5,
+        "min_child_samples": 25,
+        "n_estimators": 1000,
+        "num_leaves": 100,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.6,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "History: lower subsample to 0.7 for more regularization",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 12,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "Local: terrain says max_depth 10-23 is better (+0.162)",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.063,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1200,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "History: refine around best xgboost trial 4 with 1200 trees",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,74 @@
+{
+  "analysis": "Catboost dominates (25 evals, best loss). Refining around best config (depth 7-8, lr ~0.033, l2 ~5). Lightgbm/xgboost as secondary.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 155,
+        "depth": 7,
+        "iterations": 1850,
+        "l2_leaf_reg": 5.2,
+        "learning_rate": 0.032
+      },
+      "why": "History: fine-tune around best trial 41/48 region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 160,
+        "depth": 8,
+        "iterations": 1550,
+        "l2_leaf_reg": 4.2,
+        "learning_rate": 0.034
+      },
+      "why": "History: refine depth-8 branch near trial 42/52",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 148,
+        "depth": 7,
+        "iterations": 1950,
+        "l2_leaf_reg": 5.5,
+        "learning_rate": 0.030
+      },
+      "why": "History: explore lower lr with more iters near best",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.82,
+        "extra_trees": "False",
+        "learning_rate": 0.026,
+        "max_depth": 7,
+        "min_child_samples": 10,
+        "n_estimators": 1900,
+        "num_leaves": 66,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.48,
+        "subsample": 0.82
+      },
+      "why": "History: refine lightgbm near trial 59/64 best",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.81,
+        "gamma": 0.0,
+        "learning_rate": 0.024,
+        "max_depth": 8,
+        "min_child_weight": 9.0,
+        "n_estimators": 1950,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.85,
+        "subsample": 0.72
+      },
+      "why": "History: refine xgboost near trial 60/65 best",
+      "source": "history"
+    }
+  ]
+}

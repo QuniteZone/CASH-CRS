@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MSE 206.6). Fine-tune reg_alpha around 0.03, explore min_child_weight and learning_rate. 2 slots for lightgbm exploration.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.28, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.025, "reg_lambda": 1.0, "subsample": 0.45},
+     "why": "history: reg_alpha 0.02-0.035 best; try 0.025",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.28, "max_depth": 2, "min_child_weight": 1.5, "n_estimators": 2000, "reg_alpha": 0.03, "reg_lambda": 1.0, "subsample": 0.45},
+     "why": "history: min_child_weight=2 hurt; try 1.5",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.27, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.03, "reg_lambda": 1.0, "subsample": 0.45},
+     "why": "history: lr 0.275 hurt; try 0.27 with best alpha",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 1.0, "extra_trees": "False", "learning_rate": 0.03, "max_depth": 2, "min_child_samples": 5, "n_estimators": 2000, "num_leaves": 8, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "history: lightgbm best 569; lower lr to improve",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 1.0, "extra_trees": "True", "learning_rate": 0.05, "max_depth": 2, "min_child_samples": 5, "n_estimators": 2000, "num_leaves": 8, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "explore: extra_trees mode untested in lightgbm",
+     "source": "explore"}
+  ]
+}
+```

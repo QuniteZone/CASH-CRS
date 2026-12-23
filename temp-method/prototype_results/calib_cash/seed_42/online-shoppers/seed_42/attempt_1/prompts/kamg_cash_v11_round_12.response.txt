@@ -1,0 +1,91 @@
+```json
+{
+  "analysis": "XGBoost dominates (43 evals, best loss 0.2482). LightGBM trial 85 achieved 0.2471. Focusing on both families with targeted refinements.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "history: combine best colsample=0.9 with min_child_weight=1.0 from trial 84",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0,
+        "learning_rate": 0.04,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "history: lower lr=0.04 with min_child_weight=1.0, both directions helped",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 700,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "local: terrain says raise n_estimators; history supports colsample=0.9",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 3,
+        "min_child_samples": 30,
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 85 best at lr=0.03; terrain says lower lr is better",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_child_samples": 30,
+        "n_estimators": 800,
+        "num_leaves": 31,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "history: extend best lightgbm config with more estimators",
+      "source": "history"
+    }
+  ]
+}
+```

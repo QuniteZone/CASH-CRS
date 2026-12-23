@@ -1,0 +1,66 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 17.80). Fine-tuning l2_leaf_reg ~8.8 and lr ~0.028. Exploring untried families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 64,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.7,
+        "learning_rate": 0.028
+      },
+      "why": "History: fine-tune l2 between 8.6 and 8.8",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 64,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.8,
+        "learning_rate": 0.0277
+      },
+      "why": "History: fine-tune lr slightly below 0.028",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 64,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.9,
+        "learning_rate": 0.0282
+      },
+      "why": "History: explore lr slightly above 0.028",
+      "source": "history"
+    },
+    {
+      "model": "elastic_net",
+      "hyperparameters": {
+        "alpha": 0.5,
+        "l1_ratio": 0.3,
+        "max_iter": 5000
+      },
+      "why": "Explore: untried linear family for baseline",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0001,
+        "eta0": 0.01,
+        "loss": "squared_error",
+        "penalty": "l2",
+        "learning_rate": "optimal",
+        "max_iter": 1000
+      },
+      "why": "Explore: untried SGD with optimal lr",
+      "source": "explore"
+    }
+  ]
+}
+```

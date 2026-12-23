@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.0185). Refining around best config with minor lr/l2 tweaks; 2 exploratory slots for lightgbm and hist_gradient_boosting.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 233, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.28, "learning_rate": 0.0195},
+      "why": "History: best l2=0.28, lr=0.019; try lr=0.0195",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 233, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.27, "learning_rate": 0.0185},
+      "why": "History: l2=0.27 was 2nd best; pair with lr=0.0185",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 233, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.26, "learning_rate": 0.0192},
+      "why": "History: l2=0.26 good; lr=0.0192 near best 0.019",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.01, "max_depth": 9, "min_child_samples": 3, "n_estimators": 2000, "num_leaves": 127, "reg_alpha": 0.005, "reg_lambda": 0.2, "subsample": 0.9, "subsample_freq": 1},
+      "why": "Explore: lightgbm best was 2.64; try min_child=3",
+      "source": "explore"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {"early_stopping": "True", "l2_regularization": 0.1, "learning_rate": 0.015, "loss": "squared_error", "max_bins": 255, "max_depth": 9, "max_iter": 2000, "max_leaf_nodes": 63, "min_samples_leaf": 5, "n_iter_no_change": 20, "validation_fraction": 0.1},
+      "why": "Explore: prior HGB failed; retry with early_stopping=True",
+      "source": "explore"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "analysis": "linear_model (loss 0.4857) is best by log_loss; lda best by accuracy. Exploring linear_model variants and untested families.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.1, "penalty": "l2", "solver": "lbfgs", "max_iter": 5000},
+      "why": "history: best family; try lower C for regularization",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 10, "penalty": "l2", "solver": "lbfgs", "max_iter": 5000},
+      "why": "history: best family; try higher C",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 1, "penalty": "elasticnet", "l1_ratio": 0.5, "solver": "saga", "max_iter": 5000},
+      "why": "history: best family; elasticnet may improve",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 1, "loss": "hinge", "penalty": "l2", "dual": "True"},
+      "why": "history: try hinge loss variant of liblinear_svc",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 1, "solver": "auto"},
+      "why": "explore: untested family, simple baseline",
+      "source": "explore"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+```json
+{
+  "analysis": "Best families are xgboost (0.2300) and lightgbm (0.2296). Refining around best configs with minor parameter tweaks.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.03,
+        "max_depth": 6,
+        "min_child_weight": 1.0,
+        "n_estimators": 700,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "history: lower lr than best 0.035, same structure",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.035,
+        "max_depth": 6,
+        "min_child_weight": 0.8,
+        "n_estimators": 700,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "history: reduce min_child_weight from 1.0",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.035,
+        "max_depth": 6,
+        "min_child_weight": 1.0,
+        "n_estimators": 700,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "history: lower subsample from 0.85",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.045,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 1000,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: lower subsample from 0.9 on best lgbm",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 10,
+        "n_estimators": 1000,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "history: lower min_child_samples from 15",
+      "source": "history"
+    }
+  ]
+}
+```

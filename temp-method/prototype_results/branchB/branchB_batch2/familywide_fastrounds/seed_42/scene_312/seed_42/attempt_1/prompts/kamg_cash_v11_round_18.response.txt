@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "MLP dominates best-loss (0.0938); lightgbm close second. Refining MLP lr/nodes and lightgbm leaves/estimators.",
+  "configs": [
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.0071,
+        "max_iter": 400,
+        "num_nodes_per_layer": 64
+      },
+      "why": "history: best lr=0.0071 with max_iter=400 untested",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.0071,
+        "max_iter": 500,
+        "num_nodes_per_layer": 64
+      },
+      "why": "history: best lr=0.0071 with max_iter=500 untested",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.0072,
+        "max_iter": 300,
+        "num_nodes_per_layer": 64,
+        "batch_size": 128
+      },
+      "why": "history: best lr=0.0072 with smaller batch_size",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 35,
+        "n_estimators": 150,
+        "num_leaves": 110,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "history: lower num_leaves trend improving loss",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 35,
+        "n_estimators": 300,
+        "num_leaves": 130,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "history: more estimators with best num_leaves=130",
+      "source": "history"
+    }
+  ]
+}
+```

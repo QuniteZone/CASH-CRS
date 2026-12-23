@@ -1,0 +1,80 @@
+{
+  "analysis": "Best family is xgboost (6.4142). Local terrain suggests max_depth 10-23 may help. Gradient_boosting close at 6.4338.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.04,
+        "max_depth": 10,
+        "min_child_weight": 5.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "local: terrain says max_depth 10-23 is better",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "history: lower lr and more trees around best",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.03,
+        "loss": "squared_error",
+        "max_depth": 5,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 1500,
+        "subsample": 0.9
+      },
+      "why": "history: refine best GB config with lower lr",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.001,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 6.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.001,
+        "reg_lambda": 4.0,
+        "subsample": 0.9
+      },
+      "why": "history: explore nearby regularization values",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 215,
+        "depth": 5,
+        "iterations": 1500,
+        "l2_leaf_reg": 37.5,
+        "learning_rate": 0.05
+      },
+      "why": "history: lower lr with more iters from best CB",
+      "source": "history"
+    }
+  ]
+}

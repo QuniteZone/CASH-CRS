@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4591-0.4592). Refining around l2_leaf_reg=15, lr=0.075, depth=6. Xgboost terrain suggests deeper trees + fewer estimators.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 130, "l2_leaf_reg": 15.0, "learning_rate": 0.075},
+     "why": "History: best config, try more iterations at lr=0.075",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 100, "l2_leaf_reg": 20.0, "learning_rate": 0.075},
+     "why": "History: l2=15 best; explore l2=20 between 15 and 25",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 100, "l2_leaf_reg": 15.0, "learning_rate": 0.072},
+     "why": "History: fine-tune lr slightly below 0.075",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.546, "gamma": 0, "learning_rate": 0.029, "max_depth": 25, "min_child_weight": 1.15, "n_estimators": 60, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.7},
+     "why": "Local terrain: deeper trees + fewer estimators better",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.546, "gamma": 0, "learning_rate": 0.029, "max_depth": 30, "min_child_weight": 1.15, "n_estimators": 70, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.75},
+     "why": "Local terrain: combine depth increase with subsample",
+     "source": "local"}
+  ]
+}
+```

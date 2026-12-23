@@ -1,0 +1,81 @@
+```json
+{
+  "analysis": "Best: xgboost (0.4883) and catboost (0.4915). Terrain says all single-param xgboost moves are worse. Fine-tuning reg_lambda and min_child_weight around best config.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.25,
+        "subsample": 0.85
+      },
+      "why": "history: fine-tune reg_lambda between 2.0 and 2.5",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 0.8,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.5,
+        "subsample": 0.85
+      },
+      "why": "history: try lower min_child_weight with best reg",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.5,
+        "subsample": 0.85,
+        "colsample_bylevel": 0.9
+      },
+      "why": "explore: add colsample_bylevel regularization",
+      "source": "explore"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 800,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.03,
+        "random_strength": 1.5
+      },
+      "why": "explore: add random_strength for regularization",
+      "source": "explore"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 1000,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.025
+      },
+      "why": "history: more iterations at slightly lower lr",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates (best loss 0.2358). Refining C around 0.24 with different solvers; exploring liblinear_svc and mlp.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "saga"},
+     "why": "history: best C=0.24, try untested saga solver",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 10000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: best C=0.24, increase max_iter for convergence",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "False", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: best C=0.24, test fit_intercept=False",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.24, "dual": "False", "fit_intercept": "True", "loss": "hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: liblinear_svc best family; try hinge loss",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 0.0001, "hidden_layer_depth": 2, "learning_rate_init": 0.005, "max_iter": 500, "num_nodes_per_layer": 128},
+     "why": "explore: larger MLP with lower regularization",
+     "source": "explore"}
+  ]
+}

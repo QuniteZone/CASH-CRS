@@ -1,0 +1,86 @@
+```json
+{
+  "analysis": "XGBoost dominates (best 6.4132). LightGBM close (6.4169). Refining around best xgboost config; trying hist_gradient_boosting as unexplored family.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 2.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "History: best trial had min_child_weight=2.5; try lower",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 2.5,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.5,
+        "subsample": 0.9
+      },
+      "why": "History: best trial; try lower reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 2.5,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.06,
+        "subsample": 0.85
+      },
+      "why": "History: best trial; try lower subsample",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 1500,
+        "num_leaves": 63,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "History: best lightgbm; try num_leaves=127",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "max_iter": 1500,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.1
+      },
+      "why": "Explore: only 1 eval so far; tune around xgb best",
+      "source": "explore"
+    }
+  ]
+}
+```

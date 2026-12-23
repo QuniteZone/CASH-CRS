@@ -1,0 +1,89 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.0979). Terrain suggests raising colsample_bytree and lowering learning_rate. Exploring catboost and xgboost further.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.04,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 600,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: terrain says raise colsample_bytree to [0.58,0.72) is better",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 800,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: terrain says lower lr to [0.004,0.016) is better; more trees",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 800,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: combine both terrain-recommended moves (colsample+lr)",
+      "source": "local"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 600,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.02
+      },
+      "why": "history: catboost best 0.1187; try lower lr and more iters",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "gamma": 0.0,
+        "learning_rate": 0.03,
+        "max_depth": 6,
+        "min_child_weight": 1.0,
+        "n_estimators": 800,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "common: xgboost n_estimators [693,2000) is better; history best 0.1083",
+      "source": "common"
+    }
+  ]
+}
+```

@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates history (best loss 0.4866). Refining around C=0.5, l1_ratio=0.01-0.05 with elasticnet/saga.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.005, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: best at l1_ratio=0.01, try lower",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.001, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: l1_ratio trending toward 0 improves",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.01, "max_iter": 10000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: best config with more iterations",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.01, "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: explore l2 penalty at best C",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.45, "fit_intercept": "True", "l1_ratio": 0.01, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: combine best l1_ratio with C=0.45",
+     "source": "history"}
+  ]
+}

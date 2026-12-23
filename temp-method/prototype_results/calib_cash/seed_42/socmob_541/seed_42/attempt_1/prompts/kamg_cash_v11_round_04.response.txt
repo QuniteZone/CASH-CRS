@@ -1,0 +1,25 @@
+{
+  "analysis": "Extra_trees dominates (best MSE 291.2). Refining around max_features=0.6, n_estimators=20. Trying xgboost and mlp as explorations.",
+  "configs": [
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.6, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 18},
+     "why": "history: best at n_est=20; try 18 nearby",
+     "source": "history"},
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.62, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 20},
+     "why": "history: best at mf=0.6; try 0.62 nearby",
+     "source": "history"},
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.6, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 3, "n_estimators": 20},
+     "why": "history: vary split=3 around best config",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 2.5, "learning_rate": 0.5, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 1000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "common: more trees help; try 1000 vs 500",
+     "source": "common"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 0.001, "hidden_layer_depth": 2, "learning_rate_init": 0.005, "max_iter": 500, "num_nodes_per_layer": 64},
+     "why": "explore: untried family, moderate config",
+     "source": "explore"}
+  ]
+}

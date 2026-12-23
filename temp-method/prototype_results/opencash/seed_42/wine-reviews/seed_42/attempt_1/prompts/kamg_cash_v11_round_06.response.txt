@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "XGBoost best (6.412). Local terrain suggests max_depth 10 may help. LightGBM and CatBoost close behind. Exploring refinements.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 10,
+        "min_child_weight": 4.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says max_depth 10 better; history: best lr/n_est",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "history: lower lr improved from 0.04→0.03; try 0.02",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 2000,
+        "num_leaves": 128,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.7
+      },
+      "why": "history: lower lr and more trees improved LGBM",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 6.5,
+        "learning_rate": 0.02
+      },
+      "why": "history: lower lr trend; 0.025 close to best 0.035",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.85
+      },
+      "why": "history: explore subsample 0.85 with best lr/depth",
+      "source": "history"
+    }
+  ]
+}
+```

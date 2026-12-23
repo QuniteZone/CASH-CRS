@@ -1,0 +1,83 @@
+{
+  "analysis": "Xgboost dominates (best loss 0.2335). Terrain suggests raising max_depth to [10,23) and lr slightly. Catboost/lightgbm explored.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 11,
+        "min_child_weight": 1.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.5,
+        "subsample": 0.85
+      },
+      "why": "local: terrain says max_depth 9->10+ is better",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.06,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1600,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.5,
+        "subsample": 0.85
+      },
+      "why": "local: raise max_depth + slight lr bump from best",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "local: push max_depth further, more estimators",
+      "source": "local"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 1200,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.04
+      },
+      "why": "common: lower l2_leaf_reg better per reverse rule",
+      "source": "common"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 1500,
+        "num_leaves": 116,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: best lgbm config with more estimators",
+      "source": "history"
+    }
+  ]
+}

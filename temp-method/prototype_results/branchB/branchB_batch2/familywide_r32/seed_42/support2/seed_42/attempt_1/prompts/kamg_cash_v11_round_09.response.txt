@@ -1,0 +1,72 @@
+{
+  "analysis": "Catboost dominates (best loss 0.2279). Refining around depth=6, l2~4.5, lr~0.085. Exploring extra_trees and xgboost variants.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 128,
+        "l2_leaf_reg": 4.6,
+        "learning_rate": 0.083
+      },
+      "why": "Fine-tune around best: l2=4.6, lr=0.083, iter=128",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 122,
+        "l2_leaf_reg": 4.4,
+        "learning_rate": 0.087
+      },
+      "why": "Explore between trial 66 and 68 params",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 115,
+        "l2_leaf_reg": 4.7,
+        "learning_rate": 0.086
+      },
+      "why": "Slightly higher l2 and lr, fewer iters",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.9,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 16,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 500
+      },
+      "why": "Try min_samples_leaf=3 (lower end of range)",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.028,
+        "max_depth": 10,
+        "min_child_weight": 1.1,
+        "n_estimators": 110,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "Fine-tune xgboost: lr=0.028, iter=110, mcw=1.1",
+      "source": "history"
+    }
+  ]
+}

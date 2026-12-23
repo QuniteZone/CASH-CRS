@@ -1,0 +1,95 @@
+# =====================================================================
+# KTG-CASH v3（队列阶梯 + 训练量放大局部搜索）35 数据集跑批
+# =====================================================================
+# 相对 v2 的两处改动（其余口径完全不变）：
+#   1) 队列配置精确值还原：ConfigSpace 1.2 的 Configuration 以归一化
+#      向量存值，deactivate_inactive_hyperparameters 会把浮点截到约
+#      1e-13 归一化精度（dry-bean：mlp alpha 7.7426371e-08 → 7.74264e-08，
+#      验证分 0.059801 → 0.063861）。现在把适配得到的原值覆盖回队列，
+#      与 CASH-CRS 2026-10 正式结果的配置逐条一致。
+#   2) 局部算子：训练量放大扩展到全部“计数型”参数（RF/ET/GB/LGBM/XGB 的
+#      n_estimators、CatBoost iterations、MLP/线性/SVM max_iter），
+#      单参数扰动保留，单点重组（v2 被选为 4 次最优中 3 次测试变差）关闭。
+#
+# 预算：max_iterations = 50（与 CASH-CRS 相同）
+#     10 条初始（检索队列子集）
+#     + 32 条队列续取（8 轮 × 4，按 queue_index 顺序，覆盖 #0–#41）
+#     + 8 条局部候选（训练量放大 → 单参数扰动）
+#   预算 50 下不可能既覆盖全部 50 条队列又做局部搜索；这里牺牲融合分数
+#   最低的尾部 8 条，换取 8 次局部改进。CASH-CRS 的 35 个数据集里验证
+#   最优落在 #42–#49 的只有 3 个（2dplanes #47、default-credit #45、
+#   tetouan #42）。
+#
+# 对照口径：不改 CASH-CRS 结果，直接与 2026-10 的 35 数据集正式跑批比较
+#   （分类 runs/cash_crs_tuning_fusion_final，
+#     回归 runs/cash_crs_tuning_fusion_final_reg）。
+#
+# 启动（在项目根目录；preflight 仍会检查 API key 是否设置，但本策略不调用）：
+#   set -a; source Config/.env.local; set +a
+#   export PYTHONNOUSERSITE=1
+#   nohup python experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/6.KTG_CASH_Results/configs/ktg_cash_v3_35ds.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/6.KTG_CASH_Results/runs \
+#       --results-dir experiences/6.KTG_CASH_Results/results/ktg_cash_v3_35ds \
+#       --methods KTG-CASH --workers 35 \
+#       > experiences/6.KTG_CASH_Results/logs/ktg_cash_v3_35ds.log 2>&1 &
+# =====================================================================
+
+experiment: ktg_cash_v3_35ds
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    # ── 分类（18）──
+    - scene_312
+    - BachChoralHarmony_4552
+    - cpu_act_761
+    - delta_ailerons_803
+    - default-of-credit-card-clients_42477
+    - dota2
+    - 2dplanes-cls
+    - dry-bean
+    - in-vehicle-coupon
+    - support2
+    - qsar-oral
+    - students-dropout
+    - iranian-churn
+    - obesity
+    - ova-breast
+    - raisin
+    - diabetic-retinopathy
+    - online-shoppers
+    # ── 回归（17）──
+    - pol_201
+    - elevators_216
+    - houses_537
+    - socmob_541
+    - house_16H_574
+    - delays_zurich_transport_42495
+    - superconduct_43174
+    - airfoil_self_noise_44957
+    - concrete_compressive_strength_44959
+    - gas-turbine
+    - beijing-pm25
+    - seoul-bike
+    - tetouan-power
+    - apartment-rent
+    - wine-reviews
+    - appliances-energy
+    - parkinsons-telemonitoring
+
+default_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 50
+    # ova-breast 在 CASH-CRS 下约 78 分钟；同预算 50 次评估，留足超时余量。
+    timeout_seconds: 21600
+    profile: default
+    # 本策略不调用 LLM；runner 的 preflight 仍要求环境里有 key。
+    llm: false
+    overrides:
+      - runtime.model_threads=1

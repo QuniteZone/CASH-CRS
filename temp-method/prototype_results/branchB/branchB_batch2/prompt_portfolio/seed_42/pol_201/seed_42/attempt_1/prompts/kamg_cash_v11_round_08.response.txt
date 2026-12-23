@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MSE 16.74). Refining l2_leaf_reg around 5-7 and exploring lower learning rates. Trying one untried family.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 5.5, "learning_rate": 0.05},
+     "why": "history: fine-tune l2 between best 5.0 and 7.0",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 6.5, "learning_rate": 0.05},
+     "why": "history: fine-tune l2 between best 6.0 and 7.0",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 7.0, "learning_rate": 0.03},
+     "why": "history: lower lr with best l2=7; lr=0.03 tried at l2=10",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 6.0, "learning_rate": 0.03},
+     "why": "history: lower lr with strong l2=6.0",
+     "source": "history"},
+    {"model": "hist_gradient_boosting",
+     "hyperparameters": {"early_stopping": "True", "l2_regularization": 0.1, "learning_rate": 0.05, "loss": "squared_error", "max_bins": 255, "max_depth": 10, "max_iter": 2000, "max_leaf_nodes": 63, "min_samples_leaf": 5, "n_iter_no_change": 10, "validation_fraction": 0.1},
+     "why": "explore: retry HGB with early_stopping=True fix",
+     "source": "explore"}
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "analysis": "Catboost dominates (best loss 0.4570-0.4611). Refining around depth=6, lr~0.055, l2~10-15. Xgboost terrain suggests higher depth + fewer estimators.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 16.0,
+        "learning_rate": 0.055
+      },
+      "why": "History: best region; slightly higher l2 than trial 88",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 160,
+        "l2_leaf_reg": 14.0,
+        "learning_rate": 0.05
+      },
+      "why": "History: fewer iters with moderate l2 near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 220,
+        "l2_leaf_reg": 16.0,
+        "learning_rate": 0.05
+      },
+      "why": "History: more iters with higher l2 near best",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0,
+        "learning_rate": 0.025,
+        "max_depth": 30,
+        "min_child_weight": 1.2,
+        "n_estimators": 60,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.65
+      },
+      "why": "Local: terrain says higher depth + lower subsample better",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 6,
+        "min_child_samples": 12,
+        "n_estimators": 400,
+        "num_leaves": 50,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "Common: more leaves help; lower lr with more trees",
+      "source": "common"
+    }
+  ]
+}

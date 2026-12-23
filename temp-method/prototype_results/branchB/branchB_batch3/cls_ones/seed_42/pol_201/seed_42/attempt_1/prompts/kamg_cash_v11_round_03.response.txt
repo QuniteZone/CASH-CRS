@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best MSE 21.5). Exploring depth 8-9, lower l2_reg, more iterations. One lightgbm probe.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 9, "iterations": 1000, "l2_leaf_reg": 3.0, "learning_rate": 0.05},
+      "why": "history: depth 8 best; try depth 9",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 8, "iterations": 1500, "l2_leaf_reg": 3.0, "learning_rate": 0.04},
+      "why": "history: more iters + lower lr around best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 8, "iterations": 1200, "l2_leaf_reg": 1.0, "learning_rate": 0.05},
+      "why": "common: lower l2_reg may improve further",
+      "source": "common"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 8, "iterations": 1000, "l2_leaf_reg": 3.0, "learning_rate": 0.05},
+      "why": "history: test border_count 128 with best config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 8, "n_estimators": 1000, "num_leaves": 63, "min_child_samples": 10, "reg_lambda": 0.5},
+      "why": "explore: lightgbm underperformed; try tuned config",
+      "source": "explore"
+    }
+  ]
+}

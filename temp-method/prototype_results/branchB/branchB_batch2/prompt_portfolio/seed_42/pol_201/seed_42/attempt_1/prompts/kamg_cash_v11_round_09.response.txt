@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MSE 16.74). Refining l2_leaf_reg around 5-7 and exploring learning_rate 0.04. Trying 2 non-catboost families.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 7.5, "learning_rate": 0.05},
+     "why": "history: l2_leaf_reg 7 best; try 7.5 nearby",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 6.0, "learning_rate": 0.04},
+     "why": "history: lr 0.04 untested with l2=6 (best)",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 5.0, "learning_rate": 0.04},
+     "why": "history: l2=5 second best; try lr 0.04",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.03, "max_depth": 10, "min_child_samples": 5, "n_estimators": 2000, "num_leaves": 127, "reg_alpha": 0.1, "reg_lambda": 1, "subsample": 0.8},
+     "why": "history: lgbm best 25.19; try more leaves",
+     "source": "history"},
+    {"model": "elastic_net",
+     "hyperparameters": {"alpha": 0.5, "l1_ratio": 0.3, "max_iter": 5000},
+     "why": "explore: untested linear family for regression",
+     "source": "explore"}
+  ]
+}

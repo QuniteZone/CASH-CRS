@@ -1,0 +1,78 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 18.70). Refining around lr=0.025, l2=22, depth=10, iter=2000. Trying 2 catboost variants + 1 lightgbm + 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 100,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 22.0,
+        "learning_rate": 0.024
+      },
+      "why": "Fine-tune lr between best 0.025 and 0.023",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 100,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 21.5,
+        "learning_rate": 0.025
+      },
+      "why": "Fine-tune l2 between best 22 and 21",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 10,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 128,
+        "reg_alpha": 0.001,
+        "reg_lambda": 0.5,
+        "subsample": 0.8
+      },
+      "why": "More leaves & lower colsample for lgbm",
+      "source": "history"
+    },
+    {
+      "model": "elastic_net",
+      "hyperparameters": {
+        "alpha": 0.5,
+        "fit_intercept": "True",
+        "l1_ratio": 0.3,
+        "max_iter": 5000,
+        "selection": "cyclic",
+        "tol": 0.0001
+      },
+      "why": "Explore untested linear family for baseline",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 1e-05,
+        "average": "False",
+        "eta0": 0.01,
+        "fit_intercept": "True",
+        "l1_ratio": 0.15,
+        "learning_rate": "optimal",
+        "loss": "squared_error",
+        "penalty": "l2",
+        "power_t": 0.5,
+        "tol": 0.0001
+      },
+      "why": "Explore untested SGD with optimal lr",
+      "source": "explore"
+    }
+  ]
+}
+```

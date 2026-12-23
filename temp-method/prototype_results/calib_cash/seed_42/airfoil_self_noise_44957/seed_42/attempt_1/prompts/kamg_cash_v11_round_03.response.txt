@@ -1,0 +1,66 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.46). Refining around best config with slight variations; trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 233,
+        "depth": 8,
+        "iterations": 1800,
+        "l2_leaf_reg": 0.85,
+        "learning_rate": 0.015
+      },
+      "why": "History: refine around best trial 38 with slight tweaks",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 225,
+        "depth": 8,
+        "iterations": 1950,
+        "l2_leaf_reg": 1.1,
+        "learning_rate": 0.013
+      },
+      "why": "History: explore between trials 38 and 39",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 240,
+        "depth": 7,
+        "iterations": 1900,
+        "l2_leaf_reg": 0.9,
+        "learning_rate": 0.015
+      },
+      "why": "History: try depth 7 with high iters near best lr",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.005,
+        "max_iter": 500,
+        "num_nodes_per_layer": 128
+      },
+      "why": "Explore: untested family, moderate NN for tabular",
+      "source": "explore"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "n_estimators": 1500,
+        "subsample": 0.9,
+        "loss": "huber"
+      },
+      "why": "Explore: untested GB family with huber loss",
+      "source": "explore"
+    }
+  ]
+}

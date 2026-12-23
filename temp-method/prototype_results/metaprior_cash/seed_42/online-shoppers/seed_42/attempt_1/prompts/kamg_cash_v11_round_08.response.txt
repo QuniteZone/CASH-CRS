@@ -1,0 +1,77 @@
+{
+  "analysis": "XGBoost dominates (best loss 0.2475). Refining around lr~0.055, depth 3, n_est 400. Exploring catboost and linear_model.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.055,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "history: lr=0.055 best; more trees with lower lr",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.055,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "history: combine best lr with colsample 0.95",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.045,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 600,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "history: explore lower lr with more estimators",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 4,
+        "iterations": 500,
+        "l2_leaf_reg": 0.2,
+        "learning_rate": 0.05
+      },
+      "why": "common: lower l2_leaf_reg helps; history: depth 4 good",
+      "source": "common"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.5,
+        "l1_ratio": 0.3,
+        "penalty": "elasticnet",
+        "solver": "saga",
+        "max_iter": 5000
+      },
+      "why": "explore: untested family, elasticnet for imbalanced data",
+      "source": "explore"
+    }
+  ]
+}

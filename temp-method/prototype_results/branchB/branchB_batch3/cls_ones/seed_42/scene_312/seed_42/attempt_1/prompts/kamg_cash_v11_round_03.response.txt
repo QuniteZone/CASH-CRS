@@ -1,0 +1,93 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.1042). Terrain says min_child_samples lower is worse. Exploring learning_rate, n_estimators, and num_leaves variations around best config.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 400,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "Lower LR with more trees; trial 37 showed 0.05 helps",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 600,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "More trees than trial 36 (400); best had 400",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 200,
+        "num_leaves": 255,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "Max num_leaves=255; best used 211, try upper bound",
+      "source": "explore"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 200,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "Add subsample=0.8 for regularization; untested",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "n_estimators": 400,
+        "subsample": 0.8,
+        "reg_lambda": 1.0,
+        "min_child_weight": 5
+      },
+      "why": "Xgboost best=0.1292; tune toward lightgbm success",
+      "source": "history"
+    }
+  ]
+}
+```

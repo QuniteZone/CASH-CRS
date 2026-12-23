@@ -1,0 +1,75 @@
+{
+  "analysis": "Catboost dominates (best MAE 0.0015). Refining around best configs with slight variations; lightgbm/xgboost as secondary.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 155,
+        "depth": 7,
+        "iterations": 1900,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.033
+      },
+      "why": "History: refine best region depth=7, lr~0.033",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 160,
+        "depth": 8,
+        "iterations": 1600,
+        "l2_leaf_reg": 4.5,
+        "learning_rate": 0.036
+      },
+      "why": "History: interpolate between trials 42 and 47",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 145,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 5.8,
+        "learning_rate": 0.030
+      },
+      "why": "History: explore lower lr with higher reg",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.028,
+        "max_depth": 7,
+        "min_child_samples": 11,
+        "n_estimators": 2000,
+        "num_leaves": 68,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.45,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: refine lightgbm around trial 54/59",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.82,
+        "gamma": 0.0,
+        "learning_rate": 0.025,
+        "max_depth": 8,
+        "min_child_weight": 9.5,
+        "n_estimators": 1900,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.9,
+        "subsample": 0.73
+      },
+      "why": "History: refine xgboost around trial 55/60",
+      "source": "history"
+    }
+  ]
+}

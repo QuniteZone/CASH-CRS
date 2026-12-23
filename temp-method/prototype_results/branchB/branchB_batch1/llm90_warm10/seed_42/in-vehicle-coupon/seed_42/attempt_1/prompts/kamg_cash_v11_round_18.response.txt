@@ -1,0 +1,102 @@
+```json
+{
+  "analysis": "Best family is gradient_boosting (loss 0.5064). LightGBM has best log_loss (0.4875). Exploring minor variations around both.",
+  "configs": [
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.02,
+        "loss": "log_loss",
+        "max_depth": 8,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 12,
+        "min_samples_split": 2,
+        "n_estimators": 1000,
+        "subsample": 0.85,
+        "n_iter_no_change": 15,
+        "validation_fraction": 0.1
+      },
+      "why": "History: best config with early stopping tweak",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.02,
+        "loss": "log_loss",
+        "max_depth": 8,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 12,
+        "min_samples_split": 2,
+        "n_estimators": 1000,
+        "subsample": 0.83,
+        "n_iter_no_change": 10,
+        "validation_fraction": 0.1
+      },
+      "why": "History: slightly lower subsample around best",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.02,
+        "loss": "log_loss",
+        "max_depth": 8,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 12,
+        "min_samples_split": 2,
+        "n_estimators": 1000,
+        "subsample": 0.85,
+        "n_iter_no_change": 10,
+        "validation_fraction": 0.1,
+        "max_leaf_nodes": 100
+      },
+      "why": "History: best config with max_leaf_nodes cap",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.013,
+        "max_depth": 7,
+        "min_child_samples": 20,
+        "n_estimators": 2000,
+        "num_leaves": 45,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: best log_loss with num_leaves tweak",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.015,
+        "max_depth": 7,
+        "min_child_samples": 20,
+        "n_estimators": 2000,
+        "num_leaves": 40,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.85
+      },
+      "why": "History: best log_loss config with more estimators",
+      "source": "history"
+    }
+  ]
+}
+```

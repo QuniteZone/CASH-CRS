@@ -1,0 +1,29 @@
+```json
+{
+  "analysis": "linear_model (C=0.5, elasticnet, saga) and lda (no shrinkage) are best families. Refining around both with 2 configs.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.5,
+        "fit_intercept": "True",
+        "l1_ratio": 0.003,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: fine-tune l1_ratio near best 0.001-0.005",
+      "source": "history"
+    },
+    {
+      "model": "lda",
+      "hyperparameters": {
+        "shrinkage": "None",
+        "tol": 0.0001
+      },
+      "why": "history: best lda config had shrinkage None, refine tol",
+      "source": "history"
+    }
+  ]
+}
+```

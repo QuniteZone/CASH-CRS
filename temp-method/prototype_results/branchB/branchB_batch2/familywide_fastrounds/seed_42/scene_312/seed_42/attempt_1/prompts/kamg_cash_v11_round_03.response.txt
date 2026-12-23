@@ -1,0 +1,87 @@
+```json
+{
+  "analysis": "Lightgbm best family (13 evals, best 0.1083). MLP has best single loss (0.1042). Terrain suggests raising min_child_samples for lightgbm.",
+  "source": "history",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 150,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "local: terrain says raise min_child_samples to [24,69) is better; combine with best n_estimators=150",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 50,
+        "n_estimators": 150,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "local: terrain gain +0.172 for min_child_samples [24,69); try higher end with best n_estimators",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 150,
+        "num_leaves": 211,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "history: best config with added reg_alpha regularization to reduce overfitting",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.006,
+        "max_iter": 400,
+        "num_nodes_per_layer": 256
+      },
+      "why": "history: best MLP config; widen network to 256 nodes, max_iter 400 between 300-500",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "tanh",
+        "alpha": 1e-05,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.003,
+        "max_iter": 300,
+        "num_nodes_per_layer": 128
+      },
+      "why": "explore: try tanh activation and slightly higher alpha for regularization diversity",
+      "source": "explore"
+    }
+  ]
+}
+```

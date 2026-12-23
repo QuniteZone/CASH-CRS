@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "XGBoost dominates (best MAE=0.0016). Terrain says keep current position. Refine around best config; explore catboost and lightgbm.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 15,
+        "n_estimators": 1800,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52
+      },
+      "why": "History: more trees at same LR may help",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 14,
+        "n_estimators": 1200,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52
+      },
+      "why": "History: slightly lower min_child_weight",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 15,
+        "n_estimators": 1200,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.54
+      },
+      "why": "History: slightly higher subsample",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 9,
+        "iterations": 1800,
+        "l2_leaf_reg": 0.15,
+        "learning_rate": 0.005
+      },
+      "why": "History: continue catboost trend lower LR/reg",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": 11,
+        "min_child_samples": 40,
+        "n_estimators": 1400,
+        "num_leaves": 75,
+        "reg_alpha": 0.03,
+        "reg_lambda": 0.45,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: push lightgbm lower LR, more leaves",
+      "source": "history"
+    }
+  ]
+}
+```

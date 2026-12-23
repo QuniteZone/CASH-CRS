@@ -1,0 +1,83 @@
+```json
+{
+  "analysis": "LightGBM (best loss 0.1062) and MLP (0.1042) are top families. Refining around best configs; exploring gradient_boosting.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 200,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "History: lower min_child_samples from best trial 32",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 300,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "History: lower LR + more estimators from trial 32",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.004,
+        "max_iter": 500,
+        "num_nodes_per_layer": 128
+      },
+      "why": "History: refine best MLP with more iters, lower LR",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "n_estimators": 300,
+        "subsample": 0.8
+      },
+      "why": "Explore: untested family, moderate depth + subsample",
+      "source": "explore"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 200,
+        "num_leaves": 150,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "History: reduce num_leaves from 211 to 150",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,36 @@
+{
+  "analysis": "Catboost is best (23.73). Refine around trial 42 (depth=8, lr=0.055, l2=7). Explore extra_trees and lightgbm.",
+  "source": "history",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 8, "iterations": 750, "l2_leaf_reg": 5.0, "learning_rate": 0.055},
+      "why": "History: lower l2 from best trial 42 (l2=7)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 9, "iterations": 750, "l2_leaf_reg": 7.0, "learning_rate": 0.055},
+      "why": "History: depth=8 beat 7; try depth=9",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 8, "iterations": 1000, "l2_leaf_reg": 7.0, "learning_rate": 0.045},
+      "why": "History: more iters + lower lr around best",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 1.0, "max_leaf_nodes": 18704, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 1500},
+      "why": "History: 500 best; try more trees for stability",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.03, "max_depth": 8, "min_child_samples": 10, "n_estimators": 1000, "num_leaves": 100, "reg_alpha": 0.1, "reg_lambda": 1.0, "subsample": 0.8},
+      "why": "Common: lower lr, more leaves, fewer min_child",
+      "source": "common"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+```json
+{
+  "analysis": "Xgboost dominates (best=250.68). Catboost is 2nd (262.84). Exploring untried families (sgd, libsvm_svc) and refining top-2.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.25,
+        "max_depth": 2,
+        "min_child_weight": 0.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.75,
+        "subsample": 0.68
+      },
+      "why": "History: fine-tune subsample near best 0.7",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.25,
+        "max_depth": 2,
+        "min_child_weight": 0.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.85,
+        "subsample": 0.7
+      },
+      "why": "History: explore reg_lambda between 0.75-1.0",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.6,
+        "learning_rate": 0.013
+      },
+      "why": "History: l2_leaf_reg 0.5 best; try 0.6 nearby",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0001,
+        "eta0": 0.01,
+        "loss": "squared_error",
+        "penalty": "l2",
+        "learning_rate": "optimal"
+      },
+      "why": "Explore: untried family, linear regression baseline",
+      "source": "explore"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 10,
+        "epsilon": 0.1,
+        "gamma": 0.01,
+        "kernel": "rbf",
+        "max_iter": 5000
+      },
+      "why": "Explore: untried family, RBF kernel regression",
+      "source": "explore"
+    }
+  ]
+}
+```

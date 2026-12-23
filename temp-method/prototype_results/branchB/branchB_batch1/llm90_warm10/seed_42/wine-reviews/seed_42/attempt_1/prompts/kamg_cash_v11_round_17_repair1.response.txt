@@ -1,0 +1,89 @@
+```json
+{
+  "analysis": "XGBoost dominates (best 6.4076). Exploring lower n_estimators, slightly lower learning_rate, and reg_lambda variations around best config.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1400,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "History: best at 1500; try 1400 to probe lower range",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "History: best config but lr=0.03 with n=1500 untested",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 2.8,
+        "subsample": 0.92
+      },
+      "why": "History: best config with reg_lambda=2.8 at n=1500",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_samples": 5,
+        "n_estimators": 1500,
+        "num_leaves": 63,
+        "reg_alpha": 0.001,
+        "reg_lambda": 0.4,
+        "subsample": 0.92,
+        "subsample_freq": 1
+      },
+      "why": "History: 2nd best family; n=1500 untested for lightgbm",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.915
+      },
+      "why": "History: best config with subsample=0.915 at n=1500",
+      "source": "history"
+    }
+  ]
+}
+```

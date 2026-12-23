@@ -1,0 +1,36 @@
+# KTG-CASH v3 pilot：只跑 v2 的 8 个失败数据集 + 3 个靠局部算子取胜的数据集，
+# 用来在正式 35 数据集跑批前验证 v3 的两处改动是否有效：
+#   1) 队列配置精确值还原（ConfigSpace 归一化向量截断导致同配置不同分）；
+#   2) 局部算子改为“训练量放大（全族）+ 单参数扰动”，单点重组默认关闭。
+# 预算与口径和正式跑批完全一致：max_iterations=50、seed 42、profile default。
+experiment: ktg_cash_v3_pilot11
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    # ── v2 的 8 个 loss ──
+    - cpu_act_761
+    - in-vehicle-coupon
+    - houses_537
+    - beijing-pm25
+    - wine-reviews
+    - dry-bean
+    - default-of-credit-card-clients_42477
+    - diabetic-retinopathy
+    # ── v2 靠局部算子取胜的 3 个（检查放大算子是否反而变差）──
+    - appliances-energy
+    - airfoil_self_noise_44957
+    - pol_201
+
+default_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 50
+    timeout_seconds: 21600
+    profile: default
+    llm: false
+    overrides:
+      - runtime.model_threads=1

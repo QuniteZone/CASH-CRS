@@ -1,0 +1,77 @@
+```json
+{
+  "analysis": "Catboost dominates (40 evals, best loss). Refining around best config (depth=7, lr~0.037, l2~4.3, iter~1750). Lightgbm/xgboost also strong.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 155,
+        "depth": 7,
+        "iterations": 1800,
+        "l2_leaf_reg": 4.3,
+        "learning_rate": 0.035
+      },
+      "why": "Fine-tune around best trial 81 with slightly lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 157,
+        "depth": 7,
+        "iterations": 1700,
+        "l2_leaf_reg": 4.5,
+        "learning_rate": 0.039
+      },
+      "why": "Explore slightly higher lr and l2 near best region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 153,
+        "depth": 7,
+        "iterations": 1850,
+        "l2_leaf_reg": 4.0,
+        "learning_rate": 0.036
+      },
+      "why": "Lower l2 reg with more iterations near best config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.82,
+        "extra_trees": "False",
+        "learning_rate": 0.021,
+        "max_depth": 7,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 78,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.4,
+        "subsample": 0.82,
+        "subsample_freq": 1
+      },
+      "why": "Refine lightgbm: more leaves, lower lr, lower reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.82,
+        "gamma": 0.0,
+        "learning_rate": 0.019,
+        "max_depth": 8,
+        "min_child_weight": 9.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.65,
+        "subsample": 0.72
+      },
+      "why": "Refine xgboost: slightly lower lr and reg_lambda",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.2358). Refining C around 0.24 with lbfgs; exploring catboost and extra_trees with new configs.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.238, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: fine-tune C near best 0.24 with lbfgs",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.242, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: fine-tune C near best 0.24 with lbfgs",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.236, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: fine-tune C near best 0.24 with lbfgs",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 5, "iterations": 400, "l2_leaf_reg": 3, "learning_rate": 0.05},
+      "why": "history: catboost 2nd best family; explore depth/lr",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"bootstrap": "True", "criterion": "gini", "max_depth": 15, "max_features": 0.5, "min_samples_leaf": 2, "min_samples_split": 5, "n_estimators": 500},
+      "why": "history: extra_trees 3rd best; try bootstrap+gini",
+      "source": "history"
+    }
+  ]
+}
+```

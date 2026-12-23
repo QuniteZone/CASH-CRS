@@ -1,0 +1,25 @@
+{
+  "analysis": "XGBoost dominates (best=6.4063). Local terrain suggests max_depth 10+ may help. LightGBM close at 6.4101. Exploring minor tweaks and one new family.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.61, "gamma": 0.0003, "learning_rate": 0.025, "max_depth": 5, "min_child_weight": 4.75, "n_estimators": 2000, "reg_alpha": 1.6e-05, "reg_lambda": 2.06, "subsample": 0.9},
+     "why": "history: fine-tune min_child_weight between 4.5 and 5.0",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.61, "gamma": 0.0003, "learning_rate": 0.025, "max_depth": 5, "min_child_weight": 5.0, "n_estimators": 2000, "reg_alpha": 1.6e-05, "reg_lambda": 2.06, "subsample": 0.89},
+     "why": "history: fine-tune subsample near best 0.9",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.61, "gamma": 0.0003, "learning_rate": 0.025, "max_depth": 10, "min_child_weight": 5.0, "n_estimators": 2000, "reg_alpha": 1.6e-05, "reg_lambda": 2.06, "subsample": 0.9},
+     "why": "local: terrain says max_depth 10 better (+0.162)",
+     "source": "local"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.55, "extra_trees": "False", "learning_rate": 0.025, "max_depth": 5, "min_child_samples": 25, "n_estimators": 2000, "num_leaves": 128, "reg_alpha": 0.05, "reg_lambda": 0.5, "subsample": 0.85},
+     "why": "history: best lightgbm config, re-eval for stability",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"criterion": "friedman_mse", "learning_rate": 0.025, "loss": "squared_error", "max_depth": 5, "max_features": 1, "min_impurity_decrease": 0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 2000, "subsample": 0.9},
+     "why": "explore: GB had 6.4422; tune lr to 0.025 like xgb",
+     "source": "explore"}
+  ]
+}

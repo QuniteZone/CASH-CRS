@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "linear_model dominates history (best loss 0.2358). Refining C around 0.25 with l2/lbfgs; exploring sgd and qda as alternatives.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.22, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: fine-tune C near best 0.25",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.28, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: fine-tune C near best 0.25",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.25, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+      "why": "history: try newton-cg solver variant",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.0005, "average": "False", "eta0": 0.005, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.0001},
+      "why": "history: sgd 2nd best family, tune alpha/eta0",
+      "source": "history"
+    },
+    {
+      "model": "qda",
+      "hyperparameters": {"reg_param": 0.1, "tol": 0.0001},
+      "why": "explore: qda unexplored with reg_param>0",
+      "source": "explore"
+    }
+  ]
+}
+```

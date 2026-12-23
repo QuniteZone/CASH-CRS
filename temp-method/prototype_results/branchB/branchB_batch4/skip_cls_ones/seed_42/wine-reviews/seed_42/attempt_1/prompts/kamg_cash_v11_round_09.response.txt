@@ -1,0 +1,85 @@
+{
+  "analysis": "XGBoost dominates (best 6.4111). Refining around best config with minor param tweaks; trying lightgbm and gradient_boosting variants.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.92
+      },
+      "why": "History: best config, fine-tune subsample to 0.92",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.5,
+        "subsample": 0.9
+      },
+      "why": "History: best config, try reg_lambda=2.5",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.58,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "History: best config, try colsample=0.58",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 1500,
+        "num_leaves": 55,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.8
+      },
+      "why": "History: best lightgbm, try num_leaves=55",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.035,
+        "loss": "squared_error",
+        "max_depth": 5,
+        "max_features": 1.0,
+        "min_samples_leaf": 10,
+        "n_estimators": 1500,
+        "subsample": 0.9
+      },
+      "why": "History: GB close to XGB, try lr=0.035",
+      "source": "history"
+    }
+  ]
+}

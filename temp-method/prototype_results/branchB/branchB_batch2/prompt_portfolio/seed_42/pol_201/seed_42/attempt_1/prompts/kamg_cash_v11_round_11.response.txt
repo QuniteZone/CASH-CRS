@@ -1,0 +1,67 @@
+{
+  "analysis": "Catboost dominates (best MSE 16.74). Refining l2_leaf_reg around 7 and exploring slightly lower learning rates. Trying untested families for diversity.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 6.8,
+        "learning_rate": 0.05
+      },
+      "why": "Fine-tune l2_leaf_reg between best 7.0 and 6.5",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 7.2,
+        "learning_rate": 0.05
+      },
+      "why": "Fine-tune l2_leaf_reg between best 7.0 and 7.5",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 7.0,
+        "learning_rate": 0.048
+      },
+      "why": "Slightly lower LR from best config; 0.04 was worse",
+      "source": "history"
+    },
+    {
+      "model": "decision_tree",
+      "hyperparameters": {
+        "criterion": "squared_error",
+        "max_depth": 20,
+        "max_features": 0.5,
+        "max_leaf_nodes": 1000,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10
+      },
+      "why": "Untested family; moderate depth with regularization",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0001,
+        "eta0": 0.01,
+        "learning_rate": "optimal",
+        "loss": "squared_error",
+        "penalty": "l2",
+        "max_iter": 1000
+      },
+      "why": "Untested family; optimal LR with squared_error loss",
+      "source": "explore"
+    }
+  ]
+}

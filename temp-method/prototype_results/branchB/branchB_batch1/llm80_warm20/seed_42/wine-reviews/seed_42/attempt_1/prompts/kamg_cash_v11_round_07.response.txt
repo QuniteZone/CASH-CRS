@@ -1,0 +1,84 @@
+{
+  "analysis": "Xgboost dominates (best 6.4058). Refining around best config with small param tweaks; trying lightgbm and gradient_boosting as alternatives.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.2,
+        "subsample": 0.9
+      },
+      "why": "History: lower reg_lambda improved from 1.5→1.2",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.5,
+        "subsample": 0.9
+      },
+      "why": "History: colsample 0.65>0.6, try 0.7 direction",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 3.5,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.5,
+        "subsample": 0.9
+      },
+      "why": "History: min_child_weight 3-5 similar, try 3.5",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "n_estimators": 1500,
+        "num_leaves": 31,
+        "colsample_bytree": 0.65,
+        "min_child_samples": 10,
+        "subsample": 0.9,
+        "reg_lambda": 1.5
+      },
+      "why": "Explore: lightgbm only 1 eval; mirror xgb best",
+      "source": "explore"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.03,
+        "loss": "huber",
+        "max_depth": 5,
+        "max_features": 0.65,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 1500,
+        "subsample": 0.9
+      },
+      "why": "History: GB close to xgb; refine with max_features",
+      "source": "history"
+    }
+  ]
+}

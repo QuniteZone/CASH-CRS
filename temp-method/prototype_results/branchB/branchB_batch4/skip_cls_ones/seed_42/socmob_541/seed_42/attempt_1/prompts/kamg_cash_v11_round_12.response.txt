@@ -1,0 +1,88 @@
+```json
+{
+  "analysis": "Best family is xgboost (MSE 206.6). Refining reg_alpha, learning_rate, and subsample around best config; trying lightgbm and libsvm_svc as explorations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.02,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: best reg_alpha=0.03; try 0.02 nearby",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.04,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: best reg_alpha=0.03; try 0.04 nearby",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.275,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.03,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: lr=0.28 best; try 0.275 with best reg_alpha",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 8,
+        "reg_alpha": 0.03,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: lightgbm best=632; mirror xgb best params",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "coef0": 0.0,
+        "degree": 3,
+        "epsilon": 0.1,
+        "gamma": 0.1,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.001
+      },
+      "why": "Explore: libsvm_svc never tried; default rbf kernel",
+      "source": "explore"
+    }
+  ]
+}
+```

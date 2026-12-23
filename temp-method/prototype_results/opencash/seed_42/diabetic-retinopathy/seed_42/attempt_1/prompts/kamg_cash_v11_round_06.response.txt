@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.2576). Pushing C higher and trying elasticnet variants. Exploring passive_aggressive.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 64.0, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: C=32 best; try doubling C further",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 128.0, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: C trend improving; test C=128",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 32.0, "fit_intercept": "True", "l1_ratio": 0.3, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: elasticnet at C=8 decent; try C=32",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 32.0, "fit_intercept": "True", "l1_ratio": 0.7, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: explore l1_ratio=0.7 at best C",
+     "source": "history"},
+    {"model": "passive_aggressive",
+     "hyperparameters": {"C": 10.0, "loss": "squared_hinge", "max_iter": 5000},
+     "why": "explore: untested family, linear model",
+     "source": "explore"}
+  ]
+}
+```

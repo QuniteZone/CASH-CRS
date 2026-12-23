@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.2268). Refining around depth=6, lr=0.05, l2_leaf_reg=3-3.5. Trying gradient_boosting as untested family.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 200, "l2_leaf_reg": 3.2, "learning_rate": 0.05},
+     "why": "history: fine-tune l2_leaf_reg between 3 and 3.5",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 250, "l2_leaf_reg": 3.0, "learning_rate": 0.055},
+     "why": "history: explore lr=0.055 with more iterations",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 350, "l2_leaf_reg": 3.5, "learning_rate": 0.04},
+     "why": "history: lower lr with more iterations",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"learning_rate": 0.05, "max_depth": 6, "n_estimators": 200, "subsample": 0.8, "min_samples_leaf": 5},
+     "why": "explore: untested family, moderate settings",
+     "source": "explore"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.55, "gamma": 0, "learning_rate": 0.029, "max_depth": 15, "min_child_weight": 1.15, "n_estimators": 150, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.7},
+     "why": "local: terrain suggests depth 15-23, more trees",
+     "source": "local"}
+  ]
+}
+```

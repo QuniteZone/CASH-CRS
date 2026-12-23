@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "libsvm_svc dominates (best loss 0.0896). Refining around C=6-7, gamma=0.003. Local terrain suggests lightgbm colsample_bytree raise.",
+  "configs": [
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 6.5, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.0001},
+      "why": "history: fine-tune C between best 6.0 and 7.0 at gamma=0.003",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 7.0, "gamma": 0.0025, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 1e-05},
+      "why": "history: explore gamma slightly below 0.003 with tight tol",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 6.0, "gamma": 0.0035, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 1e-05},
+      "why": "history: interpolate gamma between 0.003 and 0.004",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.65, "extra_trees": "True", "learning_rate": 0.01, "max_depth": -1, "min_child_samples": 30, "n_estimators": 1000, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1, "subsample": 1, "subsample_freq": 1},
+      "why": "local: raise colsample_bytree to [0.58,0.72) gain +0.241",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.6, "extra_trees": "True", "learning_rate": 0.01, "max_depth": -1, "min_child_samples": 30, "n_estimators": 1500, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1, "subsample": 1, "subsample_freq": 1},
+      "why": "local: colsample 0.6 + more trees to compensate low lr",
+      "source": "local"
+    }
+  ]
+}
+```

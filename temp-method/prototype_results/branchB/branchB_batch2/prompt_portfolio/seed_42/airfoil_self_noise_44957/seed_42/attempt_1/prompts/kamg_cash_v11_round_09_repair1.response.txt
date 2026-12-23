@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.13). Refining around best config: depth=9, lr=0.014, l2=0.35, border=230, high iterations. Trying small variations in l2, depth, and iterations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 230, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.33, "learning_rate": 0.014},
+      "why": "Fine-tune l2 slightly below best (0.35)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 230, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.37, "learning_rate": 0.014},
+      "why": "Fine-tune l2 slightly above best (0.35)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 230, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.35, "learning_rate": 0.012},
+      "why": "Lower lr with max iterations; common says lower lr worse but test locally",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 230, "depth": 10, "iterations": 2000, "l2_leaf_reg": 0.35, "learning_rate": 0.014},
+      "why": "Try depth=10 with best l2/lr; depth 9 was best but 10 untested at these settings",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 230, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.35, "learning_rate": 0.016},
+      "why": "Slightly higher lr; explore lr sensitivity around 0.014",
+      "source": "history"
+    }
+  ]
+}
+```

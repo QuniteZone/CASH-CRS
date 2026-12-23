@@ -1,0 +1,90 @@
+{
+  "analysis": "Best families are xgboost (6.4052) and lightgbm (6.4107). Refining around best configs with small parameter tweaks.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 2.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "History: best trial had min_child_weight=3; try 2",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 3.0,
+        "subsample": 0.9
+      },
+      "why": "History: best trial; try higher reg_lambda=3",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_samples": 20,
+        "n_estimators": 1500,
+        "num_leaves": 100,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.6,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: best lightgbm config; try colsample 0.55",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_samples": 20,
+        "n_estimators": 1500,
+        "num_leaves": 100,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.6,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: best lightgbm; try lower lr=0.025",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.02,
+        "loss": "squared_error",
+        "max_depth": 5,
+        "max_features": 1,
+        "min_impurity_decrease": 0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "n_estimators": 2000,
+        "subsample": 0.9
+      },
+      "why": "History: GB got 6.434; try lower lr=0.02",
+      "source": "history"
+    }
+  ]
+}

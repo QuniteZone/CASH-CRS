@@ -1,0 +1,81 @@
+```json
+{
+  "analysis": "XGBoost dominates (best loss 0.2485). Terrain suggests lower subsample and max_depth adjustments. Exploring untried families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 150,
+        "reg_alpha": 0.5,
+        "reg_lambda": 1,
+        "subsample": 0.85
+      },
+      "why": "history: best config; local: lower subsample helps",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 4,
+        "min_child_weight": 1.4,
+        "n_estimators": 200,
+        "reg_alpha": 0.5,
+        "reg_lambda": 1,
+        "subsample": 0.85
+      },
+      "why": "local: lower max_depth and subsample both help",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 250,
+        "reg_alpha": 0.5,
+        "reg_lambda": 1,
+        "subsample": 0.85
+      },
+      "why": "local: more estimators and lower subsample",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 6,
+        "min_child_weight": 1.4,
+        "n_estimators": 150,
+        "reg_alpha": 0.5,
+        "reg_lambda": 1,
+        "subsample": 0.85
+      },
+      "why": "local: terrain says raise max_depth also helps",
+      "source": "local"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 1,
+        "loss": "hinge",
+        "max_iter": 1000
+      },
+      "why": "explore: untried family, linear model for imbalanced data",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "Best family is xgboost (MSE 266.5). Refining around best config: more estimators, higher subsample, lower LR. Catboost also promising.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "history: more trees improved from 500→1000, try 1500",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "common: subsample 0.5→0.7 may help; best config base",
+      "source": "common"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.15,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "history: lower LR with more trees for better fit",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1500,
+        "l2_leaf_reg": 0.1,
+        "learning_rate": 0.03
+      },
+      "why": "history: lower l2_leaf_reg improved; more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 4,
+        "iterations": 1000,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.05
+      },
+      "why": "history: explore depth 4 and higher LR for catboost",
+      "source": "explore"
+    }
+  ]
+}
+```

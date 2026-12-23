@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "XGBoost best family (loss 0.2312). Terrain suggests raising max_depth to [10,23). LightGBM and CatBoost explored. Trying XGB depth increase, LightGBM tuning, and gradient_boosting exploration.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.08,
+        "max_depth": 10,
+        "min_child_weight": 0.6,
+        "n_estimators": 800,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says max_depth 9→[10,23) is better (+0.123)",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.08,
+        "max_depth": 11,
+        "min_child_weight": 0.5,
+        "n_estimators": 900,
+        "reg_alpha": 0,
+        "reg_lambda": 1.2,
+        "subsample": 0.88
+      },
+      "why": "history: refine best config with slightly higher depth and lower min_child_weight",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "gamma": 0,
+        "learning_rate": 0.075,
+        "max_depth": 10,
+        "min_child_weight": 0.7,
+        "n_estimators": 1000,
+        "reg_alpha": 0,
+        "reg_lambda": 1.3,
+        "subsample": 0.87
+      },
+      "why": "history: explore intermediate values between top trials 38, 39, 42",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.88,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 600,
+        "num_leaves": 100,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.8,
+        "subsample": 0.92,
+        "subsample_freq": 1
+      },
+      "why": "history: adjust from best lightgbm (trial 34) with lower leaves and reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "n_estimators": 500,
+        "subsample": 0.85
+      },
+      "why": "explore: untested family, moderate depth and learning rate for tabular data",
+      "source": "explore"
+    }
+  ]
+}
+```

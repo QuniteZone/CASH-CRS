@@ -1,0 +1,72 @@
+```json
+{
+  "analysis": "Best family is xgboost (MSE 275.8). Exploring reg_lambda sweet spot, colsample_bytree, and n_estimators around best config. Trying lightgbm as alternative.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 3.0,
+        "subsample": 0.5
+      },
+      "why": "History: reg_lambda 5 best; try 3 to find sweet spot",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 700,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "subsample": 0.5
+      },
+      "why": "Common: more trees help; history: reg_lambda=5 best",
+      "source": "common"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 3,
+        "min_child_weight": 1.5,
+        "n_estimators": 500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "subsample": 0.5
+      },
+      "why": "History: min_child_weight=1 best, try 1.5 nearby",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_samples": 10,
+        "n_estimators": 500,
+        "num_leaves": 15,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "subsample": 0.5
+      },
+      "why": "Explore: lightgbm untested with xgboost-like params",
+      "source": "explore"
+    }
+  ]
+}
+```

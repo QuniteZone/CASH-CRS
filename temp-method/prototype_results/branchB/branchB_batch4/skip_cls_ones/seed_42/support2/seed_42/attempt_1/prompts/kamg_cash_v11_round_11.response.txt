@@ -1,0 +1,75 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4589). Refining around depth=6, lr~0.042, l2~5. Exploring xgboost and random_forest as alternatives.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 4.5,
+        "learning_rate": 0.043
+      },
+      "why": "history: fine-tune around best config (trial 61/78)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 250,
+        "l2_leaf_reg": 4.5,
+        "learning_rate": 0.042
+      },
+      "why": "history: more iterations with lower l2 reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 300,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.038
+      },
+      "why": "history: lower lr with more iters for stability",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0,
+        "learning_rate": 0.02,
+        "max_depth": 8,
+        "min_child_weight": 1,
+        "n_estimators": 400,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.8
+      },
+      "why": "explore: lower lr, more trees, common knowledge supports",
+      "source": "common"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_depth": 20,
+        "max_features": 0.5,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 2000
+      },
+      "why": "history: max out trees, RF was competitive at 0.4592",
+      "source": "history"
+    }
+  ]
+}
+```

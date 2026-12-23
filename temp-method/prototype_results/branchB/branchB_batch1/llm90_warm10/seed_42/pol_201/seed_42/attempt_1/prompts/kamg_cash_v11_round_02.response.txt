@@ -1,0 +1,67 @@
+{
+  "analysis": "Catboost is best (24.86). Refining around trial 12's params; trying 2 extra_trees variants and 1 gradient_boosting.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 80,
+        "depth": 8,
+        "iterations": 1200,
+        "l2_leaf_reg": 12.0,
+        "learning_rate": 0.035
+      },
+      "why": "History: extend best trial 12 with more iters, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 64,
+        "depth": 9,
+        "iterations": 900,
+        "l2_leaf_reg": 15.0,
+        "learning_rate": 0.04
+      },
+      "why": "History: explore deeper tree, higher reg near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 90,
+        "depth": 7,
+        "iterations": 1100,
+        "l2_leaf_reg": 10.0,
+        "learning_rate": 0.045
+      },
+      "why": "History: interpolate between trials 6 and 12",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 1500
+      },
+      "why": "History: more trees than trial 13 (1000) for stability",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "n_estimators": 800,
+        "subsample": 0.8,
+        "loss": "squared_error"
+      },
+      "why": "Explore: untried family, moderate depth with subsample",
+      "source": "explore"
+    }
+  ]
+}

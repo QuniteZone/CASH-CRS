@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "LightGBM best (loss 0.10). Terrain suggests lower min_child_samples and lower n_estimators. MLP also strong. Exploring xgboost per terrain.",
+  "configs": [
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5667, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 20, "n_estimators": 150, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.9, "subsample_freq": 1},
+     "why": "history: trial 74 had loss 0.2623, best lightgbm",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5667, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 15, "n_estimators": 200, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.9, "subsample_freq": 1},
+     "why": "local: terrain says lower min_child_samples better",
+     "source": "local"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5667, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 40, "n_estimators": 150, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.9, "subsample_freq": 1},
+     "why": "local: terrain says lower n_estimators better",
+     "source": "local"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 1e-06, "early_stopping": "train", "hidden_layer_depth": 2, "learning_rate_init": 0.007, "max_iter": 500, "num_nodes_per_layer": 64},
+     "why": "history: trial 71 best MLP loss 0.7325, refine",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.7, "gamma": 0, "learning_rate": 0.05, "max_depth": 3, "min_child_weight": 1, "n_estimators": 150, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.7},
+     "why": "local: terrain says lower depth, n_est, subsample",
+     "source": "local"}
+  ]
+}
+```

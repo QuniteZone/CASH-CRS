@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "Best is xgboost (MSE 199.6, trial 57). Exploring subsample<0.35, n_estimators, and lightgbm/catboost variants.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.25
+      },
+      "why": "History: lower subsample improved; try 0.25",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.35
+      },
+      "why": "History: best subsample=0.35; more trees may help",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.35
+      },
+      "why": "History: test subsample=0.35 with fewer trees",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_samples": 1,
+        "n_estimators": 1500,
+        "num_leaves": 7,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.35
+      },
+      "why": "Explore: mirror best xgboost config in lightgbm",
+      "source": "explore"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 1500,
+        "l2_leaf_reg": 3,
+        "learning_rate": 0.3
+      },
+      "why": "Explore: match best xgboost depth/lr in catboost",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,82 @@
+```json
+{
+  "analysis": "LightGBM best family (loss 0.1062). Terrain suggests raising colsample_bytree and lowering learning_rate. MLP is second best. Exploring liblinear_svc as new family.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 600,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "local: raise colsample, lower lr, more estimators",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 600,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "local: raise colsample, more estimators at best lr",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 800,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "local: lower lr with more trees, keep colsample",
+      "source": "local"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.006,
+        "max_iter": 500,
+        "num_nodes_per_layer": 128
+      },
+      "why": "history: best MLP config with more iterations",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "loss": "squared_hinge",
+        "penalty": "l2"
+      },
+      "why": "explore: untested linear family for imbalanced data",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,74 @@
+```json
+{
+  "analysis": "Catboost dominates (trials 31,29,33,32 all mae=0.0015). Refining around best: depth 6-7, l2_reg 8-10, lr 0.06-0.07. Xgboost trial 34 close at 0.0016.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 1200,
+        "l2_leaf_reg": 9.0,
+        "learning_rate": 0.065
+      },
+      "why": "Refine best: more iters, l2_reg~9, lr~0.065",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 1000,
+        "l2_leaf_reg": 10.0,
+        "learning_rate": 0.055
+      },
+      "why": "Explore depth 6 with lower lr, higher l2_reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 7,
+        "iterations": 800,
+        "l2_leaf_reg": 7.0,
+        "learning_rate": 0.075
+      },
+      "why": "Explore higher border_count, slightly higher lr",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.77,
+        "gamma": 0.0,
+        "learning_rate": 0.023,
+        "max_depth": 11,
+        "min_child_weight": 14.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.78,
+        "subsample": 0.55
+      },
+      "why": "History: more trees help; push n_estimators to 2000",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 1.0,
+        "max_leaf_nodes": 65536,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 1000
+      },
+      "why": "History: extra_trees mae=0.0018; more trees+leaves",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "xgboost dominates (best loss 0.2468). Refining around lr=0.04, depth=3, 500 trees. Exploring catboost and lightgbm.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 700,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "Lower lr from best trial 56; more estimators to compensate",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.04,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75
+      },
+      "why": "Slightly higher subsample around best trial 56 config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.04,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7,
+        "min_child_weight": 1.6
+      },
+      "why": "Increase min_child_weight for imbalanced data regularization",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 700,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.04
+      },
+      "why": "Lower depth and lr, more iterations; catboost is 2nd best family",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 3,
+        "min_child_samples": 20,
+        "n_estimators": 500,
+        "num_leaves": 15,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "Explore lightgbm with xgboost-inspired params; only 4 evals so far",
+      "source": "explore"
+    }
+  ]
+}
+```

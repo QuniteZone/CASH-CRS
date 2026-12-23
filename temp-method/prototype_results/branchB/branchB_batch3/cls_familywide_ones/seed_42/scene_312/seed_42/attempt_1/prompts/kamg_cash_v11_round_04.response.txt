@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "LightGBM best family (loss 0.1062). Terrain suggests raising min_child_samples. MLP best accuracy. Exploring liblinear_svc and qda.",
+  "configs": [
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5667, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 40, "n_estimators": 150, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0},
+     "why": "local: raise min_child_samples to [24,69) per terrain",
+     "source": "local"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5667, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 20, "n_estimators": 300, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0},
+     "why": "history: more estimators may improve on best config",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 1e-06, "early_stopping": "train", "hidden_layer_depth": 2, "learning_rate_init": 0.006, "max_iter": 500, "num_nodes_per_layer": 64},
+     "why": "history: try smaller network around best MLP config",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 1.0, "loss": "squared_hinge", "penalty": "l2"},
+     "why": "explore: untried family, linear model for 294 features",
+     "source": "explore"},
+    {"model": "qda",
+     "hyperparameters": {"reg_param": 0.1},
+     "why": "explore: untried family, QDA with mild regularization",
+     "source": "explore"}
+  ]
+}
+```

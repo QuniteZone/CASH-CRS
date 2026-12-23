@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "XGBoost dominates (14/14 success, best loss). Refining around best trial 17 params; 2 exploratory slots for catboost and lightgbm.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.019,
+        "max_depth": 11,
+        "min_child_weight": 15,
+        "n_estimators": 1150,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52
+      },
+      "why": "history: fine-tune around best trial 17",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.76,
+        "gamma": 0.0,
+        "learning_rate": 0.017,
+        "max_depth": 11,
+        "min_child_weight": 16,
+        "n_estimators": 1250,
+        "reg_alpha": 0.003,
+        "reg_lambda": 1.85,
+        "subsample": 0.53
+      },
+      "why": "history: blend trials 17/21/26 params",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.77,
+        "gamma": 0.0,
+        "learning_rate": 0.021,
+        "max_depth": 10,
+        "min_child_weight": 14,
+        "n_estimators": 1050,
+        "reg_alpha": 0.0015,
+        "reg_lambda": 1.75,
+        "subsample": 0.51
+      },
+      "why": "history: explore between trials 17/22/28",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 1100,
+        "l2_leaf_reg": 0.6,
+        "learning_rate": 0.013
+      },
+      "why": "history: refine best catboost trial 24",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "True",
+        "learning_rate": 0.025,
+        "max_depth": 12,
+        "min_child_samples": 50,
+        "n_estimators": 900,
+        "num_leaves": 55,
+        "reg_alpha": 0.08,
+        "reg_lambda": 0.65,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: refine lightgbm trial 30 params",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,91 @@
+```json
+{
+  "analysis": "Best families: xgboost (0.2530) and lightgbm (0.2466). Terrain suggests xgboost max_depth=2, subsample=0.5-0.6. Lightgbm min_child_samples=40 best. Exploring nearby configs.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 150,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.6
+      },
+      "why": "Terrain: max_depth=2 better; subsample=0.6 tested in trial 92",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 200,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "Terrain: max_depth=2 better; n_estimators interaction with subsample",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 150,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "Best lightgbm config (trial 80) with n_estimators=150",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 150,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "Explore min_child_samples=30 between best values 20 and 40",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 200,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.6
+      },
+      "why": "Best xgboost (trial 83) with n_estimators=200, subsample=0.6",
+      "source": "history"
+    }
+  ]
+}
+```

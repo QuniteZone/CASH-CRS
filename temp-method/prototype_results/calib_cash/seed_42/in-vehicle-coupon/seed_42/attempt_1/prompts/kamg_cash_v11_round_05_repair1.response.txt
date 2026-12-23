@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "Xgboost best (loss 0.2331); terrain says all single-param moves worse. Lightgbm close. Trying combined tweaks and exploring random_forest.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.04,
+        "max_depth": 12,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 3.2,
+        "subsample": 0.85
+      },
+      "why": "history: slightly lower LR than best 0.05",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "history: lower reg_lambda from best 3.2",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 3.2,
+        "subsample": 0.9
+      },
+      "why": "history: slightly higher subsample than 0.85",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 500,
+        "num_leaves": 100,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: num_leaves between 80 and 116",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "criterion": "entropy",
+        "max_depth": 15,
+        "max_features": 0.5,
+        "min_samples_leaf": 5,
+        "n_estimators": 500
+      },
+      "why": "explore: untested family, strong baseline",
+      "source": "explore"
+    }
+  ]
+}
+```

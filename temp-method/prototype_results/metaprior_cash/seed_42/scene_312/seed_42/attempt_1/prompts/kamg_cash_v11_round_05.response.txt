@@ -1,0 +1,88 @@
+{
+  "analysis": "Lightgbm dominates history. Terrain suggests raising colsample_bytree and lowering learning_rate. Exploring liblinear_svc.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 500,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: raise colsample_bytree from best config",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 500,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: lower learning_rate from best config",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 500,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: combine both positive terrain moves",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 800,
+        "num_leaves": 150,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 50 best loss, try more estimators",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "dual": "False",
+        "loss": "squared_hinge",
+        "penalty": "l2"
+      },
+      "why": "explore: untested linear model for imbalanced data",
+      "source": "explore"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+```json
+{
+  "analysis": "xgboost dominates (best loss 0.2485). Terrain suggests lower subsample and max_depth=3-4 with more estimators. Exploring untested families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 4,
+        "min_child_weight": 1.4,
+        "n_estimators": 150,
+        "reg_alpha": 0.5,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "local: lower subsample+depth4 with more trees",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 150,
+        "reg_alpha": 0.5,
+        "reg_lambda": 1,
+        "subsample": 0.95
+      },
+      "why": "local: depth3 better per terrain, keep reg_alpha",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 300,
+        "reg_alpha": 0.5,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "local: lower subsample with more estimators",
+      "source": "local"
+    },
+    {
+      "model": "lda",
+      "hyperparameters": {
+        "shrinkage": "auto",
+        "tol": 0.0001
+      },
+      "why": "explore: untested family, shrinkage helps imbalanced data",
+      "source": "explore"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.1,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "max_iter": 5000
+      },
+      "why": "explore: untested family, logistic regression baseline",
+      "source": "explore"
+    }
+  ]
+}
+```

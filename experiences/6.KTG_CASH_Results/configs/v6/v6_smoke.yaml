@@ -1,0 +1,59 @@
+# =====================================================================
+# KTG-CASH v6 冒烟：预算 60，验证两阶段形状与晋级门真的接上
+# =====================================================================
+#   obesity       —— 分类；门控生效（promotion_margin=0.02）
+#   houses_537    —— 回归；门控应为 None（回归自动按 0 处理）
+#
+# 预算 60 = Stage A 50 槽（10 初始 + 40 队列续取）+ Stage B 10 槽（FREE）。
+# 验收（看 recommendation.json）：
+#   1) diagnostics.progress.action_counts 里 QUEUE + INITIAL = 50，
+#      且第 51 条起才出现 FREE；
+#   2) selection_gate.n_stage_a = 50，floor_family 属于队列；
+#   3) obesity 的 selection_gate.decision 非空；houses_537 的为 null；
+#   4) 最终 test 分数不比 P7'@100 明显变差。
+# 启动（项目根目录）：
+#   set -a; source Config/.env.local; set +a
+#   python3 experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/6.KTG_CASH_Results/configs/v6/v6_smoke.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/6.KTG_CASH_Results/runs \
+#       --results-dir experiences/6.KTG_CASH_Results/results/ktg_v6_smoke \
+#       --methods KTG-CASH --workers 2 --llm-workers 2 \
+#       --include-llm --confirm-llm-cost
+# =====================================================================
+experiment: ktg_v6_smoke
+default_preset: all
+seeds: [42]
+llm_methods:
+  - KTG-CASH
+
+datasets:
+  all:
+    - obesity
+    - houses_537
+
+default_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 60
+    timeout_seconds: 7200
+    profile: default
+    llm: true
+    overrides:
+      - runtime.model_threads=1
+      - second_stage.policy=queue_ladder
+      - second_stage.require_llm=true
+      - method_options.model=deepseek-flash
+      - second_stage.free_temperature=0.8
+      - second_stage.max_tokens=8192
+      - second_stage.engine=v6
+      - second_stage.n_free=40
+      - second_stage.free_families=5
+      - second_stage.free_first=true
+      - second_stage.exploit_families=1
+      - second_stage.enable_joint=true
+      - second_stage.joint_after_scale=true
+      - second_stage.joint_order=DEPTH,REG,CAPACITY
+      - second_stage.promotion_margin=0.02

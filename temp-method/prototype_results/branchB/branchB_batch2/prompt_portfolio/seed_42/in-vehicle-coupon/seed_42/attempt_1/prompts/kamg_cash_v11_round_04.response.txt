@@ -1,0 +1,79 @@
+{
+  "analysis": "Best families: xgboost (0.2316), lightgbm (0.2379), catboost (0.2391). Terrain says single-param moves from xgb best are worse; exploring multi-param combos. Lightgbm best config refined. Catboost explored once; trying variations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_weight": 0.6,
+        "n_estimators": 1200,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "history: multi-param tweak around best xgb config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.06,
+        "max_depth": 10,
+        "min_child_weight": 0.8,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "history: more trees at lr=0.06 near best config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "min_child_samples": 20,
+        "n_estimators": 500,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: lower lr from best lgbm, more estimators",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 800,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.03
+      },
+      "why": "history: lower lr and l2_reg, more iterations",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 600,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.04
+      },
+      "why": "explore: deeper tree, higher reg, moderate lr",
+      "source": "explore"
+    }
+  ]
+}

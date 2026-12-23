@@ -1,0 +1,78 @@
+```json
+{
+  "analysis": "Best families: catboost(0.2284), extra_trees(0.2367), xgboost(0.2312). 3 catboost/xgboost improvements, 1 extra_trees, 1 lightgbm explore.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 4.31,
+        "learning_rate": 0.05
+      },
+      "why": "History: best catboost; more iters + lower LR",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 150,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.06
+      },
+      "why": "History: best family; explore depth 5, reg 3",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.029,
+        "max_depth": 15,
+        "min_child_weight": 1.15,
+        "n_estimators": 60,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "Local: depth↑, n_est↓, subsample↓ all better",
+      "source": "local"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.9,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 12,
+        "n_estimators": 200
+      },
+      "why": "History: best extra_trees; more trees, lower leaf",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "min_child_samples": 15,
+        "n_estimators": 200,
+        "num_leaves": 31,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "Explore: untried strong GBM family for tabular",
+      "source": "explore"
+    }
+  ]
+}
+```

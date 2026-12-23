@@ -1,0 +1,74 @@
+{
+  "analysis": "Catboost dominates (30 evals, best loss). Refining around best config (depth=7, lr~0.043, l2~2.8, border~170, iters~1900).",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 170,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 2.8,
+        "learning_rate": 0.044
+      },
+      "why": "History: best config, slight lr bump, max iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 175,
+        "depth": 7,
+        "iterations": 1950,
+        "l2_leaf_reg": 2.6,
+        "learning_rate": 0.042
+      },
+      "why": "History: refine around best, lower l2, more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 165,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.041
+      },
+      "why": "History: explore lower border_count, higher l2",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 7,
+        "min_child_samples": 10,
+        "n_estimators": 1800,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "History: refine lightgbm trial 59, lower lr, more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "gamma": 0.0,
+        "learning_rate": 0.007,
+        "max_depth": 8,
+        "min_child_weight": 5.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.002,
+        "reg_lambda": 3.5,
+        "subsample": 0.55
+      },
+      "why": "History: refine xgboost trial 65, slightly lower lr",
+      "source": "history"
+    }
+  ]
+}

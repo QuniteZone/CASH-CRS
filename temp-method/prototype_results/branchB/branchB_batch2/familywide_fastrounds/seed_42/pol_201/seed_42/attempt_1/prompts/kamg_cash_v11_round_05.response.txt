@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 19.29). Exploring depth=10 with varied l2/iterations; trying lightgbm and mlp as alternatives.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1400, "l2_leaf_reg": 10.0, "learning_rate": 0.038},
+      "why": "History: best depth=10; try l2=10, lr=0.038, more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1500, "l2_leaf_reg": 15.0, "learning_rate": 0.035},
+      "why": "History: depth=10 best; explore higher l2=15, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1000, "l2_leaf_reg": 10.0, "learning_rate": 0.045},
+      "why": "History: depth=10 best; try fewer iters, higher lr",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 10, "num_leaves": 63, "n_estimators": 1500, "min_child_samples": 10, "subsample": 0.8, "colsample_bytree": 0.7},
+      "why": "Explore: lightgbm untested with tuned params; common suggests lower min_child_samples",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"hidden_layer_depth": 3, "num_nodes_per_layer": 128, "learning_rate_init": 0.001, "max_iter": 500, "alpha": 0.001, "activation": "relu"},
+      "why": "Explore: MLP untested; 48 numeric features suit neural net",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,25 @@
+{
+  "analysis": "Xgboost dominates (best loss 0.2475). Refining around best config with lr/estimators/colsample tweaks; 2 exploratory families.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.95, "gamma": 0.0, "learning_rate": 0.05, "max_depth": 3, "min_child_weight": 1.4, "n_estimators": 500, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.7},
+     "why": "history: best config with lr=0.05, 500 trees",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.93, "gamma": 0.0, "learning_rate": 0.055, "max_depth": 3, "min_child_weight": 1.4, "n_estimators": 450, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.7},
+     "why": "history: best config, lower colsample_bytree",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.95, "gamma": 0.0, "learning_rate": 0.055, "max_depth": 3, "min_child_weight": 1.5, "n_estimators": 450, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.7},
+     "why": "history: best config, min_child_weight=1.5",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.95, "extra_trees": "False", "learning_rate": 0.03, "max_depth": 3, "min_child_samples": 15, "n_estimators": 600, "num_leaves": 25, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.7, "subsample_freq": 1},
+     "why": "history: lightgbm close to xgb; tune lr/leaves",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 3, "iterations": 500, "l2_leaf_reg": 3.0, "learning_rate": 0.03},
+     "why": "common: l2_leaf_reg~3 better; lower lr",
+     "source": "common"}
+  ]
+}

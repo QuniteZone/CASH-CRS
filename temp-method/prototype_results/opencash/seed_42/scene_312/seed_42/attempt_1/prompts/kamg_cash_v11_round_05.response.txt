@@ -1,0 +1,87 @@
+{
+  "analysis": "Lightgbm dominates (best loss 0.2480). Refining around best config; trying xgboost with terrain-guided tweaks.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "extra_trees": "True",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 250,
+        "num_leaves": 130,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: lower LR + more trees around best config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 45,
+        "n_estimators": 200,
+        "num_leaves": 140,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: slight colsample/subsample tweak from best",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 35,
+        "n_estimators": 300,
+        "num_leaves": 100,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: fewer leaves + more estimators variant",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.1,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 2.0,
+        "n_estimators": 200,
+        "reg_alpha": 0.01,
+        "reg_lambda": 2.0,
+        "subsample": 0.7
+      },
+      "why": "local: lower depth, fewer trees, lower subsample",
+      "source": "local"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 500,
+        "l2_leaf_reg": 1.5,
+        "learning_rate": 0.02
+      },
+      "why": "history: refine catboost with lower LR and reg",
+      "source": "history"
+    }
+  ]
+}

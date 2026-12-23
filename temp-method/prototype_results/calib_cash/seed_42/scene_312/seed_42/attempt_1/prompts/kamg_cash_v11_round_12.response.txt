@@ -1,0 +1,95 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.0938). Trial 84 has lowest log_loss 0.2391 with lr=0.065. Exploring around best config with minor tweaks.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.065,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 200,
+        "num_leaves": 180,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 84 best log_loss; combine lr=0.065 with num_leaves=180",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.065,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 200,
+        "num_leaves": 128,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 84 best log_loss; combine lr=0.065 with num_leaves=128",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.065,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 250,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 84 best log_loss; try more trees with lr=0.065",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.065,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 200,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 84 best log_loss; try lower reg_lambda with lr=0.065",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.1,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 900,
+        "reg_alpha": 0.05,
+        "reg_lambda": 1.5,
+        "subsample": 0.8
+      },
+      "why": "common: more n_estimators helps; explore beyond 600 from trial 85",
+      "source": "common"
+    }
+  ]
+}
+```

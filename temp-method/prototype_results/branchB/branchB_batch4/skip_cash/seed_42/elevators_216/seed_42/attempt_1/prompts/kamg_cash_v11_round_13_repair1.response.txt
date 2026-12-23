@@ -1,0 +1,77 @@
+```json
+{
+  "analysis": "Catboost dominates (46 evals, best loss). Refining around best config (depth=8, lr~0.04, l2~3, border~145, iters~1300). Trying slight variations in l2, border, and iterations. Also exploring xgboost and lightgbm refinements.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 145,
+        "depth": 8,
+        "iterations": 1300,
+        "l2_leaf_reg": 2.8,
+        "learning_rate": 0.042
+      },
+      "why": "history: best config with slightly lower l2_leaf_reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 148,
+        "depth": 8,
+        "iterations": 1350,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.041
+      },
+      "why": "history: near-best with minor border/iter tweak",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 142,
+        "depth": 8,
+        "iterations": 1400,
+        "l2_leaf_reg": 3.2,
+        "learning_rate": 0.040
+      },
+      "why": "history: exploring lower border_count region",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.012,
+        "max_depth": 8,
+        "min_child_weight": 5.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.001,
+        "reg_lambda": 2.0,
+        "subsample": 0.7
+      },
+      "why": "history: xgboost trial 90 with slightly higher lr",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 8,
+        "min_child_samples": 12,
+        "n_estimators": 1900,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: lightgbm with min_child_samples=12, n_est=1900",
+      "source": "history"
+    }
+  ]
+}
+```

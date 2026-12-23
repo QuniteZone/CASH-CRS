@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.11). Trend: lower l2_leaf_reg and higher lr help. Exploring further in that direction plus one lightgbm variant.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 233, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.2, "learning_rate": 0.018},
+      "why": "History: lower l2 and higher lr improved MSE",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 233, "depth": 10, "iterations": 2000, "l2_leaf_reg": 0.2, "learning_rate": 0.018},
+      "why": "History: depth 10 was competitive; test lower l2",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 233, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.15, "learning_rate": 0.02},
+      "why": "History: push l2 lower and lr higher per trend",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 233, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.25, "learning_rate": 0.019},
+      "why": "History: fine-tune between best configs",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.015, "max_depth": 8, "min_child_samples": 5, "n_estimators": 2000, "num_leaves": 127, "reg_alpha": 0.01, "reg_lambda": 0.5, "subsample": 0.85},
+      "why": "Explore: more leaves and lower reg for lgbm",
+      "source": "explore"
+    }
+  ]
+}

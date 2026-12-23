@@ -1,0 +1,81 @@
+```json
+{
+  "analysis": "XGBoost dominates (best MSE 6.4118). LightGBM close at 6.4328. Local terrain suggests max_depth 10 may help xgboost. Trying untried families (ridge, elastic_net) and new xgboost/lightgbm configs.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 7,
+        "min_child_weight": 5.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "local: terrain says max_depth 10 better; trying 7 as intermediate step",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92,
+        "colsample_bylevel": 0.8
+      },
+      "why": "explore: add colsample_bylevel regularization not yet tried",
+      "source": "explore"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_samples": 5,
+        "n_estimators": 1800,
+        "num_leaves": 63,
+        "reg_alpha": 0.001,
+        "reg_lambda": 0.5,
+        "subsample": 0.92
+      },
+      "why": "history: lightgbm close to xgboost; tune reg_alpha up from 1e-08",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "fit_intercept": "True",
+        "solver": "auto",
+        "tol": 0.0001
+      },
+      "why": "explore: untried family; simple linear baseline for regression",
+      "source": "explore"
+    },
+    {
+      "model": "elastic_net",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "fit_intercept": "True",
+        "l1_ratio": 0.5,
+        "max_iter": 1000,
+        "selection": "cyclic",
+        "tol": 0.0001
+      },
+      "why": "explore: untried family; elastic net combines l1/l2 regularization",
+      "source": "explore"
+    }
+  ]
+}
+```

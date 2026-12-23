@@ -1,0 +1,71 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 161.5). Refining around best config (depth=2, lr~0.055, l2~0.4, iters~1800). Exploring lightgbm and adaboost.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.4,
+        "learning_rate": 0.055
+      },
+      "why": "History: best config with max iterations",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 1800,
+        "l2_leaf_reg": 0.35,
+        "learning_rate": 0.05
+      },
+      "why": "History: fine-tune l2 and lr near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.45,
+        "learning_rate": 0.06
+      },
+      "why": "History: explore slightly higher lr",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_samples": 5,
+        "n_estimators": 1500,
+        "num_leaves": 7,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.7
+      },
+      "why": "Explore: more iters, lower reg_lambda",
+      "source": "explore"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "loss": "square",
+        "max_depth": 2,
+        "n_estimators": 500
+      },
+      "why": "Explore: untested family for regression",
+      "source": "explore"
+    }
+  ]
+}
+```

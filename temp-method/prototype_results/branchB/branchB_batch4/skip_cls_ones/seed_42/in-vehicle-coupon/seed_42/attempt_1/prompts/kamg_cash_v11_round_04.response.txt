@@ -1,0 +1,87 @@
+```json
+{
+  "analysis": "Lightgbm has best loss (0.4856, trial 45). Xgboost best accuracy. Terrain says single-param moves worse for both. Exploring multi-param refinements around best configs.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 150,
+        "num_leaves": 140,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: increase num_leaves from 120 toward best lightgbm config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 150,
+        "num_leaves": 120,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: combine trial44 min_child_samples=15 with trial45 leaves=120",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 14,
+        "min_child_weight": 0.5,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "why": "history: increase n_estimators from 800 to 1000 around best xgb",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 16,
+        "min_child_weight": 0.5,
+        "n_estimators": 800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "why": "history: explore deeper max_depth=16 beyond best depth=14",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 500,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.05
+      },
+      "why": "common: lower l2_leaf_reg and lr; explore improving catboost",
+      "source": "common"
+    }
+  ]
+}
+```

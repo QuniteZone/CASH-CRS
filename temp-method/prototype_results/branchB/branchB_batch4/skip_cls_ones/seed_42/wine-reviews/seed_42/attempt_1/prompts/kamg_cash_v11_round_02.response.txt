@@ -1,0 +1,80 @@
+```json
+{
+  "analysis": "Best: xgboost(6.42) & catboost(6.46). Local terrain suggests xgboost max_depth→10. Refining both families + lightgbm.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.0635,
+        "max_depth": 7,
+        "min_child_weight": 4.0,
+        "n_estimators": 1000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "Local terrain: max_depth raise is better; trial 31 depth=12 was too high",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "History: best xgboost; try lower lr + more estimators",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 1200,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.04
+      },
+      "why": "History: best catboost; lower lr + more iterations",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 6,
+        "iterations": 1000,
+        "l2_leaf_reg": 8.0,
+        "learning_rate": 0.05
+      },
+      "why": "History: trial 23 best catboost; try depth=6 variant",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 800,
+        "num_leaves": 63,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.8
+      },
+      "why": "History: lightgbm close to best; refine toward xgb/catboost pattern",
+      "source": "history"
+    }
+  ]
+}
+```

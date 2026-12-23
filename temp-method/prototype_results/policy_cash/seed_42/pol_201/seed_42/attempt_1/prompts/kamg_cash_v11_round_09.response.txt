@@ -1,0 +1,65 @@
+{
+  "analysis": "Catboost dominates (best MSE 16.68). Refining around best config: l2_leaf_reg~9, lr~0.048, depth=10, iter=2000. Exploring lower l2 and slight lr variations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 7.0,
+        "learning_rate": 0.048
+      },
+      "why": "History: best at l2=9; try lower l2=7 with same lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.0,
+        "learning_rate": 0.048
+      },
+      "why": "History: interpolate between l2=7 and best l2=9",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 9.0,
+        "learning_rate": 0.04
+      },
+      "why": "History: best l2=9, try lower lr=0.04 vs 0.048",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 9.5,
+        "learning_rate": 0.048
+      },
+      "why": "History: fine-tune l2 around best 9.0",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 9.0,
+        "learning_rate": 0.055
+      },
+      "why": "History: best l2=9, try higher lr=0.055",
+      "source": "history"
+    }
+  ]
+}

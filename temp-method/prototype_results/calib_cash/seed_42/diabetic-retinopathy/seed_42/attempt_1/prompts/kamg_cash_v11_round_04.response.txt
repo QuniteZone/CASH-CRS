@@ -1,0 +1,35 @@
+{
+  "analysis": "Best families by loss: sgd (0.2620), lda (0.2576), ridge (0.2533). Exploring sgd/ridge refinements + 2 new families.",
+  "configs": [
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.0007, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.01},
+      "why": "history: best sgd at alpha=0.001; try nearby alpha",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.001, "average": "True", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.01},
+      "why": "history: best sgd config but with averaging on",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 0.1, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+      "why": "history: ridge best at alpha=1; try lower alpha",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 1.0, "fit_intercept": "True", "l1_ratio": 0.15, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "explore: untested family, elasticnet regularization",
+      "source": "explore"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 1.0, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+      "why": "explore: untested family, linear SVC baseline",
+      "source": "explore"
+    }
+  ]
+}

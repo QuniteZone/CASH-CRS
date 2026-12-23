@@ -1,0 +1,90 @@
+```json
+{
+  "analysis": "XGBoost dominates (best MSE 239.88). Refining around best config: subsample~0.45, lr=0.3, depth=2. Exploring lightgbm and hist_gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.4
+      },
+      "why": "History: subsample 0.45 best; try 0.4 to explore lower",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.5,
+        "subsample": 0.45
+      },
+      "why": "History: best config but lower reg_lambda for regularization",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 0.75,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: combine best subsample 0.45 with min_child_weight 0.75",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 7,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "Common: lower num_leaves better; match xgb depth=2 pattern",
+      "source": "common"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "early_stopping": "True",
+        "l2_regularization": 0.1,
+        "learning_rate": 0.3,
+        "loss": "squared_error",
+        "max_bins": 255,
+        "max_depth": 2,
+        "max_iter": 2000,
+        "max_leaf_nodes": 3,
+        "min_samples_leaf": 5,
+        "n_iter_no_change": 20,
+        "validation_fraction": 0.1
+      },
+      "why": "Explore: mirror xgb best config; prior attempt failed with defaults",
+      "source": "explore"
+    }
+  ]
+}
+```

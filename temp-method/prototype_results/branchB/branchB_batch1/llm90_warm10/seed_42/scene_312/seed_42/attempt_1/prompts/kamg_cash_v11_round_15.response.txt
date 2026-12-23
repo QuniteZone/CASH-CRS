@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "libsvm_svc dominates (best loss 0.2432). Exploring gamma/C neighborhood around best config; trying 2 untested families.",
+  "configs": [
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 100.0, "gamma": 0.004, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "History: best at gamma=0.003; probing higher gamma",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 80.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "History: best C=100; testing slightly lower C",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 120.0, "gamma": 0.0025, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "History: interpolating between best C and gamma",
+      "source": "history"
+    },
+    {
+      "model": "qda",
+      "hyperparameters": {"reg_param": 0.1, "tol": 0.0001},
+      "why": "Explore: QDA untested; may suit 294 numeric features",
+      "source": "explore"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 1.0, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+      "why": "Explore: Ridge untested; simple baseline for numeric data",
+      "source": "explore"
+    }
+  ]
+}
+```

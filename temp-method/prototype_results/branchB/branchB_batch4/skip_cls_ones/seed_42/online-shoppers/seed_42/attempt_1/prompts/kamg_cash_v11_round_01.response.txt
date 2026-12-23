@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "Best families: xgboost (0.0963), extra_trees (0.1049), lightgbm (0.1057). Local terrain guides xgboost tuning. Exploring hist_gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "n_estimators": 400,
+        "subsample": 0.7,
+        "colsample_bytree": 0.9,
+        "min_child_weight": 1.4,
+        "gamma": 0.0,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0
+      },
+      "why": "local: lower max_depth, raise n_estimators, lower subsample all positive",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "learning_rate": 0.066,
+        "max_depth": 7,
+        "n_estimators": 400,
+        "subsample": 0.7,
+        "colsample_bytree": 0.9,
+        "min_child_weight": 1.4,
+        "gamma": 0.0,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0
+      },
+      "why": "local: raise max_depth and n_estimators together per interaction note",
+      "source": "local"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.95,
+        "min_samples_leaf": 5,
+        "min_samples_split": 7,
+        "n_estimators": 50,
+        "min_impurity_decrease": 0.0
+      },
+      "why": "local: raise n_estimators; common: lower min_samples_leaf better",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "extra_trees": "True",
+        "learning_rate": 0.08,
+        "max_depth": -1,
+        "min_child_samples": 25,
+        "n_estimators": 100,
+        "num_leaves": 100,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "history: refine best lightgbm with fewer leaves and lower min_child_samples",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.08,
+        "max_depth": 5,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 10,
+        "l2_regularization": 0.1,
+        "early_stopping": "True",
+        "n_iter_no_change": 10
+      },
+      "why": "explore: untested family with similar boosting approach to top performers",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,68 @@
+# =====================================================================
+# QG-CASH 冒烟：预算 40（15 WARM + 25 生成槽 = 5 个完整周期）
+# =====================================================================
+#   obesity       —— 分类；周期 explo/switch/explo/switch/explore
+#   houses_537    —— 回归；周期 explo/switch/explo/explore/explo
+#
+# 验收（看 recommendation.json 的 second_stage_config_optimization）：
+#   1) budget_split = {warm: 15, generate: 25}；
+#   2) action_counts 里 INITIAL = 15，其余 25 条全是 FREE（或队列补位 QUEUE）；
+#   3) slot_stats 的五类计数与周期一致：分类 exploit 10 / switch 10 /
+#      explore 5；回归 exploit 15 / switch 5 / explore 5；
+#   4) free_status.accepted 占多数；invalid_config 的每条都带具体原因；
+#   5) 第 16 条起才出现 FREE（WARM 阶段只评估队列）。
+#
+# 启动（项目根目录）：
+#   set -a; source Config/.env.local; set +a
+#   python3 experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/7.QG_CASH_Results/configs/qg_smoke.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/7.QG_CASH_Results/runs \
+#       --results-dir experiences/7.QG_CASH_Results/results/qg_smoke \
+#       --methods QG-CASH --workers 2 --llm-workers 2 \
+#       --include-llm --confirm-llm-cost
+# =====================================================================
+experiment: qg_smoke
+default_preset: all
+seeds: [42]
+llm_methods:
+  - QG-CASH
+
+datasets:
+  all:
+    - obesity
+    - houses_537
+
+default_methods:
+  - QG-CASH
+
+methods:
+  QG-CASH:
+    max_iterations: 40
+    timeout_seconds: 10800
+    profile: default
+    llm: true
+    overrides:
+      - runtime.model_threads=1
+      - second_stage.policy=queue_ladder
+      - second_stage.require_llm=true
+      # 模型必须走 method_options.model：构造器把它映射成 self.llm_model。
+      - method_options.model=deepseek-flash
+      - second_stage.free_temperature=0.8
+      - second_stage.max_tokens=8192
+
+      # ── 引擎：QG-CASH（队列 15 + 生成 85；这里预算 40 时生成 25）──
+      - second_stage.engine=qgen
+      - second_stage.n_initial=15
+      - second_stage.n_free=25
+      - second_stage.n_candidates_per_round=1
+
+      # ── 生成上下文窗口（设计值，冒烟也应打出来）──
+      - second_stage.recent_window=8
+      - second_stage.queue_reference=25
+      - second_stage.family_top=12
+      - second_stage.explore_novelty=3
+
+      # ── 失败处理：内容不可执行 → 队列补位；传输失败 → 中止 ──
+      - second_stage.on_llm_failure=abort
+      - second_stage.repair_attempts=1

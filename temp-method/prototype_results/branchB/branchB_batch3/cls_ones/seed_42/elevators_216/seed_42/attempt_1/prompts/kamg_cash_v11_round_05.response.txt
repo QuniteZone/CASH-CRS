@@ -1,0 +1,71 @@
+```json
+{
+  "analysis": "Catboost dominates (best 10 all catboost). Refining around best trial 46 (depth=8, lr=0.045, l2=6, border=150, iter=1500). One xgboost exploration.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 150,
+        "depth": 8,
+        "iterations": 1800,
+        "l2_leaf_reg": 6.0,
+        "learning_rate": 0.045"
+      },
+      "why": "History: more iters at best lr/l2 combo",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 160,
+        "depth": 8,
+        "iterations": 1500,
+        "l2_leaf_reg": 7.0,
+        "learning_rate": 0.045"
+      },
+      "why": "History: slightly higher l2 reg at best lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 150,
+        "depth": 9,
+        "iterations": 1500,
+        "l2_leaf_reg": 5.5,
+        "learning_rate": 0.04"
+      },
+      "why": "History: explore depth=9 with best lr range",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 140,
+        "depth": 8,
+        "iterations": 1600,
+        "l2_leaf_reg": 6.5,
+        "learning_rate": 0.05"
+      },
+      "why": "History: higher lr with more iters, new combo",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.018,
+        "max_depth": 10,
+        "min_child_weight": 14.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.001,
+        "reg_lambda": 3.0,
+        "subsample": 0.65
+      },
+      "why": "Local: refine best xgb with higher reg/subsample",
+      "source": "local"
+    }
+  ]
+}
+```

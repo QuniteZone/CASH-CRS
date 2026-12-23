@@ -1,0 +1,25 @@
+{
+  "analysis": "Lightgbm and xgboost dominate. Refining around best configs: lightgbm lr/leaves tuning, xgboost depth/estimators, plus one catboost.",
+  "configs": [
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.9, "extra_trees": "False", "learning_rate": 0.045, "max_depth": -1, "min_child_samples": 15, "n_estimators": 1000, "num_leaves": 63, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.9, "subsample_freq": 1},
+     "why": "history: best config, slight lr tweak between 0.04-0.05",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.85, "extra_trees": "False", "learning_rate": 0.05, "max_depth": -1, "min_child_samples": 15, "n_estimators": 1000, "num_leaves": 63, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.9, "subsample_freq": 1},
+     "why": "history: best config, lower colsample for diversity",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.9, "gamma": 0.0, "learning_rate": 0.04, "max_depth": 6, "min_child_weight": 1.0, "n_estimators": 1200, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.85},
+     "why": "history: best xgb config, more estimators to explore",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.85, "gamma": 0.0, "learning_rate": 0.04, "max_depth": 6, "min_child_weight": 1.0, "n_estimators": 700, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.85},
+     "why": "history: best xgb config, lower colsample_bytree",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 5, "iterations": 1000, "l2_leaf_reg": 1.0, "learning_rate": 0.03},
+     "why": "history: catboost 3rd best family, tune depth/iters",
+     "source": "history"}
+  ]
+}

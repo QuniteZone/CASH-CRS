@@ -1,0 +1,82 @@
+{
+  "analysis": "XGBoost best (6.4138), LightGBM close (6.4248). Refining around best xgb/lgb configs; exploring catboost lower LR.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "History: lower LR (0.025) with 2000 trees may improve further",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "History: slightly lower colsample to reduce overfitting",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.45,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 2000,
+        "num_leaves": 100,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.7
+      },
+      "why": "History: lower LR + more trees to refine best lgbm",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.02
+      },
+      "why": "Common: lower LR may help; history shows catboost competitive",
+      "source": "common"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.8
+      },
+      "why": "History: lower subsample (0.8) for more regularization",
+      "source": "history"
+    }
+  ]
+}

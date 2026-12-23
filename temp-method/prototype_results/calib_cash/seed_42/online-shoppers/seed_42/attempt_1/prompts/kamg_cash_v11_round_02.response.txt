@@ -1,0 +1,80 @@
+```json
+{
+  "analysis": "Best family: xgboost (loss 0.0963). Terrain suggests lower max_depth, more n_estimators, lower subsample. Also exploring random_forest and gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.06634,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 300,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "local: lower max_depth and more trees both better",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.06634,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 300,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "local: n_estimators 100->300 better; keep depth=5",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.06634,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.65
+      },
+      "why": "local: subsample lower to [0.6,0.8) better",
+      "source": "local"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "criterion": "entropy",
+        "max_depth": 10,
+        "max_features": 0.5,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10,
+        "n_estimators": 500
+      },
+      "why": "explore: untested family, strong ensemble baseline",
+      "source": "explore"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "min_samples_leaf": 10,
+        "n_estimators": 300,
+        "subsample": 0.8
+      },
+      "why": "explore: untested family, similar to xgboost setup",
+      "source": "explore"
+    }
+  ]
+}
+```

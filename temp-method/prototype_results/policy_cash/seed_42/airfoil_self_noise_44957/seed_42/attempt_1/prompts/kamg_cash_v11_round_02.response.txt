@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.55). Refining around best config with lower LR, higher depth, more iterations. Exploring lightgbm and gradient_boosting.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 233, "depth": 8, "iterations": 2000, "l2_leaf_reg": 0.99, "learning_rate": 0.01},
+      "why": "History: refine best config with slightly lower LR",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 220, "depth": 9, "iterations": 1800, "l2_leaf_reg": 1.2, "learning_rate": 0.012},
+      "why": "History: explore between best two configs",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 250, "depth": 8, "iterations": 1600, "l2_leaf_reg": 0.7, "learning_rate": 0.014},
+      "why": "History: vary l2_reg and border_count near best",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"learning_rate": 0.01, "max_depth": 8, "n_estimators": 1500, "num_leaves": 63, "min_child_samples": 10, "colsample_bytree": 0.8, "subsample": 0.9, "reg_lambda": 0.5},
+      "why": "Explore: lightgbm best was 4.44, try tuned config",
+      "source": "explore"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.01, "max_depth": 5, "n_estimators": 1500, "subsample": 0.9, "loss": "squared_error", "max_leaf_nodes": 63, "min_samples_leaf": 5},
+      "why": "Explore: untested family, boosting with tuned params",
+      "source": "explore"
+    }
+  ]
+}

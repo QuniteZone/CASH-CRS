@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MAE 0.0015). Refining around best config (depth=7, lr=0.03, l2=4, border=200). HGB close second.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 200, "depth": 7, "iterations": 2000, "l2_leaf_reg": 4.5, "learning_rate": 0.03},
+      "why": "history: refine best trial 83 with slightly higher l2",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 200, "depth": 8, "iterations": 2000, "l2_leaf_reg": 4.0, "learning_rate": 0.03},
+      "why": "history: try depth=8 with border=200 from best config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 200, "depth": 7, "iterations": 2000, "l2_leaf_reg": 3.5, "learning_rate": 0.03},
+      "why": "history: refine best trial 83 with slightly lower l2",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {"early_stopping": "auto", "l2_regularization": 0.3, "learning_rate": 0.025, "loss": "squared_error", "max_bins": 255, "max_depth": 7, "max_iter": 2000, "max_leaf_nodes": 127, "min_samples_leaf": 3, "n_iter_no_change": 10, "validation_fraction": 0.1},
+      "why": "history: repeat best HGB config (trial 79) for stability",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {"early_stopping": "auto", "l2_regularization": 0.2, "learning_rate": 0.025, "loss": "squared_error", "max_bins": 255, "max_depth": 7, "max_iter": 2000, "max_leaf_nodes": 127, "min_samples_leaf": 3, "n_iter_no_change": 10, "validation_fraction": 0.1},
+      "why": "history: explore lower l2 reg around best HGB config",
+      "source": "history"
+    }
+  ]
+}
+```

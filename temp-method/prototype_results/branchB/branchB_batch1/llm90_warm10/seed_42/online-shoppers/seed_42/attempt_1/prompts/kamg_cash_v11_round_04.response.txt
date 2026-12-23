@@ -1,0 +1,82 @@
+{
+  "analysis": "Lightgbm dominates (best loss 0.2526). Refining around trials 17/23. Exploring catboost and random_forest as new families.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 4,
+        "min_child_samples": 25,
+        "n_estimators": 500,
+        "num_leaves": 22,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: refine best trial 23 with fewer leaves",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.045,
+        "max_depth": 4,
+        "min_child_samples": 22,
+        "n_estimators": 450,
+        "num_leaves": 20,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: interpolate between trials 17 and 23",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 4,
+        "min_child_samples": 25,
+        "n_estimators": 500,
+        "num_leaves": 25,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: add reg_alpha, slight colsample drop",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "depth": 4,
+        "iterations": 500,
+        "learning_rate": 0.04,
+        "l2_leaf_reg": 3
+      },
+      "why": "Explore: untested family, similar settings to lgbm",
+      "source": "explore"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "criterion": "entropy",
+        "max_depth": 10,
+        "max_features": 0.5,
+        "min_samples_leaf": 2,
+        "n_estimators": 500
+      },
+      "why": "Explore: untested family, bagging may help imbalance",
+      "source": "explore"
+    }
+  ]
+}

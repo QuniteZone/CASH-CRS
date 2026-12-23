@@ -1,0 +1,91 @@
+```json
+{
+  "analysis": "Best family is xgboost (6.4048). Terrain suggests max_depth 10-23 may help. Lightgbm close at 6.4132. Exploring xgboost refinements and lightgbm tweaks.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 7,
+        "min_child_weight": 2.5,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.8,
+        "subsample": 0.92
+      },
+      "why": "local: terrain says max_depth 10-23 better; try 7 as step",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 2.5,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.65,
+        "subsample": 0.92
+      },
+      "why": "history: best has reg_lambda 1.8; try 1.65 nearby",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 2.5,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.8,
+        "subsample": 0.92,
+        "colsample_bynode": 0.8
+      },
+      "why": "explore: colsample_bynode not yet tried on xgboost",
+      "source": "explore"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 1500,
+        "num_leaves": 55,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: lightgbm best 6.4132; try num_leaves 60",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 2.5,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.8,
+        "subsample": 0.92,
+        "base_score": 87.84
+      },
+      "why": "explore: set base_score to target mean for faster convergence",
+      "source": "explore"
+    }
+  ]
+}
+```

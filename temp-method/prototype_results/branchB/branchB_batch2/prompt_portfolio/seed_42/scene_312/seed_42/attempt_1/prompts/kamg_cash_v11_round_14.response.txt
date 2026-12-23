@@ -1,0 +1,83 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.0958). Refining around best config: exploring lower learning_rate, lower subsample, and reg_lambda variations. Catboost and gradient_boosting as secondary.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.01,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.05,
+        "reg_lambda": 1.0,
+        "subsample": 0.65
+      },
+      "why": "history: lower lr with more trees; trial 93 had best loss 0.2451",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.015,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.05,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "local: subsample lower is better; exploring 0.5 boundary",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.015,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.5,
+        "subsample": 0.65
+      },
+      "why": "history: best config with lower reg_lambda to test regularization",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.012,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.05,
+        "reg_lambda": 1.0,
+        "subsample": 0.65
+      },
+      "why": "history: trial 93 best loss at lr=0.012; more trees to compensate",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 1500,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.012
+      },
+      "why": "history: catboost best 0.1104; lower lr and more iterations",
+      "source": "history"
+    }
+  ]
+}
+```

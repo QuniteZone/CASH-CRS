@@ -1,0 +1,25 @@
+{
+  "analysis": "libsvm_svc dominates (best loss 0.2425). Refining C/gamma around best; exploring xgboost with more trees per common knowledge.",
+  "configs": [
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 4.8, "gamma": 0.0033, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+     "why": "history: best trial C=4.5; probing slightly higher C",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 4.5, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+     "why": "history: best C=4.5; testing lower gamma 0.003",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 5.0, "gamma": 0.0035, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+     "why": "history: C=4.5 best; exploring C=5.0 with gamma=0.0035",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.85, "gamma": 0.1, "learning_rate": 0.03, "max_depth": 5, "min_child_weight": 2.0, "n_estimators": 800, "reg_alpha": 0.05, "reg_lambda": 2.0, "subsample": 0.85},
+     "why": "common: more trees help; history: trial 75 base config",
+     "source": "common"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 4.5, "gamma": 0.0035, "kernel": "rbf", "max_iter": 8000, "shrinking": "True", "tol": 0.0001},
+     "why": "history: best C=4.5; testing tighter tol + more iters",
+     "source": "history"}
+  ]
+}

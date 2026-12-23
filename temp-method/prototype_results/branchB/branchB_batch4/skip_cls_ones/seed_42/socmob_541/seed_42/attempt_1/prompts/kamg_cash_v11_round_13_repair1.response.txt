@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MSE 206.6). Refining reg_alpha, subsample, and learning_rate around best config. Exploring k_nearest_neighbors.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.28, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.035, "reg_lambda": 1.0, "subsample": 0.45},
+     "why": "History: fine-tune reg_alpha between 0.03(best) and 0.04",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.28, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.03, "reg_lambda": 1.0, "subsample": 0.46},
+     "why": "History: subsample 0.46 untested with best reg_alpha=0.03",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.275, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.03, "reg_lambda": 1.0, "subsample": 0.45},
+     "why": "History: lr=0.275 with best reg_alpha=0.03 (not 0.04)",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.28, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.03, "reg_lambda": 0.8, "subsample": 0.45},
+     "why": "History: reg_lambda=0.8 untested with best reg_alpha",
+     "source": "history"},
+    {"model": "k_nearest_neighbors",
+     "hyperparameters": {"n_neighbors": 10, "p": "2", "weights": "distance"},
+     "why": "Explore: unevaluated family, simple baseline for small data",
+     "source": "explore"}
+  ]
+}
+```

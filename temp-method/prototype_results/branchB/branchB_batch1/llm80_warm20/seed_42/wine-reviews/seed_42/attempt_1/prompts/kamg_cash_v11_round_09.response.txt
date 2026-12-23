@@ -1,0 +1,83 @@
+{
+  "analysis": "XGBoost dominates (best 6.4058). LightGBM close (6.4079). Refining around best xgboost config; exploring lightgbm and one new family.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 3.5,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.5,
+        "subsample": 0.9,
+        "gamma": 0.001
+      },
+      "why": "History: best config with slightly higher gamma",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 3.5,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.5,
+        "subsample": 0.9
+      },
+      "why": "History: lower lr with best min_child_weight",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 3.5,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.5,
+        "subsample": 0.88
+      },
+      "why": "History: best config with slightly lower subsample",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_samples": 15,
+        "n_estimators": 1500,
+        "num_leaves": 31,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "History: lightgbm close to best; try lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1500,
+        "l2_leaf_reg": 1.5,
+        "learning_rate": 0.03
+      },
+      "why": "Explore: catboost with params matching best xgb",
+      "source": "explore"
+    }
+  ]
+}

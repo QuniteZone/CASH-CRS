@@ -1,0 +1,89 @@
+```json
+{
+  "analysis": "XGBoost dominates (best loss 0.2482-0.2496). Terrain suggests lower subsample, max_depth 2-5, more estimators. Exploring lightgbm with lower lr.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.65
+      },
+      "why": "history: trial75 best with colsample=0.9; terrain: lower subsample better",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 800,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "common: n_estimators 693-2000 better; history: 500 near-optimal",
+      "source": "common"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "min_child_weight": 1.4,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.65
+      },
+      "why": "terrain: max_depth 2-5 better; history: depth 4 untested with sub=0.65",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_child_samples": 30,
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "terrain: lower lr better for lightgbm; history: lgbm competitive",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0,
+        "learning_rate": 0.04,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 600,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "history: trial75 colsample=0.9 good; explore lr=0.04 sub=0.7 combo",
+      "source": "history"
+    }
+  ]
+}
+```

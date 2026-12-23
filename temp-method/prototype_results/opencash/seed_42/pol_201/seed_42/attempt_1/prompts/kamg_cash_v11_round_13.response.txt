@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 16.74). Refining l2_leaf_reg ~7 and learning_rate ~0.05; trying lightgbm and libsvm_svc as explorations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 7.5, "learning_rate": 0.05},
+      "why": "History: l2_leaf_reg 7 best; probing 7.5 nearby",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 6.8, "learning_rate": 0.05},
+      "why": "History: l2_leaf_reg 6.8 untested between 6.5 and 7",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 7.0, "learning_rate": 0.049},
+      "why": "History: lr 0.047-0.05 good; probing 0.049",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.05, "max_depth": 10, "min_child_samples": 10, "n_estimators": 2000, "num_leaves": 100, "reg_alpha": 0.05, "reg_lambda": 0.5, "subsample": 0.8},
+      "why": "History: lightgbm 2nd best family; tuning leaves",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 10, "epsilon": 0.1, "gamma": 0.01, "kernel": "rbf", "max_iter": 5000, "tol": 0.0001},
+      "why": "Explore: untested family; RBF kernel for regression",
+      "source": "explore"
+    }
+  ]
+}
+```

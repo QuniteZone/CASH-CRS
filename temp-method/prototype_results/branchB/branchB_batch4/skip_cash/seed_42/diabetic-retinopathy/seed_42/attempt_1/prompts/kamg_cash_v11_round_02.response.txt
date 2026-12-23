@@ -1,0 +1,63 @@
+{
+  "analysis": "linear_model (0.4856) is best; refining it with 3 configs, plus 2 explorations in untried families (ridge, liblinear_svc).",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.1,
+        "fit_intercept": "True",
+        "max_iter": 5000,
+        "penalty": "l2",
+        "solver": "lbfgs"
+      },
+      "why": "history: best family; try lower C for more regularization",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 2.0,
+        "fit_intercept": "True",
+        "max_iter": 5000,
+        "penalty": "l2",
+        "solver": "lbfgs"
+      },
+      "why": "history: best family; try higher C to probe direction",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.5,
+        "fit_intercept": "True",
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "l1_ratio": 0.3,
+        "solver": "saga"
+      },
+      "why": "history: best family; elasticnet may improve l2 result",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "fit_intercept": "True",
+        "solver": "auto"
+      },
+      "why": "explore: untried family; linear model works well here",
+      "source": "explore"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "dual": "False",
+        "loss": "squared_hinge",
+        "penalty": "l2"
+      },
+      "why": "explore: untried linear classifier family",
+      "source": "explore"
+    }
+  ]
+}

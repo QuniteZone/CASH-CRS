@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.4867). Refining C and l1_ratio around best; exploring lower l1_ratio and slightly different C.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.02, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: best C=0.5, l1_ratio=0.05 best; try lower",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.45, "fit_intercept": "True", "l1_ratio": 0.05, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: fine-tune C near 0.5 with best l1_ratio",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.55, "fit_intercept": "True", "l1_ratio": 0.05, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: fine-tune C near 0.5 with best l1_ratio",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.08, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: l1_ratio between 0.05 and 0.1",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.35, "fit_intercept": "True", "l1_ratio": 0.05, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: explore lower C with best l1_ratio",
+     "source": "history"}
+  ]
+}
+```

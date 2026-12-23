@@ -1,0 +1,89 @@
+```json
+{
+  "analysis": "Lightgbm best (6.4184); refine around trial 37. Xgboost close (6.4201); try depth increase per terrain. Catboost explored.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_samples": 25,
+        "n_estimators": 1200,
+        "num_leaves": 70,
+        "reg_alpha": 0.04,
+        "reg_lambda": 0.55,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: refine best trial 37 with lower LR, more trees",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": 6,
+        "min_child_samples": 35,
+        "n_estimators": 1000,
+        "num_leaves": 90,
+        "reg_alpha": 0.06,
+        "reg_lambda": 0.65,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: explore slightly deeper tree, more leaves",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": 5,
+        "min_child_samples": 28,
+        "n_estimators": 1100,
+        "num_leaves": 75,
+        "reg_alpha": 0.03,
+        "reg_lambda": 0.5,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "History: vary colsample and regularization around best",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.001,
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_weight": 4.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0.001,
+        "reg_lambda": 2.5,
+        "subsample": 0.85
+      },
+      "why": "Local: terrain says raise max_depth to [10,23) helps",
+      "source": "local"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 1500,
+        "l2_leaf_reg": 5.5,
+        "learning_rate": 0.045
+      },
+      "why": "History: refine catboost with more iterations, lower LR",
+      "source": "history"
+    }
+  ]
+}
+```

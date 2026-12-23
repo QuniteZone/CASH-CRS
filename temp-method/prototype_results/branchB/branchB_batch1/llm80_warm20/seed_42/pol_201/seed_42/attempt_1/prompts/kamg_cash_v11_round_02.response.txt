@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost (best MSE 24.51) and extra_trees (best MSE 26.38) dominate. Refining catboost around trial 21 and exploring hist_gradient_boosting.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 7, "iterations": 1500, "l2_leaf_reg": 5.0, "learning_rate": 0.03},
+      "why": "History: lower LR + more iters may improve best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 8, "iterations": 1000, "l2_leaf_reg": 3.0, "learning_rate": 0.05},
+      "why": "History: deeper tree + lower reg to explore",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 7, "iterations": 1200, "l2_leaf_reg": 5.0, "learning_rate": 0.04},
+      "why": "History: fine-tune LR between 0.03-0.05 range",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 7, "max_iter": 1000, "max_leaf_nodes": 64, "min_samples_leaf": 5, "l2_regularization": 1.0, "n_iter_no_change": 20},
+      "why": "Explore: untried GBM family with tuned params",
+      "source": "explore"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 1.0, "max_leaf_nodes": 18704, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 1000},
+      "why": "History: double trees from best ET config (500)",
+      "source": "history"
+    }
+  ]
+}
+```

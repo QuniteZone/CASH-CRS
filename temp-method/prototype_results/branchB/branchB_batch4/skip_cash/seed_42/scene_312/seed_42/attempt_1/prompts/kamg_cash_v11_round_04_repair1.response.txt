@@ -1,0 +1,89 @@
+```json
+{
+  "analysis": "Best families: mlp (0.1042) and lightgbm (0.1062). Terrain suggests raising colsample_bytree for lightgbm. Proposing 3 lightgbm, 2 mlp with novel configs.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 300,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: terrain says raise colsample_bytree to [0.58,0.72)",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 400,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: terrain says lower learning_rate is better; more trees",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 25,
+        "n_estimators": 400,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: combine both positive terrain moves (colsample+lr)",
+      "source": "local"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.005,
+        "max_iter": 400,
+        "num_nodes_per_layer": 128
+      },
+      "why": "history: best mlp config; slightly lower lr, more iters",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "tanh",
+        "alpha": 1e-05,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.006,
+        "max_iter": 300,
+        "num_nodes_per_layer": 128
+      },
+      "why": "explore: try tanh activation; best mlp had relu but tanh untested",
+      "source": "explore"
+    }
+  ]
+}
+```

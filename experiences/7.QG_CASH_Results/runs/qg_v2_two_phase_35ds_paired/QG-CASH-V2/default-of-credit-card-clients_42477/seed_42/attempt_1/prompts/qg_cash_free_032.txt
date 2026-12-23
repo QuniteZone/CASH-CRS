@@ -1,0 +1,252 @@
+你是 CASH（联合算法选择与超参数优化）的配置生成器。你的唯一任务：为给定数据集写出一条**从未评估过的、可直接运行的**完整算法配置。
+
+你会看到七块信息：任务与预算、数据画像、搜索空间、族排行榜、当前最优、最近实测记录、参考队列。它们是**证据**，不是模板，也不是候选清单。
+
+工作原则：
+
+1. 可执行优先。参数名必须来自搜索空间中该族的清单；数值必须落在区间内；整数参数给整数；类别参数只能取列出的值。不要写族名前缀（写 max_depth，不要写 random_forest__max_depth），不要写以 _mode 结尾的开关——它们由系统自动补齐，你写了反而会被丢弃。
+2. 用本任务的实测证据做决定。族排行榜告诉你哪些族在这个数据集上真的好，这是任何其他数据集都给不了的信息；当前最优告诉你已经走到哪里；最近的实测告诉你哪些方向刚被试过且无效。
+3. 一次同时修改多个相互关联的参数是默认做法，不是例外。学习率与迭代轮数、深度与最小叶样本、正则强度与子采样率、树数与学习率，这些组合单改一个通常不是好答案。但每处改动都要能说出理由。
+4. 不要复述。不要给出与“已评估配置”或“本轮已提出”完全相同的配置；与当前最优相比，至少三个参数不同才算有意义的探索（精修槽可以只改一个，探索槽的硬性要求见第 8 段）。
+5. 参考队列来自其他数据集，它们在这个数据集上未必好。可以用它的结构当起点，但必须用自己的判断改写；不要因为 crs_score 高就原样照抄。
+6. 只输出一个 JSON 对象，不要解释、不要 Markdown 围栏、不要注释。
+
+---
+
+## 1. 任务
+数据集：default-of-credit-card-clients_42477
+任务类型：classification
+验证指标：accuracy（损失 = 1 - accuracy，越小越好）
+总预算：100，已评估：81，剩余：19
+本次调用：第 32 个生成槽，周期 7 第 2/5 条，槽位类型：switch
+
+## 2. 数据画像（仅训练分区，不含测试集）
+{"data_name": "default-of-credit-card-clients_42477", "max_class_share": 0.7788, "metric": "accuracy", "minority_share": 0.2212, "missing_ratio": 0.0, "n_categorical": 0, "n_classes": 2, "n_features": 23, "n_numeric": 23, "n_train": 18000, "task_type": "classification"}
+
+## 3. 搜索空间（只能从这里取族与参数）
+可用族（22）：adaboost、bernoulli_nb、catboost、decision_tree、extra_trees、gaussian_nb、gradient_boosting、hist_gradient_boosting、k_nearest_neighbors、lda、liblinear_svc、libsvm_svc、lightgbm、linear_model、mlp、multinomial_nb、passive_aggressive、qda、random_forest、ridge、sgd、xgboost
+
+- adaboost（已评估 2 次，最好损失 0.17883，中位 0.181）
+    algorithm: fixed SAMME
+    learning_rate: float [0.01, 100.0] (log) 默认 0.1
+    max_depth: int [1, 10] 默认 1
+    n_estimators: int [10, 500] 默认 50
+- bernoulli_nb（尚未评估）
+    alpha: float [0.0, 100.0] 默认 1
+    binarize: float [0.0, 1.0] 默认 0
+    fit_prior: one of ['True', 'False'] 默认 True
+- catboost（已评估 28 次，最好损失 0.17633，中位 0.17825）
+    border_count: int [32, 255] 默认 128
+    depth: int [1, 10] 默认 6
+    iterations: int [10, 2000] 默认 100
+    l2_leaf_reg: float [0.01, 100.0] (log) 默认 3
+    learning_rate: float [0.001, 1.0] (log) 默认 0.1
+- decision_tree（已评估 2 次，最好损失 0.18083，中位 0.18183）
+    criterion: one of ['gini', 'entropy', 'log_loss'] 默认 gini
+    max_depth: int [1, 50] 默认 10
+    max_features: float [1e-06, 1.0] 默认 1
+    max_leaf_nodes: int [2, 65536] 默认 31
+    min_impurity_decrease: float [0.0, 0.5] 默认 0
+    min_samples_leaf: int [1, 200] 默认 1
+    min_samples_split: int [2, 128] 默认 2
+    min_weight_fraction_leaf: fixed 0
+- extra_trees（已评估 8 次，最好损失 0.1795，中位 0.1885）
+    bootstrap: one of ['True', 'False'] 默认 False
+    criterion: one of ['gini', 'entropy', 'log_loss'] 默认 gini
+    max_depth: int [1, 50] 默认 10
+    max_features: float [1e-06, 1.0] 默认 0.5
+    max_leaf_nodes: int [2, 65536] 默认 31
+    min_impurity_decrease: float [0.0, 0.5] 默认 0
+    min_samples_leaf: int [1, 200] 默认 1
+    min_samples_split: int [2, 128] 默认 2
+    min_weight_fraction_leaf: fixed 0
+    n_estimators: int [10, 2000] 默认 100
+- gaussian_nb（已评估 1 次，最好损失 0.39933，中位 0.39933）
+    var_smoothing: float [1e-12, 0.01] (log) 默认 1e-09
+- gradient_boosting（已评估 9 次，最好损失 0.177，中位 0.17817）
+    criterion: one of ['friedman_mse', 'squared_error'] 默认 friedman_mse
+    learning_rate: float [1e-05, 100.0] (log) 默认 0.1
+    loss: one of ['log_loss'] 默认 log_loss
+    max_depth: int [1, 20] 默认 3
+    max_features: float [1e-06, 1.0] 默认 1
+    max_leaf_nodes: int [2, 65536] 默认 31
+    min_impurity_decrease: float [0.0, 0.5] 默认 0
+    min_samples_leaf: int [1, 200] 默认 1
+    min_samples_split: int [2, 100] 默认 2
+    n_estimators: int [10, 2000] 默认 100
+    n_iter_no_change: int [1, 100] 默认 10
+    subsample: float [0.5, 1.0] 默认 1
+    validation_fraction: float [0.05, 0.3] 默认 0.1
+- hist_gradient_boosting（已评估 4 次，最好损失 0.1785，中位 0.17883）
+    early_stopping: one of ['auto', 'True', 'False'] 默认 auto
+    l2_regularization: float [0.0, 10.0] 默认 1e-08
+    learning_rate: float [0.0001, 2.0] (log) 默认 0.1
+    loss: one of ['log_loss'] 默认 log_loss
+    max_bins: int [32, 255] 默认 255
+    max_depth: int [1, 50] 默认 10
+    max_iter: int [10, 2000] 默认 100
+    max_leaf_nodes: int [2, 255] 默认 31
+    min_samples_leaf: int [1, 200] 默认 20
+    n_iter_no_change: int [5, 50] 默认 10
+    validation_fraction: float [0.05, 0.3] 默认 0.1
+- k_nearest_neighbors（已评估 1 次，最好损失 0.19017，中位 0.19017）
+    n_neighbors: int [1, 100] 默认 1
+    p: one of ['1', '2'] 默认 2
+    weights: one of ['uniform', 'distance'] 默认 uniform
+- lda（已评估 1 次，最好损失 0.194，中位 0.194）
+    shrinkage: one of ['None', 'auto', 'manual'] 默认 None
+    shrinkage_factor: float [0.0, 1.0] 默认 0.5
+    tol: float [1e-05, 0.1] (log) 默认 0.0001
+- liblinear_svc（尚未评估）
+    C: float [0.03125, 32768.0] (log) 默认 1
+    dual: one of ['False', 'True'] 默认 False
+    fit_intercept: one of ['True', 'False'] 默认 True
+    intercept_scaling: fixed 1
+    loss: one of ['hinge', 'squared_hinge'] 默认 squared_hinge
+    multi_class: fixed ovr
+    penalty: one of ['l1', 'l2'] 默认 l2
+    tol: float [1e-05, 0.1] (log) 默认 0.0001
+- libsvm_svc（已评估 1 次，最好损失 0.22117，中位 0.22117）
+    C: float [0.0078125, 32768.0] (log) 默认 1
+    coef0: float [-1.0, 100.0] 默认 0
+    degree: int [2, 5] 默认 3
+    gamma: float [1e-06, 1024.0] (log) 默认 0.1
+    kernel: one of ['rbf', 'poly', 'sigmoid', 'linear'] 默认 rbf
+    max_iter: int [1000, 10000] 默认 2000
+    shrinking: one of ['True', 'False'] 默认 True
+    tol: float [1e-05, 0.1] (log) 默认 0.001
+- lightgbm（已评估 11 次，最好损失 0.18133，中位 0.18517）
+    colsample_bytree: float [0.3, 1.0] 默认 1
+    extra_trees: one of ['True', 'False'] 默认 False
+    learning_rate: float [0.001, 1.0] (log) 默认 0.1
+    max_depth: int [-1, 15] 默认 -1
+    min_child_samples: int [1, 200] 默认 20
+    n_estimators: int [10, 2000] 默认 100
+    num_leaves: int [2, 255] 默认 31
+    reg_alpha: float [0.0, 1.0] 默认 1e-08
+    reg_lambda: float [0.0, 1.0] 默认 1
+    subsample: float [0.5, 1.0] 默认 1
+    subsample_freq: fixed 1
+- linear_model（已评估 1 次，最好损失 0.221，中位 0.221）
+    C: float [0.03125, 32768.0] (log) 默认 1
+    fit_intercept: one of ['True', 'False'] 默认 True
+    l1_ratio: float [1e-09, 1.0] (log) 默认 0.15
+    max_iter: int [100, 10000] 默认 1000
+    penalty: one of ['l1', 'l2', 'elasticnet'] 默认 l2
+    solver: one of ['lbfgs', 'sag', 'saga', 'newton-cg', 'newton-cholesky'] 默认 lbfgs
+- mlp（已评估 2 次，最好损失 0.17983，中位 0.18175）
+    activation: one of ['tanh', 'relu'] 默认 relu
+    alpha: float [1e-08, 1.0] (log) 默认 0.0001
+    batch_size: int [4, 1024] 默认 200
+    beta_1: fixed 0.9
+    beta_2: fixed 0.999
+    early_stopping: one of ['valid', 'train'] 默认 valid
+    epsilon: fixed 1e-08
+    hidden_layer_depth: int [1, 5] 默认 1
+    learning_rate_init: float [1e-06, 1.0] (log) 默认 0.001
+    max_iter: int [1, 1000] 默认 200
+    n_iter_no_change: fixed 32
+    num_nodes_per_layer: int [8, 1024] 默认 32
+    shuffle: fixed True
+    solver: fixed adam
+    tol: fixed 0.0001
+    validation_fraction: fixed 0.1
+- multinomial_nb（尚未评估）
+    alpha: float [0.0, 100.0] 默认 1
+    fit_prior: one of ['True', 'False'] 默认 True
+- passive_aggressive（尚未评估）
+    C: float [1e-06, 1000.0] (log) 默认 1
+    average: one of ['False', 'True'] 默认 False
+    fit_intercept: one of ['True', 'False'] 默认 True
+    loss: one of ['hinge', 'squared_hinge'] 默认 hinge
+    max_iter: int [100, 10000] 默认 1000
+    tol: float [1e-05, 0.1] (log) 默认 0.0001
+- qda（尚未评估）
+    reg_param: float [0.0, 1.0] 默认 0
+    tol: float [1e-06, 0.1] (log) 默认 0.0001
+- random_forest（已评估 4 次，最好损失 0.18133，中位 0.1825）
+    bootstrap: one of ['True', 'False'] 默认 True
+    criterion: one of ['gini', 'entropy', 'log_loss'] 默认 gini
+    max_depth: int [1, 50] 默认 10
+    max_features: float [1e-06, 1.0] 默认 0.5
+    max_leaf_nodes: int [2, 65536] 默认 31
+    min_impurity_decrease: float [0.0, 0.5] 默认 0
+    min_samples_leaf: int [1, 200] 默认 1
+    min_samples_split: int [2, 128] 默认 2
+    min_weight_fraction_leaf: fixed 0
+    n_estimators: int [10, 2000] 默认 100
+- ridge（已评估 1 次，最好损失 0.20867，中位 0.20867）
+    alpha: float [0.01, 100.0] (log) 默认 1
+    fit_intercept: one of ['True', 'False'] 默认 True
+    solver: one of ['auto', 'svd', 'cholesky', 'lsqr', 'sag', 'saga'] 默认 auto
+    tol: float [1e-05, 0.1] (log) 默认 0.0001
+- sgd（已评估 1 次，最好损失 0.22117，中位 0.22117）
+    alpha: float [1e-07, 1.0] (log) 默认 0.0001
+    average: one of ['False', 'True'] 默认 False
+    eta0: float [1e-07, 1.0] (log) 默认 0.01
+    fit_intercept: fixed True
+    l1_ratio: float [1e-09, 1.0] (log) 默认 0.15
+    learning_rate: one of ['optimal', 'invscaling', 'constant', 'adaptive'] 默认 invscaling
+    loss: one of ['hinge', 'log_loss', 'modified_huber', 'squared_hinge', 'perceptron'] 默认 log_loss
+    penalty: one of ['l1', 'l2', 'elasticnet'] 默认 l2
+    power_t: float [1e-05, 1.0] 默认 0.5
+    tol: float [1e-05, 0.1] (log) 默认 0.0001
+- xgboost（已评估 4 次，最好损失 0.18217，中位 0.18733）
+    colsample_bytree: float [0.1, 1.0] 默认 1
+    gamma: float [0.0, 50.0] 默认 0
+    learning_rate: float [1e-05, 100.0] (log) 默认 0.1
+    max_depth: int [1, 50] 默认 6
+    min_child_weight: float [0.0, 100.0] 默认 1
+    n_estimators: int [10, 2000] 默认 100
+    reg_alpha: float [0.0, 100.0] 默认 0
+    reg_lambda: float [0.0, 1024.0] 默认 1
+    subsample: float [0.0, 1.0] 默认 1
+
+未写出的参数取默认值。写一个不属于该族的参数，整条提议会被作废。
+不要写以 _mode 结尾的开关，它们由系统自动设置。
+
+## 4. 族排行榜（本数据集的实测；按收缩后的可信度排序，不是按最好分）
+- 族 | 已评估 n | 成功 n | 最好损失 | 中位损失 | 最近 3 条
+- catboost | 28 | 28 | 0.17633 | 0.17825 | 0.17783, 0.17667, 0.17683
+- gradient_boosting | 9 | 9 | 0.177 | 0.17817 | 0.17883, 0.177, 0.1775
+- hist_gradient_boosting | 4 | 4 | 0.1785 | 0.17883 | 0.17917, 0.17883, 0.1785
+- adaboost | 2 | 2 | 0.17883 | 0.181 | 0.18317, 0.17883
+- extra_trees | 8 | 8 | 0.1795 | 0.1885 | 0.1885, 0.1885, 0.18917
+- mlp | 2 | 2 | 0.17983 | 0.18175 | 0.18367, 0.17983
+- decision_tree | 2 | 2 | 0.18083 | 0.18183 | 0.18283, 0.18083
+- random_forest | 4 | 4 | 0.18133 | 0.1825 | 0.18317, 0.18767, 0.18133
+- lightgbm | 11 | 11 | 0.18133 | 0.18517 | 0.2, 0.22117, 0.182
+- xgboost | 4 | 4 | 0.18217 | 0.18733 | 0.22117, 0.18217, 0.191
+- k_nearest_neighbors | 1 | 1 | 0.19017 | 0.19017 | 0.19017
+- lda | 1 | 1 | 0.194 | 0.194 | 0.194
+- （未评估）bernoulli_nb, liblinear_svc, multinomial_nb, passive_aggressive, qda
+
+## 5. 当前最优
+{"family": "catboost", "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 100, "l2_leaf_reg": 4.3146276582229515, "learning_rate": 0.079869267564513}, "loss": 0.176333, "source": "queue_index=45"}
+
+## 6. 最近实测记录（按时间顺序；损失越小越好）
+- T73 | FREE | gradient_boosting | loss=0.177 | {"criterion": "friedman_mse", "learning_rate": 0.03, "loss": "log_loss", "max_depth": 5, "max_features": 0.4, "max_leaf_nodes": 15, "min_impurity_decrease": 0.0, "min_samples_leaf": 40, "min_samples_split": 20, "n_estimators": 1200, "n_iter_no_change": 50, "subsample": 0.7, "validation_fraction": 0.15}
+- T74 | FREE | ridge | loss=0.20867 | {"alpha": 0.1, "fit_intercept": "True", "solver": "svd", "tol": 1e-05}
+- T75 | FREE | catboost | loss=0.17783 | {"border_count": 128, "depth": 5, "iterations": 100, "l2_leaf_reg": 4.314627658223, "learning_rate": 0.0798692675645}
+- T76 | FREE | hist_gradient_boosting | loss=0.1785 | {"early_stopping": "True", "l2_regularization": 1.0, "learning_rate": 0.05, "loss": "log_loss", "max_bins": 255, "max_depth": 6, "max_iter": 800, "max_leaf_nodes": 31, "min_samples_leaf": 40, "n_iter_no_change": 30, "validation_fraction": 0.12}
+- T77 | FREE | catboost | loss=0.17667 | {"border_count": 255, "depth": 6, "iterations": 100, "l2_leaf_reg": 4.314627658223, "learning_rate": 0.0798692675645}
+- T78 | FREE | gradient_boosting | loss=0.1775 | {"criterion": "friedman_mse", "learning_rate": 0.02, "loss": "log_loss", "max_depth": 5, "max_features": 0.45, "max_leaf_nodes": 15, "min_impurity_decrease": 0.0, "min_samples_leaf": 90, "min_samples_split": 30, "n_estimators": 2000, "n_iter_no_change": 80, "subsample": 0.7, "validation_fraction": 0.12}
+- T79 | FREE | decision_tree | loss=0.18083 | {"criterion": "entropy", "max_depth": 8, "max_features": 1.0, "max_leaf_nodes": 32, "min_impurity_decrease": 0.0, "min_samples_leaf": 80, "min_samples_split": 100, "min_weight_fraction_leaf": 0.0}
+- T80 | FREE | catboost | loss=0.17683 | {"border_count": 128, "depth": 6, "iterations": 400, "l2_leaf_reg": 6.0, "learning_rate": 0.04}
+
+## 7. 参考队列（CASH-CRS 从历史数据集中检索所得；按推荐顺序；**本数据集尚未评估**）
+- （队列余项已用完）
+
+## 8. 本轮要求
+- 从以下族中选一个：adaboost、bernoulli_nb、decision_tree、extra_trees、gaussian_nb、gradient_boosting、hist_gradient_boosting、k_nearest_neighbors、lda、liblinear_svc、libsvm_svc、lightgbm、linear_model、mlp、multinomial_nb、passive_aggressive、qda、random_forest、ridge、sgd、xgboost
+  （排行榜中有记录但不是最优的族，加上尚未评估的族。）
+- 写 1 条该族的完整配置。不要沿用当前最优所在族的参数习惯。
+- 如果选的是尚未评估的族，优先给出该族一个“接近教科书默认但适配本数据规模”的配置，而不是极端取值。
+
+## 9. 输出
+只输出一个 JSON 对象：
+{"family": "<族名>",
+ "hyperparameters": {"<参数名>": <值>, ...},
+ "base": "queue_index=<n> | current_best | free",
+ "changes": ["一句话：改了什么，为什么"],
+ "expectation": "expected_better | similar | expected_worse"}

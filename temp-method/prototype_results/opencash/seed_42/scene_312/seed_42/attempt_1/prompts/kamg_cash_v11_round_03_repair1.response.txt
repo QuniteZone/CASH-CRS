@@ -1,0 +1,88 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.1021). Terrain suggests raising min_child_samples to [24,69). Exploring around best config with that change plus variations.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 200,
+        "num_leaves": 150,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "local: terrain says raise min_child_samples to [24,69)",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 50,
+        "n_estimators": 250,
+        "num_leaves": 150,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "local: min_child_samples in [24,69) + more trees",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "True",
+        "learning_rate": 0.08,
+        "max_depth": -1,
+        "min_child_samples": 50,
+        "n_estimators": 200,
+        "num_leaves": 200,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: trial33 variant with higher min_child_samples",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 400,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.025
+      },
+      "why": "history: interpolate between trials 34 and 39",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "min_child_weight": 10,
+        "n_estimators": 300,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "explore: xgboost with regularization tuned for imbalance",
+      "source": "explore"
+    }
+  ]
+}
+```

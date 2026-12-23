@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "Best family is xgboost (loss 0.2475). Terrain suggests max_depth 3→5 slightly better. Lightgbm close second. Exploring xgboost and lightgbm refinements plus one new family.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.055,
+        "max_depth": 4,
+        "min_child_weight": 1.4,
+        "n_estimators": 450,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "local: max_depth 3→5 slightly better; try 4 with best lr/est",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.055,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 600,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.65
+      },
+      "why": "common: more trees help; lower subsample to compensate",
+      "source": "common"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.96,
+        "gamma": 0.0,
+        "learning_rate": 0.055,
+        "max_depth": 3,
+        "min_child_weight": 1.3,
+        "n_estimators": 450,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "history: trial 62 colsample 0.96 was close; refine with best lr",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "extra_trees": "False",
+        "learning_rate": 0.015,
+        "max_depth": 3,
+        "min_child_samples": 15,
+        "n_estimators": 1200,
+        "num_leaves": 25,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 94 lr=0.015/1000 trees was 0.2476; extend trees",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 700,
+        "l2_leaf_reg": 1.5,
+        "learning_rate": 0.02
+      },
+      "why": "history: catboost best 0.1004; try lower lr with more iters",
+      "source": "history"
+    }
+  ]
+}
+```

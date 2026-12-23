@@ -1,0 +1,89 @@
+```json
+{
+  "analysis": "Best families: mlp (0.1021) and lightgbm (0.1083). Local terrain suggests raising min_child_samples for lightgbm. MLP best at 64 nodes, 2 layers, lr=0.006. Exploring nearby configs.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 150,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: raise min_child_samples from 20 to 30 per terrain gain",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 200,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: best config with more trees (200 vs 150)",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.006,
+        "max_iter": 300,
+        "num_nodes_per_layer": 32
+      },
+      "why": "history: best config with smaller network (32 vs 64 nodes)",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 1,
+        "learning_rate_init": 0.006,
+        "max_iter": 300,
+        "num_nodes_per_layer": 64
+      },
+      "why": "history: trial 3 had 1 layer; try with best lr and 64 nodes",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 150,
+        "num_leaves": 150,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: try fewer leaves (150 vs 211) with best other params",
+      "source": "history"
+    }
+  ]
+}
+```

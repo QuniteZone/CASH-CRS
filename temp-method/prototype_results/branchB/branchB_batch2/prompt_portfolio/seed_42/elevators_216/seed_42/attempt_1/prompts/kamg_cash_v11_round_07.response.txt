@@ -1,0 +1,73 @@
+{
+  "analysis": "Catboost dominates (27 evals, best loss). Refining around depth=7, lr~0.028, l2~2.0. Trying lightgbm as alternative.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 195,
+        "depth": 7,
+        "iterations": 1900,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.026
+      },
+      "why": "History: refine best trial 56 with more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 185,
+        "depth": 7,
+        "iterations": 1750,
+        "l2_leaf_reg": 2.3,
+        "learning_rate": 0.029
+      },
+      "why": "History: explore between trials 52 and 58",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 7,
+        "iterations": 1650,
+        "l2_leaf_reg": 1.7,
+        "learning_rate": 0.031
+      },
+      "why": "History: vary l2 and lr near best region",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "learning_rate": 0.025,
+        "max_depth": 7,
+        "n_estimators": 1500,
+        "num_leaves": 63,
+        "min_child_samples": 10,
+        "colsample_bytree": 0.8,
+        "subsample": 0.7,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0
+      },
+      "why": "Explore: lightgbm competitive, untested config",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.02,
+        "max_depth": 7,
+        "min_child_weight": 12,
+        "n_estimators": 1900,
+        "reg_alpha": 0.01,
+        "reg_lambda": 2.0,
+        "subsample": 0.6
+      },
+      "why": "History: refine trial 54 with higher min_child",
+      "source": "history"
+    }
+  ]
+}

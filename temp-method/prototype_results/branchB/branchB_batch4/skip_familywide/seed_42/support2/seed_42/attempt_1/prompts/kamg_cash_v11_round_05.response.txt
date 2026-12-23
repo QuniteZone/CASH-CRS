@@ -1,0 +1,77 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4585). Refining around depth=6, lr~0.045, l2~5, iter~250. Xgboost terrain suggests higher depth and lower n_estimators.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 250,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.04
+      },
+      "why": "History: best region; slightly lower lr than trial 46",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 300,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.04
+      },
+      "why": "History: more iters at lower lr to refine best region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 250,
+        "l2_leaf_reg": 4.5,
+        "learning_rate": 0.045
+      },
+      "why": "History: l2 between 4.31 and 5.0, lr near best 0.045",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0,
+        "learning_rate": 0.025,
+        "max_depth": 15,
+        "min_child_weight": 1.15,
+        "n_estimators": 80,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "Local: terrain says higher depth and lower n_est better",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 6,
+        "min_child_samples": 15,
+        "n_estimators": 300,
+        "num_leaves": 31,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: combining best lr/iters from trials 45+50",
+      "source": "history"
+    }
+  ]
+}
+```

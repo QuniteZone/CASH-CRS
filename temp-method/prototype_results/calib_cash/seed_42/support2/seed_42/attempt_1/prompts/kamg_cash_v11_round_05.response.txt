@@ -1,0 +1,74 @@
+{
+  "analysis": "Catboost dominates (best loss 0.4566-0.4601). Exploring l2_leaf_reg 10-15, lr 0.05-0.06, depth 6. Xgboost terrain suggests higher depth + fewer estimators.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 13.0,
+        "learning_rate": 0.055
+      },
+      "why": "History: interpolate between best trials 44 and 48",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 250,
+        "l2_leaf_reg": 10.0,
+        "learning_rate": 0.05
+      },
+      "why": "History: more iters with l2=10, lr=0.05 near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 180,
+        "l2_leaf_reg": 12.0,
+        "learning_rate": 0.055
+      },
+      "why": "History: moderate iters, l2=12, lr between best vals",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0,
+        "learning_rate": 0.029,
+        "max_depth": 30,
+        "min_child_weight": 1,
+        "n_estimators": 60,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "Local: terrain says higher depth + fewer trees better",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "False",
+        "learning_rate": 0.01,
+        "max_depth": 4,
+        "min_child_samples": 50,
+        "n_estimators": 800,
+        "num_leaves": 64,
+        "reg_alpha": 0.5,
+        "reg_lambda": 0.5,
+        "subsample": 0.9
+      },
+      "why": "Common: lower min_child_samples better; explore",
+      "source": "common"
+    }
+  ]
+}

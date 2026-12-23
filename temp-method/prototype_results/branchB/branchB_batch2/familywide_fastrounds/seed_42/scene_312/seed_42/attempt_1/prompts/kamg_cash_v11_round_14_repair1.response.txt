@@ -1,0 +1,69 @@
+```json
+{
+  "analysis": "MLP best (0.0979) and lightgbm (0.1062) dominate. Refining MLP lr/nodes and lightgbm leaves/colsample.",
+  "configs": [
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.008,
+        "max_iter": 300,
+        "num_nodes_per_layer": 64
+      },
+      "why": "history: lr=0.0075 best; try 0.008 with 64 nodes",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.0075,
+        "max_iter": 300,
+        "num_nodes_per_layer": 56
+      },
+      "why": "history: best lr=0.0075; explore nodes between 48-64",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 35,
+        "n_estimators": 150,
+        "num_leaves": 190,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "history: best lgbm; try leaves between 175-211",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.45,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 35,
+        "n_estimators": 150,
+        "num_leaves": 175,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "history: best lgbm; explore lower colsample_bytree",
+      "source": "history"
+    }
+  ]
+}
+```

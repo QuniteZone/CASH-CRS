@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.02). Refining around depth=9, lr=0.018, l2=0.25. Trying 2 other families.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 255, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.26, "learning_rate": 0.018},
+     "why": "history: fine-tune l2 around best 0.25, lr=0.018",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 255, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.24, "learning_rate": 0.018},
+     "why": "history: fine-tune l2 slightly below best 0.25",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 255, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.25, "learning_rate": 0.0175},
+     "why": "history: lr between best 0.018 and 0.017",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.7, "gamma": 0.01, "learning_rate": 0.018, "max_depth": 9, "min_child_weight": 2, "n_estimators": 2000, "reg_alpha": 0.05, "reg_lambda": 1.5, "subsample": 0.85},
+     "why": "explore: xgboost with catboost-like low lr, deep",
+     "source": "explore"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.5, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "explore: untried linear family for baseline",
+     "source": "explore"}
+  ]
+}

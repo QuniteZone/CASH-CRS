@@ -1,0 +1,89 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.5002). Terrain says keep lr=0.0825. Exploring num_leaves, n_estimators, reg_lambda variations. Trying random_forest as new family.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 400,
+        "num_leaves": 40,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 47 best loss 0.5002; try n_est=400+leaves=40",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 600,
+        "num_leaves": 50,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: best config with more trees to reduce variance",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 500,
+        "num_leaves": 50,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.5,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: best config; explore lower reg_lambda for fit",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 11,
+        "min_child_weight": 0.5,
+        "n_estimators": 1200,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "local: subsample 0.75->0.85 better; more trees for interaction",
+      "source": "local"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "criterion": "entropy",
+        "max_depth": 15,
+        "max_features": 0.5,
+        "min_samples_leaf": 5,
+        "n_estimators": 500
+      },
+      "why": "explore: untested family; RF often competitive on tabular data",
+      "source": "explore"
+    }
+  ]
+}
+```

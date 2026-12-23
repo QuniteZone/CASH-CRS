@@ -1,0 +1,82 @@
+```json
+{
+  "analysis": "Best family is xgboost (trial 33, loss 0.5702). Lightgbm trial 69 has lowest loss 0.5486. Catboost trial 64 loss 0.5020. Exploring refinements around top configs.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "gamma": 0,
+        "learning_rate": 0.08,
+        "max_depth": 10,
+        "min_child_weight": 0.6,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1.6,
+        "subsample": 0.75
+      },
+      "why": "history: fine-tune reg_lambda between 1.5 and 1.8",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "gamma": 0,
+        "learning_rate": 0.075,
+        "max_depth": 10,
+        "min_child_weight": 0.6,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1.5,
+        "subsample": 0.75
+      },
+      "why": "history: lower lr with same base as best trial 33",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.88,
+        "extra_trees": "False",
+        "learning_rate": 0.055,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 900,
+        "num_leaves": 90,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: refine best lightgbm trial 69 with lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1300,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.042
+      },
+      "why": "history: interpolate between trials 64 and 68",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "min_samples_leaf": 20,
+        "n_estimators": 800,
+        "subsample": 0.8
+      },
+      "why": "explore: untested family, similar to xgboost settings",
+      "source": "explore"
+    }
+  ]
+}
+```

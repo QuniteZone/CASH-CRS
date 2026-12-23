@@ -1,0 +1,88 @@
+```json
+{
+  "analysis": "Lightgbm is best family (loss 0.0938). Exploring around best config with minor tweaks; trying 2 other families.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 200,
+        "num_leaves": 180,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: best config with num_leaves between 150-211",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 200,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "History: best config with lower subsample for regularization",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 200,
+        "num_leaves": 211,
+        "reg_alpha": 0.001,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: best config with small reg_alpha for regularization",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 300,
+        "l2_leaf_reg": 0.05,
+        "learning_rate": 0.005
+      },
+      "why": "Common: catboost lr 0.005 in better interval; low l2_reg",
+      "source": "common"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 5,
+        "n_estimators": 300,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2,
+        "subsample": 0.8
+      },
+      "why": "Explore: xgboost with regularization tuned for imbalanced data",
+      "source": "explore"
+    }
+  ]
+}
+```

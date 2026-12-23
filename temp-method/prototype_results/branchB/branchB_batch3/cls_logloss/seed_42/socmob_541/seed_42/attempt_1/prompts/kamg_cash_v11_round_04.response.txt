@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Xgboost best (253.7). Refine around lr=0.3, depth=2, n=1500, subsample=0.5. Try catboost depth=4 variants. Explore lightgbm.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "History: more trees improved (500→1000→1500); push to 2000",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.6},
+     "why": "History: subsample 0.5 best but 0.7 close; try 0.6 midpoint",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.25, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "History: lr=0.3 best; try 0.25 between 0.2 and 0.3",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 4, "iterations": 1500, "l2_leaf_reg": 0.3, "learning_rate": 0.05},
+     "why": "History: depth=4 best catboost; more iters may help",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 1.0, "learning_rate": 0.05, "max_depth": 3, "min_child_samples": 10, "n_estimators": 1500, "num_leaves": 15, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.7},
+     "why": "Explore: lightgbm underperformed; try shallow+regularized",
+     "source": "explore"}
+  ]
+}
+```

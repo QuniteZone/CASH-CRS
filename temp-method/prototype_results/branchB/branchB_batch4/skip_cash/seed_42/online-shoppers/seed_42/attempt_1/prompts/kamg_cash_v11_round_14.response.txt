@@ -1,0 +1,89 @@
+{
+  "analysis": "Best families are xgboost (0.0963) and lightgbm (0.0971). Proposing 3 xgboost + 2 lightgbm refinements around best configs.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 600,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "history: trial 51 best xgb; try sub 0.8 with 600 trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.2,
+        "n_estimators": 500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75
+      },
+      "why": "history: lower min_child_weight from best config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0.0,
+        "learning_rate": 0.055,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75
+      },
+      "why": "local: lower lr + more trees; terrain favors this",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_child_samples": 22,
+        "n_estimators": 850,
+        "num_leaves": 21,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: refine around trial 79/89 best lgbm",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "extra_trees": "False",
+        "learning_rate": 0.028,
+        "max_depth": 3,
+        "min_child_samples": 25,
+        "n_estimators": 950,
+        "num_leaves": 20,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "history: slightly lower lr, more trees, lower sub",
+      "source": "history"
+    }
+  ]
+}

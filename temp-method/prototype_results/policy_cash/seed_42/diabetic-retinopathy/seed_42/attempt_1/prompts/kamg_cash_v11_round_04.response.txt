@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates history (best loss 0.4856). Refining C around 0.2 with l2/lbfgs; exploring passive_aggressive and sgd.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.15, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: best C=0.2; fine-tune nearby",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.3, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: best C=0.2; try slightly higher",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.2, "fit_intercept": "True", "l1_ratio": 0.15, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: elasticnet tried; vary l1_ratio",
+     "source": "history"},
+    {"model": "passive_aggressive",
+     "hyperparameters": {"C": 0.1, "loss": "hinge", "max_iter": 5000},
+     "why": "explore: untested family, linear model",
+     "source": "explore"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.0001, "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2"},
+     "why": "history: sgd decent; try log_loss l2",
+     "source": "history"}
+  ]
+}

@@ -1,0 +1,82 @@
+
+<function={
+  "analysis": "Best families: catboost, lightgbm, xgboost (all mse=0.0000, mae=0.0016). Refining around best configs with minor tweaks.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 1200,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.02
+      },
+      "why": "history: refine best catboost with lower lr, more iters, lower l2",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 9,
+        "min_child_samples": 35,
+        "n_estimators": 700,
+        "num_leaves": 70,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: interpolate between best lightgbm trials 28 and 29",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 9,
+        "min_child_samples": 35,
+        "n_estimators": 1000,
+        "num_leaves": 63,
+        "reg_alpha": 0.005,
+        "reg_lambda": 0.8,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: explore lower colsample, more trees, lower reg",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.77,
+        "gamma": 0.0,
+        "learning_rate": 0.023,
+        "max_depth": 12,
+        "min_child_weight": 12.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.5,
+        "subsample": 0.55
+      },
+      "why": "history: tweak depth to 12, lower min_child_weight and lambda",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1500,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.02
+      },
+      "why": "history: explore shallower depth, more iters, higher l2",
+      "source": "history"
+    }
+  ]
+}

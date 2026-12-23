@@ -1,0 +1,35 @@
+{
+  "analysis": "Best families: extra_trees (305), xgboost (335), catboost (409). Exploring variations around top configs and trying hist_gradient_boosting.",
+  "configs": [
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.75, "n_estimators": 10, "min_samples_leaf": 1, "min_samples_split": 2, "min_impurity_decrease": 0.0},
+      "why": "history: best config; try with max_depth constraint",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.6, "n_estimators": 10, "min_samples_leaf": 1, "min_samples_split": 2, "min_impurity_decrease": 0.0},
+      "why": "history: best config; explore max_features 0.6",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"learning_rate": 0.5, "max_depth": 2, "n_estimators": 500, "subsample": 0.5, "colsample_bytree": 1.0, "gamma": 0.0, "min_child_weight": 1.0, "reg_alpha": 0.0, "reg_lambda": 1.0},
+      "why": "history: 2nd best; try more estimators",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 71, "depth": 7, "iterations": 1071, "l2_leaf_reg": 1.4, "learning_rate": 0.028},
+      "why": "history: best catboost; try lower l2_reg",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.1, "max_depth": 5, "max_iter": 500, "max_leaf_nodes": 31, "min_samples_leaf": 5, "l2_regularization": 0.1, "loss": "squared_error"},
+      "why": "explore: untested family, shallow trees suit data",
+      "source": "explore"
+    }
+  ]
+}

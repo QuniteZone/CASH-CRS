@@ -1,0 +1,88 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.4879). Fine-tuning around best config with minor param variations; trying lightgbm as alternative.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 270,
+        "reg_alpha": 0,
+        "reg_lambda": 1.85,
+        "subsample": 0.86
+      },
+      "why": "history: best loss 0.4879; try subsample 0.86 with reg_lambda 1.85",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 270,
+        "reg_alpha": 0,
+        "reg_lambda": 1.85,
+        "subsample": 0.84
+      },
+      "why": "history: best loss 0.4879; try subsample 0.84 with reg_lambda 1.85",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 270,
+        "reg_alpha": 0,
+        "reg_lambda": 1.9,
+        "subsample": 0.85
+      },
+      "why": "history: best loss 0.4879; try reg_lambda 1.9 at n_estimators 270",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 270,
+        "reg_alpha": 0,
+        "reg_lambda": 1.8,
+        "subsample": 0.85,
+        "min_child_weight": 0.75
+      },
+      "why": "history: best loss 0.4879; try min_child_weight 0.75",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 300,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "explore: lightgbm only 2 evals; try tuned config similar to xgboost",
+      "source": "explore"
+    }
+  ]
+}
+```

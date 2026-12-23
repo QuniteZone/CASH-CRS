@@ -1,0 +1,93 @@
+{
+  "analysis": "Lightgbm dominates (best loss 0.2296). Refining around trial 86 config; xgboost subsample improvement from terrain.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 525,
+        "num_leaves": 50,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "History: fine-tune n_estimators around best (550)",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 550,
+        "num_leaves": 50,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "History: try min_child_samples=30 near best 34",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 550,
+        "num_leaves": 45,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "History: num_leaves=45 untested with lr=0.07",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 11,
+        "min_child_weight": 0.5,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "Local: terrain says raise subsample to [0.8,1]",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 550,
+        "num_leaves": 50,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.5,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "History: reg_lambda=0.5 tested once at lr=0.0825",
+      "source": "history"
+    }
+  ]
+}

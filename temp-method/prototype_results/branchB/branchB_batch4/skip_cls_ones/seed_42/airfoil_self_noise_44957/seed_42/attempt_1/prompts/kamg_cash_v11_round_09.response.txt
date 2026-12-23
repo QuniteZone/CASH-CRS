@@ -1,0 +1,75 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.08). Refining around best config (depth=9, lr~0.018, l2~0.68). Trying 3 catboost variants + 2 explorations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 222,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.68,
+        "learning_rate": 0.017
+      },
+      "why": "History: fine-tune lr between 0.017-0.018 around best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 222,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.66,
+        "learning_rate": 0.018
+      },
+      "why": "History: fine-tune l2_leaf_reg near 0.68 best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 220,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.68,
+        "learning_rate": 0.019
+      },
+      "why": "History: combine best l2 with higher lr from trial 61",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.001,
+        "learning_rate": 0.015,
+        "max_depth": 7,
+        "min_child_weight": 3,
+        "n_estimators": 2000,
+        "reg_alpha": 0.001,
+        "reg_lambda": 2,
+        "subsample": 0.85
+      },
+      "why": "History: xgboost best at depth=7; try lower lr",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.012,
+        "max_depth": 9,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "History: lightgbm best 2.80; tune lr between 0.01-0.015",
+      "source": "history"
+    }
+  ]
+}

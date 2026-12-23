@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Methods/QG-CASH-V2/run.py", line 35, in <module>
+    run_method_cli("QG-CASH-V2")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Methods/_shared/baselines/core/config.py", line 1035, in run_method_cli
+    out = run_experiment(exp_config, output_dir=prepared["output_dir"], **kwargs)
+  File "/home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Methods/_shared/baselines/evaluation/runner.py", line 197, in run_experiment
+    info = optimizer.ask()
+  File "/home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Methods/_shared/baselines/hpo/KT-CASH.py", line 2549, in ask
+    self._ensure_stage2()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Methods/_shared/baselines/hpo/QG-CASH-v2.py", line 245, in _ensure_stage2
+    cycle = self._qg_cycle(task_type)
+  File "/home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Methods/_shared/baselines/hpo/QG-CASH-v2.py", line 310, in _qg_cycle
+    cycle = parse_cycle(raw, key) or tuple(_SLOTS.cycle_for(task_type))
+            ~~~~~~~~~~~^^^^^^^^^^
+  File "/home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Methods/_shared/baselines/hpo/QG-CASH-v2.py", line 115, in parse_cycle
+    raise ValueError(f"{task_type} 的 cycle 必须是列表或比例串，收到 {raw!r}")
+ValueError: classification 的 cycle 必须是列表或比例串，收到 10861

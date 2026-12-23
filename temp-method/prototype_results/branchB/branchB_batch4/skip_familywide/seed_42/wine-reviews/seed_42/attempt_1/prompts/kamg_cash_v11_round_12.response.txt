@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "XGBoost dominates (best=6.4063). Local terrain suggests max_depth 10 may help. LightGBM is close 2nd. Trying xgb refinements + lgbm/catboost tweaks.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 10,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.5,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says max_depth 10 better; best reg_lambda",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.2,
+        "subsample": 0.9
+      },
+      "why": "history: refine reg_lambda between 1.0 and 1.5",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.5,
+        "subsample": 0.92
+      },
+      "why": "history: fine-tune subsample near best 0.9",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 2000,
+        "num_leaves": 80,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "history: raise subsample from 0.85 toward 0.9",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 2000,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.02
+      },
+      "why": "common: lower l2_leaf_reg and lr may help",
+      "source": "common"
+    }
+  ]
+}
+```

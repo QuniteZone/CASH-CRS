@@ -1,0 +1,87 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MSE 223.79). Refining around best config: lr~0.28, depth=2, subsample~0.45, n_estimators=2000. Exploring lightgbm and sgd as alternatives.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.25,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: best config with lr=0.28; try lr=0.25 with 2000 trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: best config but subsample=0.5 instead of 0.45",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.5,
+        "subsample": 0.45
+      },
+      "why": "History: best config with lower reg_lambda=0.5",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_samples": 5,
+        "n_estimators": 1000,
+        "num_leaves": 8,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: lightgbm best=749; try more trees with similar params",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0001,
+        "average": "False",
+        "eta0": 0.01,
+        "l1_ratio": 0.15,
+        "learning_rate": "optimal",
+        "loss": "squared_error",
+        "penalty": "l2",
+        "power_t": 0.5
+      },
+      "why": "Explore: untried family; linear model with squared_error loss",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,54 @@
+# =====================================================================
+# P0 初步验证：policy=terrain（LLM 生成 + 地形块上下文），50 次评估
+# =====================================================================
+# 变量：只改第二阶段策略（queue_ladder → terrain），其余与 v4.3@50 相同。
+# 子集：10 个数据集（5 分类 + 5 回归），选的是 AMG 赢我们的 7 个
+#       + 我们赢 AMG 的 3 个，用来同时看正向与回退。
+#
+# 每个数据集 10 轮 LLM 调用（首轮 3 同族 + 1 探索，之后 2 同族 + 1 跨族
+# + 1 探索），共 100 次 API 调用。
+#
+# 启动：
+#   set -a; source Config/.env.local; set +a
+#   python experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/6.KTG_CASH_Results/configs/validation/p0_llm_10ds.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/6.KTG_CASH_Results/runs \
+#       --results-dir experiences/6.KTG_CASH_Results/results/ktg_p0_llm_10ds \
+#       --methods KTG-CASH --llm-workers 5 --include-llm --confirm-llm-cost
+# =====================================================================
+
+experiment: ktg_p0_llm_10ds
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    # 分类：AMG 赢（2dplanes/cpu_act/qsar）+ 我们赢（raisin/obesity）
+    - 2dplanes-cls
+    - cpu_act_761
+    - qsar-oral
+    - raisin
+    - obesity
+    # 回归：AMG 赢（house_16H/concrete/seoul-bike/beijing）+ 我们赢（appliances）
+    - house_16H_574
+    - concrete_compressive_strength_44959
+    - seoul-bike
+    - beijing-pm25
+    - appliances-energy
+
+default_methods:
+  - KTG-CASH
+
+llm_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 50
+    timeout_seconds: 3600
+    profile: default
+    overrides:
+      - runtime.model_threads=1
+      - second_stage.policy=terrain
+      - second_stage.require_llm=true

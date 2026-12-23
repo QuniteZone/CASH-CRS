@@ -1,0 +1,160 @@
+{
+  "status": "paused",
+  "created_at": "2026-12-21",
+  "wait_for_experiment": "paper_30ds_3seeds_b100_qwen4_baselines",
+  "wait_for_runner_pid": 1350370,
+  "prototype_chain_pid": 279577,
+  "prototype_status_path": "temp-method/prototype_results/validation_status.json",
+  "trigger_condition": "baseline experiment finished (270/270 or PID 1350370 exited) AND prototype screening finished/readable; then strict two-branch task per temp-method/V12_自动触发任务说明.md",
+  "branch": "B",
+  "triggered_at": "2026-12-22 05:08:06",
+  "completed_at": null,
+  "notes": "Created for user's unattended V12 contingent-task request. Do not trigger before baseline experiment ends. Keep V11 untouched.",
+  "cron_job_id": "29a569d3",
+  "cron_schedule": "7,17,27,37,47,57 * * * *",
+  "cron_durable": true,
+  "cron_persisted_to": ".claude/scheduled_tasks.json",
+  "last_check": "2026-12-22 14:29:14",
+  "last_result": {
+    "ready_to_trigger": true,
+    "baseline_done_total": 270,
+    "baseline_success": 255,
+    "baseline_failed": 3,
+    "baseline_timeout": 12,
+    "baseline_runner_alive": false,
+    "baseline_finished": true,
+    "baseline_finished_at": "20261222_050218",
+    "prototype_chain_alive": false,
+    "prototype_phase": "complete",
+    "prototype_complete": true,
+    "prototype_conclusion": "no online prototype clearly beats V11; SelectionCASH offline audit only, no test metric",
+    "prototype_report": "文档资料/2026-12-22 五思路原型_10数据集初筛结果报告.md",
+    "branch_reason": "branch B: none of the five prototypes beat V11 on qwen4+10ds+100+temp0"
+  },
+  "branch_b_stage": "batch4_complete_paused_by_user",
+  "active_batch": null,
+  "next_step": "PAUSED BY USER after batch4 completed (30/30 success, no winner). Do NOT start any new LLM batch or optimization until user explicitly resumes.",
+  "completed_batches": [
+    {
+      "name": "branchB_batch1",
+      "finished_at": "2026-12-22 07:27:xx (~complete)",
+      "phase": "complete",
+      "success": 30,
+      "failed": 0,
+      "summary": {
+        "llm90_warm10": {
+          "cls": 0.82674,
+          "reg": 0.7938968,
+          "test_wtl": "3/1/6"
+        },
+        "llm80_warm20": {
+          "cls": 0.82696,
+          "reg": 0.7924158,
+          "test_wtl": "5/1/4"
+        },
+        "familywide": {
+          "cls": 0.83054,
+          "reg": 0.827993,
+          "test_wtl": "4/2/4"
+        },
+        "v11": {
+          "cls": 0.82834,
+          "reg": 0.8280436
+        }
+      },
+      "conclusion": "no variant clearly beats V11; familywide close: classification +0.22pp but regression -0.005pp, 4 wins/2 ties/4 losses"
+    },
+    {
+      "name": "branchB_batch2",
+      "finished_at": "2026-12-22 09:52:00",
+      "phase": "complete",
+      "success": 30,
+      "failed": 0,
+      "summary": {
+        "familywide_r32": {
+          "cls": 0.82626,
+          "reg": 0.7953134,
+          "wtl": "5/1/4"
+        },
+        "familywide_fastrounds": {
+          "cls": 0.81872,
+          "reg": 0.8268936,
+          "wtl": "4/0/6"
+        },
+        "prompt_portfolio": {
+          "cls": 0.82678,
+          "reg": 0.7910738,
+          "wtl": "2/2/6"
+        },
+        "v11": {
+          "cls": 0.82834,
+          "reg": 0.8280436
+        }
+      },
+      "conclusion": "none clearly beats V11"
+    },
+    {
+      "name": "branchB_batch3",
+      "finished_at": "2026-12-22 14:10:00 approx/complete by14:17",
+      "phase": "complete",
+      "success": 30,
+      "failed": 0,
+      "summary": {
+        "cls_logloss": {
+          "cls": 0.82514,
+          "reg": 0.8189766,
+          "wtl": "3/1/6"
+        },
+        "cls_ones": {
+          "cls": 0.82654,
+          "reg": 0.7941586,
+          "wtl": "6/1/3"
+        },
+        "cls_familywide_ones": {
+          "cls": 0.82684,
+          "reg": 0.8242278,
+          "wtl": "5/1/4"
+        },
+        "v11": {
+          "cls": 0.82834,
+          "reg": 0.8280436
+        }
+      },
+      "conclusion": "none clearly beats V11; cls_logloss/cls_ones/cls_familywide_ones means below V11"
+    },
+    {
+      "name": "branchB_batch4",
+      "finished_at": "2026-12-22 ~14:18-14:27 complete",
+      "phase": "complete",
+      "success": 30,
+      "failed": 0,
+      "summary": {
+        "skip_cash": {
+          "cls": 0.82716,
+          "reg": 0.7955318,
+          "wtl": "4/2/4"
+        },
+        "skip_familywide": {
+          "cls": 0.8254,
+          "reg": 0.8224206,
+          "wtl": "3/2/5"
+        },
+        "skip_cls_ones": {
+          "cls": 0.82726,
+          "reg": 0.8281024,
+          "wtl": "4/2/4"
+        },
+        "v11": {
+          "cls": 0.82834,
+          "reg": 0.8280436
+        }
+      },
+      "conclusion": "none clearly beats V11; skip_cls_ones regression +0.006pp but classification -0.11pp"
+    }
+  ],
+  "next_batch": null,
+  "active_batches": [],
+  "following_batch": null,
+  "paused_by_user": true,
+  "paused_at": "2026-12-22 14:43:37"
+}

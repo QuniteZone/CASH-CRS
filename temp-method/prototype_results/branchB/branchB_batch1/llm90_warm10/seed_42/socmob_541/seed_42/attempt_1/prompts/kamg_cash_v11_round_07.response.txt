@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 170). Pushing iterations higher and tuning l2/lr around best config; trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.5, "learning_rate": 0.05},
+      "why": "History: more iterations improved; extend to 2000",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 1500, "l2_leaf_reg": 0.5, "learning_rate": 0.04},
+      "why": "History: lr=0.05 best; try slightly lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 1500, "l2_leaf_reg": 0.3, "learning_rate": 0.05},
+      "why": "History: l2=0.3 good at 1000 iters; test at 1500",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 1800, "l2_leaf_reg": 0.4, "learning_rate": 0.055},
+      "why": "History: interpolate between best configs",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 1.0, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+      "why": "Explore: untested linear model, simple baseline",
+      "source": "explore"
+    }
+  ]
+}
+```

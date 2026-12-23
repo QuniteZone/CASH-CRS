@@ -1,0 +1,86 @@
+```json
+{
+  "analysis": "XGBoost dominates (best loss 0.2478). Refining around best config with varied depth, subsample, and regularization. Trying random_forest as untested family.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 350,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75
+      },
+      "why": "history: best config with slight n_estimators tweak",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 300,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.78
+      },
+      "why": "history: best config with fine-tuned subsample",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 300,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75,
+        "colsample_bytree": 0.9
+      },
+      "why": "history: best config with lower colsample_bytree",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 300,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75,
+        "min_child_weight": 2.0
+      },
+      "why": "history: best config with higher min_child_weight",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "criterion": "entropy",
+        "max_depth": 10,
+        "max_features": 0.5,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10,
+        "n_estimators": 500
+      },
+      "why": "explore: untested family, strong baseline for tabular",
+      "source": "explore"
+    }
+  ]
+}
+```

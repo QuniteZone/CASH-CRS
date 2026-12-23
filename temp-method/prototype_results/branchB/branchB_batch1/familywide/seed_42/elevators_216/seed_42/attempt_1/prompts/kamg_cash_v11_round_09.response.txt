@@ -1,0 +1,75 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.0000, 32 evals). Refining around best config (depth=7, lr~0.04, l2~4.3). Lightgbm competitive. Exploring extra_trees.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 150,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 4.3,
+        "learning_rate": 0.037
+      },
+      "why": "history: fine-tune lr between best 0.04 and 0.036",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 150,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 4.6,
+        "learning_rate": 0.04
+      },
+      "why": "history: fine-tune l2 around best 4.3-4.5",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 150,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 4.2,
+        "learning_rate": 0.042
+      },
+      "why": "history: explore l2=4.2 with lr=0.042 combo",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.015,
+        "max_depth": 7,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "history: lower lr from 0.018; common: lr rule favors lower",
+      "source": "common"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "squared_error",
+        "max_depth": 20,
+        "max_features": 0.5,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "n_estimators": 1000
+      },
+      "why": "explore: extra_trees best loss 0.0000, try deeper trees",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,76 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 1.977). Refining around best: depth=9, lr~0.035, l2~0.7-0.9, border=200, iter=2000. Trying slight variations and one lightgbm/xgboost exploration.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.65,
+        "learning_rate": 0.037
+      },
+      "why": "history: fine-tune l2_reg and lr near best trial 61/66",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.85,
+        "learning_rate": 0.033
+      },
+      "why": "history: interpolate between best trials 61 and 66",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.75,
+        "learning_rate": 0.036
+      },
+      "why": "history: refine lr between 0.035 and 0.038 near best",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": 8,
+        "min_child_samples": 15,
+        "n_estimators": 2000,
+        "num_leaves": 80,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "explore: lightgbm best 2.71; tune leaves and lr",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.3,
+        "learning_rate": 0.025,
+        "max_depth": 7,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.15,
+        "reg_lambda": 1.5,
+        "subsample": 0.9
+      },
+      "why": "explore: xgboost best 2.64; refine gamma and reg",
+      "source": "explore"
+    }
+  ]
+}
+```

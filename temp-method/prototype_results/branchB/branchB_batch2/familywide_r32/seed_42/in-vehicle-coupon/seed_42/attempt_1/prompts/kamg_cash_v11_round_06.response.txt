@@ -1,0 +1,82 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.2316). Catboost close (0.2347). Terrain says xgboost is at local optimum. Exploring catboost and lightgbm refinements.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.85,
+        "min_child_weight": 0.8
+      },
+      "why": "history: best config; try lower min_child_weight for more splits",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 11,
+        "min_child_weight": 1.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.5,
+        "subsample": 0.85
+      },
+      "why": "history: refine around best; slightly higher colsample_bytree",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 1500,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.03
+      },
+      "why": "history: best catboost had lr=0.04; try lower lr with more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 1200,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.04
+      },
+      "why": "history: best catboost; try deeper tree with moderate l2",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 1500,
+        "num_leaves": 100,
+        "reg_alpha": 0.001,
+        "reg_lambda": 0.8,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: refine best lightgbm; lower min_child_samples, more trees",
+      "source": "history"
+    }
+  ]
+}
+```

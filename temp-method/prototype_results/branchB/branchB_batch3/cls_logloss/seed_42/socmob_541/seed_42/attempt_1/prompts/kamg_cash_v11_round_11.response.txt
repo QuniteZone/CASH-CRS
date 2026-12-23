@@ -1,0 +1,86 @@
+```json
+{
+  "analysis": "XGBoost best (189.99) with subsample=0.35, depth=2, lr=0.3. CatBoost 2nd (232.92). Exploring xgboost/catboost refinements + lightgbm.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 0.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.35,
+        "gamma": 0.5
+      },
+      "why": "Add small gamma regularization to best xgboost config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 0.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.35
+      },
+      "why": "Try colsample_bytree=0.8 with best subsample=0.35",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 1800,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.04,
+        "border_count": 200
+      },
+      "why": "Increase border_count for finer feature binning",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 7,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.35
+      },
+      "why": "Mirror best xgboost params; subsample=0.35 for lgbm",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.2,
+        "max_depth": 2,
+        "min_child_weight": 0.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.35
+      },
+      "why": "Lower lr=0.2 with best subsample=0.35, depth=2",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,77 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4566-0.4601). Refining around depth=6, lr~0.055, l2~10-15, iter~150-200. Exploring lightgbm and xgboost.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 160,
+        "l2_leaf_reg": 11.0,
+        "learning_rate": 0.057
+      },
+      "why": "History: fine-tune around best region (l2~11, lr~0.057, iter~160)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 190,
+        "l2_leaf_reg": 13.5,
+        "learning_rate": 0.054
+      },
+      "why": "History: interpolate between best trials 40 and 48",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 14.0,
+        "learning_rate": 0.053
+      },
+      "why": "History: combine best l2=14 with lr=0.053 from trial 62",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 6,
+        "min_child_samples": 25,
+        "n_estimators": 250,
+        "num_leaves": 45,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.8,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "Common: lower min_child_samples helps; explore mid lr",
+      "source": "common"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0,
+        "learning_rate": 0.025,
+        "max_depth": 25,
+        "min_child_weight": 1,
+        "n_estimators": 70,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "Local: raise depth to [23,50], lower n_estimators to [29,83)",
+      "source": "local"
+    }
+  ]
+}
+```

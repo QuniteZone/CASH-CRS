@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 16.74). Refining around best config: l2_leaf_reg~7, lr~0.05, depth=10, iter=2000. Trying MLP as untested family.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 6.0, "learning_rate": 0.05},
+      "why": "History: l2_leaf_reg 5-7 best; try 6.0 midpoint",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 7.0, "learning_rate": 0.048},
+      "why": "History: best config lr=0.05; fine-tune slightly lower",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 6.5, "learning_rate": 0.052},
+      "why": "History: explore between best l2=7/lr=0.05 and l2=5/lr=0.055",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 7.0, "learning_rate": 0.055},
+      "why": "History: combine best l2=7 with lr=0.055 (trial65)",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"activation": "relu", "alpha": 0.0001, "batch_size": 256, "hidden_layer_depth": 2, "learning_rate_init": 0.001, "max_iter": 500, "num_nodes_per_layer": 128},
+      "why": "Explore: MLP untested; 2 hidden layers, 128 nodes",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.2466). Refining around best config with minor param tweaks; trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.7,
+        "n_estimators": 300,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75
+      },
+      "why": "history: best config, fine-tune min_child_weight",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.5,
+        "n_estimators": 300,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75
+      },
+      "why": "history: interpolate min_child_weight 1.4-1.7",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.7,
+        "n_estimators": 300,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75,
+        "colsample_bylevel": 0.9
+      },
+      "why": "history: add colsample_bylevel regularization",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "n_estimators": 500,
+        "max_depth": 15,
+        "min_samples_leaf": 3,
+        "max_features": 0.3
+      },
+      "why": "explore: untested family, bagging may help imbalance",
+      "source": "explore"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "subsample": 0.75,
+        "min_samples_leaf": 5
+      },
+      "why": "explore: untested family, similar to xgboost setup",
+      "source": "explore"
+    }
+  ]
+}
+```

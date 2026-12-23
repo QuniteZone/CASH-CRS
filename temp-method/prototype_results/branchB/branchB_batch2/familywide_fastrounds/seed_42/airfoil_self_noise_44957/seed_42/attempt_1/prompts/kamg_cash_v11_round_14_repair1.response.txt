@@ -1,0 +1,23 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.0039). Fine-tuning l2_leaf_reg and learning_rate around best. Exploring untried families.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 255, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.245, "learning_rate": 0.0179},
+     "why": "history: fine-tune lr near best 0.018",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 255, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.246, "learning_rate": 0.018},
+     "why": "history: fine-tune l2_reg between 0.245-0.247",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 255, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.244, "learning_rate": 0.0181},
+     "why": "history: explore l2_reg/lr combo near best",
+     "source": "history"},
+    {"model": "adaboost",
+     "hyperparameters": {"learning_rate": 0.05, "loss": "square", "max_depth": 3, "n_estimators": 500},
+     "why": "explore: untried family, square loss for regression",
+     "source": "explore"}
+  ]
+}
+```

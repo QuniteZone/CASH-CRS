@@ -1,0 +1,91 @@
+```json
+{
+  "analysis": "Best families: xgboost (0.2328) and lightgbm (0.2331). Terrain suggests xgboost subsample→[0.8,1] is better. Lightgbm trial 40 (num_leaves=80) had best loss. Exploring refinements around both.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 11,
+        "min_child_weight": 0.5,
+        "n_estimators": 800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "local: terrain says subsample 0.75→[0.8,1] is better (+0.140 gain)",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_weight": 0.5,
+        "n_estimators": 900,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "local: combine subsample increase with slight depth/estimator adjustment",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.04,
+        "max_depth": 11,
+        "min_child_weight": 0.5,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "history: slightly lower lr with more trees, subsample in better range",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 500,
+        "num_leaves": 60,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 40 best at num_leaves=80; try 60 for less overfit",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 600,
+        "num_leaves": 80,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: refine best lightgbm (trial 40) with more estimators",
+      "source": "history"
+    }
+  ]
+}
+```

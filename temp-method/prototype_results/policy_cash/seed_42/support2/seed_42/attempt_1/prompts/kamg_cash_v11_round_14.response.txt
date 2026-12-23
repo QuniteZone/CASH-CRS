@@ -1,0 +1,62 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4570-0.4601). Refining around depth=6, lr~0.05-0.055, l2~10-15. Trying untested families for 2 slots.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 10.0,
+        "learning_rate": 0.05
+      },
+      "why": "history: best loss 0.4570 at lr=0.055; try lr=0.05 with l2=10",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 220,
+        "l2_leaf_reg": 13.0,
+        "learning_rate": 0.05
+      },
+      "why": "history: interpolate between best configs (iter 180-250, l2 10-15)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 11.0,
+        "learning_rate": 0.05
+      },
+      "why": "history: fine-tune l2 around 10-12 with lr=0.05, iter=200",
+      "source": "history"
+    },
+    {
+      "model": "bernoulli_nb",
+      "hyperparameters": {
+        "alpha": 0.5,
+        "binarize": 0,
+        "fit_prior": "True"
+      },
+      "why": "explore: untested family; moderate alpha for imbalanced data",
+      "source": "explore"
+    },
+    {
+      "model": "multinomial_nb",
+      "hyperparameters": {
+        "alpha": 0.5,
+        "fit_prior": "True"
+      },
+      "why": "explore: untested family; alpha=0.5 balances likelihood/prior",
+      "source": "explore"
+    }
+  ]
+}
+```

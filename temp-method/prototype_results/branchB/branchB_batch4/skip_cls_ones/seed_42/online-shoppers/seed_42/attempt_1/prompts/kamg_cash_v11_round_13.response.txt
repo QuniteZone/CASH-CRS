@@ -1,0 +1,89 @@
+{
+  "analysis": "Best families are xgboost (loss 0.2496) and lightgbm (0.2493). Proposing 3 xgboost + 2 lightgbm refinements around top configs.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 200,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "history: terrain says raise n_estimators from 100; testing 200",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 400,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75
+      },
+      "why": "history: best config with subsample 0.75 instead of 0.7",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 150,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "history: terrain favors higher subsample and depth 5",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_child_samples": 10,
+        "n_estimators": 700,
+        "num_leaves": 20,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: best lgbm config with fewer leaves (20 vs 25)",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 3,
+        "min_child_samples": 10,
+        "n_estimators": 700,
+        "num_leaves": 25,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "history: best lgbm with lower colsample and subsample",
+      "source": "history"
+    }
+  ]
+}

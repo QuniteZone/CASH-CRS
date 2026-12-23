@@ -1,0 +1,75 @@
+{
+  "analysis": "Catboost dominates (best 10 all catboost). Refining around best trial 44 (depth=7, lr=0.038, l2=7). Lightgbm trial 45 also strong.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 140,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 7.0,
+        "learning_rate": 0.035
+      },
+      "why": "history: refine best trial 44 with more iters, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 160,
+        "depth": 7,
+        "iterations": 1800,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.03
+      },
+      "why": "history: explore depth=7 with moderate l2 and lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 130,
+        "depth": 6,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.0,
+        "learning_rate": 0.025
+      },
+      "why": "history: try depth=6 with high iters, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 1800,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "history: refine trial 45 with lower lr, more trees",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "True",
+        "learning_rate": 0.02,
+        "max_depth": 7,
+        "min_child_samples": 15,
+        "n_estimators": 2000,
+        "num_leaves": 48,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.75
+      },
+      "why": "explore: extra_trees mode, different regularization",
+      "source": "explore"
+    }
+  ]
+}

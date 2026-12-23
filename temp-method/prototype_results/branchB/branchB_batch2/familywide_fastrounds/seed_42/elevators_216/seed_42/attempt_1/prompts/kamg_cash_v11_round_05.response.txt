@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best 10 all catboost, mae=0.0015). Refining around trial 40/45; 2 slots for lightgbm exploration.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 200, "depth": 7, "iterations": 1600, "l2_leaf_reg": 3.2, "learning_rate": 0.03},
+      "why": "history: refine best trial 40 with more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 170, "depth": 8, "iterations": 1400, "l2_leaf_reg": 2.8, "learning_rate": 0.035},
+      "why": "history: combine depth-8 from trial 45 with lr from 40",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 195, "depth": 7, "iterations": 1500, "l2_leaf_reg": 4.2, "learning_rate": 0.036},
+      "why": "history: explore l2 reg 4.2 near best region",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"learning_rate": 0.03, "max_depth": 7, "num_leaves": 63, "n_estimators": 1500, "min_child_samples": 15, "colsample_bytree": 0.8, "subsample": 0.8, "reg_lambda": 2.0},
+      "why": "explore: lightgbm competitive, try deeper config",
+      "source": "explore"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 8, "num_leaves": 127, "n_estimators": 1200, "min_child_samples": 10, "colsample_bytree": 0.7, "subsample": 0.75, "reg_lambda": 3.0, "extra_trees": "True"},
+      "why": "explore: lightgbm with extra_trees and wider leaves",
+      "source": "explore"
+    }
+  ]
+}

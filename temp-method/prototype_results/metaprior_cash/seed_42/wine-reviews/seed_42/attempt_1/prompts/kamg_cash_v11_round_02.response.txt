@@ -1,0 +1,86 @@
+```json
+{
+  "analysis": "Best families: xgboost (6.42), catboost (6.46). Local terrain suggests xgboost max_depth 10 may help. 3 xgboost/catboost refinements, 2 lightgbm/hist_gb explorations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.0635,
+        "max_depth": 10,
+        "min_child_weight": 4.0,
+        "n_estimators": 1000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.05,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says max_depth 10 better than 5",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.05,
+        "subsample": 0.9
+      },
+      "why": "history: lower lr + more trees around best config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 1000,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.05
+      },
+      "why": "history: refine between best catboost configs",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 800,
+        "num_leaves": 63,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.8
+      },
+      "why": "history: refine best lightgbm with lower lr",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "early_stopping": "True",
+        "l2_regularization": 0.05,
+        "learning_rate": 0.03,
+        "loss": "squared_error",
+        "max_bins": 255,
+        "max_depth": 6,
+        "max_iter": 1500,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 15,
+        "n_iter_no_change": 25,
+        "validation_fraction": 0.1
+      },
+      "why": "history: explore deeper + lower lr for hist_gb",
+      "source": "history"
+    }
+  ]
+}
+```

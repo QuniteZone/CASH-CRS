@@ -1,0 +1,74 @@
+```json
+{
+  "analysis": "Best families: xgboost (loss 0.2252) and lightgbm (loss 0.2300). Terrain says all single-param moves from xgboost best are worse; lightgbm terrain suggests raising lr and lowering colsample_bytree. Proposing 3 xgboost + 2 lightgbm refinements.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 0.8,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "gamma": 0.2
+      },
+      "why": "history: best xgb config; try small gamma regularization",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 0.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "history: best xgb config; lower min_child_weight",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 0.8,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "history: best xgb config; higher reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 1000,
+        "num_leaves": 100,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.95,
+        "subsample_freq": 1
+      },
+      "why": "local: terrain says raise lr from 0.03 to 0.05 is better",
+      "source": "local"
+    }
+  ]
+}
+```

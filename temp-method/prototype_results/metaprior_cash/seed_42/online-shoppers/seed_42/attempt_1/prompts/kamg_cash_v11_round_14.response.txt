@@ -1,0 +1,83 @@
+{
+  "analysis": "Best family is xgboost (loss 0.2475). Terrain says current params are near-optimal; exploring small perturbations and lightgbm/catboost refinements.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.98,
+        "gamma": 0,
+        "learning_rate": 0.055,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "history: best config with slightly more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.98,
+        "gamma": 0,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 450,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "history: best config with lower learning rate",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.99,
+        "gamma": 0,
+        "learning_rate": 0.055,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 450,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "history: push colsample higher from 0.98",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 3,
+        "min_child_samples": 10,
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: refine best lightgbm with more trees",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 4,
+        "iterations": 500,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.03
+      },
+      "why": "common: lower l2_reg and lr for catboost",
+      "source": "common"
+    }
+  ]
+}

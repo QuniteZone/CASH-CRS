@@ -1,0 +1,95 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.2308). Terrain suggests higher num_leaves. Exploring around best config with leaf/estimator tweaks.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 600,
+        "num_leaves": 120,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: terrain says raise num_leaves to [97,255]",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 1000,
+        "num_leaves": 50,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 71 best loss 0.4936; try more trees",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 700,
+        "num_leaves": 50,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: refine around best trial 73 with 700 trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 11,
+        "min_child_weight": 0.5,
+        "n_estimators": 800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says raise subsample to [0.8,1]",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 600,
+        "num_leaves": 100,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: higher leaves at lr=0.06 where trial 71 excelled",
+      "source": "local"
+    }
+  ]
+}
+```

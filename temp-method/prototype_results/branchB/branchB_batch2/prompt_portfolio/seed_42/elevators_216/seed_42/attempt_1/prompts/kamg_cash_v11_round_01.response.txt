@@ -1,0 +1,70 @@
+{
+  "analysis": "Catboost is best (mae=0.0015). Exploring catboost params around best config, plus one hist_gradient_boosting trial.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 150,
+        "depth": 6,
+        "iterations": 1000,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.05
+      },
+      "why": "history: explore depth/lr/l2 around best trial 29",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 8,
+        "iterations": 1200,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.03
+      },
+      "why": "history: combine trial 23 low l2 with mid depth",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 9,
+        "iterations": 500,
+        "l2_leaf_reg": 12.0,
+        "learning_rate": 0.06
+      },
+      "why": "history: high l2 reg with deeper trees, near best lr",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "max_iter": 800,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 5,
+        "l2_regularization": 1.0
+      },
+      "why": "explore: untried family, boosted trees suit this task",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.03,
+        "max_depth": 8,
+        "min_child_weight": 10.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.01,
+        "reg_lambda": 2.0,
+        "subsample": 0.6
+      },
+      "why": "history: refine trial 2 xgboost with more trees",
+      "source": "history"
+    }
+  ]
+}

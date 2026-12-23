@@ -1,0 +1,71 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.2358). Refining C around 0.24 with different solvers; exploring liblinear_svc and sgd as alternatives.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.24,
+        "fit_intercept": "True",
+        "max_iter": 5000,
+        "penalty": "l2",
+        "solver": "sag"
+      },
+      "why": "history: best C=0.24, try sag solver for diversity",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.24,
+        "fit_intercept": "True",
+        "max_iter": 5000,
+        "penalty": "l2",
+        "solver": "saga"
+      },
+      "why": "history: best C=0.24, try saga solver",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.238,
+        "fit_intercept": "True",
+        "max_iter": 5000,
+        "penalty": "l2",
+        "solver": "lbfgs"
+      },
+      "why": "history: fine-tune C near best 0.24",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 0.15,
+        "dual": "False",
+        "fit_intercept": "True",
+        "loss": "squared_hinge",
+        "penalty": "l2",
+        "tol": 0.0001
+      },
+      "why": "history: explore lower C for liblinear_svc",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0001,
+        "average": "False",
+        "eta0": 0.01,
+        "fit_intercept": "True",
+        "learning_rate": "optimal",
+        "loss": "log_loss",
+        "penalty": "l2",
+        "tol": 0.0001
+      },
+      "why": "history: try sgd with log_loss and optimal lr",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best loss 0.5006). Exploring l2_leaf_reg, learning_rate, depth variations. Lightgbm num_leaves increase per terrain.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 2000, "l2_leaf_reg": 0.25, "learning_rate": 0.025},
+     "why": "history: fine-tune l2 between 0.2 and 0.3 around best",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 2000, "l2_leaf_reg": 0.2, "learning_rate": 0.022},
+     "why": "history: lr 0.025 best; try slightly lower",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 2000, "l2_leaf_reg": 0.12, "learning_rate": 0.022},
+     "why": "history: combine low l2 with slightly lower lr",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.9, "extra_trees": "False", "learning_rate": 0.04, "max_depth": -1, "min_child_samples": 30, "n_estimators": 1500, "num_leaves": 100, "reg_alpha": 0.001, "reg_lambda": 0.8, "subsample": 0.85, "subsample_freq": 1},
+     "why": "local: terrain says num_leaves 80->higher is better",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.9, "gamma": 0, "learning_rate": 0.05, "max_depth": 12, "min_child_weight": 0.8, "n_estimators": 2000, "reg_alpha": 0, "reg_lambda": 2.5, "subsample": 0.85},
+     "why": "history: lower min_child_weight with best xgb config",
+     "source": "history"}
+  ]
+}

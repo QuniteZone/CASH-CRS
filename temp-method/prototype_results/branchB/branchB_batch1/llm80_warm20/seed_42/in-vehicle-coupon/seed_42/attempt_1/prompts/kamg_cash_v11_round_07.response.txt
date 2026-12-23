@@ -1,0 +1,83 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.4907). Refining around best config (trial 50/48) with minor tweaks; trying lightgbm and catboost as alternatives.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 350,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.6,
+        "subsample": 0.85
+      },
+      "why": "History: interpolate between best trials 50 and 48",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 300,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.85
+      },
+      "why": "History: lower lr + higher reg_lambda near best",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.6,
+        "n_estimators": 300,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "History: lower min_child_weight near best",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 400,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "Explore: lightgbm underexplored, mirror xgb best",
+      "source": "explore"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 7,
+        "iterations": 400,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.05
+      },
+      "why": "History: catboost 2nd best family, refine l2_reg",
+      "source": "history"
+    }
+  ]
+}
+```

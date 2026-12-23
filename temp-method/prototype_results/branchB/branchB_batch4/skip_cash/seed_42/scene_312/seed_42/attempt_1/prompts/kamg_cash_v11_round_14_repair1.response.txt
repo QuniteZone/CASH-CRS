@@ -1,0 +1,83 @@
+```json
+{
+  "analysis": "MLP best (0.0979) and lightgbm (0.1021) are top families. Terrain suggests lightgbm colsample_bytree raise and lower learning_rate. MLP needs new configs around best. libsvm_svc promising (0.1042).",
+  "configs": [
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.005,
+        "max_iter": 500,
+        "num_nodes_per_layer": 144
+      },
+      "why": "history: best config; explore smaller node count",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.005,
+        "max_iter": 500,
+        "num_nodes_per_layer": 192,
+        "batch_size": 32
+      },
+      "why": "history: best config; explore smaller batch size",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 2000,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "local: raise colsample, lower lr, more trees",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.005,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 2000,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "local: lower lr further, more estimators",
+      "source": "local"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 50,
+        "gamma": 0.0005,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.0001
+      },
+      "why": "history: libsvm_svc 0.1042; explore between best configs",
+      "source": "history"
+    }
+  ]
+}
+```

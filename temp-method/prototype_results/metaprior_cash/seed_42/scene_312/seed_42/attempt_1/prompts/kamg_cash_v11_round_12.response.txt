@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "libsvm_svc is best family (loss 0.242-0.246). Lightgbm is 2nd best. Exploring libsvm_svc C/gamma neighborhood and lightgbm colsample_bytree increase per terrain.",
+  "configs": [
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 8.0, "gamma": 0.004, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.0001},
+      "why": "history: explore C=8 near best C=6-7, gamma=0.004",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 6.0, "gamma": 0.004, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 1e-05},
+      "why": "history: combine best C=6 with gamma=0.004, tight tol",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 7.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 1e-05},
+      "why": "history: best loss combo C=7,gamma=0.003 with tight tol",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.65, "extra_trees": "True", "learning_rate": 0.01, "max_depth": -1, "min_child_samples": 30, "n_estimators": 1000, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1},
+      "why": "local: terrain says raise colsample_bytree to 0.65",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.6, "extra_trees": "True", "learning_rate": 0.01, "max_depth": -1, "min_child_samples": 30, "n_estimators": 1000, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1},
+      "why": "local: terrain suggests higher colsample; try 0.6",
+      "source": "local"
+    }
+  ]
+}
+```

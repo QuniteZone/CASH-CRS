@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best MSE 18.2). Refining around depth=10, lr~0.038, l2~10. Trying 2 other families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1600, "l2_leaf_reg": 8.0, "learning_rate": 0.035},
+      "why": "History: refine best config with lower l2, more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1800, "l2_leaf_reg": 10.0, "learning_rate": 0.03},
+      "why": "History: best depth/l2 with lower lr, more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1300, "l2_leaf_reg": 12.0, "learning_rate": 0.042},
+      "why": "History: explore between best trials 44 and 47",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "True", "learning_rate": 0.03, "max_depth": 10, "min_child_samples": 5, "n_estimators": 1500, "num_leaves": 127, "reg_alpha": 0.01, "reg_lambda": 0.5, "subsample": 0.8},
+      "why": "Explore: extra_trees mode, more leaves, lower lr",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"activation": "relu", "alpha": 0.001, "hidden_layer_depth": 3, "learning_rate_init": 0.001, "max_iter": 500, "num_nodes_per_layer": 128},
+      "why": "Explore: untried family, moderate MLP config",
+      "source": "explore"
+    }
+  ]
+}

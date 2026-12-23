@@ -1,0 +1,95 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.0979). Terrain suggests raising colsample_bytree and lowering learning_rate. Exploring min_child_samples and reg_lambda variations.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.04,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 600,
+        "num_leaves": 180,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: colsample_bytree raise is better; history: num_leaves=180 ties best",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.02,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 800,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: lower learning_rate is better; history: lr=0.02 untested at 800 trees",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.04,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 600,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: min_child_samples=30 best but 15 untested; explore lower",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.04,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 600,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 2.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: reg_lambda=0.5 worse; try higher regularization at 2.0",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "gamma": 0.1,
+        "learning_rate": 0.02,
+        "max_depth": 6,
+        "min_child_weight": 1.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "history: xgboost 2nd best family; lower lr and add gamma for diversity",
+      "source": "history"
+    }
+  ]
+}
+```

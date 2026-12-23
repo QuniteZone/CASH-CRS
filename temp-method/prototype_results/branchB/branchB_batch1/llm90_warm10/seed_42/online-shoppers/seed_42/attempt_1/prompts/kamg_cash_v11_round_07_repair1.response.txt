@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.2526). Refining around lr=0.04, depth=4, leaves=20-25. Exploring catboost and xgboost.",
+  "configs": [
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 1.0, "extra_trees": "False", "learning_rate": 0.04, "max_depth": 4, "min_child_samples": 25, "n_estimators": 550, "num_leaves": 23, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.8, "subsample_freq": 1},
+     "why": "History: fine-tune around best lr=0.04, depth=4",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 1.0, "extra_trees": "False", "learning_rate": 0.04, "max_depth": 4, "min_child_samples": 25, "n_estimators": 500, "num_leaves": 25, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.75, "subsample_freq": 1},
+     "why": "History: test lower subsample 0.75 vs best 0.8",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 1.0, "extra_trees": "False", "learning_rate": 0.04, "max_depth": 4, "min_child_samples": 25, "n_estimators": 500, "num_leaves": 25, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.8, "subsample_freq": 1, "extra_trees": "True"},
+     "why": "History: test extra_trees=True for diversity",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 4, "iterations": 600, "l2_leaf_reg": 1.0, "learning_rate": 0.025},
+     "why": "History: catboost close; try lower lr=0.025",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.8, "gamma": 0, "learning_rate": 0.04, "max_depth": 4, "min_child_weight": 1, "n_estimators": 600, "reg_alpha": 0, "reg_lambda": 1.0, "subsample": 0.8},
+     "why": "Explore: xgboost with lightgbm-like params",
+     "source": "explore"}
+  ]
+}
+```

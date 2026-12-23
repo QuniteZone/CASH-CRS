@@ -1,0 +1,87 @@
+```json
+{
+  "analysis": "Best family is xgboost (trial 94, loss 0.0958). Lightgbm is close second. Terrain suggests xgboost max_depth lower and subsample lower are better. Lightgbm terrain suggests colsample_bytree raise and learning_rate lower are better.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "gamma": 0.1,
+        "learning_rate": 0.015,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "local: lower max_depth and subsample both better",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "gamma": 0.1,
+        "learning_rate": 0.01,
+        "max_depth": 4,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.75
+      },
+      "why": "history: refine best xgb with lower lr, more trees",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.012,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: raise colsample, lower lr per terrain",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 1500,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: lower lr with more estimators for lgbm",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 4,
+        "iterations": 1500,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.01
+      },
+      "why": "history: refine catboost with more iterations",
+      "source": "history"
+    }
+  ]
+}
+```

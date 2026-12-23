@@ -1,0 +1,66 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.24). Refining around best config with depth=10, lr~0.015, l2~0.8. Trying 3 catboost + 2 exploratory.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 235,
+        "depth": 10,
+        "iterations": 1900,
+        "l2_leaf_reg": 0.7,
+        "learning_rate": 0.014
+      },
+      "why": "History: refine best config, lower l2, more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 240,
+        "depth": 10,
+        "iterations": 1850,
+        "l2_leaf_reg": 0.85,
+        "learning_rate": 0.013
+      },
+      "why": "History: interpolate between trials 47 and 50",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 230,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.6,
+        "learning_rate": 0.015
+      },
+      "why": "History: push l2 lower near best lr, max iters",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "n_estimators": 1500,
+        "max_depth": 20,
+        "max_features": 0.7,
+        "min_samples_leaf": 3,
+        "bootstrap": "True"
+      },
+      "why": "Explore: deeper trees, more estimators, bootstrap",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "hidden_layer_depth": 3,
+        "num_nodes_per_layer": 128,
+        "learning_rate_init": 0.005,
+        "alpha": 0.001,
+        "max_iter": 500,
+        "activation": "relu"
+      },
+      "why": "Explore: untried family, moderate network for 5 features",
+      "source": "explore"
+    }
+  ]
+}

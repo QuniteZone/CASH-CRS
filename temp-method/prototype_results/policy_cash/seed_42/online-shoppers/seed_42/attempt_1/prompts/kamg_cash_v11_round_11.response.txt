@@ -1,0 +1,81 @@
+{
+  "analysis": "Xgboost dominates (best loss 0.0963). Terrain suggests lower subsample, depth 3-4, more trees. Catboost is 2nd best family.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 4,
+        "min_child_weight": 1.4,
+        "n_estimators": 300,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "local: depth 4 and subsample 0.7 both better per terrain",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.2,
+        "n_estimators": 400,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "local: depth 3 better, more trees, lower min_child_weight",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 150,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "local: subsample 0.75 better than 1.0 per terrain",
+      "source": "local"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 4,
+        "iterations": 500,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.05
+      },
+      "why": "history: catboost 2nd best; common: lower l2 reg helps",
+      "source": "common"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 800,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "local: more trees better; common: n_est 693+ helps",
+      "source": "local"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 22.64). Exploring depth 9, lower LR, and extra_trees variations. Trying mlp as new family.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 9, "iterations": 1000, "l2_leaf_reg": 8.45, "learning_rate": 0.05},
+      "why": "History: depth 8>7; test depth 9 for further gain",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 8, "iterations": 1500, "l2_leaf_reg": 8.45, "learning_rate": 0.03},
+      "why": "History: best config with lower LR and more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 8, "iterations": 1000, "l2_leaf_reg": 8.45, "learning_rate": 0.04},
+      "why": "History: fine-tune LR between 0.03 and 0.05",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 1.0, "max_leaf_nodes": 18704, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 1500},
+      "why": "History: 500>100 est; test 1500 for more trees",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"activation": "relu", "alpha": 0.0001, "hidden_layer_depth": 2, "learning_rate_init": 0.001, "max_iter": 500, "num_nodes_per_layer": 128},
+      "why": "Explore: untried family; moderate MLP for tabular",
+      "source": "explore"
+    }
+  ]
+}
+```

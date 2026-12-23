@@ -1,0 +1,75 @@
+{
+  "analysis": "Catboost dominates (best MSE 17.92). Refining around best config (depth=10, lr=0.028, l2=10, iter=2000). Trying 2 lightgbm variants.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 64,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 9.0,
+        "learning_rate": 0.028
+      },
+      "why": "History: fine-tune l2 between 8 and 10 around best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 64,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 10.0,
+        "learning_rate": 0.026
+      },
+      "why": "History: lr between 0.025 and 0.028 near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 64,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 9.0,
+        "learning_rate": 0.026
+      },
+      "why": "History: combine best l2 and lr neighborhoods",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.015,
+        "max_depth": 10,
+        "min_child_samples": 15,
+        "n_estimators": 2000,
+        "num_leaves": 100,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.5,
+        "subsample": 0.9
+      },
+      "why": "History: tune lgbm reg and min_child_samples",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "False",
+        "learning_rate": 0.012,
+        "max_depth": 12,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 128,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.3,
+        "subsample": 0.85
+      },
+      "why": "Explore: deeper trees, more leaves, lower reg",
+      "source": "explore"
+    }
+  ]
+}

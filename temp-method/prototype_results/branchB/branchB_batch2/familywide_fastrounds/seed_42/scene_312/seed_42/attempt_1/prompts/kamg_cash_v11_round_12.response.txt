@@ -1,0 +1,25 @@
+{
+  "analysis": "MLP best loss 0.0979, lightgbm 0.1062. Refining MLP lr/nodes and lightgbm leaves/estimators; exploring hist_gradient_boosting.",
+  "configs": [
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 1e-06, "early_stopping": "train", "hidden_layer_depth": 2, "learning_rate_init": 0.0075, "max_iter": 300, "num_nodes_per_layer": 48},
+     "why": "history: best lr=0.0075; try smaller node count",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 1e-06, "early_stopping": "train", "hidden_layer_depth": 2, "learning_rate_init": 0.008, "max_iter": 300, "num_nodes_per_layer": 48},
+     "why": "history: lr=0.008 good with 64 nodes; try 48",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5667, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 35, "n_estimators": 200, "num_leaves": 175, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0},
+     "why": "history: best leaves=175; add more estimators",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5667, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 35, "n_estimators": 300, "num_leaves": 175, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0},
+     "why": "history: extend n_estimators for best leaves",
+     "source": "history"},
+    {"model": "hist_gradient_boosting",
+     "hyperparameters": {"learning_rate": 0.05, "max_depth": 5, "max_iter": 300, "max_leaf_nodes": 31, "min_samples_leaf": 20},
+     "why": "explore: untested family, moderate boosting config",
+     "source": "explore"}
+  ]
+}

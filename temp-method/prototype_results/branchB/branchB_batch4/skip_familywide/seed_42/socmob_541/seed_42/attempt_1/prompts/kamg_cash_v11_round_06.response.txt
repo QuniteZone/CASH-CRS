@@ -1,0 +1,82 @@
+{
+  "analysis": "Xgboost dominates (best MSE 250.68). Refining around best config: subsample 0.7, lr 0.25, depth 2. Catboost improving. Trying lightgbm and ridge as exploration.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.25,
+        "max_depth": 2,
+        "min_child_weight": 0.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.7
+      },
+      "why": "History: best config with higher reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.25,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.65
+      },
+      "why": "History: fine-tune subsample between 0.6-0.7",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.25,
+        "max_depth": 2,
+        "min_child_weight": 0.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75
+      },
+      "why": "History: explore subsample 0.75 near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 4,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.012
+      },
+      "why": "History: refine lr between 0.01-0.015",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 7,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "Explore: mirror xgboost best params in lgbm",
+      "source": "explore"
+    }
+  ]
+}

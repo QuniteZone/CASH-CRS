@@ -1,0 +1,91 @@
+```json
+{
+  "analysis": "XGBoost best (6.4052). Refining around best config: min_child_weight, reg_lambda, colsample. LightGBM close second. Trying hist_gradient_boosting as untested family.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 2.75,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "History: fine-tune min_child_weight between 2.5 and 3.0",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.5,
+        "subsample": 0.9
+      },
+      "why": "History: best config with lower reg_lambda to test",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "History: best config with higher colsample_bytree",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_samples": 15,
+        "n_estimators": 1500,
+        "num_leaves": 100,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.6,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: best LGBM config with lower min_child_samples",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "early_stopping": "True",
+        "l2_regularization": 0.5,
+        "learning_rate": 0.025,
+        "loss": "squared_error",
+        "max_bins": 255,
+        "max_depth": 5,
+        "max_iter": 2000,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 5,
+        "n_iter_no_change": 10,
+        "validation_fraction": 0.1
+      },
+      "why": "Explore: untested family, mirroring best xgb params",
+      "source": "explore"
+    }
+  ]
+}
+```

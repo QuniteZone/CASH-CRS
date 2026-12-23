@@ -1,0 +1,84 @@
+{
+  "analysis": "XGBoost dominates (best loss 0.0959). Terrain says current ref is near-optimal; explore n_estimators↑ and minor param tweaks. CatBoost/LightGBM as secondary.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.68
+      },
+      "why": "common: higher n_estimators helps; history: best config base",
+      "source": "common"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.2,
+        "n_estimators": 500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.68
+      },
+      "why": "history: lower min_child_weight may help; best base",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.68,
+        "colsample_bytree": 0.95
+      },
+      "why": "history: best config with slight colsample tweak",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 1500,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.025
+      },
+      "why": "history: catboost close 2nd; more iters, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_samples": 15,
+        "n_estimators": 1000,
+        "num_leaves": 31,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "history: lightgbm competitive; lower lr, more trees",
+      "source": "history"
+    }
+  ]
+}

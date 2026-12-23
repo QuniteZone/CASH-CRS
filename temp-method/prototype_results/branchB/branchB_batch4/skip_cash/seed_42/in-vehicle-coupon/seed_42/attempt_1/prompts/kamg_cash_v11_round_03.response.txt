@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "xgboost best family (loss 0.2371). Terrain: lower lr from 0.2 helps. lightgbm best at 0.2407. Exploring random_forest.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_weight": 0.8,
+        "n_estimators": 1200,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "local: lower lr from 0.2 to 0.05 has +0.026 gain",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.07,
+        "max_depth": 8,
+        "min_child_weight": 0.8,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "history: interpolate between depth 6/10, lr 0.07 best",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "history: lower lr, more trees, higher min_child_weight",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 800,
+        "num_leaves": 116,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: n_estimators 800 between best 500 and 1000",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "criterion": "entropy",
+        "max_depth": 15,
+        "max_features": 0.5,
+        "min_samples_leaf": 3,
+        "n_estimators": 500
+      },
+      "why": "explore: untested family, strong ensemble baseline",
+      "source": "explore"
+    }
+  ]
+}
+```

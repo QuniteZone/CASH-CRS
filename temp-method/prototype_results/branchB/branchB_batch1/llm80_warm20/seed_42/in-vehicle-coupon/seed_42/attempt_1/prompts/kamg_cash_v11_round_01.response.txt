@@ -1,0 +1,25 @@
+{
+  "analysis": "XGBoost leads (loss 0.509-0.511). Exploring more estimators, regularization, and depth variations. Trying hist_gradient_boosting as new family.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"n_estimators": 300, "learning_rate": 0.05, "max_depth": 9, "min_child_weight": 0.5, "colsample_bytree": 0.9, "subsample": 0.8, "reg_lambda": 2.0},
+     "why": "history: more trees + lower LR + regularization",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"n_estimators": 200, "learning_rate": 0.07, "max_depth": 7, "min_child_weight": 1.0, "colsample_bytree": 0.85, "subsample": 0.9, "gamma": 0.1},
+     "why": "history: moderate depth + gamma regularization",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"n_estimators": 500, "learning_rate": 0.03, "max_depth": 10, "min_child_weight": 0.3, "colsample_bytree": 0.95, "subsample": 0.85, "reg_alpha": 0.1},
+     "why": "history: many trees, low LR, deeper, L1 reg",
+     "source": "history"},
+    {"model": "hist_gradient_boosting",
+     "hyperparameters": {"max_iter": 300, "learning_rate": 0.05, "max_depth": 8, "max_leaf_nodes": 63, "min_samples_leaf": 10, "l2_regularization": 0.1},
+     "why": "explore: untested family, tuned for tabular data",
+     "source": "explore"},
+    {"model": "catboost",
+     "hyperparameters": {"depth": 7, "iterations": 300, "learning_rate": 0.05, "l2_leaf_reg": 2.0, "border_count": 200},
+     "why": "history: deeper + more iters + lower L2 reg",
+     "source": "history"}
+  ]
+}

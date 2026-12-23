@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 16.74). Fine-tune l2_leaf_reg ~7 and learning_rate ~0.05; try 2 lightgbm variants.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 7.2, "learning_rate": 0.05},
+     "why": "History: best l2_leaf_reg=7; try 7.2 nearby",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 7.0, "learning_rate": 0.046},
+     "why": "History: lr=0.047 gave 16.84; try 0.046",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 6.5, "learning_rate": 0.048},
+     "why": "History: combine l2=6.5 with lr=0.048",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.03, "max_depth": 10, "min_child_samples": 5, "n_estimators": 2000, "num_leaves": 127, "reg_alpha": 0.05, "reg_lambda": 0.5, "subsample": 0.8, "subsample_freq": 1},
+     "why": "History: best lgbm had lr=0.05; try lr=0.03",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.9, "extra_trees": "False", "learning_rate": 0.04, "max_depth": 10, "min_child_samples": 10, "n_estimators": 2000, "num_leaves": 100, "reg_alpha": 0.05, "reg_lambda": 0.5, "subsample": 0.9, "subsample_freq": 1},
+     "why": "History: explore higher colsample/subsample",
+     "source": "history"}
+  ]
+}
+```

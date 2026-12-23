@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MSE 21.08). Exploring depth=10 with higher l2, more iterations, and lower lr. One lightgbm refinement.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 64, "depth": 10, "iterations": 1200, "l2_leaf_reg": 20.0, "learning_rate": 0.035},
+     "why": "history: combine best depth=10 with higher l2 and more iters",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 64, "depth": 10, "iterations": 1500, "l2_leaf_reg": 15.0, "learning_rate": 0.03},
+     "why": "history: extend iterations at best config with slightly lower lr",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 64, "depth": 10, "iterations": 900, "l2_leaf_reg": 25.0, "learning_rate": 0.04},
+     "why": "history: test higher l2 reg at best depth/lr combo",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.02, "max_depth": 10, "min_child_samples": 10, "n_estimators": 1500, "num_leaves": 80, "reg_alpha": 0.1, "reg_lambda": 1.0, "subsample": 0.9},
+     "why": "history: refine lightgbm with more leaves, lower lr, more trees",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 64, "depth": 10, "iterations": 1000, "l2_leaf_reg": 10.0, "learning_rate": 0.045},
+     "why": "history: explore lower l2 and slightly higher lr at depth 10",
+     "source": "history"}
+  ]
+}

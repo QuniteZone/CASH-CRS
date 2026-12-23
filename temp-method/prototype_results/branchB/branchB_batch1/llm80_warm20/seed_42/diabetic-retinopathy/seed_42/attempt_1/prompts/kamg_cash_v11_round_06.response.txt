@@ -1,0 +1,14 @@
+Looking at the history, linear_model dominates with log_loss ~0.4855 at C=0.3, and the C range 0.1–0.5 all performs well. I'll refine around this sweet spot and try elasticnet regularization, plus explore two untested families (bernoulli_nb, multinomial_nb).
+
+```json
+{
+  "analysis": "linear_model best (0.4855 at C=0.3). Refining C around 0.25-0.35, trying elasticnet, and exploring untested NB families.",
+  "configs": [
+    {"model": "linear_model", "hyperparameters": {"C": 0.25, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"}, "why": "history: refine C between 0.2 and 0.3 with best solver", "source": "history"},
+    {"model": "linear_model", "hyperparameters": {"C": 0.35, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"}, "why": "history: refine C between 0.3 and 0.5 with best solver", "source": "history"},
+    {"model": "linear_model", "hyperparameters": {"C": 0.3, "fit_intercept": "True", "l1_ratio": 0.3, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"}, "why": "history: try elasticnet near best C with moderate l1_ratio", "source": "history"},
+    {"model": "bernoulli_nb", "hyperparameters": {"alpha": 1.0, "fit_prior": "True"}, "why": "explore: untested family, baseline config", "source": "explore"},
+    {"model": "multinomial_nb", "hyperparameters": {"alpha": 1.0, "fit_prior": "True"}, "why": "explore: untested family, baseline config", "source": "explore"}
+  ]
+}
+```

@@ -1,0 +1,83 @@
+{
+  "analysis": "XGBoost best (6.4138), LightGBM close (6.4161). Local terrain suggests xgboost max_depth 10-23 may help. Trying refinements around best configs.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 7,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says max_depth 10-23 better; try 7 as step",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 10,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "local: terrain suggests max_depth 10-23 is better",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "history: refine best config, try lower min_child_weight",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 2000,
+        "num_leaves": 63,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: best lightgbm with more estimators",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 1500,
+        "l2_leaf_reg": 8.0,
+        "learning_rate": 0.05
+      },
+      "why": "history: best catboost config with more iterations",
+      "source": "history"
+    }
+  ]
+}

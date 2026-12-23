@@ -1,0 +1,77 @@
+{
+  "analysis": "Xgboost dominates (best MSE 264.9). Refining around best config with more estimators and slight param tweaks; trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0,
+        "learning_rate": 0.3,
+        "max_depth": 3,
+        "min_child_weight": 1,
+        "n_estimators": 1500,
+        "reg_alpha": 0,
+        "reg_lambda": 5,
+        "subsample": 0.55
+      },
+      "why": "History: more estimators improved from 700→1100; push to 1500",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0,
+        "learning_rate": 0.3,
+        "max_depth": 3,
+        "min_child_weight": 1,
+        "n_estimators": 1300,
+        "reg_alpha": 0,
+        "reg_lambda": 5,
+        "subsample": 0.58
+      },
+      "why": "History: best config with slight subsample increase to 0.58",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0,
+        "learning_rate": 0.3,
+        "max_depth": 3,
+        "min_child_weight": 1,
+        "n_estimators": 1200,
+        "reg_alpha": 0,
+        "reg_lambda": 5,
+        "subsample": 0.55
+      },
+      "why": "History: interpolate between 1100 and 1500 estimators",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "squared_error",
+        "max_depth": 3,
+        "max_features": 0.8,
+        "min_samples_leaf": 2,
+        "n_estimators": 1500
+      },
+      "why": "History: 2nd best family; try bootstrap+more trees+depth 3",
+      "source": "history"
+    },
+    {
+      "model": "elastic_net",
+      "hyperparameters": {
+        "alpha": 0.5,
+        "fit_intercept": "True",
+        "l1_ratio": 0.3,
+        "max_iter": 5000
+      },
+      "why": "Explore: untested linear family; moderate regularization",
+      "source": "explore"
+    }
+  ]
+}

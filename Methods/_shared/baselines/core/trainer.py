@@ -38,6 +38,10 @@ from sklearn.exceptions import (
 from baselines.core.metrics import get_metric
 from baselines.core.models import build_model_from_config
 from baselines.core.types import ExperimentConfig, RunJob, RunValue
+from baselines.core.mfap import (
+    TREE_MODEL_FAMILIES as _TREE_MODEL_FAMILIES,
+    apply_mfap_clipping,
+)
 from baselines.core.utils import enable_numpy_reproduce, get_logger
 
 log = get_logger()
@@ -309,9 +313,27 @@ def train_model(run_job: RunJob) -> RunValue:
         model_params = _extract_model_params(run_job.config, choice)
 
         # ── 算法前置适配（数据 + 参数）──
+        method_options = ((getattr(_exp_config, "method_options", None) or {})
+                          if _exp_config is not None else {})
+        raw_X_train, raw_X_test = run_job.X_train, run_job.X_test
+        raw_X_train, raw_X_test, mfap_info = apply_mfap_clipping(
+            raw_X_train,
+            raw_X_test,
+            choice=choice,
+            variant=method_options.get("preprocess_variant", "default"),
+            clip_factor=method_options.get("clip_factor", 1.5),
+            numeric_feature_count=getattr(run_job, "numeric_feature_count", None),
+        )
+        if mfap_info.get("clipped"):
+            log.debug(
+                "MFAP clipping applied | choice=%s policy=%s features=%s/%s",
+                choice, mfap_info.get("policy"),
+                mfap_info.get("clipped_feature_count"),
+                raw_X_train.shape[1],
+            )
         X_train, X_test, model_params, y_train, y_test = preprocess_for_model(
             choice,
-            run_job.X_train, run_job.X_test,
+            raw_X_train, raw_X_test,
             model_params,
             run_job.y_train, run_job.y_test,
             task_type=run_job.task_type,
@@ -391,7 +413,9 @@ def train_model(run_job: RunJob) -> RunValue:
 
 
 def predict_with_config(config, X_train, y_train, X_test, y_test,
-                        task_type: str, seed: int, dataset: str = ""):
+                        task_type: str, seed: int, dataset: str = "",
+                        method_options: Optional[dict] = None,
+                        numeric_feature_count: Optional[int] = None):
     """用与 ``train_model`` 相同的预处理/建模路径训练并返回测试预测。
 
     专供最终选择阶段的配对检验：对 floor / best 两个配置分别重训一次，
@@ -400,6 +424,13 @@ def predict_with_config(config, X_train, y_train, X_test, y_test,
     """
     choice = config.get("__choice__", "random_forest")
     model_params = _extract_model_params(config, choice)
+    opts = dict(method_options or {})
+    X_train, X_test, _mfap_info = apply_mfap_clipping(
+        X_train, X_test, choice=choice,
+        variant=opts.get("preprocess_variant", "default"),
+        clip_factor=opts.get("clip_factor", 1.5),
+        numeric_feature_count=numeric_feature_count,
+    )
     X_train, X_test, model_params, y_train, y_test = preprocess_for_model(
         choice, X_train, X_test, model_params, y_train, y_test,
         task_type=task_type, dataset=dataset,

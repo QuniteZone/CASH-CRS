@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost is best (MSE 22.62). Refining around trial 33's params; trying 2 extra_trees variants and 1 new family.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 120, "depth": 9, "iterations": 600, "l2_leaf_reg": 6.0, "learning_rate": 0.08},
+      "why": "History: best MSE 22.62; try deeper trees",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 120, "depth": 8, "iterations": 800, "l2_leaf_reg": 6.0, "learning_rate": 0.06},
+      "why": "History: best config; more iters, lower LR",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 120, "depth": 8, "iterations": 600, "l2_leaf_reg": 4.0, "learning_rate": 0.08},
+      "why": "History: best config; lower reg to explore",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 1.0, "max_leaf_nodes": 18704, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 1000},
+      "why": "History: best ET MSE 26.38; double trees",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 5, "n_estimators": 500, "subsample": 0.8, "loss": "huber"},
+      "why": "Explore: untried family; huber for robustness",
+      "source": "explore"
+    }
+  ]
+}
+```

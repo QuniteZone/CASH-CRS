@@ -1,0 +1,93 @@
+```json
+{
+  "analysis": "Best families: lightgbm (loss 0.0938) and xgboost (loss 0.0938). Terrain suggests lightgbm colsample_bytree raise and xgboost subsample lower. Proposing 3 lightgbm, 2 xgboost refinements.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "extra_trees": "True",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 600,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "local: terrain says raise colsample_bytree from 0.4 to [0.58,0.72)",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.4,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 600,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "local: terrain says lower learning_rate to [0.004,0.016) is better",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.4,
+        "extra_trees": "True",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 600,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "history: min_child_samples=15 was close; try 20 as middle ground",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "gamma": 0.0,
+        "learning_rate": 0.03,
+        "max_depth": 10,
+        "min_child_weight": 3.0,
+        "n_estimators": 600,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.3
+      },
+      "why": "local: terrain says subsample 0.5->0.3 is better (+0.061)",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "gamma": 0.0,
+        "learning_rate": 0.03,
+        "max_depth": 10,
+        "min_child_weight": 3.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "common: n_estimators 600->693+ is better; try 1000",
+      "source": "common"
+    }
+  ]
+}
+```

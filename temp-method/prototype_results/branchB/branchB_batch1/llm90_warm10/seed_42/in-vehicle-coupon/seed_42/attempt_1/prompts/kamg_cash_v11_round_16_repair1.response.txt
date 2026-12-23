@@ -1,0 +1,92 @@
+```json
+{
+  "analysis": "Gradient_boosting best family (loss 0.5004). Lightgbm trial 85 has lowest log_loss 0.4879. Exploring refinements around both.",
+  "configs": [
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.02,
+        "loss": "log_loss",
+        "max_depth": 8,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 12,
+        "min_samples_split": 2,
+        "n_estimators": 1000,
+        "subsample": 0.9
+      },
+      "why": "History: best config with subsample raised to 0.9",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.02,
+        "loss": "log_loss",
+        "max_depth": 8,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 10,
+        "min_samples_split": 2,
+        "n_estimators": 900,
+        "subsample": 0.85
+      },
+      "why": "History: best config with min_samples_leaf=10, n=900",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.018,
+        "loss": "log_loss",
+        "max_depth": 8,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 12,
+        "min_samples_split": 2,
+        "n_estimators": 1000,
+        "subsample": 0.9
+      },
+      "why": "History: lr=0.018 with subsample=0.9, n=1000",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.012,
+        "max_depth": 7,
+        "min_child_samples": 20,
+        "n_estimators": 2000,
+        "num_leaves": 40,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: trial 85 best log_loss; lower lr, more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.0,
+        "learning_rate": 0.012,
+        "max_depth": 6,
+        "min_child_weight": 1.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "History: xgb best config with subsample=0.9",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Best families: gradient_boosting (0.4970) and catboost (0.5008). Local terrain suggests xgboost max_depth 10+ may help. Exploring refinements around best configs.",
+  "configs": [
+    {"model": "gradient_boosting",
+     "hyperparameters": {"criterion": "friedman_mse", "learning_rate": 0.03, "loss": "log_loss", "max_depth": 7, "max_features": 1.0, "max_leaf_nodes": 31, "min_impurity_decrease": 0.0, "min_samples_leaf": 3, "min_samples_split": 2, "n_estimators": 1800, "subsample": 0.85},
+     "why": "history: refine best trial 79 with lr=0.03, more estimators",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"criterion": "friedman_mse", "learning_rate": 0.03, "loss": "log_loss", "max_depth": 6, "max_features": 1.0, "max_leaf_nodes": 31, "min_impurity_decrease": 0.0, "min_samples_leaf": 4, "min_samples_split": 2, "n_estimators": 1600, "subsample": 0.88},
+     "why": "history: interpolate between trials 78 and 79",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 1200, "l2_leaf_reg": 0.2, "learning_rate": 0.048},
+     "why": "history: refine best trial 64 with slight lr/iter tune",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.95, "gamma": 0, "learning_rate": 0.08, "max_depth": 11, "min_child_weight": 0.6, "n_estimators": 1000, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.9},
+     "why": "local: terrain says max_depth 10+ is better for xgboost",
+     "source": "local"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 1300, "l2_leaf_reg": 0.15, "learning_rate": 0.05},
+     "why": "history: explore lower l2_reg with more iterations",
+     "source": "history"}
+  ]
+}
+```

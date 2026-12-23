@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Lightgbm best family (loss 0.1021). Terrain suggests lower n_estimators and subsample for xgboost. Exploring liblinear_svc and adaboost.",
+  "configs": [
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 30, "n_estimators": 300, "num_leaves": 180, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1},
+     "why": "history: num_leaves 180 between best 128 and 211",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5, "extra_trees": "True", "learning_rate": 0.06, "max_depth": -1, "min_child_samples": 30, "n_estimators": 300, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1},
+     "why": "history: lr 0.06 between best 0.05 and 0.073",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.5, "gamma": 0.0, "learning_rate": 0.05, "max_depth": 4, "min_child_weight": 1.0, "n_estimators": 150, "reg_alpha": 0.1, "reg_lambda": 1.0, "subsample": 0.7},
+     "why": "local: lower n_estimators and depth both better",
+     "source": "local"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 1.0, "penalty": "l2", "loss": "squared_hinge"},
+     "why": "explore: untested linear model for imbalanced data",
+     "source": "explore"},
+    {"model": "adaboost",
+     "hyperparameters": {"learning_rate": 0.1, "max_depth": 2, "n_estimators": 200},
+     "why": "explore: untested boosting family with moderate depth",
+     "source": "explore"}
+  ]
+}
+```

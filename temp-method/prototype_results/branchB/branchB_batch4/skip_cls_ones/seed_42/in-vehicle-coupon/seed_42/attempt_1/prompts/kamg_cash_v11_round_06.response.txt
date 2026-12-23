@@ -1,0 +1,88 @@
+```json
+{
+  "analysis": "Best families: xgboost (0.2284) and lightgbm (0.2288). Terrain says all single-param moves from best are worse. Exploring nearby multi-param tweaks and untested families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 14,
+        "min_child_weight": 0.5,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "history: best xgb had 1200 trees; try more with reg_lambda=1",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 14,
+        "min_child_weight": 0.5,
+        "n_estimators": 1200,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "history: lower colsample_bytree for more regularization",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 150,
+        "num_leaves": 120,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: best lgbm config reproduced for comparison",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 150,
+        "num_leaves": 120,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "extra_trees": "True"
+      },
+      "why": "explore: try extra_trees=True variant of best lgbm",
+      "source": "explore"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "criterion": "entropy",
+        "max_depth": 20,
+        "max_features": 0.3,
+        "min_samples_leaf": 5,
+        "n_estimators": 500
+      },
+      "why": "explore: untested family; RF often competitive on tabular",
+      "source": "explore"
+    }
+  ]
+}
+```

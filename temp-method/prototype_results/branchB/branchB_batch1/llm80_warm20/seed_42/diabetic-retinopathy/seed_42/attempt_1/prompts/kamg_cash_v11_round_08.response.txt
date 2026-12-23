@@ -1,0 +1,35 @@
+{
+  "analysis": "linear_model dominates (best loss 0.2358). Refining C around 0.25 with newton-cholesky; exploring passive_aggressive and liblinear_svc.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.22, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+      "why": "history: best C=0.25; fine-tune nearby",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.27, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+      "why": "history: best C=0.25; fine-tune nearby",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.25, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+      "why": "history: C=0.25 with newton-cg not yet tried",
+      "source": "history"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {"C": 0.1, "loss": "squared_hinge", "max_iter": 5000},
+      "why": "explore: untested family, linear model",
+      "source": "explore"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 0.25, "dual": "False", "loss": "squared_hinge", "penalty": "l2"},
+      "why": "history: liblinear_svc 2nd best; tune C",
+      "source": "history"
+    }
+  ]
+}

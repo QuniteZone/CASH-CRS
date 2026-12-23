@@ -1,0 +1,86 @@
+```json
+{
+  "analysis": "Best families: xgboost (0.0963), extra_trees (0.1049), lightgbm (0.1057). Terrain guides xgboost depth/estimators and lightgbm learning_rate.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 300,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "local: lower max_depth to [2,5) and raise n_estimators together",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "local: raise n_estimators to [240,693) with subsample 0.7",
+      "source": "local"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.95,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 6,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 1000
+      },
+      "why": "history: best ET config with more trees for stability",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "extra_trees": "True",
+        "learning_rate": 0.04,
+        "max_depth": -1,
+        "min_child_samples": 31,
+        "n_estimators": 300,
+        "num_leaves": 130,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: lower learning_rate to [0.016,0.063) is better",
+      "source": "local"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_depth": 10,
+        "max_features": 0.5,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10,
+        "n_estimators": 500
+      },
+      "why": "explore: untested family, entropy criterion suits imbalanced data",
+      "source": "explore"
+    }
+  ]
+}
+```

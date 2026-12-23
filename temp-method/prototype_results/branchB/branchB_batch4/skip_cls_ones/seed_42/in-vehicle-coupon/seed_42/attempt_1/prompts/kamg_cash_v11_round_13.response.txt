@@ -1,0 +1,86 @@
+{
+  "analysis": "Lightgbm (best loss 0.2268) and xgboost (0.2280) dominate. Focusing on lightgbm refinements around trial 68/81, plus xgboost and one new family.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 175,
+        "num_leaves": 160,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: num_leaves 140-150 still competitive; try 160",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 175,
+        "num_leaves": 120,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.4,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: reg_lambda 0.5 best; try 0.4 nearby",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 175,
+        "num_leaves": 120,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "history: subsample 0.8 best; test 0.75 nearby",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 14,
+        "min_child_weight": 0.5,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "gamma": 0.5
+      },
+      "why": "history: xgb best config; add small gamma regularization",
+      "source": "history"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 0.1,
+        "loss": "hinge",
+        "max_iter": 5000
+      },
+      "why": "explore: untested family; moderate C for regularization",
+      "source": "explore"
+    }
+  ]
+}

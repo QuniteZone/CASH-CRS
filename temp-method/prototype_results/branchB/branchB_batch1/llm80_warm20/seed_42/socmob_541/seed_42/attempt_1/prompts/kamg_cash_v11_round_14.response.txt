@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 151.17). Refining around best config (depth=2, lr=0.048, l2=0.02). Exploring untested families.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.016, "learning_rate": 0.048},
+     "why": "history: fine-tune l2 between best 0.02 and 0.015",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.02, "learning_rate": 0.0475},
+     "why": "history: fine-tune lr between 0.048 and 0.047",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.019, "learning_rate": 0.0475},
+     "why": "history: explore lr 0.0475 with l2 near best 0.02",
+     "source": "history"},
+    {"model": "k_nearest_neighbors",
+     "hyperparameters": {"n_neighbors": 10, "p": 2, "weights": "distance"},
+     "why": "explore: untested family, distance-weighted KNN",
+     "source": "explore"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 1, "epsilon": 0.1, "gamma": 0.1, "kernel": "rbf", "max_iter": 5000},
+     "why": "explore: untested family, RBF kernel SVR",
+     "source": "explore"}
+  ]
+}
+```

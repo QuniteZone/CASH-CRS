@@ -1,0 +1,78 @@
+```json
+{
+  "analysis": "Best families: xgboost (0.2304) and catboost (0.2300). Exploring minor variations around top configs; trying 2 new families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1600,
+        "reg_alpha": 0.5,
+        "reg_lambda": 3.0,
+        "subsample": 0.85
+      },
+      "why": "history: fine-tune n_estimators around best 1500-2000 range",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.2,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 3.0,
+        "subsample": 0.85
+      },
+      "why": "history: test min_child_weight 1.2 vs best 1.0",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 900,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.025
+      },
+      "why": "history: interpolate between best iterations 800 and 1000",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "dual": "False",
+        "fit_intercept": "True",
+        "loss": "squared_hinge",
+        "penalty": "l2",
+        "tol": 0.0001
+      },
+      "why": "explore: untested linear model family",
+      "source": "explore"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "coef0": 0,
+        "gamma": 0.1,
+        "kernel": "rbf",
+        "max_iter": 2000,
+        "shrinking": "True",
+        "tol": 0.001
+      },
+      "why": "explore: untested SVM family with RBF kernel",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,77 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.03). Refining around best config: depth=9, lr~0.0175, l2~0.1. Trying 3 catboost + 2 others.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 240,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.09,
+        "learning_rate": 0.0175
+      },
+      "why": "Fine-tune l2_leaf_reg between 0.07 and 0.1 around best trial 77",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 240,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.11,
+        "learning_rate": 0.0175
+      },
+      "why": "Fine-tune l2_leaf_reg between 0.1 and 0.12 around best trial 77",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 240,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.1,
+        "learning_rate": 0.0165
+      },
+      "why": "Slightly lower lr than best 0.0175; trial 67 at 0.017 gave 2.06",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.01,
+        "max_depth": 9,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 127,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "Lower lr to 0.01 with depth=9; terrain says lower lr worse but untested combo",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0,
+        "learning_rate": 0.012,
+        "max_depth": 7,
+        "min_child_weight": 2,
+        "n_estimators": 2000,
+        "reg_alpha": 0.1,
+        "reg_lambda": 3,
+        "subsample": 0.9
+      },
+      "why": "Slightly lower lr from 0.015; terrain says all moves worse but fine-tune",
+      "source": "explore"
+    }
+  ]
+}
+```

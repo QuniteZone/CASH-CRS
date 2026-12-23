@@ -1,0 +1,88 @@
+{
+  "analysis": "Lightgbm best (0.2304). Terrain suggests num_leaves 97-255. Xgboost at local optimum. Catboost promising. Exploring refinements.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 500,
+        "num_leaves": 127,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "Local terrain: num_leaves 97-255 better than 37-97",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 800,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: lower LR with more trees around best config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 500,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: explore regularization and subsample around best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 1500,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.03
+      },
+      "why": "History: catboost close 2nd; more iters, higher reg",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.072,
+        "max_depth": 10,
+        "min_child_weight": 0.8,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.85,
+        "gamma": 0.5
+      },
+      "why": "History: add gamma regularization to best xgboost",
+      "source": "history"
+    }
+  ]
+}

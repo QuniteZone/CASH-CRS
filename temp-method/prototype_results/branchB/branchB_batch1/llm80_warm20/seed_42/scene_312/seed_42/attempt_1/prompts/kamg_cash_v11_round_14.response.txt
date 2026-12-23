@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "libsvm_svc dominates (best loss 0.0896). Refining around C=4.5, gamma=0.003. Exploring xgboost and lightgbm.",
+  "configs": [
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 4.5, "gamma": 0.0028, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "History: best trial 82; fine-tune gamma slightly lower",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 4.6, "gamma": 0.0031, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "History: refine between best C=4.5 and C=4.8",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 4.3, "gamma": 0.0032, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "History: explore between C=4.2 and C=4.5 region",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.85, "gamma": 0.1, "learning_rate": 0.03, "max_depth": 5, "min_child_weight": 2.0, "n_estimators": 1200, "reg_alpha": 0.05, "reg_lambda": 2.0, "subsample": 0.85},
+      "why": "Common: more trees help; trial 84 had 800, try 1200",
+      "source": "common"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.75, "extra_trees": "True", "learning_rate": 0.01, "max_depth": -1, "min_child_samples": 3, "n_estimators": 300, "num_leaves": 140, "reg_alpha": 0.005, "reg_lambda": 0.4, "subsample": 0.88, "subsample_freq": 1},
+      "why": "History: 2nd best family; refine num_leaves toward 140",
+      "source": "history"
+    }
+  ]
+}
+```

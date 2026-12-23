@@ -1,0 +1,93 @@
+```json
+{
+  "analysis": "Lightgbm (best loss 0.4890) and xgboost (0.4895) dominate. Refining around best configs with small parameter tweaks.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 1000,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.9,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: refine best lgbm with lower reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.028,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 850,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: fine-tune lr and n_estimators near best",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.88,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 800,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.82,
+        "subsample_freq": 1
+      },
+      "why": "history: explore colsample and subsample tweaks",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 0.8,
+        "n_estimators": 1700,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "history: refine xgb between trials 63 and 68",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.5,
+        "learning_rate": 0.04,
+        "max_depth": 10,
+        "min_child_weight": 0.8,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.5,
+        "subsample": 0.85
+      },
+      "why": "history: explore higher reg_lambda for xgb",
+      "source": "history"
+    }
+  ]
+}
+```

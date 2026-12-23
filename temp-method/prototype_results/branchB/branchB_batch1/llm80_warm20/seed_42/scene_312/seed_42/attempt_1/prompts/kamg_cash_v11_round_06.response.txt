@@ -1,0 +1,25 @@
+{
+  "analysis": "libsvm_svc best (0.2462). Refine around C=5,gamma=0.005. Lightgbm second-best family. Explore qda.",
+  "configs": [
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 3.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+     "why": "History: best at C=5,g=0.005; try lower C,g",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 7.0, "gamma": 0.007, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+     "why": "History: best at C=5,g=0.005; try slightly higher",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.76, "extra_trees": "True", "learning_rate": 0.025, "max_depth": -1, "min_child_samples": 3, "n_estimators": 190, "num_leaves": 138, "reg_alpha": 0.006, "reg_lambda": 0.45, "subsample": 0.89, "subsample_freq": 1},
+     "why": "History: interpolate between trials 44 and 45",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.77, "extra_trees": "True", "learning_rate": 0.035, "max_depth": -1, "min_child_samples": 3, "n_estimators": 170, "num_leaves": 132, "reg_alpha": 0.004, "reg_lambda": 0.35, "subsample": 0.87, "subsample_freq": 1},
+     "why": "History: refine around trial 45 best lightgbm",
+     "source": "history"},
+    {"model": "qda",
+     "hyperparameters": {"reg_param": 0.1, "tol": 0.0001},
+     "why": "Explore: qda never tried; may suit 294 features",
+     "source": "explore"}
+  ]
+}

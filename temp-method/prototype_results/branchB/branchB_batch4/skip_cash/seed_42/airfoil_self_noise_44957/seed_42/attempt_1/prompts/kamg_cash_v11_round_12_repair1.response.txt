@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 1.98). Refining around best config (depth=9, lr~0.022, l2~0.15, border~176, iters=2000). Trying slight variations and one xgboost exploration.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 176, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.155, "learning_rate": 0.0225},
+     "why": "history: fine-tune around best trial 79/83 region",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 177, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.16, "learning_rate": 0.022},
+     "why": "history: interpolate between best trials 79 and 83",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 175, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.155, "learning_rate": 0.0235},
+     "why": "history: explore slightly lower border_count",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 176, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.145, "learning_rate": 0.024},
+     "why": "history: try lower l2 with slightly higher lr",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.75, "gamma": 0.005, "learning_rate": 0.015, "max_depth": 6, "min_child_weight": 2, "n_estimators": 1500, "reg_alpha": 0.005, "reg_lambda": 1, "subsample": 0.85},
+     "why": "explore: xgboost best was 2.76; try moderate config",
+     "source": "explore"}
+  ]
+}
+```

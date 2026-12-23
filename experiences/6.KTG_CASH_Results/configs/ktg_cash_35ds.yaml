@@ -1,0 +1,97 @@
+# =====================================================================
+# KTG-CASH（方案 A）35 数据集正式跑批（只跑 KTG-CASH）
+# =====================================================================
+# 数据集：Config/datasets_benchmark_v2.yaml 的全部 35 个（18 分类 / 17 回归）。
+#   与 4.Baseline_Comparison_Results/configs/cash_comparison_35ds_v2_b100c50.yaml
+#   一致，便于日后与已有结果对照。这 35 个数据集均不在 CASH 知识库的 344 个
+#   数据集内（先导实验的 5 个已逐个按 Name 扫描确认）。
+#
+# 口径：
+#   * 预算：max_iterations = 50
+#       10 条检索初始 + 10 轮 × 4 条（2 同族 + 1 跨族 + 1 探索；
+#       第 1 轮 3 同族 + 1 探索；分类任务含 1 条粗粒度同族移动）。
+#   * 种子：[42]。同一数据划分、同一搜索空间、同一线程预算。
+#   * 检索档：default（multi_view / top_k_sim=50 / top_k_config=50 / n_push=2）。
+#   * LLM：DeepSeek deepseek-flash，temperature 0.2，max_tokens 4096，
+#     require_llm=true（解析失败直接报错，不静默降级）。
+#
+# 并行：--workers 35 只对本地方法生效；KTG-CASH 走 --llm-workers，
+#   这里用 10，控制在 API 并发上限内。
+#
+# 启动（在项目根目录）：
+#   set -a; source Config/.env.local; set +a
+#   export PYTHONNOUSERSITE=1
+#   nohup python experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/6.KTG_CASH_Results/configs/ktg_cash_35ds.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/6.KTG_CASH_Results/runs \
+#       --results-dir experiences/6.KTG_CASH_Results/results/ktg_cash_35ds \
+#       --methods KTG-CASH --include-llm --confirm-llm-cost \
+#       --workers 35 --llm-workers 10 \
+#       > experiences/6.KTG_CASH_Results/logs/ktg_cash_35ds.log 2>&1 &
+#
+# 预计：35 数据集 × (拟合 + 10 次 LLM)，10 并发，约 1.5–2 小时；
+#   ova-breast（1,545 行 × 10,936 特征）是长尾，单跑约 80 分钟。
+# LLM 调用：35 × 10 = 350 次。
+# =====================================================================
+
+experiment: ktg_cash_35ds
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    # ── 分类（18）──
+    - scene_312
+    - BachChoralHarmony_4552
+    - cpu_act_761
+    - delta_ailerons_803
+    - default-of-credit-card-clients_42477
+    - dota2
+    - 2dplanes-cls
+    - dry-bean
+    - in-vehicle-coupon
+    - support2
+    - qsar-oral
+    - students-dropout
+    - iranian-churn
+    - obesity
+    - ova-breast
+    - raisin
+    - diabetic-retinopathy
+    - online-shoppers
+    # ── 回归（17）──
+    - pol_201
+    - elevators_216
+    - houses_537
+    - socmob_541
+    - house_16H_574
+    - delays_zurich_transport_42495
+    - superconduct_43174
+    - airfoil_self_noise_44957
+    - concrete_compressive_strength_44959
+    - gas-turbine
+    - beijing-pm25
+    - seoul-bike
+    - tetouan-power
+    - apartment-rent
+    - wine-reviews
+    - appliances-energy
+    - parkinsons-telemonitoring
+
+llm_methods:
+  - KTG-CASH
+
+default_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 50
+    # ova-breast 在 CASH-CRS 下单独跑 78 分钟；地形实例化与 10 次
+    # LLM 调用再加余量。
+    timeout_seconds: 14400
+    profile: default
+    llm: true
+    overrides:
+      - runtime.model_threads=1

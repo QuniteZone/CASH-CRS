@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Xgboost dominates (best=250.68). Refining around lr=0.25, depth=2, subsample=0.7. Catboost promising at 268. Trying new families.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.25, "max_depth": 2, "min_child_weight": 0.5, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 0.75, "subsample": 0.7},
+     "why": "history: best config with reg_lambda=0.75 untested at min_child_weight=0.5",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.24, "max_depth": 2, "min_child_weight": 0.5, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.7},
+     "why": "history: lr=0.24 untested with min_child_weight=0.5",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.25, "max_depth": 2, "min_child_weight": 0.5, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.69},
+     "why": "history: subsample=0.69 untested near best 0.7",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 3, "iterations": 2000, "l2_leaf_reg": 0.5, "learning_rate": 0.01},
+     "why": "history: catboost best at lr=0.012; testing lr=0.01",
+     "source": "history"},
+    {"model": "elastic_net",
+     "hyperparameters": {"alpha": 0.5, "l1_ratio": 0.3, "max_iter": 5000},
+     "why": "explore: untested family, moderate regularization for small data",
+     "source": "explore"}
+  ]
+}
+```

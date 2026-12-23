@@ -1,0 +1,83 @@
+```json
+{
+  "analysis": "Xgboost dominates (best 6.4118). Refining around best config with small param tweaks; trying lightgbm and catboost as alternatives.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "History: best config with lr=0.03 and 1800 trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "History: best config with more trees at lr=0.035",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 4.5,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "History: best config with min_child_weight=4.5",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_samples": 10,
+        "n_estimators": 1800,
+        "num_leaves": 31,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "Explore: lightgbm with xgboost-like params, low min_child_samples",
+      "source": "explore"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 215,
+        "depth": 5,
+        "iterations": 1800,
+        "l2_leaf_reg": 10.0,
+        "learning_rate": 0.03
+      },
+      "why": "History: catboost best 6.48; lower l2_reg per common rule",
+      "source": "common"
+    }
+  ]
+}
+```

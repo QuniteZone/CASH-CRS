@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "XGBoost best family (loss 0.2288). Terrain suggests max_depth 10 better. LightGBM and CatBoost explored. Trying gradient_boosting as new family.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_weight": 0.6,
+        "n_estimators": 1200,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "local: max_depth 10 better; history: best params",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.04,
+        "max_depth": 10,
+        "min_child_weight": 0.5,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "local: depth 10 better; history: trial 52 base",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 0.6,
+        "n_estimators": 1200,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "local: explore higher depth; history: best base",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": 6,
+        "min_child_samples": 20,
+        "n_estimators": 600,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: best lightgbm; more estimators",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "n_estimators": 800,
+        "subsample": 0.9,
+        "min_samples_leaf": 5
+      },
+      "why": "explore: untested family; similar to xgboost",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "MLP best (loss 0.1021), lightgbm close (0.1062). Exploring MLP variations around best config and lightgbm tuning per terrain.",
+  "configs": [
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.004,
+        "max_iter": 500,
+        "num_nodes_per_layer": 64
+      },
+      "why": "history: best family; lower lr to refine around best config",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 3,
+        "learning_rate_init": 0.006,
+        "max_iter": 500,
+        "num_nodes_per_layer": 64
+      },
+      "why": "history: best family; try deeper network with 3 hidden layers",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 150,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "local: terrain suggests min_child_samples 24-69 is better",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 250,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "history: best lightgbm config; try more estimators between 200-300",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 3,
+        "n_estimators": 200,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "explore: xgboost has 0.1292 best loss; try moderate regularization",
+      "source": "explore"
+    }
+  ]
+}
+```

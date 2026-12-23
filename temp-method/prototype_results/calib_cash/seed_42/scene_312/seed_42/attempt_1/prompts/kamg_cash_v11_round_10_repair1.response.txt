@@ -1,0 +1,87 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.0938). Exploring colsample_bytree, learning_rate, and num_leaves variations around best config. Adding xgboost and adaboost for diversity.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.45,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 200,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: explore lower colsample_bytree (0.45 vs best 0.5667)",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 250,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: lower learning_rate with more estimators",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 200,
+        "num_leaves": 128,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: explore lower num_leaves (128 vs best 211)",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "gamma": 0.05,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 4,
+        "n_estimators": 500,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "history: refine xgboost with lower lr and tuned params",
+      "source": "history"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "learning_rate": 0.5,
+        "max_depth": 4,
+        "n_estimators": 500
+      },
+      "why": "history: explore adaboost with moderate lr and depth",
+      "source": "history"
+    }
+  ]
+}
+```

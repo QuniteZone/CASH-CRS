@@ -1,0 +1,25 @@
+{
+  "analysis": "Xgboost dominates (best MSE 253.7). Refining around lr=0.3, depth=2, subsample=0.5-0.7. Catboost improving with higher lr.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.28, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "Fine-tune lr near best 0.3 with best subsample 0.5",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "More trees (2000) with best lr=0.3, subsample=0.5",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 2.0, "subsample": 0.5},
+     "why": "Try reg_lambda=2 between best 1.0 and bad 5.0",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 5, "iterations": 1500, "l2_leaf_reg": 1.0, "learning_rate": 0.08},
+     "why": "Catboost best at lr=0.05; try slightly higher lr",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 5, "iterations": 2000, "l2_leaf_reg": 1.0, "learning_rate": 0.05},
+     "why": "More iterations for best catboost config",
+     "source": "history"}
+  ]
+}

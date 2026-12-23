@@ -1,0 +1,35 @@
+{
+  "analysis": "linear_model (trial 40, loss 0.4857) is best. Exploring C/solver variations for linear_model, plus SGD and ridge refinements.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.1, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: best family; try lower C for regularization",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 10, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: best family; try higher C direction",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 1, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "saga"},
+      "why": "history: best family; try different solver",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.0005, "average": "True", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.01},
+      "why": "history: SGD 2nd best family; try averaging",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 1, "fit_intercept": "True", "solver": "auto"},
+      "why": "explore: untested linear family, defaults",
+      "source": "explore"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+```json
+{
+  "analysis": "XGBoost dominates (26 evals, best MAE 0.0016). Refining around best config (lr~0.015, depth 11, min_child_weight 15). CatBoost also strong. Trying slight variations and one new family.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.013,
+        "max_depth": 11,
+        "min_child_weight": 15.0,
+        "n_estimators": 1350,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52
+      },
+      "why": "History: fine-tune lr down from best 0.014-0.016 range",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 15.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52
+      },
+      "why": "History: increase n_estimators at best lr/depth",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 15.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.50
+      },
+      "why": "History: test lower subsample near best config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 9,
+        "iterations": 1500,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.008
+      },
+      "why": "History: extend catboost trend of lower lr/reg",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "squared_error",
+        "max_depth": 15,
+        "max_features": 0.5,
+        "max_leaf_nodes": 127,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10,
+        "n_estimators": 1000
+      },
+      "why": "Explore: extra_trees had 0.0000 loss, try deeper",
+      "source": "explore"
+    }
+  ]
+}
+```

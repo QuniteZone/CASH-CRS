@@ -1,0 +1,73 @@
+```json
+{
+  "analysis": "Catboost (best MSE 25.57) and extra_trees (best MSE 26.38) dominate. Refining around best configs; trying gradient_boosting as untested family.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 1500,
+        "l2_leaf_reg": 8.45,
+        "learning_rate": 0.03
+      },
+      "why": "History: best config; lower LR + more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 8,
+        "iterations": 1000,
+        "l2_leaf_reg": 8.45,
+        "learning_rate": 0.05
+      },
+      "why": "History: best config; try depth 8",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 1.0,
+        "max_leaf_nodes": 18704,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 1000
+      },
+      "why": "History: best ET config; double estimators",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 1.0,
+        "max_leaf_nodes": 30000,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 500
+      },
+      "why": "History: best ET config; larger leaf nodes",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "n_estimators": 500,
+        "subsample": 0.8,
+        "loss": "squared_error"
+      },
+      "why": "Explore: untested family; moderate depth+LR",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,88 @@
+{
+  "analysis": "XGBoost best (6.4099). Refining around trial 61 with min_child_weight/reg_lambda tweaks; trying lightgbm and gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 2.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.05,
+        "subsample": 0.9
+      },
+      "why": "History: min_child_weight=3 beat 4; try 2",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.5,
+        "subsample": 0.9
+      },
+      "why": "History: combine best mcw=3 with lower reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 3.0,
+        "subsample": 0.9
+      },
+      "why": "History: combine best mcw=3 with higher reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 1500,
+        "num_leaves": 63,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.7,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: reg_lambda=0.5 best; try 0.7 nearby",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.035,
+        "loss": "squared_error",
+        "max_depth": 5,
+        "max_features": 1,
+        "min_impurity_decrease": 0,
+        "min_samples_leaf": 10,
+        "min_samples_split": 2,
+        "n_estimators": 1500,
+        "subsample": 0.9
+      },
+      "why": "History: GB had 6.46; align lr=0.035 with best XGB",
+      "source": "history"
+    }
+  ]
+}

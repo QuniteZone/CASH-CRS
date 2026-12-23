@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.0979). Refining around best config (trial 47) with lr/estimator tweaks; exploring mlp and adaboost.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.035,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 700,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "History: fine-tune lr between 0.03-0.04, more trees",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.04,
+        "max_depth": -1,
+        "min_child_samples": 25,
+        "n_estimators": 600,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "History: lower min_child_samples for more splits",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.04,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 600,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "History: add subsample regularization to best",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.001,
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.005,
+        "max_iter": 300,
+        "num_nodes_per_layer": 128
+      },
+      "why": "Explore: mlp had 0.1062 loss, try deeper net",
+      "source": "explore"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "n_estimators": 300
+      },
+      "why": "Explore: untested family, moderate depth boosting",
+      "source": "explore"
+    }
+  ]
+}
+```

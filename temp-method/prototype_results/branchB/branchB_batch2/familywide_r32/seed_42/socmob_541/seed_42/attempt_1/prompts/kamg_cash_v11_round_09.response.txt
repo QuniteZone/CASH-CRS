@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best MSE 159). Exploring lower l2_leaf_reg, lower learning_rate, and higher depth around best config.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.03, "learning_rate": 0.05},
+      "why": "History: lower l2 improved; push further to 0.03",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.1, "learning_rate": 0.03},
+      "why": "History: best l2=0.1; try lower lr=0.03 with it",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.05, "learning_rate": 0.04},
+      "why": "History: interpolate between best l2 and lr values",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 3, "iterations": 2000, "l2_leaf_reg": 0.1, "learning_rate": 0.05},
+      "why": "History: depth=3 was untested with low l2=0.1",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5, "max_features": 0.8},
+      "why": "Explore: add colsample reduction to best xgboost",
+      "source": "explore"
+    }
+  ]
+}

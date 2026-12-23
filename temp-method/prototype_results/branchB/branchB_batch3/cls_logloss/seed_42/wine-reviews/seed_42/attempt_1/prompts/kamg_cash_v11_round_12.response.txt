@@ -1,0 +1,91 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best=6.4166). Refining around best config with small param tweaks; trying gradient_boosting and catboost as alternatives.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.065,
+        "max_depth": 5,
+        "min_child_samples": 25,
+        "n_estimators": 1500,
+        "num_leaves": 95,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.6,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "history: more trees may help; best config otherwise",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.065,
+        "max_depth": 5,
+        "min_child_samples": 25,
+        "n_estimators": 1000,
+        "num_leaves": 95,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.6,
+        "subsample": 0.78,
+        "subsample_freq": 1
+      },
+      "why": "history: subsample 0.72/0.75 tested; try 0.78",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.065,
+        "max_depth": 5,
+        "min_child_samples": 25,
+        "n_estimators": 1000,
+        "num_leaves": 95,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.6,
+        "subsample": 0.75,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.57
+      },
+      "why": "history: colsample 0.5-0.55 all tied; try 0.57",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.065,
+        "loss": "squared_error",
+        "max_depth": 5,
+        "max_features": 1,
+        "min_impurity_decrease": 0,
+        "min_samples_leaf": 25,
+        "min_samples_split": 2,
+        "n_estimators": 1500,
+        "subsample": 0.75
+      },
+      "why": "history: gb best=6.4437; more trees to refine",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1500,
+        "l2_leaf_reg": 5,
+        "learning_rate": 0.045
+      },
+      "why": "history: catboost best=6.4537; tune lr/depth",
+      "source": "history"
+    }
+  ]
+}
+```

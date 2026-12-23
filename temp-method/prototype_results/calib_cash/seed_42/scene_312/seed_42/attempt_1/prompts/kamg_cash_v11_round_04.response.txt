@@ -1,0 +1,83 @@
+```json
+{
+  "analysis": "Lightgbm dominates (16 evals, best loss 0.10). Adaboost has best single result. Exploring lightgbm refinements and adaboost variations.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 200,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: more estimators with best config params",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 100,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "history: lower subsample for regularization",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 100,
+        "num_leaves": 211,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: add reg_alpha for regularization",
+      "source": "history"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "algorithm": "SAMME",
+        "learning_rate": 0.5,
+        "max_depth": 5,
+        "n_estimators": 500
+      },
+      "why": "history: lower LR, more estimators vs trial 41",
+      "source": "history"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "algorithm": "SAMME",
+        "learning_rate": 0.8613,
+        "max_depth": 3,
+        "n_estimators": 405
+      },
+      "why": "history: lower depth to reduce overfitting",
+      "source": "history"
+    }
+  ]
+}
+```

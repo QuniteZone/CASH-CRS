@@ -1,0 +1,129 @@
+# =====================================================================
+# KTG-CASH v6 全量：35 数据集（与 P7'@100 / v5 同一整体表）
+# 预算 100 / seed 42 / 两阶段 50-50 + 晋级门
+# =====================================================================
+# v6 = 前 50 槽评估**完整**的 CASH-CRS 推荐队列，后 50 槽做生成式深挖。
+#
+# 证据（34 数据集，见 文档资料/KTG-CASH v6 两阶段50-50设计说明.md）：
+#   * 分类 CASH-CRS@50 平均名次 2.806（8 个并列第一）已优于 P7'@100 的
+#     2.944；P7' 只评估了 50 条队列中的 22 条（coverage_evals=12 截断）。
+#   * 分类上 P7' 与队列同族 5 胜 2 负、换族 1 胜 8 负；验证分更优 13/18
+#     但测试只 6 胜 6 负 —— 分类必须门控；回归 14 胜 2 负，不门控。
+#
+# 预算形状（预算 100）：
+#   Stage A  50 槽 = 10 初始（族/来源分散）+ 40 队列续取 → 覆盖全部 50 条
+#   Stage B  50 槽 = 40 FREE（LLM 写完整配置）+ 10 确定性（SCALE/联合算子）
+#   最终选择 = argmin + 晋级门：Stage B 的验证分必须相对优于队列最优
+#              超过 promotion_margin（分类 0.02，回归自动按 0）才可替换。
+#
+# 实现：Methods/_shared/baselines/hpo/KTG-CASH-v6.py（KTGV6），由
+# second_stage.engine=v6 选择；不写这个键时仍加载原来的 KTGCASH（P7'）。
+# Stage A 的四个结构参数在子类里强制，这里显式写出只为审计可读。
+#
+# apartment-rent 在表内但**没有基线结果**（P7'@100 在该数据集上 4 小时
+# 超时，基线表也不含它），它的分数只能作为 KTG 自身轨迹参考。
+#
+# 启动（项目根目录）：
+#   set -a; source Config/.env.local; set +a
+#   export PYTHONNOUSERSITE=1
+#   nohup python3 experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/6.KTG_CASH_Results/configs/v6/v6_full_35ds_b100.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/6.KTG_CASH_Results/runs \
+#       --results-dir experiences/6.KTG_CASH_Results/results/ktg_v6_full_35ds_b100 \
+#       --methods KTG-CASH --workers 24 --llm-workers 24 \
+#       --include-llm --confirm-llm-cost \
+#       > experiences/6.KTG_CASH_Results/logs/v6_full_35ds_b100.log 2>&1 &
+# =====================================================================
+experiment: ktg_v6_full_35ds_b100
+default_preset: all
+seeds: [42]
+llm_methods:
+  - KTG-CASH
+
+datasets:
+  all:
+    # ── 分类 18 ──
+    - 2dplanes-cls
+    - BachChoralHarmony_4552
+    - cpu_act_761
+    - default-of-credit-card-clients_42477
+    - delta_ailerons_803
+    - diabetic-retinopathy
+    - dota2
+    - dry-bean
+    - in-vehicle-coupon
+    - iranian-churn
+    - obesity
+    - online-shoppers
+    - ova-breast
+    - qsar-oral
+    - raisin
+    - scene_312
+    - students-dropout
+    - support2
+    # ── 回归 17 ──
+    - airfoil_self_noise_44957
+    - apartment-rent
+    - appliances-energy
+    - beijing-pm25
+    - concrete_compressive_strength_44959
+    - delays_zurich_transport_42495
+    - elevators_216
+    - gas-turbine
+    - house_16H_574
+    - houses_537
+    - parkinsons-telemonitoring
+    - pol_201
+    - seoul-bike
+    - socmob_541
+    - superconduct_43174
+    - tetouan-power
+    - wine-reviews
+
+default_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 100
+    timeout_seconds: 21600
+    profile: default
+    llm: true
+    overrides:
+      - runtime.model_threads=1
+      - second_stage.policy=queue_ladder
+      - second_stage.require_llm=true
+      # 模型必须走 method_options.model：constructor_options 会把它映射成
+      # self.llm_model，写在 second_stage.llm_model 里会被静默忽略。
+      - method_options.model=deepseek-flash
+      - second_stage.free_temperature=0.8
+      - second_stage.max_tokens=8192
+
+      # ── 引擎选择：v6 子类 ──
+      - second_stage.engine=v6
+
+      # ── Stage A：完整 50 条队列（子类强制，此处显式留痕）──
+      - second_stage.n_initial=10
+      - second_stage.coverage_evals=0
+      - second_stage.coverage_family_cap=0
+      - second_stage.coverage_all_families=false
+      - second_stage.n_queue_per_round=5
+      - second_stage.n_perturb_per_round=0
+      - second_stage.n_candidates_per_round=5
+      - second_stage.queue_limit=null
+      - second_stage.queue_patience=0
+
+      # ── Stage B：40 FREE + 10 确定性 ──
+      - second_stage.n_free=40
+      - second_stage.free_families=5
+      - second_stage.free_first=true
+      - second_stage.exploit_families=1
+      - second_stage.enable_joint=true
+      - second_stage.joint_after_scale=true
+      - second_stage.joint_order=DEPTH,REG,CAPACITY
+
+      # ── 最终选择：argmin + 晋级门 ──
+      - second_stage.selection_rule=argmin
+      - second_stage.selection_band=0.02
+      - second_stage.promotion_margin=0.02

@@ -1,0 +1,25 @@
+{
+  "analysis": "libsvm_svc best (0.2459). Refine C/gamma around best. Lightgbm: raise colsample per terrain. Try untested families.",
+  "configs": [
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 6.0, "gamma": 0.005, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.0001},
+     "why": "history: refine C between best 5 and 7",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 7.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.0001},
+     "why": "history: try lower gamma around best config",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.65, "extra_trees": "True", "learning_rate": 0.01, "max_depth": -1, "min_child_samples": 30, "n_estimators": 1000, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1},
+     "why": "local: raise colsample; history: low lr helps",
+     "source": "local"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"learning_rate": 0.01, "max_depth": 3, "n_estimators": 500, "subsample": 0.8},
+     "why": "explore: untested family, reasonable defaults",
+     "source": "explore"},
+    {"model": "qda",
+     "hyperparameters": {"reg_param": 0.1},
+     "why": "explore: untested family, small regularization",
+     "source": "explore"}
+  ]
+}

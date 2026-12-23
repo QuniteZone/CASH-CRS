@@ -1,0 +1,76 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.0959). Terrain says max_depth 3→5 slightly better, n_estimators higher helps. Catboost is 2nd best family. Exploring untried families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 4,
+        "min_child_weight": 1.4,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.68
+      },
+      "why": "local: depth 3→5 slightly better; testing depth 4 with best subsample",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 800,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.68
+      },
+      "why": "common: higher n_estimators helps; testing 800 with best subsample",
+      "source": "common"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 600,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.68
+      },
+      "why": "history: best config with n_estimators 600 instead of 500",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 1000,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.035
+      },
+      "why": "history: 2nd best family; interpolating between best catboost configs",
+      "source": "history"
+    },
+    {
+      "model": "lda",
+      "hyperparameters": {
+        "shrinkage": "auto",
+        "tol": 0.0001
+      },
+      "why": "explore: untried family; LDA with auto shrinkage for imbalanced data",
+      "source": "explore"
+    }
+  ]
+}
+```

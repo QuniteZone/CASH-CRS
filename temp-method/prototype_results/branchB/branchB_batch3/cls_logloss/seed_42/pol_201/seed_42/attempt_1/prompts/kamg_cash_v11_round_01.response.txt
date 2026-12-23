@@ -1,0 +1,70 @@
+{
+  "analysis": "Best families: catboost (26.21) and extra_trees (26.95). Exploring catboost improvements and extra_trees variations, plus one new family.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 1000,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.05
+      },
+      "why": "History: best model; lower lr, more iters, lower reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 800,
+        "l2_leaf_reg": 10.0,
+        "learning_rate": 0.06
+      },
+      "why": "History: explore depth 6, higher reg, more iters",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 1.0,
+        "max_leaf_nodes": 18704,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 500
+      },
+      "why": "History: combine best ET params with 500 trees",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.9,
+        "max_leaf_nodes": 15000,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 300
+      },
+      "why": "History: explore max_features 0.9, mid leaf nodes",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 7,
+        "max_iter": 500,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 5,
+        "l2_regularization": 0.1
+      },
+      "why": "Explore: untested family, moderate boosting config",
+      "source": "explore"
+    }
+  ]
+}

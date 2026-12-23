@@ -1,0 +1,10 @@
+{
+  "analysis": "Catboost dominates (best MSE 17.41). Pushing depth/iterations further and exploring l2_leaf_reg. Trying ridge as unexplored linear baseline.",
+  "configs": [
+    {"model": "catboost", "hyperparameters": {"border_count": 120, "depth": 10, "iterations": 2000, "l2_leaf_reg": 5.0, "learning_rate": 0.08}, "why": "History: best config with slightly lower l2_reg", "source": "history"},
+    {"model": "catboost", "hyperparameters": {"border_count": 120, "depth": 10, "iterations": 2000, "l2_leaf_reg": 7.0, "learning_rate": 0.08}, "why": "History: best config with slightly higher l2_reg", "source": "history"},
+    {"model": "catboost", "hyperparameters": {"border_count": 120, "depth": 10, "iterations": 2000, "l2_leaf_reg": 6.0, "learning_rate": 0.07}, "why": "History: best config with lower lr for more iters", "source": "history"},
+    {"model": "catboost", "hyperparameters": {"border_count": 120, "depth": 10, "iterations": 2000, "l2_leaf_reg": 6.0, "learning_rate": 0.09}, "why": "History: best config with slightly higher lr", "source": "history"},
+    {"model": "ridge", "hyperparameters": {"alpha": 1.0, "fit_intercept": "True", "solver": "auto", "tol": 0.0001}, "why": "Explore: untested linear baseline for comparison", "source": "explore"}
+  ]
+}

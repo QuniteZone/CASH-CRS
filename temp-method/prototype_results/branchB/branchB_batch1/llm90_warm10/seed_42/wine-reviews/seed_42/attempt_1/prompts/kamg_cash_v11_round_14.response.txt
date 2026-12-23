@@ -1,0 +1,89 @@
+{
+  "analysis": "XGBoost dominates (best=6.4118). LightGBM close (6.426). Exploring xgboost reg_lambda/subsample tweaks and lightgbm variations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.1,
+        "subsample": 0.92
+      },
+      "why": "History: fine-tune reg_lambda between 3.0 and 3.25",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.915
+      },
+      "why": "History: fine-tune subsample between 0.91-0.92",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1700,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "History: test n_estimators=1700 vs 1800",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_samples": 5,
+        "n_estimators": 1800,
+        "num_leaves": 63,
+        "reg_alpha": 0.001,
+        "reg_lambda": 0.35,
+        "subsample": 0.92,
+        "subsample_freq": 1
+      },
+      "why": "History: lower reg_lambda from 0.4 toward 0.3",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_samples": 5,
+        "n_estimators": 1800,
+        "num_leaves": 50,
+        "reg_alpha": 0.001,
+        "reg_lambda": 0.4,
+        "subsample": 0.92,
+        "subsample_freq": 1
+      },
+      "why": "History: try num_leaves=50 between 31 and 63",
+      "source": "history"
+    }
+  ]
+}

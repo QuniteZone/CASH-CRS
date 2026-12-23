@@ -1,0 +1,90 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MSE 235.8). Refining around best config: subsample~0.44, lr=0.3, depth=2, n_est=2000. Exploring lightgbm and hist_gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.435
+      },
+      "why": "History: best trial 71 used subsample=0.44; try 0.435",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 0.75,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.44
+      },
+      "why": "History: best uses min_child_weight=1; try 0.75",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.44
+      },
+      "why": "History: best uses reg_lambda=1; try 2.0 for more reg",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 7,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.44
+      },
+      "why": "History: lightgbm best=609; try more trees + lower subsample",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "early_stopping": "True",
+        "l2_regularization": 0.01,
+        "learning_rate": 0.1,
+        "loss": "squared_error",
+        "max_bins": 255,
+        "max_depth": 2,
+        "max_iter": 2000,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 5,
+        "n_iter_no_change": 10,
+        "validation_fraction": 0.1
+      },
+      "why": "Explore: HGB failed before; retry with early_stopping=True",
+      "source": "explore"
+    }
+  ]
+}
+```

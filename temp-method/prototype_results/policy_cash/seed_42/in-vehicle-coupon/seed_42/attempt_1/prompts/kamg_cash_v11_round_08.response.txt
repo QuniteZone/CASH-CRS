@@ -1,0 +1,84 @@
+{
+  "analysis": "Best family is xgboost (best loss 0.2292). Gradient_boosting also strong. Exploring xgboost refinements and GB variations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.01,
+        "learning_rate": 0.1,
+        "max_depth": 9,
+        "min_child_weight": 0.6,
+        "n_estimators": 700,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.8
+      },
+      "why": "History: fine-tune lr around 0.09-0.12 near best config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.01,
+        "learning_rate": 0.09,
+        "max_depth": 9,
+        "min_child_weight": 0.6,
+        "n_estimators": 700,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.8
+      },
+      "why": "History: try lower colsample_bytree with best params",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.01,
+        "learning_rate": 0.09,
+        "max_depth": 9,
+        "min_child_weight": 0.8,
+        "n_estimators": 700,
+        "reg_alpha": 0.05,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "why": "History: explore higher reg and min_child_weight",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.025,
+        "loss": "log_loss",
+        "max_depth": 5,
+        "max_features": 1.0,
+        "max_leaf_nodes": 63,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 15,
+        "min_samples_split": 2,
+        "n_estimators": 1200,
+        "subsample": 0.85
+      },
+      "why": "History: refine GB best (trial64) with lower lr, more trees",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "criterion": "entropy",
+        "max_depth": 15,
+        "max_features": 0.3,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10,
+        "n_estimators": 500
+      },
+      "why": "Explore: untested family, moderate depth with entropy",
+      "source": "explore"
+    }
+  ]
+}

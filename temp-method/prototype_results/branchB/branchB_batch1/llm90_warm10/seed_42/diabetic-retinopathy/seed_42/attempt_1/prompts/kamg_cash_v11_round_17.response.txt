@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates (best loss 0.4855, C~0.232-0.24, l2, lbfgs). Refining C and trying newton-cg; 2 exploratory MLP configs.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.233, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best 0.232-0.234",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.236, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+     "why": "history: newton-cg competitive at C~0.24",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.234, "fit_intercept": "True", "max_iter": 10000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: newton-cholesky near best; more iters",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 0.0001, "hidden_layer_depth": 2, "learning_rate_init": 0.001, "max_iter": 500, "num_nodes_per_layer": 128},
+     "why": "explore: wider MLP with lower regularization",
+     "source": "explore"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "tanh", "alpha": 0.001, "hidden_layer_depth": 3, "learning_rate_init": 0.005, "max_iter": 500, "num_nodes_per_layer": 64},
+     "why": "explore: deeper tanh MLP for nonlinearity",
+     "source": "explore"}
+  ]
+}

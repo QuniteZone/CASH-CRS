@@ -1,0 +1,128 @@
+# 论文标准 100-iteration 基线重跑（qwen4-35b-a3b，温度 0）
+# 六基线统一 30 数据集 × 3 seeds（42/43/44）× max_iterations=100
+# - RS / BO / AC：不涉及 LLM；沿用旧 100 轮结果（复制到本实验 runs/ 下），本次不重跑。
+# - AMG / LLM-CASH / LB-MCTS：使用 qwen4-35b-a3b，temperature=0.0（thinking off）。
+# 端点：http://210.40.16.205:36542/v1；API key 仅由启动环境变量注入。
+# 30 数据集文件与旧 benchmark_v2 共享子集逐一 sha256 一致（Benchmark V3）。
+
+experiment: paper_30ds_3seeds_b100_qwen4_baselines
+default_preset: all
+seeds:
+- 42
+- 43
+- 44
+
+datasets:
+  all:
+  - default-of-credit-card-clients_42477
+  - 2dplanes-cls
+  - dry-bean
+  - in-vehicle-coupon
+  - online-shoppers
+  - support2
+  - cpu_act_761
+  - delta_ailerons_803
+  - iranian-churn
+  - scene_312
+  - obesity
+  - ova-breast
+  - diabetic-retinopathy
+  - raisin
+  - apartment-rent
+  - wine-reviews
+  - tetouan-power
+  - beijing-pm25
+  - gas-turbine
+  - delays_zurich_transport_42495
+  - superconduct_43174
+  - houses_537
+  - appliances-energy
+  - elevators_216
+  - pol_201
+  - seoul-bike
+  - parkinsons-telemonitoring
+  - airfoil_self_noise_44957
+  - socmob_541
+  - concrete_compressive_strength_44959
+  pilot:
+  - scene_312
+  - pol_201
+  - socmob_541
+
+llm_methods:
+- AMG
+- LLM-CASH
+- LB-MCTS
+
+default_methods:
+- RS
+- BO
+- AC
+- AMG
+- LLM-CASH
+- LB-MCTS
+
+methods:
+  RS:
+    max_iterations: 100
+    timeout_seconds: 36000
+    overrides:
+    - runtime.model_threads=1
+
+  BO:
+    max_iterations: 100
+    timeout_seconds: 36000
+    overrides:
+    - method_options.backend=smac
+    - runtime.model_threads=1
+
+  AC:
+    max_iterations: 100
+    timeout_seconds: 21600
+    overrides:
+    - method_options.allow_target_overlap=false
+    - runtime.model_threads=1
+
+  AMG:
+    max_iterations: 100
+    timeout_seconds: 28800
+    llm: true
+    overrides:
+    - runtime.model_threads=1
+    - method_options.model=qwen4-35b-a3b
+    - method_options.api_base=http://210.40.16.205:36542/v1
+    - method_options.timeout=600
+    - method_options.max_retries=3
+    - method_options.temperature=0.0
+    - method_options.use_feedback=true
+
+  LLM-CASH:
+    max_iterations: 100
+    timeout_seconds: 21600
+    llm: true
+    overrides:
+    - runtime.model_threads=1
+    - method_options.model=qwen4-35b-a3b
+    - method_options.api_base=http://210.40.16.205:36542/v1
+    - method_options.timeout=600
+    - method_options.max_retries=3
+    - method_options.temperature=0.0
+    - method_options.n_configs_per_query=10
+    - method_options.duplicate_retry=2
+    - method_options.random_fill=false
+    - method_options.require_llm_candidates=false
+
+  LB-MCTS:
+    max_iterations: 100
+    timeout_seconds: 36000
+    llm: true
+    overrides:
+    - runtime.model_threads=1
+    - method_options.model=qwen4-35b-a3b
+    - method_options.api_base=http://210.40.16.205:36542/v1
+    - method_options.timeout=600
+    - method_options.max_retries=3
+    - method_options.temperature=0.0
+    - method_options.n_warmup_per_algo=1
+    - method_options.warmup_policy=coverage
+    - method_options.max_trial_seconds=180

@@ -1,0 +1,91 @@
+```json
+{
+  "analysis": "Best families: gradient_boosting (0.5064) and xgboost (0.4905). Exploring around best configs with minor parameter tweaks.",
+  "configs": [
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.02,
+        "loss": "log_loss",
+        "max_depth": 8,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 11,
+        "min_samples_split": 2,
+        "n_estimators": 1000,
+        "subsample": 0.85
+      },
+      "why": "history: best config with min_samples_leaf=11 instead of 12",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.02,
+        "loss": "log_loss",
+        "max_depth": 8,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 12,
+        "min_samples_split": 2,
+        "n_estimators": 1200,
+        "subsample": 0.85
+      },
+      "why": "history: best config with more estimators (1200 vs 1000)",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.0,
+        "learning_rate": 0.015,
+        "max_depth": 6,
+        "min_child_weight": 1.5,
+        "n_estimators": 1600,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "history: best xgboost with n_estimators=1600 between 1500-1800",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.0,
+        "learning_rate": 0.015,
+        "max_depth": 6,
+        "min_child_weight": 1.8,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "history: best xgboost with min_child_weight=1.8 between 1.5-2.0",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.015,
+        "max_depth": 7,
+        "min_child_samples": 22,
+        "n_estimators": 1500,
+        "num_leaves": 31,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: lightgbm with min_child_samples=22 between 20-25",
+      "source": "history"
+    }
+  ]
+}
+```

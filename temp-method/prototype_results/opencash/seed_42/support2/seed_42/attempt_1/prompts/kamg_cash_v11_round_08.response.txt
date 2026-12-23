@@ -1,0 +1,71 @@
+{
+  "analysis": "Catboost dominates (best loss 0.2257). Exploring depth=5, l2_reg~5.5, higher iterations. Extra_trees and xgboost as secondary.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 400,
+        "l2_leaf_reg": 5.5,
+        "learning_rate": 0.04
+      },
+      "why": "History: depth=5 best; more iters at lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 300,
+        "l2_leaf_reg": 5.5,
+        "learning_rate": 0.04
+      },
+      "why": "History: depth=5, l2=5.5 good; lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 250,
+        "l2_leaf_reg": 4.5,
+        "learning_rate": 0.05
+      },
+      "why": "History: best config but lower l2_leaf_reg",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.9,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 4,
+        "min_samples_split": 10,
+        "n_estimators": 500
+      },
+      "why": "History: trial64 best ET; more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.025,
+        "max_depth": 10,
+        "min_child_weight": 1.15,
+        "n_estimators": 200,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "History: trial60 config with 200 estimators",
+      "source": "history"
+    }
+  ]
+}

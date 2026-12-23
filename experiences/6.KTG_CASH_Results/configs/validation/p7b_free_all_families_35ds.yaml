@@ -1,0 +1,86 @@
+# =====================================================================
+# P7'' 消融：把 FREE 的族池放开到全部族（10 数据集 / 50 次 / seed 42）
+# =====================================================================
+# 与 P7' 的唯一差别是 `free_families: 3 → 0`：
+#   P7'  : LLM 只在“已验证配置里最好的前 3 族”内自由写配置；
+#   P7'' : LLM 可以在本任务可用的全部族里挑族并写配置。
+#
+# 这一臂回答“KB 的族先验到底值多少预算”：如果 P7'' ≈ P7'，说明
+# LLM 自己就能排出族名次，KB 只剩覆盖前 10 条的价值；如果 P7'' 明显更差，
+# 就是“族先验是知识层唯一不可替代的结构性优势”的直接证据。
+#
+# 启动：把 --plan/--results-dir 换成本文件与
+#       experiences/6.KTG_CASH_Results/results/ktg_p7b_free_all_families_10ds
+# =====================================================================
+
+experiment: ktg_p7b_free_all_families_35ds
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    - 2dplanes-cls
+    - BachChoralHarmony_4552
+    - cpu_act_761
+    - default-of-credit-card-clients_42477
+    - delta_ailerons_803
+    - diabetic-retinopathy
+    - dota2
+    - dry-bean
+    - in-vehicle-coupon
+    - iranian-churn
+    - obesity
+    - online-shoppers
+    - ova-breast
+    - qsar-oral
+    - raisin
+    - scene_312
+    - students-dropout
+    - support2
+    - airfoil_self_noise_44957
+    - apartment-rent
+    - appliances-energy
+    - beijing-pm25
+    - concrete_compressive_strength_44959
+    - delays_zurich_transport_42495
+    - elevators_216
+    - gas-turbine
+    - house_16H_574
+    - houses_537
+    - parkinsons-telemonitoring
+    - pol_201
+    - seoul-bike
+    - socmob_541
+    - superconduct_43174
+    - tetouan-power
+    - wine-reviews
+
+default_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 50
+    timeout_seconds: 10800
+    profile: default
+    llm: true
+    overrides:
+      - runtime.model_threads=1
+      - second_stage.policy=queue_ladder
+      - second_stage.require_llm=true
+      - method_options.model=deepseek-flash
+      - second_stage.free_temperature=0.8
+      - second_stage.max_tokens=8192
+      - second_stage.n_initial=10
+      - second_stage.n_queue_per_round=4
+      - second_stage.n_perturb_per_round=1
+      - second_stage.n_candidates_per_round=5
+      - second_stage.coverage_evals=12
+      - second_stage.n_free=24
+      # 与 P7' 的唯一差别：
+      - second_stage.free_families=0
+      - second_stage.free_first=true
+      - second_stage.exploit_families=1
+      - second_stage.enable_joint=true
+      - second_stage.joint_after_scale=true
+      - second_stage.joint_order=DEPTH,REG,CAPACITY

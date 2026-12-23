@@ -1,0 +1,86 @@
+{
+  "analysis": "Lightgbm is best family (best loss 0.2268). Focusing 3 configs on lightgbm refinements, 1 on xgboost, 1 exploring libsvm_svc.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 175,
+        "num_leaves": 150,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: try higher num_leaves around best config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.065,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 200,
+        "num_leaves": 130,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: slightly lower lr + more trees + 130 leaves",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 12,
+        "n_estimators": 200,
+        "num_leaves": 120,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: lower min_child_samples for more splits",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 14,
+        "min_child_weight": 0.5,
+        "n_estimators": 1600,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "history: n_estimators between 1500 and 1800",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "kernel": "rbf",
+        "gamma": 0.01,
+        "tol": 0.001
+      },
+      "why": "explore: untested family, rbf kernel with moderate C",
+      "source": "explore"
+    }
+  ]
+}

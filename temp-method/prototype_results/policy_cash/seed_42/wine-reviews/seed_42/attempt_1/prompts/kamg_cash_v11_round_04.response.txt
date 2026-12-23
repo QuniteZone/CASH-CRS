@@ -1,0 +1,82 @@
+{
+  "analysis": "Best family is xgboost (6.4138). Local terrain suggests max_depth 10-23 may help. LightGBM close at 6.4305. Exploring refinements.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 10,
+        "min_child_weight": 3.27,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says max_depth 10-23 better; history: best lr/n_est",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 3.27,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "history: lower lr with more trees may improve further",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 3.27,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.06,
+        "subsample": 0.85
+      },
+      "why": "history: explore subsample 0.85 near best 0.9",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 1500,
+        "num_leaves": 63,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.8
+      },
+      "why": "history: refine best lightgbm with lower lr, more trees",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.45,
+        "learning_rate": 0.035
+      },
+      "why": "history: extend iterations and lower lr from best catboost",
+      "source": "history"
+    }
+  ]
+}

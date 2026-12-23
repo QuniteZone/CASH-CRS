@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 16.87). Refining around best config: lr~0.04, depth=10, iter=2000, l2=3. Exploring lr and l2 fine-tuning.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.0, "learning_rate": 0.045},
+     "why": "Fine-tune lr between 0.04 (best) and 0.05",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 4.0, "learning_rate": 0.04},
+     "why": "Explore l2 between 3 (best) and 5",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.0, "learning_rate": 0.038},
+     "why": "Slightly lower lr near best 0.04",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.0, "learning_rate": 0.042},
+     "why": "Fine-tune lr just above best 0.04",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.03, "max_depth": 10, "min_child_samples": 5, "n_estimators": 2000, "num_leaves": 127, "reg_alpha": 0.01, "reg_lambda": 0.5, "subsample": 0.8},
+     "why": "Lightgbm best was 24.88; try lr=0.03 with min_child=5",
+     "source": "history"}
+  ]
+}
+```

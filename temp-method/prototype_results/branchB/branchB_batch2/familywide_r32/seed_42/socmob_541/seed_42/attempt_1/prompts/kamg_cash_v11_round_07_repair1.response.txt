@@ -1,0 +1,76 @@
+```json
+{
+  "analysis": "Catboost (best MSE=234.67) and xgboost (best MSE=250.56) dominate. Exploring catboost variations around best config and xgboost refinements.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.03
+      },
+      "why": "history: lower LR may improve on best catboost config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 2000,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.05
+      },
+      "why": "history: depth=3 may capture more signal than depth=2",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.05
+      },
+      "why": "common: lower l2_leaf_reg in [0.4,2.5) is better",
+      "source": "common"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.55
+      },
+      "why": "history: subsample 0.5-0.6 sweet spot, try 0.55",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5,
+        "gamma": 0.5
+      },
+      "why": "explore: small gamma may regularize xgboost further",
+      "source": "explore"
+    }
+  ]
+}
+```

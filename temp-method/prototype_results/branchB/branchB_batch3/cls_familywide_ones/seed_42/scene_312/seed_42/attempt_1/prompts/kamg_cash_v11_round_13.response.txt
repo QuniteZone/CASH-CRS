@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Best family is xgboost (loss 0.2530). Terrain suggests max_depth=2 and subsample=0.5-0.6 are better. Lightgbm also strong.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.7, "gamma": 0.0, "learning_rate": 0.05, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 150, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "local: max_depth=2 and subsample=0.5 both better",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.7, "gamma": 0.0, "learning_rate": 0.05, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 200, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.6},
+     "why": "local: max_depth=2 better; test subsample=0.6",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.8, "gamma": 0.0, "learning_rate": 0.05, "max_depth": 3, "min_child_weight": 1.0, "n_estimators": 150, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.6},
+     "why": "local: subsample=0.6 better; explore colsample",
+     "source": "local"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5667, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 50, "n_estimators": 100, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.9, "subsample_freq": 1},
+     "why": "history: min_child_samples=50 untested with n=100",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 20, "n_estimators": 100, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.9, "subsample_freq": 1},
+     "why": "history: explore lower colsample_bytree=0.5",
+     "source": "history"}
+  ]
+}
+```

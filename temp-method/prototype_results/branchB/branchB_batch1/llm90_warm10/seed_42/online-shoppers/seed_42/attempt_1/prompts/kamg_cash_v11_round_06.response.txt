@@ -1,0 +1,85 @@
+{
+  "analysis": "Lightgbm dominates (best loss 0.2526). Refining around lr=0.04, depth=4, leaves=20-25. Exploring random_forest and catboost further.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 4,
+        "min_child_samples": 25,
+        "n_estimators": 700,
+        "num_leaves": 25,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: more trees with best lr/depth/leaves combo",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 4,
+        "min_child_samples": 20,
+        "n_estimators": 500,
+        "num_leaves": 25,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: lower min_child_samples for more splits",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 4,
+        "min_child_samples": 25,
+        "n_estimators": 500,
+        "num_leaves": 25,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: lower reg_lambda for less regularization",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_depth": 15,
+        "max_features": 0.5,
+        "min_samples_leaf": 3,
+        "min_samples_split": 5,
+        "n_estimators": 1000
+      },
+      "why": "history: RF best loss 0.2466; tune leaf/split",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 4,
+        "iterations": 700,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.03
+      },
+      "why": "history: catboost close to lgbm; more iterations",
+      "source": "history"
+    }
+  ]
+}

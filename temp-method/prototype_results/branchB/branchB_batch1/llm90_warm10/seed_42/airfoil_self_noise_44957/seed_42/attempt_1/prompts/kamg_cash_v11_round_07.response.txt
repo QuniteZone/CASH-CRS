@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.035). Refining around depth=9, lr~0.019, l2~0.25. Trying lightgbm and sgd as alternatives.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 233, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.25, "learning_rate": 0.021},
+      "why": "Fine-tune lr between best 0.019 and 0.022",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 233, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.22, "learning_rate": 0.019},
+      "why": "Slightly lower l2 near best 0.25",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 233, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.28, "learning_rate": 0.019},
+      "why": "Slightly higher l2 near best 0.25",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.7, "extra_trees": "False", "learning_rate": 0.02, "max_depth": 9, "min_child_samples": 5, "n_estimators": 2000, "num_leaves": 63, "reg_alpha": 0.01, "reg_lambda": 0.5, "subsample": 0.85},
+      "why": "Tune lightgbm closer to catboost settings",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.0001, "eta0": 0.01, "learning_rate": "optimal", "loss": "squared_error", "penalty": "l2"},
+      "why": "Explore untried family for regression",
+      "source": "explore"
+    }
+  ]
+}

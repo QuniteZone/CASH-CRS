@@ -1,0 +1,76 @@
+{
+  "analysis": "XGBoost dominates (best MSE 261.7). Refining around best config with minor param tweaks; trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 1850,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "subsample": 0.55,
+        "gamma": 0.5
+      },
+      "why": "History: best config; try small gamma for regularization",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.25,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 1850,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "subsample": 0.55
+      },
+      "why": "History: best config; lower LR with high n_estimators",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 1850,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "subsample": 0.55
+      },
+      "why": "History: best config; slightly lower colsample",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0001,
+        "eta0": 0.01,
+        "loss": "squared_error",
+        "penalty": "l2",
+        "learning_rate": "optimal"
+      },
+      "why": "Explore: untested linear model for this regression task",
+      "source": "explore"
+    },
+    {
+      "model": "elastic_net",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "l1_ratio": 0.5,
+        "max_iter": 5000
+      },
+      "why": "Explore: untested family; elastic net for regression",
+      "source": "explore"
+    }
+  ]
+}

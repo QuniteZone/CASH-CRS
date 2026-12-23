@@ -1,0 +1,74 @@
+# =====================================================================
+# KT-CASH（方案 B）小样本对照：RS / CASH-CRS / KT-CASH
+# =====================================================================
+# 目的：在公平口径下检验“规则表 + 任务账本 + LLM 选择”是否比
+# CASH-CRS（队列耗尽即停）和 RS 更好，并定位实现问题。
+#
+# 口径：
+#   * 数据集：3 个分类 + 2 个回归，均为 Config/datasets_benchmark.yaml 中
+#     的小规模基准（运行快，便于迭代）。
+#   * 预算：三者统一 max_iterations = 50。
+#       RS        ：50 次独立随机配置；
+#       CASH-CRS  ：默认检索档（multi_view / 50 / 50 / n_push=2），50 次；
+#       KT-CASH   ：10 条检索初始 + 10 轮 × 4 条（2 规则 + 1 跳转 + 1 探索）。
+#   * 种子：[42]。同一数据划分、同一搜索空间、同一模型线程预算。
+#   * KT-CASH 使用真实 LLM（DeepSeek），需要 --include-llm --confirm-llm-cost
+#     且 shell 中已 export DEEPSEEK_API_KEY。若只想验通路，可另跑
+#     `--set second_stage.ablation=no_llm`（不花 API）。
+#
+# 启动（在项目根目录）：
+#   set -a; source Config/.env.local; set +a
+#   python experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/5.KT_CASH_Results/configs/kt_cash_pilot.yaml \
+#       --runs-dir experiences/5.KT_CASH_Results/runs \
+#       --results-dir experiences/5.KT_CASH_Results/results/kt_cash_pilot \
+#       --include-llm --confirm-llm-cost --workers 5 --llm-workers 5
+# =====================================================================
+
+experiment: kt_cash_pilot
+default_preset: pilot
+seeds: [42]
+
+datasets:
+  all:
+    - ionosphere_59
+    - wholesale-customers_1511
+    - thoracic-surgery_1506
+    - energy_efficiency_44960
+    - concrete_compressive_strength_44959
+  pilot:
+    - ionosphere_59
+    - wholesale-customers_1511
+    - thoracic-surgery_1506
+    - energy_efficiency_44960
+    - concrete_compressive_strength_44959
+
+llm_methods:
+  - KT-CASH
+
+default_methods:
+  - RS
+  - CASH-CRS
+  - KT-CASH
+
+methods:
+  RS:
+    max_iterations: 50
+    timeout_seconds: 7200
+    overrides:
+      - runtime.model_threads=1
+
+  CASH-CRS:
+    max_iterations: 50
+    timeout_seconds: 7200
+    profile: default
+    overrides:
+      - runtime.model_threads=1
+
+  KT-CASH:
+    max_iterations: 50
+    timeout_seconds: 7200
+    profile: default
+    llm: true
+    overrides:
+      - runtime.model_threads=1

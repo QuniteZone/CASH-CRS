@@ -1,0 +1,65 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4586). Exploring higher l2_leaf_reg, lower learning_rate, and deeper depth. Trying untested families for diversity.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 100,
+        "l2_leaf_reg": 30.0,
+        "learning_rate": 0.075
+      },
+      "why": "History: l2_leaf_reg 20 best; probing 30",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 100,
+        "l2_leaf_reg": 20.0,
+        "learning_rate": 0.065
+      },
+      "why": "History: lr 0.075 best; testing 0.065",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 100,
+        "l2_leaf_reg": 20.0,
+        "learning_rate": 0.075
+      },
+      "why": "History: depth 6 best; testing depth 7 with l2=20",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "dual": "False",
+        "fit_intercept": "True",
+        "loss": "squared_hinge",
+        "penalty": "l2",
+        "tol": 0.0001
+      },
+      "why": "Explore: untested family, linear baseline",
+      "source": "explore"
+    },
+    {
+      "model": "multinomial_nb",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "fit_prior": "True"
+      },
+      "why": "Explore: untested family, simple baseline",
+      "source": "explore"
+    }
+  ]
+}
+```

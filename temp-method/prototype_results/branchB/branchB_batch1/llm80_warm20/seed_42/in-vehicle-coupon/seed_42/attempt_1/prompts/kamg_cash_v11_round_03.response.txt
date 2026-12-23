@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "xgboost dominates (best loss 0.2284). Refining around trials 26/28/22. Trying lightgbm and random_forest as unexplored families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_weight": 0.6,
+        "n_estimators": 600,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "common: more n_estimators help; refine around best trial 26",
+      "source": "common"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.87,
+        "gamma": 0.03,
+        "learning_rate": 0.055,
+        "max_depth": 7,
+        "min_child_weight": 0.9,
+        "n_estimators": 450,
+        "reg_alpha": 0.02,
+        "reg_lambda": 2.0,
+        "subsample": 0.87
+      },
+      "why": "history: interpolate between trials 22, 26, 28",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.88,
+        "gamma": 0.08,
+        "learning_rate": 0.045,
+        "max_depth": 8,
+        "min_child_weight": 0.6,
+        "n_estimators": 500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.82
+      },
+      "why": "history: explore lower lr + more trees near best region",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 400,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "explore: lightgbm underperformed with defaults; tune it",
+      "source": "explore"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "criterion": "entropy",
+        "max_depth": 15,
+        "max_features": 0.5,
+        "min_samples_leaf": 3,
+        "min_samples_split": 5,
+        "n_estimators": 500
+      },
+      "why": "explore: random_forest never tried; bagging may help",
+      "source": "explore"
+    }
+  ]
+}
+```

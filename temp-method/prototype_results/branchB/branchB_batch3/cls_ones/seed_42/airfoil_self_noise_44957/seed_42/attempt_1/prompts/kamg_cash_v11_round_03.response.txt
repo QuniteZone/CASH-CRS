@@ -1,0 +1,73 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.397). Refining around best config with depth 10, lr~0.015, l2~0.3-0.5. Trying xgboost and lightgbm as alternatives.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 215,
+        "depth": 10,
+        "iterations": 1200,
+        "l2_leaf_reg": 0.35,
+        "learning_rate": 0.015
+      },
+      "why": "History: refine best trial 38 with slight lr/l2 tweak",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 205,
+        "depth": 10,
+        "iterations": 1100,
+        "l2_leaf_reg": 0.45,
+        "learning_rate": 0.016
+      },
+      "why": "History: explore near best with slightly higher l2",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 225,
+        "depth": 10,
+        "iterations": 1300,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.014
+      },
+      "why": "History: combine best depth=10 with trial 36's low l2",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.01,
+        "learning_rate": 0.02,
+        "max_depth": 7,
+        "min_child_weight": 2.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.01,
+        "reg_lambda": 3.0,
+        "subsample": 0.9
+      },
+      "why": "Local: all single moves worse; try multi-param shift",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.015,
+        "max_depth": 10,
+        "min_child_samples": 10,
+        "n_estimators": 1500,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.85
+      },
+      "why": "Explore: lightgbm best was 4.44; try deeper, more reg",
+      "source": "explore"
+    }
+  ]
+}

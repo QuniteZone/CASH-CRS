@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "Random forest dominates (best loss 0.2262). Exploring min_samples_split=7-10, max_features=0.55-0.6, and extra_trees/lightgbm variants.",
+  "configs": [
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 7,
+        "n_estimators": 300
+      },
+      "why": "History: split 2-6 all tied best; try 7",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 10,
+        "n_estimators": 300
+      },
+      "why": "History: split 2-6 tied; explore higher split",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.55,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 7,
+        "n_estimators": 300
+      },
+      "why": "History: combine best mf=0.55 with split=7",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 3,
+        "n_estimators": 500
+      },
+      "why": "History: extra_trees close to RF best; try split=3",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.005,
+        "max_depth": 5,
+        "min_child_samples": 5,
+        "n_estimators": 1000,
+        "num_leaves": 100,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "Common: higher num_leaves helps; explore 100",
+      "source": "common"
+    }
+  ]
+}
+```

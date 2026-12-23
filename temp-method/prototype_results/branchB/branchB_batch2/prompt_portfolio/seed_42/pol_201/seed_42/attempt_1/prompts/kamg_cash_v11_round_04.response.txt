@@ -1,0 +1,66 @@
+{
+  "analysis": "Catboost dominates (best MSE 20.34). Exploring depth 10, higher iterations, and l2 variations around best config. Trying lightgbm and ridge as new families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 1000,
+        "l2_leaf_reg": 12.0,
+        "learning_rate": 0.05
+      },
+      "why": "history: depth 9 was best; try max depth 10",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 9,
+        "iterations": 1500,
+        "l2_leaf_reg": 12.0,
+        "learning_rate": 0.05
+      },
+      "why": "history: best config with more iterations",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 9,
+        "iterations": 1000,
+        "l2_leaf_reg": 15.0,
+        "learning_rate": 0.04
+      },
+      "why": "history: tune l2 and lr around best config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "n_estimators": 1000,
+        "learning_rate": 0.05,
+        "max_depth": 9,
+        "num_leaves": 63,
+        "min_child_samples": 5,
+        "colsample_bytree": 0.8,
+        "subsample": 0.8,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0
+      },
+      "why": "explore: untested lightgbm with tuned params",
+      "source": "explore"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "fit_intercept": "True"
+      },
+      "why": "explore: simple linear baseline for comparison",
+      "source": "explore"
+    }
+  ]
+}

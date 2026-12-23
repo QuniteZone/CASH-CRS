@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MSE 204.5). Exploring around best config: depth=2, lr=0.05, l2=0.5, iters=1000. Trying variations and one new family.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 1500, "l2_leaf_reg": 0.5, "learning_rate": 0.05},
+     "why": "history: best config with more iterations",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 1000, "l2_leaf_reg": 0.4, "learning_rate": 0.05},
+     "why": "history: fine-tune l2 around 0.5 best",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 1200, "l2_leaf_reg": 0.5, "learning_rate": 0.045},
+     "why": "history: slight lr decrease from 0.05",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 1000, "l2_leaf_reg": 0.3, "learning_rate": 0.06},
+     "why": "history: explore lr up, l2 down from best",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 0.001, "hidden_layer_depth": 2, "learning_rate_init": 0.005, "max_iter": 500, "num_nodes_per_layer": 64},
+     "why": "explore: untried family, moderate net",
+     "source": "explore"}
+  ]
+}

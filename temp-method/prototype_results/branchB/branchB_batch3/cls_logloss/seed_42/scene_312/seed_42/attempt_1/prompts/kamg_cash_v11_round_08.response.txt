@@ -1,0 +1,91 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.1021). Exploring subsample, num_leaves, and learning_rate variations around best config.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 500,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: best config with subsample 0.8 between 0.7 and 1.0",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 500,
+        "num_leaves": 255,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "history: best config with higher num_leaves for capacity",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 600,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "history: lower lr with more estimators and subsample 0.7",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 500,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "history: best config with lower min_child_samples",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 500,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.005
+      },
+      "why": "common: catboost lr 0.005 in optimal range per rules",
+      "source": "common"
+    }
+  ]
+}
+```

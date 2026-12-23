@@ -1,0 +1,72 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.24). Refining around best config: lower l2, higher border_count, tuned lr/iterations. Exploring extra_trees and lightgbm.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 250,
+        "depth": 10,
+        "iterations": 1500,
+        "l2_leaf_reg": 0.03,
+        "learning_rate": 0.014
+      },
+      "why": "History: lower l2 and higher border_count may improve",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 245,
+        "depth": 10,
+        "iterations": 1600,
+        "l2_leaf_reg": 0.04,
+        "learning_rate": 0.015
+      },
+      "why": "History: slight lr increase with more iterations",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 240,
+        "depth": 10,
+        "iterations": 1350,
+        "l2_leaf_reg": 0.06,
+        "learning_rate": 0.013
+      },
+      "why": "History: explore l2 slightly higher, fewer iters",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "n_estimators": 1500,
+        "max_depth": 20,
+        "max_features": 0.7,
+        "min_samples_leaf": 2,
+        "bootstrap": "True"
+      },
+      "why": "Explore: best extra_trees was 3.33, try deeper",
+      "source": "explore"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "True",
+        "learning_rate": 0.008,
+        "max_depth": 10,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 80,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.9
+      },
+      "why": "Common: lower lr and more leaves for lightgbm",
+      "source": "common"
+    }
+  ]
+}
+```

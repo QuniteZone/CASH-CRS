@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4598). Exploring depth 7-8 with lower lr, higher l2_reg, and more iterations. XGBoost terrain suggests higher depth.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 500, "l2_leaf_reg": 4.31, "learning_rate": 0.02},
+     "why": "history: depth 7-8 promising, lower lr helps",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 8, "iterations": 400, "l2_leaf_reg": 4.31, "learning_rate": 0.025},
+     "why": "history: depth 8 good, fine-tune lr between 0.02-0.03",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 400, "l2_leaf_reg": 8.0, "learning_rate": 0.03},
+     "why": "common: higher l2_reg may improve regularization",
+     "source": "common"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.55, "gamma": 0, "learning_rate": 0.029, "max_depth": 30, "min_child_weight": 1.15, "n_estimators": 100, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.7},
+     "why": "local: terrain says higher max_depth is better",
+     "source": "local"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 600, "l2_leaf_reg": 4.31, "learning_rate": 0.02},
+     "why": "history: depth 7 with more iterations at low lr",
+     "source": "history"}
+  ]
+}
+```

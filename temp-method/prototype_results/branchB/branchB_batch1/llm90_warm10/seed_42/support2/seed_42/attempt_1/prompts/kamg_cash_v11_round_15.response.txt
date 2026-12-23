@@ -1,0 +1,86 @@
+```json
+{
+  "analysis": "Random forest dominates (best loss 0.4579). Exploring min_samples_split=9, max_features=0.6, and lightgbm variations.",
+  "configs": [
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 9,
+        "n_estimators": 300
+      },
+      "why": "History: min_samples_split=9 not yet tested; nearby 7-8 are best",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.6,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 7,
+        "n_estimators": 300
+      },
+      "why": "History: max_features=0.6 with split=7 untested; 0.5 is best",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 7,
+        "n_estimators": 500
+      },
+      "why": "History: n_estimators=500 with split=7 untested; 300 is best",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.005,
+        "max_depth": 5,
+        "min_child_samples": 5,
+        "n_estimators": 1000,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "History: lightgbm 2nd best family; subsample=0.9 untested",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.005,
+        "max_depth": 6,
+        "min_child_samples": 5,
+        "n_estimators": 1000,
+        "num_leaves": 80,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "History: deeper tree with more leaves; max_depth=6 untested",
+      "source": "history"
+    }
+  ]
+}
+```

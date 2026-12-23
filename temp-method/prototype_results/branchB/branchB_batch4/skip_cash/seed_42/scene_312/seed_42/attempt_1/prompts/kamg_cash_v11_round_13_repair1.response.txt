@@ -1,0 +1,82 @@
+```json
+{
+  "analysis": "MLP best (loss 0.0979); lightgbm second (0.1021). Terrain suggests raising colsample_bytree and lowering lr for lightgbm. Exploring MLP lr and libsvm_svc.",
+  "configs": [
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.0045,
+        "max_iter": 700,
+        "num_nodes_per_layer": 192
+      },
+      "why": "history: best config with higher max_iter",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.005,
+        "max_iter": 1000,
+        "num_nodes_per_layer": 192
+      },
+      "why": "history: best config with longer training",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.008,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 1500,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "local: terrain favors higher colsample, lower lr",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.012,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "local: terrain direction with moderate lr",
+      "source": "local"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 50.0,
+        "gamma": 0.0005,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.0001
+      },
+      "why": "explore: between best libsvm configs",
+      "source": "explore"
+    }
+  ]
+}
+```

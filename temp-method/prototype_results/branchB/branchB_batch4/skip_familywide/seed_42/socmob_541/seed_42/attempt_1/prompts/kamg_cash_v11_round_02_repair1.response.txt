@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "Best families: xgboost (283.1) and extra_trees (305.0). Exploring xgboost variants around best config, extra_trees with more trees, and hist_gradient_boosting as new family.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.2,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: best xgboost config; common: more trees help, lower LR may refine",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: best config; explore lower colsample for regularization",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.6,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 20
+      },
+      "why": "History: best extra_trees; common: more trees help in this range",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.7,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 15
+      },
+      "why": "History: explore between best configs (0.6 and 0.75 features)",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "max_iter": 500,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 5
+      },
+      "why": "Explore: untried family, similar to gradient_boosting which scored 617",
+      "source": "explore"
+    }
+  ]
+}
+```

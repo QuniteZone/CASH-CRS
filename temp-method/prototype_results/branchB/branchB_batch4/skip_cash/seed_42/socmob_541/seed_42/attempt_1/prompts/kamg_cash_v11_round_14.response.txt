@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 159). Refining around best config (depth=2, lr=0.05, l2=0.1, iter=2000). Exploring lightgbm and libsvm_svc.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.08, "learning_rate": 0.05},
+     "why": "History: l2=0.1 best; try 0.08 between 0.05 and 0.1",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.1, "learning_rate": 0.048},
+     "why": "History: lr=0.05 best; fine-tune slightly lower",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.15, "learning_rate": 0.05},
+     "why": "History: l2=0.1 best; try 0.15 nearby",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 1, "extra_trees": "False", "learning_rate": 0.05, "max_depth": 2, "min_child_samples": 5, "n_estimators": 2000, "num_leaves": 7, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.8},
+     "why": "History: lightgbm best 455; reduce num_leaves to 7",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 10, "epsilon": 0.01, "gamma": 0.01, "kernel": "rbf", "max_iter": 5000, "tol": 0.0001},
+     "why": "Explore: untested family; moderate C and gamma for small data",
+     "source": "explore"}
+  ]
+}
+```

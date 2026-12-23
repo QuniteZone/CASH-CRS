@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "LightGBM best family (loss 0.1062). Terrain suggests raising colsample_bytree and lowering learning_rate. MLP second best. Exploring adaboost.",
+  "configs": [
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.65, "extra_trees": "True", "learning_rate": 0.03, "max_depth": -1, "min_child_samples": 30, "n_estimators": 300, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0},
+     "why": "local: raise colsample + lower lr from best config",
+     "source": "local"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5, "extra_trees": "True", "learning_rate": 0.05, "max_depth": -1, "min_child_samples": 30, "n_estimators": 500, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0},
+     "why": "history: more trees with best lr/colsample combo",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.65, "extra_trees": "True", "learning_rate": 0.05, "max_depth": -1, "min_child_samples": 20, "n_estimators": 300, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0},
+     "why": "local: raise colsample, lower min_child_samples",
+     "source": "local"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 1e-06, "early_stopping": "train", "hidden_layer_depth": 2, "learning_rate_init": 0.006, "max_iter": 300, "num_nodes_per_layer": 64},
+     "why": "history: try smaller network around best mlp config",
+     "source": "history"},
+    {"model": "adaboost",
+     "hyperparameters": {"learning_rate": 0.1, "max_depth": 2, "n_estimators": 200},
+     "why": "explore: untried family, moderate depth boosting",
+     "source": "explore"}
+  ]
+}
+```

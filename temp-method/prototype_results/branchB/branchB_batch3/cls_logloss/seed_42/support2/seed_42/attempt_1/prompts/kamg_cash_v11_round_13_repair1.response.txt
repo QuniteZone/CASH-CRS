@@ -1,0 +1,65 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4575). Refining around l2_leaf_reg~2.8, lr~0.048, depth=6. Trying untested families for diversity.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 210,
+        "l2_leaf_reg": 2.8,
+        "learning_rate": 0.047
+      },
+      "why": "History: best trial 87 had lr=0.048; trying lr=0.047",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 220,
+        "l2_leaf_reg": 2.8,
+        "learning_rate": 0.048
+      },
+      "why": "History: trial 87 best loss; testing more iterations",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 2.78,
+        "learning_rate": 0.048
+      },
+      "why": "History: fine-tuning l2_leaf_reg near 2.8 sweet spot",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 215,
+        "l2_leaf_reg": 2.82,
+        "learning_rate": 0.0485
+      },
+      "why": "History: interpolating between top trials 87 and 56",
+      "source": "history"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 1.0,
+        "loss": "hinge",
+        "max_iter": 1000
+      },
+      "why": "Explore: untested family, linear model for imbalanced data",
+      "source": "explore"
+    }
+  ]
+}
+```

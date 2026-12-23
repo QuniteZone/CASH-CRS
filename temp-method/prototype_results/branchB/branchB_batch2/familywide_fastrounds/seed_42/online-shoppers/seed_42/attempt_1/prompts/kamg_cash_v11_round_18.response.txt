@@ -1,0 +1,89 @@
+```json
+{
+  "analysis": "xgboost dominates (best loss 0.2466). Refining around best config: colsample_bytree, min_child_weight, n_estimators. Exploring gradient_boosting and lightgbm.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.93,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.7,
+        "n_estimators": 300,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "history: colsample 0.95 improved; try 0.93",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.8,
+        "n_estimators": 300,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "history: colsample 0.95+min_cw 1.7 best; try cw 1.8",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.7,
+        "n_estimators": 350,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "history: colsample 0.95 best; try more trees",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.05,
+        "loss": "log_loss",
+        "max_depth": 3,
+        "max_features": 1,
+        "min_impurity_decrease": 0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "n_estimators": 500,
+        "subsample": 0.75
+      },
+      "why": "history: gb close to xgb; try more estimators",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_samples": 20,
+        "n_estimators": 300,
+        "num_leaves": 15,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "explore: lightgbm with xgb-like params, shallow",
+      "source": "explore"
+    }
+  ]
+}
+```

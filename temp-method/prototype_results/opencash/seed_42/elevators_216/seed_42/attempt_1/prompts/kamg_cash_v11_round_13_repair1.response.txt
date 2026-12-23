@@ -1,0 +1,74 @@
+```json
+{
+  "analysis": "Best families are mlp and catboost (tied at mse=0.0000, mae=0.0015). Refining around their best configs with small perturbations.",
+  "configs": [
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "hidden_layer_depth": 3,
+        "learning_rate_init": 0.00035,
+        "max_iter": 1000,
+        "num_nodes_per_layer": 256
+      },
+      "why": "history: fine-tune lr_init between 0.0003 and 0.0004",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "hidden_layer_depth": 3,
+        "learning_rate_init": 0.0003,
+        "max_iter": 1000,
+        "num_nodes_per_layer": 448
+      },
+      "why": "history: explore nodes between 384 and 512",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 130,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 7.8,
+        "learning_rate": 0.044
+      },
+      "why": "history: fine-tune l2_leaf_reg near best 7.0-8.0",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 135,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.2,
+        "learning_rate": 0.044
+      },
+      "why": "history: fine-tune l2_leaf_reg and border_count",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.011,
+        "max_depth": 7,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 100,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.9,
+        "subsample": 0.8
+      },
+      "why": "history: fine-tune lr_init near best 0.01-0.012",
+      "source": "history"
+    }
+  ]
+}
+```

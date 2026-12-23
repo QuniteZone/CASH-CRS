@@ -1,0 +1,85 @@
+{
+  "analysis": "Best families are xgboost (6.4111) and lightgbm (6.4131). Proposing refinements around both, plus one catboost exploration.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.05,
+        "subsample": 0.9
+      },
+      "why": "history: interpolate min_child_weight between 2 and 4",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "history: try lower reg_lambda around best config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_samples": 25,
+        "n_estimators": 1000,
+        "num_leaves": 63,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.5,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: best lightgbm config, slight colsample tweak",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.045,
+        "max_depth": 5,
+        "min_child_samples": 22,
+        "n_estimators": 1200,
+        "num_leaves": 63,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.5,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: fine-tune lr and min_child_samples near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1500,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.03
+      },
+      "why": "explore: lower l2_reg and depth, more iterations",
+      "source": "explore"
+    }
+  ]
+}

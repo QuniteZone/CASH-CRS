@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 17.19). Refining around depth=10, lr~0.025-0.03, l2~2-3. Exploring xgboost and mlp.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.0, "learning_rate": 0.025},
+     "why": "History: best l2=2-3, lr=0.025-0.03; try l2=2 with lr=0.025",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.5, "learning_rate": 0.03},
+     "why": "History: combine best l2=2.5 with best lr=0.03",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 1.5, "learning_rate": 0.028},
+     "why": "History: explore lower l2 near best region",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"n_estimators": 2000, "learning_rate": 0.03, "max_depth": 10, "subsample": 0.8, "colsample_bytree": 0.8, "reg_lambda": 3, "min_child_weight": 2},
+     "why": "Explore: xgboost with catboost-like params, more regularization",
+     "source": "explore"},
+    {"model": "mlp",
+     "hyperparameters": {"hidden_layer_depth": 3, "num_nodes_per_layer": 128, "learning_rate_init": 0.001, "max_iter": 500, "alpha": 0.001, "activation": "relu"},
+     "why": "Explore: untried family, deeper net with regularization",
+     "source": "explore"}
+  ]
+}
+```

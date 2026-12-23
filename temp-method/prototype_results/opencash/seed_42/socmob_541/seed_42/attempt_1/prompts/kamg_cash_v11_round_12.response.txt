@@ -1,0 +1,88 @@
+```json
+{
+  "analysis": "XGBoost dominates (best MSE 256.64). Exploring reg_alpha, gamma, colsample variations around best config; trying lightgbm with tuned params.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.35,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "history: small reg_alpha untested; may regularize further",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.1,
+        "learning_rate": 0.35,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "explore: small gamma untested; may prune weak splits",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.35,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "explore: colsample 0.9 untested; adds feature randomness",
+      "source": "explore"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_samples": 5,
+        "n_estimators": 1500,
+        "num_leaves": 4,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "history: lightgbm 2nd-best family; reg_alpha=0 untested",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.35,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.5,
+        "subsample": 0.5
+      },
+      "why": "history: reg_lambda 1.5 between tested 1 and 2",
+      "source": "history"
+    }
+  ]
+}
+```

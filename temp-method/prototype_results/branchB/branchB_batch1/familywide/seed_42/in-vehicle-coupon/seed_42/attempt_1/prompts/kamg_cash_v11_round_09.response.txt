@@ -1,0 +1,81 @@
+```json
+{
+  "analysis": "LightGBM best (0.4973). Refine around trial 65/68 with minor tweaks; explore liblinear_svc and libsvm_svc.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.065,
+        "max_depth": -1,
+        "min_child_samples": 45,
+        "n_estimators": 350,
+        "num_leaves": 100,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.7,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: interpolate between best trials 65/68",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 300,
+        "num_leaves": 110,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.7,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: best config with num_leaves 100→110",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 400,
+        "num_leaves": 100,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: best config with lower reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "penalty": "l2",
+        "loss": "squared_hinge"
+      },
+      "why": "Explore: untested linear SVC family",
+      "source": "explore"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "kernel": "rbf",
+        "gamma": 0.1
+      },
+      "why": "Explore: untested RBF SVM family",
+      "source": "explore"
+    }
+  ]
+}
+```

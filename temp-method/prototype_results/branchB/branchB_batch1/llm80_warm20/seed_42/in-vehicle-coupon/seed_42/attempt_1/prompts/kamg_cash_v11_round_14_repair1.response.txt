@@ -1,0 +1,35 @@
+{
+  "analysis": "Xgboost dominates (best loss 0.4879-0.4923). Fine-tuning around best config with small param perturbations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.85, "gamma": 0.05, "learning_rate": 0.055, "max_depth": 8, "min_child_weight": 0.7, "n_estimators": 270, "reg_alpha": 0.0, "reg_lambda": 1.9, "subsample": 0.85},
+      "why": "History: reg_lambda 1.85 improved; try 1.9 at n=270",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.85, "gamma": 0.05, "learning_rate": 0.055, "max_depth": 8, "min_child_weight": 0.7, "n_estimators": 270, "reg_alpha": 0.0, "reg_lambda": 1.8, "subsample": 0.83},
+      "why": "History: subsample 0.85 best; test 0.83 nearby",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.85, "gamma": 0.05, "learning_rate": 0.055, "max_depth": 8, "min_child_weight": 0.75, "n_estimators": 270, "reg_alpha": 0.0, "reg_lambda": 1.85, "subsample": 0.85},
+      "why": "History: combine min_cw 0.75 with reg_lambda 1.85",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.85, "gamma": 0.045, "learning_rate": 0.055, "max_depth": 8, "min_child_weight": 0.7, "n_estimators": 270, "reg_alpha": 0.0, "reg_lambda": 1.85, "subsample": 0.85},
+      "why": "History: gamma 0.055 hurt; try 0.045 with reg_lambda 1.85",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 200, "depth": 7, "iterations": 350, "l2_leaf_reg": 1.2, "learning_rate": 0.05},
+      "why": "History: catboost 2nd best family; tune l2_leaf_reg",
+      "source": "history"
+    }
+  ]
+}

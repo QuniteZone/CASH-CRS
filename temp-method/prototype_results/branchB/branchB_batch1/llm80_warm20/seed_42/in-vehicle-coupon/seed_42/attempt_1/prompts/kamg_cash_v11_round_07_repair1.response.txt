@@ -1,0 +1,81 @@
+```json
+{
+  "analysis": "Best family is xgboost (23 evals, best loss 0.2272). Refining around trial 48/50 with minor tweaks; trying lightgbm and bernoulli_nb as explorations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 350,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.85
+      },
+      "why": "history: trial 48 best; try n_est=350 between 300 and 400",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.65,
+        "n_estimators": 400,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.85
+      },
+      "why": "history: trial 48 best; fine-tune min_child_weight",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 400,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "history: trial 48 best; try higher reg_lambda=2.0",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 400,
+        "num_leaves": 63,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "explore: lightgbm only 2 evals; try xgboost-like params",
+      "source": "explore"
+    },
+    {
+      "model": "bernoulli_nb",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "binarize": 0.5,
+        "fit_prior": "True"
+      },
+      "why": "explore: bernoulli_nb never evaluated on this dataset",
+      "source": "explore"
+    }
+  ]
+}
+```

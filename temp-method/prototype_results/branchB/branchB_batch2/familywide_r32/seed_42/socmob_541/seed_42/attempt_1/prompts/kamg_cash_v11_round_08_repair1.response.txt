@@ -1,0 +1,73 @@
+```json
+{
+  "analysis": "Catboost is best family (169.77). Exploring l2_leaf_reg lower, learning_rate variations, and depth tweaks around best config. Adding lightgbm exploration.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.05
+      },
+      "why": "history: best config had l2=1; try lower l2",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.1,
+        "learning_rate": 0.05
+      },
+      "why": "history: explore even lower l2_leaf_reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.04
+      },
+      "why": "history: best config l2=1; try lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.04
+      },
+      "why": "history: combine lower l2 and lower lr",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 15,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5,
+        "subsample_freq": 1
+      },
+      "why": "common: num_leaves 14-37 better; explore",
+      "source": "common"
+    }
+  ]
+}
+```

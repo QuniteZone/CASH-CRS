@@ -1,0 +1,71 @@
+{
+  "analysis": "Catboost dominates (trials 29,31,32,33 all mae=0.0015). Refining around best configs; xgboost trial 34 as secondary.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 160,
+        "depth": 8,
+        "iterations": 1500,
+        "l2_leaf_reg": 2.5,
+        "learning_rate": 0.035
+      },
+      "why": "history: refine best trial 32 with more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 180,
+        "depth": 7,
+        "iterations": 1300,
+        "l2_leaf_reg": 4.0,
+        "learning_rate": 0.045
+      },
+      "why": "history: interpolate trials 31 and 32",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 220,
+        "depth": 6,
+        "iterations": 1800,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.02
+      },
+      "why": "history: extend trial 33 with lower lr",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "gamma": 0.0,
+        "learning_rate": 0.012,
+        "max_depth": 9,
+        "min_child_weight": 8.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.005,
+        "reg_lambda": 2.5,
+        "subsample": 0.55
+      },
+      "why": "history: refine trial 34 with more trees",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.03,
+        "max_depth": 8,
+        "max_iter": 1200,
+        "max_leaf_nodes": 64,
+        "min_samples_leaf": 5,
+        "l2_regularization": 1.0,
+        "early_stopping": "True"
+      },
+      "why": "explore: untested GBM family with tuned params",
+      "source": "explore"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+# P7 冒烟：两个数据集，验证 FREE 通道真的接上、且失败时能落回确定性算子
+#   obesity   —— v4.3 的赢家在队列里（extra_trees），FREE 应至少不破坏它；
+#   seoul-bike —— v4.3 在这里被队列误导（RS@100=0.7916 > KTG@50=0.7759），
+#                是 FREE 最该体现价值的地方。
+# 冒烟只验机制：free_status 里应有 accepted，free_changed 记录每次改动参数数，
+# 且 total served 仍为 50。
+experiment: ktg_p7_smoke
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    - obesity
+    - seoul-bike
+
+default_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 50
+    timeout_seconds: 10800
+    profile: default
+    llm: true
+    overrides:
+      - runtime.model_threads=1
+      - second_stage.policy=queue_ladder
+      - second_stage.require_llm=true
+      - method_options.model=deepseek-flash
+      - second_stage.free_temperature=0.8
+      - second_stage.max_tokens=8192
+      - second_stage.n_initial=10
+      - second_stage.n_queue_per_round=4
+      - second_stage.n_perturb_per_round=1
+      - second_stage.n_candidates_per_round=5
+      - second_stage.coverage_evals=12
+      - second_stage.n_free=24
+      - second_stage.free_families=3
+      - second_stage.free_first=true
+      - second_stage.exploit_families=1
+      - second_stage.enable_joint=true
+      - second_stage.joint_after_scale=true
+      - second_stage.joint_order=DEPTH,REG,CAPACITY

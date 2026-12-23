@@ -1,0 +1,83 @@
+{
+  "analysis": "XGBoost dominates (48 evals, best mae=0.0016). Refining around best config; exploring gradient_boosting and mlp.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 15,
+        "n_estimators": 1200,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52,
+        "min_child_weight": 14.5
+      },
+      "why": "history: fine-tune min_child_weight near best 15",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 15,
+        "n_estimators": 1200,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52,
+        "colsample_bytree": 0.775
+      },
+      "why": "history: fine-tune colsample_bytree near best 0.78",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 15,
+        "n_estimators": 1200,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52,
+        "learning_rate": 0.0155
+      },
+      "why": "history: fine-tune learning_rate near best 0.016",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.015,
+        "max_depth": 11,
+        "n_estimators": 1200,
+        "subsample": 0.52,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 10,
+        "loss": "squared_error"
+      },
+      "why": "explore: untested family, mirroring xgboost best",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "hidden_layer_depth": 3,
+        "num_nodes_per_layer": 128,
+        "learning_rate_init": 0.001,
+        "max_iter": 500,
+        "alpha": 0.0001,
+        "activation": "relu"
+      },
+      "why": "explore: untested family, moderate MLP config",
+      "source": "explore"
+    }
+  ]
+}

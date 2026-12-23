@@ -1,0 +1,82 @@
+{
+  "analysis": "XGBoost and LightGBM dominate. Terrain says all single-param moves from best are worse. Exploring nearby multi-param tweaks and untested families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 0.5,
+        "n_estimators": 1500,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.85
+      },
+      "why": "History: accuracy still improving with more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 0.3,
+        "n_estimators": 1200,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.85
+      },
+      "why": "History: lower min_child_weight may help",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 500,
+        "num_leaves": 110,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.7,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: num_leaves=110 untested with n=500",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.055,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 500,
+        "num_leaves": 100,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.7,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: lr=0.055 with more estimators",
+      "source": "history"
+    },
+    {
+      "model": "multinomial_nb",
+      "hyperparameters": {
+        "alpha": 1,
+        "fit_prior": "True"
+      },
+      "why": "Explore: multinomial_nb never tested",
+      "source": "explore"
+    }
+  ]
+}

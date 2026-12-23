@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MSE 151). Fine-tuning l2_leaf_reg and learning_rate around best. Exploring untried families.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.02, "learning_rate": 0.047},
+     "why": "History: lr=0.047 untested with best l2=0.02",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.021, "learning_rate": 0.048},
+     "why": "History: fine-tune l2 between 0.02 and 0.022",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.017, "learning_rate": 0.048},
+     "why": "History: fine-tune l2 between 0.015 and 0.018",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 1, "epsilon": 0.0001, "loss": "squared_epsilon_insensitive", "tol": 0.0001},
+     "why": "Explore: untried linear family for regression",
+     "source": "explore"},
+    {"model": "passive_aggressive",
+     "hyperparameters": {"C": 1, "loss": "squared_epsilon_insensitive", "max_iter": 1000, "tol": 0.0001},
+     "why": "Explore: untried online linear model",
+     "source": "explore"}
+  ]
+}

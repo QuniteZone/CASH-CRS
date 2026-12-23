@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "LDA (0.5703) and SGD (0.5758) are best families. LDA has only 1 eval—explore more. CatBoost explored heavily. Try untested families.",
+  "configs": [
+    {
+      "model": "lda",
+      "hyperparameters": {"shrinkage": "auto", "tol": 0.001},
+      "why": "history: best family; vary tol for robustness",
+      "source": "history"
+    },
+    {
+      "model": "lda",
+      "hyperparameters": {"shrinkage": "manual", "shrinkage_factor": 0.3, "tol": 0.01},
+      "why": "history: explore manual shrinkage on best family",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.001, "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "eta0": 0.01, "tol": 0.01},
+      "why": "history: 2nd best family; try log_loss+l2",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.05, "max_iter": 200, "max_leaf_nodes": 31, "min_samples_leaf": 10, "l2_regularization": 0.1},
+      "why": "explore: untested family, strong for tabular data",
+      "source": "explore"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.5, "penalty": "l2", "solver": "lbfgs", "max_iter": 5000},
+      "why": "explore: untested family, simple linear baseline",
+      "source": "explore"
+    }
+  ]
+}
+```

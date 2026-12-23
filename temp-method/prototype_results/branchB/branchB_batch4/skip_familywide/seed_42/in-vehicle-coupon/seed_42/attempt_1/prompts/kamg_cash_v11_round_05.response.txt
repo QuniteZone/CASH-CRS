@@ -1,0 +1,85 @@
+{
+  "analysis": "Best families: xgboost (0.2300) and lightgbm (0.2296). Terrain suggests xgboost max_depth 10-23 and lightgbm num_leaves 97-255.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.04,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 700,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "local: max_depth 10-23 better than 6",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.04,
+        "max_depth": 12,
+        "min_child_weight": 1.0,
+        "n_estimators": 700,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "local: max_depth 10-23 better than 6",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 1000,
+        "num_leaves": 127,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "local: num_leaves 97-255 better than 37-97",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 1000,
+        "num_leaves": 255,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "local: num_leaves 97-255 better than 37-97",
+      "source": "local"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 800,
+        "l2_leaf_reg": 0.1,
+        "learning_rate": 0.01
+      },
+      "why": "common: lower l2_leaf_reg, higher lr",
+      "source": "common"
+    }
+  ]
+}

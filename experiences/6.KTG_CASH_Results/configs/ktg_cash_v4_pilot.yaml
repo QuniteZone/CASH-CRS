@@ -1,0 +1,66 @@
+# =====================================================================
+# KTG-CASH v4 试点（10 个数据集，50 次评估）
+# =====================================================================
+# 相对 v3 的两处改动（诊断见 问题诊断_为什么打不过AMG方法.md §8）：
+#
+#   1) 预算形状：覆盖 → 收敛 → 深挖
+#        v3: 10 初始 + 32 队列续取（5 个族摊平）+ 8 单参数动作
+#        v4: 10 初始 + ≤12 覆盖（每族≤4 条）+ ≥28 深挖（收敛到验证分最好的
+#            2 个族，在族内最优上连续迭代）
+#   2) 联合算子：CAPACITY（树数×2 且 学习率÷2）、DEPTH（深度/叶子数↑）、
+#      REG（l2/叶子粒度），每档 3 个强度；单参数 SCALE/PERTURB 降级为兜底。
+#
+# 试点口径：5 个 v3 输掉的数据集 + 5 个 v3 已经赢/接近的数据集，用来同时
+# 检查“能抢回多少”和“会不会回退”。其余口径（profile=default、50 次、
+# 同一检索队列、同一验证集选择）与 v3 完全一致。
+#
+# 启动（在项目根目录）：
+#   set -a; source Config/.env.local; set +a
+#   export PYTHONNOUSERSITE=1
+#   nohup python experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/6.KTG_CASH_Results/configs/ktg_cash_v4_pilot.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/6.KTG_CASH_Results/runs \
+#       --results-dir experiences/6.KTG_CASH_Results/results/ktg_cash_v4_pilot \
+#       --methods KTG-CASH --workers 10 \
+#       > experiences/6.KTG_CASH_Results/logs/ktg_cash_v4_pilot.log 2>&1 &
+# =====================================================================
+
+experiment: ktg_cash_v4_pilot
+default_preset: pilot
+seeds: [42]
+
+datasets:
+  pilot:
+    # ── v3 输给五方法最优的回归数据集 ──
+    - house_16H_574
+    - delays_zurich_transport_42495
+    - beijing-pm25
+    - concrete_compressive_strength_44959
+    # ── v3 输掉的分类数据集（AC / LLM-CASH 赢）──
+    - in-vehicle-coupon
+    # ── v3 已经赢或只差一点的数据集（回退检查）──
+    - appliances-energy
+    - tetouan-power
+    - airfoil_self_noise_44957
+    - dry-bean
+    - obesity
+
+default_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 50
+    timeout_seconds: 21600
+    profile: default
+    llm: false
+    overrides:
+      - runtime.model_threads=1
+      # v4 预算形状与联合算子（方法配置默认仍是 v3，便于复现旧结果）
+      #   coverage：按族轮转取队列（每族先取融合分最高的一条），每族最多
+      #   再取 2 条；初始 10 条本身已覆盖 ≤2 条/族，所以每族总计 ≤4 条。
+      - second_stage.coverage_evals=12
+      - second_stage.coverage_family_cap=2
+      - second_stage.exploit_families=2
+      - second_stage.enable_joint=true

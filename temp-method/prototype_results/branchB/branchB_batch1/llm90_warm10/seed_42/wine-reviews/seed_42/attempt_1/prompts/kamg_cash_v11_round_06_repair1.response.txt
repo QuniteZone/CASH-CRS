@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "XGBoost dominates (best MSE 6.4118). Fine-tuning around best config with minor param tweaks; exploring lightgbm and gradient_boosting.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.65, "gamma": 0.0005, "learning_rate": 0.035, "max_depth": 5, "min_child_weight": 4.75, "n_estimators": 1800, "reg_alpha": 0.0001, "reg_lambda": 3.0, "subsample": 0.92},
+     "why": "history: fine-tune min_child_weight near best 4.5-5.0",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.6, "gamma": 0.0005, "learning_rate": 0.035, "max_depth": 5, "min_child_weight": 5.0, "n_estimators": 1800, "reg_alpha": 0.0001, "reg_lambda": 3.0, "subsample": 0.92},
+     "why": "history: explore colsample_bytree 0.6 vs best 0.65",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.65, "gamma": 0.0005, "learning_rate": 0.035, "max_depth": 5, "min_child_weight": 5.0, "n_estimators": 1800, "reg_alpha": 0.0001, "reg_lambda": 3.0, "subsample": 0.93},
+     "why": "history: fine-tune subsample between 0.92 and 0.95",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.65, "learning_rate": 0.035, "max_depth": 5, "min_child_samples": 5, "n_estimators": 1800, "num_leaves": 31, "reg_alpha": 0.0001, "reg_lambda": 3.0, "subsample": 0.92},
+     "why": "explore: lightgbm with xgboost-like params, low min_child",
+     "source": "explore"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"criterion": "friedman_mse", "learning_rate": 0.035, "loss": "squared_error", "max_depth": 5, "max_features": 0.65, "min_impurity_decrease": 0.0, "min_samples_leaf": 5, "min_samples_split": 2, "n_estimators": 1800, "subsample": 0.92},
+     "why": "history: add max_features=0.65 to best GB config",
+     "source": "history"}
+  ]
+}
+```

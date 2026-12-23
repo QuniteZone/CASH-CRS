@@ -1,0 +1,76 @@
+```json
+{
+  "analysis": "Catboost dominates (42 evals, best loss). Refining around best config (depth=7, lr~0.037, l2~9, iter~1900). LightGBM also strong. Trying MLP as untested family.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 140,
+        "depth": 7,
+        "iterations": 1900,
+        "l2_leaf_reg": 11.0,
+        "learning_rate": 0.037
+      },
+      "why": "History: best config; exploring higher l2_leaf_reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 135,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 9.0,
+        "learning_rate": 0.035
+      },
+      "why": "History: near-best; slightly lower lr, more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 145,
+        "depth": 7,
+        "iterations": 1950,
+        "l2_leaf_reg": 8.0,
+        "learning_rate": 0.039
+      },
+      "why": "History: near-best; slightly higher lr, more iters",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.01,
+        "max_depth": 7,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 60,
+        "reg_alpha": 0.005,
+        "reg_lambda": 0.5,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: trial 85 strong; lower lr per common rule",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 256,
+        "early_stopping": "valid",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.001,
+        "max_iter": 500,
+        "num_nodes_per_layer": 128
+      },
+      "why": "Explore: untested family; 2-layer relu for tabular",
+      "source": "explore"
+    }
+  ]
+}
+```

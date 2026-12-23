@@ -65,6 +65,15 @@ _METHOD_ALIASES = {
     "cashcrskamgv9": "CASH-CRS-KAMG-V9",
     "cash-crs-kamg": "CASH-CRS-KAMG-V9",
     "cash_crs_kamg": "CASH-CRS-KAMG-V9",
+    "cash-crs-kamg-v10": "CASH-CRS-KAMG-V10",
+    "cash_crs_kamg_v10": "CASH-CRS-KAMG-V10",
+    "cashcrskamgv10": "CASH-CRS-KAMG-V10",
+    "cash-crs-kamg-v11": "CASH-CRS-KAMG-V11",
+    "cash_crs_kamg_v11": "CASH-CRS-KAMG-V11",
+    "cashcrskamgv11": "CASH-CRS-KAMG-V11",
+    "krg-cash": "KRG-CASH",
+    "krg_cash": "KRG-CASH",
+    "krgcash": "KRG-CASH",
     "lb-mcts": "LB-MCTS", "lb_mcts": "LB-MCTS", "lbmcts": "LB-MCTS",
 }
 
@@ -75,6 +84,9 @@ _CONFIG_SLUGS = {
     "QG-CASH-V2": "qg_cash_v2", "KAMG-CASH": "kamg_cash",
     "KAMG-CASH-V8": "kamg_cash_v8",
     "CASH-CRS-KAMG-V9": "cash_crs_kamg_v9",
+    "CASH-CRS-KAMG-V10": "cash_crs_kamg_v10",
+    "CASH-CRS-KAMG-V11": "cash_crs_kamg_v11",
+    "KRG-CASH": "krg_cash",
     "LB-MCTS": "lb_mcts",
 }
 
@@ -84,7 +96,18 @@ _CONFIG_SLUGS = {
 # 十轮的在线闭环。
 PROFILE_METHODS = frozenset({"CASH-CRS", "KT-CASH", "KTG-CASH", "QG-CASH",
                              "QG-CASH-V2", "KAMG-CASH", "KAMG-CASH-V8",
-                             "CASH-CRS-KAMG-V9"})
+                             "CASH-CRS-KAMG-V9", "CASH-CRS-KAMG-V10",
+                             "CASH-CRS-KAMG-V11", "KRG-CASH"})
+
+KRG_CASH_METHOD_DIR = PROJECT_ROOT / "Methods" / "KRG-CASH"
+
+
+def ensure_krg_cash_importable() -> None:
+    """Put Methods/KRG-CASH on sys.path so ``krg_cash`` can be imported."""
+    import sys
+    path = str(KRG_CASH_METHOD_DIR)
+    if path not in sys.path:
+        sys.path.insert(0, path)
 
 # 检索方法的 --set 前缀：这些配置属于检索/YAML 层，而不是方法参数层。
 CASH_CRS_CONFIG_ROOTS = frozenset({
@@ -578,7 +601,8 @@ def build_constructor_options(
         return result
 
     if method_name in {"KTG-CASH", "QG-CASH", "QG-CASH-V2", "KAMG-CASH",
-                       "KAMG-CASH-V8", "CASH-CRS-KAMG-V9"}:
+                       "KAMG-CASH-V8", "CASH-CRS-KAMG-V9", "CASH-CRS-KAMG-V10",
+                       "CASH-CRS-KAMG-V11", "KRG-CASH"}:
         allowed = {
             # 第一阶段（与 CASH-CRS 相同）
             "kb_path", "index_path", "meta_cache_path", "meta_feature_source",
@@ -650,7 +674,8 @@ def llm_env_names(config: Mapping[str, Any], method: str) -> list[str]:
         return ["AMG_API_KEY", "DEEPSEEK_API_KEY", "OPENAI_API_KEY"]
     if canonical_method_name(method) in {"KTG-CASH", "QG-CASH", "QG-CASH-V2",
                                          "KAMG-CASH", "KAMG-CASH-V8",
-                                         "CASH-CRS-KAMG-V9"}:
+                                         "CASH-CRS-KAMG-V9", "CASH-CRS-KAMG-V10",
+                                         "CASH-CRS-KAMG-V11", "KRG-CASH"}:
         return ["DEEPSEEK_API_KEY", "KTG_CASH_API_KEY", "OPENAI_API_KEY"]
     if canonical_method_name(method) == "LB-MCTS":
         return ["LB_MCTS_API_KEY", "DEEPSEEK_API_KEY", "OPENAI_API_KEY"]
@@ -736,11 +761,31 @@ def configure_llm_module(method: str, config: Mapping[str, Any]) -> dict:
             max_retries=options.get("max_retries"),
         )
 
-    elif method_name == "CASH-CRS-KAMG-V9":
-        # V9 使用自己的 vendored transport，不依赖 KTG-CASH 方法包。
+    elif method_name == "KRG-CASH":
+        # KRG-CASH 自有包内的 transport；不依赖 V9/V10/V11 或 KTG 包。
+        ensure_krg_cash_importable()
         from importlib import import_module
+        transport = import_module("krg_cash.ktg_transport")
+        transport.configure(
+            api_key=api_key or None,
+            base_url=options.get("api_base"),
+            model=options.get("model"),
+            temperature=options.get("temperature"),
+            max_tokens=options.get("max_tokens"),
+            timeout=options.get("timeout"),
+            max_retries=options.get("max_retries"),
+            save_prompt=options.get("save_prompt"),
+            prompt_dir=(config.get("paths") or {}).get("prompts_dir"),
+        )
+
+    elif method_name in {"CASH-CRS-KAMG-V9", "CASH-CRS-KAMG-V10", "CASH-CRS-KAMG-V11"}:
+        # V9/V10/V11 使用自己的 vendored transport，不依赖 KTG-CASH 方法包。
+        from importlib import import_module
+        _pkg = ("CASH-CRS-KAMG-v9" if method_name == "CASH-CRS-KAMG-V9"
+                else "CASH-CRS-KAMG-v10" if method_name == "CASH-CRS-KAMG-V10"
+                else "CASH-CRS-KAMG-v11")
         transport = import_module(
-            "baselines.hpo.CASH-CRS-KAMG-v9.ktg_transport")
+            f"baselines.hpo.{_pkg}.ktg_transport")
         transport.configure(
             api_key=api_key or None,
             base_url=options.get("api_base"),
@@ -956,7 +1001,8 @@ def prepare_run(
         profile_config = apply_overrides(profile_config, profile_overrides)
         if method_name in {"KT-CASH", "KTG-CASH", "QG-CASH", "QG-CASH-V2",
                            "KAMG-CASH", "KAMG-CASH-V8",
-                           "CASH-CRS-KAMG-V9"}:
+                           "CASH-CRS-KAMG-V9", "CASH-CRS-KAMG-V10",
+                           "CASH-CRS-KAMG-V11", "KRG-CASH"}:
             # 第二阶段设置写在 Config/methods/<slug>.yaml 的 second_stage 段，
             # 不属于检索 profile；这里合并进运行时配置字典。
             profile_config = dict(profile_config)
@@ -1049,7 +1095,8 @@ def run_method_cli(
     llm_diagnostics = None
     if method_name in {"AMG", "LLMCASH", "KT-CASH", "KTG-CASH", "QG-CASH",
                        "QG-CASH-V2", "KAMG-CASH", "KAMG-CASH-V8",
-                       "CASH-CRS-KAMG-V9", "LB-MCTS"}:
+                       "CASH-CRS-KAMG-V9", "CASH-CRS-KAMG-V10",
+                       "CASH-CRS-KAMG-V11", "KRG-CASH", "LB-MCTS"}:
         llm_diagnostics = configure_llm_module(method_name, config)
         if method_name == "LLMCASH":
             # 提示词目录在构造 LLMCASH 时由模块读取；无论是否配置密钥都要先设置。
@@ -1091,7 +1138,8 @@ def run_method_cli(
         kwargs["cash_crs_options"] = dict(prepared["constructor_options"])
     elif method_name in {"BO", "HB", "AC", "AMG", "KT-CASH", "KTG-CASH",
                          "QG-CASH", "QG-CASH-V2", "KAMG-CASH",
-                         "KAMG-CASH-V8", "CASH-CRS-KAMG-V9"}:
+                         "KAMG-CASH-V8", "CASH-CRS-KAMG-V9", "CASH-CRS-KAMG-V10",
+                         "CASH-CRS-KAMG-V11", "KRG-CASH"}:
         # 这些方法由工厂从 exp_config.method_options 读取构造参数。
         exp_config.method_options.update(prepared["constructor_options"])
         if method_name == "HB" and prepared["constructor_options"].get("output_dir"):

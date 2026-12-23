@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Ridge and linear_model dominate. linear_model trial 65 has best log_loss (0.4876). Exploring linear_model variants and ridge refinements.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.5, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: best log_loss family; vary l1_ratio around 0.3",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 1.0, "fit_intercept": "True", "l1_ratio": 0.5, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: explore higher C with balanced l1/l2 mix",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.3, "fit_intercept": "True", "l1_ratio": 0.2, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: lower C, lower l1_ratio to refine best config",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 0.015, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+      "why": "history: refine between best alphas 0.01 and 0.02",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.1, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: lower l1_ratio with best C=0.5",
+      "source": "history"
+    }
+  ]
+}
+```

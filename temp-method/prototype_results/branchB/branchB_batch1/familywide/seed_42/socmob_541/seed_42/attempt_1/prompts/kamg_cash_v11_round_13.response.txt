@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "XGBoost dominates (best MSE 223.79). Refining around lr=0.28, subsample=0.45, min_child_weight=0.5-0.75. Trying lightgbm and catboost as alternatives.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.26,
+        "max_depth": 2,
+        "min_child_weight": 0.75,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: lr=0.28 best; try 0.26 nearby with best subsample/mcw",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 0.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.43
+      },
+      "why": "History: best config with subsample slightly lower",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 0.6,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: interpolate mcw between 0.5 and 0.75 at best lr",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 7,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.45,
+        "subsample_freq": 1
+      },
+      "why": "History: lightgbm best 411; tune subsample to 0.45 matching xgb",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 2000,
+        "l2_leaf_reg": 1,
+        "learning_rate": 0.03
+      },
+      "why": "History: catboost best 295; try shallower depth=3",
+      "source": "history"
+    }
+  ]
+}
+```

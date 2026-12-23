@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.0000, depth=7, lr~0.03, l2~2). Refining around best config; trying 2 lightgbm variants.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 1.8,
+        "learning_rate": 0.028
+      },
+      "why": "history: refine best trial 57 with lower l2 and lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 210,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 2.2,
+        "learning_rate": 0.025
+      },
+      "why": "history: explore lower lr with higher border_count",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 6,
+        "iterations": 2000,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.03
+      },
+      "why": "history: test depth=6 with best lr/l2 from trial 57",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "False",
+        "learning_rate": 0.015,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 80,
+        "reg_alpha": 0.005,
+        "reg_lambda": 0.4,
+        "subsample": 0.95,
+        "subsample_freq": 1
+      },
+      "why": "history: lower lr and more leaves from trial 60",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.012,
+        "max_depth": 9,
+        "min_child_samples": 8,
+        "n_estimators": 2000,
+        "num_leaves": 90,
+        "reg_alpha": 0.003,
+        "reg_lambda": 0.5,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "explore: deeper/wider lightgbm with lower lr",
+      "source": "explore"
+    }
+  ]
+}
+```

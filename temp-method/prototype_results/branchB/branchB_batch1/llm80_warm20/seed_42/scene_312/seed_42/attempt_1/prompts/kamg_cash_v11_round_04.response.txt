@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Lightgbm has best family loss (0.1146). Terrain suggests lowering learning_rate. MLP has best single loss (0.1062). Exploring libsvm_svc.",
+  "configs": [
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.75, "extra_trees": "True", "learning_rate": 0.012, "max_depth": -1, "min_child_samples": 3, "n_estimators": 200, "num_leaves": 150, "reg_alpha": 0.005, "reg_lambda": 0.3, "subsample": 0.85},
+     "why": "local: lower lr from 0.015 toward 0.004 bucket",
+     "source": "local"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.75, "extra_trees": "True", "learning_rate": 0.01, "max_depth": -1, "min_child_samples": 3, "n_estimators": 250, "num_leaves": 150, "reg_alpha": 0.005, "reg_lambda": 0.3, "subsample": 0.85},
+     "why": "local: lr in lower bucket, more estimators",
+     "source": "local"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 1e-06, "early_stopping": "train", "hidden_layer_depth": 1, "learning_rate_init": 0.004, "max_iter": 400, "num_nodes_per_layer": 128},
+     "why": "history: best family; try lower lr, more iters",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 1e-07, "early_stopping": "train", "hidden_layer_depth": 1, "learning_rate_init": 0.008, "max_iter": 300, "num_nodes_per_layer": 96},
+     "why": "history: explore lower alpha, higher lr",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 10, "gamma": 0.01, "kernel": "rbf", "max_iter": 5000},
+     "why": "explore: untested family, rbf kernel for 294 features",
+     "source": "explore"}
+  ]
+}
+```

@@ -1,0 +1,95 @@
+```json
+{
+  "analysis": "Gradient_boosting is best family (mae=0.0015). Exploring variations around best config (trials 89-95) with minor parameter tweaks.",
+  "configs": [
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.013,
+        "loss": "squared_error",
+        "max_depth": 11,
+        "max_features": 1.0,
+        "max_leaf_nodes": 63,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 9,
+        "min_samples_split": 2,
+        "n_estimators": 1300,
+        "subsample": 0.53
+      },
+      "why": "History: interpolate between best trials 91/94 with lr=0.013, leaf=9, n=1300",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.014,
+        "loss": "squared_error",
+        "max_depth": 12,
+        "max_features": 1.0,
+        "max_leaf_nodes": 63,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 9,
+        "min_samples_split": 2,
+        "n_estimators": 1300,
+        "subsample": 0.54
+      },
+      "why": "History: explore depth=12 with leaf=9, lr=0.014, n=1300 from best region",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.011,
+        "loss": "squared_error",
+        "max_depth": 11,
+        "max_features": 1.0,
+        "max_leaf_nodes": 95,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 10,
+        "min_samples_split": 2,
+        "n_estimators": 1350,
+        "subsample": 0.53
+      },
+      "why": "History: try max_leaf_nodes=95 (between 63 and 127) with lr=0.011",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.0145,
+        "max_depth": 11,
+        "min_child_weight": 15.5,
+        "n_estimators": 1300,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52
+      },
+      "why": "History: fine-tune xgboost best (trial 36) with lr=0.0145, weight=15.5",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.012,
+        "loss": "squared_error",
+        "max_depth": 11,
+        "max_features": 1.0,
+        "max_leaf_nodes": 63,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 11,
+        "min_samples_split": 2,
+        "n_estimators": 1400,
+        "subsample": 0.54
+      },
+      "why": "History: explore min_samples_leaf=11 with trial 91 settings",
+      "source": "history"
+    }
+  ]
+}
+```

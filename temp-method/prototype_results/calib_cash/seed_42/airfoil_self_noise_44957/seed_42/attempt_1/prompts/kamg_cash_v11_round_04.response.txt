@@ -1,0 +1,66 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.44). Refining around best config (depth=8, lr~0.015, l2~0.85, iter~1800). Trying 3 catboost variants + 2 new families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 233,
+        "depth": 8,
+        "iterations": 1850,
+        "l2_leaf_reg": 0.75,
+        "learning_rate": 0.014
+      },
+      "why": "History: fine-tune around best trial 42, lower l2 slightly",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 230,
+        "depth": 8,
+        "iterations": 1750,
+        "l2_leaf_reg": 0.9,
+        "learning_rate": 0.016
+      },
+      "why": "History: explore lr=0.016 with l2=0.9, iter=1750",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 235,
+        "depth": 9,
+        "iterations": 1600,
+        "l2_leaf_reg": 0.8,
+        "learning_rate": 0.015
+      },
+      "why": "History: depth=9 with lower l2, moderate lr",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.01,
+        "max_depth": 5,
+        "n_estimators": 1500,
+        "subsample": 0.9,
+        "loss": "squared_error",
+        "criterion": "friedman_mse"
+      },
+      "why": "Explore: untested family, low lr + many trees",
+      "source": "explore"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {
+        "alpha": 0.5,
+        "fit_intercept": "True",
+        "solver": "auto"
+      },
+      "why": "Explore: untested linear model, small alpha",
+      "source": "explore"
+    }
+  ]
+}
+```

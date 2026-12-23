@@ -1,0 +1,81 @@
+{
+  "analysis": "Best family is xgboost (6.4136). Terrain suggests max_depth 10-23 may help. Trying depth variations and catboost/lightgbm refinements.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 10,
+        "min_child_weight": 3.5,
+        "n_estimators": 2000,
+        "reg_alpha": 1e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says max_depth 10-23 better; history best lr=0.03",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "min_child_weight": 3.5,
+        "n_estimators": 2000,
+        "reg_alpha": 1e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "history: best config with lower lr to explore further",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 3.5,
+        "n_estimators": 2000,
+        "reg_alpha": 1e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "history: best config with lower subsample to test",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.015
+      },
+      "why": "common: lower lr may help; history best catboost config",
+      "source": "common"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_samples": 35,
+        "n_estimators": 2000,
+        "num_leaves": 31,
+        "reg_alpha": 1e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "explore: lightgbm close to xgboost; mirror best xgboost params",
+      "source": "explore"
+    }
+  ]
+}

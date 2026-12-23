@@ -1,0 +1,26 @@
+========================================================================
+多方法基线对比 | 实验: kt_cash_pilot
+方法 3 × 数据集 5 × 种子 1 = 15 次运行
+方法: RS, CASH-CRS, KT-CASH
+LLM 调用下限估计: 250 次（实际可能更高）
+plan: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/experiences/5.KT_CASH_Results/configs/kt_cash_pilot.yaml
+catalog: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Config/datasets_benchmark.yaml
+========================================================================
+数据集预检: 5 个（分类 3，回归 2）
+  LLM key KT-CASH: 已设置 (DEEPSEEK_API_KEY)
+  [WARN] ionosphere_59: 含 1 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+  [WARN] concrete_compressive_strength_44959: 含 25 行完全重复；主结果保持原样，汇总脚本会单独做去重敏感性分析
+[SUCCESS] KT-CASH | ionosphere_59 | seed=42 | 5m47s | experiences/5.KT_CASH_Results/runs/kt_cash_pilot/KT-CASH/ionosphere_59/seed_42/attempt_2
+[SUCCESS] KT-CASH | concrete_compressive_strength_44959 | seed=42 | 5m48s | experiences/5.KT_CASH_Results/runs/kt_cash_pilot/KT-CASH/concrete_compressive_strength_44959/seed_42/attempt_2
+[FAILED] KT-CASH | thoracic-surgery_1506 | seed=42 | 5m50s | experiences/5.KT_CASH_Results/runs/kt_cash_pilot/KT-CASH/thoracic-surgery_1506/seed_42/attempt_2
+[FAILED] KT-CASH | wholesale-customers_1511 | seed=42 | 6m03s | experiences/5.KT_CASH_Results/runs/kt_cash_pilot/KT-CASH/wholesale-customers_1511/seed_42/attempt_2
+[SUCCESS] KT-CASH | energy_efficiency_44960 | seed=42 | 6m11s | experiences/5.KT_CASH_Results/runs/kt_cash_pilot/KT-CASH/energy_efficiency_44960/seed_42/attempt_2
+========================================================================
+运行结束: failed=2, skipped=10, success=3
+未完成的运行 2 个：
+  [failed] KT-CASH | wholesale-customers_1511 | seed=42 | 进程返回码 1；详见 stderr.log
+  [failed] KT-CASH | thoracic-surgery_1506 | seed=42 | 进程返回码 1；详见 stderr.log
+累计子进程耗时: 32m35s
+审计目录: experiences/5.KT_CASH_Results/results/kt_cash_pilot
+下一步: python experiences/4.Baseline_Comparison_Results/aggregate_results.py --kind method --experiment kt_cash_pilot
+========================================================================

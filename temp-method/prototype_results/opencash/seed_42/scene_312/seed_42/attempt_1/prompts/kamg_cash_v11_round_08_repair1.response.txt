@@ -1,0 +1,96 @@
+```json
+{
+  "analysis": "Lightgbm dominates (28 evals, best loss 0.10). Exploring around best config with minor parameter tweaks. One xgboost variant.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 45,
+        "n_estimators": 220,
+        "num_leaves": 140,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: n_estimators 220 between best 200 and 250",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 45,
+        "n_estimators": 200,
+        "num_leaves": 145,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: num_leaves 145 between best 140 and 150",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 45,
+        "n_estimators": 200,
+        "num_leaves": 140,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.88,
+        "subsample_freq": 1
+      },
+      "why": "History: subsample 0.88 slightly above best 0.85",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 45,
+        "n_estimators": 200,
+        "num_leaves": 140,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1,
+        "min_child_samples": 42
+      },
+      "why": "History: min_child_samples 42 near best 45",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.1,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 2.0,
+        "n_estimators": 300,
+        "reg_alpha": 0.01,
+        "reg_lambda": 2.0,
+        "subsample": 0.75
+      },
+      "why": "History: xgboost n_estimators 300 vs tested 150/800",
+      "source": "history"
+    }
+  ]
+}
+```

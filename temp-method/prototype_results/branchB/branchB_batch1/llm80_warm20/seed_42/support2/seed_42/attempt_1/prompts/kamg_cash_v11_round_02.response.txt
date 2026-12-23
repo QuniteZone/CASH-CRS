@@ -1,0 +1,68 @@
+{
+  "analysis": "Catboost is best (0.4603). Refining around best catboost config; trying extra_trees and hist_gradient_boosting.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 150,
+        "l2_leaf_reg": 4.31,
+        "learning_rate": 0.065
+      },
+      "why": "History: refine best catboost with mid lr and iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 200,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.05
+      },
+      "why": "History: explore depth 5 with higher reg around best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 300,
+        "l2_leaf_reg": 3.5,
+        "learning_rate": 0.04
+      },
+      "why": "History: more iters with lower lr and reg",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "gini",
+        "max_features": 0.9,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10,
+        "n_estimators": 500
+      },
+      "why": "History: best extra_trees with more trees",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 10,
+        "l2_regularization": 0.1
+      },
+      "why": "Explore: untested family with similar boosting setup",
+      "source": "explore"
+    }
+  ]
+}

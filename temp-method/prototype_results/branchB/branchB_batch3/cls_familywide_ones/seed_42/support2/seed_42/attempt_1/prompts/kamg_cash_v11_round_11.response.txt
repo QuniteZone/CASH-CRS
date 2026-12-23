@@ -1,0 +1,76 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4581). Refining around l2_leaf_reg=16, lr=0.03, depth=6. Exploring lightgbm and random_forest.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 400,
+        "l2_leaf_reg": 18.0,
+        "learning_rate": 0.03
+      },
+      "why": "History: best l2 range 14-24; testing 18 between top values",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 450,
+        "l2_leaf_reg": 16.0,
+        "learning_rate": 0.025
+      },
+      "why": "History: trial 78 close at lr=0.028; testing lr=0.025 with 450 iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 350,
+        "l2_leaf_reg": 16.0,
+        "learning_rate": 0.035
+      },
+      "why": "History: exploring slightly higher lr with fewer iters near best",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 6,
+        "min_child_samples": 15,
+        "n_estimators": 500,
+        "num_leaves": 40,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "Common: num_leaves>31 better; history: lightgbm competitive at 0.2345",
+      "source": "common"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_depth": 20,
+        "max_features": 0.3,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 8,
+        "n_estimators": 800
+      },
+      "why": "Local: min_samples_leaf 3-8 better; common: more trees help",
+      "source": "local"
+    }
+  ]
+}
+```

@@ -1,0 +1,64 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 17.23). Refining around best: depth=10, lr~0.04-0.05, l2~5-6, high iters. Trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 1800,
+        "l2_leaf_reg": 5.5,
+        "learning_rate": 0.042
+      },
+      "why": "History: refine around best (trial 89/93 region)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.04
+      },
+      "why": "History: lower lr with max iters, l2=5 worked well",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 1600,
+        "l2_leaf_reg": 6.0,
+        "learning_rate": 0.046
+      },
+      "why": "History: explore l2=6 with moderate lr/iters",
+      "source": "history"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "loss": "square",
+        "max_depth": 3,
+        "n_estimators": 500
+      },
+      "why": "Explore: untested family, square loss for regression",
+      "source": "explore"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 0.1,
+        "loss": "squared_epsilon_insensitive",
+        "max_iter": 5000
+      },
+      "why": "Explore: untested family, squared loss for regression",
+      "source": "explore"
+    }
+  ]
+}
+```

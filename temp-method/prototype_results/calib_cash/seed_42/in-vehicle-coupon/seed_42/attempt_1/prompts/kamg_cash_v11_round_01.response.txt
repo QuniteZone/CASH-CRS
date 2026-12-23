@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "xgboost best family (loss 0.5038); lightgbm close (0.4977). Exploring xgboost terrain gains and lightgbm tuning.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.072,
+        "max_depth": 4,
+        "min_child_weight": 1.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 3.2,
+        "subsample": 0.7
+      },
+      "why": "local: raise subsample 0.55→0.7 per terrain gain",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.072,
+        "max_depth": 12,
+        "min_child_weight": 1.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 3.2,
+        "subsample": 0.55
+      },
+      "why": "local: raise max_depth 4→12 per terrain gain",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.072,
+        "max_depth": 12,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 3.2,
+        "subsample": 0.7
+      },
+      "why": "local: combine depth+subsample gains; more trees",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 500,
+        "num_leaves": 116,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "history: best lightgbm; add subsample+more trees",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "max_iter": 500,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 20,
+        "n_iter_no_change": 20
+      },
+      "why": "explore: untested boosting family, moderate params",
+      "source": "explore"
+    }
+  ]
+}
+```

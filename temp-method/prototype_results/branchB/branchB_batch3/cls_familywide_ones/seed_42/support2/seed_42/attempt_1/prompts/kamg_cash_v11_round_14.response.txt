@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best loss 0.4581). Exploring l2_leaf_reg 18-22, iterations 450-550, lr 0.028-0.03. One random_forest and one xgboost probe.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 500, "l2_leaf_reg": 18.0, "learning_rate": 0.028},
+     "why": "history: interpolate between best l2=16/20 at lr=0.03",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 550, "l2_leaf_reg": 20.0, "learning_rate": 0.028},
+     "why": "history: more iters with high reg and slightly lower lr",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 450, "l2_leaf_reg": 22.0, "learning_rate": 0.03},
+     "why": "history: l2=20 was near-best; try 22 with 450 iters",
+     "source": "history"},
+    {"model": "random_forest",
+     "hyperparameters": {"bootstrap": "True", "criterion": "entropy", "max_depth": 20, "max_features": 0.3, "min_impurity_decrease": 0.0, "min_samples_leaf": 4, "min_samples_split": 10, "min_weight_fraction_leaf": 0.0, "n_estimators": 1200},
+     "why": "history: RF close to catboost; tune split/leaf params",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.55, "gamma": 0.0, "learning_rate": 0.029, "max_depth": 25, "min_child_weight": 1.15, "n_estimators": 100, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.7},
+     "why": "local: terrain says deeper trees and fewer estimators help",
+     "source": "local"}
+  ]
+}

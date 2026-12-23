@@ -1,0 +1,73 @@
+{
+  "analysis": "Catboost dominates (best loss 0.4572-0.4601). Exploring l2_leaf_reg 10-25, lr 0.04-0.06, depth 6-7. Xgboost terrain suggests higher depth + fewer estimators.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 10.0,
+        "learning_rate": 0.055
+      },
+      "why": "History: l2=10-15 best; lr 0.055 near best; untested combo",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 250,
+        "l2_leaf_reg": 15.0,
+        "learning_rate": 0.05
+      },
+      "why": "History: depth 6 best but 7 untested with l2=15",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 350,
+        "l2_leaf_reg": 12.0,
+        "learning_rate": 0.04
+      },
+      "why": "History: more iters+lower lr+mid l2 untested",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0,
+        "learning_rate": 0.03,
+        "max_depth": 15,
+        "min_child_weight": 1.2,
+        "n_estimators": 70,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "Local: terrain says higher depth better; n_est 70",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0,
+        "learning_rate": 0.025,
+        "max_depth": 20,
+        "min_child_weight": 1.0,
+        "n_estimators": 60,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "Local: terrain favors depth 23+; exploring depth 20",
+      "source": "local"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+```json
+{
+  "analysis": "Lightgbm best (6.4087), xgboost close (6.4112). Local terrain suggests xgboost max_depth 10-23 may help. Exploring lightgbm reg_lambda and xgboost depth increase.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_samples": 20,
+        "n_estimators": 2000,
+        "num_leaves": 100,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.3,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "history: lower reg_lambda from best config 0.5→0.3",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_samples": 20,
+        "n_estimators": 2000,
+        "num_leaves": 100,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.7,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "history: higher reg_lambda from best config 0.5→0.7",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0003,
+        "learning_rate": 0.02,
+        "max_depth": 10,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "local: terrain says max_depth 5→10-23 gain +0.162",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_samples": 20,
+        "n_estimators": 2000,
+        "num_leaves": 95,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.5,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "history: num_leaves 90-100 both best, try 95",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0003,
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.5,
+        "subsample": 0.85
+      },
+      "why": "history: reg_lambda 2→2.5 between 2 and 3 tested",
+      "source": "history"
+    }
+  ]
+}
+```

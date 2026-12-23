@@ -1,0 +1,83 @@
+{
+  "analysis": "XGBoost dominates (best=6.4138). Local terrain suggests max_depth 10-23 may help. LightGBM and CatBoost are close seconds. Planning 3 xgboost refinements, 1 lightgbm, 1 catboost.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 10,
+        "min_child_weight": 3.27,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says max_depth 10-23 better; history: depth 10 was worse but terrain overrides",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "history: refine best config with slightly lower lr and more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 3.27,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "history: explore lower colsample_bytree around best config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_samples": 35,
+        "n_estimators": 2000,
+        "num_leaves": 63,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: refine best lightgbm with more trees and min_child_samples tweak",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 6.5,
+        "learning_rate": 0.035
+      },
+      "why": "history: refine best catboost with lower lr and more iterations",
+      "source": "history"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "analysis": "Lightgbm and gradient_boosting are best families. Refining both; exploring xgboost and hist_gradient_boosting.",
+  "configs": [
+    {"model": "lightgbm",
+     "hyperparameters": {"learning_rate": 0.03, "max_depth": 5, "n_estimators": 500, "num_leaves": 31, "subsample": 0.8, "min_child_samples": 15},
+     "why": "history: lower LR + more trees to refine best",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"learning_rate": 0.05, "max_depth": 4, "n_estimators": 400, "num_leaves": 20, "subsample": 0.8, "min_child_samples": 20},
+     "why": "history: reduce depth/leaves for regularization",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"learning_rate": 0.03, "max_depth": 4, "n_estimators": 500, "subsample": 0.8, "min_samples_leaf": 5},
+     "why": "history: lower LR, more trees, larger leaves",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"learning_rate": 0.05, "max_depth": 5, "n_estimators": 400, "subsample": 0.8, "colsample_bytree": 0.8, "reg_lambda": 5},
+     "why": "explore: strong boosting family untested here",
+     "source": "explore"},
+    {"model": "hist_gradient_boosting",
+     "hyperparameters": {"learning_rate": 0.05, "max_depth": 5, "max_iter": 400, "max_leaf_nodes": 31, "min_samples_leaf": 10, "l2_regularization": 0.1},
+     "why": "explore: efficient GBM variant untested",
+     "source": "explore"}
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "analysis": "XGBoost dominates (best MSE 6.4118). Fine-tuning around best config with minor param variations; exploring lightgbm and gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 4.9,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "History: fine-tune min_child_weight near best 5.0",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 2.8,
+        "subsample": 0.92
+      },
+      "why": "History: explore reg_lambda slightly below best 3.0",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.91
+      },
+      "why": "History: explore subsample between 0.90 and 0.92",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "n_estimators": 1800,
+        "num_leaves": 31,
+        "colsample_bytree": 0.65,
+        "min_child_samples": 5,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "Explore: mirror best xgboost config in lightgbm",
+      "source": "explore"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.035,
+        "loss": "squared_error",
+        "max_depth": 5,
+        "max_features": 0.65,
+        "min_samples_leaf": 5,
+        "n_estimators": 1800,
+        "subsample": 0.92
+      },
+      "why": "History: refine GB with colsample 0.65 from trial 39",
+      "source": "history"
+    }
+  ]
+}

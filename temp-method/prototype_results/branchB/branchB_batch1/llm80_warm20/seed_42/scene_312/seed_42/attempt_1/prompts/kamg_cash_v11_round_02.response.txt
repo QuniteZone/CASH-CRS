@@ -1,0 +1,80 @@
+{
+  "analysis": "Lightgbm is best family (7 evals, best loss 0.1146). Terrain suggests lowering learning_rate. MLP has best single loss. Exploring adaboost.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 4,
+        "n_estimators": 200,
+        "num_leaves": 130,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.9
+      },
+      "why": "local: lower learning_rate gain=+0.047; more estimators to compensate",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "True",
+        "learning_rate": 0.008,
+        "max_depth": -1,
+        "min_child_samples": 3,
+        "n_estimators": 300,
+        "num_leaves": 150,
+        "reg_alpha": 0.005,
+        "reg_lambda": 0.3,
+        "subsample": 0.85
+      },
+      "why": "local: lower lr direction; explore min_child_samples=3, more leaves",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "True",
+        "learning_rate": 0.012,
+        "max_depth": -1,
+        "min_child_samples": 5,
+        "n_estimators": 250,
+        "num_leaves": 120,
+        "reg_alpha": 0.02,
+        "reg_lambda": 0.8,
+        "subsample": 0.95
+      },
+      "why": "local: lower lr; slightly lower colsample, more regularization",
+      "source": "local"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.005,
+        "max_iter": 300,
+        "num_nodes_per_layer": 64
+      },
+      "why": "history: best loss 0.1062; try 2 hidden layers, more iterations",
+      "source": "history"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "learning_rate": 0.5,
+        "max_depth": 2,
+        "n_estimators": 200
+      },
+      "why": "explore: untried family; moderate depth and learning rate",
+      "source": "explore"
+    }
+  ]
+}

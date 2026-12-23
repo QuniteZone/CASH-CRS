@@ -1,0 +1,68 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.02). Refining around best config (depth=9, lr=0.019, l2=0.28). Trying lightgbm and kNN as explorations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 233,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.28,
+        "learning_rate": 0.015
+      },
+      "why": "History: explore lower lr near best config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 233,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.35,
+        "learning_rate": 0.019
+      },
+      "why": "History: l2=0.32 was 2nd best; try 0.35",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 233,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.28,
+        "learning_rate": 0.017
+      },
+      "why": "History: lr=0.0175 gave 2.11; try 0.017",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.008,
+        "max_depth": 9,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.85
+      },
+      "why": "History: try lower lr for lightgbm",
+      "source": "history"
+    },
+    {
+      "model": "k_nearest_neighbors",
+      "hyperparameters": {
+        "n_neighbors": 10,
+        "p": "2",
+        "weights": "distance"
+      },
+      "why": "Explore: untried family, simple baseline",
+      "source": "explore"
+    }
+  ]
+}

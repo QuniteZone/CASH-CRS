@@ -1,0 +1,25 @@
+{
+  "analysis": "Ridge and linear_model dominate. Refining ridge alpha and linear_model C/l1_ratio; exploring liblinear_svc and sgd.",
+  "configs": [
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.22, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "history: best ridge alpha=0.25; fine-tune nearby",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.28, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "history: best ridge alpha=0.25; explore other side",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.005, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: best l1_ratio=0.01; try lower",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.48, "fit_intercept": "True", "l1_ratio": 0.01, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: best C=0.5; fine-tune slightly lower",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.2, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: liblinear best 0.2533; explore C=0.2",
+     "source": "history"}
+  ]
+}

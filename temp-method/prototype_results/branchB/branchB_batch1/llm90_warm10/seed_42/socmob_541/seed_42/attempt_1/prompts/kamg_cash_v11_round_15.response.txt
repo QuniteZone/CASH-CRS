@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 155.56). Refining around l2_leaf_reg~0.13, lr~0.048, depth=2. Exploring lightgbm and hist_gb.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.13, "learning_rate": 0.046},
+     "why": "history: best config with slightly lower lr",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.12, "learning_rate": 0.046},
+     "why": "history: trial62 l2=0.12 was 2nd best, lower lr",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.14, "learning_rate": 0.046},
+     "why": "history: trial79 l2=0.14 near best, lower lr",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.03, "max_depth": 2, "min_child_samples": 5, "n_estimators": 2000, "num_leaves": 7, "reg_alpha": 0.01, "reg_lambda": 0.5, "subsample": 0.7},
+     "why": "explore: lightgbm best was 452; try tuned config",
+     "source": "explore"},
+    {"model": "hist_gradient_boosting",
+     "hyperparameters": {"early_stopping": "True", "l2_regularization": 0.1, "learning_rate": 0.04, "loss": "squared_error", "max_bins": 255, "max_depth": 2, "max_iter": 2000, "max_leaf_nodes": 7, "min_samples_leaf": 5, "n_iter_no_change": 10, "validation_fraction": 0.1},
+     "why": "explore: hist_gb untested with these settings",
+     "source": "explore"}
+  ]
+}
+```

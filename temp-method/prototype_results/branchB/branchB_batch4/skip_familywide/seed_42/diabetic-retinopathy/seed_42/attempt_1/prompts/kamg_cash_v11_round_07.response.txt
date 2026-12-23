@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "linear_model dominates history (best loss 0.2358). Refining C around 0.25 and trying newton-cholesky solver; exploring liblinear_svc and multinomial_nb.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.26, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best 0.25",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best 0.25",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.25, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: newton-cg matched best; try newton-cholesky",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.25, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: liblinear_svc competitive; tune C",
+     "source": "history"},
+    {"model": "multinomial_nb",
+     "hyperparameters": {"alpha": 1, "fit_prior": "True"},
+     "why": "explore: only unevaluated family",
+     "source": "explore"}
+  ]
+}
+```

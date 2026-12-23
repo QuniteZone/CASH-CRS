@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "Extra_trees dominates (best MSE 291.2). Xgboost is 2nd (327.6). Exploring extra_trees variations and xgboost improvements.",
+  "configs": [
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.6,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 20,
+        "max_depth": 8
+      },
+      "why": "history: best config with max_depth=8 to limit overfitting",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.6,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 20,
+        "max_depth": 12
+      },
+      "why": "history: best config with max_depth=12 between tested 10 and 15",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.6,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 20,
+        "max_leaf_nodes": 31
+      },
+      "why": "history: best config with explicit max_leaf_nodes=31 default",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 1.0,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_weight": 2.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "why": "history: trial 95 best xgb; more trees per common knowledge rule",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.5,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 3.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0.3,
+        "reg_lambda": 3.0,
+        "subsample": 0.75
+      },
+      "why": "explore: lower LR, more depth, higher regularization for xgb",
+      "source": "explore"
+    }
+  ]
+}
+```

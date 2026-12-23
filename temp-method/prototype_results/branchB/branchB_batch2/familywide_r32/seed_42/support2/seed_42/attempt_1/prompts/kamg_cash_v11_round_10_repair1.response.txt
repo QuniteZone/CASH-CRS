@@ -1,0 +1,74 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4593). Refining around depth=6, lr~0.085, l2~4.5. Exploring xgboost and extra_trees per terrain.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 127,
+        "l2_leaf_reg": 4.5,
+        "learning_rate": 0.084
+      },
+      "why": "Fine-tune around best trial 61/66 region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 120,
+        "l2_leaf_reg": 4.4,
+        "learning_rate": 0.086
+      },
+      "why": "Explore between trial 68 and 72 params",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 140,
+        "l2_leaf_reg": 4.6,
+        "learning_rate": 0.082
+      },
+      "why": "Slightly more iters, higher l2 reg",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0,
+        "learning_rate": 0.025,
+        "max_depth": 12,
+        "min_child_weight": 1.1,
+        "n_estimators": 80,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "Terrain: higher depth, lower n_est better",
+      "source": "local"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.9,
+        "min_impurity_decrease": 0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 16,
+        "min_weight_fraction_leaf": 0,
+        "n_estimators": 300
+      },
+      "why": "Terrain: raise n_estimators from 200",
+      "source": "local"
+    }
+  ]
+}
+```

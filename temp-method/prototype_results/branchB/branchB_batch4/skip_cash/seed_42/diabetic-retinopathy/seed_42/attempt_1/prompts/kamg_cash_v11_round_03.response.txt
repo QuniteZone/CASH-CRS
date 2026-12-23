@@ -1,0 +1,29 @@
+Looking at the data, I need to reconcile the "best 10 by loss" list (which shows log_loss ~0.48 for linear_model) with the per-family summary (which shows linear_model best loss 0.2402). The per-family summary likely reflects the true validation metric. The best families by loss are linear_model (0.2402), ridge (0.2533), lda (0.2576), liblinear_svc (0.2576), and sgd (0.2620). I'll focus on linear_model refinements and explore untapped families.
+
+```json
+{
+  "analysis": "linear_model best (0.2402); refining C and solver; exploring gradient_boosting and passive_aggressive (never tried).",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.05, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: C=0.1 best; try lower C for more regularization",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.2, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: C=0.1 and 0.5 close; try midpoint 0.2",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.1, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+     "why": "history: C=0.1 best; try different solver for comparison",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"learning_rate": 0.05, "max_depth": 3, "n_estimators": 200, "subsample": 0.8},
+     "why": "explore: never tried; boosting may capture nonlinearity",
+     "source": "explore"},
+    {"model": "passive_aggressive",
+     "hyperparameters": {"C": 0.1, "loss": "hinge", "max_iter": 5000},
+     "why": "explore: never tried; linear model with different loss",
+     "source": "explore"}
+  ]
+}
+```

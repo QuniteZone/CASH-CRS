@@ -1,0 +1,36 @@
+{
+  "analysis": "LDA (0.5703) and SGD (0.5418) are best families. Exploring SGD variants and LDA refinements, plus linear_model.",
+  "source": "history",
+  "configs": [
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.0005, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.01},
+      "why": "History: best SGD had alpha=0.001; try lower",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.001, "average": "False", "eta0": 0.05, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.01},
+      "why": "History: best SGD; try higher eta0",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.001, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "elasticnet", "l1_ratio": 0.3, "tol": 0.01},
+      "why": "History: best SGD; try elasticnet penalty",
+      "source": "history"
+    },
+    {
+      "model": "lda",
+      "hyperparameters": {"shrinkage": "auto", "tol": 0.0001},
+      "why": "History: LDA best with auto shrinkage; lower tol",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 1, "penalty": "l2", "solver": "lbfgs", "max_iter": 5000},
+      "why": "Explore: untried family, logistic regression",
+      "source": "explore"
+    }
+  ]
+}

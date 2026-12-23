@@ -1,0 +1,83 @@
+{
+  "analysis": "Best families: xgboost (0.0963), extra_trees (0.1049), lightgbm (0.1057). Terrain guides xgboost depth/estimators; exploring hist_gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "learning_rate": 0.066,
+        "max_depth": 4,
+        "n_estimators": 400,
+        "subsample": 0.7,
+        "colsample_bytree": 0.97,
+        "min_child_weight": 1.4,
+        "gamma": 0.0,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0
+      },
+      "why": "local: depth 2-5, more trees, lower subsample all better",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "learning_rate": 0.066,
+        "max_depth": 7,
+        "n_estimators": 300,
+        "subsample": 0.7,
+        "colsample_bytree": 0.97,
+        "min_child_weight": 1.4,
+        "gamma": 0.0,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0
+      },
+      "why": "local: depth 10-23 also better; testing depth 7 with more trees",
+      "source": "local"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.95,
+        "min_samples_leaf": 5,
+        "min_samples_split": 7,
+        "n_estimators": 200,
+        "min_impurity_decrease": 0.0
+      },
+      "why": "local: more estimators better; history: entropy+no bootstrap best",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "extra_trees": "True",
+        "learning_rate": 0.083,
+        "max_depth": -1,
+        "min_child_samples": 31,
+        "n_estimators": 300,
+        "num_leaves": 130,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "history: trial 26 best lightgbm; increasing n_estimators",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.08,
+        "max_depth": 5,
+        "max_iter": 300,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 10,
+        "l2_regularization": 0.1,
+        "early_stopping": "True",
+        "n_iter_no_change": 10
+      },
+      "why": "explore: untested family; boosting with moderate depth",
+      "source": "explore"
+    }
+  ]
+}

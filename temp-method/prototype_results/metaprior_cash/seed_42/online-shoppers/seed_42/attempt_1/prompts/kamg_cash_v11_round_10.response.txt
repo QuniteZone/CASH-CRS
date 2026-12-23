@@ -1,0 +1,79 @@
+{
+  "analysis": "Xgboost dominates (best loss 0.2475-0.2496). Refining around lr~0.055-0.066, depth 3, n_est 400-500, subsample 0.7. Trying 2 xgboost variants + 1 hist_gradient_boosting + 2 unexplored families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.055,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 450,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "History: lr=0.055 best loss 0.2475; try n_est=450",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.06,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "History: lr=0.066 good; try lr=0.06 with n_est=500",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "early_stopping": "auto",
+        "l2_regularization": 0.1,
+        "learning_rate": 0.055,
+        "loss": "log_loss",
+        "max_bins": 255,
+        "max_depth": 3,
+        "max_iter": 500,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 10,
+        "n_iter_no_change": 10,
+        "validation_fraction": 0.1
+      },
+      "why": "History: HGB trial 75 loss 0.2500; tune lr to 0.055",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_depth": 15,
+        "max_features": 0.5,
+        "min_samples_leaf": 3,
+        "min_samples_split": 5,
+        "n_estimators": 500
+      },
+      "why": "Explore: extra_trees best 0.1049; try deeper trees",
+      "source": "explore"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "learning_rate": 0.5,
+        "max_depth": 3,
+        "n_estimators": 300
+      },
+      "why": "Explore: adaboost only 1 eval; try moderate depth",
+      "source": "explore"
+    }
+  ]
+}

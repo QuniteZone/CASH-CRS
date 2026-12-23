@@ -1,0 +1,80 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.2216). Refining around best config with minor param tweaks; trying lightgbm and bernoulli_nb as unexplored families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 260,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.85
+      },
+      "why": "History: lower n_estimators may improve; 280 was best loss",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 310,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.85
+      },
+      "why": "History: slightly lower lr to explore around 0.055",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.06,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 310,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.85
+      },
+      "why": "History: gamma 0.04 was close; try 0.06 for symmetry",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 400,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.8,
+        "subsample": 0.85
+      },
+      "why": "Explore: lightgbm only 2 evals; mirror xgb best params",
+      "source": "explore"
+    },
+    {
+      "model": "bernoulli_nb",
+      "hyperparameters": {
+        "alpha": 0.5,
+        "fit_prior": "True"
+      },
+      "why": "Explore: bernoulli_nb never tried; simple baseline",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,89 @@
+```json
+{
+  "analysis": "Best family is gradient_boosting (loss 0.4952). Refining around trial 90's config; trying catboost and xgboost as secondary.",
+  "configs": [
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.028,
+        "loss": "log_loss",
+        "max_depth": 7,
+        "max_features": 1.0,
+        "max_leaf_nodes": 31,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "n_estimators": 1700,
+        "subsample": 0.85
+      },
+      "why": "history: fine-tune lr and n_estimators around best trial 90",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.03,
+        "loss": "log_loss",
+        "max_depth": 8,
+        "max_features": 1.0,
+        "max_leaf_nodes": 31,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "n_estimators": 1600,
+        "subsample": 0.85
+      },
+      "why": "history: try deeper max_depth=8 around best config",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.03,
+        "loss": "log_loss",
+        "max_depth": 7,
+        "max_features": 1.0,
+        "max_leaf_nodes": 31,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "n_estimators": 1600,
+        "subsample": 0.85
+      },
+      "why": "history: try min_samples_leaf=2 for finer splits",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 1000,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.045
+      },
+      "why": "history: refine l2_leaf_reg between 0.2 and 0.4",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.08,
+        "max_depth": 10,
+        "min_child_weight": 0.6,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "local: terrain suggests max_depth 10+ is better",
+      "source": "local"
+    }
+  ]
+}
+```

@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "LDA (0.5703) and SGD (0.5411) are top families. Refining both; exploring linear_model and passive_aggressive.",
+  "configs": [
+    {"model": "lda",
+     "hyperparameters": {"shrinkage": "auto", "tol": 0.001},
+     "why": "history: best LDA had auto shrinkage; try lower tol",
+     "source": "history"},
+    {"model": "lda",
+     "hyperparameters": {"shrinkage": "manual", "shrinkage_factor": 0.5, "tol": 0.001},
+     "why": "history: manual shrinkage at 0.3 gave 0.6026; try 0.5",
+     "source": "history"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.0005, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: best SGD log_loss=0.5411; try lower alpha",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.15, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "explore: untested family; elasticnet for feature selection",
+     "source": "explore"},
+    {"model": "passive_aggressive",
+     "hyperparameters": {"C": 0.1, "average": "False", "fit_intercept": "True", "loss": "hinge", "max_iter": 5000, "tol": 0.0001},
+     "why": "explore: untested family; hinge loss like best SGD",
+     "source": "explore"}
+  ]
+}
+```

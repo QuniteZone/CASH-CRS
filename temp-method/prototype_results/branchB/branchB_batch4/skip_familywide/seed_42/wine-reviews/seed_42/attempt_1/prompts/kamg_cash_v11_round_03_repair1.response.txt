@@ -1,0 +1,87 @@
+```json
+{
+  "analysis": "Best families: xgboost(6.42), lightgbm(6.44), catboost(6.46). Local terrain suggests xgboost max_depth 10-23 may help. Refining around best configs.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.0635,
+        "max_depth": 10,
+        "min_child_weight": 4.0,
+        "n_estimators": 1000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says max_depth 10-23 is better than 5",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "history: lower lr with more trees around best config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.45,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 1000,
+        "num_leaves": 100,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "history: refine best lightgbm with lower lr, more trees",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 1500,
+        "l2_leaf_reg": 8.0,
+        "learning_rate": 0.045
+      },
+      "why": "history: extend iterations and lower lr from best catboost",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "min_child_samples": 30,
+        "n_estimators": 1200,
+        "num_leaves": 80,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.8,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "explore: vary depth/leaves/regularization around best lightgbm",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates (best loss 0.2358). Refining C around 0.25 with lbfgs; trying 2 untested families.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.22, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best 0.25",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.28, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best 0.25",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.25, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: try alt solver at best C",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"learning_rate": 0.05, "max_depth": 3, "n_estimators": 300, "min_child_weight": 5, "reg_lambda": 5, "subsample": 0.8},
+     "why": "explore: untested family, regularized config",
+     "source": "explore"},
+    {"model": "passive_aggressive",
+     "hyperparameters": {"C": 0.1, "loss": "hinge", "max_iter": 5000},
+     "why": "explore: untested linear family",
+     "source": "explore"}
+  ]
+}

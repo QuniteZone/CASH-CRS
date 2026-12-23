@@ -1,0 +1,25 @@
+{
+  "analysis": "Random forest dominates (best loss 0.4579). Exploring min_samples_split 8-9, n_estimators 400, and extra_trees variants.",
+  "configs": [
+    {"model": "random_forest",
+     "hyperparameters": {"bootstrap": "True", "criterion": "entropy", "max_features": 0.5, "max_leaf_nodes": 16100, "min_impurity_decrease": 0.0, "min_samples_leaf": 3, "min_samples_split": 8, "min_weight_fraction_leaf": 0.0, "n_estimators": 300},
+     "why": "History: split 7 best, trying 8 to find peak",
+     "source": "history"},
+    {"model": "random_forest",
+     "hyperparameters": {"bootstrap": "True", "criterion": "entropy", "max_features": 0.5, "max_leaf_nodes": 16100, "min_impurity_decrease": 0.0, "min_samples_leaf": 3, "min_samples_split": 9, "min_weight_fraction_leaf": 0.0, "n_estimators": 300},
+     "why": "History: split 7 best, trying 9 to bracket peak",
+     "source": "history"},
+    {"model": "random_forest",
+     "hyperparameters": {"bootstrap": "True", "criterion": "entropy", "max_features": 0.5, "max_leaf_nodes": 16100, "min_impurity_decrease": 0.0, "min_samples_leaf": 3, "min_samples_split": 7, "min_weight_fraction_leaf": 0.0, "n_estimators": 400},
+     "why": "History: best config with 400 trees vs 300",
+     "source": "history"},
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "True", "criterion": "entropy", "max_features": 0.5, "max_leaf_nodes": 16100, "min_impurity_decrease": 0.0, "min_samples_leaf": 3, "min_samples_split": 7, "min_weight_fraction_leaf": 0.0, "n_estimators": 500},
+     "why": "History: extra_trees close to RF, try split=7",
+     "source": "history"},
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "True", "criterion": "entropy", "max_features": 0.5, "max_leaf_nodes": 16100, "min_impurity_decrease": 0.0, "min_samples_leaf": 3, "min_samples_split": 7, "min_weight_fraction_leaf": 0.0, "n_estimators": 1000},
+     "why": "History: extra_trees with more trees for stability",
+     "source": "history"}
+  ]
+}

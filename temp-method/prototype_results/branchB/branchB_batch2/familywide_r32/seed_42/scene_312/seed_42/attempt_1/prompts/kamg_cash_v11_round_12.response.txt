@@ -1,0 +1,36 @@
+{
+  "analysis": "libsvm_svc dominates history (best loss 0.0833). Focusing 3 configs on refining its C/gamma; 2 explore other families.",
+  "source": "history",
+  "configs": [
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 135.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 2000, "shrinking": "True", "tol": 0.001},
+      "why": "history: interpolate between best C=120 and C=150 at gamma=0.003",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 150.0, "gamma": 0.0035, "kernel": "rbf", "max_iter": 2000, "shrinking": "True", "tol": 0.001},
+      "why": "history: fine-tune gamma near best 0.003 with C=150",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 180.0, "gamma": 0.0025, "kernel": "rbf", "max_iter": 2000, "shrinking": "True", "tol": 0.001},
+      "why": "history: explore C=180 with gamma=0.0025 (trial 83 direction)",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 4, "n_estimators": 300, "colsample_bytree": 0.7, "subsample": 0.8, "min_child_weight": 3, "reg_lambda": 2},
+      "why": "explore: xgboost best 0.1292; try lower lr, more regularization",
+      "source": "explore"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"depth": 4, "iterations": 300, "learning_rate": 0.05, "l2_leaf_reg": 5},
+      "why": "explore: catboost best 0.1271; try shallower depth, lower lr",
+      "source": "explore"
+    }
+  ]
+}

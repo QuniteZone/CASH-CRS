@@ -1,0 +1,87 @@
+{
+  "analysis": "XGBoost dominates (MSE 6.4118). LightGBM close (6.4263). Exploring minor xgb variations and lightgbm tuning.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "history: best config, re-eval for stability",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0004,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "history: micro-tune gamma near best 0.0005",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.00015,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "history: micro-tune reg_alpha near best",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_samples": 5,
+        "n_estimators": 1800,
+        "num_leaves": 63,
+        "reg_alpha": 0.001,
+        "reg_lambda": 0.45,
+        "subsample": 0.92
+      },
+      "why": "history: refine reg_lambda between 0.4-0.5",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_samples": 5,
+        "n_estimators": 1800,
+        "num_leaves": 63,
+        "reg_alpha": 0.001,
+        "reg_lambda": 0.4,
+        "subsample": 0.92
+      },
+      "why": "history: lower lr for lightgbm best config",
+      "source": "history"
+    }
+  ]
+}

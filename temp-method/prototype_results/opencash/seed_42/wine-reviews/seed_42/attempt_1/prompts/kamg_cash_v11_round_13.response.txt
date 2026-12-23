@@ -1,0 +1,86 @@
+```json
+{
+  "analysis": "XGBoost best (6.4063). Local terrain suggests max_depth 10-23 may help. LightGBM close at 6.4101. Exploring minor xgb tweaks and one new family.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.91
+      },
+      "why": "history: fine-tune subsample between 0.9 and 0.92",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 4.5,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "history: interpolate min_child_weight 4-5",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.5,
+        "subsample": 0.9
+      },
+      "why": "history: explore lower reg_lambda from best",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_samples": 25,
+        "n_estimators": 2000,
+        "num_leaves": 128,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.5,
+        "subsample": 0.85,
+        "subsample_freq": 1,
+        "extra_trees": "True"
+      },
+      "why": "common: try extra_trees=True for diversity",
+      "source": "common"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 2000,
+        "l2_leaf_reg": 5,
+        "learning_rate": 0.025
+      },
+      "why": "explore: catboost with xgb-like low lr and depth",
+      "source": "explore"
+    }
+  ]
+}
+```

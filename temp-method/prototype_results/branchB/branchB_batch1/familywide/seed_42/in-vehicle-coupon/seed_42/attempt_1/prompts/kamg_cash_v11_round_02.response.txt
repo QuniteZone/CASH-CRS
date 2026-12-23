@@ -1,0 +1,89 @@
+```json
+{
+  "analysis": "Best family: xgboost (loss 0.2328). Terrain suggests raising subsample and max_depth. Lightgbm also strong. Exploring hist_gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.08,
+        "max_depth": 10,
+        "min_child_weight": 0.6,
+        "n_estimators": 500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "local: raise subsample and max_depth per terrain",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "gamma": 0.0,
+        "learning_rate": 0.06,
+        "max_depth": 8,
+        "min_child_weight": 0.5,
+        "n_estimators": 600,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.2,
+        "subsample": 0.8
+      },
+      "why": "history: refine around trial 33 with higher subsample",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.88,
+        "gamma": 0.0,
+        "learning_rate": 0.07,
+        "max_depth": 11,
+        "min_child_weight": 0.7,
+        "n_estimators": 400,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says raise subsample and depth",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 300,
+        "num_leaves": 120,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.7,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: refine best lightgbm with more trees",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "early_stopping": "True",
+        "l2_regularization": 0.1,
+        "learning_rate": 0.08,
+        "max_depth": 8,
+        "max_iter": 500,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 20,
+        "n_iter_no_change": 10,
+        "validation_fraction": 0.1
+      },
+      "why": "explore: untested family similar to gradient boosting",
+      "source": "explore"
+    }
+  ]
+}
+```

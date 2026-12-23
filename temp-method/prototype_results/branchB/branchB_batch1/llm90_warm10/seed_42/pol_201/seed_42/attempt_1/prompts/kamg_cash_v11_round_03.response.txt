@@ -1,0 +1,69 @@
+{
+  "analysis": "Catboost dominates (best MSE 23.26). Exploring deeper depth, higher l2_reg, lower lr around best config. Trying lightgbm and mlp as new families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 64,
+        "depth": 10,
+        "iterations": 900,
+        "l2_leaf_reg": 15.0,
+        "learning_rate": 0.04
+      },
+      "why": "History: depth 9 best; try depth 10 with same settings",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 64,
+        "depth": 9,
+        "iterations": 1200,
+        "l2_leaf_reg": 20.0,
+        "learning_rate": 0.035
+      },
+      "why": "History: higher l2_reg and lower lr improved; push further",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 50,
+        "depth": 9,
+        "iterations": 1000,
+        "l2_leaf_reg": 15.0,
+        "learning_rate": 0.03
+      },
+      "why": "History: lower border_count and lr may help; explore",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "learning_rate": 0.03,
+        "max_depth": 9,
+        "n_estimators": 1000,
+        "num_leaves": 64,
+        "min_child_samples": 10,
+        "colsample_bytree": 0.8,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0
+      },
+      "why": "Explore: lightgbm untested with tuned params; new family",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "hidden_layer_depth": 2,
+        "num_nodes_per_layer": 128,
+        "learning_rate_init": 0.001,
+        "max_iter": 500,
+        "alpha": 0.001,
+        "activation": "relu"
+      },
+      "why": "Explore: MLP untested; neural nets may capture patterns",
+      "source": "explore"
+    }
+  ]
+}

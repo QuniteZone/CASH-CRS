@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates history (best loss 0.4867). Refining C and l1_ratio around best; exploring 2 other families.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.03, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: refine l1_ratio between 0.02 and 0.05",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.48, "fit_intercept": "True", "l1_ratio": 0.05, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: fine-tune C near 0.5 with best l1_ratio",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.01, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: explore lower l1_ratio toward pure l2",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 4, "iterations": 300, "l2_leaf_reg": 5, "learning_rate": 0.03},
+     "why": "history: catboost 2nd best family; tune depth/lr",
+     "source": "history"},
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "True", "criterion": "entropy", "max_depth": 15, "max_features": 0.3, "min_samples_leaf": 3, "n_estimators": 500},
+     "why": "explore: untuned extra_trees with deeper trees",
+     "source": "explore"}
+  ]
+}

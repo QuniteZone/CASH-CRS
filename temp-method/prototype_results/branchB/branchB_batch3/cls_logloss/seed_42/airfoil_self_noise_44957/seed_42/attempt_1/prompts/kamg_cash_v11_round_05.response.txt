@@ -1,0 +1,77 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.32). Refining around best config (depth=9, lr~0.019, l2~1.05, border~195, iters~1350). Trying 2 non-catboost families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 195,
+        "depth": 9,
+        "iterations": 1400,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.018
+      },
+      "why": "History: fine-tune around best trial 47 with slight lr/iter shift",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 190,
+        "depth": 9,
+        "iterations": 1350,
+        "l2_leaf_reg": 1.05,
+        "learning_rate": 0.019
+      },
+      "why": "History: lower border_count near best config to test granularity",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 9,
+        "iterations": 1300,
+        "l2_leaf_reg": 1.1,
+        "learning_rate": 0.0185
+      },
+      "why": "History: explore lr between 0.018-0.019 with moderate l2",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.02,
+        "max_depth": 7,
+        "min_child_weight": 2,
+        "n_estimators": 1500,
+        "reg_alpha": 0.05,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "Common: lower lr with more trees; xgboost best was 3.23, room to improve",
+      "source": "common"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "False",
+        "learning_rate": 0.012,
+        "max_depth": 9,
+        "min_child_samples": 10,
+        "n_estimators": 1800,
+        "num_leaves": 95,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "Local: raise num_leaves toward 97+; lower lr for more trees",
+      "source": "local"
+    }
+  ]
+}
+```

@@ -1,0 +1,83 @@
+```json
+{
+  "analysis": "Xgboost dominates (best=250.68). Refining around lr=0.25, depth=2, subsample=0.7, min_child_weight=0.3-1. Catboost 2nd best.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.25,
+        "max_depth": 2,
+        "min_child_weight": 0.1,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "History: lower min_child_weight (0.3) tied best; try 0.1",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.25,
+        "max_depth": 2,
+        "min_child_weight": 0.3,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.68
+      },
+      "why": "History: best config with slight subsample tweak",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.24,
+        "max_depth": 2,
+        "min_child_weight": 0.3,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "History: fine-tune lr near 0.25 with best mcw",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.008
+      },
+      "why": "History: best catboost had lr=0.01,depth=3; try lower lr",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.25,
+        "max_depth": 2,
+        "min_child_weight": 0.3,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.5,
+        "subsample": 0.7
+      },
+      "why": "History: best config with lower reg_lambda",
+      "source": "history"
+    }
+  ]
+}
+```

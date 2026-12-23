@@ -1,0 +1,77 @@
+```json
+{
+  "analysis": "Catboost dominates (43 evals, best loss). Refining around best config (depth=7, lr~0.037, l2~4.3, iter~1750). Lightgbm/xgboost also strong.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 155,
+        "depth": 7,
+        "iterations": 1750,
+        "l2_leaf_reg": 4.1,
+        "learning_rate": 0.037
+      },
+      "why": "history: fine-tune l2_leaf_reg near best trial 81",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 156,
+        "depth": 7,
+        "iterations": 1800,
+        "l2_leaf_reg": 4.3,
+        "learning_rate": 0.038
+      },
+      "why": "history: slight lr increase from best, border tweak",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 153,
+        "depth": 7,
+        "iterations": 1700,
+        "l2_leaf_reg": 4.6,
+        "learning_rate": 0.037
+      },
+      "why": "history: explore l2 slightly higher, fewer iters",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.82,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 7,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 80,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.38,
+        "subsample": 0.82,
+        "subsample_freq": 1
+      },
+      "why": "history: lower lr and higher leaves from trial 94",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.82,
+        "gamma": 0.0,
+        "learning_rate": 0.018,
+        "max_depth": 8,
+        "min_child_weight": 9.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.6,
+        "subsample": 0.72
+      },
+      "why": "history: continue lr decrease trend from trial 95",
+      "source": "history"
+    }
+  ]
+}
+```

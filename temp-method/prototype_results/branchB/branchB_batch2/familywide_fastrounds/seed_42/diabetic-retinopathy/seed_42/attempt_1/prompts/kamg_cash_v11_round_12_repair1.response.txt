@@ -1,0 +1,23 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.4866). Refining C and l1_ratio around best; exploring ridge and liblinear_svc with tuned params.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.0005, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: l1_ratio 0.001 was best; trying lower",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.0075, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: interpolating between best l1_ratios",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.5, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "history: ridge best 0.2533; tuning alpha",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.5, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: liblinear_svc 0.2576; tuning C",
+     "source": "history"}
+  ]
+}
+```

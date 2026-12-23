@@ -1,0 +1,83 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MSE 256.6). Refining around lr=0.35, depth=2, n=1500, subsample=0.5. Exploring catboost and extra_trees.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.35,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1350,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: fine-tune n_estimators between best 1200-1500",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.34,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: lr=0.33-0.35 sweet spot; try 0.34",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.35,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.55
+      },
+      "why": "History: subsample 0.5 best but 0.55 untested at lr=0.35",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1500,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.01
+      },
+      "why": "Common: catboost lr rule favors 0.004-0.016; try 0.01",
+      "source": "common"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "squared_error",
+        "max_depth": 5,
+        "max_features": 0.5,
+        "max_leaf_nodes": 63,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10,
+        "n_estimators": 500
+      },
+      "why": "Explore: extra_trees best=480; tune depth/leaves/estimators",
+      "source": "explore"
+    }
+  ]
+}
+```

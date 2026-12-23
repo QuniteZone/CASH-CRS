@@ -1,0 +1,88 @@
+```json
+{
+  "analysis": "XGBoost dominates (best MSE 206.6). Fine-tune reg_alpha ~0.03, subsample ~0.45, and explore min_child_weight/reg_lambda.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.025,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: reg_alpha 0.02-0.03 best; try 0.025 midpoint",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.03,
+        "reg_lambda": 1.0,
+        "subsample": 0.44
+      },
+      "why": "History: best config with subsample 0.44 (untested combo)",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 1.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.03,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: min_child_weight=1 best; try 1.5 nearby",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.03,
+        "reg_lambda": 1.5,
+        "subsample": 0.45
+      },
+      "why": "History: reg_lambda=1 best; try 1.5 untested value",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 8,
+        "reg_alpha": 0.03,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: lightgbm 2nd best family; add reg_alpha 0.03",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,77 @@
+```json
+{
+  "analysis": "Catboost is best family (best loss 0.2284). Exploring catboost depth/iterations/l2 variations, xgboost terrain-guided tweaks, and lightgbm refinement.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 300,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.04
+      },
+      "why": "History: more iterations + lower LR may improve catboost",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 200,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.05
+      },
+      "why": "History: explore deeper tree and higher l2 reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 250,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.055
+      },
+      "why": "History: lower l2 reg and more iterations around best",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.02,
+        "max_depth": 15,
+        "min_child_weight": 1.0,
+        "n_estimators": 60,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "Local: terrain suggests higher depth, lower n_est, lower subsample",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 7,
+        "min_child_samples": 10,
+        "n_estimators": 300,
+        "num_leaves": 40,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: refine lightgbm with more trees, lower LR, more leaves",
+      "source": "history"
+    }
+  ]
+}
+```

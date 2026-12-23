@@ -1,0 +1,35 @@
+{
+  "analysis": "LDA (best acc 0.7424) and SGD (best loss 0.5418) lead. 3 configs refine these; 2 explore linear_model and liblinear_svc.",
+  "configs": [
+    {
+      "model": "lda",
+      "hyperparameters": {"shrinkage": "auto", "tol": 0.0001},
+      "why": "history: best family; tighter tol may improve fit",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.0005, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.01},
+      "why": "history: best loss 0.5418; try lower alpha",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.001, "average": "False", "eta0": 0.005, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.01},
+      "why": "history: best loss config; lower eta0 variant",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 1, "penalty": "l2", "solver": "lbfgs", "max_iter": 5000},
+      "why": "explore: untried linear family, similar to LDA",
+      "source": "explore"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 1, "dual": "False", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+      "why": "explore: untried linear SVC with defaults",
+      "source": "explore"
+    }
+  ]
+}

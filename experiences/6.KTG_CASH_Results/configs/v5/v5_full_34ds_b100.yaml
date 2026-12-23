@@ -1,0 +1,117 @@
+# =====================================================================
+# KTG-CASH v5 全量：34 数据集（与 P7'@100 / v4.3 / AMG 同一整体表）
+# 预算 100 / seed 42
+# =====================================================================
+# v5 = P7'@100 + 方案 1（全族覆盖）+ 方案 2（选择去偏）。
+#
+# 方案 1（coverage_all_families=true）
+#   覆盖阶段对任务**全部可用族**各给一个入口，而不是只在检索队列里出现过
+#   的族之间轮转。队列里有该族的未评估配置就用检索配置，没有就用该族的
+#   ConfigSpace 默认配置合成一条。初始 10 条已覆盖的族跳过。
+#   证据：回归 16 个数据集上 AMG 平均试到 17.7 个族、最大族占比 29%；
+#   P7' 只有 5.9 个族、最大族占比 78%。P7' 在 beijing-pm25 /
+#   delays_zurich / parkinsons 上从未试到 AMG 最优的 hist_gradient_boosting。
+#   分类 22 族、回归 18 族，故 coverage_evals 取 22 可覆盖两种任务。
+#
+# 方案 2（selection_rule=support）
+#   容差带 tol = best + 0.02 × (median − best) 内，选配置数最多的族；
+#   族内仍由 runner 用 (loss, log_loss/mae) 挑点。抑制单点幸运配置与
+#   并列抖动（ova-breast 1.5→4.0 名次退步即并列抖动）。
+#   只在 recommendation JSON 的 selection_hint 里留痕，便于事后审计。
+#
+# 预算形状：10 初始 + ≤22 覆盖 + ≥68 深挖（58 FREE + 确定性算子）。
+# 与 P7'@100 的差异只有三项：全族覆盖、选择规则、覆盖名额 12→22。
+#
+# apartment-rent 不在表内：P7'@100 在该数据集上 4 小时超时，基线表也不含它。
+#
+# 启动（项目根目录）：
+#   set -a; source Config/.env.local; set +a
+#   python3 experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/6.KTG_CASH_Results/configs/v5/v5_full_34ds_b100.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/6.KTG_CASH_Results/runs \
+#       --results-dir experiences/6.KTG_CASH_Results/results/ktg_v5_full_b100 \
+#       --methods KTG-CASH --workers 16 --llm-workers 16 \
+#       --include-llm --confirm-llm-cost
+# =====================================================================
+experiment: ktg_v5_full_34ds_b100
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    # ── 分类 18 ──
+    - 2dplanes-cls
+    - BachChoralHarmony_4552
+    - cpu_act_761
+    - default-of-credit-card-clients_42477
+    - delta_ailerons_803
+    - diabetic-retinopathy
+    - dota2
+    - dry-bean
+    - in-vehicle-coupon
+    - iranian-churn
+    - obesity
+    - online-shoppers
+    - ova-breast
+    - qsar-oral
+    - raisin
+    - scene_312
+    - students-dropout
+    - support2
+    # ── 回归 16 ──
+    - airfoil_self_noise_44957
+    - appliances-energy
+    - beijing-pm25
+    - concrete_compressive_strength_44959
+    - delays_zurich_transport_42495
+    - elevators_216
+    - gas-turbine
+    - house_16H_574
+    - houses_537
+    - parkinsons-telemonitoring
+    - pol_201
+    - seoul-bike
+    - socmob_541
+    - superconduct_43174
+    - tetouan-power
+    - wine-reviews
+
+default_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 100
+    timeout_seconds: 14400
+    profile: default
+    llm: true
+    overrides:
+      - runtime.model_threads=1
+      - second_stage.policy=queue_ladder
+      - second_stage.require_llm=true
+      # 模型必须走 method_options.model：constructor_options 会把它映射成
+      # self.llm_model，写在 second_stage.llm_model 里会被静默忽略。
+      - method_options.model=deepseek-flash
+      - second_stage.free_temperature=0.8
+      - second_stage.max_tokens=8192
+      # 预算形状：10 初始 + 22 覆盖 + 68 深挖。
+      - second_stage.n_initial=10
+      - second_stage.n_queue_per_round=4
+      - second_stage.n_perturb_per_round=1
+      - second_stage.n_candidates_per_round=5
+      - second_stage.coverage_evals=22
+      # 方案 1：全族覆盖。
+      - second_stage.coverage_all_families=true
+      - second_stage.coverage_family_cap=0
+      # 深挖：58 条 FREE 优先，其余落回 v4.3 的确定性算子。
+      - second_stage.n_free=58
+      - second_stage.free_families=3
+      - second_stage.free_first=true
+      - second_stage.exploit_families=1
+      - second_stage.enable_joint=true
+      - second_stage.joint_after_scale=true
+      - second_stage.joint_order=DEPTH,REG,CAPACITY
+      # 方案 2：选择去偏。
+      - second_stage.selection_rule=support
+      - second_stage.selection_band=0.02

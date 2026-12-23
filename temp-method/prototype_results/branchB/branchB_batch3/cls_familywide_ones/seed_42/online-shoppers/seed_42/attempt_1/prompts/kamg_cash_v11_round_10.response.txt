@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "Best family: xgboost (loss 0.2484). Terrain suggests lower subsample, higher n_estimators, and max_depth 3-5. Extra_trees competitive at 0.2462. Exploring untried families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 300,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.8
+      },
+      "why": "local: lower subsample + more estimators per terrain",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 200,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.85
+      },
+      "why": "local: depth 3 + moderate subsample, untested combo",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.2,
+        "n_estimators": 200,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.85
+      },
+      "why": "local: depth 5, lower min_child_weight, more trees",
+      "source": "local"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_depth": 25,
+        "max_features": 0.95,
+        "min_impurity_decrease": 0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 4,
+        "min_weight_fraction_leaf": 0,
+        "n_estimators": 2000
+      },
+      "why": "history: best extra_trees config, try lower split threshold",
+      "source": "history"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 1,
+        "average": "False",
+        "fit_intercept": "True",
+        "loss": "hinge",
+        "max_iter": 5000,
+        "tol": 0.0001
+      },
+      "why": "explore: untried family, linear model for imbalanced data",
+      "source": "explore"
+    }
+  ]
+}
+```

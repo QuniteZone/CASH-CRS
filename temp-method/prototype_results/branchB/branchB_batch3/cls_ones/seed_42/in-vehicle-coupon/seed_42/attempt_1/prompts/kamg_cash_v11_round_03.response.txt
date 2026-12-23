@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "XGBoost dominates (best loss 0.2320). Terrain says all single-param moves from ref are worse; try combined moves. LightGBM is 2nd best.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "gamma": 0.0,
+        "learning_rate": 0.06,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.5,
+        "subsample": 0.8
+      },
+      "why": "history: combined move toward top-ranked node",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.93,
+        "gamma": 0.0,
+        "learning_rate": 0.07,
+        "max_depth": 7,
+        "min_child_weight": 0.9,
+        "n_estimators": 1200,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.2,
+        "subsample": 0.78
+      },
+      "why": "history: interpolate between trials 31 and 33",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.065,
+        "max_depth": 9,
+        "min_child_weight": 0.5,
+        "n_estimators": 700,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.72
+      },
+      "why": "history: explore lower depth, higher reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 600,
+        "num_leaves": 80,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.2,
+        "subsample": 0.8
+      },
+      "why": "history: refine best lightgbm with fewer leaves",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 800,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.05
+      },
+      "why": "history: catboost 2nd best family, explore lr/depth",
+      "source": "history"
+    }
+  ]
+}
+```

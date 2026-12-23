@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates (best loss 0.4856-0.4866). Refining C around 0.1-0.5 with lbfgs; exploring 2 untried families.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.2, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: refine C between best 0.1 and 0.5",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.05, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: explore lower C near best 0.1",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.3, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: refine C between 0.1 and 0.5",
+     "source": "history"},
+    {"model": "extra_trees",
+     "hyperparameters": {"n_estimators": 500, "max_depth": 15, "max_features": 0.3, "min_samples_leaf": 2},
+     "why": "explore: untried family, randomized trees",
+     "source": "explore"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"n_estimators": 300, "learning_rate": 0.05, "max_depth": 3, "subsample": 0.8, "min_samples_leaf": 5},
+     "why": "explore: untried boosting family",
+     "source": "explore"}
+  ]
+}

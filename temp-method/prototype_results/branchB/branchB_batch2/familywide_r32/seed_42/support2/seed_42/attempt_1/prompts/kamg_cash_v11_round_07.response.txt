@@ -1,0 +1,73 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.2284). Refining around depth=6, lr~0.08, l2~4.3. Exploring extra_trees and xgboost tweaks.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 130,
+        "l2_leaf_reg": 4.5,
+        "learning_rate": 0.085
+      },
+      "why": "History: fine-tune around best trial 17/51 region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 140,
+        "l2_leaf_reg": 3.8,
+        "learning_rate": 0.082
+      },
+      "why": "History: explore l2=3.8 near best lr/depth combo",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 110,
+        "l2_leaf_reg": 5.5,
+        "learning_rate": 0.085
+      },
+      "why": "History: test higher l2 reg with moderate lr",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.85,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 16,
+        "n_estimators": 1000
+      },
+      "why": "History: best ET config; try max_features=0.85",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.025,
+        "max_depth": 10,
+        "min_child_weight": 1.2,
+        "n_estimators": 120,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "History: refine best xgb trial 27 with slight tweaks",
+      "source": "history"
+    }
+  ]
+}
+```

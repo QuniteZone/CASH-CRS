@@ -1,0 +1,80 @@
+```json
+{
+  "analysis": "XGBoost best (6.42); terrain suggests max_depth 10-23 better. LightGBM close (6.44). Refining both, exploring gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.05,
+        "max_depth": 7,
+        "min_child_weight": 4.0,
+        "n_estimators": 1200,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says max_depth 10-23 better; trying 7 as step up from 5",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "history: refine best xgboost with slight param tweaks",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 100,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.5,
+        "subsample": 0.75
+      },
+      "why": "history: refine best lightgbm; lower min_child_samples per common knowledge",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 1200,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.04
+      },
+      "why": "history: refine catboost; lower l2_reg and depth, more iterations",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "n_estimators": 1000,
+        "subsample": 0.9,
+        "criterion": "friedman_mse"
+      },
+      "why": "explore: untried family; similar params to best xgboost",
+      "source": "explore"
+    }
+  ]
+}
+```

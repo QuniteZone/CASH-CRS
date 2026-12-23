@@ -1,0 +1,82 @@
+```json
+{
+  "analysis": "Lightgbm dominates history. Terrain suggests raising colsample_bytree and lowering learning_rate. Exploring liblinear_svc and passive_aggressive as untried families.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 500,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "Terrain: raise colsample_bytree to [0.58,0.72) is better",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 800,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "Terrain: lower learning_rate is better; more trees to compensate",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 800,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "Combine both terrain-favored moves: higher colsample + lower lr",
+      "source": "local"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "dual": "False",
+        "loss": "squared_hinge",
+        "penalty": "l2"
+      },
+      "why": "Untried family; linear model may suit 294 numeric features",
+      "source": "explore"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 1.0,
+        "loss": "hinge",
+        "max_iter": 1000
+      },
+      "why": "Untried family; online learner for imbalanced binary task",
+      "source": "explore"
+    }
+  ]
+}
+```

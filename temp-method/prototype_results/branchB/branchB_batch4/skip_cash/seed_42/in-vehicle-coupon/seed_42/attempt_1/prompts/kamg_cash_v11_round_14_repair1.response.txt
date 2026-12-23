@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "Best families: xgboost (0.2268) and catboost (0.2300). Terrain says all single-param moves from xgboost best are worse. Will fine-tune reg_lambda and min_child_weight for xgboost, and explore catboost l2_leaf_reg and learning_rate.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.25,
+        "subsample": 0.85
+      },
+      "why": "history: fine-tune reg_lambda between 2.0 and 2.5",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 0.8,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.5,
+        "subsample": 0.85
+      },
+      "why": "history: try lower min_child_weight with best reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1,
+        "n_estimators": 1500,
+        "reg_alpha": 0.6,
+        "reg_lambda": 2.5,
+        "subsample": 0.85
+      },
+      "why": "history: slightly higher reg_alpha near best 0.5",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 800,
+        "l2_leaf_reg": 2.75,
+        "learning_rate": 0.03
+      },
+      "why": "history: fine-tune l2_leaf_reg between 2.5 and 3",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 1000,
+        "l2_leaf_reg": 3,
+        "learning_rate": 0.022
+      },
+      "why": "history: try lr=0.022 between 0.02 and 0.025",
+      "source": "history"
+    }
+  ]
+}
+```

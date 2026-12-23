@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "Catboost dominates (best 10 all catboost, mae=0.0015). Refining around best config: depth=7, lr~0.027, l2~2.0, border~190, iter~1800. Lightgbm is second-best family.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 190,
+        "depth": 7,
+        "iterations": 1900,
+        "l2_leaf_reg": 1.8,
+        "learning_rate": 0.027
+      },
+      "why": "history: fine-tune around best trial 56 with slight lr/l2 shift",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 195,
+        "depth": 7,
+        "iterations": 1800,
+        "l2_leaf_reg": 2.1,
+        "learning_rate": 0.025
+      },
+      "why": "history: explore lower lr with higher l2 near best region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 185,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 1.9,
+        "learning_rate": 0.028
+      },
+      "why": "history: max iterations with best lr/l2 combo from trial 56",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.015,
+        "max_depth": 7,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "history: lower lr for lightgbm, second-best family at mae=0.0015",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "False",
+        "learning_rate": 0.012,
+        "max_depth": 8,
+        "min_child_samples": 8,
+        "n_estimators": 2000,
+        "num_leaves": 80,
+        "reg_alpha": 0.02,
+        "reg_lambda": 1.5,
+        "subsample": 0.65,
+        "subsample_freq": 1
+      },
+      "why": "history: explore more leaves/depth with lower lr for lightgbm",
+      "source": "history"
+    }
+  ]
+}
+```

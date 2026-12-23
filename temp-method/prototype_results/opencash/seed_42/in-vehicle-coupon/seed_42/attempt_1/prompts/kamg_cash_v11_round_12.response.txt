@@ -1,0 +1,91 @@
+{
+  "analysis": "Lightgbm dominates history (best loss 0.4878-0.4890). Xgboost close second. Focusing on lightgbm refinements around best config, plus xgboost tweaks.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 1000,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.7,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: trial 78 best loss 0.4878; tune reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 1200,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: lower lr with more trees, min_child=15",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 800,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: trial 52 best with lr=0.03; try min_child=15",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.5,
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_weight": 0.5,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "History: trial 60 best xgb; try lower min_child_weight",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.3,
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_weight": 0.8,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "History: explore lower gamma around best xgb config",
+      "source": "history"
+    }
+  ]
+}

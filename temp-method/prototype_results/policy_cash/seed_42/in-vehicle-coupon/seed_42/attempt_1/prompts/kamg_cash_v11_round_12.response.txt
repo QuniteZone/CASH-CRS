@@ -1,0 +1,91 @@
+```json
+{
+  "analysis": "xgboost best family (loss 0.2292). Terrain suggests max_depth 10+ and lr ~0.16. GB best at depth6/lr0.02. Exploring xgb and GB refinements.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.01,
+        "learning_rate": 0.16,
+        "max_depth": 10,
+        "min_child_weight": 0.6,
+        "n_estimators": 800,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "local: terrain says depth 10+ and lr 0.16 better",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.01,
+        "learning_rate": 0.12,
+        "max_depth": 10,
+        "min_child_weight": 0.6,
+        "n_estimators": 900,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "local: depth 10+ better; history best lr=0.12",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.01,
+        "learning_rate": 0.16,
+        "max_depth": 11,
+        "min_child_weight": 0.6,
+        "n_estimators": 1000,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "local: terrain favors depth 10+ and lr 0.16",
+      "source": "local"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.02,
+        "loss": "log_loss",
+        "max_depth": 6,
+        "max_features": 1.0,
+        "max_leaf_nodes": 63,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 15,
+        "min_samples_split": 2,
+        "n_estimators": 2000,
+        "subsample": 0.85
+      },
+      "why": "history: GB best at lr=0.02, depth=6; more trees",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.025,
+        "loss": "log_loss",
+        "max_depth": 7,
+        "max_features": 1.0,
+        "max_leaf_nodes": 63,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 15,
+        "min_samples_split": 2,
+        "n_estimators": 1500,
+        "subsample": 0.85
+      },
+      "why": "history: GB best depth=6; try depth=7 exploration",
+      "source": "history"
+    }
+  ]
+}
+```

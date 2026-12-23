@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 17.31). Refining around best config (depth=10, lr=0.05, l2=5, iter=1200). Lightgbm best at 23.15.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 1100,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.055
+      },
+      "why": "History: fine-tune around best (iter=1200,lr=0.05,l2=5)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 1200,
+        "l2_leaf_reg": 4.5,
+        "learning_rate": 0.05
+      },
+      "why": "History: l2=4 (trial67) good; try 4.5 near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 1300,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.045
+      },
+      "why": "History: trial67 close; try iter=1300 with l2=5",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.015,
+        "max_depth": 10,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 127,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: lower lr improved lgbm (0.02→23.15); try 0.015",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 10,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 200,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: best lgbm config; explore more leaves (200)",
+      "source": "history"
+    }
+  ]
+}
+```

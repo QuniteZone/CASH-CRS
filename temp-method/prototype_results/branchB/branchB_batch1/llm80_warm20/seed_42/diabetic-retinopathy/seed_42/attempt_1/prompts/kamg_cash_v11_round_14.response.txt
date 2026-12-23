@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates (best loss 0.4856). Fine-tuning C around 0.21-0.25 with newton-cholesky/newton-cg. Exploring libsvm_svc and mlp.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.22, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+     "why": "history: C=0.22 best with newton-cg, not yet tried",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.23, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+     "why": "history: C=0.23 best with newton-cholesky, try newton-cg",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+     "why": "history: C=0.24 best with newton-cholesky, try newton-cg",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 0.5, "gamma": 0.005, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.0001},
+     "why": "explore: tune libsvm_svc with lower C and gamma",
+     "source": "explore"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 0.001, "hidden_layer_depth": 2, "learning_rate_init": 0.005, "max_iter": 500, "num_nodes_per_layer": 64},
+     "why": "explore: deeper MLP with tuned regularization",
+     "source": "explore"}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "analysis": "libsvm_svc dominates with log_loss=0.2432 (C=100, gamma=0.003, rbf). Refining around this optimum; exploring liblinear_svc with l1 penalty.",
+  "configs": [
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 105.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+     "why": "history: fine-tune C near best (100) with gamma=0.003",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 100.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.0005, "coef0": 0.5},
+     "why": "history: best config with coef0 tweak for RBF flexibility",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 100.0, "gamma": 0.0027, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+     "why": "history: explore gamma slightly below 0.003 optimum",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 10.0, "dual": "True", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l1", "tol": 0.0001},
+     "why": "explore: l1 penalty with dual=True, untested combo",
+     "source": "explore"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 100.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001, "coef0": 1.0},
+     "why": "history: best config with positive coef0 for RBF bias",
+     "source": "history"}
+  ]
+}

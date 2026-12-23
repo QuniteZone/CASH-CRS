@@ -1,0 +1,82 @@
+```json
+{
+  "analysis": "XGBoost dominates (best MSE 260.5). Refining around trial 43's sweet spot: lr~0.25, depth=2, subsample~0.6, high n_estimators. Exploring catboost and extra_trees as secondary.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.2,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.6
+      },
+      "why": "History: lr=0.25 best; try lr=0.2 with same subsample=0.6 and 2000 trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.25,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "History: best config with subsample bumped from 0.6 to 0.7",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.25,
+        "max_depth": 2,
+        "min_child_weight": 0.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.6
+      },
+      "why": "History: best config with lower min_child_weight for more flexibility",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1500,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.01
+      },
+      "why": "Common: lower l2_reg better; history: lr=0.028 worked, try 0.01 with more iters",
+      "source": "common"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.75,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 200
+      },
+      "why": "History: best extra_trees had n=10; common: more trees help; try 200",
+      "source": "common"
+    }
+  ]
+}
+```

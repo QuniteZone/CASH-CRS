@@ -1,0 +1,74 @@
+{
+  "analysis": "Catboost dominates (best=2.33). Refining around trial 38. Lightgbm and hist_gb as secondary. One MLP exploration.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 230,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.012
+      },
+      "why": "History: refine best trial 38 with lower lr, more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 240,
+        "depth": 8,
+        "iterations": 1800,
+        "l2_leaf_reg": 1.2,
+        "learning_rate": 0.015
+      },
+      "why": "History: explore depth 8 with best lr/l2 region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 220,
+        "depth": 9,
+        "iterations": 1500,
+        "l2_leaf_reg": 0.8,
+        "learning_rate": 0.018
+      },
+      "why": "History: vary l2 and lr around best config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "History: extend best lightgbm with more estimators",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 64,
+        "early_stopping": "valid",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.001,
+        "max_iter": 500,
+        "num_nodes_per_layer": 128
+      },
+      "why": "Explore: untried family, moderate MLP for regression",
+      "source": "explore"
+    }
+  ]
+}

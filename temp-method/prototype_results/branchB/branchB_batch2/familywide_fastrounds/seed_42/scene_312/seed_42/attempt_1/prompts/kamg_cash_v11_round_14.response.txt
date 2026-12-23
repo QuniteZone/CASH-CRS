@@ -1,0 +1,87 @@
+```json
+{
+  "analysis": "MLP best loss=0.0979, lightgbm=0.1062. Focus on MLP refinements around lr=0.0075/64 nodes, plus lightgbm exploration.",
+  "configs": [
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.0075,
+        "max_iter": 300,
+        "num_nodes_per_layer": 64
+      },
+      "why": "history: best config; try alpha=1e-05 for regularization",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.0075,
+        "max_iter": 300,
+        "num_nodes_per_layer": 64,
+        "batch_size": 64
+      },
+      "why": "history: best config; smaller batch may improve generalization",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.0075,
+        "max_iter": 300,
+        "num_nodes_per_layer": 64,
+        "batch_size": 128
+      },
+      "why": "history: best config; moderate batch size exploration",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 35,
+        "n_estimators": 150,
+        "num_leaves": 175,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: best lightgbm config; add subsample for regularization",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.04,
+        "max_depth": -1,
+        "min_child_samples": 35,
+        "n_estimators": 200,
+        "num_leaves": 175,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: lower lr with more trees; num_leaves=175 was best",
+      "source": "history"
+    }
+  ]
+}
+```

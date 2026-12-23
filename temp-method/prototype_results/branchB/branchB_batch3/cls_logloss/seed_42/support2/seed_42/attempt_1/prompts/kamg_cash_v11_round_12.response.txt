@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4611). Refining around l2_leaf_reg~2.8, lr~0.05, depth=6. Trying xgboost per terrain.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 200, "l2_leaf_reg": 2.85, "learning_rate": 0.049},
+     "why": "history: fine-tune l2_leaf_reg near best 2.8",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 210, "l2_leaf_reg": 2.8, "learning_rate": 0.048},
+     "why": "history: slight iteration bump near best config",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 200, "l2_leaf_reg": 2.75, "learning_rate": 0.049},
+     "why": "history: explore l2 slightly below 2.8",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.55, "gamma": 0, "learning_rate": 0.029, "max_depth": 25, "min_child_weight": 1.15, "n_estimators": 70, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.7},
+     "why": "local: terrain says raise depth to [23,50]",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.55, "gamma": 0, "learning_rate": 0.029, "max_depth": 25, "min_child_weight": 1.15, "n_estimators": 60, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.65},
+     "why": "local: terrain says lower subsample to [0.6,0.8)",
+     "source": "local"}
+  ]
+}
+```

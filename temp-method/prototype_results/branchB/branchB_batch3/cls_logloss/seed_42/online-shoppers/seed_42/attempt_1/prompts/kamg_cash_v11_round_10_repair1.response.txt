@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "xgboost dominates (best loss 0.2477). Terrain suggests lower subsample, depth 3, more estimators. Exploring catboost and lightgbm as alternatives.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.68
+      },
+      "why": "history: fine-tune subsample around best config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.5,
+        "n_estimators": 450,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.72
+      },
+      "why": "history: adjust min_child_weight and n_estimators",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.93,
+        "gamma": 0,
+        "learning_rate": 0.06,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 550,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "history: explore colsample and learning_rate",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 900,
+        "l2_leaf_reg": 1.2,
+        "learning_rate": 0.032
+      },
+      "why": "history: refine catboost with lower l2_reg",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "extra_trees": "False",
+        "learning_rate": 0.045,
+        "max_depth": 4,
+        "min_child_samples": 18,
+        "n_estimators": 700,
+        "num_leaves": 28,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1,
+        "subsample": 0.72,
+        "subsample_freq": 1
+      },
+      "why": "history: adjust lightgbm num_leaves and subsample",
+      "source": "history"
+    }
+  ]
+}
+```

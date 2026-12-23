@@ -1,0 +1,25 @@
+{
+  "analysis": "Lightgbm dominates (best loss 0.2471). Exploring num_leaves, n_estimators, learning_rate variations around best config. Trying xgboost as alternative.",
+  "configs": [
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5667, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 40, "n_estimators": 200, "num_leaves": 120, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.8, "subsample_freq": 1},
+     "why": "Explore lower num_leaves; 150-211 all tied at best",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5667, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 40, "n_estimators": 400, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.8, "subsample_freq": 1},
+     "why": "Try more estimators; 200>100, 300 close, test 400",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5667, "extra_trees": "True", "learning_rate": 0.05, "max_depth": -1, "min_child_samples": 40, "n_estimators": 200, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.8, "subsample_freq": 1},
+     "why": "Lower LR with best config; 0.05 tested before w/ diff params",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.6, "learning_rate": 0.05, "max_depth": 5, "min_child_weight": 5, "n_estimators": 300, "reg_alpha": 0.1, "reg_lambda": 1.0, "subsample": 0.8},
+     "why": "Xgboost best loss 0.1292; try tuned config",
+     "source": "explore"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5667, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 40, "n_estimators": 200, "num_leaves": 165, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.8, "subsample_freq": 1},
+     "why": "Interpolate num_leaves between 150 and 180",
+     "source": "history"}
+  ]
+}

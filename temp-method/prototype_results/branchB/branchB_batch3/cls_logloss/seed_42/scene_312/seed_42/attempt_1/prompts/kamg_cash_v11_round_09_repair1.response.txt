@@ -1,0 +1,83 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.2518). Refining around trial 68: lower LR, more estimators, varied subsample/leaves. 2 exploratory slots for untested families.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.02,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 800,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "History: lower LR (0.03→0.02) + more trees may improve",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 600,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.6,
+        "subsample_freq": 1
+      },
+      "why": "History: best config with subsample 0.7→0.6",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 600,
+        "num_leaves": 180,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "History: best config with num_leaves 211→180",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "learning_rate": 0.03,
+        "max_depth": 6,
+        "n_estimators": 600,
+        "subsample": 0.7
+      },
+      "why": "Explore: xgboost with settings mirroring best lgbm",
+      "source": "explore"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 1.0,
+        "loss": "hinge",
+        "max_iter": 5000
+      },
+      "why": "Explore: untested family, linear model for 294 features",
+      "source": "explore"
+    }
+  ]
+}
+```

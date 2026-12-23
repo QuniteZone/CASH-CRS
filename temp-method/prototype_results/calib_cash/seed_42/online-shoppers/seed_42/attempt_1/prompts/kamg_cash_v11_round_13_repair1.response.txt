@@ -1,0 +1,91 @@
+```json
+{
+  "analysis": "Xgboost dominates (47 evals, best loss 0.2482). LightGBM trial 85 (0.2471) is best overall. Refining both families with local terrain directions.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0,
+        "learning_rate": 0.04,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "History: lr=0.04+mcw=1.4 untested combo; trial 89 close",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_weight": 1.2,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "History: mcw=1.2 between best 1.0 and 1.4, untested",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 1000,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "Common: n_estimators 693-2000 better; 1000 untested",
+      "source": "common"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_child_samples": 30,
+        "n_estimators": 500,
+        "num_leaves": 15,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "Common: num_leaves 5-14 better than 14-37; untested",
+      "source": "common"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 3,
+        "min_child_samples": 30,
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "Local: lower lr better; 0.02 untested, trial 85=0.03",
+      "source": "local"
+    }
+  ]
+}
+```

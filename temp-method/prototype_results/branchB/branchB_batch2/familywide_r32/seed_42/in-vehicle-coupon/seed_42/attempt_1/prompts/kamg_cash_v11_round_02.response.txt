@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "XGBoost best family (loss 0.2367). Terrain suggests raising subsample and max_depth. LightGBM ranked 1/78. Exploring random_forest.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.9, "gamma": 0.0, "learning_rate": 0.05, "max_depth": 10, "min_child_weight": 1.0, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 2.0, "subsample": 0.85},
+     "why": "local: raise subsample and max_depth per terrain",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.9, "gamma": 0.0, "learning_rate": 0.08, "max_depth": 10, "min_child_weight": 1.0, "n_estimators": 1200, "reg_alpha": 0.0, "reg_lambda": 2.0, "subsample": 0.85},
+     "why": "local: raise lr and depth; keep subsample up",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.9, "gamma": 0.0, "learning_rate": 0.05, "max_depth": 6, "min_child_weight": 1.0, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 3.0, "subsample": 0.85},
+     "why": "local: raise subsample; increase reg_lambda",
+     "source": "local"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.91, "extra_trees": "False", "learning_rate": 0.0825, "max_depth": -1, "min_child_samples": 34, "n_estimators": 1000, "num_leaves": 116, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.85},
+     "why": "history: best lightgbm; double n_estimators",
+     "source": "history"},
+    {"model": "random_forest",
+     "hyperparameters": {"criterion": "entropy", "max_depth": 15, "max_features": 0.3, "min_samples_leaf": 3, "n_estimators": 500},
+     "why": "explore: untested family with strong ensemble",
+     "source": "explore"}
+  ]
+}
+```

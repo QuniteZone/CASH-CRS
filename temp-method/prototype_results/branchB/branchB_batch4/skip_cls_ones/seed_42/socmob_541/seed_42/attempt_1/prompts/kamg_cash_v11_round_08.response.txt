@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MSE 223.8). Refining around lr=0.28, depth=2, subsample=0.45, n_estimators=2000. Exploring lightgbm and elastic_net.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.27,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: fine-tune lr between 0.26 and 0.28",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.44
+      },
+      "why": "History: best subsample=0.45; try 0.44",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.45
+      },
+      "why": "History: reg_lambda=0.5 hurt; try 2.0",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 8,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: lightgbm best=749; more trees",
+      "source": "history"
+    },
+    {
+      "model": "elastic_net",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "fit_intercept": "True",
+        "l1_ratio": 0.5,
+        "max_iter": 5000,
+        "selection": "cyclic",
+        "tol": 0.0001
+      },
+      "why": "Explore: untested family, default params",
+      "source": "explore"
+    }
+  ]
+}
+```

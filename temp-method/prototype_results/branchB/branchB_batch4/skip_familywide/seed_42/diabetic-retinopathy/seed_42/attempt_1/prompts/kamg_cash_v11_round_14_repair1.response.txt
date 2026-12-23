@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.4855). Refining C around 0.244 and trying elasticnet with different l1_ratio. Exploring liblinear_svc and sgd as alternatives.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.246, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: fine-tune C just above best 0.244",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.242, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+      "why": "history: untested C near best with newton-cholesky",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.244, "fit_intercept": "True", "l1_ratio": 0.4, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: elasticnet l1_ratio=0.4 untested at best C",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 0.3, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+      "why": "history: explore C=0.3 for liblinear_svc",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.0003, "average": "False", "eta0": 0.006, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.0001},
+      "why": "explore: new alpha/eta0 combo for sgd",
+      "source": "explore"
+    }
+  ]
+}
+```

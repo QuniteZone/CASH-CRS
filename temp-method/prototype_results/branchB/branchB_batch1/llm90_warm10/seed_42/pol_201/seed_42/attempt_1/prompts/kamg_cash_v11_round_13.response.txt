@@ -1,0 +1,66 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 17.80). Fine-tuning l2_leaf_reg ~8.8 and lr ~0.028. Trying 3 catboost refinements + 2 untried families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 64,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.8,
+        "learning_rate": 0.027
+      },
+      "why": "History: best l2=8.8; lr 0.027 untested at this reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 64,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.5,
+        "learning_rate": 0.0275
+      },
+      "why": "History: l2=8.5 gave 18.01; pair with lr 0.0275",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 64,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 9.0,
+        "learning_rate": 0.0272
+      },
+      "why": "History: l2=9.0 gave 17.85; fine-tune lr down",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0001,
+        "eta0": 0.01,
+        "loss": "squared_error",
+        "penalty": "l2",
+        "learning_rate": "optimal",
+        "max_iter": 1000
+      },
+      "why": "Explore: untried family; optimal lr for regression",
+      "source": "explore"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 1,
+        "loss": "squared_epsilon_insensitive",
+        "max_iter": 5000
+      },
+      "why": "Explore: untried family; squared loss for regression",
+      "source": "explore"
+    }
+  ]
+}
+```

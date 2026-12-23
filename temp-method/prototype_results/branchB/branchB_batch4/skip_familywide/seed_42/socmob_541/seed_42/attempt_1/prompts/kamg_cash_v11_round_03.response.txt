@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MSE 266.5). Refining around best config: more estimators, lower LR, slight regularization. Exploring lightgbm and mlp.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.15,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "history: lower LR + more trees to refine best config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.5,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 2.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.5
+      },
+      "why": "history: add regularization to best config to reduce overfit",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.25,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.6
+      },
+      "why": "history: slightly higher subsample and more estimators",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_samples": 10,
+        "n_estimators": 1000,
+        "num_leaves": 15,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "explore: lightgbm underperformed but untested with shallow depth",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.001,
+        "batch_size": 64,
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.005,
+        "max_iter": 500,
+        "num_nodes_per_layer": 64
+      },
+      "why": "explore: untried family, moderate capacity for small dataset",
+      "source": "explore"
+    }
+  ]
+}
+```

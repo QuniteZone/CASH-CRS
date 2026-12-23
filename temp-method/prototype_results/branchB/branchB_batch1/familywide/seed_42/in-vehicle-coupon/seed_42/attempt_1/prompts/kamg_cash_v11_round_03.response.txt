@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "xgboost dominates (best loss 0.2328). Terrain suggests raising subsample and max_depth. lightgbm close second. Exploring catboost and random_forest.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.08,
+        "max_depth": 10,
+        "min_child_weight": 0.6,
+        "n_estimators": 300,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "history: trial 35 best; terrain: raise subsample+depth",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "gamma": 0.0,
+        "learning_rate": 0.07,
+        "max_depth": 9,
+        "min_child_weight": 0.5,
+        "n_estimators": 400,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.2,
+        "subsample": 0.85
+      },
+      "why": "history: refine around trial 33/37; terrain: raise subsample",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.06,
+        "max_depth": 12,
+        "min_child_weight": 0.5,
+        "n_estimators": 500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "history: trial 35 depth=12 best; terrain: raise depth+subs",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.88,
+        "extra_trees": "False",
+        "learning_rate": 0.09,
+        "max_depth": -1,
+        "min_child_samples": 35,
+        "n_estimators": 250,
+        "num_leaves": 110,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.8,
+        "subsample": 0.88
+      },
+      "why": "history: refine between trials 34 and 39",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 300,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.05
+      },
+      "why": "history: catboost 2nd best family; explore lower l2+lr",
+      "source": "explore"
+    }
+  ]
+}
+```

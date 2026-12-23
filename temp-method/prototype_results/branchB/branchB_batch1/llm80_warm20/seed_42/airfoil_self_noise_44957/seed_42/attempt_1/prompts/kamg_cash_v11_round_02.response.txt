@@ -1,0 +1,69 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.40). Refining around trial 22's params; trying 2 xgboost variants and 1 untried family.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 9,
+        "iterations": 1500,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.015
+      },
+      "why": "History: refine best trial 22 with lower lr/reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 1400,
+        "l2_leaf_reg": 0.4,
+        "learning_rate": 0.018
+      },
+      "why": "History: explore depth 10 with low reg near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 8,
+        "iterations": 1600,
+        "l2_leaf_reg": 0.6,
+        "learning_rate": 0.015
+      },
+      "why": "History: depth 8 variant with tuned lr/reg",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.001,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 3,
+        "n_estimators": 1800,
+        "reg_alpha": 0.01,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "History: lower lr, more estimators vs trial 24",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "n_estimators": 1200,
+        "subsample": 0.85,
+        "loss": "squared_error"
+      },
+      "why": "Explore: untried GBM family with boosted params",
+      "source": "explore"
+    }
+  ]
+}

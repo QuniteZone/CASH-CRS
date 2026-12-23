@@ -1,0 +1,87 @@
+```json
+{
+  "analysis": "Lightgbm and xgboost dominate. Terrain suggests xgboost: lower n_estimators, max_depth, subsample. Lightgbm: explore learning_rate and num_leaves variations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "min_child_weight": 1.0,
+        "n_estimators": 200,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.65
+      },
+      "why": "local: lower n_estimators, max_depth, subsample all better",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 200,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.65
+      },
+      "why": "local: combine lower max_depth with lower subsample",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 300,
+        "num_leaves": 100,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: explore lower num_leaves around best config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 400,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: try lower learning_rate with more estimators",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 4,
+        "iterations": 300,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.03
+      },
+      "why": "explore: catboost with lower depth and lr, more iters",
+      "source": "explore"
+    }
+  ]
+}
+```

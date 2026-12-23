@@ -1,0 +1,78 @@
+```json
+{
+  "analysis": "Best families: xgboost (0.0963) and lightgbm (0.0983). Terrain suggests lower subsample, lower depth, more estimators for xgboost. Lightgbm trial 94 (0.2485) is best overall. Exploring catboost and qda as new families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 800,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.65
+      },
+      "why": "local: lower subsample better; history: n_estimators 800 untested with subsample 0.65",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.88,
+        "gamma": 0,
+        "learning_rate": 0.055,
+        "max_depth": 3,
+        "min_child_weight": 1.2,
+        "n_estimators": 700,
+        "reg_alpha": 0.02,
+        "reg_lambda": 1.1,
+        "subsample": 0.68
+      },
+      "why": "local: lower subsample and depth better; history: interpolating top configs",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": 3,
+        "min_child_samples": 10,
+        "n_estimators": 800,
+        "num_leaves": 20,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 94 best at lr=0.03; trying lower lr with more estimators",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 900,
+        "l2_leaf_reg": 0.8,
+        "learning_rate": 0.035
+      },
+      "why": "history: catboost competitive; exploring mid-range between trials 84 and 89",
+      "source": "history"
+    },
+    {
+      "model": "qda",
+      "hyperparameters": {
+        "reg_param": 0.1,
+        "tol": 0.0001
+      },
+      "why": "explore: qda never tried; regularization may help with imbalanced data",
+      "source": "explore"
+    }
+  ]
+}
+```

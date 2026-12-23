@@ -1,0 +1,68 @@
+```json
+{
+  "analysis": "libsvm_svc dominates (22 evals, best loss 0.0917). Refining C/gamma around best trial 71; 2 exploratory slots for untried families.",
+  "configs": [
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 4.2,
+        "gamma": 0.003,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.001
+      },
+      "why": "history: lower gamma from best C=4.2 region",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 4.5,
+        "gamma": 0.0033,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.001
+      },
+      "why": "history: trial 66 best loss 0.2424, refine",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 4.2,
+        "gamma": 0.0035,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.001
+      },
+      "why": "history: combine best C=4.2 with best gamma",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 4.2,
+        "gamma": 0.0033,
+        "kernel": "rbf",
+        "max_iter": 8000,
+        "shrinking": "True",
+        "tol": 0.0001
+      },
+      "why": "history: more iters+tighter tol on best config",
+      "source": "history"
+    },
+    {
+      "model": "multinomial_nb",
+      "hyperparameters": {
+        "alpha": 0.5,
+        "fit_prior": "True"
+      },
+      "why": "explore: only untried family, simple baseline",
+      "source": "explore"
+    }
+  ]
+}
+```

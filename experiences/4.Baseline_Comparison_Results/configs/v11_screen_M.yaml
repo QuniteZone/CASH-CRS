@@ -1,0 +1,47 @@
+# V11 screening arm M: smart_clip + KB-MCTS polish (20 queue + 14x5 LLM + 10 GP/KB/local polish)
+experiment: v11_screen_M
+default_preset: all
+seeds:
+- 42
+datasets:
+  all:
+  - online-shoppers
+  - diabetic-retinopathy
+  - support2
+  - scene_312
+  - in-vehicle-coupon
+  - pol_201
+  - elevators_216
+  - socmob_541
+  - airfoil_self_noise_44957
+  - wine-reviews
+llm_methods:
+- CASH-CRS-KAMG-V11
+default_methods:
+- CASH-CRS-KAMG-V11
+methods:
+  CASH-CRS-KAMG-V11:
+    max_iterations: 100
+    timeout_seconds: 14400
+    profile: cash_crs_kamg_v11
+    llm: true
+    overrides:
+    - runtime.model_threads=1
+    - method_options.model=qwen4-35b-a3b
+    - method_options.api_base=http://210.40.16.205:36542/v1
+    - method_options.timeout=600
+    - method_options.max_retries=3
+    - method_options.preprocess_variant=smart_clip
+    - method_options.max_trial_seconds=900
+    - second_stage.n_warm=20
+    - second_stage.n_rounds=14
+    - second_stage.search_variant=kb_mcts
+    - second_stage.polish_trials=10
+    - second_stage.n_candidates_per_round=5
+    - second_stage.prompt_variant=v9mem
+    - second_stage.repair_variant=full
+    - second_stage.max_tokens=8192
+    - second_stage.tried_scope=llm
+    - second_stage.save_prompt=true
+    - method_options.temperature=0.0
+    - second_stage.temperature=0.0

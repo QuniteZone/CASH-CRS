@@ -1,0 +1,2406 @@
+diff --git a/.gitignore b/.gitignore
+index 72e00a3..25a3259 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -116,6 +116,19 @@ openml_cache/
+ /experiences/4.Baseline_Comparison_Results/runs/
+ /experiences/4.Baseline_Comparison_Results/logs/
+ 
++# KT-CASH 先导实验：runs/ 是逐次运行记录（子进程产物、prompt 快照），
++# 可由 configs/kt_cash_pilot.yaml 重新生成；保留 analysis/、results/ 与日志。
++/experiences/5.KT_CASH_Results/runs/
++
++# KTG-CASH 35 数据集正式跑批：runs/ 含 35×50 trial 明细、LLM prompt 快照
++# 与子进程日志（体积大，可由 configs/ktg_cash_35ds.yaml 重跑）；
++# 保留 results/ 聚合表、analysis/ 报告与 logs/ 顶层日志。
++/experiences/6.KTG_CASH_Results/runs/
++# 顶层 logs/ 只放跑批日志，保留；逐 attempt 的 prompts/ 在 runs/ 下已忽略。
++
++# 地形库构建中间产物（intermediate_records.sqlite 约 860 MB，可重建）
++/DATA/Knowledge/ktg_cash/v1/intermediate_records.sqlite
++
+ # ── 基线论文目录：仅保留 Markdown 阅读笔记 ────────────────────
+ # 忽略 PDF、解析中间产物(content_list/layout/images/*_model.json)、
+ # 嵌套解压仓库与压缩包；仅放行 *_阅读报告.md 与 *阅读笔记.md
+diff --git a/Config/README.md b/Config/README.md
+index 9031290..b446b12 100644
+--- a/Config/README.md
++++ b/Config/README.md
+@@ -22,6 +22,7 @@ Config/
+ │   ├── amg.yaml
+ │   ├── llm_cash.yaml
+ │   ├── cash_crs.yaml
++│   ├── kt_cash.yaml             # 方案 B：检索队列 + 规则表/账本/LLM 第二阶段
+ │   └── run_all.yaml             # 批量运行计划（跑哪些方法、统一数据集/预算）
+ └── cash_crs/
+     ├── README.md
+@@ -58,6 +59,7 @@ pip install -r requirements.txt
+ | AMG | `python Methods/AMG/run.py` | wine / 25（付费 API） |
+ | LLM-CASH | `python Methods/LLM-CASH/run.py` | iris / 25（付费 API） |
+ | CASH-CRS | `python Methods/CASH-CRS/run.py` | iris_61 / 50 |
++| KT-CASH | `python Methods/KT-CASH/run.py` | iris_61 / 50（付费 API） |
+ 
+ 默认值来自 `Config/methods/<method>.yaml`。临时改数据集、预算或种子：
+ 
+@@ -65,12 +67,14 @@ pip install -r requirements.txt
+ python Methods/RS/run.py --dataset iris --max-iterations 20
+ python Methods/BO/run.py --dataset diabetes --max-iterations 40 --seed 7
+ python Methods/CASH-CRS/run.py --dataset iris_61 --profile fast --max-iterations 10
++python Methods/KT-CASH/run.py --dataset iris_61 --max-iterations 20 \
++  --set second_stage.ablation=no_llm          # 不调 LLM，用贪心选择
+ ```
+ 
+ ### LLM 统一配置与密钥
+ 
+ 模型、服务地址、超时、重试和密钥变量名统一写在
+-[`llm.yaml`](llm.yaml)；AMG 与 LLM-CASH 通过 `extends` 引用，不再各自重复：
++[`llm.yaml`](llm.yaml)；AMG、LLM-CASH 与 KT-CASH 通过 `extends` 引用，不再各自重复：
+ 
+ ```yaml
+ # Config/llm.yaml
+@@ -135,7 +139,7 @@ python experiences/2.CRSHyperparameterOptimization/run_pipeline.py \
+ ```
+ 默认值（代码）
+   < extends 继承链（common.yaml → 方法 YAML）
+-  < CASH-CRS profile（仅 CASH-CRS，可覆盖 Config/default.yaml 的检索设置）
++  < CASH-CRS profile（CASH-CRS / KT-CASH，可覆盖 Config/default.yaml 的检索设置）
+   < 命令行参数（--dataset / --max-iterations / --seed ...）
+   < --set KEY=VALUE（最后应用，优先级最高）
+ ```
+@@ -192,6 +196,7 @@ method_options:                      # 方法专属参数
+ | AMG | `methods/amg.yaml` | `model`、`api_base`、`temperature`、`timeout`、`max_retries`、`one_shot` |
+ | LLM-CASH | `methods/llm_cash.yaml` | `mode`、`n_configs_per_query`、模型参数、历史池上限 |
+ | CASH-CRS | `methods/cash_crs.yaml` + profile | 检索参数见 `cash_crs/README.md` |
++| KT-CASH | `methods/kt_cash.yaml` + profile + `second_stage` | 检索沿用 profile；第二阶段参数在 `second_stage` 下，见下节 |
+ 
+ ### 搜索空间裁剪
+ 
+@@ -247,6 +252,40 @@ python CASH-CRS/run.py --profile fast \
+ 方法配置和 profile（如 `paths.results_dir` 改输出目录、`paths.kb_index` 改检索
+ 索引）；其他键写入方法配置。
+ 
++KT-CASH 同样支持 `--profile` / `--list-profiles`（第一阶段完全复用 CASH-CRS
++的检索配方），第二阶段参数单独放在 `second_stage` 下：
++
++```yaml
++# Config/methods/kt_cash.yaml
++method_options:
++  profile: default
++  profiles_dir: "Config/cash_crs/profiles"
++
++second_stage:
++  rule_table_path: "DATA/Knowledge/kt_cash/v1/rule_table.holdout.json"
++  intervals_path: "DATA/Knowledge/kt_cash/intervals.yaml"
++  n_initial: 10               # 第一阶段直接评估的检索队列条数
++  n_candidates_per_round: 4   # 每轮 = 2 规则 + 1 跨族跳转 + 1 探索
++  n_rule_per_round: 2
++  n_jump_per_round: 1
++  rule_policy: llm            # llm | greedy
++  require_llm: true           # true：无 key / LLM 失败直接报错，不静默降级
++  ablation: none              # none | no_knowledge | no_llm | shuffle_rules | family_only
++```
++
++预算换算：`n_rounds = ceil((budget - n_initial) / n_candidates_per_round)`，
++默认 50 = 10 + 10×4。修改 `max_iterations` 后总预算仍会被用满。
++
++```bash
++python Methods/KT-CASH/run.py --print-config
++python Methods/KT-CASH/run.py --set second_stage.ablation=no_knowledge
++python Methods/KT-CASH/run.py --set second_stage.rule_policy=greedy
++```
++
++每次运行会在 `recommendation.json` 与 effective-config 快照里写出
++`second_stage` 审计块：配额、规则表摘要、LLM 调用次数/失败次数、每轮选择
++与最终账本。LLM 只记录 `api_key_set`，不记录密钥值。
++
+ ## 批量运行
+ 
+ `methods/run_all.yaml` 决定批量计划，各方法参数仍来自各自 YAML：
+@@ -294,7 +333,7 @@ python _shared/tools/run_all_baselines.py --dry-run       # 只打印各方法
+ |------|----------|
+ | 实验结果 | `Methods/_results/outputs/` |
+ | 日志 | `Methods/_results/logs/` |
+-| LLM prompt（LLM-CASH） | `Methods/_results/prompts/` |
++| LLM prompt（LLM-CASH / KT-CASH） | `Methods/_results/prompts/` |
+ | SMAC 运行目录（HB） | `Methods/_results/outputs/smac3/` |
+ 
+ 自检命令（不训练模型、不调用 API）：
+@@ -317,6 +356,10 @@ python Methods/AC/run.py --dataset iris --max-iterations 2 \
+   --output-dir /tmp/cash-smoke/ac
+ python Methods/CASH-CRS/run.py --dataset iris_61 --profile fast --max-iterations 2 \
+   --output-dir /tmp/cash-smoke/cash-crs
++# KT-CASH 的第二阶段默认调 LLM；加 rule_policy=greedy 即可零成本冒烟。
++python Methods/KT-CASH/run.py --dataset iris_61 --max-iterations 6 \
++  --set second_stage.rule_policy=greedy \
++  --output-dir /tmp/cash-smoke/kt-cash
+ ```
+ 
+ LLM 方法冒烟会调用付费 API，确认密钥已设置后再执行：
+@@ -334,9 +377,9 @@ python Methods/LLM-CASH/run.py --dataset iris --max-iterations 2 \
+ 
+ ## 凭据
+ 
+-- Methods 的 API key 只从环境变量读取：`AMG_API_KEY`、`LLM_CASH_API_KEY`，
+-  或回退到 `DEEPSEEK_API_KEY` / `OPENAI_API_KEY`；具体候选列表见各方法 YAML
+-  的 `llm.api_key_env`。
++- Methods 的 API key 只从环境变量读取：`AMG_API_KEY`、`LLM_CASH_API_KEY`、
++  `KT_CASH_API_KEY`，或回退到 `DEEPSEEK_API_KEY` / `OPENAI_API_KEY`；具体
++  候选列表见各方法 YAML 的 `llm.api_key_env`。
+ - 根目录流水线（`Utils/`、`experiences/`）读取 `default.yaml` 的
+   `llm.api_key: "${CASH_LLM_API_KEY}"`，因此需要单独设置
+   `export CASH_LLM_API_KEY="..."`。
+diff --git a/Config/methods/run_all.yaml b/Config/methods/run_all.yaml
+index d93707b..d81f447 100644
+--- a/Config/methods/run_all.yaml
++++ b/Config/methods/run_all.yaml
+@@ -17,7 +17,7 @@ dataset: "iris"
+ max_iterations: null
+ # null 表示使用各方法自己的 seed（common.yaml 中为 42）。
+ seed: null
+-# 仅对 CASH-CRS 生效；null 表示使用 cash_crs.yaml 中的 profile。
++# 仅对 CASH-CRS / KT-CASH 生效；null 表示使用方法 YAML 中的 profile。
+ profile: null
+ 
+ # 可选：为个别方法指定另一个方法配置文件（相对项目根目录）。
+diff --git a/Methods/README.md b/Methods/README.md
+index 0f6f7ca..673b2ae 100644
+--- a/Methods/README.md
++++ b/Methods/README.md
+@@ -13,7 +13,8 @@ Methods/
+ ├── AC/              # Auto-CASH（含 AC 运行资产）
+ ├── AMG/             # AutoMHS-GPT
+ ├── LLM-CASH/        # LLM as In-Context Meta-Learner
+-├── CASH-CRS/        # 本研究的 CASH-CRS 方法
++├── CASH-CRS/        # 本研究的 CASH-CRS 方法（方案 A：检索队列）
++├── KT-CASH/         # 方案 B：检索队列 + 规则表/账本/LLM 在线闭环
+ ├── aCTR/            # AutoCTR（补充方法，暂无独立入口）
+ ├── _shared/         # 共享内核：core、evaluation、hpo/base 与各方法实现
+ ├── _tests/          # 契约测试与端到端测试
+@@ -37,6 +38,7 @@ python AC/run.py
+ python AMG/run.py
+ python LLM-CASH/run.py
+ python CASH-CRS/run.py
++python KT-CASH/run.py
+ 
+ # 全部基线统一跑批（计划见 Config/methods/run_all.yaml）
+ python _shared/tools/run_all_baselines.py
+@@ -46,7 +48,8 @@ python _shared/tools/run_all_baselines.py
+ 
+ - 数据集：`Config/datasets.yaml`，用 `--dataset <name>` 选择
+ - 方法参数：`Config/methods/<method>.yaml`，继承 `common.yaml`
+-- CASH-CRS 检索：`Config/cash_crs/profiles/*.yaml`，用 `--profile <name>` 切换
++- CASH-CRS / KT-CASH 检索：`Config/cash_crs/profiles/*.yaml`，用 `--profile <name>` 切换
++- KT-CASH 第二阶段：`Config/methods/kt_cash.yaml` 的 `second_stage` 段
+ - 完整说明：`Config/README.md`
+ 
+ 常用覆盖方式：
+@@ -55,6 +58,8 @@ python _shared/tools/run_all_baselines.py
+ python BO/run.py --dataset diabetes --max-iterations 60
+ python CASH-CRS/run.py --list-profiles
+ python CASH-CRS/run.py --profile wide_recall
++python KT-CASH/run.py --set second_stage.ablation=no_llm      # 规则表照用，贪心选择
++python KT-CASH/run.py --set second_stage.rule_policy=greedy
+ python RS/run.py --set experiment.test_size=0.3
+ python RS/run.py --print-config          # 只打印合并后的有效配置
+ ```
+diff --git a/Methods/_shared/baselines/core/config.py b/Methods/_shared/baselines/core/config.py
+index f096a92..854e5ea 100644
+--- a/Methods/_shared/baselines/core/config.py
++++ b/Methods/_shared/baselines/core/config.py
+@@ -50,14 +50,28 @@ _METHOD_ALIASES = {
+     "actr": "ACTR", "autoctr": "ACTR",
+     "llm_cash": "LLMCASH", "llm-cash": "LLMCASH", "llmcash": "LLMCASH",
+     "cash-crs": "CASH-CRS", "cash_crs": "CASH-CRS", "cashcrs": "CASH-CRS",
++    "kt-cash": "KT-CASH", "kt_cash": "KT-CASH", "ktcash": "KT-CASH",
++    "ktg-cash": "KTG-CASH", "ktg_cash": "KTG-CASH", "ktgcash": "KTG-CASH",
++    "qg-cash": "QG-CASH", "qg_cash": "QG-CASH", "qgcash": "QG-CASH",
++    "qgen-cash": "QG-CASH", "qgen_cash": "QG-CASH", "qgencash": "QG-CASH",
++    "qg-cash-v2": "QG-CASH-V2", "qg_cash_v2": "QG-CASH-V2",
++    "qgcashv2": "QG-CASH-V2", "qgen-cash-v2": "QG-CASH-V2",
+ }
+ 
+ _CONFIG_SLUGS = {
+     "RS": "rs", "BO": "bo", "HB": "hb", "AC": "ac", "AMG": "amg",
+     "ACTR": "actr", "LLMCASH": "llm_cash", "CASH-CRS": "cash_crs",
++    "KT-CASH": "kt_cash", "KTG-CASH": "ktg_cash", "QG-CASH": "qg_cash",
++    "QG-CASH-V2": "qg_cash_v2",
+ }
+ 
+-# CASH-CRS 的 --set 前缀：这些配置属于检索/YAML 层，而不是方法参数层。
++# 需要“检索配置档”（Config/cash_crs/profiles/*.yaml）的方法。
++# KT-CASH / KTG-CASH / QG-CASH 复用同一套检索 profile，只是第二阶段从
++# “队列耗尽即停”换成规则表 / 知识地形 / 槽位化生成的在线闭环。
++PROFILE_METHODS = frozenset({"CASH-CRS", "KT-CASH", "KTG-CASH", "QG-CASH",
++                             "QG-CASH-V2"})
++
++# 检索方法的 --set 前缀：这些配置属于检索/YAML 层，而不是方法参数层。
+ CASH_CRS_CONFIG_ROOTS = frozenset({
+     "retrieval", "meta_features", "feature_selection", "normalization", "paths",
+ })
+@@ -519,6 +533,73 @@ def build_constructor_options(
+             if key in allowed and value is not None
+         }
+ 
++    if method_name == "KT-CASH":
++        allowed = {
++            # 第一阶段（与 CASH-CRS 相同）
++            "kb_path", "index_path", "meta_cache_path", "meta_feature_source",
++            "normalization_stats_path", "target_features", "top_k_sim",
++            "top_k_config", "n_push", "algorithm_n_push", "similarity_decay",
++            "leave_one_out", "weights", "config", "feature_selection", "normalization",
++            # 第二阶段
++            "rule_table_path", "intervals_path", "n_initial", "n_rounds",
++            "n_candidates_per_round", "n_rule_per_round", "n_jump_per_round",
++            "n0", "min_local_obs", "conflict_penalty", "min_rule_effect",
++            "rule_policy", "ablation", "llm_seed", "require_llm",
++            "save_prompt", "temperature", "max_tokens",
++        }
++        result = {
++            key: value for key, value in options.items()
++            if key in allowed and value is not None
++        }
++        if "llm_model" not in result and options.get("model"):
++            result["llm_model"] = options["model"]
++        paths = resolve_paths_section(dict(config))
++        if result.get("prompt_dir") is None:
++            result["prompt_dir"] = paths.get("prompts_dir")
++        # 规则表与区间文件按仓库根目录解析，避免依赖当前工作目录。
++        for key in ("rule_table_path", "intervals_path"):
++            if result.get(key):
++                result[key] = str(_resolve_path(result[key]))
++        return result
++
++    if method_name in {"KTG-CASH", "QG-CASH", "QG-CASH-V2"}:
++        allowed = {
++            # 第一阶段（与 CASH-CRS 相同）
++            "kb_path", "index_path", "meta_cache_path", "meta_feature_source",
++            "normalization_stats_path", "target_features", "top_k_sim",
++            "top_k_config", "n_push", "algorithm_n_push", "similarity_decay",
++            "leave_one_out", "weights", "config", "feature_selection", "normalization",
++            # 第二阶段：地形 + 生成
++            "landscape_db_path", "families_path", "intervals_path",
++            "family_prior_path", "family_dependence_path",
++            "n_initial", "n_rounds", "n_candidates_per_round",
++            "shrinkage_lambda", "composite_k", "on_llm_failure",
++            "repair_attempts", "llm_seed", "require_llm",
++            "save_prompt", "temperature", "max_tokens",
++            "rule_table_path",
++            # 第二阶段预算/生成形状（构造器覆盖用；不属于上面两类的
++            # 名字会被 _constructor_options 里按 dataclass 字段过滤掉）。
++            "n_free", "free_families", "free_first", "free_temperature",
++            "recent_window", "queue_reference", "family_top",
++            "explore_novelty", "selection_rule",
++        }
++        result = {
++            key: value for key, value in options.items()
++            if key in allowed and value is not None
++        }
++        if "llm_model" not in result and options.get("model"):
++            result["llm_model"] = options["model"]
++        paths = resolve_paths_section(dict(config))
++        if result.get("prompt_dir") is None:
++            result["prompt_dir"] = paths.get("prompts_dir")
++        # 地形/族/区间文件按仓库根目录解析，避免依赖当前工作目录。
++        for key in ("landscape_db_path", "families_path", "intervals_path",
++                    "family_prior_path", "family_dependence_path",
++                    "rule_table_path"):
++            if result.get(key):
++                result[key] = str(_resolve_path(result[key]))
++        return result
++
+     return {}
+ 
+ 
+@@ -541,6 +622,8 @@ def llm_env_names(config: Mapping[str, Any], method: str) -> list[str]:
+         return [str(name) for name in configured]
+     if canonical_method_name(method) == "AMG":
+         return ["AMG_API_KEY", "DEEPSEEK_API_KEY", "OPENAI_API_KEY"]
++    if canonical_method_name(method) in {"KTG-CASH", "QG-CASH", "QG-CASH-V2"}:
++        return ["DEEPSEEK_API_KEY", "KTG_CASH_API_KEY", "OPENAI_API_KEY"]
+     return ["LLM_CASH_API_KEY", "DEEPSEEK_API_KEY", "OPENAI_API_KEY"]
+ 
+ 
+@@ -593,6 +676,43 @@ def configure_llm_module(method: str, config: Mapping[str, Any]) -> dict:
+         if options.get("save_prompt") is not None:
+             llm_cash.SAVE_PROMPT = bool(options["save_prompt"])
+ 
++    elif method_name == "KT-CASH":
++        # 第二阶段的 LLM 只做候选选择；这里先写入模型/服务地址/超时，
++        # 运行期 _ensure_stage2 会用方法参数再覆盖一次。
++        from importlib import import_module
++        kt_llm = import_module("baselines.hpo.KT-CASH.llm")
++        kt_llm.configure(
++            api_key=api_key or None,
++            base_url=options.get("api_base"),
++            model=options.get("model"),
++            temperature=options.get("temperature"),
++            max_tokens=options.get("max_tokens"),
++            timeout=options.get("timeout"),
++            max_retries=options.get("max_retries"),
++            save_prompt=options.get("save_prompt"),
++            prompt_dir=(config.get("paths") or {}).get("prompts_dir"),
++        )
++
++    elif method_name in {"KTG-CASH", "QG-CASH", "QG-CASH-V2"}:
++        # 生成层的凭据同样只从环境变量读取；运行期 _ensure_stage2 会再确认
++        # 一次（require_llm=true 时缺 key 直接失败）。QG-CASH 的 generate
++        # 只是 KTG 调用层的薄封装，configure 落在同一组模块级变量上。
++        from importlib import import_module
++        ktg = import_module("baselines.hpo.KTG-CASH.generate")
++        ktg.configure(
++            # 与 KT-CASH 一致：服务地址必须显式写入，否则 call_llm 会退回
++            # SDK 默认端点（api.openai.com），DeepSeek key 必然连接失败。
++            api_key=api_key or None,
++            base_url=options.get("api_base"),
++            model=options.get("model"),
++            temperature=options.get("temperature"),
++            max_tokens=options.get("max_tokens"),
++            timeout=options.get("timeout"),
++            max_retries=options.get("max_retries"),
++            save_prompt=options.get("save_prompt"),
++            prompt_dir=(config.get("paths") or {}).get("prompts_dir"),
++        )
++
+     return {"api_key_set": bool(api_key), "api_key_env": key_source, "candidates": env_names}
+ 
+ 
+@@ -704,9 +824,10 @@ def build_parser(method: str) -> argparse.ArgumentParser:
+                         help="临时覆盖任意配置项，可重复；例如 --set retrieval.top_k_sim=20")
+     parser.add_argument("--print-config", action="store_true",
+                         help="打印合并后的有效配置并退出，不执行实验")
+-    if method_name == "CASH-CRS":
++    if method_name in PROFILE_METHODS:
+         parser.add_argument("--profile", default=None,
+-                            help="CASH-CRS 检索配置档名称（Config/cash_crs/profiles/）")
++                            help="检索配置档名称（Config/cash_crs/profiles/），"
++                                 "适用于 CASH-CRS、KT-CASH 与 KTG-CASH")
+         parser.add_argument("--list-profiles", action="store_true",
+                             help="列出可用检索配置档并退出")
+     return parser
+@@ -735,7 +856,7 @@ def prepare_run(
+ 
+     config, config_path = load_method_config(args.config or method_name)
+ 
+-    if method_name == "CASH-CRS" and args.profile:
++    if method_name in PROFILE_METHODS and args.profile:
+         options = config.get("method_options")
+         if not isinstance(options, dict):
+             options = {}
+@@ -750,7 +871,7 @@ def prepare_run(
+     for assignment in args.set:
+         key = assignment.split("=", 1)[0].strip()
+         root = key.split(".", 1)[0]
+-        if method_name == "CASH-CRS" and root in CASH_CRS_CONFIG_ROOTS:
++        if method_name in PROFILE_METHODS and root in CASH_CRS_CONFIG_ROOTS:
+             profile_overrides.append(assignment)
+             if root == "paths":
+                 method_overrides.append(assignment)
+@@ -758,7 +879,7 @@ def prepare_run(
+             method_overrides.append(assignment)
+     config = apply_overrides(config, method_overrides)
+ 
+-    if method_name == "CASH-CRS" and getattr(args, "list_profiles", False):
++    if method_name in PROFILE_METHODS and getattr(args, "list_profiles", False):
+         return {"list_profiles": list_cash_crs_profiles(config), "args": args}
+ 
+     exp_config, dataset_entry, method_options = build_experiment_config(
+@@ -769,9 +890,14 @@ def prepare_run(
+ 
+     profile_config = None
+     profile_path = None
+-    if method_name == "CASH-CRS":
++    if method_name in PROFILE_METHODS:
+         profile_config, profile_path = load_cash_crs_profile(config)
+         profile_config = apply_overrides(profile_config, profile_overrides)
++        if method_name in {"KT-CASH", "KTG-CASH", "QG-CASH", "QG-CASH-V2"}:
++            # 第二阶段设置写在 Config/methods/<slug>.yaml 的 second_stage 段，
++            # 不属于检索 profile；这里合并进运行时配置字典。
++            profile_config = dict(profile_config)
++            profile_config["second_stage"] = dict(config.get("second_stage") or {})
+         method_options["config"] = profile_config
+ 
+     constructor_options = build_constructor_options(method_name, config, method_options)
+@@ -858,7 +984,8 @@ def run_method_cli(
+ 
+     # 先写快照，失败时也能看到本次实际使用的配置。
+     llm_diagnostics = None
+-    if method_name in {"AMG", "LLMCASH"}:
++    if method_name in {"AMG", "LLMCASH", "KT-CASH", "KTG-CASH", "QG-CASH",
++                       "QG-CASH-V2"}:
+         llm_diagnostics = configure_llm_module(method_name, config)
+         if method_name == "LLMCASH":
+             # 提示词目录在构造 LLMCASH 时由模块读取；无论是否配置密钥都要先设置。
+@@ -887,7 +1014,7 @@ def run_method_cli(
+              exp_config.metric, exp_config.task_type)
+     log.info("method config: %s", prepared["config_path"])
+     if prepared.get("profile_path"):
+-        log.info("CASH-CRS profile: %s", prepared["profile_path"])
++        log.info("%s profile: %s", method_name, prepared["profile_path"])
+     log.info("effective config snapshot: %s", snapshot)
+     log.info("=" * 60)
+ 
+@@ -898,7 +1025,8 @@ def run_method_cli(
+         kwargs["llm_cash_options"] = options
+     elif method_name == "CASH-CRS":
+         kwargs["cash_crs_options"] = dict(prepared["constructor_options"])
+-    elif method_name in {"BO", "HB", "AC", "AMG"}:
++    elif method_name in {"BO", "HB", "AC", "AMG", "KT-CASH", "KTG-CASH",
++                         "QG-CASH", "QG-CASH-V2"}:
+         # 这些方法由工厂从 exp_config.method_options 读取构造参数。
+         exp_config.method_options.update(prepared["constructor_options"])
+         if method_name == "HB" and prepared["constructor_options"].get("output_dir"):
+@@ -908,7 +1036,7 @@ def run_method_cli(
+     log.info("Validation history: %s", out)
+     log.info("Final test result (if successful): %s",
+              out.removesuffix(".csv.gz") + ".final.csv.gz")
+-    if method_name == "CASH-CRS":
++    if method_name in PROFILE_METHODS:
+         log.info("Recommendation audit: %s",
+                  out.removesuffix(".csv.gz") + ".recommendation.json")
+     return out
+diff --git a/Methods/_shared/baselines/core/data.py b/Methods/_shared/baselines/core/data.py
+index 1a0d812..d246df9 100644
+--- a/Methods/_shared/baselines/core/data.py
++++ b/Methods/_shared/baselines/core/data.py
+@@ -363,13 +363,31 @@ def preprocess_train_test(
+     return train_x, train_y, test_x, test_y
+ 
+ 
++def _restore_string_dtypes(df: pd.DataFrame) -> pd.DataFrame:
++    """把 pandas 3 的 ``str`` dtype 还原成 object。
++
++    pandas 3 默认把文本列读成 ``str`` dtype；sklearn 1.8 的
++    ``SimpleImputer(strategy="most_frequent")`` 在“文本 + bool/数值”混合
++    的列块上会尝试整体转 float，遇到字符串直接报错（实测
++    online-shoppers：``could not convert string to float: 'May'``）。
++    pandas 2 时代这些列是 object，预处理一直可用；这里显式还原，避免
++    因 pandas 版本升级改变既有预处理行为。
++    """
++    for column in df.columns:
++        dtype = df[column].dtype
++        if (pd.api.types.is_string_dtype(dtype)
++                and not pd.api.types.is_object_dtype(dtype)):
++            df[column] = df[column].astype(object)
++    return df
++
++
+ def load_csv_raw_dataset(
+     csv_path: str, seed: int = 42, test_size: float = 0.3,
+     target_col: Optional[str] = "target", drop_cols: Optional[list[str]] = None,
+     task_type: Optional[str] = None,
+ ):
+     """Load and split raw frames; preprocessing is deliberately deferred."""
+-    df = pd.read_csv(csv_path)
++    df = _restore_string_dtypes(pd.read_csv(csv_path))
+     if drop_cols:
+         df = df.drop(columns=[c for c in drop_cols if c in df.columns])
+     if target_col is None:
+@@ -461,7 +479,7 @@ def load_csv_dataset(
+     X_train, y_train, X_test, y_test, task_type : np.ndarray, np.ndarray, np.ndarray, np.ndarray, str
+     """
+     # ── 读取 CSV ──
+-    df = pd.read_csv(csv_path)
++    df = _restore_string_dtypes(pd.read_csv(csv_path))
+     log.info("Loaded CSV: %s  shape=%s", csv_path, df.shape)
+ 
+     # ── 丢弃非特征列（先于目标列检测，确保 auto-select 拿到正确的最后一列）──
+diff --git a/Methods/_shared/baselines/core/historical_config.py b/Methods/_shared/baselines/core/historical_config.py
+index d42911c..6d32247 100644
+--- a/Methods/_shared/baselines/core/historical_config.py
++++ b/Methods/_shared/baselines/core/historical_config.py
+@@ -463,6 +463,25 @@ def adapt_configuration(algorithm, params, source="", n_features=None, task_type
+     except Exception as exc:
+         return None, notes + [f"configuration is not valid in target space: {exc}"]
+     config = {name: values[name] for name in values}
++    # ConfigSpace 1.2 的 ``Configuration`` 以归一化向量存值，构造
++    # （``deactivate_inactive_hyperparameters``）会把浮点值截到约 1e-13 的
++    # 归一化精度：实测 mlp__alpha 7.74263710923151e-08 → 7.74264e-08、
++    # mlp__learning_rate_init 0.0016681005945429206 → 0.0016681005945。
++    # 对 MLP 这类对初值/早停敏感的学习器，这点差别足以让同一知识库配置
++    # 的验证分数偏移 0.4 个百分点（dry-bean mlp: 0.0598 vs 0.0639），
++    # 从而破坏“同一队列配置逐条可复现”的前提。这里把适配得到的精确值
++    # 覆盖回去；仍在 ConfigSpace 目标空间内（上面已逐项 is_legal 检查）。
++    for key, value in mapped.items():
++        if key not in config:
++            continue
++        hyperparameter = hyperparameters.get(key)
++        if (isinstance(value, float) and not isinstance(value, bool)
++                and hasattr(hyperparameter, "lower") and hasattr(hyperparameter, "upper")):
++            value = min(max(value, float(hyperparameter.lower)),
++                        float(hyperparameter.upper))
++            if isinstance(hyperparameter, IntegerHyperparameter):
++                value = int(round(value))
++        config[key] = value
+     for key, value in mapped.items():
+         if key not in config:
+             _note(notes, f"projected: conditionally inactive model value {key}={value!r}; removed by target conditions")
+diff --git a/Methods/_shared/baselines/core/llm_client.py b/Methods/_shared/baselines/core/llm_client.py
+index 37fa89b..eb3f646 100644
+--- a/Methods/_shared/baselines/core/llm_client.py
++++ b/Methods/_shared/baselines/core/llm_client.py
+@@ -28,6 +28,9 @@ log = get_logger()
+ #: 默认超时（秒）与重试次数。
+ DEFAULT_TIMEOUT = 300
+ DEFAULT_MAX_RETRIES = 3
++#: TCP 握手超时。服务端解析到多个 IP 时，个别 IP 会吞 SYN（不回复），
++#: 单靠读超时会让整个 run 卡住数分钟。
++CONNECT_TIMEOUT = 15.0
+ 
+ #: 凭据兜底用的环境变量名（调用方可传自己的名字覆盖）。
+ DEFAULT_KEY_ENV = ("OPENAI_API_KEY",)
+@@ -111,7 +114,23 @@ def call_llm(
+     api_key = resolve_credential(api_key, key_env, "api_key")
+     base_url = resolve_credential(base_url, url_env, "base_url")
+ 
+-    client_kwargs: dict[str, Any] = {"api_key": api_key, "timeout": timeout}
++    # connect 单独设短超时：服务端有多个 IP，个别 IP 会被路由黑洞吞掉
++    # SYN（实测 300 秒的读超时覆盖不到握手阶段，进程会卡在 SYN-SENT）。
++    # 握手失败由下面的重试重新解析/换连接，比整体长时间挂起更安全。
++    # openai>=3 实际依赖 httpx2；老版本依赖 httpx，两个都试一下。
++    client_timeout: Any = float(timeout)
++    for module_name in ("httpx2", "httpx"):
++        try:
++            http_module = __import__(module_name)
++        except ImportError:
++            continue
++        try:
++            client_timeout = http_module.Timeout(
++                float(timeout), connect=min(CONNECT_TIMEOUT, float(timeout)))
++        except TypeError:  # pragma: no cover - 老版本的 Timeout 签名不同
++            client_timeout = float(timeout)
++        break
++    client_kwargs: dict[str, Any] = {"api_key": api_key, "timeout": client_timeout}
+     if base_url:
+         client_kwargs["base_url"] = base_url
+     client = OpenAI(**client_kwargs)
+diff --git a/Methods/_shared/baselines/core/trainer.py b/Methods/_shared/baselines/core/trainer.py
+index 3bc2024..a2ba0f0 100644
+--- a/Methods/_shared/baselines/core/trainer.py
++++ b/Methods/_shared/baselines/core/trainer.py
+@@ -390,6 +390,30 @@ def train_model(run_job: RunJob) -> RunValue:
+         )
+ 
+ 
++def predict_with_config(config, X_train, y_train, X_test, y_test,
++                        task_type: str, seed: int, dataset: str = ""):
++    """用与 ``train_model`` 相同的预处理/建模路径训练并返回测试预测。
++
++    专供最终选择阶段的配对检验：对 floor / best 两个配置分别重训一次，
++    在同一验证集上得到逐样本预测，再做 McNemar / 配对 t。不写历史、
++    不改变搜索状态。
++    """
++    choice = config.get("__choice__", "random_forest")
++    model_params = _extract_model_params(config, choice)
++    X_train, X_test, model_params, y_train, y_test = preprocess_for_model(
++        choice, X_train, X_test, model_params, y_train, y_test,
++        task_type=task_type, dataset=dataset,
++    )
++    n_classes = (_class_count_stats(y_train)[0]
++                 if task_type == "classification" else None)
++    model = build_model_from_config(
++        choice, model_params, seed, task_type=task_type,
++        n_features=X_train.shape[1], n_classes=n_classes,
++    )
++    model.fit(X_train, y_train)
++    return model.predict(X_test), y_test
++
++
+ # ──────────────────────────────────────────────
+ #  分类指标计算
+ # ──────────────────────────────────────────────
+diff --git a/Methods/_shared/baselines/evaluation/runner.py b/Methods/_shared/baselines/evaluation/runner.py
+index ed90e07..f98cad6 100644
+--- a/Methods/_shared/baselines/evaluation/runner.py
++++ b/Methods/_shared/baselines/evaluation/runner.py
+@@ -3,6 +3,7 @@ from __future__ import annotations
+ 
+ from dataclasses import asdict, replace
+ import json
++import math
+ from typing import Optional
+ 
+ import numpy as np
+@@ -11,7 +12,7 @@ import pandas as pd
+ from baselines.core.data import load_csv_raw_dataset, preprocess_train_test, split_train_test
+ from baselines.core.history import TrialHistory
+ from baselines.core.search_space import build_search_space
+-from baselines.core.trainer import train_model
++from baselines.core.trainer import predict_with_config, train_model
+ from baselines.core.types import ExperimentConfig, RunJob, StopWatch, Steps, TrialValue
+ from baselines.core.utils import derive_dataset_seed, enable_numpy_reproduce, get_logger
+ from baselines.hpo import load_hpo_method
+@@ -19,6 +20,170 @@ from baselines.hpo import load_hpo_method
+ log = get_logger()
+ 
+ 
++def _config_key(config) -> str:
++    return json.dumps(dict(config), sort_keys=True, default=str)
++
++
++def _selection_key_for(task_type: str, rule: str):
++    """最终选择的排序键。
++
++    默认（``loss_first``）与历史口径逐位相同：主指标 ``default``，分类用
++    log_loss、回归用 MAE 打破并列。``logloss_first`` / ``one_se`` 只改变
++    **分类**的主键顺序，由优化器显式请求（QG-CASH v2 的 selection_policy），
++    其它方法拿不到这个钩子，行为完全不变。
++    """
++    rule = str(rule or "").strip().lower()
++
++    def key(item):
++        value = item[1]
++        if task_type == "classification" and rule in {"logloss_first", "one_se"}:
++            primary = float(value.log_loss)
++            if not np.isfinite(primary):
++                return (float("inf"), float(value.default))
++            return (primary, float(value.default))
++        secondary = (float(value.log_loss) if task_type == "classification"
++                     else float(value.mae))
++        if not np.isfinite(secondary):
++            secondary = float("inf")
++        return (float(value.default), secondary)
++
++    return key
++
++
++def _apply_selection_band(candidates, task_type: str, rule: str, n_val: int):
++    """1-SE 规则：先按主指标取最优，再在 ``best + 1 SE`` 带内重排。
++
++    分类准确率在小验证集上是离散量：100 次 argmin 容易选中“碰巧多对两个
++    样本”的配置。1-SE 把主指标的容忍度显式化为一个标准误，带内再交给
++    log_loss（proper scoring rule）决断。
++    """
++    if (str(rule or "").strip().lower() != "one_se"
++            or task_type != "classification" or not candidates):
++        return candidates
++    try:
++        n = int(n_val)
++    except (TypeError, ValueError):
++        return candidates
++    if n <= 0:
++        return candidates
++    floor = min(float(item[1].default) for item in candidates)
++    accuracy = max(0.0, min(1.0, 1.0 - floor))
++    se = math.sqrt(max(accuracy * (1.0 - accuracy), 0.0) / n)
++    banded = [item for item in candidates
++              if float(item[1].default) <= floor + se]
++    return banded or candidates
++
++
++def _paired_statistic(floor_config, best_config, paired_ctx) -> float:
++    """同一验证集上的配对检验统计量。
++
++    分类：McNemar ``z = (c - b) / sqrt(b + c)``，正数表示 best 更好；
++    回归：逐样本平方误差差的配对 t，正数表示 best 的 MSE 更低。
++    """
++    predict = lambda cfg: predict_with_config(
++        cfg, paired_ctx["X_train"], paired_ctx["y_train"],
++        paired_ctx["X_val"], paired_ctx["y_val"], paired_ctx["task_type"],
++        paired_ctx["seed"], paired_ctx["dataset"])
++    pf, yf = predict(floor_config)
++    pb, yb = predict(best_config)
++    if paired_ctx["task_type"] == "classification":
++        correct_floor = pf == yf
++        correct_best = pb == yb
++        b = int(np.sum(correct_floor & ~correct_best))
++        c = int(np.sum(~correct_floor & correct_best))
++        return (c - b) / math.sqrt(b + c) if (b + c) else 0.0
++    diff = (yf - pf) ** 2 - (yb - pb) ** 2
++    if len(diff) < 2:
++        return 0.0
++    sd = float(np.std(diff, ddof=1))
++    return float(np.mean(diff)) / (sd / math.sqrt(len(diff))) if sd > 0 else 0.0
++
++
++def _apply_selection_gate(successful, selection_gate, selection_key,
++                          best_config, best_value, paired_ctx=None):
++    """把优化器给的"Stage A 成员清单"落成最终选择。
++
++    ``selection_gate`` 只提供 Stage A 的成员（key/slot/family）与 margin；
++    **队列最优必须由 runner 用自己的 ``selection_key`` 在 Stage A 内重算**。
++    优化器看不到 log_loss/MAE，若它按纯 cost 指定一个"队列最优"，主指标
++    并列时就会与 runner 的次级指标去偏结果冲突，反而把更好的并列点换掉。
++
++    返回 ``(best_config, best_value, gate_decision)``。调用方应只在
++    ``selection_gate`` 为真时调用；否则保持原选择不变。
++    """
++    margin = float(selection_gate.get("margin", 0.0) or 0.0)
++    stage_a_meta = {
++        row["key"]: row for row in (selection_gate.get("stage_a") or [])
++    }
++    stage_a_items = [
++        item for item in successful if _config_key(item[0]) in stage_a_meta
++    ]
++    if stage_a_items:
++        floor_item = min(stage_a_items, key=selection_key)
++        floor_cost = float(floor_item[1].default)
++        floor_meta = stage_a_meta[_config_key(floor_item[0])]
++        floor_slot = floor_meta.get("slot")
++        floor_family = floor_meta.get("family")
++    else:
++        floor_item = None
++        floor_cost = float("inf")
++        floor_slot = selection_gate.get("floor_slot")
++        floor_family = selection_gate.get("floor_family")
++    # 全局 argmin 本身可能就落在 Stage A 上（最优点从未被替代）。那种情况
++    # 不算"门控回退"，必须区分，否则报告会把并列误读成"门控救回一堆数据集"。
++    stage_b_is_floor = _config_key(best_config) in stage_a_meta
++    accepted = (floor_item is not None
++                and float(best_value.default) < floor_cost * (1.0 - margin))
++    gate_decision = {
++        "margin": margin,
++        "floor_cost": floor_cost,
++        "floor_slot": floor_slot,
++        "floor_family": floor_family,
++        "stage_b_best_cost": float(best_value.default),
++        "threshold": floor_cost * (1.0 - margin),
++        "accepted": bool(accepted),
++        "stage_b_is_floor": bool(stage_b_is_floor),
++        "stage_b_family": str(best_config.get("__choice__")),
++        "paired": False,
++        "paired_stat": None,
++        "paired_z": None,
++        "reverted": False,
++    }
++    # paired 模式：用同一验证集重训 floor/best，做配对检验。统计量不足
++    # z_crit 就回退；拟合失败时退回 margin 判定，绝不让门控拖垮主流程。
++    if (paired_ctx and selection_gate.get("paired") and floor_item is not None
++            and not stage_b_is_floor):
++        try:
++            stat = _paired_statistic(floor_item[0], best_config, paired_ctx)
++            z_crit = float(selection_gate.get("z_crit") or 1.96)
++            accepted = bool(stat >= z_crit)
++            gate_decision.update(
++                paired=True, paired_stat=float(stat), paired_z=z_crit,
++                accepted=accepted)
++        except Exception as exc:  # noqa: BLE001 - 配对检验失败不得影响主流程
++            log.warning("Paired gate failed (%s); keeping margin decision", exc)
++    if floor_item is not None and not accepted:
++        if not stage_b_is_floor:
++            best_config, best_value = floor_item
++            gate_decision["reverted"] = True
++            log.info(
++                "Promotion gate: reverted Stage B (%s %.6g) to queue best "
++                "(%s %.6g, margin=%.3g)",
++                gate_decision["stage_b_family"],
++                gate_decision["stage_b_best_cost"],
++                floor_family, floor_cost, margin)
++        else:
++            log.info("Promotion gate: queue best remains the argmin "
++                     "(%.6g, margin=%.3g)", floor_cost, margin)
++    elif floor_item is not None:
++        log.info(
++            "Promotion gate: accepted Stage B (%s %.6g < %.6g)",
++            gate_decision["stage_b_family"],
++            gate_decision["stage_b_best_cost"],
++            gate_decision["threshold"])
++    return best_config, best_value, gate_decision
++
++
+ def run_experiment(
+     exp_config: ExperimentConfig, output_dir: Optional[str] = None,
+     *, llm_cash_options: Optional[dict] = None,
+@@ -67,13 +232,26 @@ def run_experiment(
+         **({"llm_cash_options": llm_cash_options} if llm_cash_options is not None else {}),
+         **({"cash_crs_options": cash_crs_options} if cash_crs_options is not None else {}),
+     )
++    # 数据依赖的晋级门（QG-CASH v2 的 1-SE）需要验证集大小；其它方法没有
++    # 这个属性，写入也不会改变行为。
++    try:
++        setattr(optimizer, "_n_val", int(len(y_val)))
++    except Exception:
++        pass
+     watch.start(Steps.OPTIMIZATION)
+     for iteration in range(exp_config.max_iterations):
+         try:
+             info = optimizer.ask()
+         except StopIteration:
+             from baselines.hpo.ac import AutoCASH
+-            is_crs = exp_config.hpo_method.lower() in {"cash-crs", "cash_crs", "cashcrs"}
++            is_crs = exp_config.hpo_method.lower() in {
++                "cash-crs", "cash_crs", "cashcrs",
++                "kt-cash", "kt_cash", "ktcash",
++                "ktg-cash", "ktg_cash", "ktgcash",
++                # QG-CASH 在队列与生成槽都耗尽时会提前 StopIteration，
++                # 这是预算缺口（审计会记录），不应让整个 run 崩掉。
++                "qg-cash", "qg_cash", "qgcash",
++                "qg-cash-v2", "qg_cash_v2", "qgcashv2"}
+             if not isinstance(optimizer, AutoCASH) and not is_crs:
+                 raise
+             log.info("%s search stopped: budget or candidate exhaustion", exp_config.hpo_method)
+@@ -92,17 +270,45 @@ def run_experiment(
+             log.info("Iter %d/%d | best loss=%s", iteration + 1,
+                      exp_config.max_iterations, min(t.default for t in history.targets))
+     watch.stop(Steps.OPTIMIZATION)
++    # 方法可以给出“最终该在哪个族里选”的约束（KTG-CASH v5 的
++    # selection_hint）。它只收窄候选族，族内仍沿用下面的 (loss, secondary)
++    # 口径；没有这个方法的方法行为完全不变。
++    selection_hint = None
++    hint_getter = getattr(optimizer, "selection_hint", None)
++    if callable(hint_getter):
++        try:
++            selection_hint = hint_getter()
++        except Exception as exc:  # noqa: BLE001 - 提示失败不得影响主流程
++            log.warning("selection_hint failed: %s", exc)
++            selection_hint = None
++    # KTG-CASH v6 的晋级门：优化器给出"队列最优"这条下界，只有当最终候选
++    # 的相对验证改善超过 margin 时才允许替换它。没有 selection_gate 的方法
++    # 行为完全不变。
++    selection_gate = None
++    gate_getter = getattr(optimizer, "selection_gate", None)
++    if callable(gate_getter):
++        try:
++            selection_gate = gate_getter()
++        except Exception as exc:  # noqa: BLE001 - 门控失败不得影响主流程
++            log.warning("selection_gate failed: %s", exc)
++            selection_gate = None
++    # 最终选择口径的**可选**钩子：优化器可以声明“分类按 log_loss 或 1-SE
++    # 选”。没有这个方法的优化器返回 None，下面的选择与历史实现逐位相同。
++    selection_policy = None
++    policy_getter = getattr(optimizer, "selection_policy", None)
++    if callable(policy_getter):
++        try:
++            selection_policy = policy_getter()
++        except Exception as exc:  # noqa: BLE001 - 口径提示失败不得影响主流程
++            log.warning("selection_policy failed: %s", exc)
++            selection_policy = None
++    selection_rule = str((selection_policy or {}).get("rule")
++                         or "loss_first").lower()
++    gate_decision = None
+     if exp_config.hpo_method.upper() == 'AC':
+         log.info('AC diagnostics: %s', json.dumps(optimizer.diagnostics, ensure_ascii=False))
+         log.info('AC actual validation attempts: %d', len(history.targets))
+     out_path = history.save(exp_config, output_dir=output_dir)
+-    if exp_config.hpo_method.lower() in {"cash-crs", "cash_crs", "cashcrs"}:
+-        audit_path = out_path.removesuffix(".csv.gz") + ".recommendation.json"
+-        with open(audit_path, "w", encoding="utf-8") as stream:
+-            json.dump({"recommendation": optimizer.recommendation,
+-                       "diagnostics": optimizer.diagnostics}, stream,
+-                      ensure_ascii=False, indent=2, allow_nan=False)
+-        log.info("CASH-CRS recommendation audit saved: %s", audit_path)
+ 
+     successful = [(cfg, value) for cfg, value in zip(history.configs, history.targets)
+                   if value.status == "SUCCESS" and np.isfinite(value.default)]
+@@ -115,17 +321,35 @@ def run_experiment(
+         # exact ties.  Selecting the first minimum makes the result depend on
+         # proposal order, not on model quality.  Break ties with a smooth
+         # secondary metric computed on the same validation predictions.
+-        def _selection_key(item):
+-            value = item[1]
+-            if task_type == "classification":
+-                secondary = float(value.log_loss)
+-            else:
+-                secondary = float(value.mae)
+-            if not np.isfinite(secondary):
+-                secondary = float("inf")
+-            return (float(value.default), secondary)
+-
+-        best_config, best_value = min(successful, key=_selection_key)
++        _selection_key = _selection_key_for(task_type, selection_rule)
++
++        candidates = successful
++        if selection_hint and selection_hint.get("family"):
++            family = selection_hint["family"]
++            hinted = [item for item in successful
++                      if str(item[0].get("__choice__")) == family]
++            if hinted:
++                candidates = hinted
++                log.info(
++                    "Selection hint: family=%s candidates=%d/%d band=%.6g",
++                    family, len(hinted), len(successful),
++                    float(selection_hint.get("tol", float("nan"))))
++        if selection_rule in {"logloss_first", "one_se"}:
++            log.info("Selection rule: %s (classification only)", selection_rule)
++        candidates = _apply_selection_band(
++            candidates, task_type, selection_rule, len(y_val))
++        best_config, best_value = min(candidates, key=_selection_key)
++        if selection_gate:
++            best_config, best_value, gate_decision = _apply_selection_gate(
++                successful, selection_gate, _selection_key,
++                best_config, best_value,
++                paired_ctx={
++                    "X_train": X_train, "y_train": y_train,
++                    "X_val": X_val, "y_val": y_val,
++                    "task_type": task_type,
++                    "seed": exp_config.random_state,
++                    "dataset": exp_config.dataset,
++                })
+         # Refit from raw train+validation rows, never from search-transformed arrays.
+         X_full, y_full, X_test, y_test = preprocess_train_test(
+             X_dev, y_dev, X_test_raw, y_test_raw, task_type,
+@@ -154,10 +378,31 @@ def run_experiment(
+             "n_unique_configs": len(unique_configs),
+             "n_successful": len(successful),
+             "search_space_seed": search_space_seed,
++            # 最终选择口径（默认 loss_first = 历史行为）。
++            "selection_rule": selection_rule,
+         }
+         final_path = out_path.removesuffix(".csv.gz") + ".final.csv.gz"
+         pd.DataFrame([final_row]).to_csv(final_path, index=False, compression="gzip")
+         log.info("Final test result saved: %s", final_path)
+     else:
+         log.warning("No successful finite validation trial; skipping final training")
++    # 审计文件放在最终选择之后写，这样能把晋级门的决策一并落盘。
++    if exp_config.hpo_method.lower() in {
++            "cash-crs", "cash_crs", "cashcrs", "kt-cash", "kt_cash", "ktcash",
++            "ktg-cash", "ktg_cash", "ktgcash", "qg-cash", "qg_cash", "qgcash",
++            "qg-cash-v2", "qg_cash_v2", "qgcashv2"}:
++        audit_path = out_path.removesuffix(".csv.gz") + ".recommendation.json"
++        with open(audit_path, "w", encoding="utf-8") as stream:
++            json.dump({"recommendation": optimizer.recommendation,
++                       "selection_hint": selection_hint,
++                       "selection_gate": (None if gate_decision is None else {
++                           **{key: selection_gate.get(key) for key in
++                              ("margin", "paired", "z_crit", "floor_cost",
++                               "floor_slot", "floor_family", "n_stage_a",
++                               "rule")},
++                           **gate_decision,
++                       }),
++                       "diagnostics": optimizer.diagnostics}, stream,
++                      ensure_ascii=False, indent=2, allow_nan=False)
++        log.info("Recommendation audit saved: %s", audit_path)
+     return out_path
+diff --git a/Methods/_shared/baselines/hpo/CASH-CRS.py b/Methods/_shared/baselines/hpo/CASH-CRS.py
+index c1c5385..5975ea3 100644
+--- a/Methods/_shared/baselines/hpo/CASH-CRS.py
++++ b/Methods/_shared/baselines/hpo/CASH-CRS.py
+@@ -1058,8 +1058,12 @@ class CASHCRS(HPO):
+                 raise ValueError(f"{name} must be a mapping")
+         if self.meta_feature_source is not None:
+             if (not isinstance(self.meta_feature_source, str)
+-                    or self.meta_feature_source.lower() not in {"auto", "cache", "extract"}):
+-                raise ValueError("meta_feature_source must be 'auto', 'cache' or 'extract'")
++                    or self.meta_feature_source.lower()
++                    not in {"auto", "cache", "extract", "extract_full"}):
++                raise ValueError(
++                    "meta_feature_source must be 'auto', 'cache', 'extract' "
++                    "or 'extract_full'"
++                )
+         if self.target_features is not None and (
+             not isinstance(self.target_features, Mapping) or not self.target_features or "error" in self.target_features
+         ):
+@@ -1175,13 +1179,14 @@ class CASHCRS(HPO):
+         self._normalized_cache = cache
+         return cache
+ 
+-    def _extraction_frames(self):
++    def _extraction_frames(self, force_full=False):
+         """返回用于实时抽取的 (X, y, source)。
+ 
+-        优先使用 runner 提供的原始训练集划分，确保目标/测试行不会影响元特征。
+-        没有该划分时，完整读取配置的 CSV，与知识库构建方式一致。
++        默认优先使用 runner 提供的原始训练集划分。``force_full=True`` 时
++        忽略该划分，直接读取完整 CSV——这是 ``extract_full`` 的口径：与
++        知识库 344 个数据集的元特征构建方式（100% 数据、10k 行上限）一致。
+         """
+-        if self.raw_training_data is not None:
++        if self.raw_training_data is not None and not force_full:
+             X, y = self.raw_training_data
+             return X, y, "raw_training_split"
+         csv_path = self.exp_config.csv_path
+@@ -1222,9 +1227,10 @@ class CASHCRS(HPO):
+             raise ValueError("Normalization statistics must be a nonempty mapping")
+         return stats, stats_path
+ 
+-    def _extract_target_metadata(self, paths, clip_min=0.0, clip_max=1.0):
++    def _extract_target_metadata(self, paths, clip_min=0.0, clip_max=1.0,
++                                 force_full=False):
+         start = time.perf_counter()
+-        X, y, data_source = self._extraction_frames()
++        X, y, data_source = self._extraction_frames(force_full=force_full)
+         features = _extract_meta_features(
+             X, y, self.exp_config.task_type, seed=self.exp_config.random_state
+         )
+@@ -1236,6 +1242,7 @@ class CASHCRS(HPO):
+             "metadata_source": f"extracted_{split}",
+             "metadata_path": str(stats_path),
+             "train_only_metadata": split == "train_split",
++            "fair_isolation_claim": split == "train_split",
+             "extraction_data_source": data_source,
+             "extraction_seed": self.exp_config.random_state,
+             "extracted_feature_count": len(features),
+@@ -1251,7 +1258,7 @@ class CASHCRS(HPO):
+             }
+         mode = (self.meta_feature_source or "auto").lower()
+         cache_info = None
+-        if mode != "extract":
++        if mode not in {"extract", "extract_full"}:
+             features, cache_info = self._cached_metadata(
+                 name, paths, allow_raw=(mode == "cache")
+             )
+@@ -1260,11 +1267,12 @@ class CASHCRS(HPO):
+         if mode == "cache":
+             raise ValueError(
+                 f"No usable metadata for {name!r} in {cache_info['cache_path']}; "
+-                "provide target_features, use meta_feature_source='extract', or add "
+-                "a suitable cache entry"
++                "provide target_features, use meta_feature_source='extract' or "
++                "'extract_full', or add a suitable cache entry"
+             )
+         features, diagnostics = self._extract_target_metadata(
+             paths, clip_min=clip_min, clip_max=clip_max,
++            force_full=(mode == "extract_full"),
+         )
+         if cache_info is not None:
+             diagnostics["cache_miss"] = cache_info
+@@ -1823,6 +1831,17 @@ class CASHCRS(HPO):
+                     complete.update(values)
+                     executable = deactivate_inactive_hyperparameters(complete, self.cs)
+                     validate_configuration(executable)
++                    # ConfigSpace 1.2 的 Configuration 以归一化向量存值，构造时
++                    # 会截掉约 1e-13 的归一化精度（mlp alpha 7.7426371e-08 →
++                    # 7.74264e-08）。对 MLP 等对初值/早停敏感的模型足以改变
++                    # 结果，因此把适配得到的精确值覆盖回队列配置。
++                    executable = {
++                        name: (adapted[name[len(canonical) + 2:]]
++                               if name.startswith(canonical + "__")
++                               and name[len(canonical) + 2:] in adapted
++                               else executable[name])
++                        for name in executable
++                    }
+                 except (TypeError, ValueError) as exc:
+                     audit["reason"] = f"Not representable in supplied ConfigurationSpace: {exc}"
+                     skip_reasons["not_representable"] += 1
+diff --git a/Methods/_shared/baselines/hpo/__init__.py b/Methods/_shared/baselines/hpo/__init__.py
+index db326a1..dd2d50a 100644
+--- a/Methods/_shared/baselines/hpo/__init__.py
++++ b/Methods/_shared/baselines/hpo/__init__.py
+@@ -26,6 +26,21 @@ _ALIASES = {
+     "cash-crs": "CASH-CRS",
+     "cash_crs": "CASH-CRS",
+     "cashcrs": "CASH-CRS",
++    "kt-cash": "KT-CASH",
++    "kt_cash": "KT-CASH",
++    "ktcash": "KT-CASH",
++    "ktg-cash": "KTG-CASH",
++    "ktg_cash": "KTG-CASH",
++    "ktgcash": "KTG-CASH",
++    "qg-cash": "QG-CASH",
++    "qg_cash": "QG-CASH",
++    "qgcash": "QG-CASH",
++    "qgen-cash": "QG-CASH",
++    "qgen_cash": "QG-CASH",
++    "qg-cash-v2": "QG-CASH-V2",
++    "qg_cash_v2": "QG-CASH-V2",
++    "qgcashv2": "QG-CASH-V2",
++    "qgen-cash-v2": "QG-CASH-V2",
+ }
+ 
+ 
+@@ -87,6 +102,53 @@ def load_hpo_method(
+         return cls(history=history, cs=cs, exp_config=exp_config,
+                    raw_training_data=raw_training_data,
+                    **_constructor_options(cls, options))
++    if resolved == "KT-CASH":
++        from importlib import import_module
++        options = dict(method_options)
++        if "raw_training_data" in options:
++            raise ValueError("raw_training_data 必须由 runner 传入")
++        cls = import_module("baselines.hpo.KT-CASH").KTCASH
++        return cls(history=history, cs=cs, exp_config=exp_config,
++                   raw_training_data=raw_training_data,
++                   **_constructor_options(cls, options))
++    if resolved == "KTG-CASH":
++        from importlib import import_module
++        options = dict(method_options)
++        if "raw_training_data" in options:
++            raise ValueError("raw_training_data 必须由 runner 传入")
++        # v6 两阶段引擎由 second_stage.engine 选择；不写这个键时行为与
++        # P7'@100 逐位相同（仍加载原来的 KTGCASH）。
++        engine = str(
++            ((options.get("config") or {}).get("second_stage") or {}).get("engine")
++            or "").strip().lower()
++        if engine == "v6":
++            cls = import_module("baselines.hpo.KTG-CASH-v6").KTGV6
++        elif engine in {"", "p7"}:
++            cls = import_module("baselines.hpo.KTG-CASH").KTGCASH
++        else:
++            raise ValueError(
++                f"未知的 second_stage.engine={engine!r}；可选 'v6' 或留空")
++        return cls(history=history, cs=cs, exp_config=exp_config,
++                   raw_training_data=raw_training_data,
++                   **_constructor_options(cls, options))
++    if resolved == "QG-CASH":
++        from importlib import import_module
++        options = dict(method_options)
++        if "raw_training_data" in options:
++            raise ValueError("raw_training_data 必须由 runner 传入")
++        cls = import_module("baselines.hpo.QG-CASH").QGCASH
++        return cls(history=history, cs=cs, exp_config=exp_config,
++                   raw_training_data=raw_training_data,
++                   **_constructor_options(cls, options))
++    if resolved == "QG-CASH-V2":
++        from importlib import import_module
++        options = dict(method_options)
++        if "raw_training_data" in options:
++            raise ValueError("raw_training_data 必须由 runner 传入")
++        cls = import_module("baselines.hpo.QG-CASH-v2").QGCASHV2
++        return cls(history=history, cs=cs, exp_config=exp_config,
++                   raw_training_data=raw_training_data,
++                   **_constructor_options(cls, options))
+     if resolved == "RS":
+         from baselines.hpo.rs import RandomSearch
+         return RandomSearch(history=history, cs=cs, exp_config=exp_config)
+@@ -146,6 +208,7 @@ def load_hpo_method(
+     else:
+         raise ValueError(
+             f"Unknown HPO method '{method_name}'. "
+-            f"Available: RS, BO, HB, AC, AMG, ACTR, LLMCASH "
++            f"Available: RS, BO, HB, AC, AMG, ACTR, LLMCASH, CASH-CRS, "
++            f"KT-CASH, KTG-CASH, QG-CASH, QG-CASH-V2 "
+             f"(aliases: {list(_ALIASES.keys())})"
+         )
+diff --git a/Methods/_shared/tools/run_all_baselines.py b/Methods/_shared/tools/run_all_baselines.py
+index 6b7fa54..6590e9b 100644
+--- a/Methods/_shared/tools/run_all_baselines.py
++++ b/Methods/_shared/tools/run_all_baselines.py
+@@ -53,7 +53,7 @@ def build_parser() -> argparse.ArgumentParser:
+     parser.add_argument("--seed", type=int, default=None,
+                         help="统一随机种子")
+     parser.add_argument("--profile", default=None,
+-                        help="仅 CASH-CRS：检索配置档名称")
++                        help="CASH-CRS / KT-CASH：检索配置档名称")
+     parser.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
+                         help="对所有方法生效的临时覆盖，可重复")
+     parser.add_argument("--stop-on-error", dest="stop_on_error",
+@@ -110,7 +110,7 @@ def _build_method_argv(
+     if seed is not None:
+         argv.extend(["--seed", str(seed)])
+ 
+-    if method == "CASH-CRS":
++    if method in {"CASH-CRS", "KT-CASH"}:
+         profile = args.profile if args.profile is not None else plan.get("profile")
+         if profile:
+             argv.extend(["--profile", str(profile)])
+diff --git a/experiences/4.Baseline_Comparison_Results/common.py b/experiences/4.Baseline_Comparison_Results/common.py
+index 0ddf8c2..628697e 100644
+--- a/experiences/4.Baseline_Comparison_Results/common.py
++++ b/experiences/4.Baseline_Comparison_Results/common.py
+@@ -107,6 +107,38 @@ METHOD_REGISTRY: Dict[str, Dict[str, Any]] = {
+         "kind": "knowledge",
+         "task_types": {"classification", "regression"},
+     },
++    # 方案 B：第一阶段与 CASH-CRS 相同，第二阶段用规则表 + 账本 + LLM 选择。
++    # kind 记为 llm：每轮一次 API 调用，必须与其它 LLM 方法一样显式确认费用。
++    "KT-CASH": {
++        "display": "KT-CASH",
++        "run_py": PROJECT_ROOT / "Methods" / "KT-CASH" / "run.py",
++        "kind": "llm",
++        "task_types": {"classification", "regression"},
++    },
++    # 方案 A：第一阶段与 CASH-CRS 相同，第二阶段用地形块（节点/邻域边/
++    # 参数依赖/族先验）+ LLM 生成完整候选，确定性代码实例化与校验。
++    "KTG-CASH": {
++        "display": "KTG-CASH",
++        "run_py": PROJECT_ROOT / "Methods" / "KTG-CASH" / "run.py",
++        "kind": "llm",
++        "task_types": {"classification", "regression"},
++    },
++    # QGen-CASH：第一阶段与 CASH-CRS 相同（WARM 15 条），第二阶段没有
++    # 知识地形层，全部预算交给槽位化的 LLM 自由生成。
++    "QG-CASH": {
++        "display": "QG-CASH",
++        "run_py": PROJECT_ROOT / "Methods" / "QG-CASH" / "run.py",
++        "kind": "llm",
++        "task_types": {"classification", "regression"},
++    },
++    # QG-CASH v2：V5-C + 选择去偏 / 队列补位 / 族覆盖 / 精修锚点。
++    # 默认配置与 V5-C 等价，只有显式打开 second_stage 的 v2 开关才改变行为。
++    "QG-CASH-V2": {
++        "display": "QG-CASH-v2",
++        "run_py": PROJECT_ROOT / "Methods" / "QG-CASH-V2" / "run.py",
++        "kind": "llm",
++        "task_types": {"classification", "regression"},
++    },
+ }
+ 
+ _PRINT_LOCK = threading.Lock()
+@@ -664,8 +696,15 @@ def build_argv(
+         argv.extend(["--set", f"paths.smac_dir={attempt_dir / 'smac3'}"])
+     if method_name == "LLMCASH":
+         argv.extend(["--set", f"paths.prompts_dir={attempt_dir / 'prompts'}"])
+-    if method_name == "CASH-CRS":
++    # QG-CASH-V2 与 QG-CASH 共用同一套 profile 与提示词目录；v2 的 run.py
++    # 同样需要 --profile，否则只会读到 YAML 里的默认值，且提示词会落到共享
++    # 目录，无法按 attempt 审计（2026-11-09 阶段 2 消融前补上）。
++    if method_name in {"CASH-CRS", "KT-CASH", "KTG-CASH", "QG-CASH",
++                       "QG-CASH-V2"}:
+         argv.extend(["--profile", spec.profile or "default"])
++    if method_name in {"KT-CASH", "KTG-CASH", "QG-CASH", "QG-CASH-V2"}:
++        # 每个 attempt 独立保存提示词，便于事后审计 LLM 输入。
++        argv.extend(["--set", f"paths.prompts_dir={attempt_dir / 'prompts'}"])
+ 
+     for assignment in spec.overrides:
+         argv.extend(["--set", str(assignment)])
+@@ -681,6 +720,11 @@ def _environment(seed: int) -> Dict[str, str]:
+     """
+     env = os.environ.copy()
+     env.update({
++        # XGBoost 3.2.0 在 fit 时会探测 CUDA（即使 device="cpu"）；共享机器上
++        # GPU 被别的任务占满时，这个探测会阻塞在驱动层，单次 fit 从 0.07s
++        # 变成永远不返回。搜索空间没有 device 参数，本基准本来就该跑 CPU，
++        # 所以统一隐藏 GPU，保证六种方法在同一后端上比较。
++        "CUDA_VISIBLE_DEVICES": "",
+         "OMP_NUM_THREADS": "1",
+         "OPENBLAS_NUM_THREADS": "1",
+         "MKL_NUM_THREADS": "1",
+@@ -695,6 +739,7 @@ def _environment(seed: int) -> Dict[str, str]:
+ def _pinned_environment(seed: int) -> Dict[str, str]:
+     """只返回我们主动设置的变量，供 command.json 记录（不转储完整环境）。"""
+     return {
++        "CUDA_VISIBLE_DEVICES": "",
+         "OMP_NUM_THREADS": "1",
+         "OPENBLAS_NUM_THREADS": "1",
+         "MKL_NUM_THREADS": "1",
+diff --git a/experiences/4.Baseline_Comparison_Results/run_method_comparison.py b/experiences/4.Baseline_Comparison_Results/run_method_comparison.py
+index 398e71e..e785daf 100644
+--- a/experiences/4.Baseline_Comparison_Results/run_method_comparison.py
++++ b/experiences/4.Baseline_Comparison_Results/run_method_comparison.py
+@@ -383,7 +383,11 @@ def _estimate_llm_calls(
+     datasets: Sequence[str],
+     seeds: Sequence[int],
+ ) -> int:
+-    """粗略估计 LLM trial 数（每个 trial 至少一次调用）。"""
++    """粗略估计 LLM trial 数（每个 trial 至少一次调用）。
++
++    KT-CASH 例外：它不是每个 trial 调一次，而是每轮候选池（默认 4 条）
++    调一次，因此按 ``max_iterations / n_candidates_per_round`` 折算。
++    """
+     llm_set = set(llm_methods)
+     total = 0
+     for name in selected:
+@@ -394,7 +398,12 @@ def _estimate_llm_calls(
+             1 for dataset in datasets
+             if str(catalog[dataset].get("task_type") or "auto").lower() in supported
+         )
+-        total += count * len(seeds) * _method_budget(name, method_configs[name], llm_set)
++        budget = _method_budget(name, method_configs[name], llm_set)
++        if name == "KT-CASH":
++            # 与 Config/methods/kt_cash.yaml 的默认切分一致：
++            # n_initial 条检索配置不调 LLM，其余每 4 条一轮。
++            budget = max(1, -(-(budget - 10) // 4))
++        total += count * len(seeds) * budget
+     return total
+ 
+ 
+diff --git "a/experiences/4.Baseline_Comparison_Results/\347\273\223\346\236\234\345\210\206\346\236\220_35\346\225\260\346\215\256\351\233\206_v2_6\346\226\271\346\263\225.md" "b/experiences/4.Baseline_Comparison_Results/\347\273\223\346\236\234\345\210\206\346\236\220_35\346\225\260\346\215\256\351\233\206_v2_6\346\226\271\346\263\225.md"
+index c945775..5ea2989 100644
+--- "a/experiences/4.Baseline_Comparison_Results/\347\273\223\346\236\234\345\210\206\346\236\220_35\346\225\260\346\215\256\351\233\206_v2_6\346\226\271\346\263\225.md"
++++ "b/experiences/4.Baseline_Comparison_Results/\347\273\223\346\236\234\345\210\206\346\236\220_35\346\225\260\346\215\256\351\233\206_v2_6\346\226\271\346\263\225.md"
+@@ -1,29 +1,23 @@
+-# 35 数据集（v2b）× 6 方法对比结果分析（附 CASH-CRS 新配方）
++# 35 数据集（v2b）× 6 方法对比结果分析（附 CASH-CRS 新配方、KT-CASH 方案 B）
+ 
+ - 实验：`cash_comparison_35ds_v2_b100c50`
+ - 数据来源：`results/cash_comparison_35ds_v2_b100c50/aggregate/`（`per_dataset.csv` / `summary.csv` / `ranking_overall.csv` / `statistics.csv` / `method_effect.csv`）
+ - 运行：六方法主实验 **193 次** + CASH-CRS 新配方 **35 次**，全部成功、0 失败/超时；单种子 42；`MODEL_THREADS=1`
+ - 预算：RS / BO / AC / AMG / LLM-CASH = 100 次评估；CASH-CRS（旧/新配方）= 50 次评估
+-- **CASH-CRS 新配方对照（2026-10-24 追加）**：最终检索档 `fusion_final`
+-  （= 现在的 `default`）在同一 35 个数据集、同一 seed、同样 50 次预算下重跑，
+-  分类 18/18、回归 17/17 全部成功。表中 `CASH-CRS(新)` 列可与五种固定方法
+-  直接比较；它的“新名次”只在 **新配方 + 五种固定方法** 之间计算，旧
+-  CASH-CRS 列保留作参考、不参与新名次。数据来源：
+-  `runs/cash_crs_tuning_fusion_final{,_reg}/`、`cash_crs_tuning/new_recipe_vs_baselines.csv`。
+-  注意：新配方是在这 35 个数据集上选出的（tuning-on-benchmark），其数字不是
+-  无偏泛化估计。
++- **CASH-CRS 新配方对照（2026-10-24 追加）**：最终检索档 `fusion_final`（= 现在的 `default`）在同一 35 个数据集、同一 seed、同样 50 次预算下重跑， 分类 18/18、回归 17/17 全部成功。表中 `CASH-CRS(新)` 列可与五种固定方法 直接比较；它的“新名次”只在 **新配方 + 五种固定方法** 之间计算，旧 CASH-CRS 列保留作参考、不参与新名次。数据来源： `runs/cash_crs_tuning_fusion_final{,_reg}/`、`cash_crs_tuning/new_recipe_vs_baselines.csv`。 注意：新配方是在这 35 个数据集上选出的（tuning-on-benchmark），其数字不是 无偏泛化估计。
+ - 指标：分类 = 测试集准确率（↑）；回归 = 测试集 R²（↑）。跨任务只比较任务内排名，不平均不同量纲的 loss（回归的 MSE 均值被数据量纲主导，见第三节）
+-- 基准：`DATA/Benchmark_v2`，35 个数据集（18 分类 / 17 回归）；行数 900–102,944；规模分布 >20k 的 12 个、5k–20k 的 13 个、1k–5k 的 9 个、<1k 的 1 个
++- 基准：`DATA/Benchmark_v2`，35 个数据集（18 分类 / 17 回归）；行数 900–102,944；规模分布 &gt;20k 的 12 个、5k–20k 的 13 个、1k–5k 的 9 个、&lt;1k 的 1 个
+ - v2b 变更（2026-10-24）：仅替换两个分类数据集，其余 33 个保持不变——`fri-c3-1000-25` → `raisin`（原数据集与 AC 资产库的 `fri` 家族重叠），`road-safety` → `online-shoppers`（原数据集 319,866 行，超过 10 万行上限并导致 BO/AMG 超时）。两个新数据集只补跑了 12 个格子，其余格子的结果与 v2a 完全相同。
++- **2026-11-04 追加 KT-CASH（方案 B）**：同一 35 个数据集、同一 seed 42、同样 50 次预算下跑完，35/35 成功。它与 `CASH-CRS(新)` 同预算、同第一阶段（检索队列相同），可直接对比；其余五种方法为 100 次预算。逐数据集结果与七方法名次见**第八节**。
+ 
+-**表中约定**：粗体 = 该数据集最优值（含并列），下划线 = 次优值（含并列）。`CASH-CRS(新)` 的名次在“五种固定方法 + 新配方”之间计算，并列取平均名次；`CASH-CRS(旧)` 只作参考，不参与新名次。“第一名次数”只统计严格第一，并列第一不计入。分类名次按 loss（=1−准确率）的精确值排，回归名次按 R² 的精确值排（`elevators_216` 上 AMG 与 LLM-CASH 的显示值相同，精确 R² 为 0.876923 / 0.873471）。
++**表中约定**：粗体 = 该数据集最优值（含并列），下划线 = 次优值（含并列）。`CASH-CRS(新)` 的名次在“五种固定方法 + 新配方”之间计算，并列取平均名次；`CASH-CRS(旧)` 只作参考，不参与新名次。“第一名次数”只统计严格第一，并列第一不计入。分类名次按 loss（=1−准确率）的精确值排，回归名次按 R² 的精确值排（`elevators_216` 上 AMG 与 LLM-CASH 的显示值相同，精确 R² 为 0.876923 / 0.873471）。第八节加入 KT-CASH 后，名次在七方法/六方法基准上另算，两套名次不可混读（见 8.1）。
+ 
+ ---
+ 
+ ## 一、总体结论
+ 
+ | 总体平均排名 | 方法 | 分类排名 | 回归排名 | 平均耗时/数据集 | 说明 |
+-|---|---:|---:|---:|---:|---|
++| --- | --- | --- | --- | --- | --- |
+ | **2.51** | AMG | 3.19 | **1.82** | 124 分钟 | 回归第一，分类中游；100 次付费 API 调用 |
+ | 2.61 | CASH-CRS(新) | **2.81** | 2.41 | **7.5 分钟** | 分类第一、回归第二；仅 50 次评估，无 API |
+ | 2.95 | LLM-CASH | 3.36 | 2.53 | 53 分钟 | 两类任务都靠前，成本居中 |
+@@ -41,15 +35,16 @@
+ 6. **AC 只在 18 个分类数据集上可用**（分类专用），平均排名 4.00，略低于 RS 的总体 4.22，但两者任务集合不同，不能直接比较。
+ 7. **统计显著性仍然有限，但 CASH-CRS 的回归改善已有支撑**：25 个配对比较经 Holm 校正后 4 个显著，全部在回归且都是对 RS/BO 的优势；其中 `CASH-CRS(新) vs RS` 显著（Holm p=0.027），而 `AMG vs CASH-CRS(新)` 不再显著（Holm p=0.40）。分类任务没有任何一对方法显著，单种子下 0.1–0.5 的名次差仍应视为噪声。
+ 8. **v2 的饱和问题已解决，且不再有缺格**：没有准确率 ≥99.5% 或 R² ≥0.99 的数据集（最高准确率 98.33%，最高 R² 0.9795）。六方法 × 35 数据集的 193 个可用格子全部有结果。
++9. **KT-CASH（方案 B）加入后没有改变格局（第八节）**：分类平均名次 3.89、回归 3.18，都没有进入前三；与同预算的 `CASH-CRS(新)` 相比分类 2 胜 8 平 8 负、回归 3 胜 8 平 6 负。规则层在第二阶段 1400 个名额里只占 6.9%，35 个数据集的最终最佳配置**没有一条来自规则动作**。
+ 
+ ---
+ 
+ ## 二、分类对比（18 个数据集）
+ 
+-### 表 1  分类（测试集准确率 / %，越高越好）
++### 表 1 分类（测试集准确率 / %，越高越好）
+ 
+ | 数据集 | 行数 | RS | BO | AC | AMG | LLM-CASH | CASH-CRS(新) | 新名次 | CASH-CRS(旧) | 旧名次 |
+-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
++| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+ | dota2 | 102,944 | <u>60.25</u> | 60.23 | **60.43** | 60.21 | 60.23 | 60.18 | 6 | 60.22 | 5 |
+ | default-of-credit-card-clients_42477 | 30,000 | <u>81.85</u> | 81.48 | 81.62 | 81.83 | 81.80 | **81.87** | 1 | 81.87 | 1 |
+ | 2dplanes-cls | 26,714 | 90.17 | <u>90.64</u> | 90.57 | **90.98** | 90.17 | 90.44 | 4 | 90.44 | 4 |
+@@ -72,7 +67,7 @@
+ 分类汇总（18 个数据集，AC 也按 18 个计算）：
+ 
+ | 方法 | 数据集数 | 平均准确率 | 平均 loss (1-acc) | 平均排名 | 第一名次数 |
+-|---|---:|---:|---:|---:|---:|
++| --- | --- | --- | --- | --- | --- |
+ | CASH-CRS(新) | 18 | **0.8616** | **0.1384** | **2.81** | 6 |
+ | AMG | 18 | 0.8600 | 0.1400 | 3.19 | 1 |
+ | LLM-CASH | 18 | 0.8603 | 0.1397 | 3.36 | 2 |
+@@ -95,10 +90,10 @@
+ 
+ ## 三、回归对比（17 个数据集）
+ 
+-### 表 2  回归（测试集 R²，越高越好）
++### 表 2 回归（测试集 R²，越高越好）
+ 
+ | 数据集 | 行数 | RS | BO | AMG | LLM-CASH | CASH-CRS(新) | 新名次 | CASH-CRS(旧) | 旧名次 |
+-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
++| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+ | apartment-rent | 91,923 | 0.5846 | 0.6036 | **0.6538** | <u>0.6538</u> | 0.6523 | 3 | 0.6557 | 1 |
+ | wine-reviews | 70,444 | 0.4123 | 0.4087 | 0.4176 | <u>0.4176</u> | **0.4179** | 1 | 0.4168 | 3 |
+ | tetouan-power | 52,416 | 0.4964 | 0.5575 | 0.5927 | <u>0.6032</u> | **0.6055** | 1 | 0.5537 | 4 |
+@@ -120,7 +115,7 @@
+ 回归汇总（17 个数据集，AC 不适用）：
+ 
+ | 方法 | 数据集数 | 平均 R² | 平均排名 | 第一名次数 | 平均 MSE（量纲不可比） |
+-|---|---:|---:|---:|---:|---:|
++| --- | --- | --- | --- | --- | --- |
+ | AMG | 17 | **0.7544** | **1.82** | 7 | 168,378,680 |
+ | CASH-CRS(新) | 17 | 0.7507 | 2.41 | 6 | 174,298,098 |
+ | LLM-CASH | 17 | 0.7489 | 2.53 | 3 | 169,648,855 |
+@@ -146,14 +141,14 @@
+ **改了什么**（profile：`Config/cash_crs/profiles/default.yaml`，与 `fusion_final.yaml` 相同）：
+ 
+ - **跨任务检索**（classification ↔ regression）：本轮实际生效的方向是“分类记录 → 回归任务”；回归 → 分类因没有合法参数映射，适配层会拒绝，0 条进入分类队列。跨任务配置只有通过适配才占队列名额。
+-- **融合排序**替代“先按质量全局排序”：`score = 0.20·quality + 0.05·RankScore + 0.05·归一化相似度 + 0.70·容量项 + 家族先验`；回归容量区间 [10, 300]（`learning_rate × 树数`），分类仍按 `config_quality` 排序（质量/名次/相似度/容量权重 0.97/0.02/0.01/0）。
++- **融合排序**替代“先按质量全局排序”：`score = 0.20·quality + 0.05·RankScore + 0.05·归一化相似度 + 0.70·容量项 + 家族先验`；回归容量区间 \[10, 300\]（`learning_rate × 树数`），分类仍按 `config_quality` 排序（质量/名次/相似度/容量权重 0.97/0.02/0.01/0）。
+ - **按任务覆盖**（`task_overrides`）：回归用 NPS + 容量主导 + 每来源最多 3 条；分类用 `per_source_limit=20` + 8 个家族探索名额（每源 1 条）。
+ - **配置去重**；本轮回归队列平均有 5.9/50 条跨任务配置，分类为 0 条。
+ 
+ **效果**：
+ 
+ | 指标 | 旧配方 | 新配方 | 变化 |
+-|---|---:|---:|---:|
++| --- | --- | --- | --- |
+ | 分类 top1（严格） | 6/18 | 6/18 | 持平（另有 2 个并列第一） |
+ | 分类平均名次 | 2.97 | 2.81 | −0.16 |
+ | 回归 top1（严格） | 2/17 | 6/17 | +4 |
+@@ -174,7 +169,7 @@
+ Wilcoxon signed-rank + Holm 校正，α=0.05，min_pairs=5；用新配方替换旧 CASH-CRS 后重算，共 25 个配对比较，**Holm 校正后显著 4 个**，全部在回归任务：
+ 
+ | 任务 | A | B | 配对数 | Holm p | 平均 loss 差 (A−B) | 方向 |
+-|---|---|---|---:|---:|---:|---|
++| --- | --- | --- | --- | --- | --- | --- |
+ | regression | AMG | RS | 17 | 0.0002 | −13,970,918 | A 更好 |
+ | regression | LLM-CASH | RS | 17 | 0.0045 | −12,700,743 | A 更好 |
+ | regression | AMG | BO | 17 | 0.0107 | −30,347,109 | A 更好 |
+@@ -188,18 +183,20 @@ Wilcoxon signed-rank + Holm 校正，α=0.05，min_pairs=5；用新配方替换
+ 
+ ## 五、运行时间与成本
+ 
+-| 方法 | 平均/数据集 | 合计 CPU 时间* | 评估次数 | API 调用 |
+-|---|---:|---:|---:|---:|
++| 方法 | 平均/数据集 | 合计 CPU 时间\* | 评估次数 | API 调用 |
++| --- | --- | --- | --- | --- |
++| KT-CASH | 7.2 min | 4.2 h | 50 | 10 次/数据集（350 次） |
+ | CASH-CRS(新) | **7.5 min** | 4.4 h | 50 | 0 |
+ | AC | 27.9 min | 8.4 h | 100 | 0 |
+ | BO | 38.2 min | 22.3 h | 100 | 0 |
+-| LLM-CASH | 52.6 min | 30.7 h | 100 | ~10 次/数据集 |
++| LLM-CASH | 52.6 min | 30.7 h | 100 | \~10 次/数据集 |
+ | RS | 73.7 min | 43.0 h | 100 | 0 |
+ | AMG | 124.0 min | 72.3 h | 100 | 1 次/迭代 |
+ 
+ \* 合计 = 各数据集 `elapsed_seconds` 求和（各自实验并发运行下的机时，不是墙钟）。AC 只在 18 个分类数据集上运行。
+ 
+ - **CASH-CRS 的时间优势仍是数量级的**：7.5 分钟/数据集，是 AMG 的 1/17、RS 的 1/10，且只评估 50 次。旧配方为 5.2 分钟/数据集、合计 3.0 h；新配方多出的时间几乎全部在回归段（178 s → 462 s/数据集），因为容量主导的配方更多选中 RF/ET 与高树数 GBDT。
++- **KT-CASH 与 CASH-CRS 同档**：7.2 分钟/数据集、合计 4.2 h，基本持平（差异在并发波动量级内），代价是 350 次 LLM 调用（10 次/数据集）。
+ - 本次 v2b 补跑（2 个数据集 × 6 方法）墙钟约 2 小时 14 分（09:58–12:13），其中 AMG 两格分别 83 和 107 分钟，是主要耗时。
+ - LLM 方法的成本主要来自 API：全程 DeepSeek 余额从 99.91 元降至 45.06 元，**总计约 54.9 元**（含 AMG 主阶段、LLM-CASH、19 个数据集的 AMG 补跑，以及本次 2 个数据集的补跑）。本次补跑消耗约 2.64 元。
+ - RS 的平均耗时（74 min）高于 BO（38 min）与 CASH-CRS（7.5 min），因为随机配置经常抽到 `n_estimators=2000` 或 `max_iter=10000` 的重模型。
+@@ -227,8 +224,8 @@ Wilcoxon signed-rank + Holm 校正，α=0.05，min_pairs=5；用新配方替换
+ 
+ ### 7.2 v2b 数据集替换（2026-10-24）
+ 
+-- **`fri-c3-1000-25` → `raisin`**（UCI 850，900 行 / 7 特征）：原数据集属于 AC 资产库的 `fri` 家族，AC 的泄漏守卫按设计拒绝运行（`AC target dataset or family overlaps asset training data`）。
+-- **`road-safety` → `online-shoppers`**（UCI 468，12,205 行 / 17 特征）：原数据集 319,866 行，超过单数据集 10 万行上限；BO 在 10 h、AMG 在 8 h×2 次均被超时终止，是原表仅有的两个缺格来源。
++- `fri-c3-1000-25` **→** `raisin`（UCI 850，900 行 / 7 特征）：原数据集属于 AC 资产库的 `fri` 家族，AC 的泄漏守卫按设计拒绝运行（`AC target dataset or family overlaps asset training data`）。
++- `road-safety` **→** `online-shoppers`（UCI 468，12,205 行 / 17 特征）：原数据集 319,866 行，超过单数据集 10 万行上限；BO 在 10 h、AMG 在 8 h×2 次均被超时终止，是原表仅有的两个缺格来源。
+ - 两个新数据集均核对过：不在 CASH-CRS 的 344 数据集知识库、不在 AC 的 307 个训练数据集 / 269 个家族；3 折 CatBoost 准确率分别为 0.858 和 0.901，未饱和。
+ - 替换后只补跑了这 2 个数据集 × 6 方法的 12 个格子，全部成功；其余 33 个数据集的 181 个格子沿用原结果。聚合时使用 `--filter-by-catalog` 排除 runs 目录里遗留的 `fri-c3-1000-25` / `road-safety` 记录。
+ 
+@@ -251,7 +248,150 @@ Wilcoxon signed-rank + Holm 校正，α=0.05，min_pairs=5；用新配方替换
+ 
+ ---
+ 
+-## 八、结论与建议
++## 八、KT-CASH（方案 B）加入后的七方法对照（2026-11-04 追加）
++
++### 8.1 口径与数据来源
++
++- **KT-CASH 的组成**：第一阶段与 CASH-CRS 完全相同（同一 `fusion_final` = `default` 检索档、同一条 50 条推荐队列），第二阶段每轮 4 条候选（2 条规则 ADJUST/VERIFY + 1 条跨族 JUMP + 1 条探索 EXPLORE），共 10 轮；前 10 条队列配置直接评估。预算 50，与 `CASH-CRS(新)` 一致。
++- **运行**：同一 35 个数据集、同一 `seed=42`，35/35 成功，无失败/超时；350 次 LLM 调用（10 次/数据集）全部成功解析。
++- **数据来源**：`experiences/5.KT_CASH_Results/runs/kt_cash_35ds/`（逐数据集 `.final.csv.gz`），汇总见 `experiences/5.KT_CASH_Results/analysis/kt_cash_35ds/`。分类取 `accuracy`、回归取 `r2`，不用 `validation_score`。
++- **名次重算**：加入 KT-CASH 后，分类是 7 个方法（18 个数据集）、回归是 6 个方法（AC 不适用，17 个数据集），仍按任务内精确值排序、并列取平均名次。
++- **⚠ 名次基准已变，不能与第二、三节混读**：多一个方法会把所有方法的平均名次推高。例如 `CASH-CRS(新)` 分类 **2.81 → 3.14**、回归 **2.41 → 2.82**；`AMG` 分类 3.19 → 3.64、回归 1.82 → 2.12。第二节表 1、第三节表 2 的名次仍是六方法/五方法基准，本节表格的名次是七方法/六方法基准，同一数字不能跨节比较。
++
++### 8.2 表 3 分类（18 个数据集，逐数据集对照）
++
++表 1 的五种基线数值不变，这里只列 `CASH-CRS(新)` 与 KT-CASH 两列，避免重复；`名次` 是在 **7 个方法**中的名次，`Δ` = KT-CASH − CASH-CRS（百分点）。本节两表不标粗体/下划线（完整排序仍见表 1、表 2）。
++
++| 数据集 | CASH-CRS(新) | KT-CASH | 名次（七方法） | Δ (pp) |
++|---|---:|---:|---:|---:|
++| dota2 | 60.18 | 60.22 | 5 | +0.04 |
++| default-of-credit-card-clients_42477 | 81.87 | 81.85 | 2.5 | −0.02 |
++| 2dplanes-cls | 90.44 | 90.36 | 5 | −0.08 |
++| dry-bean | 92.21 | 92.40 | 3 | +0.19 |
++| in-vehicle-coupon | 77.16 | 77.16 | 2.5 | 0.00 |
++| online-shoppers | 84.60 | 84.39 | 3 | −0.21 |
++| support2 | 79.79 | 79.41 | 3 | −0.38 |
++| qsar-oral | 94.07 | 94.07 | 6.5 | 0.00 |
++| cpu_act_761 | 93.65 | 93.59 | 5 | −0.06 |
++| delta_ailerons_803 | 94.67 | 94.67 | 4 | 0.00 |
++| BachChoralHarmony_4552 | 77.41 | 77.41 | 3.5 | 0.00 |
++| students-dropout | 77.18 | 75.82 | 4.5 | −1.36 |
++| iranian-churn | 96.49 | 96.49 | 2 | 0.00 |
++| scene_312 | 91.08 | 88.59 | 6 | −2.49 |
++| obesity | 98.33 | 98.33 | 1.5 | 0.00 |
++| ova-breast | 97.09 | 97.09 | 2 | 0.00 |
++| diabetic-retinopathy | 79.13 | 75.22 | 5 | −3.91 |
++| raisin | 85.56 | 85.56 | 6 | 0.00 |
++
++- KT-CASH 分类 **0 个严格第一**、平均准确率 85.70%（七方法中第 5），只有 `dry-bean`（+0.19pp）和 `dota2`（+0.04pp）两个数据集比 CASH-CRS 好，且都远小于种子噪声；
++- 三个明显变差的是 `diabetic-retinopathy`（−3.91pp）、`scene_312`（−2.49pp）、`students-dropout`（−1.36pp），恰好都是 1–4k 行的小数据集——50 次评估在小样本上选出的"验证集最优"更容易落到测试集上的偶然高点；
++- 18 个数据集中 **8 个分数与 CASH-CRS 逐位相同**（`in-vehicle-coupon`、`BachChoralHarmony`、`delta_ailerons`、`iranian-churn`、`obesity`、`ova-breast`、`qsar-oral`、`raisin`），说明两边最终最佳落在同一区域。
++
++### 8.3 表 4 回归（17 个数据集，逐数据集对照）
++
++| 数据集 | CASH-CRS(新) | KT-CASH | 名次（六方法） | Δ (R²) |
++|---|---:|---:|---:|---:|
++| apartment-rent | 0.6523 | 0.6380 | 4 | −0.0144 |
++| wine-reviews | 0.4179 | 0.4176 | 2 | −0.0003 |
++| tetouan-power | 0.6055 | 0.6041 | 2 | −0.0014 |
++| beijing-pm25 | 0.8559 | 0.8545 | 3 | −0.0014 |
++| gas-turbine | 0.9065 | 0.9080 | 1 | +0.0015 |
++| delays_zurich_transport_42495 | 0.1951 | 0.1951 | 2.5 | 0.0000 |
++| house_16H_574 | 0.6716 | 0.6716 | 4.5 | 0.0000 |
++| superconduct_43174 | 0.9336 | 0.9340 | 3 | +0.0004 |
++| houses_537 | 0.8458 | 0.8458 | 3.5 | 0.0000 |
++| appliances-energy | 0.6315 | 0.6315 | 1.5 | 0.0000 |
++| elevators_216 | 0.8718 | 0.8718 | 3.5 | 0.0000 |
++| pol_201 | 0.8659 | 0.8659 | 3.5 | 0.0000 |
++| seoul-bike | 0.7817 | 0.7836 | 5 | +0.0019 |
++| parkinsons-telemonitoring | 0.9795 | 0.9790 | 2 | −0.0005 |
++| airfoil_self_noise_44957 | 0.9590 | 0.9590 | 3.5 | 0.0000 |
++| socmob_541 | 0.6622 | 0.6328 | 5 | −0.0294 |
++| concrete_compressive_strength_44959 | 0.9260 | 0.9260 | 4.5 | 0.0000 |
++
++- 回归比分类平稳得多：17 个数据集 **8 个分数完全相同**，其余 9 个里 7 个的差距在 0.002 R² 以内；唯一的严格第一是 `gas-turbine`（0.9080 vs 0.9065），而且这条最佳配置来自 **EXPLORE**（第 7 轮，`extra_trees`），不是规则；
++- 唯二明显变差的是 `socmob_541`（−0.0294）和 `apartment-rent`（−0.0144），都是检索队列先验较强的数据集。
++
++### 8.4 七方法汇总（本节基准）
++
++| 任务 | 方法 | 数据集数 | 平均指标 | 平均名次 | 严格第一 |
++|---|---|---:|---:|---:|---:|
++| 分类（准确率） | CASH-CRS(新) | 18 | 0.8616 | **3.14** | 5 |
++| | AMG | 18 | 0.8600 | 3.64 | 1 |
++| | LLM-CASH | 18 | 0.8603 | 3.81 | 2 |
++| | **KT-CASH** | 18 | 0.8570 | **3.89** | 0 |
++| | BO | 18 | 0.8572 | 4.31 | 1 |
++| | AC | 18 | 0.8524 | 4.56 | 3 |
++| | RS | 18 | 0.8522 | 4.67 | 2 |
++| 回归（R²） | AMG | 17 | 0.7544 | **2.12** | 7 |
++| | CASH-CRS(新) | 17 | 0.7507 | 2.82 | 4 |
++| | LLM-CASH | 17 | 0.7489 | 3.06 | 3 |
++| | **KT-CASH** | 17 | 0.7481 | **3.18** | 1 |
++| | BO | 17 | 0.7328 | 4.41 | 1 |
++| | RS | 17 | 0.7235 | 5.41 | 0 |
++
++按"分类名次与回归名次的算术平均"排：AMG 2.88 < CASH-CRS(新) 2.98 < LLM-CASH 3.45 < **KT-CASH 3.54** < BO 4.35 < RS 5.04（AC 分类专用 4.56，不与前六者同集合）。
++
++**结论：KT-CASH 排在中间偏上，没有进入前三，也没有超过与它同预算、同第一阶段的 `CASH-CRS(新)`。**
++
++### 8.5 配对胜负（KT-CASH vs 各方法）
++
++| 对手 | 分类 胜/平/负 | 回归 胜/平/负 | 备注 |
++|---|---:|---:|---|
++| CASH-CRS(新) | 2 / 8 / 8 | 3 / 8 / 6 | 同预算、同队列，直接对照 |
++| AMG | 7 / 2 / 9 | 5 / 0 / 12 | 分类接近，回归明显落后 |
++| LLM-CASH | 8 / 1 / 9 | 9 / 0 / 8 | 同为 LLM 方法，互有胜负 |
++| BO | 9 / 2 / 7 | 12 / 0 / 5 | 分类与 BO 接近 |
++| RS | 12 / 3 / 3 | 15 / 0 / 2 | 两类都明显强于随机搜索 |
++| AC | 10 / 0 / 8 | — | AC 仅分类 |
++
++"平"= 分数逐位相同。KT-CASH 相对 RS/BO 的优势成立，相对三种知识/LLM 方法没有优势；与同为 LLM 驱动的 LLM-CASH 基本打平（分类 8/1/9、回归 9/0/8）。
++
++### 8.6 第二阶段的 40 次评估到底做了什么
++
++把 35 个数据集、350 轮、1400 个第二阶段名额的审计日志汇总：
++
++| 动作 | 次数 | 占比 | 名义配额 |
++|---|---:|---:|---:|
++| ADJUST（规则推进） | 66 | 4.7% | 两类合计 700（50%） |
++| VERIFY（规则验证） | 30 | 2.1% | ↑ 同上 |
++| JUMP（跨族跳转） | 710 | 50.7% | 350（25%） |
++| EXPLORE（随机/扰动） | 594 | 42.4% | 350（25%） |
++
++- **规则类动作只占 6.9%**，名义上一半的名额应该给规则；空缺的 604 个规则名额由贪心补齐从 JUMP/EXPLORE 里填，所以 JUMP 实际拿到 710 个（名义 350）。
++- **263/350 轮（75%）根本没有产生规则候选**；6/35 个数据集全程 0 次 ADJUST。原因有三层：规则表 652 条里真正给方向的只有 51 条 `confirmed` + 16 条 `tentative`（23 个族中 15 个族有方向规则）；规则只在当前最佳参数的取值落在规则的 `from_bucket` 时才触发，而初始 10 条来自检索队列、参数常常不在这些区间；规则覆盖最好的恰好是 xgboost/RF/ET 这 8 个主流族——也就是检索队列本身最擅长的族。
++- **35 个数据集的最终最佳配置来源：JUMP 15、EXPLORE 13、INITIAL（前 10 条队列配置）7、ADJUST 0、VERIFY 0。** 即规则层对最终答案的贡献为 0。
++- 第二阶段并非无用：**28/35 个数据集的最终最佳优于"只评估初始 10 条时的最佳"，改进中位数 4.65%**。但同样 40 次预算如果继续顺着队列往后取，效果一样——这是 KT-CASH 与 CASH-CRS 打平、而不是打赢的直接原因。
++- **最终配置层面**：35 个数据集中 **15 个数据集的最终最佳配置与 CASH-CRS 逐项完全相同**（16 个分数在记录精度下相同，其中 `in-vehicle-coupon` 配置不同、准确率到小数点后 4 位一致）。也就是说两个方法在近半数数据集上收敛到了同一个队列条目。
++
++### 8.7 统计检验（仅 KT-CASH 的两组配对）
++
++Wilcoxon signed-rank（未做多重校正）：`KT-CASH vs CASH-CRS(新)` 分类 p=0.0371（10 个非零配对，方向为 KT-CASH 更差），回归 p=0.4258。
++
++- 分类这个 p 值虽然 <0.05，但它是众多配对比较里的一个：把 KT-CASH 新引入的 11 组配对并入第四节已有的 25 组（共 36 组）做 Holm 校正，最小阈值约 0.05/36 ≈ 0.0014，p=0.037 远达不到，不能据此宣称"KT-CASH 分类显著更差"。
++- 可以说的只有：分类上 KT-CASH 输的比赢的多（2 胜 8 负）、回归上两者无差异（p=0.43）。
++
++### 8.8 成本
++
++| 指标 | KT-CASH | 对照：CASH-CRS(新) |
++|---|---:|---:|
++| 平均耗时/数据集 | 7.2 min | 7.5 min |
++| 合计 CPU 时间 | 4.2 h | 4.4 h |
++| 评估次数 | 50 | 50 |
++| API 调用 | 10 次/数据集（350 次） | 0 |
++
++两者耗时基本持平（7.2 vs 7.5 min，差异在并发波动的量级内），第二阶段的 LLM 调用没有让 KT-CASH 变慢；但它引入了 350 次付费调用。按 LLM-CASH 的调用量级（约 10 次/数据集）估算，API 成本与 LLM-CASH 同档、远低于 AMG（100 次/数据集）。
++
++### 8.9 对下一步的含义
++
++1. **不能据本轮结果判"规则知识无效"，但可以判"规则目前没被用上"**：75% 的轮次没有规则候选、规则动作只占 6.9%、0 个最佳来自规则——这三条都指向"触发条件太窄"，而不是"规则方向错误"。要区分两者，必须先跑 `Methods/KT-CASH/README.md` 里已经实现的四个消融：`no_knowledge`（规则与 LLM 全关）、`no_llm`（规则照用、贪心选择）、`shuffle_rules`（打乱 `effect_z`，检验方向信息本身）、`family_only`（只留 JUMP+EXPLORE）。如果 `shuffle_rules` 与完整版无差异，才是"规则无效"的证据。
++2. **第二阶段的设计错位**：初始 10 条来自检索队列，参数分布不在规则的分桶中心；规则表最强的族（xgboost/RF/ET）又正是检索先验最强的族。可行改法是让第二阶段从"落在规则 `from_bucket` 的队列条目"起飞，或允许 JUMP 到目标族后立即接一条该族的 ADJUST。
++3. **检索队列的边际收益已经很高**：两方法在 15/35 个数据集上收敛到同一配置、CASH-CRS 只用队列就打平了带 LLM 的第二阶段。继续在第二阶段加结构的收益，低于扩充知识库覆盖（15/23 个族有方向规则、547 条 `no_rule`）和增加种子数。
++4. **分类侧仍要按"验证集最优 ≠ 测试集最优"来解读**：KT-CASH 在分类上负多于胜、且负的集中在小数据集，与 `CASH-CRS` 新配方报告中分类验证—测试相关 −0.76 的结论方向一致；但单种子 + 未跑消融，目前只能作为趋势，不能归因。
++
++---
++
++## 九、结论与建议
+ 
+ 1. **v2b 基准达成了设计目标**：35 个数据集、193 个可用格子全部成功；没有饱和数据集；行数 900–102,944，特征数最高 10,935，方法间差异可以被观测到。
+ 2. **CASH-CRS(新) 的定位**：分类第一（2.81）、回归第二（2.41）、综合第二（2.61），以约 1/17 的耗时接近 AMG（2.51），且只有 50 次评估、零 API。论文中应强调“两类任务都靠前 + 数量级的成本优势”，而不是宣称全面领先。
+@@ -259,7 +399,8 @@ Wilcoxon signed-rank + Holm 校正，α=0.05，min_pairs=5；用新配方替换
+ 4. **单种子是当前最大的方法学限制**：分类任务没有任何显著差异。若要支撑“分类第一”的结论，建议至少补 3 个种子（seed 1/2/3），或改用配对 bootstrap 报告置信区间。
+ 5. **v2b 的表格是完整的**：不再需要为 timeout 或 N/A 写表注；排名统计对六个方法都基于完整的 18 分类 / 17 回归数据集。
+ 6. **新配方的数字必须标注调优偏差**：最终配方是在这 35 个数据集上从 12 个变体中选出的（tuning-on-benchmark），第二、三节的分数不是无偏泛化估计；同时 CASH-CRS 预算（50 次）只有其它方法的一半，比较时应并列说明。
+-7. 后续可做：把 `obesity`（98.33%）列为饱和边界案例单独讨论；对 `dota2`、`delays_zurich` 这类低信噪比数据集单独分析；12 个变体的并集上限只有 14/35，说明继续调检索/融合权重的收益已接近天花板，下一步应扩充知识库覆盖或进入 Phase2 的超参优化。
++7. **KT-CASH（方案 B）本轮没有证明价值，但结论只能到"规则没被用上"这一层**：七方法基准下分类 3.89、回归 3.18，都不进前三；与同预算的 `CASH-CRS(新)` 分类 2 胜 8 平 8 负、回归 3 胜 8 平 6 负；35 个数据集里 15 个最终配置与 CASH-CRS 完全相同；第二阶段 1400 个名额中规则动作只占 6.9%，35 个最佳配置没有一条来自 ADJUST/VERIFY。下一步应先跑 `no_knowledge` / `no_llm` / `shuffle_rules` / `family_only` 四个消融，把"规则方向无效"和"规则触发不到"区分开，再决定改触发条件还是扩充规则覆盖。
++8. 后续可做：把 `obesity`（98.33%）列为饱和边界案例单独讨论；对 `dota2`、`delays_zurich` 这类低信噪比数据集单独分析；12 个变体的并集上限只有 14/35，说明继续调检索/融合权重的收益已接近天花板，下一步应扩充知识库覆盖或进入 Phase2 的超参优化。
+ 
+ ---
+ 
+@@ -291,4 +432,13 @@ python experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+   --plan experiences/4.Baseline_Comparison_Results/configs/cash_crs_tuning_fusion_final_reg.yaml \
+   --catalog Config/datasets_benchmark_v2.yaml --methods CASH-CRS --workers 17
+ python experiences/4.Baseline_Comparison_Results/cash_crs_tuning/combine_final.py
+-```
++
++# KT-CASH（方案 B，35 数据集 × 50 次预算）；需要真实 LLM，密钥只从环境变量读取
++set -a; source Config/.env.local; set +a
++python experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
++  --plan experiences/5.KT_CASH_Results/configs/kt_cash_35ds.yaml \
++  --runs-dir experiences/5.KT_CASH_Results/runs \
++  --results-dir experiences/5.KT_CASH_Results/results/kt_cash_35ds \
++  --include-llm --confirm-llm-cost
++# 并发数按机器调整（--workers / --llm-workers），只影响墙钟，不影响单次结果
++```
+\ No newline at end of file
+diff --git "a/\346\226\207\346\241\243\350\265\204\346\226\231/2026-10-28 \345\221\250\345\277\227.md" "b/\346\226\207\346\241\243\350\265\204\346\226\231/2026-10-28 \345\221\250\345\277\227.md"
+index ba6be13..b753f6d 100644
+--- "a/\346\226\207\346\241\243\350\265\204\346\226\231/2026-10-28 \345\221\250\345\277\227.md"	
++++ "b/\346\226\207\346\241\243\350\265\204\346\226\231/2026-10-28 \345\221\250\345\277\227.md"	
+@@ -1,3 +1,303 @@
+-![alt text](image.png)
++# 2026-10-27 周志
+ 
+-问题一，irish_451、arsenic-male-lung_951、clean2_40666、xd6_40693、visualizing_soil_688等数据集。这些数据集我发现。很容易就达到100%了，这样子的话，这些方法对比就没有价值了。所以我认为这样子的话，就没有太大的价值了。另外还有一个点，尽可能让数据集在中大型数据集上多一些，在特征列上面多一些，小样本数据量尽可能小、少一些。理解吗。因此，这个实验数据集现在需要重新设计一下。理解吗
+\ No newline at end of file
++## 一、目标对齐：学期与月度 OKR
++
++1. **本学期 OKR 文档**：[2026学年OKR目标文档](https://uniplore.feishu.cn/wiki/DTT1w2RUXiqJjmkKHDXc1zILn1e?from=from_copylink)
++
++2. **本月 OKR 文档**：[2026学年OKR目标文档](https://uniplore.feishu.cn/wiki/DTT1w2RUXiqJjmkKHDXc1zILn1e?from=from_copylink)
++
++---
++
++## 二、上次沟通回顾和推进
++
++1. **上次沟通时间**：本周组会
++
++2. **核心反馈与待办事项**：
++
++   - **问题一（数据集饱和）**：`irish_451`、`arsenic-male-lung_951`、`clean2_40666`、`xd6_40693`、`visualizing_soil_688` 等数据集很容易就达到 100%，各方法在这些数据上没有区分度，对比实验的价值不足；
++   - **数据集结构**：实验数据集需要重新设计，尽可能多一些中大型数据集、多一些特征列，小样本、低维数据集要尽可能少；
++   - **本周任务**：把各方法的结果在数据集上跑出来，并以表格形式呈现。
++
++3. **上周反馈的推进情况**：
++
++   - 已完成实验数据集重设（v2 基准）：5 个 100% 准确率的数据集全部移除，35 个数据集中 >20k 行的有 12 个，特征数最高 10,935；
++   - 已完成六方法 × 35 数据集的全量运行（193 次）与结果表格汇总，0 失败、0 超时；
++   - 已完成 CASH-CRS 检索配方调优，并在同一基准、同一种子下重跑新配方作对照。
++
++---
++
++## 三、上周工作概览
++
++|**序号**|**任务名称**|**优先级**|**任务核心要点**|**计划用时（小时）**|**实际用时（小时）**|**完成比例**|**备注 / 详细文档链接**|
++|---|---|---|---|---|---|---|---|
++|1|六方法对比实验全量运行与结果汇总|重要优先|- 按上次沟通意见重设实验数据集：移除容易达到 100% 的饱和数据集，提高中大型、高特征维度数据集占比，减少小样本数据集；<br>- RS / BO / AC / AMG / LLM-CASH / CASH-CRS 六方法 × 35 数据集全部跑完，处理数据集替换、API 故障污染与补跑，保证结果无缺格；<br>- 完成逐数据集结果表、平均排名、第一名次数、耗时成本表与 Wilcoxon + Holm 统计检验。|50|50|100%|数据：`DATA/Benchmark_v2/`、`Config/datasets_benchmark_v2.yaml`<br>实验：`cash_comparison_35ds_v2_b100c50`（`run_35ds_v2*.log`、`rerun_amg*.log`）<br>报告：[结果分析_35数据集_v2_6方法.md](../experiences/4.Baseline_Comparison_Results/结果分析_35数据集_v2_6方法.md)|
++|**共计**|\-|\-|\-|**50h**|50h|\-||
++
++## 四、主要工作
++
++本周只有一项工作：把六种方法在重新设计的 35 个数据集上全部跑出来，并以表格形式呈现。数据集重设、运行中的调整与 bug 修复，都是围绕这一项工作完成的，下面按“数据集怎么调—过程中改了什么、修了什么—最后跑出什么结果”来说明。
++
++### 工作一：六方法对比实验全量运行与结果汇总
++
++#### （一）实验数据集的调整
++
++上一版 35 个数据集中，`irish_451`、`arsenic-male-lung_951`、`clean2_40666`、`xd6_40693`、`visualizing_soil_688` 等 5 个分类数据集上六种方法都能轻易达到 100% 准确率，方法之间没有可观测差异；同时小样本、低维数据集占比偏高，不能支撑“方法在中大型任务上的表现”这一结论。据此重新设计了 v2 基准：
++
++1. **移除饱和数据集**：5 个 100% 准确率的数据集全部替换或删除；
++2. **中大型为主**：35 个数据集行数范围 900–102,944，其中 >20k 行 12 个、5k–20k 行 13 个、1k–5k 行 9 个、<1k 行仅 1 个；
++3. **提高特征维度**：保留 `ova-breast`（10,935 特征 / 1,545 行）与 `qsar-oral`（1,024 特征 / 8,515 行）等高维场景，分类任务覆盖 4–10,935 维；
++4. **任务构成**：18 个分类 + 17 个回归，共 35 个；
++5. **无泄漏**：逐项核对，35 个数据集均不在 CASH-CRS 的 344 个知识库数据集、也不在 AC 的 307 个训练数据集 / 269 个家族中；
++6. **规模上限**：单个数据集不超过 10 万行，避免超时与不可控的机时消耗。
++
++#### （二）运行过程中的调整、修改与 bug 修复
++
++本周大部分时间花在“让 35 × 6 个格子干净地跑完”上，主要调整和修复如下：
++
++1. **数据集替换（两处）**
++   - `fri-c3-1000-25` → `raisin`（900 行 / 7 特征）：原数据集与 AC 资产库的 `fri` 家族重叠，AC 的泄漏守卫按设计拒绝运行；
++   - `road-safety` → `online-shoppers`（12,205 行 / 17 特征）：原数据集 319,866 行，超过 10 万行上限，BO 在 10 小时、AMG 在 8 小时×2 次均被超时终止，是原表仅有的两个缺格来源。
++   - 两个替换数据集均做了 3 折 CatBoost 预检（准确率 0.858 / 0.901），确认不属于饱和数据；只补跑 2 个数据集 × 6 方法的 12 个格子（墙钟约 2 小时 14 分），其余 181 个格子沿用原结果。
++
++2. **DeepSeek 402 故障与污染清理（2026-10-23 08:03–09:03）**
++   - AMG 的 819 次调用返回 `402 Insufficient Balance`，回退为随机配置；另有 449 次 `build_fail` 属于方法自身构建失败，与故障无关；
++   - 共 19 个数据集受影响（8 个已完成但含回退、11 个运行中受污染），故障恢复后用同一计划、同一 seed 重跑 18 个数据集（`pol_201` 首轮补跑即完成）；
++   - 聚合时只采用无 402 的 attempt，污染结果保留在磁盘但不参与统计。
++
++3. **CASH-CRS 新配方的 bug 修复**
++   - 复现校验时发现 `fusion_final` 的回归容量项漏配了 `capacity_floor=10`，导致回归段行为与调优时不一致；补齐后重跑校验，分类 18/18、回归 17/17 与调优变体逐位一致。
++
++4. **聚合口径修正**
++   - `runs` 目录中残留了上一版数据集（如 `road-safety`）的结果，聚合时新增 `--filter-by-catalog`，只统计 v2b 的 35 个数据集，避免旧记录混入平均值。
++
++5. **续跑与结果保护**
++   - 每次运行写 `done.json`，失败/中断自动新建 attempt，不覆盖旧结果；被 402 污染的 AMG 结果因此得以保留并单独甄别，而不是被直接删除或复用。
++
++6. **跨任务适配的边界处理**
++   - 新配方允许分类历史迁移到回归（本轮回归队列平均 5.9/50 条跨任务配置）；反方向因无合法的参数映射会被适配层拒绝，实测 0 条回归配置进入分类队列，避免不合法的跨任务配置污染分类结果。
++
++7. **数据质量审计**
++   - 全量检查重复行与缺失值：所有数据集重复率未超过 5%（最高 `concrete_compressive_strength` 约 2.4%）；`wine-reviews`、`support2`、`in-vehicle-coupon` 等存在缺失值，按统一预处理保留，主结果不做额外填补；
++   - 确认无饱和：分类最高准确率 98.33%（`obesity`，多数类仅 16.6%），回归最高 R² 0.9795（`parkinsons-telemonitoring`），没有 ≥99.5% / ≥0.99 的格子。
++
++#### （三）运行口径与成本
++
++在 v2 基准上完成六方法主实验 **193 次**，另加 CASH-CRS 新配方 **35 次**，全部成功，0 失败、0 超时。
++
++- **预算**：RS / BO / AC / AMG / LLM-CASH 统一 **100 次评估**；CASH-CRS 为 **50 次评估**（检索队列上限 50，方法默认档），两套预算在结果表中并列标注；
++- **种子与线程**：seed 42；`MODEL_THREADS=1`，并发只影响墙钟，不影响单次评估结果；
++- **阶段**：六个方法串行 **RS → AC → BO → CASH-CRS → AMG → LLM-CASH**，阶段内数据集并发；AC 只支持分类，17 个回归数据集跳过，不计失败；
++- **成本**：全程 DeepSeek 余额从 99.91 元降至 45.06 元，合计约 **54.9 元**（含 AMG 主阶段、LLM-CASH、18 个数据集的 AMG 补跑与本次 2 个数据集的补跑）；本次补跑约 2.64 元。
++
++#### （四）结果表格与主要结论
++
++完整逐数据集表格见 [结果分析_35数据集_v2_6方法.md](../experiences/4.Baseline_Comparison_Results/结果分析_35数据集_v2_6方法.md)，下表为汇总结果。
++
++**表 1  总体平均排名（跨任务只比较任务内排名）**
++
++| 总体平均排名 | 方法 | 分类排名 | 回归排名 | 平均耗时/数据集 | 说明 |
++|---|---:|---:|---:|---:|---|
++| **2.51** | AMG | 3.19 | **1.82** | 124 分钟 | 回归第一，分类中游；100 次付费 API 调用 |
++| 2.61 | CASH-CRS(新) | **2.81** | 2.41 | **7.5 分钟** | 分类第一、回归第二；仅 50 次评估，无 API |
++| 2.95 | LLM-CASH | 3.36 | 2.53 | 53 分钟 | 两类任务都靠前，成本居中 |
++| 3.71 | BO | 3.72 | 3.71 | 38 分钟 | 不用 LLM，整体中游 |
++| 4.00 | AC | 4.00 | — | 28 分钟 | 仅分类（18 个数据集），总体排名不可直接比较 |
++| 4.22 | RS | 3.92 | 4.53 | 74 分钟 | 回归垫底 |
++
++> 参照：CASH-CRS 旧配方的总体平均排名为 3.16（分类 2.97 / 回归 3.35），在旧六方法集中排第 3。
++
++**表 2  分类结果（18 个数据集，测试集准确率 / %，越高越好）**
++
++| 数据集 | 行数 | RS | BO | AC | AMG | LLM-CASH | CASH-CRS(新) | 名次 |
++|---|---:|---:|---:|---:|---:|---:|---:|---:|
++| dota2 | 102,944 | <u>60.25</u> | 60.23 | **60.43** | 60.21 | 60.23 | 60.18 | 6 |
++| default-of-credit-card-clients_42477 | 30,000 | <u>81.85</u> | 81.48 | 81.62 | 81.83 | 81.80 | **81.87** | 1 |
++| 2dplanes-cls | 26,714 | 90.17 | <u>90.64</u> | 90.57 | **90.98** | 90.17 | 90.44 | 4 |
++| dry-bean | 13,543 | <u>92.40</u> | **92.54** | 91.55 | <u>92.40</u> | 92.28 | 92.21 | 5 |
++| in-vehicle-coupon | 12,610 | 75.26 | 75.97 | **77.64** | 76.84 | 76.96 | <u>77.16</u> | 2 |
++| online-shoppers | 12,205 | 84.23 | 83.90 | <u>84.47</u> | 84.19 | 84.23 | **84.60** | 1 |
++| support2 | 9,105 | 79.35 | 79.19 | 79.08 | <u>79.57</u> | 79.08 | **79.79** | 1 |
++| qsar-oral | 8,515 | **94.66** | 94.13 | 94.13 | <u>94.30</u> | 94.13 | 94.07 | 6 |
++| cpu_act_761 | 8,192 | **94.02** | 93.35 | 92.74 | <u>93.96</u> | 93.84 | 93.65 | 4 |
++| delta_ailerons_803 | 7,129 | 94.25 | 94.32 | <u>95.02</u> | 94.67 | **95.16** | 94.67 | 3.5 |
++| BachChoralHarmony_4552 | 5,665 | 73.96 | 76.26 | 74.67 | <u>77.93</u> | **79.08** | 77.41 | 3 |
++| students-dropout | 4,424 | 75.37 | 75.82 | 75.25 | 76.16 | <u>76.27</u> | **77.18** | 1 |
++| iranian-churn | 2,850 | <u>96.14</u> | 95.96 | 95.44 | 95.61 | **96.49** | **96.49** | 1.5 |
++| scene_312 | 2,407 | 88.17 | <u>91.08</u> | **92.12** | 90.25 | 89.83 | <u>91.08</u> | 2.5 |
++| obesity | 2,087 | 97.61 | <u>97.85</u> | 96.17 | 97.37 | 97.37 | **98.33** | 1 |
++| ova-breast | 1,545 | <u>96.76</u> | **97.09** | <u>96.76</u> | <u>96.76</u> | <u>96.76</u> | **97.09** | 1.5 |
++| diabetic-retinopathy | 1,146 | 73.91 | 76.96 | 70.00 | <u>78.26</u> | <u>78.26</u> | **79.13** | 1 |
++| raisin | 900 | 85.56 | <u>86.11</u> | **86.67** | **86.67** | **86.67** | 85.56 | 5.5 |
++
++**分类汇总**
++
++| 方法 | 数据集数 | 平均准确率 | 平均排名 | 第一名次数 |
++|---|---:|---:|---:|---:|
++| **CASH-CRS(新)** | 18 | **0.8616** | **2.81** | 6 |
++| AMG | 18 | 0.8600 | 3.19 | 1 |
++| LLM-CASH | 18 | 0.8603 | 3.36 | 2 |
++| BO | 18 | 0.8572 | 3.72 | 1 |
++| RS | 18 | 0.8522 | 3.92 | 2 |
++| AC | 18 | 0.8524 | 4.00 | 3 |
++| 参照：CASH-CRS(旧) | 18 | 0.8611 | 2.97 | 6 |
++
++**表 3  回归结果（17 个数据集，测试集 R²，越高越好）**
++
++| 数据集 | 行数 | RS | BO | AMG | LLM-CASH | CASH-CRS(新) | 名次 |
++|---|---:|---:|---:|---:|---:|---:|---:|
++| apartment-rent | 91,923 | 0.5846 | 0.6036 | **0.6538** | <u>0.6538</u> | 0.6523 | 3 |
++| wine-reviews | 70,444 | 0.4123 | 0.4087 | 0.4176 | <u>0.4176</u> | **0.4179** | 1 |
++| tetouan-power | 52,416 | 0.4964 | 0.5575 | 0.5927 | <u>0.6032</u> | **0.6055** | 1 |
++| beijing-pm25 | 41,757 | 0.8419 | 0.7705 | **0.8732** | 0.8452 | <u>0.8559</u> | 2 |
++| gas-turbine | 36,726 | 0.8901 | 0.9025 | 0.9050 | <u>0.9052</u> | **0.9065** | 1 |
++| delays_zurich_transport_42495 | 27,327 | 0.1703 | 0.1741 | **0.2141** | 0.1944 | <u>0.1951</u> | 2 |
++| house_16H_574 | 22,784 | 0.6542 | 0.6755 | **0.6894** | <u>0.6800</u> | 0.6716 | 4 |
++| superconduct_43174 | 21,263 | 0.9296 | 0.9305 | <u>0.9346</u> | **0.9348** | 0.9336 | 3 |
++| houses_537 | 20,640 | 0.8396 | 0.8135 | <u>0.8498</u> | **0.8501** | 0.8458 | 3 |
++| appliances-energy | 19,735 | 0.5418 | 0.6028 | 0.6141 | <u>0.6227</u> | **0.6315** | 1 |
++| elevators_216 | 16,599 | 0.8637 | 0.8667 | **0.8769** | <u>0.8735</u> | 0.8718 | 3 |
++| pol_201 | 15,000 | 0.8618 | 0.8646 | <u>0.8674</u> | **0.8696** | 0.8659 | 3 |
++| seoul-bike | 8,760 | 0.7916 | **0.7974** | <u>0.7935</u> | 0.7923 | 0.7817 | 5 |
++| parkinsons-telemonitoring | 5,875 | 0.9699 | 0.9355 | <u>0.9766</u> | 0.9677 | **0.9795** | 1 |
++| airfoil_self_noise_44957 | 1,503 | 0.9378 | <u>0.9616</u> | **0.9628** | 0.9524 | 0.9590 | 3 |
++| socmob_541 | 1,156 | 0.5834 | 0.6567 | <u>0.6600</u> | 0.6487 | **0.6622** | 1 |
++| concrete_compressive_strength_44959 | 1,030 | 0.9310 | <u>0.9356</u> | **0.9440** | 0.9202 | 0.9260 | 4 |
++
++**回归汇总**
++
++| 方法 | 数据集数 | 平均 R² | 平均排名 | 第一名次数 |
++|---|---:|---:|---:|---:|
++| AMG | 17 | **0.7544** | **1.82** | 7 |
++| **CASH-CRS(新)** | 17 | 0.7507 | 2.41 | 6 |
++| LLM-CASH | 17 | 0.7489 | 2.53 | 3 |
++| BO | 17 | 0.7328 | 3.71 | 1 |
++| RS | 17 | 0.7235 | 4.53 | 0 |
++| 参照：CASH-CRS(旧) | 17 | 0.7388 | 3.35 | 2 |
++
++**表 4  统计检验（Wilcoxon signed-rank + Holm 校正，α=0.05）**
++
++共 25 个配对比较，Holm 校正后 **4 个显著，全部在回归任务**：
++
++| 任务 | A | B | 配对数 | Holm p | 方向 |
++|---|---|---|---:|---:|---|
++| 回归 | AMG | RS | 17 | 0.0002 | A 更好 |
++| 回归 | LLM-CASH | RS | 17 | 0.0045 | A 更好 |
++| 回归 | AMG | BO | 17 | 0.0107 | A 更好 |
++| 回归 | CASH-CRS(新) | RS | 17 | 0.0269 | A 更好 |
++
++分类任务 15 个配对比较全部不显著；`AMG vs CASH-CRS(新)`（Holm p=0.40）与 `AMG vs LLM-CASH` 也不显著。
++
++**表 5  运行时间与成本**
++
++| 方法 | 平均/数据集 | 合计 CPU 时间 | 评估次数 | API 调用 |
++|---|---:|---:|---:|---|
++| CASH-CRS(新) | **7.5 min** | 4.4 h | 50 | 0 |
++| AC | 27.9 min | 8.4 h | 100 | 0 |
++| BO | 38.2 min | 22.3 h | 100 | 0 |
++| LLM-CASH | 52.6 min | 30.7 h | 100 | ~10 次/数据集 |
++| RS | 73.7 min | 43.0 h | 100 | 0 |
++| AMG | 124.0 min | 72.3 h | 100 | 1 次/迭代 |
++
++**主要结论**：
++
++1. **AMG 综合第一（2.51）**，优势主要来自回归（1.82，7 个严格第一），分类只有 3.19；代价是 124 分钟/数据集、100 次付费 API 调用；
++2. **CASH-CRS(新) 综合第二（2.61）**，与 AMG 只差 0.10，分类第一（2.81）、回归第二（2.41、6 个严格第一），耗时约为 AMG 的 1/17，且只有 50 次评估、零 API；
++3. **旧配方到新配方**：综合 3.16 → 2.61，分类 2.97 → 2.81，回归 3.35 → 2.41，提升几乎全部来自回归（15/17 个数据集变好）；
++4. **统计显著性有限**：只有“LLM/知识方法在回归上优于 RS/BO”有支撑；分类任务没有任何显著差异，单种子下 0.1–0.5 的名次差应视为噪声；
++5. **v2 的饱和问题已解决**：没有准确率 ≥99.5% 或 R² ≥0.99 的数据集，六方法 × 35 数据集的 193 个可用格子全部有结果。
++
++#### （五）各方法优劣的成因：机制 + 试次级证据
++
++本节数字全部由 [analysis/why_methods.py](../experiences/4.Baseline_Comparison_Results/analysis/why_methods.py) 从 193 个 run 的**逐试次记录**（每个 trial 的算法、参数、验证分、耗时、崩溃状态）重新统计，产物见 `analysis/why_methods_35ds.csv` 与 `why_methods_llm.csv`，可直接复现。
++
++**口径**：六个方法共用同一搜索空间（18–22 个算法族及其超参）、同一数据划分（train/valid/test = 60/20/20，fold 0）、同一 seed 42、同一评估器。差别只在"下一个配置怎么来"，所以下面讨论的**全部是"怎么选"的差异，不是"能选什么"的差异**。
++
++**表 6  六方法的搜索行为与结果差距**
++
++| 方法 | 预算 | 覆盖算法族 | 树模型试次占比 | 验分距六方法最优（中位） | 首次进入最优 2%（中位轮次） | 崩溃试次/次运行 | 单次拟合 | 分类 Accuracy 差 | 回归 R² 差 |
++|---|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
++| AMG | 100 | 19.4 | 0.71 | **0.2%** | 27 | 0.23 | 30.7 s | −0.54 pp | **−0.0026** |
++| CASH-CRS(新) | 50 | 9.5 | **0.88** | 3.1% | 12 | **0.00** | **8.3 s** | **−0.38 pp** | −0.0063 |
++| LLM-CASH | 100 | 16.3 | 0.81 | 1.7% | 13 | 0.09 | 22.7 s | −0.51 pp | −0.0081 |
++| BO | 100 | 16.5 | 0.52 | 3.2% | 34 | **2.11** | 22.2 s | −0.83 pp | −0.0242 |
++| AC | 100 | **1.0** | 0.89 | 6.4% | 20 | 0.00 | 16.3 s | −1.30 pp | — |
++| RS | 100 | 19.8 | **0.42** | 8.0% | **5** | 0.94 | 44.6 s | −1.32 pp | −0.0335 |
++
++> "分类 Accuracy 差 / 回归 R² 差" = 该数据集上（该方法 − 六方法最优）的均值，绝对值越小越好，分类单位是百分点。AC 只跑分类，回归列空。
++
++**1. AMG（AutoMHS-GPT）—— 好在"每轮都重新起跳"**
++- **机制**：每轮一次 LLM 调用、只提 1 个配置；提示词里带实际搜索空间和已跑试次的反馈（`use_feedback: true`），100 轮就是 100 次带全局先验的独立提议。
++- **证据**：验分距六方法最优只有 0.2%，是唯一"基本总能找到全场最好配置"的方法；回归平均只差 0.0026 R²、7 个严格第一；表 4 中"AMG 优于 RS / BO"是仅有的两组回归显著配对之一。
++- **成因**：这类表格任务的高分带很窄（"大容量梯度提升 + 足够树数"），LLM 先验直接把提议放进带内；100 次独立提议等价于 100 次带知识的重启，不需要从已观测点外推——正好绕开了 BO 的样本效率问题。
++- **必须打的折**：AMG 的提议**中位 23% 被判非法**（参数名不在实际搜索空间里，如 catboost 的 `border_count`），改用随机配置兜底，区间 11%–79%（`socmob_541` 高达 79%）。实际构成约为"3/4 LLM + 1/4 随机"，论文中不能写成纯 LLM 驱动。成本侧 100 次串行付费调用带来 124 分钟/数据集；全程 0 次 API 失败、0 次解析失败，**贵在调用次数，不是重试**。
++
++**2. LLM-CASH —— 批量提议 + 历史案例，性价比最好**
++- **机制**：从知识库检索 3 个相似历史任务组成上下文（已排除目标数据集自身，无泄漏），一次问 10 个配置，约 10 次查询用完 100 次预算。
++- **证据**：86% 的试次由 LLM 给出（其余是返回不足时的随机补齐，最多补到 35%）；验分距最优 1.7%，第 13 轮即追到；回归平均只差 0.0081 R²。API 调用约 9 次/数据集（AMG 的 1/11），耗时 53 分钟是 AMG 的 43%。
++- **为什么比 AMG 略逊**：一批 10 个配置在提出时互相看不到结果，反馈粒度是"每 10 次一次"，而 AMG 是每次一次。回归对容量参数敏感，粗粒度反馈的损失正好落在那 0.0081 R² 上；分类是平台状目标，粗粒度不吃亏，所以两者分类名次几乎并列（3.36 / 3.19）。
++- **为什么明显好于 BO / RS**：知识注入让它开局就落在正确算法族上——最终选择里 xgboost / lightgbm / catboost / extra_trees / random_forest 共占 23/35。
++
++**3. BO（SMAC）—— 有效预算被 warmup 和崩溃吃掉**
++- **机制**：20 次随机 warmup + 随机森林代理 + EI，处理条件超参空间。
++- **证据**：树模型试次占比只有 0.52（六方法中仅高于 RS）；崩溃 2.11 次/运行，**全部是 `NaN/Inf predictions`**，且高度集中在 xgboost（44 次）与 gradient_boosting（30 次）。典型战败：`beijing-pm25` 选中 gradient_boosting，R² 0.7705，同数据集 AMG 的 lightgbm 是 0.8732。
++- **成因**：100 个观测点要同时拟合"选哪个算法 + 该算法的超参"，代理模型样本效率不够；EI 天然偏好高方差区域，而高方差区恰好是学习率 / 深度取极端值、数值不稳的配置，于是它反复采样崩溃点。崩溃试次拿不到可用观测，等于净消耗预算——20 次 warmup + 约 2 次崩溃 ≈ 22% 预算不在有效搜索里。
++- **为什么分类不算太差（3.72）**：分类目标面对算法族的惩罚不极端，20 次随机 warmup 已经能落在 90% 附近，后续怎么搜都差不太多。
++
++**4. AC（Auto-CASH）—— 一次性锁死算法族，选错就全盘皆输**
++- **机制（代码事实）**：RF 元学习器按元特征**一次性选定一个算法族**，随后 100 次预算全部用于该族的超参 GA，中途不会换族（`ac.py`：`alg = max(labels, key=probs.get)` 之后只构造 `alg + "__"` 的参数面）。证据：18/18 个数据集的"覆盖算法族数"都等于 **1**。
++- **证据**：平均名次 4.00（六方法最差），平均比当数据集最优低 1.30 个百分点，最差 9.13 个百分点。但它的**中位准确率 0.8862 是六方法最高**——元学习器多数时候选对了，亏损高度集中在少数灾难场次。
++- **典型**：`diabetic-retinopathy` 锁定随机森林族 → 70.00%；其余四个方法落在 linear_model → 76.96%–79.13%，RS 落在同属线性族的 ridge → 73.91%。100 次 GA 在小样本高维的视网膜病变数据上无法弥补"族选错"。反过来它在 `dota2`、`in-vehicle-coupon`、`scene_312` 三场拿第一，说明一次决策的方差极大。
++- **注意**：AC 只实现了分类（18 个数据集），总体 4.00 不能与五方法直接比较。
++
++**5. RS —— 能很快"接近"，永远"到达"不了**
++- **机制**：在 21–22 个算法族 × 各自超参的联合空间里均匀采样，完全不用反馈（`rs.py` 的 `tell()` 是空操作）。
++- **证据**：树模型试次只占 0.42（最低），最终选择里**从未出现 extra_trees 或 random_forest**——而这两个族正是 CASH-CRS / LLM-CASH 拿分的主力；单次拟合 44.6 s（最慢，会采到大 `n_estimators` 的模型和核方法）；崩溃 0.94 次/运行。
++- **最反直觉的一条**：**RS 是六方法里最快摸到"全场最优 2% 以内"的（中位第 5 轮）**，但验分距最优仍有 8.0%，回归平均低 0.0335 R²、最差 0.1091（`tetouan-power`）。性能高原很宽——谁都能很快走到山脚，方法间的差别只在最后几个百分点，而随机采样在最后一段没有方向。
++- **为什么回归垫底（4.53）而分类只排第 5（3.92）**：回归对容量是陡峭函数（树太浅 / 树数太少直接欠拟合），好配置在联合空间里占比远低于分类；分类是平台状，随机也能到 90% 附近。
++
++**6. CASH-CRS（新配方，作为参照）**
++- 只用 50 次评估，覆盖 9.5 个算法族，树模型试次占比 0.88（最高）、零崩溃、单次拟合 8.3 s（最快），第 12 轮就进入全场最优 2% 以内。
++- 它省的不是"搜索"而是"评估"：队列里的配置来自历史记录，参数都是别人跑过的，所以单次拟合最便宜。代价是没有队列之外的精修能力——这正是它在回归上仍落后 AMG 0.59 个名次的原因。
++
++**跨方法的四条结论**
++
++1. **"族选择"是第一矛盾，"超参精修"是第二矛盾。** 两个失败模式互为镜像：AC 只覆盖 1 个族（选错即 0 分），RS 把 58% 预算花在非树族上（选对了也追不上）；两个成功模式也互为镜像：AMG 用 100 次逐轮反馈，LLM-CASH 用 10 次批量知识提议。BO 夹在中间——愿意换族但没有先验，预算又被 warmup 和崩溃侵蚀。须注意树模型占比高只是"入场券"：AC 的 0.89 与 CASH-CRS 的 0.88 相当，分类名次却差 1.19（4.00 vs 2.81）。
++2. **验证集上"选对方法"只有 40% 会延续到测试集（14/35）。** 表 1 里 0.1–0.5 的名次差，相当一部分来自验证分能否迁移到测试集，而不是搜索能力差异。这与表 4"分类 15 个配对全不显著"一致——**分类的名次差不要写成结论**。
++3. **选方法的价值主要在回归。** 分类上六方法在同一数据集的准确率极差中位只有 1.02 个百分点（3/18 个数据集 <0.5pp，`dota2` 仅 0.25pp）；回归的 R² 极差中位 0.035，最大 0.109（`tetouan-power`）、0.103（`beijing-pm25`）。与"显著配对全部落在回归"互相印证。
++4. **成本要分开记。** AMG 的 124 分钟是 100 次串行付费调用；LLM-CASH 的 53 分钟是 9–10 次批量调用；CASH-CRS 的 7.5 分钟是 50 次本地评估。做"效果 vs 成本"的 Pareto 图时，API 调用次数与 CPU 时间必须分列——AMG 的 API 调用是 LLM-CASH 的 11 倍，综合名次只领先 0.44。
++
++**对下一步的指向**：既然第一矛盾是族选择，继续微调相似度权重 / 融合系数（见下一节，收益已接近天花板）不会再有明显增益；更值得试的是把 50 次预算按算法族分层（族级 bandit），或在检索队列之后补一段族内局部搜索。
++
++#### （六）CASH-CRS 检索配方调整与新旧对照
++
++在 12 个候选变体中比较后，确定最终检索档 `fusion_final` 并设为默认。相对旧配方的主要改动：
++
++1. **跨任务检索**：允许分类历史记录迁移到回归任务（本轮回归队列平均有 5.9/50 条跨任务配置；回归→分类因无合法参数映射被适配层拒绝，0 条进入分类队列）；
++2. **融合排序**替代“先按质量全局排序”：`score = 0.20·quality + 0.05·RankScore + 0.05·归一化相似度 + 0.70·容量项 + 家族先验`；分类仍以 `config_quality` 为主（质量/名次/相似度/容量权重 0.97/0.02/0.01/0）；
++3. **按任务覆盖**：回归用 NPS + 容量主导（容量区间 [10,300]）+ 每来源最多 3 条；分类用 `per_source_limit=20` + 8 个家族探索名额；
++4. **配置去重**。
++
++**新旧配方对照**
++
++| 指标 | 旧配方 | 新配方 | 变化 |
++|---|---:|---:|---:|
++| 分类 top1（严格） | 6/18 | 6/18 | 持平（另有 2 个并列第一） |
++| 分类平均名次 | 2.97 | 2.81 | −0.16 |
++| 回归 top1（严格） | 2/17 | 6/17 | +4 |
++| 回归平均名次 | 3.35 | 2.41 | −0.94 |
++| 综合平均名次 | 3.16 | 2.61 | −0.55 |
++
++- **分类侧已饱和**：只加“跨任务 + 去重”时，18/18 个数据集的分数与旧配方逐位相同；8 个探索名额只改变了 `iranian-churn` 和 `dota2`，继续调整检索权重无法再增加 top1；
++- **回归侧增益来自两条机制叠加**：跨任务把分类知识迁移到回归，容量主导把队列从低容量小模型推向 RF/ET 与高树数 GBDT；容量主导单独使用会损失多样性，最终配方保留每来源 3 条的上限；
++- **变体并集上限不足**：12 个调优变体逐数据集取并集只有 7 分类 + 7 回归 = 14/35，未达到“各 9 个 top1”的目标，说明继续调检索/融合权重的收益已接近天花板；
++- **代价**：运行时间由 5.2 分钟/数据集增至 7.5 分钟，增量几乎全部在回归段（178 s → 462 s/数据集）；
++- **必须声明的偏差**：最终配方是在这 35 个基准数据集上从 12 个变体中选出的（tuning-on-benchmark），表 2、表 3 的数字是基准内调优结果，不是无偏泛化估计；同时 CASH-CRS 的评估预算（50 次）只有其他方法的一半，论文中需并列说明。
++
++## 五、下周工作计划
++
++|**序号**|**任务名称**|**SMART化任务描述**|**计划用时（小时）**|**预期产出形式**|**优先级（高 / 中 / 低）**|
++|---|---|---|---|---|---|
++|1|补充多种子重复实验|- 对 RS / BO / AC / CASH-CRS 在 35 个数据集上补跑种子 43、44；<br>- AMG / LLM-CASH 在分类、回归各选 8 个代表数据集补跑，控制 API 成本；<br>- 用多种子均值±标准差重算排名，检验分类任务的差异是否稳定。|20|3 种子结果表与稳定性分析|高|
++|2|完善论文级结果呈现|- 生成均值±标准差、bootstrap 置信区间与排名箱线图；<br>- 对 `dota2`、`delays_zurich` 等低信噪比数据集和 `obesity` 饱和边界案例单独分析；<br>- 完成成本—效果对比图（准确率/R² vs 耗时/API 调用）。|15|论文级表格与图表|高|
++|3|继续扩充中大型、高维数据集|- 在 v2 基础上再补 5–10 个行数 >20k、特征数 >100 的数据集，进一步压缩 <1k 行样本；<br>- 核对冷启动与 AC 资产无重叠，做 3 折 CatBoost 饱和预检；<br>- 评估 `dota2` 是否保留（所有方法均 60.2–60.4%，区分度低）。|15|v3 数据集清单与预检报告|中|
++|合计|—|—|50|—|—|
+diff --git "a/\346\226\207\346\241\243\350\265\204\346\226\231/CRS\347\233\270\344\274\274\345\272\246\346\243\200\347\264\242-\346\265\213\350\257\225\345\256\236\351\252\214\346\226\271\346\241\210 V4\347\211\210.md" "b/\346\226\207\346\241\243\350\265\204\346\226\231/CRS\347\233\270\344\274\274\345\272\246\346\243\200\347\264\242-\346\265\213\350\257\225\345\256\236\351\252\214\346\226\271\346\241\210 V4\347\211\210.md"
+index 8840670..9249a6c 100644
+--- "a/\346\226\207\346\241\243\350\265\204\346\226\231/CRS\347\233\270\344\274\274\345\272\246\346\243\200\347\264\242-\346\265\213\350\257\225\345\256\236\351\252\214\346\226\271\346\241\210 V4\347\211\210.md"	
++++ "b/\346\226\207\346\241\243\350\265\204\346\226\231/CRS\347\233\270\344\274\274\345\272\246\346\243\200\347\264\242-\346\265\213\350\257\225\345\256\236\351\252\214\346\226\271\346\241\210 V4\347\211\210.md"	
+@@ -1,66 +1,68 @@
+-> 目的：构建从CASH知识库中推荐优异配置的优质CRS推荐方法，作为后续CASH问题求解的基础。
++# CRS相似度检索\-测试实验方案 V4版
++
++目的：构建从CASH知识库中推荐优异配置的优质CRS推荐方法，作为后续CASH问题求解的基础。
+ 
+ #### 一、实验背景与目的
+ 
+-##### 1. 研究背景
++##### 1\. 研究背景
+ 
+-在自动化机器学习（AutoML）领域，CASH（Combined Algorithm Selection and Hyperparameter Optimization）问题旨在自动为给定数据集选择最优算法及超参数配置。目前高效求解CASH高度依赖于领域先验知识的有效引导[6~11]。传统基于启发式规则或暴力搜索的方法缺乏对任务语义的深度理解，易陷入局部最优并导致大量无效计算；而贝叶斯优化、进化算法等方法虽能进行序贯搜索，但仍需要大量评估迭代，计算成本高昂。
++在自动化机器学习（AutoML）领域，CASH（Combined Algorithm Selection and Hyperparameter Optimization）问题旨在自动为给定数据集选择最优算法及超参数配置。目前高效求解CASH高度依赖于领域先验知识的有效引导\[6\~11\]。传统基于启发式规则或暴力搜索的方法缺乏对任务语义的深度理解，易陷入局部最优并导致大量无效计算；而贝叶斯优化、进化算法等方法虽能进行序贯搜索，但仍需要大量评估迭代，计算成本高昂。
+ 
+-为此，研究者提出基于元学习的知识驱动方法来求解CASH问题，其核心思想是利用历史任务经验指导新任务的算法选择。整体策略分为两个阶段：第一阶段，构建CASH知识库[知识库来源：1~6]，根据目标输入数据集，从知识库中推荐一批性能优异的算法配置作为初始候选；第二阶段，针对初始候选配置，设计基于LLM的方法进行性能优化，最终实现CASH问题的高质量求解。
++为此，研究者提出基于元学习的知识驱动方法来求解CASH问题，其核心思想是利用历史任务经验指导新任务的算法选择。整体策略分为两个阶段：第一阶段，构建CASH知识库\[知识库来源：1\~6\]，根据目标输入数据集，从知识库中推荐一批性能优异的算法配置作为初始候选；第二阶段，针对初始候选配置，设计基于LLM的方法进行性能优化，最终实现CASH问题的高质量求解。
+ 
+ 针对如何构建知识库并从知识库中推荐出优秀算法配置（目前基于元学习求解CASH的主流方法），现有做法的核心困境在于：跨数据集算法配置迁移的可靠性难以保证。
+ 
+ 基于元学习的知识驱动方法需要将历史数据集上的优质配置跨越迁移到目标数据集上。这一"跨数据集"迁移的有效性取决于两个基本环节：一是如何判断源与目标之间存在可迁移的相似性（前提环节），二是如何衡量迁移后配置在新数据集上的性能优劣（评价环节）。这两个环节各自面临固有困难。
+ 
+-其一，在前提环节，核心难点在于如何构建合适的元特征，使得元特征空间中的相似性能够有效反映数据集间算法性能的相近程度。现有元特征（如统计特征、信息论特征等）多从数据本身的可计算属性出发，其设计初衷并非用于刻画数据集在算法配置适应性上的关联。因此，依赖这些元特征计算出的相似度与算法实际性能表现之间往往存在偏差——两个数据集在元特征空间上相似，并不意味着它们对同一配置的适应性相近。这种"跨"数据集带来的特征-性能不匹配，使得"因相似而迁移"的逻辑基础本身并不稳固。
++其一，在前提环节，核心难点在于如何构建合适的元特征，使得元特征空间中的相似性能够有效反映数据集间算法性能的相近程度。现有元特征（如统计特征、信息论特征等）多从数据本身的可计算属性出发，其设计初衷并非用于刻画数据集在算法配置适应性上的关联。因此，依赖这些元特征计算出的相似度与算法实际性能表现之间往往存在偏差——两个数据集在元特征空间上相似，并不意味着它们对同一配置的适应性相近。这种"跨"数据集带来的特征\-性能不匹配，使得"因相似而迁移"的逻辑基础本身并不稳固。
+ 
+ 其二，在评价环节，存在跨数据集的"环境异构"。知识库中的性能数据来源于不同的论文与实验环境，硬件配置、软件版本、评估设置等方面的差异使不同来源的性能得分缺乏统一的比较基准。这种"跨"环境带来的评价标准差异，使迁移效果的衡量缺乏可靠尺度。
+ 
+ 上述两方面困难相互交织，导致单纯依赖特征相似度的配置迁移策略难以提供稳定的推荐性能。
+ 
+-针对上述问题，我们拟提出CASH-CRS（CASH-Comprehensive Recommendation Score）评估体系，通过融合元特征相似度（**$S\_{sim}$**）和历史性能增益（**$G\_{hist}$**）两个维度的信息，综合评估配置在异数据集间的迁移潜力。其中元特征相似度（**$S\_{sim}$**）用于衡量目标数据集与历史数据集在元特征空间上的接近程度，历史性能增益（**$G\_{hist}$**）用于衡量算法配置相对于该数据集上基线性能的提升幅度。
++针对上述问题，我们拟提出CASH\-CRS（CASH\-Comprehensive Recommendation Score）评估体系，通过融合元特征相似度（$S\_{sim}$）和历史性能增益（$G\_{hist}$）两个维度的信息，综合评估配置在异数据集间的迁移潜力。其中元特征相似度（$S\_{sim}$）用于衡量目标数据集与历史数据集在元特征空间上的接近程度，历史性能增益（$G\_{hist}$）用于衡量算法配置相对于该数据集上基线性能的提升幅度。
+ 
+-目前CASH-CRS推荐策略初步设计为两个步骤：先检索，再排序。首先从知识库中，基于元特征相似度（**$S\_{sim}$**）检索出与目标数据集最相似的top-k个数据集；然后对这top-k个数据集上的算法配置，计算其历史性能增益（**$G\_{hist}$**），综合排序后推荐出性能优异的算法配置记录。详细CASH-CRS方法见第x部分。
++目前CASH\-CRS推荐策略初步设计为两个步骤：先检索，再排序。首先从知识库中，基于元特征相似度（$S\_{sim}$）检索出与目标数据集最相似的top\-k个数据集；然后对这top\-k个数据集上的算法配置，计算其历史性能增益（$G\_{hist}$），综合排序后推荐出性能优异的算法配置记录。详细CASH\-CRS方法见第x部分。
+ 
+-##### 2. 实验目的
++##### 2\. 实验目的
+ 
+-本实验的核心目的是：通过统一的实验对比，验证CASH-CRS评估体系在跨数据集算法配置迁移中的有效性，并基于实验结果分析其不足、明确后续进一步优化方向。围绕这一目标，实验从以下几个方面展开。
++本实验的核心目的是：通过统一的实验对比，验证CASH\-CRS评估体系在跨数据集算法配置迁移中的有效性，并基于实验结果分析其不足、明确后续进一步优化方向。围绕这一目标，实验从以下几个方面展开。
+ 
+-首先，验证CASH-CRS两阶段推荐策略的整体有效性。目前CASH-CRS采用"先检索、再排序"的推荐流程：先通过元特征相似度（$S_{sim}$）从知识库中召回与目标数据集最相似的top-k个历史数据集，再基于历史性能增益（$G_{hist}$）对这些数据集上的算法配置进行排序，最终推荐出性能优异的配置。本实验将评估该两阶段策略相较于传统单阶段加权求和方法的改进效果，以及在统一的实验环境中，CRS推荐配置的实际性能是否优于各基线模型（如XGBoost、RandomForest等单算法默认配置）。
++首先，验证CASH\-CRS两阶段推荐策略的整体有效性。目前CASH\-CRS采用"先检索、再排序"的推荐流程：先通过元特征相似度（$S_{sim}$）从知识库中召回与目标数据集最相似的top\-k个历史数据集，再基于历史性能增益（$G_{hist}$）对这些数据集上的算法配置进行排序，最终推荐出性能优异的配置。本实验将评估该两阶段策略相较于传统单阶段加权求和方法的改进效果，以及在统一的实验环境中，CRS推荐配置的实际性能是否优于各基线模型（如XGBoost、RandomForest等单算法默认配置）。
+ 
+ 其次，分别考察两个维度的贡献。元特征相似度（$S_{sim}$）决定了召回数据集与目标数据集的匹配程度，是后续排序的基础；历史性能增益（$G_{hist}$）决定了在已召回数据集中如何筛选出真正优质的配置。实验将分析两个维度各自对最终推荐性能的影响，明确在当前元特征体系下，$S_{sim}$的检索精度是否足以支撑有效的跨数据集迁移，以及$G_{hist}$能否在检索结果中进一步区分配置的优劣。
+ 
+-最后，通过实验对比识别当前方案的不足。目前知识库共涵盖423个数据集，拟采用分层抽样的方式从中选取100个数据集构建测试基准，覆盖不同任务类型与数据规模。将CASH-CRS推荐的配置在该基准上统一运行，获取真实性能得分，并与多种基线方法进行对比，分析推荐结果在不同类型数据集上的表现差异，为后续优化提供依据。
+-
++最后，通过实验对比识别当前方案的不足。目前知识库共涵盖423个数据集，拟采用分层抽样的方式从中选取100个数据集构建测试基准，覆盖不同任务类型与数据规模。将CASH\-CRS推荐的配置在该基准上统一运行，获取真实性能得分，并与多种基线方法进行对比，分析推荐结果在不同类型数据集上的表现差异，为后续优化提供依据。
+ 
+ 【参考文献】
+-[1] Exploring One Million Machine Learning Pipelines: A Benchmarking Study（2025，AutoML Conference）
+-[2] PMLB：a large benchmark suite for machine learning evaluation and comparison（SCIEQ3，2017，BioData Mining）
+-[3] HPOBench：A Collection of Reproducible Multi-Fidelity Benchmark Problems for HPO（NeurIPS 2021）
+-[4] TabRepo: A Large Scale Repository of Tabular Model Evaluations and its AutoML Applications (AutoML Conf 2024）
+-[5] Why do Tree-based Models still Outperform Deep Learning on Tabular Data? (NeurIPS 2022)
+-[6] Auto-sklearn: Efficient and Robust Automated Machine Learning  (NeurIPS 2015)
+-[7] Meta-Learning from Learning Curves for Budget-Limited Algorithm Selection (SCIE Q3，2024，Pattern Recognition Letters)
+-[8] Dataset2Vec: Learning Dataset Meta-Features (SCIEQ3, 2021，Data Mining and Knowledge Discovery)
+-[9] PIPES: A Meta-dataset of Machine Learning Pipelines（2025，arxiv，投稿IJCNN）
+-[10] 王春楠. 知识驱动的自动化机器学习关键技术研究[D]. 哈尔滨工业大学, 2023
+-[11] 何佳利. 基于知识库的自动机器学习性能优化研究[D]. 河南科技大学, 2024
+-
++\[1\] Exploring One Million Machine Learning Pipelines: A Benchmarking Study（2025，AutoML Conference）
++\[2\] PMLB：a large benchmark suite for machine learning evaluation and comparison（SCIEQ3，2017，BioData Mining）
++\[3\] HPOBench：A Collection of Reproducible Multi\-Fidelity Benchmark Problems for HPO（NeurIPS 2021）
++\[4\] TabRepo: A Large Scale Repository of Tabular Model Evaluations and its AutoML Applications \(AutoML Conf 2024）
++\[5\] Why do Tree\-based Models still Outperform Deep Learning on Tabular Data? \(NeurIPS 2022\)
++\[6\] Auto\-sklearn: Efficient and Robust Automated Machine Learning \(NeurIPS 2015\)
++\[7\] Meta\-Learning from Learning Curves for Budget\-Limited Algorithm Selection \(SCIE Q3，2024，Pattern Recognition Letters\)
++\[8\] Dataset2Vec: Learning Dataset Meta\-Features \(SCIEQ3, 2021，Data Mining and Knowledge Discovery\)
++\[9\] PIPES: A Meta\-dataset of Machine Learning Pipelines（2025，arxiv，投稿IJCNN）
++\[10\] 王春楠\. 知识驱动的自动化机器学习关键技术研究\[D\]\. 哈尔滨工业大学, 2023
++\[11\] 何佳利\. 基于知识库的自动机器学习性能优化研究\[D\]\. 河南科技大学, 2024
+ 
+ #### 二、实验方案构建
+ 
+-实验方案围绕验证CASH-CRS有效性这一目标展开，整体分为四个部分。首先进行前置准备工作，包括知识库构建与质量优化，以及元特征体系的梳理与改进；在此基础上，详细阐述CASH-CRS两阶段推荐方法的具体流程与关键参数；随后介绍用于对比的基线方法；最后给出评估指标的定义与计算方式。
++实验方案围绕验证CASH\-CRS有效性这一目标展开，整体分为四个部分。首先进行前置准备工作，包括知识库构建与质量优化，以及元特征体系的梳理与改进；在此基础上，详细阐述CASH\-CRS两阶段推荐方法的具体流程与关键参数；随后介绍用于对比的基线方法；最后给出评估指标的定义与计算方式。
+ 
+-##### 1. 前置准备
++##### 前置准备
+ 
+-**1.1 知识库构建与质量优化**
++**1\.1 知识库构建与质量优化**
+ 
+-知识库是CASH-CRS检索的数据基础。原始知识库来源于多个学术论文数据集（如TabRepo、PMLB、HPOBench等）[1~6]，经统一处理后存储为结构化记录，每条记录包含数据集元特征、算法类型、超参数配置以及对应的性能得分。以下是一条典型的知识库记录结构：
++知识库是CASH\-CRS检索的数据基础。原始知识库来源于多个学术论文数据集（如TabRepo、PMLB、HPOBench等）\[1\~6\]，经统一处理后存储为结构化记录，每条记录包含数据集元特征、算法类型、超参数配置以及对应的性能得分。**以下是一条典型的知识库记录结构**：
+ 
+-```json
++```JSON
+ {
+   "dataset_id": "Airlines_DepDelay_10M_42728",
+   "algorithm": "CatBoost",
++  "meta_features":{0,0,0,0,....},
++  "Source":hpobench,
+   "configuration": {"depth": 5, "learning_rate": 0.015, "l2_leaf_reg": 4.57.....},
+   "performance_score": -28.65,
+   "metric": "f1",
+@@ -73,29 +75,34 @@
+ 
+ 其中各核心字段的定义及计算方式如下：
+ 
+-**$NormalizedPerformanceScore$**（规范化性能得分，取值 $[0,1]$）：对同一（数据源，数据集，指标）分组内的所有配置记录，按指标类型采用差异化的归一化策略：
+-- **R² 指标**：经极性对齐（若为 lower-better 则取负）后，删除 $R^2 < 0$ 的无效记录，保留记录的对齐值直接作为 NPS（即原值保持）。
+-- **neg_log_loss / neg_rmse 指标**：经极性对齐后，先通过 IQR 下界（$Q_1 - 3 \times IQR$）过滤异常低值，再在有效取值范围内进行 Min-Max 归一化至 $[0,1]$。
+-- **其他指标（accuracy、f1 等）**：经极性对齐后，删除负值记录，保留记录的原值直接作为 NPS（与 R² 处理逻辑一致）。
+-上述归一化均在单一（数据源，数据集）分组内独立进行，不同数据源间的得分因评估环境差异仍不可直接跨源比较。
++- $NormalizedPerformanceScore$**（规范化性能得分，取值 **$[0,1]$**）**：对同一（数据源，数据集，指标）分组内的所有配置记录，按指标类型采用差异化的归一化策略：
++
++    - R² 指标：经极性对齐（若为 lower\-better 则取负）后，删除 $R^2 < 0$ 的无效记录，保留记录的对齐值直接作为 NPS（即原值保持）。【考虑原因，主要是需要构建高质量的知识库，所以对于R²小于0的没有太大借鉴价值】
++
++    - neg\_log\_loss / neg\_rmse 指标：经极性对齐后，先通过 IQR 下界（$Q_1 - 3 \times IQR$）过滤异常低值，再在有效取值范围内进行 Min\-Max 归一化至 $[0,1]$。
++
++    - 其他指标（accuracy、f1 等）：经极性对齐后，删除负值记录，保留记录的原值直接作为 NPS（与 R² 处理逻辑一致）。
++    上述归一化均在单一（数据源，数据集）分组内独立进行，不同数据源间的得分因评估环境差异仍不可直接跨源比较。
+ 
+-**$difficulty\_score$**（数据集难度得分，取值 $[0,1]$）：利用 XGBoost 和 RandomForest 两种算法的默认配置，各在目标数据集上运行 3 次（共 6 次评估），取原始得分的平均值，再应用与 $NormalizedPerformanceScore$ **完全相同的归一化逻辑**（按指标类型分治）将其映射至 $[0,1]$。该得分反映数据集的固有难度——难度越高，默认基线模型在该数据集上的表现越差。
++- $difficulty\_score$**（数据集难度得分，取值 **$[0,1]$**）**：利用 XGBoost 和 RandomForest 两种算法的默认配置，各在目标数据集上运行 3 次（共 6 次评估），取原始得分的平均值，再应用与 $NormalizedPerformanceScore$ **完全相同的归一化逻辑**（按指标类型分治）将其映射至 $[0,1]$。该得分反映数据集的固有难度——难度越高，默认基线模型在该数据集上的表现越差。
+ 
+-**$RankScore$**（组内排名得分，取值 $[0,1]$）：在同一（数据源，数据集）分组内，将所有配置按 $NormalizedPerformanceScore$ 降序排列，计算 $RankScore = (n - rank + 1) / n$；若分组内配置总数 $n \leq 3$，则乘以系数 $0.8$ 以降低小样本组的排名置信度。
++- $RankScore$**（组内排名得分，取值 **$[0,1]$**）**：在同一（数据源，数据集）分组内，将所有配置按 $NormalizedPerformanceScore$ 降序排列，计算 $RankScore = (n - rank + 1) / n$；若分组内配置总数 $n \leq 3$，则乘以系数 $0.8$ 以降低小样本组的排名置信度。
+ 
+-**$config\_quality$**（配置质量得分，即前文所述的历史性能增益 $G_{hist}$，取值约 $[-1,1]$）：$config\_quality = NormalizedPerformanceScore - difficulty\_score$。该指标衡量配置相对于该数据集基线水平的提升程度——正值表示优于平均，负值表示劣于平均。
++- $config\_quality$**（配置质量得分，即前文所述的历史性能增益 **$G_{hist}$**，取值约 **$[-1,1]$**）**：$config\_quality = NormalizedPerformanceScore - difficulty\_score$。该指标衡量配置相对于该数据集基线水平的提升程度——正值表示优于平均，负值表示劣于平均。
+ 
+-在知识库构建过程中，需要对知识库进行质量优化。原始数据中包含大量劣于默认模型的配置记录——这些配置在该数据集上的表现甚至不如scikit-learn默认参数，作为参考配置的价值有限，为了后续能够更好推荐高质量配置，因此，在构建知识库时，对每条记录计算历史性能增益（$config\_quality =$ NormalizedPerformanceScore $-$ difficulty_score，即 $G_{hist}$），仅保留 $config\_quality > 0$ 的配置记录，即剔除那些性能增益为负的劣质配置。经此过滤，知识库从约1000万条压缩至约326万条，覆盖303个数据集、49种算法类型。
++在知识库构建过程中，需要对知识库进行质量优化。原始数据中包含大量劣于默认模型的配置记录——这些配置在该数据集上的表现甚至不如scikit\-learn默认参数，作为参考配置的价值有限，为了后续能够更好推荐高质量配置，因此，在构建知识库时，对每条记录计算历史性能增益（$config\_quality =$ NormalizedPerformanceScore $-$ difficulty\_score，即 $G_{hist}$），仅保留 $config\_quality > 0$ 的配置记录，即剔除那些性能增益为负的劣质配置。经此过滤，知识库从约1000万条压缩至约326万条，覆盖303个数据集、49种算法类型。
+ 
+-**1.2 元特征体系**
++**1\.2 元特征体系**
+ 
+ 元特征是衡量数据集间相似度的基础。现有元特征体系包含211维显式元特征，涵盖统计特征、信息论特征、模型结构特征、数据复杂度特征等多个维度。这些元特征从数据的不同可计算属性出发，共同构成数据集在元特征空间中的表示。
+ 
+-值得注意的是，当前元特征的构成仍以通用统计量为主，其设计初衷并非专门服务于跨数据集配置迁移任务。后续优化的核心方向是构建能直接编码"数据集-算法适应性关系"的元特征——即元特征应能反映不同算法在该数据集上的相对表现差异，而不仅仅是数据本身的统计分布属性。例如，将各算法默认配置在该数据集上的性能得分作为元特征视图，即可直接编码数据集对不同算法的偏好模式，这比通用统计量更贴近迁移任务的本质需求。
+-为进一步提升元特征对数据集间算法性能相似性的刻画能力，本实验拟借鉴多视图特征融合的思路[20]，将211维元特征按属性类别拆分为若干独立视图，每个视图单独计算相似度后再加权融合。通过这种方式，即使某个视图在特定场景下失效（例如统计特征视图对分布偏移不敏感），其他视图仍可能捕捉到数据集间的结构相似性，从而提高跨数据集迁移的鲁棒性。
++值得注意的是，**当前元特征的构成仍以通用统计量为主，其设计初衷并非专门服务于跨数据集配置迁移任务。后续优化的核心方向是构建能直接编码"数据集\-算法适应性关系"的元特征**——即元特征应能反映不同算法在该数据集上的相对表现差异，而不仅仅是数据本身的统计分布属性。例如，将各算法默认配置在该数据集上的性能得分作为元特征视图，即可直接编码数据集对不同算法的偏好模式，这比通用统计量更贴近迁移任务的本质需求。
++为进一步提升元特征对数据集间算法性能相似性的刻画能力，本实验拟借鉴多视图特征融合的思路\[20\]，将211维元特征按属性类别拆分为若干独立视图，每个视图单独计算相似度后再加权融合。通过这种方式，即使某个视图在特定场景下失效（例如统计特征视图对分布偏移不敏感），其他视图仍可能捕捉到数据集间的结构相似性，从而提高跨数据集迁移的鲁棒性。
+ 
+-```plaintext
+-  目标数据集元特征（211维）
++**元特征多视图参考做法【文档中启发部分包含我对Booster方法对CRS的一些思考】**：[Booster：This is Going to Sound Crazy, But What If We Used Large Language Models to Boost Automatic Database Tuning Algorithms By Leveraging Prior History? We Will Find Better Configurations More Quickly Than Retraining From Scratch\!](https://uniplore.feishu.cn/wiki/AL1jwDiKuioqJjkcd3fcSS6Xnrd)
++
++```Plaintext
++目标数据集元特征（211维）
+     ↓ 拆分为独立视图
+   统计视图(65维) → 相似度 s₁
+   信息论视图(21维) → 相似度 s₂  
+@@ -107,32 +114,37 @@
+   s_total = w₁s₁ + w₂s₂ + w₃s₃ + w₄s₄ + w₅s₅
+ ```
+ 
++##### CASH\-CRS推荐方法
+ 
+-##### 2. CASH-CRS推荐方法
+-
+-CASH-CRS采用"先检索、再排序"的两阶段推荐策略，整体流程如下：
++CASH\-CRS采用"先检索、再排序"的两阶段推荐策略，整体流程如下：
+ 
+-$$目标数据集 \xrightarrow{S_{sim}检索} 相似数据集集合 \xrightarrow{G_{hist}排序} 推荐配置列表$$
++$目标数据集 \xrightarrow{S_{sim}检索} 相似数据集集合 \xrightarrow{G_{hist}排序} 推荐配置列表$
+ 
+ **第一阶段：基于多视图元特征的相似度检索**
+ 
+ 在第一阶段中，核心任务是从知识库中检索出与目标数据集最相似的历史数据集。但这里的"相似"并非指数据统计分布上的接近，而是指**对算法配置的适应性相近**——即与目标数据集在元特征空间上相似的源数据集，其上的优质配置有较大概率也能在目标数据集上表现良好。然而，如何在元特征空间中构建出能够有效反映这种"算法适应性相似度"而非仅仅"统计分布相似度"的度量方式，正是本方法面临的核心难点。
+ 
+-为了进一步实现这一目标，借鉴多视图特征融合的思路[20]，将211维元特征按属性类别拆分为若干独立视图（View），每个视图单独计算相似度后再加权融合。具体而言，将元特征划分为以下五个视图：
++为了进一步实现这一目标，借鉴多视图特征融合的思路\[20\]，将211维元特征按属性类别拆分为若干独立视图（View），每个视图单独计算相似度后再加权融合。具体而言，将元特征划分为以下五个视图：
+ 
+ - **统计视图**（约65维）：包括均值、方差、偏度、峰度等基本统计量，捕捉数据的中心趋势与分布形态。
++
+ - **信息论视图**（约40维）：包括熵、互信息、条件熵等特征，刻画数据的复杂度与不确定性。
++
+ - **模型结构视图**（约35维）：包括基于简单模型（如决策树桩）的拟合特性特征，反映数据的可分性程度。
++
+ - **数据复杂度视图**（约20维）：包括Fisher判别比、重叠度量等特征，衡量数据在分类/回归中的难易程度。
++
+ - **算法响应视图**（约5维）：即各默认算法（RandomForest、XGBoost、SVM、LogisticRegression、MLP）在该数据集上的性能得分，直接编码数据集的"算法偏好信号"。
+ 
++- xxxxxx
++
+ 对于目标数据集 $T$ 和知识库中的任一历史数据集 $D_i$，分别计算每个视图下的相似度。以欧氏距离计算各视图的相似度分量：
+ 
+-$$S_v(T, D_i) = \exp\left(-\frac{Dist_v(T, D_i)}{0.1 \cdot D_{max}^v}\right)$$
++$S_v(T, D_i) = \exp\left(-\frac{Dist_v(T, D_i)}{0.1 \cdot D_{max}^v}\right)$
+ 
+ 其中 $Dist_v$ 为在第 $v$ 个视图的共有特征上计算的欧氏距离，$D_{max}^v$ 为该视图下所有距离的最大值。然后将各视图相似度加权融合为综合相似度：
+ 
+-$$S_{sim}(T, D_i) = \sum_{v=1}^{5} w_v \cdot S_v(T, D_i)$$
++$S_{sim}(T, D_i) = \sum_{v=1}^{5} w_v \cdot S_v(T, D_i)$
+ 
+ 其中 $w_v$ 为各视图的融合权重，满足 $\sum w_v = 1$。算法响应视图作为"算法偏好信号"的直接编码，赋予较高权重，其余视图权重通过实验调整。最后按照 $S_{sim}$ 降序排列，选取最相似的前 $K_{sim}$ 个数据集作为候选数据集池（实验中拟取 $K_{sim}=30$）。
+ 
+@@ -140,41 +152,43 @@ $$S_{sim}(T, D_i) = \sum_{v=1}^{5} w_v \cdot S_v(T, D_i)$$
+ 
+ 对第一阶段检索出的 $K_{sim}$ 个数据集，收集其上的所有算法配置记录，以历史性能增益 $G_{hist}$ 为主排序键进行降序排列。$G_{hist}$ 的计算方式为：
+ 
+-$$G_{hist} = \text{NormalizedPerformanceScore} - \text{difficulty\_score}$$
++$G_{hist} = \text{NormalizedPerformanceScore} - \text{difficulty\_score}$
+ 
+-其中NormalizedPerformanceScore为该配置在该数据集上的规范化性能得分，difficulty_score为该数据集的难度得分（基于该数据集上所有配置的平均表现计算）。$G_{hist} > 0$ 表示该配置在该数据集上优于平均水平，用于跨数据集评估算法配置质量情况，其值越大表示相对于基线性能的提升越多。
++其中NormalizedPerformanceScore为该配置在该数据集上的规范化性能得分，difficulty\_score为该数据集的难度得分（基于该数据集上所有配置的平均表现计算）。$G_{hist} > 0$ 表示该配置在该数据集上优于平均水平，用于跨数据集评估算法配置质量情况，其值越大表示相对于基线性能的提升越多。
+ 
+ 排序完成后，施加同源约束：同一个源数据集最多贡献 $N_{push}$ 个配置（实验中拟取 $N_{push}=2$），避免推荐列表被某个数据集的配置过度占据。最终取排序靠前的 $K_{config}$ 个配置作为推荐结果（实验中拟取 $K_{config}=25$）。
+ 
+-注意：为了保证测试的客观性，在CASH-CRS测试过程中，均采用留一法评估。即在对测试数据集 $T$ 进行检索时，采用留一法：将 $T$ 及其同系列数据集的所有配置记录临时从知识库中排除，仅使用其他数据集作为检索来源。这模拟了真实场景——新数据集不会出现在知识库中，避免了因 $S_{sim}(T, T)=1.0$ 导致的数据泄露问题。
++注意：为了保证测试的客观性，在CASH\-CRS测试过程中，均采用留一法评估。即在对测试数据集 $T$ 进行检索时，采用留一法：将 $T$ 及其同系列数据集的所有配置记录临时从知识库中排除，仅使用其他数据集作为检索来源。这模拟了真实场景——新数据集不会出现在知识库中，避免了因 $S_{sim}(T, T)=1.0$ 导致的数据泄露问题。
++
++##### 对比基线
+ 
+-##### 3. 对比基线
++为评估CASH\-CRS的推荐效果，设置以下基线方法作为对比参照：
+ 
+-为评估CASH-CRS的推荐效果，设置以下基线方法作为对比参照：
++- **单算法默认配置**：使用scikit\-learn中各算法的默认超参数。选取RandomForest、XGBoost、SVM、LogisticRegression、MLP五种算法，作为基本的性能参照点。
+ 
+-- **单算法默认配置**：使用scikit-learn中各算法的默认超参数。选取RandomForest、XGBoost、SVM、LogisticRegression、MLP五种算法，作为基本的性能参照点。
+ - **随机采样**：从知识库中随机抽取若干配置（排除测试集自身），用于衡量在没有检索机制辅助下的平均配置性能水平。
+ 
+ 运行过程中，不同任务类型使用不同的性能指标进行评价：
+ 
+-- 分类任务：使用F1分数作为评价指标。（准确率（Accuracy）、ROC-AUC 为备选）
++- 分类任务：使用F1分数作为评价指标。（准确率（Accuracy）、ROC\-AUC 为备选）
++
+ - 回归任务：使用MRAE（Mean Relative Absolute Error）作为评价指标。（R²分数为备选）
+ 
+-为保证各配置得分的可比性，选择的F1\MRAE指标取值范围均为0-1。
++为保证各配置得分的可比性，选择的F1\\MRAE指标取值范围均为0\-1。
+ 
+-##### 4. 评估指标
++##### 评估指标
+ 
+-本实验从推荐质量和推荐上限两个维度评估CASH-CRS的性能表现。
++本实验从推荐质量和推荐上限两个维度评估CASH\-CRS的性能表现。
+ 
+ **平均实际性能**（AvgRealPerf@K）：衡量推荐列表的整体质量。对每个测试数据集，取其推荐列表前 $K$ 个配置在该数据集上实际运行得分的均值，再对所有测试数据集求算术平均，得到 AvgRealPerf@K。
+ 
+-$$AvgRealPerf@K = \frac{1}{|T|} \sum_{D_i \in T} \frac{1}{K} \sum_{c \in TopK_{i}} norm\_score(c, D_i)$$
++$AvgRealPerf@K = \frac{1}{|T|} \sum_{D_i \in T} \frac{1}{K} \sum_{c \in TopK_{i}} norm\_score(c, D_i)$
+ 
+ 其中 $T$ 为测试集集合，$K$ 为推荐列表长度，$TopK_i$ 为在数据集 $D_i$ 上推荐的前K个配置，$norm\_score(c, D_i)$ 为配置 $c$ 在 $D_i$ 上的归一化实际性能得分。该指标反映推荐配置整体的平均表现水平。
+ 
+ **最佳实际性能**（BestRealPerf@K）：衡量推荐列表的质量上限。对每个测试数据集，取其推荐列表前 $K$ 个配置中在该数据集上的最高实际运行得分，再对所有测试数据集求算术平均，得到 BestRealPerf@K。
+ 
+-$$BestRealPerf@K = \frac{1}{|T|} \sum_{D_i \in T} \max_{c \in TopK_{i}} norm\_score(c, D_i)$$
++$BestRealPerf@K = \frac{1}{|T|} \sum_{D_i \in T} \max_{c \in TopK_{i}} norm\_score(c, D_i)$
+ 
+ 该指标反映推荐列表中最好那条配置的实际表现，考量CRS能否将真正优秀的配置推荐到靠前位置。
+ 
+@@ -182,25 +196,22 @@ $$BestRealPerf@K = \frac{1}{|T|} \sum_{D_i \in T} \max_{c \in TopK_{i}} norm\_sc
+ 
+ **归一化折损累计收益**（nDCG@K）：与 AvgRealPerf@K 的均值计算不同，nDCG@K 按位置对推荐得分进行折损处理——排名靠前的配置赋予更高权重，排名靠后的配置权重依次衰减，从而更合理地反映推荐列表中配置的排序质量。其计算方式为：
+ 
+-$$nDCG@K = \frac{1}{|T|} \sum_{D_i \in T} \frac{DCG_i@K}{IDCG_i@K}, \quad DCG_i@K = \sum_{c \in TopK_i} \frac{2^{norm\_score(c, D_i)} - 1}{\log_2(rank_c + 1)}$$
++$nDCG@K = \frac{1}{|T|} \sum_{D_i \in T} \frac{DCG_i@K}{IDCG_i@K}, \quad DCG_i@K = \sum_{c \in TopK_i} \frac{2^{norm\_score(c, D_i)} - 1}{\log_2(rank_c + 1)}$
+ 
+ 其中 $IDCG_i@K$ 为理想排序下的最大 DCG 值。该指标能够区分"推荐列表整体尚可但排序混乱"和"推荐列表排序合理且靠前配置优质"两种情形，弥补 AvgRealPerf 对排序信息不敏感的不足。
+ 
+-
+ 【参考文献】
+-[20] Zhang, William et al. “This is Going to Sound Crazy, But What If We Used Large Language Models to Boost Automatic Database Tuning Algorithms By Leveraging Prior History? We Will Find Better Configurations More Quickly Than Retraining From Scratch!” Proceedings of the ACM on Management of Data 4 (2025): 1 - 29.
++\[20\] Zhang, William et al\. “This is Going to Sound Crazy, But What If We Used Large Language Models to Boost Automatic Database Tuning Algorithms By Leveraging Prior History? We Will Find Better Configurations More Quickly Than Retraining From Scratch\!” Proceedings of the ACM on Management of Data 4 \(2025\): 1 \- 29\.
+ 
+ 
+ 
+ #### 三、后续工作
+ 
+-基于前述实验结论与问题分析，后续工作分为两条主线同步推进：一是继续优化CASH-CRS推荐方法本身，解决元特征表征能力不足和相关性评估方法错误等核心问题；二是扩展CASH知识库的数据来源，引入网络竞赛真实数据以弥补学术基准数据在场景多样性和配置质量上的局限。两者相辅相成——优化后的推荐方法需要更优质的知识库作为支撑，而扩充后的知识库也为推荐方法的改进提供了更丰富的训练与验证数据。
+-
+----
++基于前述实验结论与问题分析，后续工作分为两条主线同步推进：一是继续优化CASH\-CRS推荐方法本身，解决元特征表征能力不足和相关性评估方法错误等核心问题；二是扩展CASH知识库的数据来源，引入网络竞赛真实数据以弥补学术基准数据在场景多样性和配置质量上的局限。两者相辅相成——优化后的推荐方法需要更优质的知识库作为支撑，而扩充后的知识库也为推荐方法的改进提供了更丰富的训练与验证数据。
+ 
+-##### 1. CASH-CRS推荐方法优化
++##### CASH\-CRS推荐方法优化
+ 
+-###### 1.1 优化元特征体系
++###### 1\.1 优化元特征体系
+ 
+ 后续优化围绕以下方向展开：
+ 
+@@ -208,30 +219,35 @@ $$nDCG@K = \frac{1}{|T|} \sum_{D_i \in T} \frac{DCG_i@K}{IDCG_i@K}, \quad DCG_i@
+ 
+ **（二）重构设计元特征。** 目前元特征的构成以通用统计量为主，其设计初衷并非服务于跨数据集配置迁移任务，导致元特征空间中数据集间的"相似度"与算法实际性能表现之间存在系统性偏差。需要思考，如何设计/找到一种具有可解释性、且能够捕捉到不同数据集对不同算法的偏好模式的元特征。（设计元特征时需要同步解决特征冗余与维度浪费等问题）【但目前还没有太好的思路】
+ 
+-###### 1.2 修正相关性评估方法
++**（三）重构数据处理流程。** 目前从知识库构建到最终利用CASH\-CRS推荐配置，相关过程中代码实现存在一些小bug，需要优化排查一下。
+ 
+-实验分析发现，当前CRS有效性评估存在方法论层面的根本问题：当前做法：correlation( sim(目标数据集, 源数据集), CRS推荐配置在目标集上的绝对性能得分 )。该方法的隐含假设是"sim越高→推荐越好→绝对性能得分越高"，但在跨数据集场景下不成立——绝对性能得分受数据集难度影响过大，一个复杂数据集上即便CRS推荐结果很好，其绝对得分也可能很低。
+ 
+-后续将纠正为以下评估方式：correlation( sim(目标数据集, 源数据集), 实际迁移效果=CRS推荐配置得分-目标数据集基线得分 )，通过减去目标数据集基线得分，排除数据集难度对评估的干扰，直接度量"CRS带来的性能改善量"与"数据集间相似度"之间的关系——这才是sim值应预测的目标。该修正将应用于后续所有实验的评估流程中，确保优化方向的判断依据可靠。
+ 
+----
++###### 1\.2 修正相关性评估方法
+ 
+-##### 2. 扩充CASH知识库数据来源
++实验分析发现，当前CRS有效性评估存在方法论层面的根本问题：当前做法：correlation\( sim\(目标数据集, 源数据集\), CRS推荐配置在目标集上的绝对性能得分 \)。该方法的隐含假设是"sim越高→推荐越好→绝对性能得分越高"，但在跨数据集场景下不成立——绝对性能得分受数据集难度影响过大，一个复杂数据集上即便CRS推荐结果很好，其绝对得分也可能很低。
+ 
+-当前知识库数据主要来自学术基准（Auto-sklearn、PMLB、TabRepo、HPOBench、WhyBenchmark等），存在任务分布不均衡（分类任务占比超90%）、场景偏理想化、缺乏真实竞赛"解法路径"等局限。为此，计划从网络竞赛平台采集真实CASH相关数据，与现有学术基准形成互补。
++后续将纠正为以下评估方式：correlation\( sim\(目标数据集, 源数据集\), 实际迁移效果=CRS推荐配置得分\-目标数据集基线得分 \)，通过减去目标数据集基线得分，排除数据集难度对评估的干扰，直接度量"CRS带来的性能改善量"与"数据集间相似度"之间的关系——这才是sim值应预测的目标。该修正将应用于后续所有实验的评估流程中，确保优化方向的判断依据可靠。
++
++
++
++##### 扩充CASH知识库数据来源
++
++当前知识库数据主要来自学术基准（Auto\-sklearn、PMLB、TabRepo、HPOBench、WhyBenchmark等），存在任务分布不均衡（分类任务占比超90%）、场景偏理想化、缺乏真实竞赛"解法路径"等局限。为此，计划从网络竞赛平台采集真实CASH相关数据，与现有学术基准形成互补。
+ 
+ **目标平台**：
+ 
+-| 平台 | 数据类型 | 核心价值 |
+-|:----:|:--------:|---------|
+-| Kaggle | 竞赛元数据、Notebook方案、Leaderboard | 全球最大竞赛平台，方案质量高、场景丰富 |
+-| OpenML | 竞赛任务运行记录 | 结构化好，介于学术基准与真实竞赛之间 |
+-| DrivenData / Tianchi / AIcrowd | 优胜方案、竞赛结果 | 补充特定领域（公益、国内工业场景）数据 |
++|平台|数据类型|核心价值|
++|---|---|---|
++|Kaggle|竞赛元数据、Notebook方案、Leaderboard|全球最大竞赛平台，方案质量高、场景丰富|
++|OpenML|竞赛任务运行记录|结构化好，介于学术基准与真实竞赛之间|
++|DrivenData / Tianchi / AIcrowd|优胜方案、竞赛结果|补充特定领域（公益、国内工业场景）数据|
+ 
+-**技术路线**：初步构建配套的数据采集流程，覆盖四大平台的数据获取工具。核心流程包括：通过平台API批量获取竞赛列表与Notebook资源；利用AST静态分析从Notebook代码中提取算法类型、超参数配置与性能指标；对非结构化讨论文本采用LLM辅助抽取核心策略与调参经验；最终将异构数据统一映射至CASH知识库Schema存储。
++**技术路线**：初步构建配套的数据采集流程，覆盖四大平台的数据获取工具。核心流程包括：通过平台API批量获取竞赛列表与Notebook资源；利用AST静态分析从Notebook代码中提取算法类型、超参数配置与性能指标；对非结构化讨论文本**采用LLM辅助抽取核心策略与调参经验**；最终将异构数据统一映射至CASH知识库Schema存储。
+ 
+ **整体实施分为四个阶段**：Phase 1 数据采集基础设施搭建（Kaggle API集成、批量下载管道）→ Phase 2 信息抽取引擎开发（AST解析、参数提取、LLM辅助抽取）→ Phase 3 数据处理与整合（清洗标准化、Schema映射、质量评估）→ Phase 4 知识库融合验证（与现有学术基准统一索引、A/B测试验证推荐效果提升）。
+ 
+ 竞赛数据的核心价值不在于数量大（预期约28,000条高质量记录），而在于方案质量高、场景真实、包含学术界难以获得的"高阶调参知识"。这些数据将在知识库中扮演"标杆"与"补充"角色，与学术基准数据形成互补。
+ 
+ 
++
+diff --git "a/\347\254\254\344\272\214\351\230\266\346\256\265\346\261\202\350\247\243CASH\351\227\256\351\242\230\344\274\230\345\214\226\350\256\276\350\256\241\346\226\271\346\241\210-\346\224\271.md" "b/\347\254\254\344\272\214\351\230\266\346\256\265\346\261\202\350\247\243CASH\351\227\256\351\242\230\344\274\230\345\214\226\350\256\276\350\256\241\346\226\271\346\241\210-\346\224\271.md"
+index bb1ca86..a8efb23 100644
+--- "a/\347\254\254\344\272\214\351\230\266\346\256\265\346\261\202\350\247\243CASH\351\227\256\351\242\230\344\274\230\345\214\226\350\256\276\350\256\241\346\226\271\346\241\210-\346\224\271.md"
++++ "b/\347\254\254\344\272\214\351\230\266\346\256\265\346\261\202\350\247\243CASH\351\227\256\351\242\230\344\274\230\345\214\226\350\256\276\350\256\241\346\226\271\346\241\210-\346\224\271.md"
+@@ -337,5 +337,145 @@ BO 利用已有评估建立对配置表现的估计，并通过采集规则选
+ 
+ * **[9]** Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization。用于区分候选生成与多保真资源分配的作用。
+ 
++***
++
++## 五、第二阶段的知识形态：方案 A（配置地形图）与方案 B（参数—数据集特征规则）
++
++### 0. 总述
++
++前四节讨论的是第二阶段"如何迭代"，本节讨论一个更前置的问题：**知识库在第二阶段到底以什么形态存在。** 如果它只是提示词里的一段案例文字，那么把知识库整章删掉，第二阶段的循环依然可以运转，"知识库没用"的判断就成立。为此本节记录两条把知识做成具体对象的路线。方案 A 把知识做成可查询、可随实测更新的地形图（Configuration Terrain Graph，简称 CTG）；方案 B 把知识做成一条条"参数—数据集特征"的统计规则。二者的关系不是竞争，而是分层：B 是知识抽取层，成本低、可读、覆盖面广；A 是运行时载体，支持局部决策与逐轮更新。B 的产出应写成 A 的边属性，推荐的实施顺序是先 B 后 A，并在两者之间设一道离线验证门槛。
++
++本节所有路线都受三个已核实的事实约束。第一，`CASHCRS.tell()` 目前是空实现，预留的 `_second_stage_optimize` 在队列构建之前只被调用一次（`Methods/_shared/baselines/hpo/CASH-CRS.py:1273`、`:1667`），因此第二阶段无法"塞进现有 hook"，必须做成新的 ask/tell 在线循环。第二，35 个基准数据集与知识库的 344 个数据集没有任何重叠，图不是为目标数据集画好的现成地图，只能靠跨数据集迁移构建。第三，知识库记录在映射进当前合法搜索空间时有约 23% 失败，且同一数据集不同来源的 `Difficulty_Score` 并不相同（实测 PMLB 0.8245、HPOBench 0.8334、TabRepo 0.9276），因此任何跨来源、跨指标的原始分数比较都是无效的。
++
++### 1. 方案 A：配置地形图（CTG）
++
++#### 1.1 总体定义
++
++CTG 是在目标任务的合法搜索空间上建立的两层图，形式化为 `CTG(T) = (V, E, A)`。节点有两类：23 个族节点，以及（族, 格点）节点；格点是该族 3 至 4 个活跃参数的桶组合，例如随机森林取 `max_depth`、`min_samples_leaf`、`min_samples_split` 各 4 档，共 64 个格点。边也有两类：族内边连接只差一个参数相邻一档的两个格点，跨族边从族节点指向另一族先验最好的入口格点。属性 A 记录每个节点和每条边的实测证据，而不是主观相似度。
++
++这里最关键的设计选择是**节点是桶格而不是原始配置**。知识库有 371 万条记录，逐条建图既无法查询，也无法放进上下文；按参数桶离散化后，一个族最多 64 个格点，23 个族合计约 350 个格点、一两千条边，才可能被 LLM 每轮读取和推理。
++
++#### 1.2 边的估计方法
++
++边的权重不是相似度，而是**匹配对估计的效应量**：在同一数据集、同一来源、同一指标下，其他参数落在同一桶、只差目标参数一档的两条记录构成一对，取它们 `Config_Quality` 之差的统计量。每条边至少报告四个字段：Δz 的中位数、匹配对数、覆盖数据集数、跨数据集符号一致性。这样图里表达的是"参数效应"，而不是被数据集难度或来源差异污染的相关性。
++
++同时规定图只存数据集内标准化后的 z 值或秩，不存原始 `Config_Quality`。原因是知识库的分数是相对各自数据集归一化的，跨数据集直接比较会把"哪个数据集更难"误当成"哪个配置更好"。
++
++#### 1.3 LLM 的读图方式与动作空间
++
++LLM 每轮拿到的不是整张图，而是当前节点的一张邻域表，例如：
++
++```text
++当前节点：rf / max_depth=9-16 × min_samples_leaf=1-5   [本任务实测 z=+0.80, n=1]
++可选边（按期望收益排序）：
++  1. max_depth → >16              Δz=+0.06  [n=4200, 6/6 数据集一致, 迁移=高]
++  2. min_samples_leaf → 6-9       Δz=-0.45  [n=3800, 6/6 一致, 迁移=高]
++  3. max_features → .56-.78       Δz=+0.10  [n=1200, 3/6 一致, 迁移=低]
++未测前沿：rf / max_depth>16 × min_samples_leaf=1-5
++平坦性告警：无（参数解释库内方差的 41%）
++```
++
++对应的动作只有三种，每一种都落在具体节点或边上：`EXPAND(edge_id)` 沿一条边生成候选；`JUMP(family)` 跳到另一族的入口格点；`ZOOM(cell/edge)` 拉取这条边背后的原始记录（来源任务、完整配置、实测值）。原先设计中的"补充历史知识"由此从"重新检索一遍知识库"变成"查看这条边的证据"，知识库的每次介入都挂在具体节点上，不再是可以整段删除的文字。
++
++预算可以固定下来：初始约 10 条按图的覆盖度选点（同一族最多两条，优先覆盖高证据前沿），之后每轮 4 条，其中 2 条沿高置信边局部推进、1 条跨族跳转、1 条探索前沿，总计 50 条。每个候选都必须携带 `edge_id`，`edge_id` 指向统计量与原始记录，使"依据"可追查。
++
++#### 1.4 更新协议
++
++"实时调整"是方案 A 区别于一次性检索的关键，但必须分三层，权限不同。知识库层 `G_K` 由离线脚本构建，实验运行期间**冻结**；本任务层 `G_T` 在每次 `tell()` 时自动追加实测节点；运行结束后，`G_T` 的记录作为新记录回写并版本化。
++
++两条硬规则随之成立。其一，**LLM 不直接修改边**，它只能通过"评估一个节点"为图增加证据，图的重算由确定性代码完成并留审计日志，否则结果不可复现。其二，**本任务观测不能覆盖知识库的边**：50 次预算下一个格点只有 1 至 3 条观测，直接覆盖会把噪声当规律。正确做法是期望收益取"知识库边 Δz + 本任务局部残差"，残差按 `n/(n+λ)` 收缩（λ 取 3 至 5），本任务观测只影响残差，不改动知识库的 Δ。更新后需要重算的只有三样：节点后验、邻域边排序、前沿列表。
++
++#### 1.5 可行性证据
++
++建图的第一项前提是数据密度。按规范族统计，371 万条记录中，有 374 个（数据集, 族）对的记录数不少于 1000，1491 对不少于 100，136 个数据集至少有一个密集族。密集覆盖集中在 xgboost（126 个数据集）、gradient_boosting（98）、random_forest（78）、extra_trees（46）、mlp（10）、libsvm_svc（7）、linear_model（6）、hist_gradient_boosting（3）；其余 15 族每个数据集的记录中位数只有个位数（adaboost 9、lda 3、sgd 4、gaussian_nb 5、qda 1），没有局部地形，只能保留族级先验节点。也就是说，"23 族地形图"实际是"8 个族的地形加 15 个族的先验"。
++
++第二项前提是跨数据集迁移。以 HPOBench 的设计化扫描为样本、只用数据集内 z 值，随机森林在 6 个数据集上的格点排序两两 Spearman 为 0.87 至 0.98，最优格点在 6 个数据集上完全相同；xgboost 的 `n_estimators` 在 5 个数据集上方向全部一致。但弱参数并不稳定：`max_features` 的方向会随数据集翻转，`learning_rate` 的效应量 |z| 不超过 0.2 且方向不一致，`mfeat-factors_12` 上 xgboost 的格点排序与其余数据集只有 0.12 至 0.23 的相关（该数据集地形基本平坦）。这组结果的含义很明确：**强边可以全局使用，弱边必须条件化或标记为"无证据"**，图必须把边强度与一致性作为一等属性，而不是把所有边一视同仁。
++
++#### 1.6 规模、预算与限制
++
++在 50 次评估的预算下，一个族最多点亮 5 至 10 个格点，因此 LLM 应同时只活跃在 1 至 2 个族上，其余族只在需要时跳转。稀疏族没有地形，只能给出族级先验。对于平坦数据集，图需要检测"参数解释的方差比例"，低于阈值就把该族标记为只做族级分配，把预算让给跨族探索，而不是在无响应的方向上机械推进。
++
++#### 1.7 主要风险
++
++方案 A 的风险有四点需要预先声明。其一，平坦数据集和覆盖缺口会让部分边为空，"无证据"不等于"无效应"，文档必须区分两者。其二，分类任务上验证集与测试集的相关为 −0.76，用验证反馈驱动的族内精修可能是在拟合噪声，因此分类适合族级分配与更稳健的选择规则，族内精修应降低预算或在离线阶段单独验证。其三，图加 UCB 在机制上接近热启动贝叶斯优化，MFTune 已经具备，因此创新点必须落在"LLM 在图上做跨族、非短视决策"，并保留 graph-only 消融。其四，知识库的 23% 记录适配失败会直接缩小图的覆盖，每族可用节点比例必须报告。
++
++### 2. 方案 B：参数—数据集特征规则
++
++#### 2.1 总体定义与正确形式
++
++方案 B 的目标是对每个算法族的每个参数，找出它与数据集特征（行数、列数、数值与类别特征数、基数、缺失率、类别数等）的稳定关系，形成一条条可读的知识，例如"随机森林的叶子数应随行数减小"或"梯度提升的树数与样本量正相关"，再作为先验交给 LLM。
++
++但这里必须先区分两种相关，否则会产出伪知识。**直接计算配置值与数据集特征的相关是错的**，因为知识库中的配置不是按数据集选出来的，而是提取管线按固定网格或自适应策略采出来的。实测结果很直接：27 个记录数不少于 300 的随机森林数据集全部由 HPOBench 主导，`n_estimators` 只有 10、18、56、170、512 几档，`median(n_estimators)` 与归一化行数的 Spearman 仅为 0.07。这样得到的"显著相关"测到的是采样设计，不是数据集该用什么参数。
++
++正确形式是**先估计最优，再找规律**：先对每个（数据集, 族, 参数）估计最优桶和效应量，再跨数据集对数据集特征做回归。按此口径在 27 个随机森林数据集上测得：最优 `max_depth` 桶在 22/27 个数据集上是 `>16`、5/27 是 `9-16`；最优 `min_samples_leaf` 桶在 26/27 个数据集上是 `1-5`；最优桶与行数的 Spearman 分别为 0.43 和 0.19；而**效应量本身与行数、列数的相关接近 0**（−0.16 至 0.13）。这说明在随机森林上，绝大多数规则是全局规则，而不是随数据集特征变化的规则。因此方案 B 的产出必须允许"无条件下"的规则，不能强行给每条知识都安一个数据集特征条件。
++
++#### 2.2 统计协议
++
++方案 B 要成立，分析口径必须统一。分析单元是数据集而不是记录：371 万条记录的独立样本量只有 344 个数据集，稀疏族只有几十个，按记录数做显著性检验会得到"全部显著"的假象，因此应以效应量、跨数据集符号一致性和留一数据集复现率为准，多重比较用 BH-FDR 辅助但不下结论。分层时必须同时控制来源和指标，因为同一数据集的 `Difficulty_Score` 在不同来源下不同，指标也有 accuracy、macrof1、roc_auc 之分。数据集内先做 z 值或秩标准化，再做跨数据集比较。数据集特征必须使用原始元特征缓存（`DATA/raw_sources/data/Meta_Features_Cache_20260629_024012.json`，含原始行数、列数、特征类型），而不能使用索引中的归一化特征：实测归一化后 `nr_inst` 有 29% 的数据集卡在最大值 0.625，`cardinality_max` 只有 20 个不同取值，`nr_missing` 恒为 0.5，几乎没有分辨率。最后，参数名必须落在当前合法搜索空间内：xgboost 的空间里没有 `num_leaves`（只有 `max_depth`、`min_child_weight`），`num_leaves` 属于 LightGBM，规则若使用不可执行的参数，就会重演 AMG 那 23% 非法提案的问题。
++
++#### 2.3 规则表示
++
++每条规则应写成结构化对象而非自由文本，便于筛选、冲突检测和提示词渲染：
++
++```json
++{
++  "rule_id": "rf.min_samples_leaf.trend",
++  "family": "random_forest",
++  "param": "min_samples_leaf",
++  "direction": "decrease",
++  "condition": null,
++  "effect_z": 0.45,
++  "support_datasets": 26,
++  "sign_consistency": 0.96,
++  "scope": {"task_type": "classification"},
++  "status": "confirmed"
++}
++```
++
++其中 `condition` 为空表示全局规则，非空时记录数据集特征区间；`status` 取 `confirmed`、`tentative`、`no_rule`、`conflicted` 之一。只有 `confirmed` 的规则进入提示词，`tentative` 只作为探索提示，`no_rule` 和 `conflicted` 明确告诉 LLM "此处没有可用先验"，避免它编造方向。
++
++#### 2.4 优点与边界
++
++方案 B 的优点是成本低、可读性强、稀疏族也能覆盖，且规则天然适合放进提示词；它还能直接把"检索几条案例"升级为"规则加支撑记录"，让第二阶段的知识库使用立刻变得具体。但它的边界同样清楚。规则是全局单调断言，无法表达交互：实测澳大利亚随机森林上，低叶子数配深树的 z 为 +1.08，高叶子数配浅树为 −0.85，单参数规则无法告诉 LLM 这两个参数要一起调。规则没有前沿和覆盖概念，LLM 无法知道某个方向是否已经试过。多条规则可能对同一数据集给出相反方向，需要额外的仲裁机制。规则是静态产物，更新粒度是天或周，无法满足"迭代中把探索内容更新进知识"的要求。此外，超参数与数据集特征的关系在 AutoML 中已有成熟研究（van Rijn 与 Hutter 2018 的超参重要性跨数据集、Probst 等的 tunability），只做 B 容易被评价为"统计分析加提示词"，方法贡献不足。
++
++### 3. 两者的关系与推荐落地顺序
++
++两条路线的差别可以概括为下表。
++
++| 维度 | 方案 A：CTG 地形图 | 方案 B：参数—特征规则 |
++| --- | --- | --- |
++| 产物 | 族内格点图、边效应、前沿 | 一条条可读规则 |
++| 粒度 | 局部、可表达交互、可查邻域 | 全局、单参数、可读 |
++| 覆盖 | 8 个密集族有地形，其余仅族级先验 | 所有族都能出规则，稀疏族也可用 |
++| 更新 | 每轮实测写入，收缩更新 | 重跑统计，离线更新 |
++| 成本 | 中，需要建图并接入在线循环 | 低，只读知识库 |
++| 满足"实时调整" | 是 | 否 |
++
++**推荐的做法不是二选一，而是让 B 成为 A 的先验层。** 具体地说，用 B 的方法产出规则，但把规则写成 CTG 的边属性：全局规则点亮所有数据集上的对应边，条件规则在目标数据集特征落入条件时才点亮，无规则覆盖的参数标为"无证据"并交给探索。这样论文中的知识有两种形态——规则可读，图可查；规则是图的先验，图是规则的运行时载体。这既回应"要具体的地形图"的要求，也保留了 B 的可解释性和低成本。
++
++实施顺序建议分四步。第一步用一周时间做 B 的规则表，并用仓库中已有的 222 条基线验证日志（约 2 万条规范空间实测，覆盖全部 35 个基准数据集）做留出验证，检验规则能否预测实测的改进方向。这是整个方案的止损门槛：如果方向命中率不显著高于随机或中位数，说明知识库在这个任务集合上没有可迁移的参数知识，A 的边也不会有信息，第二阶段需要重新设计，而不是继续建图。第二步只建一个族（随机森林或 xgboost）的图，产出真实形状、边数和每条边的样本量，作为文档插图与可行性证据。第三步扩展到 8 个密集族加 15 个族级先验，接入在线循环，并实现收缩更新与审计日志。第四步在 35 个数据集上做正式对比，同时保留四个消融：无图、图无 LLM、打乱边权、只做族级分配。
++
++最后需要如实声明三点边界。所有在 35 个数据集上选择的参数（桶数、邻域半径、相似度权重、λ）都会带来 tuning-on-benchmark 偏差，必须预先冻结并报告敏感性；图的覆盖不等于知识库的覆盖，每族可用节点比例与 23% 适配失败要一并报告；分类任务上验证与测试的负相关意味着族内精修的收益不能想当然，分类结果应与回归分开陈述。
++
++### 4. 本节实测数据与口径
++
++本节引用的数字均为 2026-10-29 在 `DATA/Storage/cash_kb.db` 与 `kb_index.pkl` 上直接计算所得，口径如下，便于复核。
++
++| 指标 | 数值 | 口径 |
++| --- | --- | --- |
++| 索引记录 / 数据集 / 规范族 | 3,713,199 / 344 / 23 | `kb_index.pkl` |
++| 记录数 ≥1000 / ≥100 的（数据集, 族）对 | 374 / 1491 | 按规范族统计 |
++| 至少有一个密集族的数据集数 | 136 | 同上 |
++| 随机森林跨数据集格点排序相关 | 0.87–0.98 | 6 个数据集，HPOBench，每集 2500 条，数据集内 z 值 |
++| 随机森林最优格点一致率 | 6/6 | 同上 |
++| xgboost `n_estimators` 方向一致率 | 5/5 | 5 个数据集，HPOBench，每集 2000 条 |
++| xgboost 在 mfeat-factors_12 的格点相关 | 0.12–0.23 | 同上，说明该数据集地形平坦 |
++| 直接相关：median(n_estimators) vs 行数 | 0.07 | 27 个随机森林数据集，HPOBench 主导 |
++| 最优桶 vs 行数 | 0.43（深度）/ 0.19（叶子） | 27 个随机森林数据集 |
++| 效应量 vs 行数、列数 | −0.16 至 0.13 | 同上 |
++| 归一化元特征饱和 | nr_inst 29% 卡在 0.625；cardinality_max 20 个取值；nr_missing 恒 0.5 | `kb_index.pkl` 全库 |
++
++这些数字只用于判断方案的可行性与边界，不构成对任何算法的性能结论。
++
+ 
+ 

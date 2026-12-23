@@ -1,0 +1,74 @@
+```json
+{
+  "analysis": "Best: xgboost (189.99, trial68) and catboost (232.92, trial64). Focus on refining both; explore one new family.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 0.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.3
+      },
+      "why": "History: lower subsample (0.35) improved; try 0.3",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 0.3,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.35
+      },
+      "why": "History: min_child_weight 0.5>1; try 0.3",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 1800,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.035
+      },
+      "why": "History: lr 0.04 best; try 0.035 near 0.03-0.04",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.04
+      },
+      "why": "History: combine best lr=0.04 with 2000 iters",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "fit_intercept": "True",
+        "solver": "auto",
+        "tol": 0.0001
+      },
+      "why": "Explore: untested linear model, simple baseline",
+      "source": "explore"
+    }
+  ]
+}
+```

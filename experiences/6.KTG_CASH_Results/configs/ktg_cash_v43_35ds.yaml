@@ -1,0 +1,87 @@
+# =====================================================================
+# KTG-CASH v4.3（v4.2 + 联合算子顺序 DEPTH 优先）35 数据集跑批
+# =====================================================================
+# 与 v4.2 的唯一差别是**联合算子内部的尝试顺序**：
+#
+#   v4.2: SCALE → CAPACITY → DEPTH → REG → PERTURB
+#   v4.3: SCALE → DEPTH → REG → CAPACITY → PERTURB
+#
+# 假设来源（在 35 数据集结果之前就已存在，不是事后挑选）：
+#   * v4 消融试点里唯一干净的联合算子证据是 DEPTH（in-vehicle
+#     `catboost__depth 6→7`，验证与测试同时改善，76.33%→77.20%）；
+#   * CAPACITY 当初被排在第一位是来自诊断的**先验**（AMG 的 lr↓×迭代↑
+#     形态），试点里没有拿到任何干净的单数据集证据。
+#   因此本臂检验：把有证据的 DEPTH 提到 CAPACITY/REG 之前。
+#
+# 启动（在项目根目录；本策略不调用 LLM，但 preflight 仍检查 API key）：
+#   set -a; source Config/.env.local; set +a
+#   export PYTHONNOUSERSITE=1
+#   nohup python experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/6.KTG_CASH_Results/configs/ktg_cash_v43_35ds.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/6.KTG_CASH_Results/runs \
+#       --results-dir experiences/6.KTG_CASH_Results/results/ktg_cash_v43_35ds \
+#       --methods KTG-CASH --workers 35 \
+#       > experiences/6.KTG_CASH_Results/logs/ktg_cash_v43_35ds.log 2>&1 &
+# =====================================================================
+
+experiment: ktg_cash_v43_35ds
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    # ── 分类（18）──
+    - scene_312
+    - BachChoralHarmony_4552
+    - cpu_act_761
+    - delta_ailerons_803
+    - default-of-credit-card-clients_42477
+    - dota2
+    - 2dplanes-cls
+    - dry-bean
+    - in-vehicle-coupon
+    - support2
+    - qsar-oral
+    - students-dropout
+    - iranian-churn
+    - obesity
+    - ova-breast
+    - raisin
+    - diabetic-retinopathy
+    - online-shoppers
+    # ── 回归（17）──
+    - pol_201
+    - elevators_216
+    - houses_537
+    - socmob_541
+    - house_16H_574
+    - delays_zurich_transport_42495
+    - superconduct_43174
+    - airfoil_self_noise_44957
+    - concrete_compressive_strength_44959
+    - gas-turbine
+    - beijing-pm25
+    - seoul-bike
+    - tetouan-power
+    - apartment-rent
+    - wine-reviews
+    - appliances-energy
+    - parkinsons-telemonitoring
+
+default_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 50
+    timeout_seconds: 21600
+    profile: default
+    llm: false
+    overrides:
+      - runtime.model_threads=1
+      - second_stage.exploit_families=1
+      - second_stage.enable_joint=true
+      - second_stage.joint_after_scale=true
+      # v4.3：有试点证据的 DEPTH 先试，CAPACITY 退到 REG 之后
+      - second_stage.joint_order=DEPTH,REG,CAPACITY

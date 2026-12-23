@@ -1,0 +1,67 @@
+{
+  "analysis": "Best families: sgd (0.5418), lda (0.5703), catboost (0.5987). Exploring sgd/lda refinements and untested families.",
+  "configs": [
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0005,
+        "average": "False",
+        "eta0": 0.01,
+        "fit_intercept": "True",
+        "learning_rate": "optimal",
+        "loss": "log_loss",
+        "penalty": "l2",
+        "tol": 0.01
+      },
+      "why": "history: best sgd config, try lower alpha",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.001,
+        "average": "False",
+        "eta0": 0.005,
+        "fit_intercept": "True",
+        "learning_rate": "optimal",
+        "loss": "log_loss",
+        "penalty": "l2",
+        "tol": 0.01
+      },
+      "why": "history: best sgd config, try lower eta0",
+      "source": "history"
+    },
+    {
+      "model": "lda",
+      "hyperparameters": {
+        "shrinkage": "auto",
+        "tol": 0.0001
+      },
+      "why": "history: best lda family, try tighter tol",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "max_depth": 5,
+        "min_samples_leaf": 10,
+        "l2_regularization": 0.1
+      },
+      "why": "explore: untested family, moderate boosting config",
+      "source": "explore"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.5,
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "max_iter": 5000
+      },
+      "why": "explore: untested family, logistic regression",
+      "source": "explore"
+    }
+  ]
+}

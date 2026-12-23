@@ -1,0 +1,83 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.2248). Refining around best config (trial 55) with minor parameter tweaks; trying lightgbm and catboost as alternatives.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 320,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.85
+      },
+      "why": "history: fine-tune n_estimators around best trial 55",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.65,
+        "n_estimators": 350,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.85
+      },
+      "why": "history: slight min_child_weight adjustment from best",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 350,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "history: increase reg_lambda toward trial 21's value",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 400,
+        "num_leaves": 63,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "explore: lightgbm underexplored; mirror xgboost structure",
+      "source": "explore"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 7,
+        "iterations": 350,
+        "l2_leaf_reg": 1.5,
+        "learning_rate": 0.055
+      },
+      "why": "history: refine catboost toward xgboost's best lr",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,65 @@
+{
+  "analysis": "Catboost is best (24.51). Refining around trial 32's params; exploring gradient_boosting and mlp as new families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 1500,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.03
+      },
+      "why": "History: best config; lower LR + more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 8,
+        "iterations": 1000,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.05
+      },
+      "why": "History: best config; deeper, less reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 1200,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.04
+      },
+      "why": "History: best config; slight param tweaks",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "n_estimators": 500,
+        "subsample": 0.8,
+        "loss": "squared_error"
+      },
+      "why": "Explore: untested GBM family with tuned params",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "hidden_layer_depth": 2,
+        "num_nodes_per_layer": 128,
+        "learning_rate_init": 0.001,
+        "max_iter": 500,
+        "alpha": 0.001
+      },
+      "why": "Explore: untested MLP for nonlinear patterns",
+      "source": "explore"
+    }
+  ]
+}

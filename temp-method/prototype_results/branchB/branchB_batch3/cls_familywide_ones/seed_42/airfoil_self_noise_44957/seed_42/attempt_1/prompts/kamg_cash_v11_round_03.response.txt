@@ -1,0 +1,69 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.4764). Refining around best config (depth=9, lr=0.02, l2=1.5, border=200, iter=1200). Trying 3 catboost variants + 2 explorations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 9,
+        "iterations": 1300,
+        "l2_leaf_reg": 1.5,
+        "learning_rate": 0.022
+      },
+      "why": "History: slight lr increase from best 0.02, more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 195,
+        "depth": 9,
+        "iterations": 1100,
+        "l2_leaf_reg": 1.8,
+        "learning_rate": 0.02
+      },
+      "why": "History: explore l2 slightly higher, border lower",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 205,
+        "depth": 8,
+        "iterations": 1300,
+        "l2_leaf_reg": 1.3,
+        "learning_rate": 0.02
+      },
+      "why": "History: depth=8 worked well in trials 8,37",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "n_estimators": 500,
+        "max_depth": 15,
+        "max_features": 0.3,
+        "min_samples_leaf": 3,
+        "bootstrap": "True"
+      },
+      "why": "Explore: best ET was 3.33; deeper trees, more estimators",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "n_estimators": 1500,
+        "subsample": 0.9,
+        "colsample_bytree": 0.8,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.0
+      },
+      "why": "Explore: lower lr, add regularization to best XGB",
+      "source": "explore"
+    }
+  ]
+}
+```

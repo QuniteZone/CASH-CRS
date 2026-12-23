@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.2533). Exploring higher C, elasticnet l1_ratio, and alternative solvers around best configs.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 512.0, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: C=256 was best l2; try higher C",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 16.0, "fit_intercept": "True", "l1_ratio": 0.7, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: C=32 best elasticnet; try lower C",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 32.0, "fit_intercept": "True", "l1_ratio": 0.8, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: l1_ratio 0.7/0.9 both good; try 0.8",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 128.0, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "saga"},
+      "why": "history: C=128 best with lbfgs; try saga",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 64.0, "fit_intercept": "True", "l1_ratio": 0.8, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: C=64 elasticnet untested at l1=0.8",
+      "source": "history"
+    }
+  ]
+}
+```

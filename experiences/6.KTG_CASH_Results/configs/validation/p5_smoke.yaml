@@ -1,0 +1,34 @@
+# P5 冒烟：两个数据集，验证队列耐心机制的行为符合预期
+#   obesity   —— v4.3 里队列持续刷新最优（stale_before_best=0），
+#                耐心不应触发，结果应≈v4.3 的 0.9833；
+#   seoul-bike —— v4.3 里最终最优在队列第 28 条，stale_before_best=12，
+#                预期队列会在中途关闭并把剩余预算转给局部搜索。
+experiment: ktg_p5_smoke
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    - obesity
+    - seoul-bike
+
+default_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 50
+    timeout_seconds: 3600
+    profile: default
+    overrides:
+      - runtime.model_threads=1
+      - second_stage.policy=queue_ladder
+      - second_stage.n_initial=10
+      - second_stage.n_queue_per_round=4
+      - second_stage.n_perturb_per_round=1
+      - second_stage.queue_patience=16
+      - second_stage.exploit_families=3
+      - second_stage.enable_joint=true
+      - second_stage.joint_after_scale=true
+      - second_stage.joint_order=DEPTH,REG,CAPACITY
+      - second_stage.require_llm=false

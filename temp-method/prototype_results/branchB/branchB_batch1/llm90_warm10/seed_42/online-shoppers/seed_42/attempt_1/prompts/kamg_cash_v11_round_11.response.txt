@@ -1,0 +1,89 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.0959). Refining around best config (lr=0.038, depth=4, leaves=23, n=550). Exploring catboost and xgboost as secondary.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.037,
+        "max_depth": 4,
+        "min_child_samples": 25,
+        "n_estimators": 550,
+        "num_leaves": 23,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "Fine-tune lr between 0.036 and 0.038 around best",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.038,
+        "max_depth": 4,
+        "min_child_samples": 25,
+        "n_estimators": 550,
+        "num_leaves": 23,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.3,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "Lower reg_lambda; 0.5 was close to 1.0",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.038,
+        "max_depth": 4,
+        "min_child_samples": 25,
+        "n_estimators": 550,
+        "num_leaves": 23,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "Try lower subsample with best lr/leaves combo",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 4,
+        "iterations": 700,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.025
+      },
+      "why": "Interpolate lr between 0.02 and 0.03",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 1.0,
+        "n_estimators": 800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "subsample": 0.8
+      },
+      "why": "Lower lr to match lightgbm sweet spot",
+      "source": "history"
+    }
+  ]
+}
+```

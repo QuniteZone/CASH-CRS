@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 18.89). Push depth/iterations/l2 around best config; try 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1500, "l2_leaf_reg": 10.0, "learning_rate": 0.05},
+      "why": "History: best config with more iterations",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1000, "l2_leaf_reg": 5.0, "learning_rate": 0.05},
+      "why": "History: best config, lower l2 to test",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1000, "l2_leaf_reg": 10.0, "learning_rate": 0.07},
+      "why": "History: best config, slightly higher lr",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"activation": "relu", "alpha": 0.0001, "hidden_layer_depth": 2, "learning_rate_init": 0.001, "max_iter": 500, "num_nodes_per_layer": 64},
+      "why": "Explore: untried family, moderate capacity",
+      "source": "explore"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 1.0, "fit_intercept": "True", "solver": "auto"},
+      "why": "Explore: untried linear baseline",
+      "source": "explore"
+    }
+  ]
+}
+```

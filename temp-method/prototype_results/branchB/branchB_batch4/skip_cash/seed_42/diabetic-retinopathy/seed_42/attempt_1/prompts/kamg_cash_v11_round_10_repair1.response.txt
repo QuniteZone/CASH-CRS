@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.2358). Refining C around 0.24 and trying elasticnet; exploring liblinear_svc and mlp.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.235, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C between best values 0.23 and 0.24",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.245, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C between best values 0.24 and 0.25",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "l1_ratio": 0.7, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: elasticnet tried at 0.3/0.5; test higher l1_ratio",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.5, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: explore C=0.5; prior tests used C=0.1,0.24",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 0.0001, "hidden_layer_depth": 2, "learning_rate_init": 0.001, "max_iter": 500, "num_nodes_per_layer": 128},
+     "why": "explore: wider net with lower regularization vs trial 59",
+     "source": "explore"}
+  ]
+}
+```

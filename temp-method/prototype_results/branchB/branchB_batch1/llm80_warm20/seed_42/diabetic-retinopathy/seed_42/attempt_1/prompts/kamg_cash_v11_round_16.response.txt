@@ -1,0 +1,29 @@
+Looking at the history, linear_model dominates with log_loss=0.4856 across many C values (0.21–0.26) and solvers. The loss has plateaued, so I'll try slight C variations and different solvers, plus explore liblinear_svc and ridge with tuned parameters.
+
+```json
+{
+  "analysis": "linear_model best at C~0.25, loss plateaued. Trying C variations, different solvers, and nearby families.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.20, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: C=0.20 untested, near best region",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.25, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+     "why": "history: best C with newton-cg solver",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.25, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "sag"},
+     "why": "history: best C with sag solver untested",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.25, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: C=0.25 matches best linear_model",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.01, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "history: low alpha ridge, explore regularization",
+     "source": "history"}
+  ]
+}
+```

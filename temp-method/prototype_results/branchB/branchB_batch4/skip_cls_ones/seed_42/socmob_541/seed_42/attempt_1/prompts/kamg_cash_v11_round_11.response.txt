@@ -1,0 +1,80 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MSE 207). Refining around best config: exploring reg_alpha, subsample, learning_rate micro-variations. Trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.03,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: reg_alpha 0.05 best; try 0.03 between 0 and 0.05",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.05,
+        "reg_lambda": 1.0,
+        "subsample": 0.44
+      },
+      "why": "History: best config with subsample 0.44 (slightly lower)",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.29,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.05,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: lr 0.28 best; try 0.29 with best reg_alpha",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "epsilon": 0.0001,
+        "fit_intercept": "True",
+        "loss": "squared_epsilon_insensitive",
+        "tol": 0.0001
+      },
+      "why": "Explore: untested family, linear model for regression",
+      "source": "explore"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 1.0,
+        "average": "False",
+        "fit_intercept": "True",
+        "loss": "squared_epsilon_insensitive",
+        "max_iter": 1000,
+        "tol": 0.0001
+      },
+      "why": "Explore: untested family, online linear regression",
+      "source": "explore"
+    }
+  ]
+}
+```

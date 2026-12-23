@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates (best loss 0.2358). Refining C around 0.24 with l2/lbfgs; exploring liblinear_svc and multinomial_nb.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+     "why": "history: best C with untried solver",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "sag"},
+     "why": "history: best C with untried solver",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "False", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: test fit_intercept=False at best C",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.24, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: linear family, C near best",
+     "source": "history"},
+    {"model": "multinomial_nb",
+     "hyperparameters": {"alpha": 1, "fit_prior": "True"},
+     "why": "explore: only unevaluated family",
+     "source": "explore"}
+  ]
+}

@@ -1,0 +1,62 @@
+# =====================================================================
+# KTG-CASH v4.2 试点（10 个数据集，50 次评估）
+# =====================================================================
+# 三组试点已把 v4 的两个改动拆开：
+#
+#   v3   = 顺序队列 32 条 + 8 个局部名额（SCALE → PERTURB）
+#   v4   = 覆盖 12 条（族轮转）+ 深挖 28 条（联合算子优先，前 2 族轮换）
+#   v4.1 = 顺序队列 32 条 + 8 个局部名额（联合算子优先 → SCALE → PERTURB）
+#
+# 试点结论（10 数据集）：v4 丢掉 obesity / dry-bean 的 top-1（覆盖不足），
+# v4.1 因联合算子插到 SCALE 前面，丢掉 dry-bean / airfoil 的 top-1。
+# 两者都说明：**SCALE 是已被验证有效的第一动作，不能被挤掉**。
+#
+# v4.2 因此是 v3 的严格超集：局部名额仍先试 SCALE；SCALE 用尽后先试
+# CAPACITY/DEPTH/REG，最后才回退到 PERTURB。覆盖阶段与 v3 完全一致，
+# 所以 v3 已经赢下的数据集不会被改动。
+#
+# 启动（在项目根目录）：
+#   set -a; source Config/.env.local; set +a
+#   export PYTHONNOUSERSITE=1
+#   nohup python experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/6.KTG_CASH_Results/configs/ktg_cash_v42_pilot.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/6.KTG_CASH_Results/runs \
+#       --results-dir experiences/6.KTG_CASH_Results/results/ktg_cash_v42_pilot \
+#       --methods KTG-CASH --workers 10 \
+#       > experiences/6.KTG_CASH_Results/logs/ktg_cash_v42_pilot.log 2>&1 &
+# =====================================================================
+
+experiment: ktg_cash_v42_pilot
+default_preset: pilot
+seeds: [42]
+
+datasets:
+  pilot:
+    - house_16H_574
+    - delays_zurich_transport_42495
+    - beijing-pm25
+    - concrete_compressive_strength_44959
+    - in-vehicle-coupon
+    - appliances-energy
+    - tetouan-power
+    - airfoil_self_noise_44957
+    - dry-bean
+    - obesity
+
+default_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 50
+    timeout_seconds: 21600
+    profile: default
+    llm: false
+    overrides:
+      - runtime.model_threads=1
+      # v3 的顺序队列覆盖（不设 coverage_evals）
+      - second_stage.exploit_families=1
+      - second_stage.enable_joint=true
+      # 关键：SCALE 优先，联合算子只在 SCALE 用尽后出现
+      - second_stage.joint_after_scale=true

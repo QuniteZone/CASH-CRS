@@ -1,0 +1,65 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.31). Refining around best config (depth=9, lr~0.018, l2~0.95, iter~1420). Trying 3 catboost variants + 2 untried families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 198,
+        "depth": 9,
+        "iterations": 1450,
+        "l2_leaf_reg": 0.92,
+        "learning_rate": 0.0176
+      },
+      "why": "Fine-tune around best trial 58 (mse=2.3112)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 196,
+        "depth": 9,
+        "iterations": 1430,
+        "l2_leaf_reg": 0.97,
+        "learning_rate": 0.0179
+      },
+      "why": "Slightly lower l2 and higher lr than best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 9,
+        "iterations": 1400,
+        "l2_leaf_reg": 0.93,
+        "learning_rate": 0.0181
+      },
+      "why": "Explore higher border_count near best region",
+      "source": "history"
+    },
+    {
+      "model": "k_nearest_neighbors",
+      "hyperparameters": {
+        "n_neighbors": 10,
+        "p": "2",
+        "weights": "distance"
+      },
+      "why": "Untried family; small data, distance weighting",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 1e-05,
+        "learning_rate": "optimal",
+        "loss": "squared_error",
+        "penalty": "l2",
+        "max_iter": 5000
+      },
+      "why": "Untried family; optimal lr schedule for regression",
+      "source": "explore"
+    }
+  ]
+}
+```

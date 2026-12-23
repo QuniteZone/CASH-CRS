@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best loss 0.4587). Exploring l2_leaf_reg ~7-8 with depth 6, lr ~0.055-0.06, and extra_trees variations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 200, "l2_leaf_reg": 7.5, "learning_rate": 0.06},
+      "why": "History: l2~6 best at lr=0.06; try 7.5 nearby",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 250, "l2_leaf_reg": 6.5, "learning_rate": 0.055},
+      "why": "History: l2~6 best; try 6.5 with 250 iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 300, "l2_leaf_reg": 7.0, "learning_rate": 0.05},
+      "why": "History: explore l2=7 with more iters, lr=0.05",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"bootstrap": "True", "criterion": "entropy", "max_features": 0.9, "min_impurity_decrease": 0.0, "min_samples_leaf": 5, "min_samples_split": 10, "n_estimators": 2000},
+      "why": "History: entropy criterion gave best ET loss 0.4596",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"bootstrap": "True", "criterion": "log_loss", "max_features": 0.9, "min_impurity_decrease": 0.0, "min_samples_leaf": 5, "min_samples_split": 10, "n_estimators": 1500},
+      "why": "Explore: log_loss criterion untested for extra_trees",
+      "source": "explore"
+    }
+  ]
+}

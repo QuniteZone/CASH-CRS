@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MSE 221). Refining around best config with reg_alpha, gamma, subsample tweaks. Trying unexplored families.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.28, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.05, "reg_lambda": 1.0, "subsample": 0.45},
+     "why": "History: best trial 74 had reg_alpha=0.1; try 0.05",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.28, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.1, "reg_lambda": 1.0, "subsample": 0.46},
+     "why": "History: best trial 74; nudge subsample to 0.46",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.3, "learning_rate": 0.28, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.1, "reg_lambda": 1.0, "subsample": 0.45},
+     "why": "History: trial 72 gamma=0.5 helped; try 0.3",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 1.0, "epsilon": 0.0001, "fit_intercept": "True", "loss": "squared_epsilon_insensitive", "tol": 0.0001},
+     "why": "Explore: untried family, linear SVR for regression",
+     "source": "explore"},
+    {"model": "passive_aggressive",
+     "hyperparameters": {"C": 1.0, "average": "False", "fit_intercept": "True", "loss": "squared_epsilon_insensitive", "max_iter": 1000, "tol": 0.0001},
+     "why": "Explore: untried family, online regression",
+     "source": "explore"}
+  ]
+}
+```

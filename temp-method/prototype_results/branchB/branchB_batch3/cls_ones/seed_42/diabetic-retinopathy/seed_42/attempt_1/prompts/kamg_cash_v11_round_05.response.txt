@@ -1,0 +1,71 @@
+```json
+{
+  "analysis": "linear_model elasticnet dominates history (best loss 0.4863-0.4889). Refining C and l1_ratio around best region; 2 exploratory slots for untested families.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.5,
+        "fit_intercept": "True",
+        "l1_ratio": 0.15,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: best C=0.5; explore lower l1_ratio toward l2",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.35,
+        "fit_intercept": "True",
+        "l1_ratio": 0.1,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: best C=0.35; explore lower l1_ratio",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.5,
+        "fit_intercept": "True",
+        "l1_ratio": 0.2,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: refine between best trials 42 and 46",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 3.0,
+        "fit_intercept": "True",
+        "l1_ratio": 0.8,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: trial 50 best loss at C=2; extend direction",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0001,
+        "loss": "log_loss",
+        "penalty": "l2",
+        "learning_rate": "optimal",
+        "max_iter": 5000
+      },
+      "why": "explore: sgd log_loss untested; family has 1 eval",
+      "source": "explore"
+    }
+  ]
+}
+```

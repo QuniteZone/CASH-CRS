@@ -1,0 +1,87 @@
+{
+  "analysis": "Lightgbm (trial 68, loss 0.4870) is best family. Exploring lr/leaves/estimators variations around it; 2 slots for catboost and xgboost.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.065,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 180,
+        "num_leaves": 120,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: fine-tune lr between 0.06 and 0.07 around best",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 175,
+        "num_leaves": 110,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: try fewer leaves (110) vs best's 120",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 200,
+        "num_leaves": 120,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: more estimators (200) with best lr=0.07",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1000,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.02
+      },
+      "why": "Common: lower lr with more iters may improve catboost",
+      "source": "common"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 14,
+        "min_child_weight": 0.5,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75
+      },
+      "why": "History: try lower subsample 0.75 for xgboost",
+      "source": "history"
+    }
+  ]
+}

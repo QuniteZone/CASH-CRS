@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MSE 256.6). Refining around lr=0.35, depth=2, n=1500, subsample=0.5. Trying lightgbm and liblinear_svc as untested families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.35,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1400,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: fine-tune n_estimators near best 1500",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.35,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: best config with subsample 0.45",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.35,
+        "max_depth": 2,
+        "min_child_weight": 0.8,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: explore min_child_weight 0.8",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_samples": 5,
+        "n_estimators": 1500,
+        "num_leaves": 4,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: lightgbm best 601; try num_leaves=4",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "epsilon": 0.0001,
+        "fit_intercept": "True",
+        "loss": "squared_epsilon_insensitive",
+        "tol": 0.0001
+      },
+      "why": "Explore: untested family for regression",
+      "source": "explore"
+    }
+  ]
+}
+```

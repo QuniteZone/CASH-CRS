@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "XGBoost best (6.4112). Refining reg_lambda, subsample, colsample. Lightgbm close (6.4193). Exploring gradient_boosting.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.61, "gamma": 0.0003, "learning_rate": 0.04, "max_depth": 5, "min_child_weight": 4.0, "n_estimators": 1500, "reg_alpha": 1.6e-05, "reg_lambda": 1.0, "subsample": 0.95},
+     "why": "History: lower reg_lambda improved from 2.05→1.5; try 1.0",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.55, "gamma": 0.0003, "learning_rate": 0.04, "max_depth": 5, "min_child_weight": 4.0, "n_estimators": 1500, "reg_alpha": 1.6e-05, "reg_lambda": 1.5, "subsample": 0.95},
+     "why": "History: best config; explore lower colsample_bytree",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.61, "gamma": 0.0003, "learning_rate": 0.04, "max_depth": 5, "min_child_weight": 5.0, "n_estimators": 1500, "reg_alpha": 1.6e-05, "reg_lambda": 1.5, "subsample": 0.95},
+     "why": "History: min_child_weight 3→4 helped; try 5",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.45, "extra_trees": "False", "learning_rate": 0.04, "max_depth": 5, "min_child_samples": 40, "n_estimators": 2000, "num_leaves": 128, "reg_alpha": 0.1, "reg_lambda": 0.5, "subsample": 0.85, "subsample_freq": 1},
+     "why": "History: subsample 0.7→0.8 improved; try 0.85",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"criterion": "friedman_mse", "learning_rate": 0.04, "loss": "squared_error", "max_depth": 5, "n_estimators": 1500, "subsample": 0.95},
+     "why": "History: GB got 6.4449 once; refine lr and subsample",
+     "source": "history"}
+  ]
+}
+```

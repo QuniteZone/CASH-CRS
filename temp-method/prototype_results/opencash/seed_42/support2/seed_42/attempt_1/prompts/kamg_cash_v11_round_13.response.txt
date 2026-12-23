@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost best (trial 87: depth=6, iter=250, l2=7, lr=0.05). Extra_trees second. Exploring catboost neighbors and extra_trees refinements.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 300, "l2_leaf_reg": 7.0, "learning_rate": 0.045},
+      "why": "history: best config with more iters, slightly lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 250, "l2_leaf_reg": 8.5, "learning_rate": 0.05},
+      "why": "history: best config, l2 between 7 and 10",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 250, "l2_leaf_reg": 6.0, "learning_rate": 0.05},
+      "why": "history: best config, l2 between 5.5 and 7",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"bootstrap": "False", "criterion": "entropy", "max_features": 0.95, "min_impurity_decrease": 0.0, "min_samples_leaf": 3, "min_samples_split": 16, "n_estimators": 500},
+      "why": "history: best ET config, split=16 between 14 and 20",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"bootstrap": "False", "criterion": "entropy", "max_features": 0.95, "min_impurity_decrease": 0.0, "min_samples_leaf": 4, "min_samples_split": 14, "n_estimators": 500},
+      "why": "history: best ET config, leaf=4 with split=14",
+      "source": "history"
+    }
+  ]
+}
+```

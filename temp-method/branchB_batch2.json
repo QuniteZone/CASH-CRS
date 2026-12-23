@@ -1,0 +1,44 @@
+{
+  "batch_name": "branchB_batch2_familywide_refine_and_prompt_portfolio",
+  "seed": 42,
+  "workers": 30,
+  "datasets": [
+    "online-shoppers",
+    "diabetic-retinopathy",
+    "support2",
+    "scene_312",
+    "in-vehicle-coupon",
+    "pol_201",
+    "elevators_216",
+    "socmob_541",
+    "airfoil_self_noise_44957",
+    "wine-reviews"
+  ],
+  "variants": [
+    {
+      "name": "familywide_r32",
+      "prototype": "v11_config",
+      "overrides": {
+        "second_stage.max_families": 5,
+        "second_stage.explore_slots": 2,
+        "second_stage.rule_max_rendered": 32
+      }
+    },
+    {
+      "name": "familywide_fastrounds",
+      "prototype": "v11_config",
+      "overrides": {
+        "second_stage.max_families": 5,
+        "second_stage.explore_slots": 2,
+        "second_stage.rule_max_rendered": 24,
+        "second_stage.n_candidates_per_round": 4,
+        "second_stage.n_rounds": 18
+      }
+    },
+    {
+      "name": "prompt_portfolio",
+      "prototype": "prompt_portfolio",
+      "overrides": {}
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "Xgboost (best MSE 303.6) and catboost (best MSE 407.4) dominate. Refining around best configs; trying gradient_boosting as untested family.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.5,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: best config; more trees may help further",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.4,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: slightly lower LR around best config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.5,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.4
+      },
+      "why": "History: best config; lower subsample to test",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 71,
+        "depth": 7,
+        "iterations": 1500,
+        "l2_leaf_reg": 1.4,
+        "learning_rate": 0.01
+      },
+      "why": "History: lower LR; common rule favors this range",
+      "source": "common"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "n_estimators": 1000,
+        "subsample": 0.5,
+        "loss": "squared_error"
+      },
+      "why": "Explore: untested family; mirroring best xgboost params",
+      "source": "explore"
+    }
+  ]
+}
+```

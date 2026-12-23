@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "MLP best (0.0979); lightgbm 2nd (0.1021). Terrain suggests lightgbm colsample↑, lr↓. MLP: try 3 layers, tanh, larger alpha.",
+  "configs": [
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 3,
+        "learning_rate_init": 0.005,
+        "max_iter": 500,
+        "num_nodes_per_layer": 192
+      },
+      "why": "history: best config with 3 layers for more capacity",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "tanh",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.005,
+        "max_iter": 500,
+        "num_nodes_per_layer": 192
+      },
+      "why": "history: best config with tanh activation untested",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-05,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.005,
+        "max_iter": 500,
+        "num_nodes_per_layer": 192
+      },
+      "why": "history: best config with higher regularization",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 800,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "local: colsample↑ and lr↓ both positive gain",
+      "source": "local"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 100,
+        "gamma": 0.0001,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.0001
+      },
+      "why": "history: explore higher C and lower gamma from best",
+      "source": "history"
+    }
+  ]
+}
+```

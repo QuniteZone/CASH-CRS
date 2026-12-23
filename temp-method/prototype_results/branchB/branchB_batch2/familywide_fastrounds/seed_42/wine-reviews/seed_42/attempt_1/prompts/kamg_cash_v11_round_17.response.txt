@@ -1,0 +1,88 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best 6.4146). Fine-tuning reg_alpha/reg_lambda/colsample around best; exploring catboost and mlp.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 80,
+        "reg_alpha": 0.043,
+        "reg_lambda": 0.64,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: best reg_alpha=0.043, best reg_lambda=0.64",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 80,
+        "reg_alpha": 0.044,
+        "reg_lambda": 0.635,
+        "subsample": 0.74,
+        "subsample_freq": 1
+      },
+      "why": "History: fine-tune subsample near 0.75",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.54,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 80,
+        "reg_alpha": 0.043,
+        "reg_lambda": 0.63,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: explore colsample 0.54 near best 0.55",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1000,
+        "l2_leaf_reg": 3,
+        "learning_rate": 0.06
+      },
+      "why": "Explore: catboost close to lgbm; tune depth/lr",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 256,
+        "early_stopping": "valid",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.001,
+        "max_iter": 500,
+        "num_nodes_per_layer": 128
+      },
+      "why": "Explore: untried family; moderate MLP config",
+      "source": "explore"
+    }
+  ]
+}
+```

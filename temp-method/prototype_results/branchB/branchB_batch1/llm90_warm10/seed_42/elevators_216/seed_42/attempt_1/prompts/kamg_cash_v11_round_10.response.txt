@@ -1,0 +1,83 @@
+```json
+{
+  "analysis": "XGBoost dominates (best loss). Terrain says current position is optimal. Refining around best config with minor parameter tweaks.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.014,
+        "max_depth": 11,
+        "min_child_weight": 15.0,
+        "n_estimators": 1400,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52
+      },
+      "why": "history: slight lr decrease, more trees around best",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 16.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52
+      },
+      "why": "history: increase min_child_weight slightly",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 15.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0.002,
+        "reg_lambda": 2.0,
+        "subsample": 0.52
+      },
+      "why": "history: increase reg_lambda slightly",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 9,
+        "iterations": 1600,
+        "l2_leaf_reg": 0.25,
+        "learning_rate": 0.007
+      },
+      "why": "history: extend catboost trend of lower lr/reg",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 15.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0.001,
+        "reg_lambda": 1.9,
+        "subsample": 0.52
+      },
+      "why": "history: decrease reg_alpha slightly",
+      "source": "history"
+    }
+  ]
+}
+```

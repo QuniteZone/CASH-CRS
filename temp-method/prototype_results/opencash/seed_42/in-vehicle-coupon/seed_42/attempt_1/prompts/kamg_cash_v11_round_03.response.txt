@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "xgboost best family (loss 0.2355). Terrain suggests raising max_depth to [10,23) and learning_rate slightly. Lightgbm at rank 1/78. Exploring catboost and gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.072,
+        "max_depth": 10,
+        "min_child_weight": 0.8,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "local: terrain says max_depth 8→[10,23) is better (+0.123)",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.09,
+        "max_depth": 12,
+        "min_child_weight": 0.8,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "local: terrain says lr 0.072→higher is better (+0.012)",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.072,
+        "max_depth": 10,
+        "min_child_weight": 0.8,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "local: test max_depth+n_estimators interaction per terrain",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 1000,
+        "num_leaves": 116,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "history: best lightgbm config; try subsample 0.9 vs 0.8",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 1000,
+        "l2_leaf_reg": 3,
+        "learning_rate": 0.05
+      },
+      "why": "explore: catboost best loss 0.2581; try lower lr, more iters",
+      "source": "explore"
+    }
+  ]
+}
+```

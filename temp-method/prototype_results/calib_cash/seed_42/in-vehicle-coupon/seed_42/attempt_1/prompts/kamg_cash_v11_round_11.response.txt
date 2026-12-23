@@ -1,0 +1,89 @@
+```json
+{
+  "analysis": "xgboost dominates (best loss 0.2308). Terrain says all single-param moves from best are worse. Exploring gamma and colsample_bytree variations around best config.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.2,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 3.2,
+        "subsample": 0.85
+      },
+      "why": "history: trial 78 (gamma=0.5) had best log_loss 0.4933; try gamma=0.2",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.3,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 3.2,
+        "subsample": 0.85
+      },
+      "why": "history: gamma=0.5 improved log_loss; explore gamma=0.3 nearby",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.93,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 3.2,
+        "subsample": 0.85
+      },
+      "why": "history: trial 80 (colsample=0.92) tied best; try 0.93",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.5,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 3.2,
+        "subsample": 0.85
+      },
+      "why": "history: trial 78 best log_loss 0.4933; exact repeat check",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 1500,
+        "num_leaves": 116,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: lightgbm 2nd best family; try more estimators at best lr",
+      "source": "history"
+    }
+  ]
+}
+```

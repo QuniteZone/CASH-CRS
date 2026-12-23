@@ -1,0 +1,69 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.2466). Refining around best config with new param combos; trying random_forest as untested family.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.7,
+        "n_estimators": 300,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75,
+        "colsample_bylevel": 0.9
+      },
+      "why": "history: best config + colsample_bylevel tuning",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.7,
+        "n_estimators": 300,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75,
+        "colsample_bynode": 0.9
+      },
+      "why": "history: best config + colsample_bynode tuning",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.7,
+        "n_estimators": 300,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75,
+        "base_score": 0.15
+      },
+      "why": "history: best config + base_score for imbalance",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "n_estimators": 500,
+        "max_depth": 15,
+        "min_samples_leaf": 3,
+        "max_features": 0.3
+      },
+      "why": "explore: untested family, strong baseline for tabular",
+      "source": "explore"
+    }
+  ]
+}
+```

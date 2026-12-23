@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates history (best loss 0.2489). 3 proposals refine its C/l1_ratio; 2 explore sgd and qda.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "l1_ratio": 0.1, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: best C=0.5; test lower l1_ratio",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.6, "l1_ratio": 0.2, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: refine between best C=0.5 and C=0.7",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.4, "l1_ratio": 0.15, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: C=0.4 with best l1_ratio=0.15",
+     "source": "history"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.0005, "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2"},
+     "why": "history: sgd best 0.2576; try lower alpha",
+     "source": "history"},
+    {"model": "qda",
+     "hyperparameters": {"reg_param": 0.1},
+     "why": "history: qda 0.2751; add regularization",
+     "source": "history"}
+  ]
+}

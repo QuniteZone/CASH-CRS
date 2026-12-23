@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 22.0). Refining around trial 39 (depth=8, lr=0.05, l2=5). Exploring gradient_boosting and mlp.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 8, "iterations": 1500, "l2_leaf_reg": 5.0, "learning_rate": 0.05},
+      "why": "History: best config with more iterations",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 8, "iterations": 1000, "l2_leaf_reg": 3.0, "learning_rate": 0.05},
+      "why": "History: lower l2_reg around best config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 9, "iterations": 1000, "l2_leaf_reg": 5.0, "learning_rate": 0.05},
+      "why": "History: depth 8>7, try depth 9",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 5, "n_estimators": 1000, "loss": "squared_error", "subsample": 0.8},
+      "why": "Explore: untested boosting family",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"hidden_layer_depth": 3, "num_nodes_per_layer": 128, "learning_rate_init": 0.001, "max_iter": 500, "alpha": 0.0001},
+      "why": "Explore: untested neural net family",
+      "source": "explore"
+    }
+  ]
+}
+```

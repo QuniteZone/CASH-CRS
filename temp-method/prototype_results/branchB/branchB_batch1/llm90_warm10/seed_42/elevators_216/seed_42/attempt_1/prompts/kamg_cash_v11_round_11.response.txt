@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "XGBoost dominates (33 evals, best loss). Terrain says current position is optimal for single-param moves. Refining around best config with small perturbations; trying lightgbm and catboost as secondary.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 15,
+        "n_estimators": 1600,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52
+      },
+      "why": "History: best config with more trees to test convergence",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0,
+        "learning_rate": 0.015,
+        "max_depth": 11,
+        "min_child_weight": 15,
+        "n_estimators": 1200,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52
+      },
+      "why": "History: slight lr decrease from best (0.016→0.015)",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 15,
+        "n_estimators": 1200,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.85,
+        "subsample": 0.52
+      },
+      "why": "History: lower reg_lambda slightly from best 1.9",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "True",
+        "learning_rate": 0.012,
+        "max_depth": 11,
+        "min_child_samples": 45,
+        "n_estimators": 1200,
+        "num_leaves": 70,
+        "reg_alpha": 0.04,
+        "reg_lambda": 0.5,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: continue lightgbm trend of lower lr, more leaves",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 9,
+        "iterations": 1700,
+        "l2_leaf_reg": 0.2,
+        "learning_rate": 0.006
+      },
+      "why": "History: continue catboost trend of lower lr, lower reg",
+      "source": "history"
+    }
+  ]
+}
+```

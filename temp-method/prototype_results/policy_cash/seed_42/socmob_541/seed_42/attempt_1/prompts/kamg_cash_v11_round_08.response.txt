@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Best family is xgboost (MSE 239.88). Exploring subsample<0.45, learning_rate variations, and untried families (adaboost, sgd).",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.4},
+     "why": "History: subsample 0.45 best; try lower 0.4",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 0.5, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.4},
+     "why": "History: combine best min_child_weight=0.5 with lower subsample",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.25, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.45},
+     "why": "History: best subsample=0.45; try lower lr=0.25",
+     "source": "history"},
+    {"model": "adaboost",
+     "hyperparameters": {"learning_rate": 0.1, "loss": "square", "max_depth": 2, "n_estimators": 500},
+     "why": "Explore: untried family; square loss for regression",
+     "source": "explore"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.0001, "eta0": 0.01, "learning_rate": "optimal", "loss": "squared_error", "penalty": "l2"},
+     "why": "Explore: untried family; optimal lr schedule",
+     "source": "explore"}
+  ]
+}
+```

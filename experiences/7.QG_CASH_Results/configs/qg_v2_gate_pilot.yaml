@@ -1,0 +1,82 @@
+# =====================================================================
+# QG-CASH-V2 晋级门 pilot（4 数据集）
+# =====================================================================
+# 目的：验证 selection_gate() 的端到端行为，不是性能结论。
+#   obesity            分类，验证准确率并列、当前被 log_loss 改选（应回退）
+#   cpu_act_761        分类，QG 唯一的严格第一（1-SE 门可能误杀）
+#   in-vehicle-coupon  分类，验证 +0.95pp > 1 SE，但测试 -0.32pp（假阳性）
+#   socmob_541         回归，验证 MSE -11.2%，测试 R² -0.0707（回归反转）
+#
+# 启动（项目根目录）：
+#   set -a; source Config/.env.local; set +a
+#   export PYTHONNOUSERSITE=1
+#   /home/qinguozhong/miniconda3/bin/python3 \
+#       experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/7.QG_CASH_Results/configs/qg_v2_gate_pilot.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/7.QG_CASH_Results/runs \
+#       --results-dir experiences/7.QG_CASH_Results/results/qg_v2_gate_pilot \
+#       --methods QG-CASH-V2 --workers 4 --llm-workers 4 \
+#       --include-llm --confirm-llm-cost
+# =====================================================================
+experiment: qg_v2_gate_pilot
+default_preset: all
+seeds: [42]
+llm_methods:
+  - QG-CASH-V2
+
+datasets:
+  all:
+    - obesity
+    - cpu_act_761
+    - in-vehicle-coupon
+    - socmob_541
+  pilot: []
+
+default_methods:
+  - QG-CASH-V2
+
+methods:
+  QG-CASH-V2:
+    max_iterations: 100
+    timeout_seconds: 28800
+    profile: default
+    llm: true
+    overrides:
+      - runtime.model_threads=1
+      - second_stage.policy=queue_ladder
+      - second_stage.require_llm=true
+      - method_options.model=deepseek-flash
+      - second_stage.free_temperature=0.8
+      - second_stage.max_tokens=8192
+      - second_stage.n_candidates_per_round=1
+      - second_stage.recent_window=8
+      - second_stage.queue_reference=25
+      - second_stage.family_top=12
+      - second_stage.explore_novelty=3
+
+      # ── T 两段式 ──
+      - second_stage.warm_mode=full_queue
+      - second_stage.n_initial=50
+      - second_stage.n_free=50
+
+      # 与 35 数据集实验保持一致的选择口径。
+      - second_stage.selection_mode=loss_first
+      - second_stage.queue_slots=0
+      - second_stage.queue_slot_policy=even
+      - second_stage.queue_slot_patience=8
+      - second_stage.switch_rule=any
+      - second_stage.family_cap=0.0
+      - second_stage.exploit_anchor=best
+      - second_stage.cycle_classification="2:2:1"
+      - second_stage.cycle_regression="3:1:1"
+      - second_stage.warm_family_cap=2
+      - second_stage.warm_source_cap=2
+
+      # ── 晋级门（本次新增）──
+      # one_se：分类用 1 SE 动态 margin；回归自动退回 tie。
+      - second_stage.promotion_mode=one_se
+      - second_stage.promotion_z=1.0
+
+      - second_stage.on_llm_failure=abort
+      - second_stage.repair_attempts=1

@@ -1,0 +1,73 @@
+```json
+{
+  "analysis": "Catboost dominates (22 evals, best loss). Refining around best config (depth=8, lr~0.04, l2~3). Trying lightgbm and gradient_boosting as explorations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 145,
+        "depth": 8,
+        "iterations": 1400,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.04
+      },
+      "why": "History: refine best trial 52 with more iterations",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 150,
+        "depth": 8,
+        "iterations": 1300,
+        "l2_leaf_reg": 2.8,
+        "learning_rate": 0.043
+      },
+      "why": "History: slight l2 reduction near best region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 140,
+        "depth": 9,
+        "iterations": 1200,
+        "l2_leaf_reg": 3.2,
+        "learning_rate": 0.042
+      },
+      "why": "History: explore depth=9 with tuned lr/l2",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 1500,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.8,
+        "subsample": 0.8
+      },
+      "why": "History: refine trial 49 with lower lr, more trees",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.03,
+        "loss": "squared_error",
+        "max_depth": 8,
+        "n_estimators": 1200,
+        "subsample": 0.8
+      },
+      "why": "Explore: untried family with boosted-tree settings",
+      "source": "explore"
+    }
+  ]
+}
+```

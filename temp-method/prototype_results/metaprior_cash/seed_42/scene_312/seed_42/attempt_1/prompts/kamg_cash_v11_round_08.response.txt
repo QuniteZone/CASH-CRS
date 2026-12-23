@@ -1,0 +1,80 @@
+{
+  "analysis": "Best family is libsvm_svc (loss 0.0917) and lightgbm (0.1042). Exploring libsvm_svc around best config and refining lightgbm.",
+  "configs": [
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 3.0,
+        "gamma": 0.005,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.0001
+      },
+      "why": "History: best libsvm_svc had C=5; try lower C",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 5.0,
+        "gamma": 0.003,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.0001
+      },
+      "why": "History: best had gamma=0.005; try lower gamma",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 5.0,
+        "gamma": 0.005,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.00001
+      },
+      "why": "History: tighten tol for better convergence",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.015,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 600,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "History: lr=0.01-0.02 range best; try 0.015",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "History: lr=0.01 good; try more estimators",
+      "source": "history"
+    }
+  ]
+}

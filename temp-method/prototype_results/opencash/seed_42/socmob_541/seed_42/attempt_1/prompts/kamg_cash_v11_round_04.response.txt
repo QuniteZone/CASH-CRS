@@ -1,0 +1,76 @@
+{
+  "analysis": "Xgboost dominates (best MSE 260). Refining around lr=0.35, depth=2, n=1200, subsample=0.5. Trying 2 other families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: lr=0.35 best; try slightly lower lr",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.35,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: best lr=0.35 with more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.35,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "subsample": 0.5
+      },
+      "why": "History: best config + higher reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1200,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.05
+      },
+      "why": "History: catboost 2nd best; tune lr & reg",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "fit_intercept": true,
+        "solver": "auto",
+        "tol": 0.0001
+      },
+      "why": "Explore: untried linear model for baseline",
+      "source": "explore"
+    }
+  ]
+}

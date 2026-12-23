@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.2402). Refining C around 0.1-0.2 with lbfgs; exploring sgd and qda as alternatives.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.15, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: best C=0.2, refining between 0.1-0.2",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.3, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: exploring C slightly above best 0.2",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.2, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: best C=0.2, trying new solver",
+     "source": "history"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.0001, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.001},
+     "why": "history: sgd competitive, tuning alpha/tol",
+     "source": "history"},
+    {"model": "qda",
+     "hyperparameters": {"reg_param": 0.1, "tol": 0.0001},
+     "why": "explore: qda promising, adding regularization",
+     "source": "explore"}
+  ]
+}
+```

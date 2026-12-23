@@ -1,0 +1,82 @@
+```json
+{
+  "analysis": "LightGBM is best family (10 evals, best loss 0.1146). Terrain suggests lowering learning_rate. MLP has best single loss. Exploring liblinear_svc.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "True",
+        "learning_rate": 0.012,
+        "max_depth": -1,
+        "min_child_samples": 4,
+        "n_estimators": 200,
+        "num_leaves": 130,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.9
+      },
+      "why": "local: lower learning_rate improves; refine best config",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "True",
+        "learning_rate": 0.008,
+        "max_depth": -1,
+        "min_child_samples": 4,
+        "n_estimators": 300,
+        "num_leaves": 130,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.9
+      },
+      "why": "local: lower LR direction; more trees to compensate",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "True",
+        "learning_rate": 0.015,
+        "max_depth": -1,
+        "min_child_samples": 3,
+        "n_estimators": 200,
+        "num_leaves": 150,
+        "reg_alpha": 0.005,
+        "reg_lambda": 0.3,
+        "subsample": 0.85
+      },
+      "why": "local: LR near boundary; explore min_child_samples=3",
+      "source": "local"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 1,
+        "learning_rate_init": 0.006,
+        "max_iter": 300,
+        "num_nodes_per_layer": 128
+      },
+      "why": "history: best loss 0.1062; try wider layer, more iters",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "loss": "squared_hinge",
+        "penalty": "l2"
+      },
+      "why": "explore: untested family; linear model for 294 features",
+      "source": "explore"
+    }
+  ]
+}
+```

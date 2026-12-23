@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best loss 0.2279). Refining around depth=6, lr~0.042, l2~5. Exploring random_forest and xgboost further.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 200, "l2_leaf_reg": 5.0, "learning_rate": 0.044},
+      "why": "history: fine-tune lr between 0.042 and 0.045",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 220, "l2_leaf_reg": 4.8, "learning_rate": 0.042},
+      "why": "history: slight iter/l2 tweak around best config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 200, "l2_leaf_reg": 5.5, "learning_rate": 0.044},
+      "why": "history: explore l2=5.5 with best lr/iter combo",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {"bootstrap": "True", "criterion": "entropy", "max_depth": 20, "max_features": 0.5, "min_impurity_decrease": 0.0, "min_samples_leaf": 5, "min_samples_split": 2, "n_estimators": 800},
+      "why": "history: deeper trees (20) with more estimators",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.6, "gamma": 0.0, "learning_rate": 0.025, "max_depth": 8, "min_child_weight": 1.0, "n_estimators": 300, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.8},
+      "why": "common: more trees help; explore lower lr, depth 8",
+      "source": "common"
+    }
+  ]
+}

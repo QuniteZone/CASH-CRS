@@ -1,0 +1,89 @@
+{
+  "analysis": "XGBoost dominates (best=6.4072). LightGBM close (6.4161). Local terrain suggests xgboost max_depth 10 may help. Trying refinements around best configs.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 10,
+        "min_child_weight": 3.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 3.0,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says max_depth 10 better; history: trial 81 was 6.5028 but with different min_child_weight",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.63,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 2.5,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 3.0,
+        "subsample": 0.9
+      },
+      "why": "history: best trials use colsample 0.61-0.65; trying 0.63 midpoint with min_child_weight 2.5",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 2.5,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.5,
+        "subsample": 0.9
+      },
+      "why": "history: best uses reg_lambda 3.0; trying 2.5 between 2.05 and 3.0 with min_child_weight 2.5",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 1500,
+        "num_leaves": 63,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.7,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 90 best lightgbm at 6.4179; trying subsample 0.85 between 0.8 and 0.9",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_samples": 25,
+        "n_estimators": 1500,
+        "num_leaves": 63,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.7,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 90 best lightgbm; common: lower min_child_samples may help; trying 25",
+      "source": "common"
+    }
+  ]
+}

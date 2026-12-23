@@ -1,0 +1,80 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.2216). Refining around best config (trial 56) with small parameter tweaks; trying lightgbm and multinomial_nb as explorations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 330,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.85
+      },
+      "why": "history: fine-tune n_estimators around best (320)",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 320,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.7,
+        "subsample": 0.85
+      },
+      "why": "history: fine-tune reg_lambda between 1.5 and 1.8",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 320,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.87
+      },
+      "why": "history: fine-tune subsample around 0.85",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 400,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "explore: lightgbm underexplored, tune like xgb winner",
+      "source": "explore"
+    },
+    {
+      "model": "multinomial_nb",
+      "hyperparameters": {
+        "alpha": 0.5,
+        "fit_prior": "True"
+      },
+      "why": "explore: never tried, simple baseline for balanced data",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,118 @@
+# =====================================================================
+# QG-CASH（QGen-CASH）全量：35 数据集（与 CASH-CRS / KTG-CASH 同一整体表）
+# 预算 100 / seed 42 / 15 条队列热启动 + 85 个生成槽
+# =====================================================================
+# 设计方案：文档资料/第二阶段求解CASH问题优化设计方案V5-C.md
+#
+# 预算形状（预算 100）：
+#   WARM      15 槽 = CASH-CRS 推荐队列，同族≤2、来源≤2、queue_index 升序；
+#                    不足时逐级放宽（2/2 → 3/3 → 不限）。
+#   GENERATE  85 槽 = 全部由 LLM 写完整配置；没有覆盖阶段、没有 SCALE/
+#                    PERTURB/joint 确定性算子、没有晋级门。
+#   槽位调度   每 5 槽一个周期：分类 2 精修 : 2 换族 : 1 探索；
+#                    回归 3 精修 : 1 换族 : 1 探索（依据 V4 验证→测试相关）。
+#   最终选择   argmin（验证损失最小），不设晋级门。
+#
+# 提示词只给本任务证据：数据画像、完整搜索空间、族排行榜（经验贝叶斯收缩，
+# 先验=全部已评估损失的中位数，λ=3）、当前最优、最近 8 条实测、检索队列
+# 余项（≤25 条，标注来源与“本数据集尚未评估”）。
+#
+# 失败处理：内容不可执行（解析/族越界/参数不存在/数值非法/重复/新颖度不足）
+# 带原因修复一次；仍失败则用下一条未评估队列配置补位，不用随机配置顶替。
+# 传输层失败（超时/鉴权/网络）按 on_llm_failure=abort 中止该数据集。
+#
+# 启动（项目根目录）：
+#   set -a; source Config/.env.local; set +a
+#   export PYTHONNOUSERSITE=1
+#   nohup python3 experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/7.QG_CASH_Results/configs/qg_full_35ds_b100.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/7.QG_CASH_Results/runs \
+#       --results-dir experiences/7.QG_CASH_Results/results/qg_full_35ds_b100 \
+#       --methods QG-CASH --workers 24 --llm-workers 24 \
+#       --include-llm --confirm-llm-cost \
+#       > experiences/7.QG_CASH_Results/logs/qg_full_35ds_b100.log 2>&1 &
+# =====================================================================
+experiment: qg_full_35ds_b100
+default_preset: all
+seeds: [42]
+llm_methods:
+  - QG-CASH
+
+datasets:
+  all:
+    # ── 分类 18 ──
+    - 2dplanes-cls
+    - BachChoralHarmony_4552
+    - cpu_act_761
+    - default-of-credit-card-clients_42477
+    - delta_ailerons_803
+    - diabetic-retinopathy
+    - dota2
+    - dry-bean
+    - in-vehicle-coupon
+    - iranian-churn
+    - obesity
+    - online-shoppers
+    - ova-breast
+    - qsar-oral
+    - raisin
+    - scene_312
+    - students-dropout
+    - support2
+    # ── 回归 17 ──
+    - airfoil_self_noise_44957
+    - apartment-rent
+    - appliances-energy
+    - beijing-pm25
+    - concrete_compressive_strength_44959
+    - delays_zurich_transport_42495
+    - elevators_216
+    - gas-turbine
+    - house_16H_574
+    - houses_537
+    - parkinsons-telemonitoring
+    - pol_201
+    - seoul-bike
+    - socmob_541
+    - superconduct_43174
+    - tetouan-power
+    - wine-reviews
+
+default_methods:
+  - QG-CASH
+
+methods:
+  QG-CASH:
+    max_iterations: 100
+    timeout_seconds: 28800
+    profile: default
+    llm: true
+    overrides:
+      - runtime.model_threads=1
+      - second_stage.policy=queue_ladder
+      - second_stage.require_llm=true
+      # 模型必须走 method_options.model：constructor_options 会把它映射成
+      # self.llm_model，写在 second_stage.llm_model 里会被静默忽略。
+      - method_options.model=deepseek-flash
+      - second_stage.free_temperature=0.8
+      - second_stage.max_tokens=8192
+
+      # ── 引擎：QG-CASH（15 WARM + 85 GENERATE）──
+      - second_stage.engine=qgen
+      - second_stage.n_initial=15
+      - second_stage.n_free=85
+      - second_stage.n_candidates_per_round=1
+
+      # ── 生成上下文窗口 ──
+      - second_stage.recent_window=8
+      - second_stage.queue_reference=25
+      - second_stage.family_top=12
+      - second_stage.explore_novelty=3
+
+      # ── 最终选择：直接取验证损失最小（无晋级门）──
+      - second_stage.selection_rule=argmin
+
+      # ── 失败处理 ──
+      - second_stage.on_llm_failure=abort
+      - second_stage.repair_attempts=1

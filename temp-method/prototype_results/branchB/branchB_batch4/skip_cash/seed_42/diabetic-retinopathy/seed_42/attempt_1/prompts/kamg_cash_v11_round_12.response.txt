@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates (best loss 0.2358). Refining C around 0.24 with l2/lbfgs; exploring liblinear_svc and sgd as alternatives.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.239, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best 0.24",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.241, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best 0.24",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.237, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best 0.24",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.24, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: liblinear_svc best 0.2489, explore C",
+     "source": "history"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.0003, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.001},
+     "why": "history: sgd best 0.2620, refine alpha",
+     "source": "history"}
+  ]
+}

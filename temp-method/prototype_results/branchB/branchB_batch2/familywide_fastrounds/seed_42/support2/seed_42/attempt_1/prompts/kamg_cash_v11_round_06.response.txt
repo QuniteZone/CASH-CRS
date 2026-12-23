@@ -1,0 +1,72 @@
+{
+  "analysis": "Catboost dominates history (best loss 0.4597-0.4603). Exploring l2_leaf_reg, depth, and learning_rate variations around best configs. Extra_trees and xgboost as secondary.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.055
+      },
+      "why": "history: lower l2_reg near best; explore regularization",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 220,
+        "l2_leaf_reg": 4.0,
+        "learning_rate": 0.06
+      },
+      "why": "history: fine-tune around best lr=0.05-0.055 range",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 300,
+        "l2_leaf_reg": 5.5,
+        "learning_rate": 0.045
+      },
+      "why": "history: more iters with higher reg, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.85,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 25,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 400
+      },
+      "why": "history: trial 41 best ET; try higher split threshold",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.025,
+        "max_depth": 12,
+        "min_child_weight": 1.0,
+        "n_estimators": 80,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75
+      },
+      "why": "local: terrain suggests lower n_est, higher depth, lower subsample",
+      "source": "local"
+    }
+  ]
+}

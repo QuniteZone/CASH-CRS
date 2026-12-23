@@ -1,0 +1,80 @@
+{
+  "analysis": "Best: xgboost(6.416), lightgbm(6.435), catboost(6.449). Local terrain suggests xgboost max_depth 10-23 may help. Exploring mlp.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 10,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "local: max_depth 10-23 gain +0.162; best lr/n_est",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "history: lower lr+more trees may improve best config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 1500,
+        "num_leaves": 128,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.7
+      },
+      "why": "history: lower lr with more trees around best lgbm",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 6.5,
+        "learning_rate": 0.025
+      },
+      "why": "history: lower lr from best catboost 0.035->0.025",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.001,
+        "batch_size": 128,
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.001,
+        "max_iter": 500,
+        "num_nodes_per_layer": 128
+      },
+      "why": "explore: untried family; moderate network for tabular",
+      "source": "explore"
+    }
+  ]
+}

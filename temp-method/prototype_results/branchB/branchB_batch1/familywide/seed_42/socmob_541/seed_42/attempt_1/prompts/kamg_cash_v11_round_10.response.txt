@@ -1,0 +1,25 @@
+{
+  "analysis": "Best family is xgboost (MSE 239.88). Exploring subsample/learning_rate refinements around best config, plus catboost and random_forest.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.42},
+     "why": "history: subsample 0.45 best; try 0.42 nearby",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.27, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.45},
+     "why": "history: lr 0.3 best; try slightly lower 0.27",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 0.75, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.42},
+     "why": "history: combine best min_child_weight+subsample",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 4, "iterations": 2000, "l2_leaf_reg": 1.0, "learning_rate": 0.05},
+     "why": "history: catboost best at depth4; try lr 0.05",
+     "source": "history"},
+    {"model": "random_forest",
+     "hyperparameters": {"bootstrap": "True", "criterion": "squared_error", "max_depth": 5, "max_features": 0.5, "min_samples_leaf": 3, "min_samples_split": 5, "n_estimators": 500},
+     "why": "explore: untested RF with shallow trees for small data",
+     "source": "explore"}
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.55). Refining around best config with lower lr, higher depth, more iters. XGBoost as secondary.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 233,
+        "depth": 8,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.8,
+        "learning_rate": 0.012
+      },
+      "why": "History: refine best trial 8 with lower lr, more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 233,
+        "depth": 9,
+        "iterations": 1800,
+        "l2_leaf_reg": 0.7,
+        "learning_rate": 0.014
+      },
+      "why": "History: explore depth 9 with moderate lr and reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 8,
+        "iterations": 2000,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.010
+      },
+      "why": "History: lower border_count, lr=0.01, more iters",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.001,
+        "learning_rate": 0.03,
+        "max_depth": 10,
+        "min_child_weight": 4.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.001,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "History: lower lr from best xgb, increase estimators",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.02,
+        "max_depth": 8,
+        "n_estimators": 1500,
+        "subsample": 0.85,
+        "loss": "squared_error"
+      },
+      "why": "Explore: untried family, similar settings to best xgb",
+      "source": "explore"
+    }
+  ]
+}

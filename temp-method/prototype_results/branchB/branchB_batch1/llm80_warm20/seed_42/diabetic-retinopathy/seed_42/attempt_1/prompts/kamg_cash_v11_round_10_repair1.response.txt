@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.2358). Refining C around 0.25 with newton-cholesky; exploring lda and ridge as secondary families.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.21, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: fine-tune C below best region 0.22-0.25",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.25, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+     "why": "history: best C=0.25 with newton-cg solver",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.25, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky", "l1_ratio": 0.05},
+     "why": "history: add small elasticnet ratio to best config",
+     "source": "history"},
+    {"model": "lda",
+     "hyperparameters": {"shrinkage": "manual", "shrinkage_factor": 0.5, "tol": 0.001},
+     "why": "history: lda best 0.2402; try shrinkage 0.5",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.02, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "history: ridge best 0.2489; explore lower alpha",
+     "source": "history"}
+  ]
+}
+```

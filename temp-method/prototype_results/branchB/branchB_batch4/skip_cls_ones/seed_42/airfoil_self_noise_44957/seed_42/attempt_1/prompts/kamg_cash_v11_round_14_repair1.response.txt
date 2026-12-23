@@ -1,0 +1,76 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.0827). Fine-tuning around best config (depth=9, lr=0.018, l2=0.68, border~222). Trying lightgbm and xgboost as alternatives.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 222,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.685,
+        "learning_rate": 0.018
+      },
+      "why": "history: micro-tune l2_leaf_reg between 0.68 and 0.69",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 222,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.68,
+        "learning_rate": 0.01805
+      },
+      "why": "history: micro-tune learning_rate between 0.018 and 0.0181",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 222,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.678,
+        "learning_rate": 0.018
+      },
+      "why": "history: micro-tune l2_leaf_reg between 0.675 and 0.68",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.015,
+        "max_depth": 9,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 127,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1,
+        "subsample": 0.9
+      },
+      "why": "local: terrain suggests raising num_leaves to [97,255]",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.001,
+        "learning_rate": 0.01,
+        "max_depth": 7,
+        "min_child_weight": 3,
+        "n_estimators": 2000,
+        "reg_alpha": 0.001,
+        "reg_lambda": 2,
+        "subsample": 0.85
+      },
+      "why": "history: lower lr from 0.015 to 0.01 for better convergence",
+      "source": "history"
+    }
+  ]
+}
+```

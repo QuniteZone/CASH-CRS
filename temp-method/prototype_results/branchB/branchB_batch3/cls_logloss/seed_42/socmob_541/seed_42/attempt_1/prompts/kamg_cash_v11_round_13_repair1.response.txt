@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MSE 189.99). Exploring subsample<0.35, learning_rate, and max_depth variations around best config.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 0.5, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.2},
+     "why": "History: subsample 0.35 best; try lower 0.2",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.28, "max_depth": 2, "min_child_weight": 0.5, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.35},
+     "why": "History: lr 0.3 best; fine-tune to 0.28",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 1, "min_child_weight": 0.5, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.35},
+     "why": "Common: max_depth reverse rule suggests 1",
+     "source": "common"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 0.5, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.32},
+     "why": "History: explore between 0.3 and 0.35",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 3, "iterations": 1800, "l2_leaf_reg": 0.3, "learning_rate": 0.042},
+     "why": "History: best catboost lr=0.04; try 0.042",
+     "source": "history"}
+  ]
+}
+```

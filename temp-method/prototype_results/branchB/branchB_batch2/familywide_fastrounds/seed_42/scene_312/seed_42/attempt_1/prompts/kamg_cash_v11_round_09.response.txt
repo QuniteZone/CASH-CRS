@@ -1,0 +1,83 @@
+```json
+{
+  "analysis": "MLP and lightgbm dominate. MLP best at lr=0.007,64 nodes,2 layers. Lightgbm best at lr=0.073,min_child=35. Exploring MLP lr/nodes and lightgbm reg_lambda.",
+  "configs": [
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.009,
+        "max_iter": 300,
+        "num_nodes_per_layer": 64
+      },
+      "why": "History: lr=0.007 best; try slightly higher lr",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.005,
+        "max_iter": 300,
+        "num_nodes_per_layer": 64
+      },
+      "why": "History: lr=0.006 good; try slightly lower lr",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.007,
+        "max_iter": 300,
+        "num_nodes_per_layer": 96
+      },
+      "why": "History: 64 nodes best; try intermediate 96",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 35,
+        "n_estimators": 150,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.5,
+        "subsample": 1.0
+      },
+      "why": "History: best lgbm config; try lower reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 35,
+        "n_estimators": 200,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "History: best lgbm; try subsample=0.9 for reg",
+      "source": "history"
+    }
+  ]
+}
+```

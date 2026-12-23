@@ -1,0 +1,79 @@
+{
+  "analysis": "Best families by loss: libsvm_svc (0.1042), mlp (0.1062), lightgbm (0.1146). Focusing on these three with refinements.",
+  "configs": [
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 5.0,
+        "gamma": 0.005,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.001
+      },
+      "why": "history: refine around best C=10,gamma=0.01",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 20.0,
+        "gamma": 0.02,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.001
+      },
+      "why": "history: explore higher C and gamma from best",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 5e-07,
+        "early_stopping": "train",
+        "hidden_layer_depth": 1,
+        "learning_rate_init": 0.005,
+        "max_iter": 350,
+        "num_nodes_per_layer": 112
+      },
+      "why": "history: interpolate between best MLP configs",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "True",
+        "learning_rate": 0.02,
+        "max_depth": -1,
+        "min_child_samples": 4,
+        "n_estimators": 200,
+        "num_leaves": 140,
+        "reg_alpha": 0.008,
+        "reg_lambda": 0.4,
+        "subsample": 0.9
+      },
+      "why": "history: refine best lightgbm with mid lr",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "extra_trees": "True",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 3,
+        "n_estimators": 180,
+        "num_leaves": 135,
+        "reg_alpha": 0.005,
+        "reg_lambda": 0.4,
+        "subsample": 0.88
+      },
+      "why": "history: explore between trial 22 and 33",
+      "source": "history"
+    }
+  ]
+}

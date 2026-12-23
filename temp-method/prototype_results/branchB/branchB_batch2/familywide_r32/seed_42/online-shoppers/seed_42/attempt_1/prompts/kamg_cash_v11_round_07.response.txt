@@ -1,0 +1,78 @@
+```json
+{
+  "analysis": "xgboost dominates (best loss 0.0963). Refining around best config (depth=5, lr=0.066, 100 trees). Exploring gradient_boosting and adaboost.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 200,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "History: best config had 100 trees; try 200",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "History: best had subsample=1.0; try 0.85",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "reg_alpha": 0.5
+      },
+      "why": "History: best config; add reg_alpha=0.5",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "n_estimators": 300,
+        "subsample": 0.8,
+        "min_samples_leaf": 5
+      },
+      "why": "Explore: untested family, similar to xgboost",
+      "source": "explore"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "learning_rate": 0.5,
+        "max_depth": 3,
+        "n_estimators": 300
+      },
+      "why": "Explore: only 1 prior eval; try deeper trees",
+      "source": "explore"
+    }
+  ]
+}
+```

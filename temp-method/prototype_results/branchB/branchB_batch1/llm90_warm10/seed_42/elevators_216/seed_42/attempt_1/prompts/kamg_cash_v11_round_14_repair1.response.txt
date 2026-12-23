@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MAE=0.0016). Refining around best config with small param tweaks; exploring catboost and lightgbm.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 15.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.53
+      },
+      "why": "history: best config with subsample 0.52→0.53",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 15.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.95,
+        "subsample": 0.52
+      },
+      "why": "history: best config with reg_lambda 1.9→1.95",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 15.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0.0015,
+        "reg_lambda": 1.9,
+        "subsample": 0.52
+      },
+      "why": "history: best config with reg_alpha 0.002→0.0015",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 9,
+        "iterations": 1900,
+        "l2_leaf_reg": 0.12,
+        "learning_rate": 0.0045
+      },
+      "why": "history: interpolate between trials 69 and 73",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "True",
+        "learning_rate": 0.009,
+        "max_depth": 11,
+        "min_child_samples": 38,
+        "n_estimators": 1500,
+        "num_leaves": 78,
+        "reg_alpha": 0.025,
+        "reg_lambda": 0.42,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: interpolate between trials 70 and 74",
+      "source": "history"
+    }
+  ]
+}
+```

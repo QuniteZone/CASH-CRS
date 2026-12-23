@@ -1,0 +1,96 @@
+# =====================================================================
+# KTG-CASH v4（覆盖收敛 + 联合算子深挖）35 数据集跑批，50 次评估
+# =====================================================================
+# 相对 v3 的两处改动（诊断见 问题诊断_为什么打不过AMG方法.md §8）：
+#
+#   1) 预算形状
+#        v3: 10 初始 + 32 队列续取（5 个族摊平）+ 8 单参数动作
+#        v4: 10 初始 + ≤12 覆盖（按族轮转，每族再取 ≤2 条，即每族总计 ≤4）
+#            + ≥28 深挖（收敛到验证分最好的 2 个族，在族内最优上连续迭代）
+#   2) 联合算子：CAPACITY（树数×1.5/2/4 且 学习率÷1.5/2/4）、
+#      DEPTH（深度 +1/+2、num_leaves/max_leaf_nodes 放大）、
+#      REG（l2_leaf_reg/reg_lambda/min_child_samples/叶子粒度），
+#      每档 3 个强度；单参数 SCALE/PERTURB 降级为兜底。
+#
+# 覆盖口径的**已知差异**（必须声明）：v3 与 CASH-CRS 逐条同队列；v4 的覆盖
+# 阶段按族轮转，只取每个族融合分最高的几条，不再逐条走完 50 条队列。
+# 这样做的依据：v3 的 34 个数据集里，赢家算法族 100% 都评估过（族覆盖不是
+# 瓶颈），但 62% 的队列预算被 ET/RF 拿走而它们只赢 3/16。
+#
+# 对照口径：不改 CASH-CRS 结果，直接与 2026-10 的 35 数据集正式跑批比较
+#   （分类 runs/cash_crs_tuning_fusion_final，回归 runs/cash_crs_tuning_fusion_final_reg）。
+#
+# 启动（在项目根目录；preflight 仍会检查 API key，但本策略不调用 LLM）：
+#   set -a; source Config/.env.local; set +a
+#   export PYTHONNOUSERSITE=1
+#   nohup python experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/6.KTG_CASH_Results/configs/ktg_cash_v4_35ds.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/6.KTG_CASH_Results/runs \
+#       --results-dir experiences/6.KTG_CASH_Results/results/ktg_cash_v4_35ds \
+#       --methods KTG-CASH --workers 35 \
+#       > experiences/6.KTG_CASH_Results/logs/ktg_cash_v4_35ds.log 2>&1 &
+# =====================================================================
+
+experiment: ktg_cash_v4_35ds
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    # ── 分类（18）──
+    - scene_312
+    - BachChoralHarmony_4552
+    - cpu_act_761
+    - delta_ailerons_803
+    - default-of-credit-card-clients_42477
+    - dota2
+    - 2dplanes-cls
+    - dry-bean
+    - in-vehicle-coupon
+    - support2
+    - qsar-oral
+    - students-dropout
+    - iranian-churn
+    - obesity
+    - ova-breast
+    - raisin
+    - diabetic-retinopathy
+    - online-shoppers
+    # ── 回归（17）──
+    - pol_201
+    - elevators_216
+    - houses_537
+    - socmob_541
+    - house_16H_574
+    - delays_zurich_transport_42495
+    - superconduct_43174
+    - airfoil_self_noise_44957
+    - concrete_compressive_strength_44959
+    - gas-turbine
+    - beijing-pm25
+    - seoul-bike
+    - tetouan-power
+    - apartment-rent
+    - wine-reviews
+    - appliances-energy
+    - parkinsons-telemonitoring
+
+default_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 50
+    # ova-breast 在 CASH-CRS 下约 78 分钟；同预算 50 次评估，留足超时余量。
+    timeout_seconds: 21600
+    profile: default
+    # 本策略不调用 LLM；runner 的 preflight 仍要求环境里有 key。
+    llm: false
+    overrides:
+      - runtime.model_threads=1
+      # v4 覆盖收敛 + 联合算子（方法配置默认仍是 v3，便于复现旧结果）
+      - second_stage.coverage_evals=12
+      - second_stage.coverage_family_cap=2
+      - second_stage.exploit_families=2
+      - second_stage.enable_joint=true

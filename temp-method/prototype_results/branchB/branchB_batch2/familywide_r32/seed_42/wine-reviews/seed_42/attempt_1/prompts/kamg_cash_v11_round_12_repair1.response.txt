@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Best: xgboost (6.4052) and lightgbm (6.4077). Local terrain suggests xgboost max_depth 10 may help. Exploring nearby xgboost and lightgbm configs plus one gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.6, "gamma": 0.0003, "learning_rate": 0.025, "max_depth": 10, "min_child_weight": 2.5, "n_estimators": 2000, "reg_alpha": 1.6e-05, "reg_lambda": 2.0, "subsample": 0.9},
+      "why": "local: max_depth 10 better; history: min_cw 2.5 tied best",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.6, "gamma": 0.0003, "learning_rate": 0.025, "max_depth": 5, "min_child_weight": 3.0, "n_estimators": 2000, "reg_alpha": 1.6e-05, "reg_lambda": 2.2, "subsample": 0.9},
+      "why": "history: best config, fine-tune reg_lambda 2.0->2.2",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.6, "gamma": 0.0003, "learning_rate": 0.025, "max_depth": 10, "min_child_weight": 3.0, "n_estimators": 2000, "reg_alpha": 1.6e-05, "reg_lambda": 2.0, "subsample": 0.95},
+      "why": "local: max_depth 10 better; test higher subsample",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.55, "extra_trees": "False", "learning_rate": 0.03, "max_depth": 5, "min_child_samples": 20, "n_estimators": 2000, "num_leaves": 105, "reg_alpha": 0.05, "reg_lambda": 0.6, "subsample": 0.75, "subsample_freq": 1},
+      "why": "history: best lgbm, num_leaves 100/110 tied, try 105",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {"criterion": "friedman_mse", "learning_rate": 0.025, "loss": "squared_error", "max_depth": 5, "max_features": 1, "min_impurity_decrease": 0, "min_samples_leaf": 5, "min_samples_split": 2, "n_estimators": 2000, "subsample": 0.9},
+      "why": "history: gb best 6.4306, explore with lr=0.025",
+      "source": "history"
+    }
+  ]
+}
+```

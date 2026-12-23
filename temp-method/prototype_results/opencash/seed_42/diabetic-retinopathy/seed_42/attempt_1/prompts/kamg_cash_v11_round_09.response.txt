@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.2533). Exploring higher C with l2/lbfgs and elasticnet l1_ratio variations; 2 non-linear_model probes.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 1024.0, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: C=512 best l2; try next power-of-2 up",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 2048.0, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: explore even higher C for l2 penalty",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 128.0, "fit_intercept": "True", "l1_ratio": 0.9, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: l1_ratio=0.9 best; try higher C",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 256.0, "fit_intercept": "True", "l1_ratio": 0.8, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: combine l1_ratio=0.8 with higher C",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 16.0, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "explore: liblinear_svc had 0.2795; try higher C",
+     "source": "explore"}
+  ]
+}
+```

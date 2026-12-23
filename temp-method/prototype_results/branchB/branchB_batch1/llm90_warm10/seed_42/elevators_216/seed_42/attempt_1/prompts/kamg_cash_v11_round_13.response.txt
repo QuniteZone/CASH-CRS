@@ -1,0 +1,83 @@
+{
+  "analysis": "XGBoost dominates (best MAE 0.0016). CatBoost close (0.0017). LightGBM lags (0.0022). Focusing on XGBoost refinements and CatBoost exploration.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 15.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52
+      },
+      "why": "History: extend n_estimators beyond 1800 to check convergence",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.016,
+        "max_depth": 12,
+        "min_child_weight": 15.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52
+      },
+      "why": "History: try max_depth=12 around best depth=11",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 15.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.50
+      },
+      "why": "History: test subsample=0.50 near best 0.52",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.1,
+        "learning_rate": 0.004
+      },
+      "why": "History: push iterations and lower l2/lr further",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "True",
+        "learning_rate": 0.008,
+        "max_depth": 11,
+        "min_child_samples": 35,
+        "n_estimators": 1600,
+        "num_leaves": 80,
+        "reg_alpha": 0.02,
+        "reg_lambda": 0.4,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: continue trend of lower lr, more leaves/trees",
+      "source": "history"
+    }
+  ]
+}

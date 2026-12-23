@@ -1,0 +1,64 @@
+{
+  "specs": [
+    {
+      "method": "KTG-CASH",
+      "dataset": "obesity",
+      "seed": 42,
+      "max_iterations": 60,
+      "profile": null,
+      "overrides": [
+        "runtime.model_threads=1",
+        "second_stage.policy=queue_ladder",
+        "second_stage.require_llm=true",
+        "method_options.model=deepseek-flash",
+        "second_stage.free_temperature=0.8",
+        "second_stage.max_tokens=8192",
+        "second_stage.engine=v6",
+        "second_stage.n_free=40",
+        "second_stage.free_families=5",
+        "second_stage.free_first=true",
+        "second_stage.exploit_families=1",
+        "second_stage.enable_joint=true",
+        "second_stage.joint_after_scale=true",
+        "second_stage.joint_order=DEPTH,REG,CAPACITY",
+        "second_stage.promotion_margin=0.02"
+      ],
+      "tags": {
+        "display_method": "KTG-CASH",
+        "task_type": "classification",
+        "llm": true,
+        "plan_method": "KTG-CASH"
+      }
+    },
+    {
+      "method": "KTG-CASH",
+      "dataset": "houses_537",
+      "seed": 42,
+      "max_iterations": 60,
+      "profile": null,
+      "overrides": [
+        "runtime.model_threads=1",
+        "second_stage.policy=queue_ladder",
+        "second_stage.require_llm=true",
+        "method_options.model=deepseek-flash",
+        "second_stage.free_temperature=0.8",
+        "second_stage.max_tokens=8192",
+        "second_stage.engine=v6",
+        "second_stage.n_free=40",
+        "second_stage.free_families=5",
+        "second_stage.free_first=true",
+        "second_stage.exploit_families=1",
+        "second_stage.enable_joint=true",
+        "second_stage.joint_after_scale=true",
+        "second_stage.joint_order=DEPTH,REG,CAPACITY",
+        "second_stage.promotion_margin=0.02"
+      ],
+      "tags": {
+        "display_method": "KTG-CASH",
+        "task_type": "regression",
+        "llm": true,
+        "plan_method": "KTG-CASH"
+      }
+    }
+  ]
+}

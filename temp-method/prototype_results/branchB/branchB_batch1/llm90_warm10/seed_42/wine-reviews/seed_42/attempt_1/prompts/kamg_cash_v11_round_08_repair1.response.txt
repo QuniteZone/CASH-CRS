@@ -1,0 +1,83 @@
+```json
+{
+  "analysis": "XGBoost dominates (best MSE 6.4118). Fine-tuning around best config with minor param tweaks; trying lightgbm and catboost as alternatives.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.63,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "history: interpolate colsample between 0.62 and 0.65",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1900,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "history: n_estimators 1900 between 1800 and 2000",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.94
+      },
+      "why": "history: subsample 0.94 between 0.93 and 0.95",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_samples": 5,
+        "n_estimators": 1800,
+        "num_leaves": 31,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "explore: mirror best xgboost config to lightgbm",
+      "source": "explore"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 5,
+        "iterations": 1800,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.035
+      },
+      "why": "history: lower l2_leaf_reg per common knowledge",
+      "source": "common"
+    }
+  ]
+}
+```

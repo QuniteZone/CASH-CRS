@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.4855). Fine-tuning C around 0.24 with lbfgs; exploring ridge and liblinear_svc nearby.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.238, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best 0.24 with lbfgs",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.242, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best 0.24 with lbfgs",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: best C with alt solver newton-cholesky",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.03, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "history: ridge best at alpha=0.05, try lower",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.22, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: liblinear_svc best near C=0.24, try 0.22",
+     "source": "history"}
+  ]
+}
+```

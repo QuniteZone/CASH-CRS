@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best 8/10). Refining around depth=7, lr~0.02, l2~0.7. Lightgbm close 2nd. Exploring mlp.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 2000, "l2_leaf_reg": 0.7, "learning_rate": 0.025},
+     "why": "History: best combo of depth=7, lr=0.025, l2=0.7 untested",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 8, "iterations": 1500, "l2_leaf_reg": 0.7, "learning_rate": 0.025},
+     "why": "History: depth 7>6, try depth 8 with best lr/l2",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 2000, "l2_leaf_reg": 0.65, "learning_rate": 0.023},
+     "why": "History: fine-tune l2 and lr around best region",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.75, "extra_trees": "False", "learning_rate": 0.02, "max_depth": 10, "min_child_samples": 25, "n_estimators": 2000, "num_leaves": 80, "reg_alpha": 0.005, "reg_lambda": 0.8, "subsample": 0.85, "subsample_freq": 1},
+     "why": "History: lower min_child_samples, more leaves",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 0.0001, "batch_size": 128, "hidden_layer_depth": 3, "learning_rate_init": 0.001, "max_iter": 500, "num_nodes_per_layer": 128},
+     "why": "Explore: untried family, moderate network for 18 features",
+     "source": "explore"}
+  ]
+}
+```

@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best MSE 17.13). Refining around best config with slight lr/reg tweaks; trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.1, "learning_rate": 0.0275},
+      "why": "History: fine-tune lr between best 0.027 and 0.029",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.05, "learning_rate": 0.027},
+      "why": "History: combine best l2=3.05 with best lr=0.027",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.15, "learning_rate": 0.028},
+      "why": "History: explore l2 slightly above 3.1 at lr=0.028",
+      "source": "history"
+    },
+    {
+      "model": "elastic_net",
+      "hyperparameters": {"alpha": 0.5, "l1_ratio": 0.3, "max_iter": 5000},
+      "why": "Explore: untested linear family, moderate regularization",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 1e-05, "eta0": 0.01, "learning_rate": "optimal", "loss": "squared_error", "penalty": "l2", "max_iter": 5000},
+      "why": "Explore: untested linear family with optimal lr schedule",
+      "source": "explore"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.27). Refining around best config with depth/lr/reg tweaks; trying lightgbm and mlp as alternatives.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 233,
+        "depth": 9,
+        "iterations": 1900,
+        "l2_leaf_reg": 0.6,
+        "learning_rate": 0.013
+      },
+      "why": "History: refine best trial 17 with slight lr/reg shift",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 233,
+        "depth": 10,
+        "iterations": 1800,
+        "l2_leaf_reg": 0.7,
+        "learning_rate": 0.014
+      },
+      "why": "History: best uses depth 9; try depth 10",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 233,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.015
+      },
+      "why": "History: explore higher lr and lower reg at depth 9",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "learning_rate": 0.01,
+        "max_depth": 9,
+        "n_estimators": 1800,
+        "num_leaves": 63,
+        "min_child_samples": 10,
+        "colsample_bytree": 0.7,
+        "subsample": 0.85,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0
+      },
+      "why": "Explore: lightgbm untested with tuned params",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "hidden_layer_depth": 3,
+        "num_nodes_per_layer": 128,
+        "learning_rate_init": 0.001,
+        "max_iter": 500,
+        "alpha": 0.0001,
+        "activation": "relu"
+      },
+      "why": "Explore: MLP untested; 5 features suit NN",
+      "source": "explore"
+    }
+  ]
+}

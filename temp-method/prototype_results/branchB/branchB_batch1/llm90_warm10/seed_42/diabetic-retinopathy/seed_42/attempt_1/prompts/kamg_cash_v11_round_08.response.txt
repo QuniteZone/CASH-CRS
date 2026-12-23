@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates with 19 evals (best loss 0.2358). Refining C around 0.24 and trying 2 unexplored families.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+     "why": "history: best C=0.24 with lbfgs; try newton-cg solver",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "sag"},
+     "why": "history: best C=0.24; try sag solver for diversity",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "False", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: best C=0.24; test no intercept variant",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "l1_ratio": 0.1, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: elasticnet tried at l1=0.3; try l1=0.1",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 0.001, "hidden_layer_depth": 2, "learning_rate_init": 0.005, "max_iter": 500, "num_nodes_per_layer": 64},
+     "why": "explore: mlp only tried once; tune for this dataset",
+     "source": "explore"}
+  ]
+}

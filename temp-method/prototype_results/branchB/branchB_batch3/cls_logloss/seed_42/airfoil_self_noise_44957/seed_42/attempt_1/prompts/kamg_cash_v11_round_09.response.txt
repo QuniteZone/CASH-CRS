@@ -1,0 +1,67 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.31). Refining around best config with slight parameter variations; trying 2 untested families.",
+  "source": "history",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 197,
+        "depth": 9,
+        "iterations": 1430,
+        "l2_leaf_reg": 0.93,
+        "learning_rate": 0.0179
+      },
+      "why": "History: fine-tune around best trial 58 config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 199,
+        "depth": 9,
+        "iterations": 1410,
+        "l2_leaf_reg": 0.96,
+        "learning_rate": 0.0177
+      },
+      "why": "History: micro-variation near best region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 194,
+        "depth": 9,
+        "iterations": 1370,
+        "l2_leaf_reg": 1.03,
+        "learning_rate": 0.0183
+      },
+      "why": "History: explore slightly different l2/lr combo",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 100,
+        "kernel": "rbf",
+        "epsilon": 0.01,
+        "gamma": 0.01,
+        "max_iter": 5000
+      },
+      "why": "Explore: untested family, RBF kernel for regression",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0001,
+        "eta0": 0.01,
+        "loss": "squared_error",
+        "penalty": "l2",
+        "learning_rate": "optimal",
+        "max_iter": 1000
+      },
+      "why": "Explore: untested family, optimal lr schedule",
+      "source": "explore"
+    }
+  ]
+}

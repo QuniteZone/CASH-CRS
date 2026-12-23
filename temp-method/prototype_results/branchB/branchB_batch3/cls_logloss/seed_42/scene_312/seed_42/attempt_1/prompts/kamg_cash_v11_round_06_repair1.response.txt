@@ -1,0 +1,81 @@
+```json
+{
+  "analysis": "Best families: mlp (0.1021) and lightgbm (0.1042). Local terrain suggests raising colsample_bytree and lowering lr for lightgbm. Exploring new configs around these.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 500,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "local: raise colsample_bytree, lower lr per terrain",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 800,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "local: lower lr, more estimators for stability",
+      "source": "local"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 3,
+        "learning_rate_init": 0.004,
+        "max_iter": 400,
+        "num_nodes_per_layer": 96
+      },
+      "why": "history: best mlp config, try deeper network",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "tanh",
+        "alpha": 1e-05,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.008,
+        "max_iter": 350,
+        "num_nodes_per_layer": 64
+      },
+      "why": "explore: try tanh activation, different lr",
+      "source": "explore"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 400,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.05
+      },
+      "why": "history: catboost competitive, tune l2_reg",
+      "source": "history"
+    }
+  ]
+}
+```

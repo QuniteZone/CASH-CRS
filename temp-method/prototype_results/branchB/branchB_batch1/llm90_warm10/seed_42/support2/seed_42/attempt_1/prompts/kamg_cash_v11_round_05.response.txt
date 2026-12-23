@@ -1,0 +1,79 @@
+{
+  "analysis": "Random forest dominates (best loss 0.4581). Exploring min_samples_leaf=3, max_features=0.8, and lightgbm/catboost refinements.",
+  "configs": [
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "n_estimators": 300
+      },
+      "why": "History: min_samples_leaf=3 with 300 trees untested",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.8,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 4,
+        "min_samples_split": 2,
+        "n_estimators": 300
+      },
+      "why": "History: max_features=0.7 best; try 0.8 with leaf=4",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.6,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 4,
+        "min_samples_split": 2,
+        "n_estimators": 500
+      },
+      "why": "History: combine best max_features=0.6 with leaf=4",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.005,
+        "max_depth": 5,
+        "min_child_samples": 10,
+        "n_estimators": 500,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "Common: lower LR may improve; trial29 was close",
+      "source": "common"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 500,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.03
+      },
+      "why": "Common: lower l2_leaf_reg improves; explore from 3",
+      "source": "common"
+    }
+  ]
+}

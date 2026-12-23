@@ -1,0 +1,88 @@
+{
+  "analysis": "Best families are gradient_boosting and xgboost. Proposing 3 gradient_boosting, 2 xgboost refinements around best configs.",
+  "configs": [
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.025,
+        "loss": "log_loss",
+        "max_depth": 8,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 15,
+        "min_samples_split": 2,
+        "n_estimators": 1200,
+        "subsample": 0.8
+      },
+      "why": "History: best GB config; increase n_estimators to 1200",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.025,
+        "loss": "log_loss",
+        "max_depth": 9,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 12,
+        "min_samples_split": 2,
+        "n_estimators": 800,
+        "subsample": 0.8
+      },
+      "why": "History: explore deeper tree (9) with moderate leaf size",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.02,
+        "loss": "log_loss",
+        "max_depth": 8,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 12,
+        "min_samples_split": 2,
+        "n_estimators": 1000,
+        "subsample": 0.85
+      },
+      "why": "History: blend of best GB params with subsample 0.85",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.0,
+        "learning_rate": 0.025,
+        "max_depth": 6,
+        "min_child_weight": 1.5,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "History: best XGB config with n_estimators=1000",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.0,
+        "learning_rate": 0.02,
+        "max_depth": 6,
+        "min_child_weight": 1.5,
+        "n_estimators": 1200,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "History: lower lr=0.02 with more trees for XGB",
+      "source": "history"
+    }
+  ]
+}

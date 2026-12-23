@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best loss 0.4593-0.4614). Refining around depth=6, lr~0.085, l2~4.5. Random forest trial 85 promising.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 125, "l2_leaf_reg": 4.5, "learning_rate": 0.087},
+     "why": "history: fine-tune lr near best 0.085-0.088 range",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 115, "l2_leaf_reg": 4.3, "learning_rate": 0.088},
+     "why": "history: explore lower l2 with best lr 0.088",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 130, "l2_leaf_reg": 4.7, "learning_rate": 0.083},
+     "why": "history: explore higher l2 with slightly lower lr",
+     "source": "history"},
+    {"model": "random_forest",
+     "hyperparameters": {"bootstrap": "True", "criterion": "entropy", "max_depth": 15, "max_features": 0.5, "min_impurity_decrease": 0.0, "min_samples_leaf": 3, "min_samples_split": 10, "n_estimators": 500},
+     "why": "local: min_samples_leaf 3-8 better than 8-24",
+     "source": "local"},
+    {"model": "random_forest",
+     "hyperparameters": {"bootstrap": "True", "criterion": "entropy", "max_depth": 20, "max_features": 0.4, "min_impurity_decrease": 0.0, "min_samples_leaf": 5, "min_samples_split": 8, "n_estimators": 800},
+     "why": "history: explore deeper RF with more trees",
+     "source": "history"}
+  ]
+}

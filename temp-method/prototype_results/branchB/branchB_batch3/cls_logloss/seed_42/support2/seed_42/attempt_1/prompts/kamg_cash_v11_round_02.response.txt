@@ -1,0 +1,75 @@
+{
+  "analysis": "Catboost is best family (loss 0.4603). Refining around best config; xgboost terrain suggests deeper trees and fewer estimators.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 300,
+        "l2_leaf_reg": 4.31,
+        "learning_rate": 0.04
+      },
+      "why": "history: more iters + lower LR around best config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 200,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.05
+      },
+      "why": "history: try depth 7 with higher reg around best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 250,
+        "l2_leaf_reg": 3.5,
+        "learning_rate": 0.055
+      },
+      "why": "history: moderate reg + more iters near best",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.029,
+        "max_depth": 25,
+        "min_child_weight": 1.15,
+        "n_estimators": 60,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "local: deeper trees + fewer estimators better",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 7,
+        "min_child_samples": 15,
+        "n_estimators": 300,
+        "num_leaves": 40,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: refine lightgbm with lower LR, more leaves",
+      "source": "history"
+    }
+  ]
+}

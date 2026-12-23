@@ -1,0 +1,83 @@
+{
+  "analysis": "Xgboost dominates (best loss 0.0959). Terrain says current point is near-optimal; only max_depth raise helps. Catboost/lightgbm are close seconds.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 4,
+        "min_child_weight": 1.4,
+        "n_estimators": 400,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "local: max_depth 3->4 has +0.006 gain; test with n=400",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.72
+      },
+      "why": "history: fine-tune subsample around best 0.68-0.70",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.65
+      },
+      "why": "history: explore subsample 0.65 with n=500",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 1500,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.02
+      },
+      "why": "history: lower lr from 0.025; catboost close to xgb",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 3,
+        "min_child_samples": 15,
+        "n_estimators": 800,
+        "num_leaves": 20,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "common: num_leaves<37 better; reduce depth to 3",
+      "source": "common"
+    }
+  ]
+}

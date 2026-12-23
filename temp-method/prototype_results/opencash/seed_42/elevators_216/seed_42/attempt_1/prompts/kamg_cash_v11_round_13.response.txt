@@ -1,0 +1,70 @@
+```json
+{
+  "analysis": "Best families are mlp and catboost (both mse=0.0000, mae=0.0015). Refining around their best configs with minor parameter tweaks.",
+  "configs": [
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "hidden_layer_depth": 3,
+        "learning_rate_init": 0.0003,
+        "max_iter": 1000,
+        "num_nodes_per_layer": 256
+      },
+      "why": "history: best config; try tanh activation for diversity",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "tanh",
+        "alpha": 0.0001,
+        "hidden_layer_depth": 3,
+        "learning_rate_init": 0.0003,
+        "max_iter": 1000,
+        "num_nodes_per_layer": 256
+      },
+      "why": "history: best mlp config with tanh activation variant",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 130,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.0,
+        "learning_rate": 0.043
+      },
+      "why": "history: best catboost config; fine-tune lr to 0.043",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 135,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 7.5,
+        "learning_rate": 0.045
+      },
+      "why": "history: explore border_count=135 with lr=0.045",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.00001,
+        "hidden_layer_depth": 3,
+        "learning_rate_init": 0.0003,
+        "max_iter": 1000,
+        "num_nodes_per_layer": 256
+      },
+      "why": "history: best mlp config with lower alpha regularization",
+      "source": "history"
+    }
+  ]
+}
+```

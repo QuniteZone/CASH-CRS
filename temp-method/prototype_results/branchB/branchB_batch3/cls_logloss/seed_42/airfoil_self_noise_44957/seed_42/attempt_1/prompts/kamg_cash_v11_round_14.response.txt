@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best=2.2983). 3 catboost refinements around best, 1 lightgbm with higher num_leaves, 1 xgboost exploration.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 194, "depth": 9, "iterations": 1370, "l2_leaf_reg": 1.03, "learning_rate": 0.0182},
+     "why": "history: tiny lr tweak around best trial 73",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 193, "depth": 9, "iterations": 1380, "l2_leaf_reg": 1.02, "learning_rate": 0.0183},
+     "why": "history: refine around best trial 90 region",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 196, "depth": 9, "iterations": 1400, "l2_leaf_reg": 0.97, "learning_rate": 0.0181},
+     "why": "history: explore l2~0.97 near best cluster",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.7, "extra_trees": "False", "learning_rate": 0.015, "max_depth": 9, "min_child_samples": 10, "n_estimators": 1500, "num_leaves": 200, "reg_alpha": 0.01, "reg_lambda": 1.0, "subsample": 0.8},
+     "why": "local: raise num_leaves to [97,255] gains",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.7, "gamma": 0, "learning_rate": 0.012, "max_depth": 8, "min_child_weight": 2, "n_estimators": 1600, "reg_alpha": 0.05, "reg_lambda": 1.5, "subsample": 0.85},
+     "why": "explore: slightly lower lr than best xgb trial",
+     "source": "explore"}
+  ]
+}

@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "XGBoost leads (MSE 293). Refining around best config: more estimators, lower LR, reg_lambda. Exploring lightgbm and mlp.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.5, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "history: best config with more estimators",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.5, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 5.0, "subsample": 0.5},
+     "why": "history: best config with higher reg_lambda",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "history: lower LR with more trees",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 1.0, "learning_rate": 0.05, "max_depth": 2, "min_child_samples": 5, "n_estimators": 1500, "num_leaves": 4, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "explore: shallow trees mirroring xgboost success",
+     "source": "explore"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 0.001, "hidden_layer_depth": 2, "learning_rate_init": 0.005, "max_iter": 500, "num_nodes_per_layer": 64},
+     "why": "explore: untried family for diversity",
+     "source": "explore"}
+  ]
+}
+```

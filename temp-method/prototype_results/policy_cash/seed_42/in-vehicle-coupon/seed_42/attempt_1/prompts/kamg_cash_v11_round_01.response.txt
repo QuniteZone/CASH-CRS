@@ -1,0 +1,86 @@
+{
+  "analysis": "Best family is xgboost (loss 0.2383) and lightgbm (0.2443). Proposing 3 xgboost, 1 lightgbm, 1 hist_gradient_boosting (unexplored).",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "learning_rate": 0.07,
+        "max_depth": 12,
+        "n_estimators": 1000,
+        "subsample": 0.7,
+        "colsample_bytree": 0.9,
+        "min_child_weight": 0.5,
+        "gamma": 0.0,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0
+      },
+      "why": "Local terrain: raise subsample and max_depth",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "n_estimators": 1500,
+        "subsample": 0.65,
+        "colsample_bytree": 0.95,
+        "min_child_weight": 0.8,
+        "gamma": 0.0,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0
+      },
+      "why": "History: trial 28 depth=4 good; explore depth=6",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "learning_rate": 0.09,
+        "max_depth": 9,
+        "n_estimators": 500,
+        "subsample": 0.75,
+        "colsample_bytree": 0.85,
+        "min_child_weight": 0.6,
+        "gamma": 0.01,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5
+      },
+      "why": "History: trial 18 best; add regularization",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "learning_rate": 0.08,
+        "max_depth": -1,
+        "n_estimators": 500,
+        "num_leaves": 100,
+        "min_child_samples": 40,
+        "colsample_bytree": 0.85,
+        "subsample": 0.8,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "extra_trees": "False"
+      },
+      "why": "History: trial 24 best lgbm; more trees",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "max_iter": 500,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.1,
+        "max_bins": 255,
+        "n_iter_no_change": 10,
+        "early_stopping": "True"
+      },
+      "why": "Explore: untested family, similar to xgboost",
+      "source": "explore"
+    }
+  ]
+}

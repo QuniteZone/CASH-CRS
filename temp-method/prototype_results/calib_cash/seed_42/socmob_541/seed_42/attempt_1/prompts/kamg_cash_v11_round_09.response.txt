@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "Best family is extra_trees (MSE 291.2). Exploring n_estimators, min_samples_split, and criterion variations around the best config.",
+  "configs": [
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.6,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 23
+      },
+      "why": "History: n_estimators 20 is best; trying 23 as a nearby value",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.6,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 4,
+        "n_estimators": 20
+      },
+      "why": "History: min_samples_split=2 is best; testing 4 as a small step",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "absolute_error",
+        "max_features": 0.6,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 20
+      },
+      "why": "History: best config uses squared_error; trying absolute_error as alternative",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 2.5,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1,
+        "n_estimators": 800,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "History: xgboost is 2nd best family; adjusting subsample from 0.6 to 0.7",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.6,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "n_estimators": 20
+      },
+      "why": "History: best config has min_samples_leaf=1; testing 2 as a small step",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "XGBoost best (266.5). Refine around lr=0.3, depth=2, n=1000. Try catboost lr~0.01. Explore mlp.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.2, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 1000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "History: best config; try slightly lower lr",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 3, "min_child_weight": 1.0, "n_estimators": 1000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "History: best config; try depth=3",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "History: best config; more trees",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 5, "iterations": 1000, "l2_leaf_reg": 1.0, "learning_rate": 0.01},
+     "why": "Common: lr 0.01 better than 0.008",
+     "source": "common"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 0.0001, "batch_size": 64, "hidden_layer_depth": 2, "learning_rate_init": 0.001, "max_iter": 500, "num_nodes_per_layer": 64},
+     "why": "Explore: untried family for diversity",
+     "source": "explore"}
+  ]
+}
+```

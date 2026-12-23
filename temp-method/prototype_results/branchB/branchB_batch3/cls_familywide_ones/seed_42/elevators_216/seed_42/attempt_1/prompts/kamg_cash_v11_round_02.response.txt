@@ -1,0 +1,72 @@
+{
+  "analysis": "Catboost dominates (5/5 best). Refining around best configs (depth 6-8, lr 0.05-0.07, l2 5-10). XGBoost as secondary.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 800,
+        "l2_leaf_reg": 7.0,
+        "learning_rate": 0.065
+      },
+      "why": "History: blend of best trials 29/31/33 params",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 180,
+        "depth": 6,
+        "iterations": 1100,
+        "l2_leaf_reg": 12.0,
+        "learning_rate": 0.055
+      },
+      "why": "History: explore higher l2_reg near best depth",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 100,
+        "depth": 8,
+        "iterations": 1000,
+        "l2_leaf_reg": 6.0,
+        "learning_rate": 0.04
+      },
+      "why": "History: lower lr with depth 8, moderate l2",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "gamma": 0.0,
+        "learning_rate": 0.012,
+        "max_depth": 8,
+        "min_child_weight": 8.0,
+        "n_estimators": 1400,
+        "reg_alpha": 0.01,
+        "reg_lambda": 2.5,
+        "subsample": 0.65
+      },
+      "why": "History: refine trial 35 with lower lr, more trees",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.7,
+        "max_leaf_nodes": 200,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 800
+      },
+      "why": "History: explore max_leaf_nodes and more trees",
+      "source": "history"
+    }
+  ]
+}

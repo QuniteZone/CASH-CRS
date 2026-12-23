@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "Best families are xgboost (0.2304) and catboost (0.2300). Refining around top configs with minor parameter tweaks.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 3.0,
+        "subsample": 0.8
+      },
+      "why": "history: best xgboost config with slightly lower subsample",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 3.0,
+        "subsample": 0.85,
+        "colsample_bylevel": 0.9
+      },
+      "why": "history: best xgboost config with colsample_bylevel added",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 800,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.03,
+        "random_strength": 1.0
+      },
+      "why": "history: best catboost config with random_strength for regularization",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 1000,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.025,
+        "boosting_type": "Plain"
+      },
+      "why": "history: trial 63 config with explicit Plain boosting",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 1000,
+        "num_leaves": 80,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: lightgbm with lower learning rate for finer optimization",
+      "source": "history"
+    }
+  ]
+}
+```

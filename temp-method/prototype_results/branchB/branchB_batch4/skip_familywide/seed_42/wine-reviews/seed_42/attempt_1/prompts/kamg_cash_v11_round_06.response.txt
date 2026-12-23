@@ -1,0 +1,82 @@
+{
+  "analysis": "Best family is xgboost (6.4138). Local terrain suggests max_depth 10-23 may help. Lightgbm and catboost are close. Trying xgb refinements, lgbm/catboost tweaks, and one mlp exploration.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 7,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says max_depth 10+ better; trying 7 as step",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.85
+      },
+      "why": "history: best config but lower subsample to explore",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.45,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 1800,
+        "num_leaves": 100,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "history: best lgbm at lr=0.04; try lower lr + more trees",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.03
+      },
+      "why": "history: best catboost; try lower l2_reg and lr",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 256,
+        "early_stopping": "valid",
+        "hidden_layer_depth": 3,
+        "learning_rate_init": 0.001,
+        "max_iter": 500,
+        "num_nodes_per_layer": 128
+      },
+      "why": "explore: untried family; moderate depth and nodes",
+      "source": "explore"
+    }
+  ]
+}

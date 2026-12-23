@@ -1,0 +1,77 @@
+```json
+{
+  "analysis": "Catboost dominates (best MAE=0.0015). Refining around best config (depth=7, lr~0.04, l2~6, iter~1800). Exploring lightgbm and xgboost variants.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 160,
+        "depth": 7,
+        "iterations": 1950,
+        "l2_leaf_reg": 5.8,
+        "learning_rate": 0.0395
+      },
+      "why": "Fine-tune around best trial 58/66 config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 150,
+        "depth": 7,
+        "iterations": 1850,
+        "l2_leaf_reg": 6.2,
+        "learning_rate": 0.0405
+      },
+      "why": "Slightly lower l2 and higher lr than best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 170,
+        "depth": 7,
+        "iterations": 1750,
+        "l2_leaf_reg": 5.2,
+        "learning_rate": 0.0415
+      },
+      "why": "Higher border_count, lower l2, higher lr",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.032,
+        "max_depth": 7,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "Slightly lower lr than trial 69 for more iters",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.008,
+        "max_depth": 7,
+        "min_child_weight": 5.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.01,
+        "reg_lambda": 2.0,
+        "subsample": 0.7
+      },
+      "why": "Lower lr with max iters to match catboost depth",
+      "source": "history"
+    }
+  ]
+}
+```

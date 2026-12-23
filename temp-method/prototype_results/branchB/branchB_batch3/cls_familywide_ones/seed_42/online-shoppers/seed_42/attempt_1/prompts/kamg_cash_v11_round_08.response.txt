@@ -1,0 +1,87 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.0963). Extra_trees trial 60 achieved 0.2460 log_loss. Exploring xgboost refinements and extra_trees variations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 150,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "History: best trial 12 had depth=5,n=100; try n=150",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.0,
+        "n_estimators": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "History: best trial 12; lower min_child_weight",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "History: best trial 12; subsample 0.9 between 0.85-1.0",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_depth": 20,
+        "max_features": 0.95,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 6,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 2000
+      },
+      "why": "History: trial 60 best 0.2460; try min_leaf=3",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_depth": 25,
+        "max_features": 0.95,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 6,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 2000
+      },
+      "why": "History: trial 60 best; try deeper max_depth=25",
+      "source": "history"
+    }
+  ]
+}
+```

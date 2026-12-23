@@ -1,0 +1,77 @@
+{
+  "analysis": "Catboost dominates (24 evals, best loss). Refining around best config with minor param tweaks; 2 lightgbm explorations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 110,
+        "depth": 7,
+        "iterations": 1750,
+        "l2_leaf_reg": 9.2,
+        "learning_rate": 0.061
+      },
+      "why": "Fine-tune around best trial 56 config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 115,
+        "depth": 7,
+        "iterations": 1650,
+        "l2_leaf_reg": 9.5,
+        "learning_rate": 0.06
+      },
+      "why": "Explore border_count 115 with lr 0.06",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 1900,
+        "l2_leaf_reg": 8.0,
+        "learning_rate": 0.067
+      },
+      "why": "Lower l2_reg with more iters, lr 0.067",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.022,
+        "max_depth": 7,
+        "min_child_samples": 10,
+        "n_estimators": 1700,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "Refine lightgbm lr between trials 54/59",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 7,
+        "min_child_samples": 10,
+        "n_estimators": 1900,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "Explore higher subsample and iters",
+      "source": "history"
+    }
+  ]
+}

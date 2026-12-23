@@ -1,0 +1,81 @@
+```json
+{
+  "analysis": "Xgboost dominates (26 evals, best loss 0.1000). Catboost and libsvm_svc also strong. Exploring xgboost variations and libsvm_svc tuning.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 300,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "why": "history: best config with fewer trees (400 was 2nd best)",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 400,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.75
+      },
+      "why": "history: 2nd best config with lower subsample",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 400,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.8,
+        "min_child_weight": 2.5
+      },
+      "why": "history: explore min_child_weight between 2 and 3",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 10.0,
+        "gamma": 0.0005,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.001
+      },
+      "why": "history: best libsvm_svc with lower gamma",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 700,
+        "l2_leaf_reg": 0.8,
+        "learning_rate": 0.015
+      },
+      "why": "history: catboost trial 58 was strong, try depth 5",
+      "source": "history"
+    }
+  ]
+}
+```

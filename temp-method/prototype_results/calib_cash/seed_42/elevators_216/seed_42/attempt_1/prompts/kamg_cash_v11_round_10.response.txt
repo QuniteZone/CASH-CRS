@@ -1,0 +1,72 @@
+{
+  "analysis": "Catboost dominates (35 evals, best MAE 0.0015). Refining around best config; trying lightgbm and mlp as exploration.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 140,
+        "depth": 7,
+        "iterations": 1900,
+        "l2_leaf_reg": 8.0,
+        "learning_rate": 0.037
+      },
+      "why": "History: interpolate between best trials 68 and 62",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 135,
+        "depth": 7,
+        "iterations": 1950,
+        "l2_leaf_reg": 8.5,
+        "learning_rate": 0.036
+      },
+      "why": "History: explore near-best region with slight variations",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 145,
+        "depth": 7,
+        "iterations": 1900,
+        "l2_leaf_reg": 7.0,
+        "learning_rate": 0.035
+      },
+      "why": "History: refine around trial 44/67 sweet spot",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.012,
+        "max_depth": 7,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 65,
+        "reg_alpha": 0.005,
+        "reg_lambda": 0.5,
+        "subsample": 0.85
+      },
+      "why": "History: refine trial 75 with lower LR, more leaves",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 256,
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.001,
+        "max_iter": 500,
+        "num_nodes_per_layer": 128
+      },
+      "why": "Explore: untried family, moderate network for tabular data",
+      "source": "explore"
+    }
+  ]
+}

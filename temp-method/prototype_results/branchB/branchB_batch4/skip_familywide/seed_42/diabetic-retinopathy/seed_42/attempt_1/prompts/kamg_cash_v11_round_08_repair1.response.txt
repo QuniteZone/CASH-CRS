@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.2358). Refining C around 0.24 and trying elasticnet variants; 2 exploratory configs from other families.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.23, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C between best values 0.22 and 0.24",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "l1_ratio": 0.2, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: elasticnet with low l1_ratio untested near best C",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "l1_ratio": 0.05, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: elasticnet near-best C with very low l1_ratio",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 4, "iterations": 300, "l2_leaf_reg": 5, "learning_rate": 0.03},
+     "why": "history: catboost 2nd best family; lower depth, more iters",
+     "source": "history"},
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "True", "criterion": "entropy", "max_depth": 15, "max_features": 0.3, "min_samples_leaf": 3, "n_estimators": 500},
+     "why": "explore: extra_trees 4th best; deeper trees, more estimators",
+     "source": "explore"}
+  ]
+}
+```

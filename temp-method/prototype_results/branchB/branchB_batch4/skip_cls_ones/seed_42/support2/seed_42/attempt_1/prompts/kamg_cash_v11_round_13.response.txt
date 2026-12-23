@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best loss 0.2273). Refining around lr~0.042-0.046, l2~4-5, depth=6. RF is 2nd best. Exploring untried families.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 200, "l2_leaf_reg": 5.0, "learning_rate": 0.044},
+     "why": "history: trial 90 best loss 0.4567; fine-tune lr",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 250, "l2_leaf_reg": 4.5, "learning_rate": 0.044},
+     "why": "history: l2=4.5,lr=0.042 good; slight lr bump",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 300, "l2_leaf_reg": 4.0, "learning_rate": 0.040},
+     "why": "history: more iters with lower lr, l2=4 good",
+     "source": "history"},
+    {"model": "random_forest",
+     "hyperparameters": {"bootstrap": "True", "criterion": "entropy", "max_depth": 25, "max_features": 0.5, "min_impurity_decrease": 0.0, "min_samples_leaf": 3, "min_samples_split": 2, "n_estimators": 2000},
+     "why": "history: trial 85 best RF; try deeper trees",
+     "source": "history"},
+    {"model": "passive_aggressive",
+     "hyperparameters": {"C": 1.0, "loss": "squared_hinge", "max_iter": 5000},
+     "why": "explore: untried family, squared_hinge for prob",
+     "source": "explore"}
+  ]
+}

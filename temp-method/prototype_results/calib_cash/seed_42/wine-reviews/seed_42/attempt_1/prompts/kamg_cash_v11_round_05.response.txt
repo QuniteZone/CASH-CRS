@@ -1,0 +1,83 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MSE 6.42). Local terrain suggests max_depth 10-23 may help. Catboost is 2nd best. Trying depth increase, lower LR, and more estimators for xgboost; refining catboost; exploring lightgbm.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_weight": 3.5,
+        "n_estimators": 1200,
+        "reg_alpha": 1e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says max_depth 10-23 better; history: depth 5 best so far",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 3.5,
+        "n_estimators": 2000,
+        "reg_alpha": 1e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "history: lower LR with more trees; trial 50 showed LR 0.04 competitive",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "history: min_child_weight 3.27 tied best; trying 3.0 with more trees",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.02
+      },
+      "why": "history: best catboost at LR 0.03/1500 iters; trying lower LR more iters",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_samples": 35,
+        "n_estimators": 1200,
+        "num_leaves": 31,
+        "reg_alpha": 1e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "explore: lightgbm best 6.4786 close to xgboost; tuning around best xgb params",
+      "source": "explore"
+    }
+  ]
+}
+```

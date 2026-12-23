@@ -1,0 +1,75 @@
+```json
+{
+  "analysis": "Best families: xgboost (0.2304) and catboost (0.2300). Refining around best configs with minor parameter tweaks.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 3.0,
+        "subsample": 0.85
+      },
+      "why": "history: fine-tune lr between 0.04 and 0.05 around best config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 3.5,
+        "subsample": 0.85
+      },
+      "why": "history: interpolate reg_lambda between 3 and 4",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 800,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.03
+      },
+      "why": "common: lower l2_leaf_reg may help; best config had 3.0",
+      "source": "common"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 9,
+        "iterations": 800,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.03
+      },
+      "why": "history: try deeper tree; depth 8 was best, 7 was worse",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "n_estimators": 1500,
+        "subsample": 0.85,
+        "min_samples_leaf": 5
+      },
+      "why": "explore: untested family with similar boosting structure",
+      "source": "explore"
+    }
+  ]
+}
+```

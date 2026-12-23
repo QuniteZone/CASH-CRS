@@ -1,0 +1,25 @@
+{
+  "analysis": "Lightgbm dominates (best loss 0.2526). Refining around lr=0.04, depth=4, leaves=20-25, min_child=25. Exploring catboost and linear_model.",
+  "configs": [
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 1.0, "extra_trees": "False", "learning_rate": 0.04, "max_depth": 4, "min_child_samples": 25, "n_estimators": 550, "num_leaves": 23, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.8, "subsample_freq": 1},
+     "why": "history: fine-tune around best config (trials 23/31)",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 1.0, "extra_trees": "False", "learning_rate": 0.04, "max_depth": 4, "min_child_samples": 30, "n_estimators": 500, "num_leaves": 25, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.75, "subsample_freq": 1},
+     "why": "history: explore lower subsample and higher min_child",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 1.0, "extra_trees": "False", "learning_rate": 0.04, "max_depth": 4, "min_child_samples": 25, "n_estimators": 500, "num_leaves": 25, "reg_alpha": 1e-08, "reg_lambda": 2.0, "subsample": 0.8, "subsample_freq": 1},
+     "why": "history: test higher reg_lambda (trial 38 lowered it, worse)",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 4, "iterations": 600, "l2_leaf_reg": 1.0, "learning_rate": 0.02},
+     "why": "history: lower lr from 0.03; catboost competitive",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 1.0, "fit_intercept": "True", "l1_ratio": 0.15, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "explore: untested linear family for diversity",
+     "source": "explore"}
+  ]
+}

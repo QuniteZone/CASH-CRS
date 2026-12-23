@@ -1,0 +1,29 @@
+Looking at the history, linear_model with elasticnet/saga dominates (best loss 0.4871 at C=0.5, l1_ratio=0.15). I'll refine around this region and explore two untested families.
+
+```json
+{
+  "analysis": "Linear_model elasticnet dominates; refining C/l1_ratio near best (C=0.5, l1_ratio=0.15) and exploring untested ridge/multinomial_nb.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.1, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: refine best C=0.5 with lower l1_ratio",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.4, "fit_intercept": "True", "l1_ratio": 0.1, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: explore C=0.4 with l1_ratio=0.1",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.05, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: test lower l1_ratio near best config",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 1.0, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "explore: untested family, simple linear baseline",
+     "source": "explore"},
+    {"model": "multinomial_nb",
+     "hyperparameters": {"alpha": 1.0, "fit_prior": "True"},
+     "why": "explore: untested family for binary classification",
+     "source": "explore"}
+  ]
+}
+```

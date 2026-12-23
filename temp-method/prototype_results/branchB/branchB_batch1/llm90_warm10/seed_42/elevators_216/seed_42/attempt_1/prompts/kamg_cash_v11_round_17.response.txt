@@ -1,0 +1,92 @@
+{
+  "analysis": "Best is gradient_boosting (trial 89, mae=0.0015). xgboost is close second. Focus on gradient_boosting refinements + xgboost tweaks.",
+  "configs": [
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.012,
+        "loss": "squared_error",
+        "max_depth": 11,
+        "max_features": 1.0,
+        "max_leaf_nodes": 63,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 10,
+        "min_samples_split": 2,
+        "n_estimators": 1400,
+        "subsample": 0.52
+      },
+      "why": "History: best config; lower lr + more trees",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.015,
+        "loss": "squared_error",
+        "max_depth": 12,
+        "max_features": 1.0,
+        "max_leaf_nodes": 63,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 8,
+        "min_samples_split": 2,
+        "n_estimators": 1200,
+        "subsample": 0.52
+      },
+      "why": "History: best config; deeper trees, fewer leaf samples",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.01,
+        "loss": "squared_error",
+        "max_depth": 11,
+        "max_features": 1.0,
+        "max_leaf_nodes": 127,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 10,
+        "min_samples_split": 2,
+        "n_estimators": 1500,
+        "subsample": 0.55
+      },
+      "why": "History: best config; more leaves, higher subsample",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.014,
+        "max_depth": 11,
+        "min_child_weight": 15.0,
+        "n_estimators": 1300,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52
+      },
+      "why": "History: near-best xgboost; slightly lower lr",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 15.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52,
+        "colsample_bylevel": 0.8
+      },
+      "why": "Explore: add colsample_bylevel regularization",
+      "source": "explore"
+    }
+  ]
+}

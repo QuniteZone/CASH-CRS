@@ -1,0 +1,64 @@
+{
+  "analysis": "Catboost dominates (best MSE 16.87). Fine-tuning lr~0.04, l2~3, depth=10, border=105. Exploring 2 new families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.039
+      },
+      "why": "History: lr 0.039 between best 0.04 and 0.038",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 1.5,
+        "learning_rate": 0.04
+      },
+      "why": "History: l2 1→3 improved; try 1.5 near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 80,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.04
+      },
+      "why": "History: border 105>128; try lower 80",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.0405
+      },
+      "why": "History: lr 0.0405 between best 0.04 and 0.041",
+      "source": "history"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "loss": "square",
+        "max_depth": 3,
+        "n_estimators": 500
+      },
+      "why": "Explore: untried family, square loss for regression",
+      "source": "explore"
+    }
+  ]
+}

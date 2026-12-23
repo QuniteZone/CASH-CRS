@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.4863). Refining C around 0.1 and trying elasticnet; exploring gradient_boosting.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.2, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: refine C between best 0.1 and 1.0",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.07, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: refine C between 0.05 and 0.1",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.1, "fit_intercept": "True", "max_iter": 5000, "penalty": "elasticnet", "l1_ratio": 0.3, "solver": "saga"},
+      "why": "history: elasticnet may regularize better",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.1, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+      "why": "history: try newton-cholesky solver variant",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 3, "n_estimators": 200, "subsample": 0.8},
+      "why": "explore: untested family, moderate settings",
+      "source": "explore"
+    }
+  ]
+}
+```

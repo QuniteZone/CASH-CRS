@@ -1,0 +1,25 @@
+{
+  "analysis": "Lightgbm best family (loss 0.4918). Refining around trial 78/88 config. Xgboost terrain suggests higher depth. Exploring liblinear_svc.",
+  "configs": [
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.85, "extra_trees": "False", "learning_rate": 0.03, "max_depth": 7, "min_child_samples": 20, "n_estimators": 1000, "num_leaves": 70, "reg_alpha": 0.01, "reg_lambda": 0.5, "subsample": 0.85, "subsample_freq": 1},
+     "why": "History: best config with num_leaves 63→70 tweak",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.85, "extra_trees": "False", "learning_rate": 0.03, "max_depth": 7, "min_child_samples": 20, "n_estimators": 800, "num_leaves": 63, "reg_alpha": 0.01, "reg_lambda": 0.7, "subsample": 0.85, "subsample_freq": 1},
+     "why": "History: best config with reg_lambda 0.5→0.7",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.9, "gamma": 0.0, "learning_rate": 0.05, "max_depth": 10, "min_child_weight": 0.6, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.9},
+     "why": "Local: terrain says max_depth 8→10 is better",
+     "source": "local"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 1.0, "dual": "False", "loss": "squared_hinge", "penalty": "l2"},
+     "why": "Explore: untested family, linear SVC baseline",
+     "source": "explore"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.85, "extra_trees": "False", "learning_rate": 0.03, "max_depth": 7, "min_child_samples": 20, "n_estimators": 800, "num_leaves": 63, "reg_alpha": 0.01, "reg_lambda": 0.5, "subsample": 0.9, "subsample_freq": 1},
+     "why": "History: best config with subsample 0.85→0.9",
+     "source": "history"}
+  ]
+}

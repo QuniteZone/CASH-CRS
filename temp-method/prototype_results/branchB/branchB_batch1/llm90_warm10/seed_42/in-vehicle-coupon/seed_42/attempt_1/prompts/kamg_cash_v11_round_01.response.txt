@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost is best (loss 0.5768). 3 catboost variants to tune depth/lr/reg, plus lightgbm and xgboost exploration.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"depth": 4, "iterations": 200, "l2_leaf_reg": 2.0, "learning_rate": 0.05},
+     "why": "history: best family; lower reg per common rule",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"depth": 6, "iterations": 150, "l2_leaf_reg": 5.0, "learning_rate": 0.03},
+     "why": "history: best family; deeper tree, more iters",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"depth": 5, "iterations": 300, "l2_leaf_reg": 3.0, "learning_rate": 0.02},
+     "why": "history: best family; lower lr, more iters",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"n_estimators": 200, "learning_rate": 0.05, "num_leaves": 31, "max_depth": 5, "min_child_samples": 20},
+     "why": "explore: strong boosting family not yet tried",
+     "source": "explore"},
+    {"model": "xgboost",
+     "hyperparameters": {"n_estimators": 200, "learning_rate": 0.05, "max_depth": 5, "subsample": 0.8, "colsample_bytree": 0.8},
+     "why": "explore: strong boosting family not yet tried",
+     "source": "explore"}
+  ]
+}
+```

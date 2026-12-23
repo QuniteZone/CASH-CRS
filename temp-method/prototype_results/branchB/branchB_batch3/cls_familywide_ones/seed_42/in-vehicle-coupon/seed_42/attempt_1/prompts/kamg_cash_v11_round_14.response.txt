@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Best family: gradient_boosting (loss 0.4935). Exploring depth 9, lower LR, and catboost l2 reg increase per common knowledge.",
+  "configs": [
+    {"model": "gradient_boosting",
+     "hyperparameters": {"criterion": "friedman_mse", "learning_rate": 0.03, "loss": "log_loss", "max_depth": 9, "max_features": 1.0, "max_leaf_nodes": 31, "min_impurity_decrease": 0.0, "min_samples_leaf": 3, "min_samples_split": 2, "n_estimators": 1600, "subsample": 0.85},
+     "why": "History: depth 8 improved over 7; try depth 9",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"criterion": "friedman_mse", "learning_rate": 0.025, "loss": "log_loss", "max_depth": 8, "max_features": 1.0, "max_leaf_nodes": 31, "min_impurity_decrease": 0.0, "min_samples_leaf": 3, "min_samples_split": 2, "n_estimators": 1800, "subsample": 0.85},
+     "why": "History: lower LR with more trees may help",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"criterion": "friedman_mse", "learning_rate": 0.03, "loss": "log_loss", "max_depth": 8, "max_features": 1.0, "max_leaf_nodes": 31, "min_impurity_decrease": 0.0, "min_samples_leaf": 3, "min_samples_split": 2, "n_estimators": 1600, "subsample": 0.80},
+     "why": "History: test lower subsample with best depth",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 1000, "l2_leaf_reg": 0.5, "learning_rate": 0.045},
+     "why": "Common: higher l2_leaf_reg better; test 0.5",
+     "source": "common"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 1000, "l2_leaf_reg": 0.2, "learning_rate": 0.045},
+     "why": "History: depth 7 untested with low l2 reg",
+     "source": "history"}
+  ]
+}
+```

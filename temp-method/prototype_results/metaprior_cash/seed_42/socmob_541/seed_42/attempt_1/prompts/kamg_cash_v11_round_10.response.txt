@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost is best (169.77). Exploring depth=2 with varied lr/l2_reg; trying mlp as new family.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 1.0, "learning_rate": 0.03},
+     "why": "history: best config but lower lr for more iterations",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 2.0, "learning_rate": 0.05},
+     "why": "history: best config with higher l2 regularization",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.5, "learning_rate": 0.04},
+     "why": "history: best config with lower l2 and mid lr",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 0.001, "hidden_layer_depth": 2, "learning_rate_init": 0.005, "max_iter": 500, "num_nodes_per_layer": 64},
+     "why": "explore: untried family, moderate network for small data",
+     "source": "explore"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 0.2, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.45},
+     "why": "history: lower min_child_weight improved xgb before",
+     "source": "history"}
+  ]
+}

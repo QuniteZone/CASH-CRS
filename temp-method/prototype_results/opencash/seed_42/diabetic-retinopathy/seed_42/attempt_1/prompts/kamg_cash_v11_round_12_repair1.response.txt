@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.2533). Exploring elasticnet with new l1_ratio/C combos and liblinear_svc variations.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 128, "fit_intercept": "True", "l1_ratio": 0.6, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: elasticnet l1_ratio=0.7 best; try 0.6 nearby",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 64, "fit_intercept": "True", "l1_ratio": 0.6, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: elasticnet C=32 best; try C=64 with l1=0.6",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 256, "fit_intercept": "True", "l1_ratio": 0.75, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: elasticnet l1_ratio=0.7 best; try 0.75",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 64, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+      "why": "history: liblinear_svc best=0.2620; explore C=64",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 16, "fit_intercept": "True", "l1_ratio": 0.6, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: elasticnet C=32 best; try C=16 with l1=0.6",
+      "source": "history"
+    }
+  ]
+}
+```

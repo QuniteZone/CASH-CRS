@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "linear_model (trial 40) is best at 0.5717; catboost has most trials. Exploring linear_model variants and refining catboost.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.1, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: best family; try lower C for more regularization",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 2.0, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: best family; try higher C to explore",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.5, "fit_intercept": "True", "max_iter": 5000, "penalty": "elasticnet", "l1_ratio": 0.3, "solver": "saga"},
+      "why": "history: best family; try elasticnet for feature selection",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 5, "iterations": 100, "l2_leaf_reg": 1.0, "learning_rate": 0.09},
+      "why": "common: lower l2_leaf_reg improves; refine best catboost",
+      "source": "common"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 4, "iterations": 150, "l2_leaf_reg": 2.0, "learning_rate": 0.05},
+      "why": "history: explore lower depth with moderate regularization",
+      "source": "history"
+    }
+  ]
+}
+```

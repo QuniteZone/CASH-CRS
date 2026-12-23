@@ -1,0 +1,80 @@
+```json
+{
+  "analysis": "Xgboost dominates (30 evals, best loss 0.10). Libsvm_svc competitive. Refining xgboost around best config; exploring libsvm_svc and catboost.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 500,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "why": "history: best family; n_estimators=500 untested at this exact config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 3.5,
+        "n_estimators": 400,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "why": "history: best family; min_child_weight=3.5 untested, between 3 and 4",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 400,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "history: best family; subsample=0.85 with n_estimators=400 untested",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 10.0,
+        "gamma": 0.002,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.001
+      },
+      "why": "history: libsvm_svc best loss 0.1042; gamma=0.002 untested",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 800,
+        "l2_leaf_reg": 0.8,
+        "learning_rate": 0.015
+      },
+      "why": "history: catboost 2nd best family; iterations=800 untested at depth=5",
+      "source": "history"
+    }
+  ]
+}
+```

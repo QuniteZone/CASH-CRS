@@ -1,0 +1,35 @@
+{
+  "analysis": "linear_model dominates (best loss 0.2358). Refining C around 0.25 and trying elasticnet penalty. Exploring untried NB families.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: fine-tune C near best 0.25",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.26, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: fine-tune C near best 0.25",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.25, "fit_intercept": "True", "max_iter": 5000, "penalty": "elasticnet", "l1_ratio": 0.3, "solver": "saga"},
+      "why": "history: try elasticnet penalty at best C",
+      "source": "history"
+    },
+    {
+      "model": "bernoulli_nb",
+      "hyperparameters": {"alpha": 0.5, "fit_prior": "True"},
+      "why": "explore: untried family, moderate alpha",
+      "source": "explore"
+    },
+    {
+      "model": "multinomial_nb",
+      "hyperparameters": {"alpha": 0.5, "fit_prior": "True"},
+      "why": "explore: untried family, moderate alpha",
+      "source": "explore"
+    }
+  ]
+}

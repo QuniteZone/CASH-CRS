@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "xgboost and lightgbm dominate. Refining around best configs: xgb depth14/1500est, lgbm leaves120/150est. Exploring gradient_boosting and liblinear_svc.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 14,
+        "min_child_weight": 0.5,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "history: best config, extend n_estimators further",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.04,
+        "max_depth": 14,
+        "min_child_weight": 0.5,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "history: lower lr with more trees may improve",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 150,
+        "num_leaves": 130,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: best lgbm, try num_leaves between 120-140",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 14,
+        "min_samples_leaf": 5,
+        "n_estimators": 1500,
+        "subsample": 0.8
+      },
+      "why": "explore: untested family, mirror xgb best params",
+      "source": "explore"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "loss": "squared_hinge",
+        "penalty": "l2"
+      },
+      "why": "explore: untested linear model for this dataset",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,77 @@
+{
+  "analysis": "Catboost dominates (best MAE 0.0015). Refining around best config: border_count=200, depth 6-7, lr~0.03, l2~3-4. HGB close second.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.03
+      },
+      "why": "history: best config with slightly lower l2_leaf_reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 3.5,
+        "learning_rate": 0.025
+      },
+      "why": "history: best config with lower lr to refine",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 3.5,
+        "learning_rate": 0.03
+      },
+      "why": "history: best config with higher border_count",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "early_stopping": "auto",
+        "l2_regularization": 0.15,
+        "learning_rate": 0.025,
+        "loss": "squared_error",
+        "max_bins": 255,
+        "max_depth": 7,
+        "max_iter": 2000,
+        "max_leaf_nodes": 127,
+        "min_samples_leaf": 3,
+        "n_iter_no_change": 10,
+        "validation_fraction": 0.1
+      },
+      "why": "history: HGB close 2nd; try lr=0.025 with l2=0.15",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "early_stopping": "auto",
+        "l2_regularization": 0.2,
+        "learning_rate": 0.025,
+        "loss": "squared_error",
+        "max_bins": 255,
+        "max_depth": 7,
+        "max_iter": 2000,
+        "max_leaf_nodes": 255,
+        "min_samples_leaf": 3,
+        "n_iter_no_change": 10,
+        "validation_fraction": 0.1
+      },
+      "why": "history: HGB with more leaf nodes for capacity",
+      "source": "history"
+    }
+  ]
+}

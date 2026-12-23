@@ -1,0 +1,74 @@
+```json
+{
+  "analysis": "Best families are catboost and mlp (both mse=0.0000, mae=0.0015). Proposing refinements around their best configs plus one lightgbm exploration.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 135,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.5,
+        "learning_rate": 0.042
+      },
+      "why": "history: refine best catboost with more iterations",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 140,
+        "depth": 7,
+        "iterations": 1900,
+        "l2_leaf_reg": 7.0,
+        "learning_rate": 0.045
+      },
+      "why": "history: explore lower l2_reg near best config",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "hidden_layer_depth": 3,
+        "learning_rate_init": 0.0002,
+        "max_iter": 1000,
+        "num_nodes_per_layer": 512
+      },
+      "why": "history: wider layers with lower lr from best mlp",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.00001,
+        "hidden_layer_depth": 4,
+        "learning_rate_init": 0.0004,
+        "max_iter": 1000,
+        "num_nodes_per_layer": 256
+      },
+      "why": "history: deeper net with lower alpha regularization",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.015,
+        "max_depth": 7,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 100,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.9,
+        "subsample": 0.8
+      },
+      "why": "history: lower lr and more leaves for lightgbm",
+      "source": "history"
+    }
+  ]
+}
+```

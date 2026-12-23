@@ -1,0 +1,89 @@
+{
+  "analysis": "Lightgbm best (6.4166). Refining around trial 46 with small param tweaks; xgboost terrain suggests depth 10; trying mlp.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_samples": 20,
+        "n_estimators": 1100,
+        "num_leaves": 100,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.6,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: refine best trial 46, lower lr, fewer min_child",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.065,
+        "max_depth": 5,
+        "min_child_samples": 25,
+        "n_estimators": 1200,
+        "num_leaves": 110,
+        "reg_alpha": 0.04,
+        "reg_lambda": 0.55,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: more trees + slightly more leaves around best",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.065,
+        "max_depth": 5,
+        "min_child_samples": 25,
+        "n_estimators": 1000,
+        "num_leaves": 90,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.6,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: vary colsample/leaves/subsample near best",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0003,
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_weight": 4.0,
+        "n_estimators": 1200,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "Local: terrain says depth 10 better; lower lr to offset",
+      "source": "local"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 256,
+        "hidden_layer_depth": 3,
+        "learning_rate_init": 0.001,
+        "max_iter": 500,
+        "num_nodes_per_layer": 128
+      },
+      "why": "Explore: untried family, moderate network for tabular",
+      "source": "explore"
+    }
+  ]
+}

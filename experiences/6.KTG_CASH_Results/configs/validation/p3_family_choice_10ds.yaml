@@ -1,0 +1,65 @@
+# =====================================================================
+# P3 初步验证：把“深化哪个族”的决策权交给 LLM（v5 族仲裁），50 次评估
+# =====================================================================
+# 与 P0（terrain + LLM）唯一的差别：second_stage.llm_family_choice=true。
+#
+# 背景证据（P0，2dplanes-cls）：
+#   40 个 LLM 候选里，21 个 same_family 全部落在首轮锁定的族（catboost，
+#   十轮不变），9 个 cross_family 全部落在同一个族（lightgbm，十轮不变）。
+#   LLM 只对 10 个 explore 候选有真正的族决策权。
+#
+# v5 打开后：
+#   1. history 里新增 family_leaderboard（每族 n / best / median / last3 /
+#      收缩后 score），LLM 第一次能看到“哪个族实际更好”；
+#   2. LLM 用 same_family_choice 指定下一轮深化哪个族，可逐轮切换；
+#   3. 候选自报的 family 不再被强制覆写，跨族候选可每轮选不同的族；
+#   4. 防御：同一个族连续深化 ≥3 轮时强制换到排行榜下一名。
+#
+# 单变量：temperature 保持 0.2（与 P0 相同），检索档保持 default（与 P0
+# 相同），预算 50，数据集与 P0 完全一致（同一批 10 个）。
+#
+# 启动：
+#   set -a; source Config/.env.local; set +a
+#   python experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/6.KTG_CASH_Results/configs/validation/p3_family_choice_10ds.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/6.KTG_CASH_Results/runs \
+#       --results-dir experiences/6.KTG_CASH_Results/results/ktg_p3_family_choice_10ds \
+#       --methods KTG-CASH --workers 10 --include-llm --confirm-llm-cost
+# =====================================================================
+
+experiment: ktg_p3_family_choice_10ds
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    - 2dplanes-cls
+    - cpu_act_761
+    - qsar-oral
+    - raisin
+    - obesity
+    - house_16H_574
+    - concrete_compressive_strength_44959
+    - seoul-bike
+    - beijing-pm25
+    - appliances-energy
+
+default_methods:
+  - KTG-CASH
+
+llm_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 50
+    timeout_seconds: 3600
+    profile: default
+    overrides:
+      - runtime.model_threads=1
+      # 与 P0 相同的第二阶段设置
+      - second_stage.policy=terrain
+      - second_stage.require_llm=true
+      # 本臂唯一变量
+      - second_stage.llm_family_choice=true

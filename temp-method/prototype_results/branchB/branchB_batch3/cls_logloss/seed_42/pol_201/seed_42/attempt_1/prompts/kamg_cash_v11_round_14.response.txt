@@ -1,0 +1,71 @@
+{
+  "analysis": "Catboost dominates (best MSE 17.17). Refining around lr=0.04, l2=3, depth=10. Trying 2 catboost variants + 1 lightgbm + 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 1500,
+        "l2_leaf_reg": 3.5,
+        "learning_rate": 0.04
+      },
+      "why": "History: best config with l2 slightly higher",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 1500,
+        "l2_leaf_reg": 2.5,
+        "learning_rate": 0.045
+      },
+      "why": "History: explore lr=0.045 with lower l2",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 10,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 127,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: lower reg_lambda for lgbm tuning",
+      "source": "history"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "loss": "square",
+        "max_depth": 3,
+        "n_estimators": 500
+      },
+      "why": "Explore: untested family, square loss for regression",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0001,
+        "eta0": 0.01,
+        "learning_rate": "optimal",
+        "loss": "squared_error",
+        "penalty": "l2",
+        "max_iter": 5000
+      },
+      "why": "Explore: untested family, optimal lr schedule",
+      "source": "explore"
+    }
+  ]
+}

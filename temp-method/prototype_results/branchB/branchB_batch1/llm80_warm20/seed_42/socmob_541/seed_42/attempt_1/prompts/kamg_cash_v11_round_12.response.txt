@@ -1,0 +1,75 @@
+{
+  "analysis": "Catboost dominates (best MSE 151). Refining around best config (depth=2, lr~0.048, l2~0.02). Trying 3 catboost + 2 lightgbm.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.015,
+        "learning_rate": 0.048
+      },
+      "why": "History: best l2~0.02, best lr~0.048; try l2=0.015",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.025,
+        "learning_rate": 0.047
+      },
+      "why": "History: best l2~0.02, best lr~0.048; try lr=0.047",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.012,
+        "learning_rate": 0.049
+      },
+      "why": "History: fine-tune l2 and lr around best region",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1,
+        "extra_trees": "False",
+        "learning_rate": 0.048,
+        "max_depth": 2,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 4,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.5
+      },
+      "why": "History: lightgbm best 569; tune lr to match catboost",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 2,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 4,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.5
+      },
+      "why": "History: explore lower lr and colsample for lightgbm",
+      "source": "history"
+    }
+  ]
+}

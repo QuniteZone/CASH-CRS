@@ -1,0 +1,35 @@
+{
+  "analysis": "libsvm_svc dominates history (best loss 0.0917). Focusing 3 configs on refining C/gamma around the best; 2 exploratory.",
+  "configs": [
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 4.5, "gamma": 0.0035, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "history: refine C between best 4.0 and 5.0",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 3.8, "gamma": 0.0032, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "history: fine-tune around best C=4,gamma=0.0035",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 4.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "history: best C=4 with slightly lower gamma",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 4.0, "gamma": 0.0035, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.0001},
+      "why": "history: best config with tighter tol",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"depth": 4, "iterations": 500, "learning_rate": 0.03, "l2_leaf_reg": 5.0, "border_count": 128},
+      "why": "explore: catboost best 0.1333, try deeper tuning",
+      "source": "explore"
+    }
+  ]
+}

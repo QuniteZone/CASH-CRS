@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.4855, C~0.232). Refining C around optimum and trying elasticnet variations; exploring liblinear_svc with tuned C.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.231, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C just below current best 0.232",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.232, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: best C with alternative solver",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.232, "fit_intercept": "True", "l1_ratio": 0.2, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: elasticnet with low l1_ratio untested at best C",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.232, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: transfer best C to liblinear_svc",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.232, "fit_intercept": "True", "l1_ratio": 0.05, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: elasticnet near pure l2 at best C",
+     "source": "history"}
+  ]
+}
+```

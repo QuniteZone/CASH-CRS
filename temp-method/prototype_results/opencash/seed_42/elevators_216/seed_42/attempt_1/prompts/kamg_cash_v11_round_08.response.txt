@@ -1,0 +1,72 @@
+```json
+{
+  "analysis": "Best families: catboost (27 evals, many at 0.0015 mae) and mlp (2 evals, 0.0015 mae). Refining both; exploring gradient_boosting.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 135,
+        "depth": 7,
+        "iterations": 1900,
+        "l2_leaf_reg": 8.0,
+        "learning_rate": 0.044
+      },
+      "why": "history: refine best catboost region with more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 140,
+        "depth": 7,
+        "iterations": 1850,
+        "l2_leaf_reg": 8.5,
+        "learning_rate": 0.043
+      },
+      "why": "history: fine-tune around best catboost config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 130,
+        "depth": 7,
+        "iterations": 1950,
+        "l2_leaf_reg": 7.5,
+        "learning_rate": 0.046
+      },
+      "why": "history: explore slightly higher lr and lower reg",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "early_stopping": "valid",
+        "hidden_layer_depth": 3,
+        "learning_rate_init": 0.0003,
+        "max_iter": 1000,
+        "num_nodes_per_layer": 256
+      },
+      "why": "history: lower lr and more iters to refine best MLP",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.025,
+        "loss": "squared_error",
+        "max_depth": 7,
+        "max_features": 0.7,
+        "min_samples_leaf": 1,
+        "n_estimators": 1800,
+        "subsample": 0.8
+      },
+      "why": "history: extend trial 60 with more trees and lower lr",
+      "source": "history"
+    }
+  ]
+}
+```

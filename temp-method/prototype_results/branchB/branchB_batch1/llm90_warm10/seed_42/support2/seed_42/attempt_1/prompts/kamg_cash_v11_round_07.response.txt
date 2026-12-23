@@ -1,0 +1,79 @@
+{
+  "analysis": "Random forest dominates (best loss 0.4586). Exploring RF variations around best config + lightgbm/catboost refinements.",
+  "configs": [
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "n_estimators": 1000
+      },
+      "why": "History: best RF config with more trees for stability",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 3,
+        "n_estimators": 300
+      },
+      "why": "History: vary min_samples_split around best config",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.55,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "n_estimators": 300
+      },
+      "why": "History: fine-tune max_features between 0.5 and 0.6",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.005,
+        "max_depth": 5,
+        "min_child_samples": 10,
+        "n_estimators": 1000,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "History: best LGBM config with more estimators",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 500,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.01
+      },
+      "why": "Common: higher l2_reg and lower lr for catboost",
+      "source": "common"
+    }
+  ]
+}

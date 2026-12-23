@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 16.89). Fine-tuning l2_leaf_reg and learning_rate around best config. Exploring lightgbm and kNN.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.5, "learning_rate": 0.047},
+      "why": "history: lr 0.046 best; try 0.047 nearby",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.45, "learning_rate": 0.045},
+      "why": "history: l2 2.5 best; try 2.45 nearby",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.55, "learning_rate": 0.045},
+      "why": "history: l2 2.5 best; try 2.55 nearby",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.045, "max_depth": 10, "min_child_samples": 5, "n_estimators": 2000, "num_leaves": 127, "reg_alpha": 1e-08, "reg_lambda": 0.5, "subsample": 0.8, "subsample_freq": 1},
+      "why": "history: lightgbm best 26.09; tune lr to 0.045",
+      "source": "history"
+    },
+    {
+      "model": "k_nearest_neighbors",
+      "hyperparameters": {"n_neighbors": 10, "p": "2", "weights": "distance"},
+      "why": "explore: untried family; distance-weighted kNN",
+      "source": "explore"
+    }
+  ]
+}
+```

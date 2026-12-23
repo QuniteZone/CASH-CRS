@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.2358). Fine-tuning C around 0.25 with newton-cholesky; exploring liblinear_svc and ridge variants.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.242, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+      "why": "history: fine-tune C near best 0.25 with best solver",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.248, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+      "why": "history: fine-tune C near best 0.25 with best solver",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.25, "fit_intercept": "True", "l1_ratio": 0.05, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: explore low l1_ratio elasticnet near best C",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 0.3, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+      "why": "history: interpolate C between 0.25 and 0.5 for svc",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 0.015, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+      "why": "history: explore alpha between 0.01 and 0.02",
+      "source": "history"
+    }
+  ]
+}
+```

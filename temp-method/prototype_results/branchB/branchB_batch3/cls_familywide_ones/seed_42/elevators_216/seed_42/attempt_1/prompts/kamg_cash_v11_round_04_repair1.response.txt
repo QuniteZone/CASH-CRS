@@ -1,0 +1,75 @@
+```json
+{
+  "analysis": "Catboost dominates (best 10 all catboost, mae=0.0015). Refining around best trial 41. One xgboost and one lightgbm exploration.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 1100,
+        "l2_leaf_reg": 9.0,
+        "learning_rate": 0.05
+      },
+      "why": "History: refine best trial 41 with slight reg/iter bump",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 140,
+        "depth": 7,
+        "iterations": 950,
+        "l2_leaf_reg": 7.5,
+        "learning_rate": 0.058
+      },
+      "why": "History: explore between trials 41 and 36",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 1300,
+        "l2_leaf_reg": 5.5,
+        "learning_rate": 0.048
+      },
+      "why": "History: more iters + lower reg near best region",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.015,
+        "max_depth": 7,
+        "min_child_weight": 7.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.02,
+        "reg_lambda": 0.8,
+        "subsample": 0.7
+      },
+      "why": "Explore: adjust xgb around trial 39 with lower lambda",
+      "source": "explore"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.05,
+        "max_depth": 7,
+        "min_child_samples": 15,
+        "n_estimators": 1200,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8
+      },
+      "why": "Explore: lightgbm with settings similar to best catboost",
+      "source": "explore"
+    }
+  ]
+}
+```

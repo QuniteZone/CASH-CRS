@@ -1,0 +1,80 @@
+```json
+{
+  "analysis": "XGBoost dominates (best loss 0.2712). CatBoost second (0.2516). Exploring XGBoost/CatBoost refinements plus 2 new families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 500,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "why": "History: best family; n_est=500 untested at these params",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.8,
+        "gamma": 0.05
+      },
+      "why": "History: best family; small gamma untested",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.6
+      },
+      "why": "History: best family; colsample 0.6 untested",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 4,
+        "iterations": 700,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.015
+      },
+      "why": "History: 2nd best family; lower l2 untested here",
+      "source": "history"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "algorithm": "SAMME",
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "n_estimators": 500
+      },
+      "why": "Explore: untested family; moderate depth and rate",
+      "source": "explore"
+    }
+  ]
+}
+```

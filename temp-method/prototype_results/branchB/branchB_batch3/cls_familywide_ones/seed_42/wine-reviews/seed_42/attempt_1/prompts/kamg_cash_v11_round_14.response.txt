@@ -1,0 +1,84 @@
+{
+  "analysis": "XGBoost dominates (best=6.4091). Local terrain suggests max_depth 10-23 may help. LightGBM is close second. Trying xgb refinements + 1 lightgbm + 1 explore.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 10,
+        "min_child_weight": 4,
+        "n_estimators": 1800,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 6,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says max_depth 10-23 better (+0.162)",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 4,
+        "n_estimators": 1800,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 7,
+        "subsample": 0.9
+      },
+      "why": "history: refine reg_lambda between 6(best) and 8",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.58,
+        "gamma": 0.0003,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 4,
+        "n_estimators": 1800,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 6,
+        "subsample": 0.9
+      },
+      "why": "history: explore colsample between 0.55 and 0.61",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 1800,
+        "num_leaves": 100,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: lightgbm best 6.4161; try subsample 0.85",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.035,
+        "loss": "squared_error",
+        "max_depth": 5,
+        "n_estimators": 1800,
+        "subsample": 0.9
+      },
+      "why": "explore: GB got 6.4589 once; tune to match xgb",
+      "source": "explore"
+    }
+  ]
+}

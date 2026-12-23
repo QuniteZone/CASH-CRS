@@ -1,0 +1,25 @@
+{
+  "analysis": "libsvm_svc is best family (loss 0.0896). Exploring C/gamma around best config; lightgbm as secondary.",
+  "configs": [
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 100.0, "gamma": 0.005, "kernel": "rbf", "max_iter": 2000, "shrinking": "True", "tol": 0.001},
+     "why": "history: best C=100; explore higher gamma from 0.002",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 200.0, "gamma": 0.002, "kernel": "rbf", "max_iter": 2000, "shrinking": "True", "tol": 0.001},
+     "why": "history: interpolate C between 100 and 300",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 100.0, "gamma": 0.0015, "kernel": "rbf", "max_iter": 2000, "shrinking": "True", "tol": 0.001},
+     "why": "history: fine-tune gamma near best 0.002",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5667, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 20, "n_estimators": 300, "num_leaves": 150, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.75, "subsample_freq": 1},
+     "why": "history: explore subsample 0.75 near best 0.8",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 10.0, "dual": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "explore: untested linear SVC family",
+     "source": "explore"}
+  ]
+}

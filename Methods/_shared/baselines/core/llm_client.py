@@ -226,6 +226,18 @@ def call_llm(
         request_kwargs["max_tokens"] = max_tokens
     if seed is not None:
         request_kwargs["seed"] = seed
+    # 可选：通过环境变量为 qwen4 等模型传递 OpenAI 兼容的额外请求字段
+    # （例如 {"chat_template_kwargs": {"enable_thinking": false}} 关闭思考）。
+    # 默认未设置时行为完全不变，不影响现有实验。
+    extra_body_raw = os.environ.get("CASH_LLM_EXTRA_BODY_JSON", "").strip()
+    if extra_body_raw:
+        try:
+            extra_body = json.loads(extra_body_raw)
+        except json.JSONDecodeError as exc:
+            raise LLMClientError(f"CASH_LLM_EXTRA_BODY_JSON 不是合法 JSON: {exc}")
+        if not isinstance(extra_body, dict):
+            raise LLMClientError("CASH_LLM_EXTRA_BODY_JSON 必须是 JSON 对象")
+        request_kwargs["extra_body"] = extra_body
 
     last_error: Optional[Exception] = None
     for attempt in range(1, max_retries + 1):

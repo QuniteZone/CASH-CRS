@@ -1,0 +1,89 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.2244). Refining around trial 93's config with small parameter tweaks; exploring xgboost and catboost.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 175,
+        "num_leaves": 120,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 93 best at subsample=0.75; try 0.7",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 175,
+        "num_leaves": 120,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.6,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "history: best config with reg_lambda 0.5→0.6",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 175,
+        "num_leaves": 115,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "history: best config with num_leaves 120→115",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0,
+        "learning_rate": 0.05,
+        "max_depth": 14,
+        "min_child_weight": 0.5,
+        "n_estimators": 1500,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "history: trial 75 config; explore subsample 0.75",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1000,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.025
+      },
+      "why": "history: catboost best ~0.239; refine lr 0.02→0.025",
+      "source": "history"
+    }
+  ]
+}
+```

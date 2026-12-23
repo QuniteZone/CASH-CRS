@@ -1,0 +1,76 @@
+{
+  "analysis": "Best families are xgboost (trial 12) and lightgbm (trial 83). Proposing refinements around both, plus one catboost and one untried family.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 150,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "History: refine best trial 12 with more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "gamma": 0.0,
+        "learning_rate": 0.06,
+        "max_depth": 4,
+        "min_child_weight": 1.3,
+        "n_estimators": 400,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.75
+      },
+      "why": "History: interpolate between trials 12 and 82",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 3,
+        "min_child_samples": 10,
+        "n_estimators": 1000,
+        "num_leaves": 25,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: extend best lightgbm with more trees",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 1000,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.03
+      },
+      "why": "History: refine trial 84 with lower l2 and more iters",
+      "source": "history"
+    },
+    {
+      "model": "lda",
+      "hyperparameters": {
+        "shrinkage": "auto",
+        "tol": 0.0001
+      },
+      "why": "Explore: untried family, simple linear boundary",
+      "source": "explore"
+    }
+  ]
+}

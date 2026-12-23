@@ -1,0 +1,73 @@
+```json
+{
+  "analysis": "XGBoost dominates (best MSE 206.6). Refining reg_alpha, subsample, and learning_rate around best config; trying 2 untested families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.035,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "history: fine-tune reg_alpha between best 0.03 and 0.04",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.03,
+        "reg_lambda": 1.0,
+        "subsample": 0.46
+      },
+      "why": "history: best reg_alpha=0.03 with subsample 0.46",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.275,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.03,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "history: lr=0.275 with best reg_alpha=0.03",
+      "source": "history"
+    },
+    {
+      "model": "k_nearest_neighbors",
+      "hyperparameters": {
+        "n_neighbors": 10,
+        "p": 2,
+        "weights": "distance"
+      },
+      "why": "explore: untested family, distance-weighted KNN",
+      "source": "explore"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "fit_intercept": "True"
+      },
+      "why": "explore: untested family, simple linear baseline",
+      "source": "explore"
+    }
+  ]
+}
+```

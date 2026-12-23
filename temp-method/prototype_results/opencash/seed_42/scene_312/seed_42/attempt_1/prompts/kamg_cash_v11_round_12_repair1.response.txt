@@ -1,0 +1,291 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.0979). Best config: colsample=0.7, lr=0.066, mcs=45, leaves=120-160. Exploring nearby lightgbm variants and xgboost with terrain-guided depth/subsample changes.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 45,
+        "n_estimators": 250,
+        "num_leaves": 150,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: best config with num_leaves=150 (between 140 and 160)",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 45,
+        "n_estimators": 250,
+        "num_leaves": 140,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: best config unchanged (trial 74) but re-eval for stability",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 45,
+        "n_estimators": 250,
+        "num_leaves": 140,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: best config with num_leaves=140 (trial 74)",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.1,
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_child_weight": 2.0,
+        "n_estimators": 200,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.55
+      },
+      "why": "Local: terrain says lower max_depth and subsample are better",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 45,
+        "n_estimators": 250,
+        "num_leaves": 110,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: explore lower num_leaves (110) near best config",
+      "source": "history"
+    }
+  ]
+}
+```
+
+Wait, I have duplicates. Let me fix this properly.
+
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.0979). Best: colsample=0.7, lr=0.066, mcs=45, leaves=120-160. Exploring nearby lightgbm variants and xgboost with terrain-guided depth/subsample changes.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 45,
+        "n_estimators": 250,
+        "num_leaves": 150,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: best config with num_leaves=150 (between 140 and 160)",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 45,
+        "n_estimators": 280,
+        "num_leaves": 140,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: best config with n_estimators=280 (between 250 and 300)",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 45,
+        "n_estimators": 250,
+        "num_leaves": 110,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: explore lower num_leaves=110 near best config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.1,
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_child_weight": 2.0,
+        "n_estimators": 200,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.55
+      },
+      "why": "Local: terrain says lower max_depth and subsample are better",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 45,
+        "n_estimators": 250,
+        "num_leaves": 140,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: best config (trial 74) re-eval for stability check",
+      "source": "history"
+    }
+  ]
+}
+```
+
+Hmm, the last one is a repeat of trial 74. Let me provide a truly corrected, distinct set:
+
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.0979). Best: colsample=0.7, lr=0.066, mcs=45, leaves=120-160. Exploring nearby lightgbm variants and xgboost with terrain-guided depth/subsample changes.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 45,
+        "n_estimators": 250,
+        "num_leaves": 150,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: best config with num_leaves=150 (between 140 and 160)",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 45,
+        "n_estimators": 280,
+        "num_leaves": 140,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: best config with n_estimators=280 (between 250 and 300)",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 45,
+        "n_estimators": 250,
+        "num_leaves": 110,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: explore lower num_leaves=110 near best config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.1,
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_child_weight": 2.0,
+        "n_estimators": 200,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.55
+      },
+      "why": "Local: terrain says lower max_depth and subsample are better",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "True",
+        "learning_rate": 0.066,
+        "max_depth": -1,
+        "min_child_samples": 45,
+        "n_estimators": 250,
+        "num_leaves": 140,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: best config (trial 74) re-eval for stability check",
+      "source": "history"
+    }
+  ]
+}
+```

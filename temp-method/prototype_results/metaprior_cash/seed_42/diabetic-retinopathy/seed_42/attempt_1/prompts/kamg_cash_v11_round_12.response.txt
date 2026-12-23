@@ -1,0 +1,68 @@
+{
+  "analysis": "linear_model (elasticnet saga) dominates with log_loss ~0.487; ridge is 2nd. Refining around best linear_model and ridge configs.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.55,
+        "fit_intercept": "True",
+        "l1_ratio": 0.03,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: fine-tune C and l1_ratio near best (0.5, 0.01)",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.45,
+        "fit_intercept": "True",
+        "l1_ratio": 0.03,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: explore C=0.45 with low l1_ratio near best",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.5,
+        "fit_intercept": "True",
+        "l1_ratio": 0.01,
+        "max_iter": 10000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: more iterations may improve convergence",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {
+        "alpha": 0.2,
+        "fit_intercept": "True",
+        "solver": "auto",
+        "tol": 0.0001
+      },
+      "why": "history: refine alpha between 0.1 and 0.3 (best 0.3)",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.5,
+        "fit_intercept": "True",
+        "l1_ratio": 0.01,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "newton-cholesky"
+      },
+      "why": "explore: try newton-cholesky solver for better fit",
+      "source": "explore"
+    }
+  ]
+}

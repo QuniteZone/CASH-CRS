@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Ridge (best loss 0.6084) and linear_model (best loss 0.4876) dominate. Refining both families; exploring liblinear_svc.",
+  "configs": [
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.018, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "history: fine-tune alpha near best 0.02",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.022, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "history: fine-tune alpha near best 0.02",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.45, "fit_intercept": "True", "l1_ratio": 0.3, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: refine C between 0.4 and 0.5",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.28, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: refine l1_ratio near best 0.3",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.5, "dual": "False", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "explore: liblinear_svc unexplored at low C",
+     "source": "explore"}
+  ]
+}
+```

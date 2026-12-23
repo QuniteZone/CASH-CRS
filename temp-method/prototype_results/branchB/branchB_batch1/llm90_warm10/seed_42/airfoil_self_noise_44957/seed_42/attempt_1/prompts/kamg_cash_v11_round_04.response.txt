@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.21). Refining around best config with depth 9-10, lr ~0.015, l2 ~0.5. Trying 2 other families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 233, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.4, "learning_rate": 0.016},
+      "why": "History: refine best config, lower l2, higher lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 233, "depth": 10, "iterations": 2000, "l2_leaf_reg": 0.5, "learning_rate": 0.015},
+      "why": "History: depth 10 was close; combine with best lr/l2",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 233, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.3, "learning_rate": 0.017},
+      "why": "History: explore lower l2 and slightly higher lr",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.7, "gamma": 0.01, "learning_rate": 0.02, "max_depth": 8, "min_child_weight": 3, "n_estimators": 2000, "reg_alpha": 0.01, "reg_lambda": 3, "subsample": 0.9},
+      "why": "History: xgb best at 2.97; tune depth/lr/regularization",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 0.5, "fit_intercept": "True", "solver": "auto"},
+      "why": "Explore: untried linear model, low alpha for small data",
+      "source": "explore"
+    }
+  ]
+}

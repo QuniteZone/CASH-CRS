@@ -1,0 +1,91 @@
+```json
+{
+  "analysis": "xgboost and lightgbm dominate. Terrain says all single-param moves from xgb best are worse; try multi-param combos and lightgbm refinements.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 0.5,
+        "n_estimators": 600,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.75
+      },
+      "why": "history: trial32 best xgb; reduce n_estimators to 600",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_weight": 0.5,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "why": "local: depth 10 with more trees; terrain notes interaction",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 14,
+        "min_child_weight": 0.3,
+        "n_estimators": 800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "why": "history: best trial37; lower min_child_weight to 0.3",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 200,
+        "num_leaves": 100,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: best lgbm trial33; lower min_child_samples",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 150,
+        "num_leaves": 120,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: trial33/40 suggest fewer trees + more leaves",
+      "source": "history"
+    }
+  ]
+}
+```

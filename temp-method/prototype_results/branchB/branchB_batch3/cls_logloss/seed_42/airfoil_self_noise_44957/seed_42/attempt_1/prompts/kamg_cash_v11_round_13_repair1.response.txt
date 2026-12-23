@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.2983). Refining around best config with slight parameter variations; trying untested families sgd and decision_tree.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 194, "depth": 9, "iterations": 1380, "l2_leaf_reg": 1.02, "learning_rate": 0.0184},
+     "why": "history: fine-tune around best trial 73",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 196, "depth": 9, "iterations": 1360, "l2_leaf_reg": 1.04, "learning_rate": 0.0182},
+     "why": "history: explore nearby region of best",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 192, "depth": 9, "iterations": 1400, "l2_leaf_reg": 1.0, "learning_rate": 0.0186},
+     "why": "history: vary border_count and lr",
+     "source": "history"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.0001, "eta0": 0.01, "loss": "squared_error", "penalty": "l2"},
+     "why": "explore: untested family for regression",
+     "source": "explore"},
+    {"model": "decision_tree",
+     "hyperparameters": {"criterion": "squared_error", "max_depth": 15, "max_leaf_nodes": 100, "min_samples_leaf": 3},
+     "why": "explore: untested family, tuned params",
+     "source": "explore"}
+  ]
+}
+```

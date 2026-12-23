@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Best families: sgd (0.2489), linear_model (0.2533), lda (0.2576). Exploring sgd l1 variants, linear_model elasticnet tuning, and untried families.",
+  "configs": [
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.0005, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l1", "tol": 0.01},
+     "why": "history: best sgd used l1; try lower alpha",
+     "source": "history"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.002, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l1", "tol": 0.01},
+     "why": "history: best sgd used l1; try higher alpha",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.3, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: best linear_model; tune C and l1_ratio",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 2.0, "fit_intercept": "True", "l1_ratio": 0.1, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: best linear_model; explore C and l1_ratio",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"learning_rate": 0.05, "max_depth": 3, "n_estimators": 200, "subsample": 0.8},
+     "why": "explore: untried family; boosting may help",
+     "source": "explore"}
+  ]
+}
+```

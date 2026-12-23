@@ -1,0 +1,71 @@
+{
+  "analysis": "Catboost dominates (best loss 0.4597-0.4603). Extra_trees close (0.4596). Exploring catboost refinements and extra_trees variations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 350,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.042
+      },
+      "why": "History: fine-tune lr/iter around best catboost region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 280,
+        "l2_leaf_reg": 5.5,
+        "learning_rate": 0.048
+      },
+      "why": "History: interpolate between best trials 53 and 48",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 400,
+        "l2_leaf_reg": 6.0,
+        "learning_rate": 0.038
+      },
+      "why": "History: lower lr with more iters, higher reg",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.85,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 30,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 500
+      },
+      "why": "History: trial 54 best ET; push split higher",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "max_iter": 300,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 10,
+        "l2_regularization": 0.1,
+        "early_stopping": "True",
+        "n_iter_no_change": 10
+      },
+      "why": "Explore: untested family, similar to catboost success",
+      "source": "explore"
+    }
+  ]
+}

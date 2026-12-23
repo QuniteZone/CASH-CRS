@@ -1,0 +1,80 @@
+```json
+{
+  "analysis": "Best: xgboost(6.42) & catboost(6.46). Local terrain suggests xgboost max_depth→10-23. Catboost/lightgbm refinements around best.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.063,
+        "max_depth": 10,
+        "min_child_weight": 4.0,
+        "n_estimators": 1000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says max_depth 5→10-23 is better (+0.162)",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "history: lower lr with more trees around best config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 1000,
+        "l2_leaf_reg": 8.4,
+        "learning_rate": 0.05
+      },
+      "why": "history: refine best catboost with more iters, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 800,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.06
+      },
+      "why": "history: explore depth=8 with moderate reg, near best",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.08,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 800,
+        "num_leaves": 128,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.7
+      },
+      "why": "history: refine lightgbm with lower lr, more trees",
+      "source": "history"
+    }
+  ]
+}
+```

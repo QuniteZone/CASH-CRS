@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "LDA (best loss 0.2576) and SGD (0.2620) are top families. Exploring SGD variations and untested linear_model/ridge families.",
+  "configs": [
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.0008, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.01},
+     "why": "History: fine-tune alpha near best 0.001",
+     "source": "history"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.001, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.001},
+     "why": "History: try tighter tol on best SGD config",
+     "source": "history"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.001, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l1", "tol": 0.01},
+     "why": "History: test l1 penalty on best SGD config",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 1, "fit_intercept": "True", "penalty": "l2", "solver": "lbfgs", "max_iter": 1000},
+     "why": "Explore: untested family, similar to LDA",
+     "source": "explore"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 1, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "Explore: untested family, simple baseline",
+     "source": "explore"}
+  ]
+}
+```

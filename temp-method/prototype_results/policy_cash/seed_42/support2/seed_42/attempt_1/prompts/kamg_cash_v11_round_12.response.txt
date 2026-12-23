@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best loss 0.4570). Refining around depth=6, lr~0.055, l2~10-15. Trying lightgbm and xgboost for diversity.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 200, "l2_leaf_reg": 11.0, "learning_rate": 0.055},
+     "why": "History: best region l2~10-15, lr~0.055; fine-tune l2",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 250, "l2_leaf_reg": 12.0, "learning_rate": 0.055},
+     "why": "History: best region; try more iters with l2=12",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 180, "l2_leaf_reg": 13.0, "learning_rate": 0.055},
+     "why": "History: explore fewer iters with l2=13, lr=0.055",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.7, "extra_trees": "False", "learning_rate": 0.04, "max_depth": 6, "min_child_samples": 15, "n_estimators": 350, "num_leaves": 45, "reg_alpha": 0.01, "reg_lambda": 1, "subsample": 0.8},
+     "why": "History: lightgbm close to catboost; try num_leaves=45",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.55, "gamma": 0, "learning_rate": 0.025, "max_depth": 20, "min_child_weight": 1.2, "n_estimators": 80, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.7},
+     "why": "Local: terrain says raise depth, lower n_est; combine",
+     "source": "local"}
+  ]
+}

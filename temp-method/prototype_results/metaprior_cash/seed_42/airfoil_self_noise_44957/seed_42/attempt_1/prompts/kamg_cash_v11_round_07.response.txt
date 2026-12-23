@@ -1,0 +1,78 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.2883). Refining around best config (depth=10, lr=0.014, l2=1.0, iter=2000). Trying 3 catboost variants + 2 exploratory.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 235,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.9,
+        "learning_rate": 0.014
+      },
+      "why": "History: best config with slightly lower l2_leaf_reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 235,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.013
+      },
+      "why": "History: best config with slightly lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 240,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.014
+      },
+      "why": "History: best config with higher border_count",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.01,
+        "max_depth": 10,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "Explore: lower lr, deeper, fewer min_child",
+      "source": "explore"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "early_stopping": "auto",
+        "l2_regularization": 0.05,
+        "learning_rate": 0.01,
+        "loss": "squared_error",
+        "max_bins": 255,
+        "max_depth": 10,
+        "max_iter": 2000,
+        "max_leaf_nodes": 127,
+        "min_samples_leaf": 3,
+        "n_iter_no_change": 10,
+        "validation_fraction": 0.1
+      },
+      "why": "Explore: lower lr, more leaves, fewer min_leaf",
+      "source": "explore"
+    }
+  ]
+}
+```

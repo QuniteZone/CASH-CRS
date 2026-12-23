@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "LDA (best loss 0.5703) and catboost (best 0.5987) lead. Refining both; exploring linear_model and sgd variants.",
+  "configs": [
+    {
+      "model": "lda",
+      "hyperparameters": {"shrinkage": "auto", "tol": 0.0001},
+      "why": "history: best config; tighter tol may improve",
+      "source": "history"
+    },
+    {
+      "model": "lda",
+      "hyperparameters": {"shrinkage": "manual", "shrinkage_factor": 0.15, "tol": 0.001},
+      "why": "history: manual shrinkage unexplored at low factor",
+      "source": "explore"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 200, "l2_leaf_reg": 3.0, "learning_rate": 0.06},
+      "why": "common: lower l2_reg and lr improve; history: depth 6 best",
+      "source": "common"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.5, "penalty": "l2", "solver": "lbfgs", "max_iter": 5000},
+      "why": "explore: untried family; LDA success suggests linear models",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.001, "loss": "log_loss", "penalty": "l2", "learning_rate": "optimal", "eta0": 0.01},
+      "why": "history: sgd competitive; log_loss better calibrated",
+      "source": "history"
+    }
+  ]
+}
+```

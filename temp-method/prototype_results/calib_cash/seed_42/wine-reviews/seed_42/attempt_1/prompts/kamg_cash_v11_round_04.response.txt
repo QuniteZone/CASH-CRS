@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Xgboost best (6.4201). Local terrain suggests max_depth 10-23 may help. Catboost close at 6.4564. Exploring refinements.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.61, "gamma": 0.0003, "learning_rate": 0.0635, "max_depth": 10, "min_child_weight": 3.5, "n_estimators": 1200, "reg_alpha": 1e-05, "reg_lambda": 2.0, "subsample": 0.9},
+     "why": "local: terrain says max_depth 10-23 better; combine with best params",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.61, "gamma": 0.0003, "learning_rate": 0.05, "max_depth": 7, "min_child_weight": 3.5, "n_estimators": 1200, "reg_alpha": 1e-05, "reg_lambda": 2.0, "subsample": 0.9},
+     "why": "history: refine best config with intermediate depth 7",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.61, "gamma": 0.0003, "learning_rate": 0.04, "max_depth": 5, "min_child_weight": 3.5, "n_estimators": 1500, "reg_alpha": 1e-05, "reg_lambda": 2.0, "subsample": 0.9},
+     "why": "history: lower lr with more trees around best config",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 7, "iterations": 1800, "l2_leaf_reg": 5.0, "learning_rate": 0.025},
+     "why": "history: best catboost had lr=0.03; try lower lr more iters",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.6, "learning_rate": 0.05, "max_depth": 7, "min_child_samples": 40, "n_estimators": 1200, "num_leaves": 63, "reg_alpha": 0.01, "reg_lambda": 2.0, "subsample": 0.9},
+     "why": "history: lightgbm best 6.4786; refine with tuned params",
+     "source": "history"}
+  ]
+}
+```

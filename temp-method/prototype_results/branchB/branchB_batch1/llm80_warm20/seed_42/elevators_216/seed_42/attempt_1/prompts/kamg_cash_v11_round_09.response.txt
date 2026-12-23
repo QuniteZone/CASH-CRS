@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "Catboost dominates (best 10 all catboost). Refining around best: depth 7, lr 0.02-0.025, l2 0.6-0.8, iter 1500-2000. Trying 3 catboost + 2 lightgbm.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.7,
+        "learning_rate": 0.024
+      },
+      "why": "Fine-tune lr between best 0.025 and 0.022",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.75,
+        "learning_rate": 0.025
+      },
+      "why": "Explore l2 slightly above best 0.7",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.7,
+        "learning_rate": 0.022
+      },
+      "why": "Depth 8 with more iters and lower lr",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "False",
+        "learning_rate": 0.018,
+        "max_depth": 10,
+        "min_child_samples": 25,
+        "n_estimators": 2000,
+        "num_leaves": 80,
+        "reg_alpha": 0.005,
+        "reg_lambda": 0.8,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "Lower lr from 0.02; common rule favors 0.004-0.016",
+      "source": "common"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 10,
+        "min_child_samples": 20,
+        "n_estimators": 2000,
+        "num_leaves": 90,
+        "reg_alpha": 0.005,
+        "reg_lambda": 0.8,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "More leaves (90) and fewer min_child_samples",
+      "source": "history"
+    }
+  ]
+}
+```

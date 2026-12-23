@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates (best loss 0.4856). Refining C around 0.2-0.3 with lbfgs; trying 2 untested families.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.15, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: refine C between best 0.2 and 0.1",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.25, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: refine C between best 0.2 and 0.3",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.2, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+     "why": "history: try alt solver for best C=0.2",
+     "source": "history"},
+    {"model": "random_forest",
+     "hyperparameters": {"criterion": "entropy", "max_depth": 10, "max_features": 0.3, "min_samples_leaf": 3, "n_estimators": 500},
+     "why": "explore: untested family, tuned RF",
+     "source": "explore"},
+    {"model": "hist_gradient_boosting",
+     "hyperparameters": {"learning_rate": 0.05, "max_depth": 4, "max_iter": 300, "min_samples_leaf": 10, "n_iter_no_change": 10},
+     "why": "explore: untested family, tuned HGB",
+     "source": "explore"}
+  ]
+}

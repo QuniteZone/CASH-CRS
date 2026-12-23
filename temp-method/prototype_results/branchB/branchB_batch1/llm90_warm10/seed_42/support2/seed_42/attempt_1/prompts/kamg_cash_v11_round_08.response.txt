@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "Random forest dominates (best loss 0.4586). Exploring min_samples_split, max_features, and n_estimators variations around best config.",
+  "configs": [
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 4,
+        "n_estimators": 300
+      },
+      "why": "History: min_samples_split=3 tied best; try 4",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "n_estimators": 700
+      },
+      "why": "History: 300 best so far; test 700 between 500-1000",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.45,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "n_estimators": 300
+      },
+      "why": "History: 0.5 best; 0.4 and 0.55 tested; try 0.45",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.003,
+        "max_depth": 5,
+        "min_child_samples": 10,
+        "n_estimators": 500,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "Common: lower LR may help; best LGBM at 0.005",
+      "source": "common"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 4,
+        "min_samples_split": 3,
+        "n_estimators": 300
+      },
+      "why": "History: combine best min_samples_leaf=4 with split=3",
+      "source": "history"
+    }
+  ]
+}
+```

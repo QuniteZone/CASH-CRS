@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "XGBoost dominates (best loss 0.2312). Refining around trial 38/39 region; exploring catboost and gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.075,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 900,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.88
+      },
+      "why": "history: interpolate between best trials 38 and 39",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "gamma": 0.0,
+        "learning_rate": 0.08,
+        "max_depth": 9,
+        "min_child_weight": 0.6,
+        "n_estimators": 850,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.2,
+        "subsample": 0.9
+      },
+      "why": "history: slight reg_lambda increase around best trial 38",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.08,
+        "max_depth": 9,
+        "min_child_weight": 0.5,
+        "n_estimators": 800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.92
+      },
+      "why": "history: lower min_child_weight, higher subsample vs trial 38",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 1000,
+        "l2_leaf_reg": 0.2,
+        "learning_rate": 0.05
+      },
+      "why": "common: lower l2_leaf_reg improves; history: depth 6 good",
+      "source": "common"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.04,
+        "loss": "log_loss",
+        "max_depth": 6,
+        "max_features": 1.0,
+        "max_leaf_nodes": 31,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "n_estimators": 1200,
+        "subsample": 0.9
+      },
+      "why": "history: refine trial 59 with lower lr, deeper, more trees",
+      "source": "history"
+    }
+  ]
+}
+```

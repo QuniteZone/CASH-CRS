@@ -1,0 +1,78 @@
+{
+  "specs": [
+    {
+      "method": "KTG-CASH",
+      "dataset": "obesity",
+      "seed": 42,
+      "max_iterations": 45,
+      "profile": null,
+      "overrides": [
+        "runtime.model_threads=1",
+        "second_stage.policy=queue_ladder",
+        "second_stage.require_llm=true",
+        "method_options.model=deepseek-flash",
+        "second_stage.free_temperature=0.8",
+        "second_stage.max_tokens=8192",
+        "second_stage.n_initial=10",
+        "second_stage.n_queue_per_round=4",
+        "second_stage.n_perturb_per_round=1",
+        "second_stage.n_candidates_per_round=5",
+        "second_stage.coverage_evals=22",
+        "second_stage.coverage_all_families=true",
+        "second_stage.coverage_family_cap=0",
+        "second_stage.n_free=8",
+        "second_stage.free_families=3",
+        "second_stage.free_first=true",
+        "second_stage.exploit_families=1",
+        "second_stage.enable_joint=true",
+        "second_stage.joint_after_scale=true",
+        "second_stage.joint_order=DEPTH,REG,CAPACITY",
+        "second_stage.selection_rule=support",
+        "second_stage.selection_band=0.02"
+      ],
+      "tags": {
+        "display_method": "KTG-CASH",
+        "task_type": "classification",
+        "llm": false,
+        "plan_method": "KTG-CASH"
+      }
+    },
+    {
+      "method": "KTG-CASH",
+      "dataset": "parkinsons-telemonitoring",
+      "seed": 42,
+      "max_iterations": 45,
+      "profile": null,
+      "overrides": [
+        "runtime.model_threads=1",
+        "second_stage.policy=queue_ladder",
+        "second_stage.require_llm=true",
+        "method_options.model=deepseek-flash",
+        "second_stage.free_temperature=0.8",
+        "second_stage.max_tokens=8192",
+        "second_stage.n_initial=10",
+        "second_stage.n_queue_per_round=4",
+        "second_stage.n_perturb_per_round=1",
+        "second_stage.n_candidates_per_round=5",
+        "second_stage.coverage_evals=22",
+        "second_stage.coverage_all_families=true",
+        "second_stage.coverage_family_cap=0",
+        "second_stage.n_free=8",
+        "second_stage.free_families=3",
+        "second_stage.free_first=true",
+        "second_stage.exploit_families=1",
+        "second_stage.enable_joint=true",
+        "second_stage.joint_after_scale=true",
+        "second_stage.joint_order=DEPTH,REG,CAPACITY",
+        "second_stage.selection_rule=support",
+        "second_stage.selection_band=0.02"
+      ],
+      "tags": {
+        "display_method": "KTG-CASH",
+        "task_type": "regression",
+        "llm": false,
+        "plan_method": "KTG-CASH"
+      }
+    }
+  ]
+}

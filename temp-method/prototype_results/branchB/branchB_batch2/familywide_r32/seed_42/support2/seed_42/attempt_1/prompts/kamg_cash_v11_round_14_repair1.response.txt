@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4593). Refining around depth=6, lr~0.085, l2~4.5. RF competitive at 0.4587. Exploring gradient_boosting.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 125, "l2_leaf_reg": 4.4, "learning_rate": 0.085},
+     "why": "history: fine-tune around best region (l2 4.5→4.4)",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 120, "l2_leaf_reg": 4.6, "learning_rate": 0.084},
+     "why": "history: explore l2=4.6 with lr=0.084 near best",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 135, "l2_leaf_reg": 4.4, "learning_rate": 0.083},
+     "why": "history: more iters with slightly lower lr",
+     "source": "history"},
+    {"model": "random_forest",
+     "hyperparameters": {"bootstrap": "True", "criterion": "entropy", "max_depth": 15, "max_features": 0.5, "min_impurity_decrease": 0.0, "min_samples_leaf": 4, "min_samples_split": 8, "n_estimators": 500},
+     "why": "history: RF best 0.4587; try min_split=8",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"learning_rate": 0.05, "max_depth": 5, "n_estimators": 300, "subsample": 0.8, "min_samples_leaf": 5},
+     "why": "explore: untested family, moderate params",
+     "source": "explore"}
+  ]
+}
+```

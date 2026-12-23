@@ -1,0 +1,73 @@
+```json
+{
+  "analysis": "Catboost dominates (best 10 all catboost, mse~0). Refining around best trial 50 params; 2 exploratory slots for lightgbm and extra_trees.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 1500,
+        "l2_leaf_reg": 5.5,
+        "learning_rate": 0.045
+      },
+      "why": "history: more iters + slightly lower lr near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 1400,
+        "l2_leaf_reg": 6.5,
+        "learning_rate": 0.042
+      },
+      "why": "history: fine-tune l2_reg and lr around best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 160,
+        "depth": 7,
+        "iterations": 1600,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.048
+      },
+      "why": "history: higher border_count + more iters",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 7,
+        "n_estimators": 1200,
+        "num_leaves": 63,
+        "min_child_samples": 10,
+        "colsample_bytree": 0.8,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "explore: lightgbm competitive, try deeper config",
+      "source": "explore"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "squared_error",
+        "max_features": 0.5,
+        "max_leaf_nodes": 255,
+        "min_samples_leaf": 2,
+        "min_samples_split": 5,
+        "n_estimators": 1500
+      },
+      "why": "explore: bootstrap=True, more trees, larger leaves",
+      "source": "explore"
+    }
+  ]
+}
+```

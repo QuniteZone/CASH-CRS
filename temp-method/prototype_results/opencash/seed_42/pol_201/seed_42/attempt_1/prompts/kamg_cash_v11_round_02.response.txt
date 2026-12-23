@@ -1,0 +1,69 @@
+{
+  "analysis": "Catboost (best MSE 25.57) and random_forest (best MSE 31.43) dominate. Exploring catboost refinements and RF variants.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 1500,
+        "l2_leaf_reg": 8.45,
+        "learning_rate": 0.03
+      },
+      "why": "History: lower LR + more iters may improve best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 8,
+        "iterations": 1000,
+        "l2_leaf_reg": 10.0,
+        "learning_rate": 0.05
+      },
+      "why": "History: depth 7 best; try depth 8 with reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 6,
+        "iterations": 1200,
+        "l2_leaf_reg": 8.45,
+        "learning_rate": 0.04
+      },
+      "why": "History: explore depth 6 with lower LR",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "squared_error",
+        "max_features": 0.5,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 1000
+      },
+      "why": "History: 500 trees close to 100; try 1000",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "squared_error",
+        "max_features": 0.7,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 200
+      },
+      "why": "History: 0.5 best features; try 0.7",
+      "source": "history"
+    }
+  ]
+}

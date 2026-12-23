@@ -1,0 +1,65 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.20). Refining around best config with slight parameter variations; trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 222,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.82,
+        "learning_rate": 0.0145
+      },
+      "why": "Fine-tune around best trial 41 with slight lr and reg bump",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 228,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.72,
+        "learning_rate": 0.0135
+      },
+      "why": "Explore lower l2 and lr near best depth-9 region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 220,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.78,
+        "learning_rate": 0.0145
+      },
+      "why": "Depth-10 variant with mid-range reg and lr",
+      "source": "history"
+    },
+    {
+      "model": "elastic_net",
+      "hyperparameters": {
+        "alpha": 0.5,
+        "l1_ratio": 0.3,
+        "max_iter": 5000
+      },
+      "why": "Unexplored family; moderate regularization for small dataset",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0001,
+        "eta0": 0.01,
+        "learning_rate": "optimal",
+        "loss": "squared_error",
+        "penalty": "l2"
+      },
+      "why": "Unexplored family; optimal lr schedule for regression",
+      "source": "explore"
+    }
+  ]
+}
+```

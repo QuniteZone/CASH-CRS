@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "libsvm_svc dominates history (best loss 0.0833). Refining around C=80-110, gamma=0.003. Exploring liblinear_svc and mlp.",
+  "configs": [
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 95.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+     "why": "history: fine-tune C between 90 and 100 near best",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 100.0, "gamma": 0.0028, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+     "why": "history: fine-tune gamma near 0.003 optimum",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 100.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.0005},
+     "why": "history: explore tol between 0.0001 and 0.001",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 10.0, "dual": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "explore: linear SVC with higher C and dual=True",
+     "source": "explore"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 0.0001, "hidden_layer_depth": 2, "learning_rate_init": 0.001, "max_iter": 500, "num_nodes_per_layer": 256},
+     "why": "explore: deeper MLP with larger hidden layer",
+     "source": "explore"}
+  ]
+}
+```

@@ -1,0 +1,25 @@
+{
+  "analysis": "Lightgbm (best loss 0.4890) and xgboost (0.4895) dominate. Refining around best configs; terrain suggests num_leaves 97+ for lgbm.",
+  "configs": [
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.9, "extra_trees": "False", "learning_rate": 0.03, "max_depth": -1, "min_child_samples": 20, "n_estimators": 800, "num_leaves": 100, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.8, "subsample_freq": 1},
+     "why": "local: terrain says num_leaves 97-255 is better (+0.171)",
+     "source": "local"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.9, "extra_trees": "False", "learning_rate": 0.025, "max_depth": -1, "min_child_samples": 20, "n_estimators": 1000, "num_leaves": 63, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.85, "subsample_freq": 1},
+     "why": "history: trial 71 best loss 0.4875; try subsample 0.85",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.9, "extra_trees": "False", "learning_rate": 0.025, "max_depth": -1, "min_child_samples": 15, "n_estimators": 1000, "num_leaves": 63, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.8, "subsample_freq": 1},
+     "why": "history: lower min_child_samples for more granularity",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.95, "gamma": 0.5, "learning_rate": 0.045, "max_depth": 10, "min_child_weight": 0.8, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 2.5, "subsample": 0.85},
+     "why": "history: trial 74 best xgb 0.4883; try reg_lambda 2.5",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.95, "gamma": 0.5, "learning_rate": 0.045, "max_depth": 12, "min_child_weight": 0.8, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 3.0, "subsample": 0.85},
+     "why": "history: trial 74 base; try max_depth 12 for capacity",
+     "source": "history"}
+  ]
+}

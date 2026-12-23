@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "linear_model dominates history (best loss 0.4856). Refining C around 0.2-0.3 with l2/lbfgs; exploring 2 new families.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.25, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: fine-tune C between best 0.2 and 0.3",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.15, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: explore C between 0.1 and 0.2",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.3, "fit_intercept": "True", "l1_ratio": 0.5, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: elasticnet with higher l1_ratio",
+      "source": "history"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {"C": 0.1, "loss": "squared_hinge", "max_iter": 5000},
+      "why": "explore: untested linear family, low C",
+      "source": "explore"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {"C": 1.0, "loss": "hinge", "max_iter": 5000},
+      "why": "explore: untested linear family, default C",
+      "source": "explore"
+    }
+  ]
+}
+```

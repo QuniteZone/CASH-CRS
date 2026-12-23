@@ -1,0 +1,67 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4582-0.4612). Refining around depth=6, l2_leaf_reg~5, lr~0.042-0.048, iter~250. Exploring gradient_boosting and random_forest.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 260,
+        "l2_leaf_reg": 5.1,
+        "learning_rate": 0.043
+      },
+      "why": "History: fine-tune around best region (l2~5, lr~0.043)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 240,
+        "l2_leaf_reg": 4.9,
+        "learning_rate": 0.044
+      },
+      "why": "History: slight lr increase, lower l2 and iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 270,
+        "l2_leaf_reg": 5.3,
+        "learning_rate": 0.041
+      },
+      "why": "History: lower lr with more iters, higher l2",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "n_estimators": 300,
+        "subsample": 0.8,
+        "min_samples_leaf": 10
+      },
+      "why": "Explore: untested family, moderate depth with subsample",
+      "source": "explore"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "n_estimators": 500,
+        "max_depth": 15,
+        "max_features": 0.3,
+        "min_samples_leaf": 5,
+        "criterion": "entropy"
+      },
+      "why": "History: RF best 0.2334; try more trees, entropy",
+      "source": "history"
+    }
+  ]
+}
+```

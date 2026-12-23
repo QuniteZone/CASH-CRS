@@ -1,0 +1,69 @@
+```json
+{
+  "analysis": "MLP best loss 0.1021, lightgbm 0.1083. Focus on MLP refinements around best config; explore liblinear_svc and libsvm_svc.",
+  "configs": [
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.007,
+        "max_iter": 300,
+        "num_nodes_per_layer": 64
+      },
+      "why": "history: refine lr between 0.006 and 0.008 around best",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-05,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.008,
+        "max_iter": 300,
+        "num_nodes_per_layer": 64
+      },
+      "why": "history: combine best alpha=1e-05 with lr=0.008",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.006,
+        "max_iter": 400,
+        "num_nodes_per_layer": 64
+      },
+      "why": "history: try more iterations with best config",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "loss": "squared_hinge",
+        "penalty": "l2"
+      },
+      "why": "explore: untested linear model for imbalanced data",
+      "source": "explore"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "gamma": 0.01,
+        "kernel": "rbf"
+      },
+      "why": "explore: untested RBF kernel SVM",
+      "source": "explore"
+    }
+  ]
+}
+```

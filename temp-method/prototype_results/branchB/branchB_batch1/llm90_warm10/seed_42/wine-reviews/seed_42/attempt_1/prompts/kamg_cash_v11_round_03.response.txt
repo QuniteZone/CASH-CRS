@@ -1,0 +1,84 @@
+{
+  "analysis": "xgboost best (6.4142), gradient_boosting close (6.4294). Refining around best xgb config; trying lightgbm and mlp as exploration.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "History: fine-tune lr between 0.03-0.04 around best",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 2.5,
+        "subsample": 0.92
+      },
+      "why": "History: slightly lower min_child_weight & reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.025,
+        "loss": "squared_error",
+        "max_depth": 5,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "n_estimators": 2000,
+        "subsample": 0.9
+      },
+      "why": "History: lower lr + more trees, GB close to xgb",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_samples": 10,
+        "n_estimators": 1500,
+        "num_leaves": 31,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "Explore: lightgbm unexplored with xgb-like params",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 256,
+        "hidden_layer_depth": 3,
+        "learning_rate_init": 0.001,
+        "max_iter": 500,
+        "num_nodes_per_layer": 128
+      },
+      "why": "Explore: MLP untried, deeper net for tabular data",
+      "source": "explore"
+    }
+  ]
+}

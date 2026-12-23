@@ -1,0 +1,70 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 18.02). Refining around l2_leaf_reg~20.5, lr~0.026. Trying 2 catboost variants + 1 lightgbm + 2 untried families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 100,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 20.2,
+        "learning_rate": 0.026
+      },
+      "why": "History: fine-tune l2_leaf_reg near best 20.5",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 100,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 20.5,
+        "learning_rate": 0.0258
+      },
+      "why": "History: micro-adjust lr around best 0.026",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.012,
+        "max_depth": 10,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 100,
+        "reg_alpha": 0.001,
+        "reg_lambda": 0.5,
+        "subsample": 0.8
+      },
+      "why": "History: lower lr from 0.015; best lgbm config",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0001,
+        "eta0": 0.01,
+        "loss": "squared_error",
+        "penalty": "l2",
+        "learning_rate": "optimal"
+      },
+      "why": "Explore: untried family, linear model for sparse data",
+      "source": "explore"
+    },
+    {
+      "model": "k_nearest_neighbors",
+      "hyperparameters": {
+        "n_neighbors": 20,
+        "p": "2",
+        "weights": "distance"
+      },
+      "why": "Explore: untried family, distance-weighted KNN",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,76 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.19). Refining around best config (depth=9, lr=0.018, l2=0.85, bc=210). Trying 3 catboost variants + 1 lightgbm + 1 extra_trees.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 210,
+        "depth": 9,
+        "iterations": 1800,
+        "l2_leaf_reg": 0.84,
+        "learning_rate": 0.018
+      },
+      "why": "Fine-tune l2_leaf_reg near best 0.85; history-driven",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 210,
+        "depth": 9,
+        "iterations": 1800,
+        "l2_leaf_reg": 0.85,
+        "learning_rate": 0.0178
+      },
+      "why": "Slightly lower lr from best 0.018; history-driven",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 210,
+        "depth": 9,
+        "iterations": 1850,
+        "l2_leaf_reg": 0.85,
+        "learning_rate": 0.018
+      },
+      "why": "More iterations near best 1800; history-driven",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.015,
+        "max_depth": 9,
+        "min_child_samples": 10,
+        "n_estimators": 1800,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.5,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "Lightgbm best config; explore num_leaves=63 vs 127",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "squared_error",
+        "max_depth": 20,
+        "max_features": 0.5,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "n_estimators": 2000
+      },
+      "why": "More trees than trial 70; explore capacity",
+      "source": "explore"
+    }
+  ]
+}
+```

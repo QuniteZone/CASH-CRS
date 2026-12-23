@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Best family is xgboost (6.41). Local terrain suggests max_depth 10-23 may help. Lightgbm and catboost are close. Trying xgb depth increase, lgbm/catboost refinements, and one MLP exploration.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.61, "gamma": 0.0003, "learning_rate": 0.03, "max_depth": 15, "min_child_weight": 4.0, "n_estimators": 1500, "reg_alpha": 1.6e-05, "reg_lambda": 2.0, "subsample": 0.9},
+      "why": "local: terrain says max_depth 10-23 is better (+0.162)",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.61, "gamma": 0.0003, "learning_rate": 0.028, "max_depth": 5, "min_child_weight": 4.0, "n_estimators": 1500, "reg_alpha": 1.6e-05, "reg_lambda": 2.0, "subsample": 0.9},
+      "why": "history: fine-tune lr around best 0.03",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.6, "extra_trees": "False", "learning_rate": 0.03, "max_depth": 5, "min_child_samples": 40, "n_estimators": 1500, "num_leaves": 100, "reg_alpha": 0.1, "reg_lambda": 0.5, "subsample": 0.8, "subsample_freq": 1},
+      "why": "common: num_leaves 14-37 better; try higher",
+      "source": "common"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 7, "iterations": 1500, "l2_leaf_reg": 3.0, "learning_rate": 0.03},
+      "why": "common: l2_leaf_reg 0.4-2.5 better than 5",
+      "source": "common"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"activation": "relu", "alpha": 0.0001, "batch_size": 256, "early_stopping": "valid", "hidden_layer_depth": 2, "learning_rate_init": 0.001, "max_iter": 500, "num_nodes_per_layer": 128},
+      "why": "explore: untried family, reasonable defaults",
+      "source": "explore"
+    }
+  ]
+}
+```

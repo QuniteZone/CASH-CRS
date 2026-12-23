@@ -1,0 +1,114 @@
+# =====================================================================
+# P7' 全量：35 数据集（与 v4.3/AMG 同一整体表）
+# P7' LLM 为主、知识库只提供候选空间（10 数据集 / 50 次评估 / seed 42）
+# =====================================================================
+# 设计问题：知识层对 LLM 的直接帮助有限（P3 分数 −0.0043）。那就不让知识层
+# 去“指导”LLM，而是让它只回答一件它确实比 LLM 强的事——**哪几个族值得
+# 花预算**。族之内，由 LLM 自己写完整配置（AMG 的做法），不再走
+# “一次只动一个参数/一个地形节点”。
+#
+# 预算形状（50）：
+#   10 初始（KB 前 10 条，保证族多样）
+#   12 覆盖（按族轮转的 KB 队列，把 top 族铺开）
+#   28 深挖（24 条 FREE + 4 条确定性算子）
+# 与 v4.3 的差异只有“深挖阶段的 28 条由谁出”。FREE 排在算子表最前面，
+# 名额用尽或提议不可执行时自动落回 SCALE/DEPTH/REG/CAPACITY/PERTURB。
+#
+# 与 AMG 对齐的三处：
+#   * 同一个模型（deepseek-flash），因此分数差不是模型差；
+#   * 同一个采样温度（0.8，只作用于 FREE；结构化轮次仍是 0.2）；
+#   * 每次都看到最近若干条试验的完整配置与验证损失（AMG use_feedback=true）。
+# AMG 花 100 次；本臂只有 50 次，所以还额外检验“族先验能否省掉前 20 次
+# 的族枚举”。若本臂 50 次不输 AMG 100 次，就是这条路线成立的最强证据。
+#
+# 唯一变量：FREE 的族池 = 已验证配置里最好的前 3 族（free_families=3）。
+# 与 P7'' 的差别只有这一项。
+#
+# 启动（项目根目录）：
+#   set -a; source Config/.env.local; set +a
+#   python3 experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/6.KTG_CASH_Results/configs/validation/p7_llm_primary_10ds.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/6.KTG_CASH_Results/runs \
+#       --results-dir experiences/6.KTG_CASH_Results/results/ktg_p7_llm_primary_10ds \
+#       --methods KTG-CASH --workers 10 --llm-workers 10 \
+#       --include-llm --confirm-llm-cost
+# =====================================================================
+
+experiment: ktg_p7_llm_primary_35ds
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    - 2dplanes-cls
+    - BachChoralHarmony_4552
+    - cpu_act_761
+    - default-of-credit-card-clients_42477
+    - delta_ailerons_803
+    - diabetic-retinopathy
+    - dota2
+    - dry-bean
+    - in-vehicle-coupon
+    - iranian-churn
+    - obesity
+    - online-shoppers
+    - ova-breast
+    - qsar-oral
+    - raisin
+    - scene_312
+    - students-dropout
+    - support2
+    - airfoil_self_noise_44957
+    - apartment-rent
+    - appliances-energy
+    - beijing-pm25
+    - concrete_compressive_strength_44959
+    - delays_zurich_transport_42495
+    - elevators_216
+    - gas-turbine
+    - house_16H_574
+    - houses_537
+    - parkinsons-telemonitoring
+    - pol_201
+    - seoul-bike
+    - socmob_541
+    - superconduct_43174
+    - tetouan-power
+    - wine-reviews
+
+default_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 50
+    timeout_seconds: 10800
+    profile: default
+    llm: true
+    overrides:
+      - runtime.model_threads=1
+      - second_stage.policy=queue_ladder
+      - second_stage.require_llm=true
+      # 与 AMG 同模型、同温度；只影响 FREE 那一类调用。
+      # 模型必须走 method_options.model：constructor_options 会把它映射成
+      # self.llm_model，而 _stage2_settings 的 pick() 优先读这个属性，
+      # 写在 second_stage.llm_model 里会被静默忽略。
+      - method_options.model=deepseek-flash
+      - second_stage.free_temperature=0.8
+      # FREE 输出很短，但推理模型会把 max_tokens 花在 reasoning 上。
+      - second_stage.max_tokens=8192
+      # 预算形状：10 初始 + 12 覆盖 + 28 深挖。
+      - second_stage.n_initial=10
+      - second_stage.n_queue_per_round=4
+      - second_stage.n_perturb_per_round=1
+      - second_stage.n_candidates_per_round=5
+      - second_stage.coverage_evals=12
+      # 深挖：24 条 FREE 优先，其余落回 v4.3 的确定性算子。
+      - second_stage.n_free=24
+      - second_stage.free_families=3
+      - second_stage.free_first=true
+      - second_stage.exploit_families=1
+      - second_stage.enable_joint=true
+      - second_stage.joint_after_scale=true
+      - second_stage.joint_order=DEPTH,REG,CAPACITY

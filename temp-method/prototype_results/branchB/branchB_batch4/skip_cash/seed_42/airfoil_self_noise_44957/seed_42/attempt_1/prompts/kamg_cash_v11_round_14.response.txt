@@ -1,0 +1,76 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 1.89). Refining around best config (depth=9, lr=0.023, l2=0.145, bc=176, iters=2000). Trying lower l2 and slight lr variations. One lightgbm and one xgboost exploration.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 176,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.13,
+        "learning_rate": 0.023
+      },
+      "why": "History: best has l2=0.145; try lower l2 with same lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 176,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.14,
+        "learning_rate": 0.024
+      },
+      "why": "History: best has lr=0.023; try slightly higher lr with l2=0.14",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 176,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.12,
+        "learning_rate": 0.022
+      },
+      "why": "History: explore lower l2 and lr combo near best region",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.01,
+        "max_depth": 9,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 100,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.85
+      },
+      "why": "History: lightgbm best=2.81; try lower lr with more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.01,
+        "learning_rate": 0.02,
+        "max_depth": 7,
+        "min_child_weight": 1.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "Local: terrain says all moves worse; try max iters with best params",
+      "source": "local"
+    }
+  ]
+}
+```

@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MSE 156.3). Refining l2_leaf_reg around 0.15 and learning_rate around 0.05; trying 2 unexplored families.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.12, "learning_rate": 0.05},
+     "why": "history: fine-tune l2_reg near best 0.15",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.2, "learning_rate": 0.05},
+     "why": "history: l2_reg 0.15 best; test 0.2 nearby",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.15, "learning_rate": 0.045},
+     "why": "history: lr 0.05 best; test slightly lower",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 1, "extra_trees": "False", "learning_rate": 0.05, "max_depth": 2, "min_child_samples": 5, "n_estimators": 2000, "num_leaves": 31, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.5},
+     "why": "common: num_leaves 31 may improve over 15",
+     "source": "common"},
+    {"model": "decision_tree",
+     "hyperparameters": {"criterion": "squared_error", "max_depth": 3, "max_features": 1, "max_leaf_nodes": 15, "min_samples_leaf": 5, "min_samples_split": 2},
+     "why": "explore: untested family, shallow tree fits data",
+     "source": "explore"}
+  ]
+}

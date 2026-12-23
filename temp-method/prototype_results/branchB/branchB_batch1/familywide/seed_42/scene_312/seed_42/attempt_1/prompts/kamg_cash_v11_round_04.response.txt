@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "LightGBM best family (loss 0.1083). Terrain suggests raising min_child_samples. MLP has best loss (0.1042). Exploring gradient_boosting.",
+  "configs": [
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5667, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 45, "n_estimators": 150, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0},
+     "why": "local: terrain says raise min_child_samples to [24,69)",
+     "source": "local"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5667, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 20, "n_estimators": 300, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0},
+     "why": "history: more estimators may improve on best config",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 1e-06, "early_stopping": "train", "hidden_layer_depth": 2, "learning_rate_init": 0.006, "max_iter": 300, "num_nodes_per_layer": 256},
+     "why": "history: best loss family; try wider network",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "tanh", "alpha": 1e-05, "early_stopping": "train", "hidden_layer_depth": 2, "learning_rate_init": 0.003, "max_iter": 400, "num_nodes_per_layer": 128},
+     "why": "explore: try tanh activation and different LR",
+     "source": "explore"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"learning_rate": 0.05, "max_depth": 5, "n_estimators": 300, "subsample": 0.8},
+     "why": "explore: untested family, moderate boosting config",
+     "source": "explore"}
+  ]
+}
+```

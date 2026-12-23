@@ -1,0 +1,64 @@
+{
+  "analysis": "Catboost dominates (best MSE 16.73). Refining l2_leaf_reg ~5.3 and learning_rate ~0.05. Trying 2 untried families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 5.4,
+        "learning_rate": 0.05
+      },
+      "why": "History: fine-tune l2_leaf_reg around best 5.3",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 5.3,
+        "learning_rate": 0.049
+      },
+      "why": "History: slightly lower lr with best l2_reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 5.2,
+        "learning_rate": 0.049
+      },
+      "why": "History: explore lr 0.049 with l2_reg 5.2",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0001,
+        "eta0": 0.01,
+        "loss": "squared_error",
+        "penalty": "l2",
+        "learning_rate": "optimal"
+      },
+      "why": "Explore: untried family, squared_error loss",
+      "source": "explore"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 1,
+        "epsilon": 0.1,
+        "kernel": "rbf",
+        "gamma": 0.1
+      },
+      "why": "Explore: untried family, RBF kernel regression",
+      "source": "explore"
+    }
+  ]
+}

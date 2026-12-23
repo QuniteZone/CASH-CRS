@@ -1,0 +1,77 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 16.63). Fine-tune l2_leaf_reg and learning_rate around best; try 2 alternative families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 120,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 5.75,
+        "learning_rate": 0.094
+      },
+      "why": "History: fine-tune lr between 0.093-0.095 around best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 120,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 5.65,
+        "learning_rate": 0.093
+      },
+      "why": "History: combine best l2_reg=5.65 with lr=0.093",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 120,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 5.8,
+        "learning_rate": 0.092
+      },
+      "why": "History: explore l2=5.8 with lower lr=0.092",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 10,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 127,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: best lightgbm was lr=0.01; try lr=0.02",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.1,
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_weight": 2,
+        "n_estimators": 2000,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2,
+        "subsample": 0.8
+      },
+      "why": "Explore: xgboost best=67; try deeper+more reg",
+      "source": "explore"
+    }
+  ]
+}
+```

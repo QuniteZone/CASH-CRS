@@ -1,0 +1,35 @@
+{
+  "analysis": "Best families are linear_model (0.2489) and ridge (0.2445). Proposing 3 linear_model refinements, 2 ridge explorations.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.005, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: l1_ratio=0.01 best; try lower",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.55, "fit_intercept": "True", "l1_ratio": 0.01, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: C=0.5 best; try slightly higher",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.015, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: l1_ratio 0.01-0.02 best; refine",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 0.15, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+      "why": "history: alpha 0.1-0.3 best; try 0.15",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 0.25, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+      "why": "history: alpha 0.2-0.3 best; try 0.25",
+      "source": "history"
+    }
+  ]
+}

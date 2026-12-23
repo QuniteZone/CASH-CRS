@@ -1,0 +1,84 @@
+{
+  "analysis": "Lightgbm dominates (best 6.4146). Fine-tuning around best config with minor param perturbations; exploring catboost and gradient_boosting.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.54,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 80,
+        "reg_alpha": 0.043,
+        "reg_lambda": 0.63,
+        "subsample": 0.74,
+        "subsample_freq": 1
+      },
+      "why": "History: combine best colsample 0.54 with sub 0.74",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 80,
+        "reg_alpha": 0.043,
+        "reg_lambda": 0.63,
+        "subsample": 0.74,
+        "subsample_freq": 1
+      },
+      "why": "History: best reg_alpha/lambda with sub 0.74",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.54,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 80,
+        "reg_alpha": 0.044,
+        "reg_lambda": 0.635,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: colsample 0.54 with reg_lambda 0.635",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1000,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.06
+      },
+      "why": "History: catboost close to lgbm; try lower l2_reg",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "n_estimators": 1000,
+        "subsample": 0.75,
+        "loss": "squared_error"
+      },
+      "why": "Explore: untried family with lgbm-like params",
+      "source": "explore"
+    }
+  ]
+}

@@ -11,7 +11,10 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
-from baselines.core.data import load_csv_raw_dataset, preprocess_train_test, split_train_test
+from baselines.core.data import (
+    feature_layout, load_csv_raw_dataset, preprocess_train_test, split_train_test,
+)
+from baselines.core.mfap import apply_mfap_clipping, normalize_variant
 from baselines.core.history import TrialHistory
 from baselines.core.search_space import build_search_space
 from baselines.core.trainer import predict_with_config, train_model
@@ -119,7 +122,9 @@ def _paired_statistic(floor_config, best_config, paired_ctx) -> float:
     predict = lambda cfg: predict_with_config(
         cfg, paired_ctx["X_train"], paired_ctx["y_train"],
         paired_ctx["X_val"], paired_ctx["y_val"], paired_ctx["task_type"],
-        paired_ctx["seed"], paired_ctx["dataset"])
+        paired_ctx["seed"], paired_ctx["dataset"],
+        method_options=paired_ctx.get("method_options"),
+        numeric_feature_count=paired_ctx.get("numeric_feature_count"))
     pf, yf = predict(floor_config)
     pb, yb = predict(best_config)
     if paired_ctx["task_type"] == "classification":
@@ -244,9 +249,29 @@ def run_experiment(
     log.info("Raw split (test=%.2f, validation=%.2f): train=%d validation=%d test=%d | task=%s",
              exp_config.test_size, exp_config.validation_size,
              len(X_train_raw), len(X_val_raw), len(X_test_raw), task_type)
+    layout = feature_layout(X_train_raw)
+    numeric_feature_count = int(layout["numeric_feature_count"])
+    method_options = dict(getattr(exp_config, "method_options", None) or {})
+    preprocess_variant = normalize_variant(method_options.get("preprocess_variant", "default"))
+    log.info(
+        "Preprocessing: shared=impute+ordinal encode | MFAP variant=%s | "
+        "numeric_features=%d/%d (clipping deferred to model adaptation)",
+        preprocess_variant, numeric_feature_count, int(layout["n_features"]),
+    )
     X_train, y_train, X_val, y_val = preprocess_train_test(
         X_train_raw, y_train_raw, X_val_raw, y_val_raw, task_type,
     )
+    # Optimizers such as AMG/LB-MCTS inspect training_data for meta-features.
+    # Under the historical default policy the optimizer used to see the
+    # globally clipped array; recreate that view for the optimizer only.
+    optimizer_training_x = X_train
+    if preprocess_variant == "default":
+        optimizer_training_x, _, _ = apply_mfap_clipping(
+            X_train, X_val, choice="__default_all_models__",
+            variant="default",
+            clip_factor=method_options.get("clip_factor", 1.5),
+            numeric_feature_count=numeric_feature_count,
+        )
     exp_config = replace(exp_config, task_type=task_type)
     watch.stop(Steps.DATA_PROCESSING)
     # Seed the proposal stream per dataset.  A shared ConfigurationSpace seed
@@ -264,7 +289,7 @@ def run_experiment(
                            stop_watch=watch, exp_config=exp_config)
     optimizer = load_hpo_method(
         exp_config.hpo_method, history=history, cs=cs, exp_config=exp_config,
-        training_data=(X_train, y_train),
+        training_data=(optimizer_training_x, y_train),
         raw_training_data=(X_train_raw, y_train_raw),
         **({"llm_cash_options": llm_cash_options} if llm_cash_options is not None else {}),
         **({"cash_crs_options": cash_crs_options} if cash_crs_options is not None else {}),
@@ -291,7 +316,10 @@ def run_experiment(
                 "qg-cash-v2", "qg_cash_v2", "qgcashv2",
                 "kamg-cash", "kamg_cash", "kamgcash",
                 "kamg-cash-v8", "kamg_cash_v8", "kamgcashv8",
-                "cash-crs-kamg-v9", "cash_crs_kamg_v9"}
+                "cash-crs-kamg-v9", "cash_crs_kamg_v9",
+                "cash-crs-kamg-v10", "cash_crs_kamg_v10", "cashcrskamgv10",
+                "cash-crs-kamg-v11", "cash_crs_kamg_v11", "cashcrskamgv11",
+                "krg-cash", "krg_cash", "krgcash"}
             if not isinstance(optimizer, AutoCASH) and not is_crs:
                 raise
             log.info("%s search stopped: budget or candidate exhaustion", exp_config.hpo_method)
@@ -300,6 +328,7 @@ def run_experiment(
             X_train=X_train, y_train=y_train, X_test=X_val, y_test=y_val,
             metric=exp_config.metric, config=info.config, cs=cs,
             seed=exp_config.random_state, exp_config=exp_config, task_type=task_type,
+            numeric_feature_count=numeric_feature_count,
         )
         max_trial_seconds = (
             (getattr(exp_config, "method_options", None) or {})
@@ -401,8 +430,12 @@ def run_experiment(
                     "task_type": task_type,
                     "seed": exp_config.random_state,
                     "dataset": exp_config.dataset,
+                    "method_options": method_options,
+                    "numeric_feature_count": numeric_feature_count,
                 })
         # Refit from raw train+validation rows, never from search-transformed arrays.
+        full_layout = feature_layout(X_dev)
+        full_numeric_feature_count = int(full_layout["numeric_feature_count"])
         X_full, y_full, X_test, y_test = preprocess_train_test(
             X_dev, y_dev, X_test_raw, y_test_raw, task_type,
         )
@@ -410,6 +443,7 @@ def run_experiment(
             X_train=X_full, y_train=y_full, X_test=X_test, y_test=y_test,
             metric=exp_config.metric, config=best_config, cs=cs,
             seed=exp_config.random_state, exp_config=exp_config, task_type=task_type,
+            numeric_feature_count=full_numeric_feature_count,
         ))
         unique_configs = {
             json.dumps(dict(cfg), sort_keys=True, default=str)
@@ -420,6 +454,8 @@ def run_experiment(
             "dataset": exp_config.dataset, "fold_index": exp_config.fold_index,
             "seed": exp_config.random_state, "metric": exp_config.metric,
             "task_type": task_type, "hpo_method": exp_config.hpo_method,
+            "preprocess_variant": preprocess_variant,
+            "numeric_feature_count": full_numeric_feature_count,
             "algorithm": best_config.get("__choice__", "unknown"),
             "config": json.dumps(dict(best_config), sort_keys=True, default=str),
             "validation_score": best_value.default, "validation": False,
@@ -448,7 +484,10 @@ def run_experiment(
             "qg-cash-v2", "qg_cash_v2", "qgcashv2",
             "kamg-cash", "kamg_cash", "kamgcash",
             "kamg-cash-v8", "kamg_cash_v8", "kamgcashv8",
-            "cash-crs-kamg-v9", "cash_crs_kamg_v9", "cashcrskamgv9"}:
+            "cash-crs-kamg-v9", "cash_crs_kamg_v9", "cashcrskamgv9",
+            "cash-crs-kamg-v10", "cash_crs_kamg_v10", "cashcrskamgv10",
+            "cash-crs-kamg-v11", "cash_crs_kamg_v11", "cashcrskamgv11",
+            "krg-cash", "krg_cash", "krgcash"}:
         audit_path = out_path.removesuffix(".csv.gz") + ".recommendation.json"
         with open(audit_path, "w", encoding="utf-8") as stream:
             json.dump({"recommendation": optimizer.recommendation,

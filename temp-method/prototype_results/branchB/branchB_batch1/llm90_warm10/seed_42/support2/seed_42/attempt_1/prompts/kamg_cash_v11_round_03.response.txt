@@ -1,0 +1,73 @@
+{
+  "analysis": "Random forest dominates (best loss 0.4589). Refining around best config with entropy, min_samples_leaf=5, 300 trees. Exploring catboost and gradient_boosting.",
+  "configs": [
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "n_estimators": 500
+      },
+      "why": "History: more trees improved from 150→300; try 500",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.7,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "n_estimators": 300
+      },
+      "why": "History: try higher max_features around best 0.5",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 4,
+        "min_samples_split": 2,
+        "n_estimators": 300
+      },
+      "why": "History: min_samples_leaf 3→5 improved; try 4",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "depth": 5,
+        "iterations": 300,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 3
+      },
+      "why": "Explore: untried family, strong for tabular data",
+      "source": "explore"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "n_estimators": 300,
+        "subsample": 0.8
+      },
+      "why": "Explore: untried family, similar to xgboost setup",
+      "source": "explore"
+    }
+  ]
+}

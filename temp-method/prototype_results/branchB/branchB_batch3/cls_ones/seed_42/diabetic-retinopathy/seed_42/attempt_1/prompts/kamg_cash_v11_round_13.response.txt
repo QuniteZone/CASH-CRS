@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Best families: linear_model (0.2489) and ridge (0.2445). Refining around best configs with minor parameter tweaks.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.008, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: fine-tune l1_ratio near best 0.01",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.012, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: fine-tune l1_ratio near best 0.01",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.52, "fit_intercept": "True", "l1_ratio": 0.01, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: fine-tune C near best 0.5",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 0.25, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+      "why": "history: interpolate between best alphas 0.2 and 0.3",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.48, "fit_intercept": "True", "l1_ratio": 0.01, "max_iter": 10000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: combine best C=0.48 with best l1_ratio=0.01",
+      "source": "history"
+    }
+  ]
+}
+```

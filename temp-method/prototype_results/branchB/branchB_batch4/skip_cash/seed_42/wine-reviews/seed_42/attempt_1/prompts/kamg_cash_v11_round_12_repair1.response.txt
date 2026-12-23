@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "Best family is xgboost (mse=6.4105). Terrain suggests max_depth 10-23 may help. Lightgbm is close second. Trying xgboost refinements and lightgbm/catboost tweaks.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.63,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 10,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.0,
+        "subsample": 0.95
+      },
+      "why": "local: terrain says max_depth 10-23 is better; best colsample",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.63,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 0.85,
+        "subsample": 0.95
+      },
+      "why": "history: refine reg_lambda between 0.75 and 1.0",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.63,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.0,
+        "subsample": 0.93
+      },
+      "why": "history: refine subsample between 0.92 and 0.95",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.45,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 2000,
+        "num_leaves": 128,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.92,
+        "subsample_freq": 1
+      },
+      "why": "history: refine subsample between 0.9 and 0.95",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 1500,
+        "l2_leaf_reg": 5,
+        "learning_rate": 0.04
+      },
+      "why": "history: explore catboost with moderate depth and lr",
+      "source": "history"
+    }
+  ]
+}
+```

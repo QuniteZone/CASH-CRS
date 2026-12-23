@@ -1,0 +1,97 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.2308). Exploring lower learning rates, more estimators, and min_child_samples variations around best config.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 600,
+        "num_leaves": 50,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "History: lower LR (0.05) with more trees may improve",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 600,
+        "num_leaves": 50,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "History: trial 62 had best log_loss 0.4989 at lr=0.06",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 600,
+        "num_leaves": 50,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "History: trial 67 best accuracy at lr=0.07, more trees",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 25,
+        "n_estimators": 500,
+        "num_leaves": 50,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "Common: min_child_samples=34 is near optimal; try 25",
+      "source": "common"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 500,
+        "num_leaves": 50,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.5,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "History: trial 53 tried reg_lambda=0.5; explore more",
+      "source": "history"
+    }
+  ]
+}
+```

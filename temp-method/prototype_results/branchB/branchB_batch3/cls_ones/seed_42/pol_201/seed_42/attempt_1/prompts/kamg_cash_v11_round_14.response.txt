@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 17.13). Fine-tuning l2_leaf_reg and learning_rate around best. Exploring lightgbm and hist_gradient_boosting.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.1, "learning_rate": 0.0265},
+     "why": "History: fine-tune lr between 0.026 and 0.027",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.08, "learning_rate": 0.029},
+     "why": "History: combine best l2 with best lr",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.12, "learning_rate": 0.028},
+     "why": "History: explore l2 slightly above best",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.015, "max_depth": 10, "min_child_samples": 5, "n_estimators": 2000, "num_leaves": 127, "reg_alpha": 1e-08, "reg_lambda": 0.5, "subsample": 0.9, "subsample_freq": 1},
+     "why": "History: best lightgbm config with lower lr",
+     "source": "history"},
+    {"model": "hist_gradient_boosting",
+     "hyperparameters": {"early_stopping": "True", "l2_regularization": 0.5, "learning_rate": 0.03, "loss": "squared_error", "max_bins": 255, "max_depth": 10, "max_iter": 2000, "max_leaf_nodes": 63, "min_samples_leaf": 5, "n_iter_no_change": 10, "validation_fraction": 0.1},
+     "why": "Explore: retry with early_stopping=True",
+     "source": "explore"}
+  ]
+}
+```

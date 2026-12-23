@@ -1,0 +1,75 @@
+{
+  "analysis": "Catboost is best family (loss 0.2288). Exploring lower l2_leaf_reg and learning_rate around best config; one xgboost and one lightgbm refinement.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.15,
+        "learning_rate": 0.025
+      },
+      "why": "history: best config with l2_leaf_reg between 0.1-0.2",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.2,
+        "learning_rate": 0.02
+      },
+      "why": "history: trial 69 best loss at lr=0.02, try l2=0.2",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.2,
+        "learning_rate": 0.025
+      },
+      "why": "history: depth 7 untested with best lr/l2 combo",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0,
+        "learning_rate": 0.045,
+        "max_depth": 11,
+        "min_child_weight": 1,
+        "n_estimators": 2000,
+        "reg_alpha": 0,
+        "reg_lambda": 2.5,
+        "subsample": 0.85
+      },
+      "why": "history: combine best xgb depth=11 with lr=0.045",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 1500,
+        "num_leaves": 80,
+        "reg_alpha": 0.001,
+        "reg_lambda": 0.8,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: lower lr and fewer leaves for lgbm",
+      "source": "history"
+    }
+  ]
+}

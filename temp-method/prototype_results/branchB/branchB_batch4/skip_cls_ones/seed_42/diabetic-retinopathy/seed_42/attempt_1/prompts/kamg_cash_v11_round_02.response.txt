@@ -1,0 +1,65 @@
+{
+  "analysis": "linear_model (0.4856) and sgd (0.5418) lead. Exploiting linear family with 3 configs; 2 explore (liblinear_svc, ridge).",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.1,
+        "fit_intercept": "True",
+        "max_iter": 5000,
+        "penalty": "l2",
+        "solver": "lbfgs"
+      },
+      "why": "History: best family; try lower C for more reg",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 2.0,
+        "fit_intercept": "True",
+        "max_iter": 5000,
+        "penalty": "l2",
+        "solver": "lbfgs"
+      },
+      "why": "History: best family; try higher C direction",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0005,
+        "average": "False",
+        "eta0": 0.01,
+        "fit_intercept": "True",
+        "learning_rate": "optimal",
+        "loss": "log_loss",
+        "penalty": "l2",
+        "tol": 0.01
+      },
+      "why": "History: 2nd best; lower alpha for more reg",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 0.5,
+        "dual": "False",
+        "loss": "squared_hinge",
+        "penalty": "l2"
+      },
+      "why": "Explore: untried linear SVC family",
+      "source": "explore"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "fit_intercept": "True",
+        "solver": "auto"
+      },
+      "why": "Explore: untried ridge regression family",
+      "source": "explore"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+```json
+{
+  "analysis": "XGBoost dominates (best MSE 250.56). Refining around lr=0.3, depth=2, n=2000, subsample=0.5. Exploring extra_trees and decision_tree.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.55
+      },
+      "why": "History: fine-tune subsample between 0.5 and 0.6",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: slightly lower lr may improve over 0.3",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.5,
+        "subsample": 0.5
+      },
+      "why": "History: lower reg_lambda since 1 and 5 both hurt",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.75,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 30
+      },
+      "why": "History: best extra_trees at n=20; try n=30",
+      "source": "history"
+    },
+    {
+      "model": "decision_tree",
+      "hyperparameters": {
+        "criterion": "squared_error",
+        "max_depth": 3,
+        "max_features": 0.75,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2
+      },
+      "why": "Explore: untested family, shallow tree for small data",
+      "source": "explore"
+    }
+  ]
+}
+```

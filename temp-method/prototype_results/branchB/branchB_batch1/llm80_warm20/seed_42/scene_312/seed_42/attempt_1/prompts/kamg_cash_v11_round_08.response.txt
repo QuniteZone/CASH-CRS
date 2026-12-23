@@ -1,0 +1,35 @@
+{
+  "analysis": "libsvm_svc is best family (loss 0.0917). Refining C/gamma around best; exploring xgboost and gradient_boosting.",
+  "configs": [
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 3.5, "gamma": 0.0035, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "history: fine-tune C/gamma between best trials 46 and 51",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 3.0, "gamma": 0.004, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "history: interpolate between best C=3 and gamma=0.004",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 2.5, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "history: explore lower C near best gamma=0.003",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 4, "n_estimators": 300, "colsample_bytree": 0.8, "subsample": 0.8, "reg_alpha": 0.1, "reg_lambda": 1, "min_child_weight": 3},
+      "why": "explore: xgboost best 0.1292; try moderate depth+regularization",
+      "source": "explore"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 4, "n_estimators": 300, "subsample": 0.8, "max_features": 0.8, "min_samples_leaf": 5},
+      "why": "explore: gradient_boosting never tried; reasonable defaults",
+      "source": "explore"
+    }
+  ]
+}

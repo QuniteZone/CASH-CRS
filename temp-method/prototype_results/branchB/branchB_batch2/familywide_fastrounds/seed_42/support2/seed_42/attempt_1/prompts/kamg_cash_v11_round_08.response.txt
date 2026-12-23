@@ -1,0 +1,73 @@
+{
+  "analysis": "Best families: catboost (0.4603) and extra_trees (0.4595). Refining around best configs; exploring hist_gradient_boosting.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 280,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.05
+      },
+      "why": "History: interpolate between best trials 17 and 56",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 300,
+        "l2_leaf_reg": 4.8,
+        "learning_rate": 0.055
+      },
+      "why": "History: explore l2~4.8 lr~0.055 near best region",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.85,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 35,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 500
+      },
+      "why": "History: trial 58 best; push min_samples_split higher",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.8,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 30,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 600
+      },
+      "why": "History: try max_features=0.8 with more trees",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "max_iter": 300,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "n_iter_no_change": 10
+      },
+      "why": "Explore: untested family, similar to catboost settings",
+      "source": "explore"
+    }
+  ]
+}

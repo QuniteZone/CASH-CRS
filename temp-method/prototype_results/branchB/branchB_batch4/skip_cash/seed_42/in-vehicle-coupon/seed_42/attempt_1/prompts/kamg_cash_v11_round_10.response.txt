@@ -1,0 +1,80 @@
+{
+  "analysis": "Best families: xgboost (0.2304) and catboost (0.2300). Terrain says all single-param moves from xgboost ref are worse. Proposing local refinements around best configs.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.5,
+        "reg_lambda": 3.0,
+        "subsample": 0.85
+      },
+      "why": "history: extend n_estimators beyond 1800 from best xgb",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 3.0,
+        "subsample": 0.85,
+        "colsample_bytree": 0.9
+      },
+      "why": "history: slight lr tweak near best xgb config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 1000,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.028
+      },
+      "why": "history: refine lr between 0.025 and 0.03 for catboost",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 800,
+        "l2_leaf_reg": 4.0,
+        "learning_rate": 0.03
+      },
+      "why": "history: try higher l2_leaf_reg around best catboost",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 1200,
+        "num_leaves": 80,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: lower lr and more estimators for lightgbm",
+      "source": "history"
+    }
+  ]
+}

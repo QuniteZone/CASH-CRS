@@ -1,0 +1,75 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.4868). Refining C and l1_ratio around best; exploring liblinear_svc and sgd with tuned params.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.5,
+        "fit_intercept": "True",
+        "l1_ratio": 0.05,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: best C=0.5; exploring lower l1_ratio",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.55,
+        "fit_intercept": "True",
+        "l1_ratio": 0.05,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: C=0.55 tied best; lower l1_ratio",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.45,
+        "fit_intercept": "True",
+        "l1_ratio": 0.05,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: C=0.45 near best; lower l1_ratio",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 0.5,
+        "dual": "False",
+        "fit_intercept": "True",
+        "loss": "squared_hinge",
+        "penalty": "l1",
+        "tol": 0.0001
+      },
+      "why": "explore: l1 penalty variant, family has 2nd best loss",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 1e-05,
+        "average": "False",
+        "eta0": 0.001,
+        "fit_intercept": "True",
+        "l1_ratio": 0.1,
+        "learning_rate": "optimal",
+        "loss": "log_loss",
+        "penalty": "elasticnet",
+        "tol": 0.0001
+      },
+      "why": "explore: lower alpha/eta0 for better convergence",
+      "source": "explore"
+    }
+  ]
+}
+```

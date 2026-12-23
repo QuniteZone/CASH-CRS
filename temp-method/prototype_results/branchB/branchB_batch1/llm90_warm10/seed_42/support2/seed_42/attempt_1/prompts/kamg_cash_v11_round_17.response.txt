@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "Random forest dominates (best loss 0.4579). Exploring min_samples_split, n_estimators, and max_features variations around best config.",
+  "configs": [
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 17,
+        "n_estimators": 300
+      },
+      "why": "History: min_samples_split 16 was close; trying 17",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 7,
+        "n_estimators": 400
+      },
+      "why": "History: n_estimators 300 best; trying 400 as middle ground",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.48,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 7,
+        "n_estimators": 300
+      },
+      "why": "History: max_features 0.5 best; fine-tuning to 0.48",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "max_leaf_nodes": 16100,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 7,
+        "n_estimators": 350
+      },
+      "why": "History: exploring n_estimators between 300 and 400",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "False",
+        "learning_rate": 0.005,
+        "max_depth": 5,
+        "min_child_samples": 5,
+        "n_estimators": 1000,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.8,
+        "subsample": 0.85
+      },
+      "why": "History: lightgbm close to RF; tuning colsample and lambda",
+      "source": "history"
+    }
+  ]
+}
+```

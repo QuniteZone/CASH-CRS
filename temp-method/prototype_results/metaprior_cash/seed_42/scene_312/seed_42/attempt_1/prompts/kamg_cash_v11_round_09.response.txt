@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "libsvm_svc best (0.2462) with C=5,gamma=0.005; lightgbm close (0.2468). Refining both families around best configs.",
+  "configs": [
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 4.0, "gamma": 0.005, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.0001},
+      "why": "history: refine C between best(5) and 3rd(3)",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 5.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.0001},
+      "why": "history: try lower gamma near best 0.005",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 7.0, "gamma": 0.005, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.0001},
+      "why": "history: try higher C near best 5",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.5, "extra_trees": "True", "learning_rate": 0.008, "max_depth": -1, "min_child_samples": 30, "n_estimators": 1200, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1},
+      "why": "history: lower LR with more trees, trend from trial 70",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.5, "extra_trees": "True", "learning_rate": 0.01, "max_depth": -1, "min_child_samples": 20, "n_estimators": 1000, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1},
+      "why": "history: reduce min_child_samples from 30",
+      "source": "history"
+    }
+  ]
+}
+```

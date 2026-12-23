@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "XGBoost dominates (23 evals, all best). Refining around best trial 36 params; trying 1 catboost and 1 lightgbm variant.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.015,
+        "max_depth": 11,
+        "min_child_weight": 15.0,
+        "n_estimators": 1250,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52
+      },
+      "why": "history: fine-tune best trial 36 with slight lr/est tweak",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.77,
+        "gamma": 0.0,
+        "learning_rate": 0.017,
+        "max_depth": 11,
+        "min_child_weight": 15.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.85,
+        "subsample": 0.53
+      },
+      "why": "history: explore between trials 31 and 36",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.79,
+        "gamma": 0.0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 14.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0.0015,
+        "reg_lambda": 1.95,
+        "subsample": 0.51
+      },
+      "why": "history: vary colsample/child_weight near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 9,
+        "iterations": 1400,
+        "l2_leaf_reg": 0.35,
+        "learning_rate": 0.009
+      },
+      "why": "history: extend trial 44 with more iters, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "True",
+        "learning_rate": 0.015,
+        "max_depth": 11,
+        "min_child_samples": 50,
+        "n_estimators": 1100,
+        "num_leaves": 65,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.55,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: refine trial 45 with lower lr, more leaves",
+      "source": "history"
+    }
+  ]
+}
+```

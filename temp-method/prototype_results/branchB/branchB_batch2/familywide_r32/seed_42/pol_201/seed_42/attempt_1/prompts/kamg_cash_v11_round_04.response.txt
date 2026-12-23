@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 19.03). Refining around depth=9, lr=0.08, l2=6. Exploring lightgbm and random_forest.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 120, "depth": 9, "iterations": 1000, "l2_leaf_reg": 6.0, "learning_rate": 0.08},
+     "why": "History: best config; try more iterations",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 120, "depth": 10, "iterations": 800, "l2_leaf_reg": 6.0, "learning_rate": 0.08},
+     "why": "History: depth=10 was close; more iters",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 120, "depth": 9, "iterations": 800, "l2_leaf_reg": 5.0, "learning_rate": 0.08},
+     "why": "History: best config; slightly lower l2",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.03, "max_depth": 10, "min_child_samples": 5, "n_estimators": 1000, "num_leaves": 127, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.8},
+     "why": "Common: more leaves help; explore capacity",
+     "source": "common"},
+    {"model": "random_forest",
+     "hyperparameters": {"bootstrap": "True", "criterion": "squared_error", "max_depth": 20, "max_features": 0.5, "min_samples_leaf": 2, "min_samples_split": 5, "n_estimators": 1000},
+     "why": "History: RF best 30.8; deeper, more trees",
+     "source": "history"}
+  ]
+}
+```

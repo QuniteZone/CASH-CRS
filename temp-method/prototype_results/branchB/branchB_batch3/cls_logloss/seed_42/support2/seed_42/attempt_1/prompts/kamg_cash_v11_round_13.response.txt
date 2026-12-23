@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4575). Refining around l2_leaf_reg~2.8, lr~0.048, iter~210. Trying xgboost terrain-guided depth increase.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 215, "l2_leaf_reg": 2.8, "learning_rate": 0.047},
+     "why": "history: fine-tune around best trial 87 (loss 0.4575)",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 220, "l2_leaf_reg": 2.9, "learning_rate": 0.048},
+     "why": "history: explore slightly more iters near best region",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 205, "l2_leaf_reg": 2.75, "learning_rate": 0.0485},
+     "why": "history: interpolate between top trials 87 and 86",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.55, "gamma": 0, "learning_rate": 0.029, "max_depth": 25, "min_child_weight": 1.15, "n_estimators": 70, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.7},
+     "why": "local: terrain says raise depth to [23,50] is better",
+     "source": "local"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.7, "extra_trees": "False", "learning_rate": 0.035, "max_depth": 6, "min_child_samples": 15, "n_estimators": 350, "num_leaves": 35, "reg_alpha": 0.01, "reg_lambda": 1, "subsample": 0.8, "subsample_freq": 1},
+     "why": "history: lightgbm 2nd-best family; tune leaves and iters",
+     "source": "history"}
+  ]
+}
+```

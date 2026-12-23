@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MAE=0.0015). Refining around trial 32's best config; exploring hist_gradient_boosting as new family.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 1500, "l2_leaf_reg": 5.0, "learning_rate": 0.05},
+      "why": "history: more iterations around best config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 1000, "l2_leaf_reg": 5.0, "learning_rate": 0.05},
+      "why": "history: test depth 6 vs best depth 7",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 1000, "l2_leaf_reg": 3.0, "learning_rate": 0.04},
+      "why": "common: lower l2_reg and lr may improve",
+      "source": "common"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 7, "max_iter": 1000, "max_leaf_nodes": 63, "min_samples_leaf": 10, "l2_regularization": 1.0},
+      "why": "explore: untested family, similar to catboost",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.77, "gamma": 0.0, "learning_rate": 0.023, "max_depth": 11, "min_child_weight": 14.0, "n_estimators": 1500, "reg_alpha": 0.002, "reg_lambda": 1.8, "subsample": 0.55},
+      "why": "history: more estimators around best xgb",
+      "source": "history"
+    }
+  ]
+}
+```

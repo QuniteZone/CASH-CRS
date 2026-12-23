@@ -1,0 +1,87 @@
+```json
+{
+  "analysis": "Best families: xgboost (0.2292) and gradient_boosting (0.2324). Terrain suggests xgboost max_depth 10+ and lr ~0.16. GB best at depth=6, lr=0.02. Exploring lightgbm and untried families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.01,
+        "learning_rate": 0.16,
+        "max_depth": 10,
+        "min_child_weight": 0.6,
+        "n_estimators": 800,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "local: terrain says raise depth to [10,23) and lr to 0.16",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.01,
+        "learning_rate": 0.16,
+        "max_depth": 10,
+        "min_child_weight": 0.5,
+        "n_estimators": 900,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.8
+      },
+      "why": "local: combine depth raise with slightly lower mcw/subsample",
+      "source": "local"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.02,
+        "loss": "log_loss",
+        "max_depth": 7,
+        "max_features": 1.0,
+        "max_leaf_nodes": 63,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 15,
+        "min_samples_split": 2,
+        "n_estimators": 1500,
+        "subsample": 0.85
+      },
+      "why": "history: best GB at depth=6; try depth=7 with lr=0.02",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "history: lightgbm best 0.2371; try lower lr, fewer leaves",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0001,
+        "eta0": 0.01,
+        "learning_rate": "optimal",
+        "loss": "log_loss",
+        "penalty": "l2",
+        "power_t": 0.5
+      },
+      "why": "explore: untried family; simple linear baseline with log_loss",
+      "source": "explore"
+    }
+  ]
+}
+```

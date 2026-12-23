@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best 10 all catboost). Refining around best config (depth=9, lr~0.018, l2~0.7, border~155).",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 155, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.6, "learning_rate": 0.0185},
+      "why": "history: fine-tune lr around best 0.019",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 150, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.55, "learning_rate": 0.018},
+      "why": "history: explore l2 slightly below 0.6",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 160, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.75, "learning_rate": 0.0165},
+      "why": "history: explore lr 0.0165 with border 160",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.01, "max_depth": 9, "min_child_samples": 8, "n_estimators": 2000, "num_leaves": 100, "reg_alpha": 0.01, "reg_lambda": 1.0, "subsample": 0.8, "subsample_freq": 1},
+      "why": "history: try more leaves (100) with lgbm",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.8, "gamma": 0.0, "learning_rate": 0.011, "max_depth": 9, "min_child_weight": 9.0, "n_estimators": 2000, "reg_alpha": 0.01, "reg_lambda": 1.3, "subsample": 0.65},
+      "why": "history: refine xgb between trials 65 and 70",
+      "source": "history"
+    }
+  ]
+}

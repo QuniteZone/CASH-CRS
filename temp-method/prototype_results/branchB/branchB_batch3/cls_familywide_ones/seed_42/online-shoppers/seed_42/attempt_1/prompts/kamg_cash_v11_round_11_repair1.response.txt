@@ -1,0 +1,87 @@
+```json
+{
+  "analysis": "Best family is xgboost (loss 0.2496). Terrain suggests lower subsample and max_depth 3-4 with more estimators. Extra_trees is second best. Trying xgboost refinements and extra_trees variations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 4,
+        "min_child_weight": 1.4,
+        "n_estimators": 150,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.9
+      },
+      "why": "history: depth 4 with moderate subsample; local: terrain suggests depth 3-4 better",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 150,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.9
+      },
+      "why": "history: depth 3 performed well; local: terrain suggests lower subsample better",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.2,
+        "n_estimators": 150,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.95
+      },
+      "why": "history: trial 71 close to best; local: terrain suggests n_estimators 240+ better",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_depth": 35,
+        "max_features": 0.95,
+        "min_impurity_decrease": 0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 6,
+        "min_weight_fraction_leaf": 0,
+        "n_estimators": 2000
+      },
+      "why": "history: extra_trees best at 0.2463; exploring deeper trees",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_depth": 30,
+        "max_features": 0.9,
+        "min_impurity_decrease": 0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 6,
+        "min_weight_fraction_leaf": 0,
+        "n_estimators": 2000
+      },
+      "why": "history: trial 74 best extra_trees; trying lower max_features",
+      "source": "history"
+    }
+  ]
+}
+```

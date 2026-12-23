@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.0979). Terrain suggests raising colsample_bytree and lowering learning_rate. Exploring catboost and liblinear_svc as alternatives.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.02,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 700,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: raise colsample_bytree, lower lr per terrain",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: lower lr direction; more trees to compensate",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.04,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 800,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "local: raise colsample_bytree; more trees for lower lr",
+      "source": "local"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 800,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.015
+      },
+      "why": "history: catboost competitive; lower lr, more iters",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "dual": "False",
+        "loss": "squared_hinge",
+        "penalty": "l2",
+        "tol": 0.0001
+      },
+      "why": "explore: untested linear family for 294 numeric features",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,68 @@
+{
+  "analysis": "Catboost dominates (best MSE 20.11 at depth=9, lr=0.05). Pushing depth higher and tuning lr/regularization around best config.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 1000,
+        "l2_leaf_reg": 8.45,
+        "learning_rate": 0.05
+      },
+      "why": "History: depth 7→8→9 improved; try depth 10",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 9,
+        "iterations": 1500,
+        "l2_leaf_reg": 8.45,
+        "learning_rate": 0.04
+      },
+      "why": "History: best depth=9; try more iters + lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 9,
+        "iterations": 1000,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.05
+      },
+      "why": "History: best config; lower l2 to test reg effect",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.45,
+        "learning_rate": 0.03
+      },
+      "why": "History: depth=9 best; more iters with lower lr",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 1.0,
+        "max_leaf_nodes": 18704,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 2000
+      },
+      "why": "History: extra_trees 2nd best; try max estimators",
+      "source": "history"
+    }
+  ]
+}

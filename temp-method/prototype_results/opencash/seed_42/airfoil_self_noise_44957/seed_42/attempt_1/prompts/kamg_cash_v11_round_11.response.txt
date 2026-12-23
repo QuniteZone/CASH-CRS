@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.17). Refining around lr=0.015, l2=0.5, depth=10, iter=1800. Trying lightgbm and liblinear_svc as alternatives.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 255, "depth": 10, "iterations": 1900, "l2_leaf_reg": 0.5, "learning_rate": 0.0148},
+     "why": "History: fine-tune around best trial 45 config",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 255, "depth": 10, "iterations": 1800, "l2_leaf_reg": 0.48, "learning_rate": 0.0145},
+     "why": "History: slight l2 decrease from best, lr tweak",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 255, "depth": 10, "iterations": 1750, "l2_leaf_reg": 0.52, "learning_rate": 0.0148},
+     "why": "History: explore l2=0.52 with lr near best",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.85, "extra_trees": "False", "learning_rate": 0.01, "max_depth": 10, "min_child_samples": 3, "n_estimators": 2000, "num_leaves": 100, "reg_alpha": 0.01, "reg_lambda": 0.3, "subsample": 0.85},
+     "why": "History: best lgbm 2.69; try more trees, lower lambda",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 10, "epsilon": 0.001, "loss": "squared_epsilon_insensitive", "tol": 0.0001},
+     "why": "Explore: untested family, linear model for 5 features",
+     "source": "explore"}
+  ]
+}

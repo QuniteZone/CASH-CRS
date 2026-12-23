@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best 10 all catboost). Refining around depth=7, l2=0.7, lr=0.025; 2 lightgbm refinements.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 2000, "l2_leaf_reg": 0.7, "learning_rate": 0.027},
+     "why": "history: best config, nudge lr up slightly",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 2000, "l2_leaf_reg": 0.6, "learning_rate": 0.024},
+     "why": "history: lower l2 reg with slightly lower lr",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 8, "iterations": 2000, "l2_leaf_reg": 0.7, "learning_rate": 0.025},
+     "why": "history: depth 8 with best lr/l2 combo",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.75, "extra_trees": "False", "learning_rate": 0.017, "max_depth": 10, "min_child_samples": 25, "n_estimators": 2000, "num_leaves": 85, "reg_alpha": 0.005, "reg_lambda": 0.8, "subsample": 0.85, "subsample_freq": 1},
+     "why": "history: refine best lightgbm, lower lr",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.75, "extra_trees": "False", "learning_rate": 0.02, "max_depth": 10, "min_child_samples": 20, "n_estimators": 2000, "num_leaves": 95, "reg_alpha": 0.005, "reg_lambda": 0.8, "subsample": 0.85, "subsample_freq": 1},
+     "why": "history: more leaves, common knowledge favors more",
+     "source": "common"}
+  ]
+}

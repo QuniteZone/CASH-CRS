@@ -1,0 +1,35 @@
+{
+  "analysis": "linear_model (best loss 0.4857) and lda (best acc 0.7598) are top families. Refining linear_model C and trying untested families.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.3, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: C=0.1 and C=1 both strong; try midpoint",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.03125, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: lower C may improve regularization",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 1.0, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+      "why": "history: lbfgs best; try newton-cg solver",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 3, "n_estimators": 200, "subsample": 0.8},
+      "why": "explore: untested family, moderate boosting config",
+      "source": "explore"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 5, "max_iter": 300, "min_samples_leaf": 10},
+      "why": "explore: untested family, histogram-based GBM",
+      "source": "explore"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+```json
+{
+  "analysis": "linear_model dominates history (best loss 0.4866). Refining around C=0.5, l1_ratio~0.01-0.05 with elasticnet/saga. Trying new families for diversity.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.005, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: best C=0.5; explore lower l1_ratio",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.01, "max_iter": 5000, "penalty": "elasticnet", "solver": "newton-cholesky"},
+     "why": "history: best config but try newton-cholesky solver",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.01, "max_iter": 10000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: best config; more iterations for convergence",
+     "source": "history"},
+    {"model": "multinomial_nb",
+     "hyperparameters": {"alpha": 0.5, "fit_prior": "True"},
+     "why": "explore: only unevaluated family remaining",
+     "source": "explore"}
+  ]
+}
+```

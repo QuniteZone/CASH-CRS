@@ -1,0 +1,75 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4566-0.4601). Refining around depth=6, lr~0.055, l2~12-15, iter~180-220. Exploring lightgbm and xgboost.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 16.0,
+        "learning_rate": 0.053
+      },
+      "why": "History: fine-tune l2 and lr near best region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 210,
+        "l2_leaf_reg": 12.5,
+        "learning_rate": 0.057
+      },
+      "why": "History: small step around best config (l2=12, lr=0.055)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 190,
+        "l2_leaf_reg": 14.0,
+        "learning_rate": 0.054
+      },
+      "why": "History: interpolate between best trials 44 and 48",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "n_estimators": 200,
+        "num_leaves": 31,
+        "min_child_samples": 40,
+        "colsample_bytree": 0.7,
+        "subsample": 0.8,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0
+      },
+      "why": "Explore: lightgbm only 1 eval; try tuned config",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.1,
+        "learning_rate": 0.03,
+        "max_depth": 6,
+        "min_child_weight": 3,
+        "n_estimators": 200,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "why": "Explore: xgboost with lower depth, more reg, more trees",
+      "source": "explore"
+    }
+  ]
+}
+```

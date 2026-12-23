@@ -1,0 +1,78 @@
+{
+  "analysis": "Best families: extra_trees (291.2) and xgboost (303.6). Exploring n_estimators/max_features for ET, xgboost depth/lr, and gradient_boosting.",
+  "configs": [
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.75,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 15
+      },
+      "why": "History: best ET config; try n_estimators=15 between 10 and 20",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.85,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 20
+      },
+      "why": "History: best ET uses max_features=0.75; try 0.85",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: best xgb lr=0.5; try lr=0.3 for smoother fit",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.5,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "History: best xgb depth=2; try depth=3 with same settings",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.05,
+        "loss": "squared_error",
+        "max_depth": 2,
+        "n_estimators": 500,
+        "subsample": 0.5
+      },
+      "why": "Explore: untried family; shallow depth, low lr, many trees",
+      "source": "explore"
+    }
+  ]
+}

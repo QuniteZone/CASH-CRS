@@ -1,0 +1,63 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 151.17). Refining around best config (depth=2, lr=0.048, l2=0.02) with minor variations; 2 exploratory slots for untried families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.018,
+        "learning_rate": 0.048
+      },
+      "why": "history: fine-tune l2_leaf_reg near best 0.02",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.02,
+        "learning_rate": 0.049
+      },
+      "why": "history: lr=0.049 untested; best l2=0.02",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.014,
+        "learning_rate": 0.048
+      },
+      "why": "history: explore lower l2 near best region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.02,
+        "learning_rate": 0.045
+      },
+      "why": "history: lr=0.045 with best l2=0.02",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "fit_intercept": "True"
+      },
+      "why": "explore: only untried family remaining",
+      "source": "explore"
+    }
+  ]
+}
+```

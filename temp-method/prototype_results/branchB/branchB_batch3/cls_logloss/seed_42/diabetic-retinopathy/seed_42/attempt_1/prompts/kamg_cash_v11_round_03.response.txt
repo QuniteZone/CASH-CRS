@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates history (loss 0.2402). Refining C and solver around best; exploring gradient_boosting and passive_aggressive.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.1, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: C=0.2 best; probe lower C",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.05, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: continue C sweep downward",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.2, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+     "why": "history: best C=0.2; try alt solver",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"learning_rate": 0.05, "max_depth": 3, "n_estimators": 300, "subsample": 0.8},
+     "why": "explore: untested boosting family",
+     "source": "explore"},
+    {"model": "passive_aggressive",
+     "hyperparameters": {"C": 0.1, "loss": "hinge", "max_iter": 5000},
+     "why": "explore: untested linear family",
+     "source": "explore"}
+  ]
+}

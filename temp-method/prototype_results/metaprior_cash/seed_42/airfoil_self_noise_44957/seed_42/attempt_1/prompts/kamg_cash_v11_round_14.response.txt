@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "Catboost dominates (best=2.26). Refining around best: lr~0.013, l2~0.95, depth=10, border=240. Trying 3 catboost + 2 lightgbm.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 240,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.95,
+        "learning_rate": 0.0125
+      },
+      "why": "history: fine-tune lr between best 0.013 and 0.012",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 240,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.96,
+        "learning_rate": 0.013
+      },
+      "why": "history: nudge l2 slightly up from 0.95 at best lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 240,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.94,
+        "learning_rate": 0.0127
+      },
+      "why": "history: explore lr 0.0127 with l2 0.94",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.009,
+        "max_depth": 10,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 65,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "history: best lgbm ~2.60; try lr 0.009, leaves 65",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.01,
+        "max_depth": 10,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 55,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "history: try fewer leaves (55) at best lgbm lr",
+      "source": "history"
+    }
+  ]
+}
+```

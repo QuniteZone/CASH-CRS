@@ -1,0 +1,75 @@
+{
+  "analysis": "Catboost dominates (best 10 all catboost). Refining around best config (depth=7, lr~0.043, l2~2.8, border~170, iters~1900).",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 170,
+        "depth": 7,
+        "iterations": 1950,
+        "l2_leaf_reg": 2.8,
+        "learning_rate": 0.043
+      },
+      "why": "History: fine-tune best config, slightly more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 168,
+        "depth": 7,
+        "iterations": 1900,
+        "l2_leaf_reg": 2.7,
+        "learning_rate": 0.044
+      },
+      "why": "History: micro-refinement around best trial 61",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 172,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 2.6,
+        "learning_rate": 0.042
+      },
+      "why": "History: explore lower l2 with max iterations",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 7,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: lower lr for lightgbm, second-best family",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "gamma": 0.0,
+        "learning_rate": 0.005,
+        "max_depth": 8,
+        "min_child_weight": 5.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.002,
+        "reg_lambda": 3.5,
+        "subsample": 0.55
+      },
+      "why": "History: lower lr for xgboost, competitive family",
+      "source": "history"
+    }
+  ]
+}

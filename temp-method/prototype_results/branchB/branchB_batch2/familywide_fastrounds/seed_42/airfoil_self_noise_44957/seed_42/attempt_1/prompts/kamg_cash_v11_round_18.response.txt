@@ -1,0 +1,77 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 1.977). Fine-tuning l2_leaf_reg and learning_rate around best config; exploring lightgbm and xgboost with different settings.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.247,
+        "learning_rate": 0.0176
+      },
+      "why": "History: best config has lr=0.018, l2=0.247; try slightly lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.249,
+        "learning_rate": 0.0177
+      },
+      "why": "History: explore lr/l2 space near best; l2=0.249 untested with lr=0.0177",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.241,
+        "learning_rate": 0.0182
+      },
+      "why": "History: best region l2~0.24-0.25, lr~0.018; try l2=0.241 lr=0.0182",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.018,
+        "max_depth": 9,
+        "min_child_samples": 15,
+        "n_estimators": 2000,
+        "num_leaves": 128,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.5,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: lightgbm best 2.66; try lr=0.018 matching catboost sweet spot",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.01,
+        "learning_rate": 0.015,
+        "max_depth": 9,
+        "min_child_weight": 2,
+        "n_estimators": 2000,
+        "reg_alpha": 0.05,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "History: xgboost best 3.16; try lower lr=0.015 to match catboost pattern",
+      "source": "history"
+    }
+  ]
+}
+```

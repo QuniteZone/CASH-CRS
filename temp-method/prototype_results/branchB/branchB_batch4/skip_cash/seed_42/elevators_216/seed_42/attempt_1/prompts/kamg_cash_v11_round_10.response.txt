@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "Catboost dominates (36 evals, best loss). Refining around best config (depth=8, lr~0.04, l2~3, border~145, iter~1300). Lightgbm and gradient_boosting also competitive.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 145,
+        "depth": 8,
+        "iterations": 1400,
+        "l2_leaf_reg": 2.6,
+        "learning_rate": 0.043
+      },
+      "why": "Fine-tune best: lower l2, slightly higher lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 148,
+        "depth": 8,
+        "iterations": 1500,
+        "l2_leaf_reg": 2.8,
+        "learning_rate": 0.037
+      },
+      "why": "Explore lower lr with more iterations",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 152,
+        "depth": 8,
+        "iterations": 1350,
+        "l2_leaf_reg": 3.1,
+        "learning_rate": 0.041
+      },
+      "why": "Slightly higher border_count near best",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "Lower lr with more estimators for lightgbm",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.02,
+        "loss": "squared_error",
+        "max_depth": 8,
+        "max_features": 1.0,
+        "max_leaf_nodes": 63,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "n_estimators": 2000,
+        "subsample": 0.8
+      },
+      "why": "Lower lr with more estimators for gb",
+      "source": "history"
+    }
+  ]
+}
+```

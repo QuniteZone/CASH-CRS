@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "linear_model dominates history (loss 0.2402). Refining C and trying l1 penalty. Exploring ridge and passive_aggressive.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.1, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: C=0.2 best; try lower C for more regularization",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.05, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: explore lower C region around best 0.2",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.2, "fit_intercept": "True", "max_iter": 5000, "penalty": "l1", "solver": "saga"},
+     "why": "history: best C=0.2 with l1 penalty for sparsity",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.5, "fit_intercept": "True", "solver": "auto"},
+     "why": "explore: untried family, similar to linear_model l2",
+     "source": "explore"},
+    {"model": "passive_aggressive",
+     "hyperparameters": {"C": 0.1, "loss": "hinge", "max_iter": 5000},
+     "why": "explore: untried family, online learner for linear data",
+     "source": "explore"}
+  ]
+}
+```

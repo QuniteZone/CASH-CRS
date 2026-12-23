@@ -1,0 +1,68 @@
+{
+  "analysis": "Catboost dominates (best=2.4764). Refining around trial 32's config; trying 2 other families (mlp, lightgbm).",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 9,
+        "iterations": 1500,
+        "l2_leaf_reg": 1.5,
+        "learning_rate": 0.015
+      },
+      "why": "History: refine best trial 32 with lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 210,
+        "depth": 8,
+        "iterations": 1400,
+        "l2_leaf_reg": 1.2,
+        "learning_rate": 0.018
+      },
+      "why": "History: interpolate between trials 8 and 32",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 190,
+        "depth": 9,
+        "iterations": 1800,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.012
+      },
+      "why": "History: explore higher reg + more iters",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.001,
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.005,
+        "max_iter": 500,
+        "num_nodes_per_layer": 128
+      },
+      "why": "Explore: untried family, 5 numeric features",
+      "source": "explore"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "learning_rate": 0.02,
+        "max_depth": 8,
+        "n_estimators": 1200,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "History: lightgbm best=4.44, tune params",
+      "source": "history"
+    }
+  ]
+}

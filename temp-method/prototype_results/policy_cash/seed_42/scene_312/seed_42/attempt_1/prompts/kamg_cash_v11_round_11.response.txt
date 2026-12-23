@@ -1,0 +1,97 @@
+```json
+{
+  "analysis": "Best families: hist_gradient_boosting (loss 0.2753) and lightgbm (loss 0.2407). Refining both with local perturbations around best configs.",
+  "configs": [
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "early_stopping": "auto",
+        "l2_regularization": 0.09,
+        "learning_rate": 0.043,
+        "loss": "log_loss",
+        "max_bins": 255,
+        "max_depth": 5,
+        "max_iter": 260,
+        "max_leaf_nodes": 57,
+        "min_samples_leaf": 18,
+        "n_iter_no_change": 11,
+        "validation_fraction": 0.1
+      },
+      "why": "history: best config trial 69, fine-tune l2 to 0.091",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "early_stopping": "auto",
+        "l2_regularization": 0.085,
+        "learning_rate": 0.043,
+        "loss": "log_loss",
+        "max_bins": 255,
+        "max_depth": 5,
+        "max_iter": 260,
+        "max_leaf_nodes": 57,
+        "min_samples_leaf": 18,
+        "n_iter_no_change": 11,
+        "validation_fraction": 0.1
+      },
+      "why": "history: best config with lower l2 regularization",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "early_stopping": "auto",
+        "l2_regularization": 0.09,
+        "learning_rate": 0.043,
+        "loss": "log_loss",
+        "max_bins": 255,
+        "max_depth": 5,
+        "max_iter": 260,
+        "max_leaf_nodes": 57,
+        "min_samples_leaf": 18,
+        "n_iter_no_change": 11,
+        "validation_fraction": 0.1
+      },
+      "why": "history: best config with higher max_leaf_nodes=60",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "True",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 175,
+        "num_leaves": 188,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: best lightgbm trial 79, explore n_estimators=185",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "True",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 15,
+        "n_estimators": 175,
+        "num_leaves": 188,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: best lightgbm with colsample_bytree=0.56",
+      "source": "history"
+    }
+  ]
+}
+```

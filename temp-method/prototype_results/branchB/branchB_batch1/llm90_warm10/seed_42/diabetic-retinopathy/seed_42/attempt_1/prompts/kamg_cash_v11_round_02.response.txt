@@ -1,0 +1,35 @@
+{
+  "analysis": "Best family is linear_model (loss 0.4856). Exploring nearby C values and alternative solvers, plus untested libsvm_svc and ridge.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.1, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: best family; try lower C for more regularization",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 2.0, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: best family; try higher C to explore both sides",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.5, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "saga"},
+      "why": "history: best family; try saga solver for convergence",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 1.0, "kernel": "rbf", "gamma": 0.01, "max_iter": 5000},
+      "why": "explore: untested RBF kernel SVC, similar to best family",
+      "source": "explore"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 0.5, "fit_intercept": "True", "solver": "auto"},
+      "why": "explore: untested ridge classifier, linear approach",
+      "source": "explore"
+    }
+  ]
+}

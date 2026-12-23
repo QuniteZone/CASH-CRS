@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best loss 0.4994). Refining l2_leaf_reg and learning_rate around best; trying lightgbm with higher num_leaves per terrain.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 2000, "l2_leaf_reg": 0.27, "learning_rate": 0.025},
+     "why": "history: fine-tune l2 around 0.25 best region",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 2000, "l2_leaf_reg": 0.2, "learning_rate": 0.023},
+     "why": "history: trial 82 had best loss 0.4979, refine lr",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 2000, "l2_leaf_reg": 0.15, "learning_rate": 0.022},
+     "why": "history: explore l2=0.15 with lr=0.022 combo",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.9, "extra_trees": "False", "learning_rate": 0.04, "max_depth": -1, "min_child_samples": 30, "n_estimators": 1500, "num_leaves": 120, "reg_alpha": 0.001, "reg_lambda": 0.8, "subsample": 0.85, "subsample_freq": 1},
+     "why": "local: terrain says num_leaves 80->120 better",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.9, "gamma": 0, "learning_rate": 0.05, "max_depth": 12, "min_child_weight": 1, "n_estimators": 2000, "reg_alpha": 0, "reg_lambda": 2.5, "subsample": 0.85},
+     "why": "history: best xgboost config, slight reg_lambda tweak",
+     "source": "history"}
+  ]
+}

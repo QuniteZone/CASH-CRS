@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best 10 all catboost). Refining around best trial 45 with minor variations; 1 xgboost tweak.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 160, "depth": 9, "iterations": 2000, "l2_leaf_reg": 0.8, "learning_rate": 0.018},
+      "why": "history: lower l2_leaf_reg near best trial 45",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 170, "depth": 9, "iterations": 2000, "l2_leaf_reg": 1.0, "learning_rate": 0.016},
+      "why": "history: slightly lower lr, more border_count",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 150, "depth": 9, "iterations": 2000, "l2_leaf_reg": 1.2, "learning_rate": 0.02},
+      "why": "history: explore border_count 150 with lr 0.02",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 160, "depth": 10, "iterations": 2000, "l2_leaf_reg": 1.0, "learning_rate": 0.015},
+      "why": "history: depth 10 with low lr and l2_reg",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.8, "gamma": 0.0, "learning_rate": 0.02, "max_depth": 10, "min_child_weight": 12.0, "n_estimators": 1500, "reg_alpha": 0.005, "reg_lambda": 0.8, "subsample": 0.55},
+      "why": "local: lower lr and reg_lambda within range",
+      "source": "local"
+    }
+  ]
+}
+```

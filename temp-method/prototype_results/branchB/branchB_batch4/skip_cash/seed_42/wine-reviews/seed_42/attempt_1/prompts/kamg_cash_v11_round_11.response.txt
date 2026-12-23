@@ -1,0 +1,91 @@
+```json
+{
+  "analysis": "XGBoost dominates (best 6.4105). Local terrain suggests max_depth 10-23 may help. LightGBM close at 6.4193. Exploring xgboost depth/colsample and lightgbm tuning.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 7,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.0,
+        "subsample": 0.95
+      },
+      "why": "local: terrain says max_depth 10-23 better; try 7 as step",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 6,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.0,
+        "subsample": 0.95
+      },
+      "why": "history: best config with slight depth increase toward terrain direction",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.0,
+        "subsample": 0.92
+      },
+      "why": "history: best config; explore subsample 0.92 with colsample 0.65",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.45,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 2000,
+        "num_leaves": 128,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.95,
+        "subsample_freq": 1
+      },
+      "why": "history: best lightgbm config; try reg_lambda 0.3 for more reg",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.45,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 2000,
+        "num_leaves": 100,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.95,
+        "subsample_freq": 1
+      },
+      "why": "history: lightgbm best; try num_leaves 100 with subsample 0.95",
+      "source": "history"
+    }
+  ]
+}
+```

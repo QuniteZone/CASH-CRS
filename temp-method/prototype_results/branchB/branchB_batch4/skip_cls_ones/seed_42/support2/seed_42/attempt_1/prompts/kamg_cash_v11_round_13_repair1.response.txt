@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.2273). Refining around depth=6, lr~0.042-0.046, l2~4-5. Exploring untried families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 200, "l2_leaf_reg": 5.0, "learning_rate": 0.044},
+      "why": "History: trial 90 best loss 0.4567; fine-tune l2",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 250, "l2_leaf_reg": 4.5, "learning_rate": 0.044},
+      "why": "History: lr 0.042-0.046 zone; try 250 iters + l2=4.5",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 220, "l2_leaf_reg": 4.0, "learning_rate": 0.044},
+      "why": "History: l2=4 worked well; moderate iters + lr tune",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 200, "l2_leaf_reg": 4.5, "learning_rate": 0.045},
+      "why": "History: combine l2=4.5 with lr=0.045 from trial 53",
+      "source": "history"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {"C": 1.0, "loss": "squared_hinge", "max_iter": 5000},
+      "why": "Explore: untried family; squared_hinge for imbalanced",
+      "source": "explore"
+    }
+  ]
+}
+```

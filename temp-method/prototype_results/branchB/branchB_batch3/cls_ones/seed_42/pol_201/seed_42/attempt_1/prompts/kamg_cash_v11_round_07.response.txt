@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 17.19). Refining around depth=10, lr=0.025-0.03, l2=2-4. Trying lower lr and exploring ridge.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.0, "learning_rate": 0.02},
+      "why": "History: lr=0.03 best; try slightly lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.5, "learning_rate": 0.028},
+      "why": "History: fine-tune l2 and lr near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.5, "learning_rate": 0.027},
+      "why": "History: explore l2=3.5 with lr~0.027",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 1.0, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+      "why": "Explore: linear baseline on 48 numeric features",
+      "source": "explore"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 1.5, "learning_rate": 0.025},
+      "why": "History: lower l2 near best lr=0.025",
+      "source": "history"
+    }
+  ]
+}
+```

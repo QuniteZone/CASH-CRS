@@ -1,0 +1,25 @@
+{
+  "analysis": "Xgboost dominates history (best loss 0.2453). Terrain suggests lower n_estimators and max_depth 2. Lightgbm/catboost explored.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.5, "gamma": 0.0, "learning_rate": 0.015, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 500, "reg_alpha": 0.1, "reg_lambda": 1.0, "subsample": 0.65},
+     "why": "local: max_depth 3->2 gain +0.138; best lr=0.015",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.5, "gamma": 0.0, "learning_rate": 0.05, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 200, "reg_alpha": 0.1, "reg_lambda": 1.0, "subsample": 0.65},
+     "why": "local: lower n_estimators and depth both better",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.5, "gamma": 0.0, "learning_rate": 0.03, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 300, "reg_alpha": 0.1, "reg_lambda": 1.0, "subsample": 0.55},
+     "why": "local: depth 2 + lower subsample both better",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.5, "gamma": 0.0, "learning_rate": 0.015, "max_depth": 3, "min_child_weight": 1.0, "n_estimators": 1000, "reg_alpha": 0.1, "reg_lambda": 1.0, "subsample": 0.65},
+     "why": "common: more trees may help; lr=0.015 best",
+     "source": "common"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 3, "iterations": 1000, "l2_leaf_reg": 1.0, "learning_rate": 0.01},
+     "why": "history: catboost improving; lower lr, more iters",
+     "source": "history"}
+  ]
+}

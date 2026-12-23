@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates (best loss 0.2358). Refining C around 0.25 with l2 penalty; exploring liblinear_svc and ridge.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.21, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: fine-tune C near best 0.25",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.20, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: explore C=0.20 between 0.18 and 0.22",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.25, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky", "l1_ratio": 0.1},
+     "why": "history: try elasticnet with low l1_ratio",
+     "source": "explore"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.15, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: refine C between 0.1 and 0.2",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.3, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "history: explore lower alpha near 0.5",
+     "source": "history"}
+  ]
+}

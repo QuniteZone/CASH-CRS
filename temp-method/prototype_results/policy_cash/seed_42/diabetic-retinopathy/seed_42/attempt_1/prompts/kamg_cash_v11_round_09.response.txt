@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.2358). Refining C around 0.24 with l1_ratio and elasticnet; exploring ridge and liblinear_svc.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.24, "fit_intercept": "True", "l1_ratio": 0.05, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: best C=0.24; try low l1_ratio for elasticnet",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.24, "fit_intercept": "True", "l1_ratio": 0.5, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: best C=0.24; try moderate l1_ratio",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.24, "fit_intercept": "True", "l1_ratio": 0.8, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: best C=0.24; try high l1_ratio",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 0.2, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+      "why": "history: ridge best 0.2445; try lower alpha",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 0.15, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+      "why": "history: liblinear best 0.2489; try lower C",
+      "source": "history"
+    }
+  ]
+}
+```

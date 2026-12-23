@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates (best loss 0.4856). Refining C around 0.3 and trying newton-cholesky solver; exploring gradient_boosting and ridge.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.2, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: refine C between best 0.3 and 0.1",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: refine C between best 0.3 and 1.0",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.3, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: best C with alternative solver",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"learning_rate": 0.05, "max_depth": 3, "n_estimators": 200, "subsample": 0.8},
+     "why": "explore: untested boosting family",
+     "source": "explore"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 1.0, "fit_intercept": "True", "solver": "auto"},
+     "why": "explore: untested linear family",
+     "source": "explore"}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best MSE 19.28). Refining around depth 9-10, lr 0.03-0.04, l2 10-12. Trying 2 new families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1500, "l2_leaf_reg": 10.0, "learning_rate": 0.035},
+      "why": "History: combine best depth=10 with best lr/l2 from trial 49",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 9, "iterations": 2000, "l2_leaf_reg": 10.0, "learning_rate": 0.03},
+      "why": "History: more iters at lower lr around best trial 49",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1800, "l2_leaf_reg": 11.0, "learning_rate": 0.035},
+      "why": "History: depth=10 with high iters, l2 between 10-12",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"activation": "relu", "alpha": 0.001, "hidden_layer_depth": 3, "learning_rate_init": 0.005, "max_iter": 500, "num_nodes_per_layer": 128},
+      "why": "Explore: untried family, moderate network for tabular data",
+      "source": "explore"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 10.0, "fit_intercept": "True", "solver": "auto"},
+      "why": "Explore: untried linear baseline for sparse numeric data",
+      "source": "explore"
+    }
+  ]
+}

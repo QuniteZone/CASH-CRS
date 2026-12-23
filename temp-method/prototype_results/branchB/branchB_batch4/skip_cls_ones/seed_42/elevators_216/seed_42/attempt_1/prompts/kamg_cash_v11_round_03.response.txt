@@ -1,0 +1,73 @@
+```json
+{
+  "analysis": "Catboost dominates (best 8/10). Refining around best trial 36 (depth=7, lr=0.04, l2=5, iter=1500). Adding lightgbm and xgboost variants.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 150,
+        "depth": 7,
+        "iterations": 1800,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.035
+      },
+      "why": "history: extend best trial 36 with more iters, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 160,
+        "depth": 8,
+        "iterations": 1400,
+        "l2_leaf_reg": 4.0,
+        "learning_rate": 0.04
+      },
+      "why": "history: explore depth=8 with moderate l2 near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 140,
+        "depth": 7,
+        "iterations": 1600,
+        "l2_leaf_reg": 6.0,
+        "learning_rate": 0.042
+      },
+      "why": "history: fine-tune around best trial 36 region",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "learning_rate": 0.04,
+        "max_depth": 7,
+        "n_estimators": 1500,
+        "num_leaves": 63,
+        "min_child_samples": 10,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 0.5,
+        "subsample": 0.8
+      },
+      "why": "explore: lightgbm with params mirroring best catboost",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "learning_rate": 0.03,
+        "max_depth": 8,
+        "n_estimators": 1500,
+        "min_child_weight": 10,
+        "subsample": 0.7,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 2.0,
+        "reg_alpha": 0.01
+      },
+      "why": "history: refine xgb trial 2 with higher depth and reg",
+      "source": "history"
+    }
+  ]
+}
+```

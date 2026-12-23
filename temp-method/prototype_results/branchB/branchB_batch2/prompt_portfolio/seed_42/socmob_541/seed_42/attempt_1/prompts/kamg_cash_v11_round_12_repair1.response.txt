@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost (best MSE 213.8) and xgboost (best 222.4) dominate. Refining catboost around depth=3, lr=0.05, iters=1800; exploring lightgbm and liblinear_svc.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 3, "iterations": 2000, "l2_leaf_reg": 1.0, "learning_rate": 0.05},
+      "why": "History: best config had 1800 iters; try 2000",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 3, "iterations": 1800, "l2_leaf_reg": 0.5, "learning_rate": 0.05},
+      "why": "History: l2=1 best; test lower reg=0.5",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 3, "iterations": 1800, "l2_leaf_reg": 1.0, "learning_rate": 0.06},
+      "why": "History: lr=0.05 best; try slightly higher 0.06",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 1.0, "extra_trees": "False", "learning_rate": 0.05, "max_depth": 2, "min_child_samples": 5, "n_estimators": 2000, "num_leaves": 7, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.45},
+      "why": "History: lightgbm best 609; refine with more iters",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 1.0, "epsilon": 0.0001, "fit_intercept": "True", "loss": "squared_epsilon_insensitive", "tol": 0.0001},
+      "why": "Explore: untested family, linear model for regression",
+      "source": "explore"
+    }
+  ]
+}
+```

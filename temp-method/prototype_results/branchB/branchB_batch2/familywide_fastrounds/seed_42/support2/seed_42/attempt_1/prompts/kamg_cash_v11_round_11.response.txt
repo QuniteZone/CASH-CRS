@@ -1,0 +1,72 @@
+{
+  "analysis": "Catboost best (0.4593 trial67). Extra_trees close (0.4595). Refining around best catboost and extra_trees configs.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 130,
+        "l2_leaf_reg": 4.5,
+        "learning_rate": 0.08
+      },
+      "why": "History: refine around best trial67 (lr=0.085, it=120)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 110,
+        "l2_leaf_reg": 4.8,
+        "learning_rate": 0.09
+      },
+      "why": "History: explore slightly higher lr, lower iters",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.85,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 32,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 500
+      },
+      "why": "History: refine between best trials 58 and 61",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.82,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 30,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 600
+      },
+      "why": "History: try max_features=0.82 with 600 trees",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0
+      },
+      "why": "Explore: untested family, similar to catboost settings",
+      "source": "explore"
+    }
+  ]
+}

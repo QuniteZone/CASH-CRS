@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4591). Refining around l2_leaf_reg=15, lr=0.075, depth=6. Trying xgboost per terrain.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 100, "l2_leaf_reg": 15.0, "learning_rate": 0.072},
+     "why": "Fine-tune lr near best 0.075; history-driven",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 130, "l2_leaf_reg": 15.0, "learning_rate": 0.075},
+     "why": "Try iterations=130 near best 100-110",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 100, "l2_leaf_reg": 20.0, "learning_rate": 0.075},
+     "why": "Explore l2_leaf_reg=20 between 15 and 25",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.546, "gamma": 0, "learning_rate": 0.029, "max_depth": 25, "min_child_weight": 1.15, "n_estimators": 70, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.7},
+     "why": "Terrain: depth 23-50 & n_est 29-83 better",
+     "source": "local"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 100, "l2_leaf_reg": 15.0, "learning_rate": 0.078},
+     "why": "Slightly higher lr near best 0.075",
+     "source": "history"}
+  ]
+}
+```

@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.2308). Terrain says all single-param moves from best are worse. Exploring small combined tweaks and one lightgbm/catboost variant.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.2,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 3.2,
+        "subsample": 0.85
+      },
+      "why": "history: gamma=0.5 gave best loss 0.4933; try 0.2",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.93,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 3.2,
+        "subsample": 0.85
+      },
+      "why": "history: colsample 0.92/0.95 tied best; try 0.93",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 3.8,
+        "subsample": 0.85
+      },
+      "why": "history: reg_lambda 3.2 best; try 3.8 nearby",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 1500,
+        "num_leaves": 116,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: lightgbm best at lr=0.0825; try 1500 trees",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 500,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.05
+      },
+      "why": "explore: catboost 3rd best family; tune lr and reg",
+      "source": "explore"
+    }
+  ]
+}
+```

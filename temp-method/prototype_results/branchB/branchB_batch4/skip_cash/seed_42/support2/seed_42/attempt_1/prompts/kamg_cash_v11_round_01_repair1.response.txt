@@ -1,0 +1,68 @@
+```json
+{
+  "analysis": "Best families: catboost (0.2284), extra_trees (0.2367), random_forest (0.2334). 3 catboost/extra_trees improvements, 2 explore lightgbm/hist_gradient_boosting.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 4.31,
+        "learning_rate": 0.08
+      },
+      "why": "history: best config; common: more iterations may help",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 100,
+        "l2_leaf_reg": 4.31,
+        "learning_rate": 0.08
+      },
+      "why": "history: best config; try lower depth for regularization",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.91,
+        "min_samples_leaf": 7,
+        "min_samples_split": 16,
+        "n_estimators": 200
+      },
+      "why": "history: best config; common: more trees help",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "n_estimators": 200,
+        "num_leaves": 31,
+        "subsample": 0.8
+      },
+      "why": "explore: untested gradient boosting family",
+      "source": "explore"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 10
+      },
+      "why": "explore: untested gradient boosting family",
+      "source": "explore"
+    }
+  ]
+}
+```

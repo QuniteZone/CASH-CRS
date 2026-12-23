@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4598). Exploring depth 7-8 with lower LR and more iterations. XGBoost terrain suggests higher depth + lower n_estimators.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 500, "l2_leaf_reg": 4.31, "learning_rate": 0.02},
+     "why": "History: depth 7-8 with low LR promising; extend iterations",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 8, "iterations": 400, "l2_leaf_reg": 4.31, "learning_rate": 0.025},
+     "why": "History: depth 8 best at lr=0.02-0.03; try intermediate lr",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 600, "l2_leaf_reg": 4.31, "learning_rate": 0.02},
+     "why": "History: depth 7 good loss; more iters at low lr",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.55, "gamma": 0, "learning_rate": 0.029, "max_depth": 25, "min_child_weight": 1.15, "n_estimators": 80, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.7},
+     "why": "Local: terrain says higher depth + lower n_est better",
+     "source": "local"},
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "False", "criterion": "entropy", "max_features": 0.9, "min_impurity_decrease": 0, "min_samples_leaf": 5, "min_samples_split": 16, "min_weight_fraction_leaf": 0, "n_estimators": 1000},
+     "why": "History: strong performer; try n_est between 500-1500",
+     "source": "history"}
+  ]
+}
+```

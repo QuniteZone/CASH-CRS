@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.17). Refining around lr=0.015, l2=0.5, depth=10, iter=1700-1800. Trying lightgbm and kNN as explorations.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 255, "depth": 10, "iterations": 1750, "l2_leaf_reg": 0.5, "learning_rate": 0.014},
+     "why": "History: best region; slight lr decrease from 0.015",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 255, "depth": 10, "iterations": 1800, "l2_leaf_reg": 0.55, "learning_rate": 0.015},
+     "why": "History: best region; slightly higher l2 reg",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 255, "depth": 10, "iterations": 1650, "l2_leaf_reg": 0.48, "learning_rate": 0.0145},
+     "why": "History: fine-tune around best config",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.9, "extra_trees": "False", "learning_rate": 0.012, "max_depth": 10, "min_child_samples": 5, "n_estimators": 1500, "num_leaves": 64, "reg_alpha": 0.01, "reg_lambda": 0.5, "subsample": 0.9},
+     "why": "History: best lgbm 2.87; tune leaves & lr",
+     "source": "history"},
+    {"model": "k_nearest_neighbors",
+     "hyperparameters": {"n_neighbors": 10, "p": "2", "weights": "distance"},
+     "why": "Explore: untried family, simple baseline",
+     "source": "explore"}
+  ]
+}

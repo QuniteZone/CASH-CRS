@@ -1,0 +1,81 @@
+```json
+{
+  "analysis": "Best: xgboost(6.4266), lightgbm(6.4349), catboost(6.4512). Local terrain suggests xgboost max_depth 10-23 may help. Lightgbm and catboost refined around best configs.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.0635,
+        "max_depth": 15,
+        "min_child_weight": 4.0,
+        "n_estimators": 1000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says max_depth 10-23 better (+0.162)",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.0635,
+        "max_depth": 10,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.06,
+        "subsample": 0.9
+      },
+      "why": "local: test max_depth 10 with more estimators",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 1000,
+        "num_leaves": 128,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "history: refine best lightgbm with lower lr, more trees",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 6.5,
+        "learning_rate": 0.035
+      },
+      "why": "history: extend best catboost with more iterations, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 1500,
+        "l2_leaf_reg": 10.0,
+        "learning_rate": 0.04
+      },
+      "why": "common: l2_leaf_reg 0.4-2.5 better; try higher reg",
+      "source": "common"
+    }
+  ]
+}
+```

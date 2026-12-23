@@ -53,6 +53,15 @@ _ALIASES = {
     "cashcrskamgv9": "CASH-CRS-KAMG-V9",
     "cash-crs-kamg": "CASH-CRS-KAMG-V9",
     "cash_crs_kamg": "CASH-CRS-KAMG-V9",
+    "cash-crs-kamg-v10": "CASH-CRS-KAMG-V10",
+    "cash_crs_kamg_v10": "CASH-CRS-KAMG-V10",
+    "cashcrskamgv10": "CASH-CRS-KAMG-V10",
+    "cash-crs-kamg-v11": "CASH-CRS-KAMG-V11",
+    "cash_crs_kamg_v11": "CASH-CRS-KAMG-V11",
+    "cashcrskamgv11": "CASH-CRS-KAMG-V11",
+    "krg-cash": "KRG-CASH",
+    "krg_cash": "KRG-CASH",
+    "krgcash": "KRG-CASH",
     "lb-mcts": "LB-MCTS",
     "lb_mcts": "LB-MCTS",
     "lbmcts": "LB-MCTS",
@@ -190,12 +199,32 @@ def load_hpo_method(
         return cls(history=history, cs=cs, exp_config=exp_config,
                    raw_training_data=raw_training_data,
                    **_constructor_options(cls, options))
-    if resolved == "CASH-CRS-KAMG-V9":
+    if resolved == "KRG-CASH":
+        from importlib import import_module
+        import sys
+        from pathlib import Path
+        method_dir = Path(__file__).resolve().parents[3] / "KRG-CASH"
+        if str(method_dir) not in sys.path:
+            sys.path.insert(0, str(method_dir))
+        options = dict(method_options)
+        if "raw_training_data" in options:
+            raise ValueError("raw_training_data 必须由 runner 传入")
+        cls = import_module("krg_cash.optimizer").KRGCASH
+        return cls(history=history, cs=cs, exp_config=exp_config,
+                   raw_training_data=raw_training_data,
+                   **_constructor_options(cls, options))
+    if resolved in {"CASH-CRS-KAMG-V9", "CASH-CRS-KAMG-V10", "CASH-CRS-KAMG-V11"}:
         from importlib import import_module
         options = dict(method_options)
         if "raw_training_data" in options:
             raise ValueError("raw_training_data 必须由 runner 传入")
-        cls = import_module("baselines.hpo.CASH-CRS-KAMG-v9").CASHCRSKAMGV9
+        if resolved == "CASH-CRS-KAMG-V9":
+            pkg, attr = "baselines.hpo.CASH-CRS-KAMG-v9", "CASHCRSKAMGV9"
+        elif resolved == "CASH-CRS-KAMG-V10":
+            pkg, attr = "baselines.hpo.CASH-CRS-KAMG-v10", "CASHCRSKAMGV10"
+        else:
+            pkg, attr = "baselines.hpo.CASH-CRS-KAMG-v11", "CASHCRSKAMGV11"
+        cls = getattr(import_module(pkg), attr)
         return cls(history=history, cs=cs, exp_config=exp_config,
                    raw_training_data=raw_training_data,
                    **_constructor_options(cls, options))
@@ -260,6 +289,7 @@ def load_hpo_method(
             f"Unknown HPO method '{method_name}'. "
             f"Available: RS, BO, HB, AC, AMG, ACTR, LLMCASH, CASH-CRS, "
             f"KT-CASH, KTG-CASH, QG-CASH, QG-CASH-V2, KAMG-CASH, "
-            f"KAMG-CASH-V8, CASH-CRS-KAMG-V9 "
+            f"KAMG-CASH-V8, CASH-CRS-KAMG-V9, CASH-CRS-KAMG-V10, CASH-CRS-KAMG-V11, "
+            f"KRG-CASH "
             f"(aliases: {list(_ALIASES.keys())})"
         )

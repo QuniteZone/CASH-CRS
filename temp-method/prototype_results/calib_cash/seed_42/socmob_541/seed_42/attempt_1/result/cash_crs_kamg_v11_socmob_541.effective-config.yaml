@@ -1,0 +1,355 @@
+method: CASH-CRS-KAMG-V11
+method_config_file: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Config/methods/cash_crs_kamg_v11.yaml
+dataset:
+  path: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/DATA/Benchmark_v3/datasets/socmob_541/data.csv
+  target: counts_for_sons_current_occupation
+  drop_columns: []
+  metric: mse
+  task_type: regression
+  openml_id: 541
+  openml_name: socmob
+  n_rows: 1156
+  n_features: 5
+  n_auxiliary_labels: 0
+  n_missing_cells: 0
+  n_duplicate_rows: 0
+  domain: social-science
+  selection_tags:
+  - social-science
+  - social-mobility
+  - regression
+  - rows=1156
+  - features=5
+  name: socmob_541
+experiment:
+  dataset: socmob_541
+  folds: 5
+  fold_index: 0
+  random_state: 42
+  metric: mse
+  task_type: regression
+  hpo_method: CASH-CRS-KAMG-V11
+  max_iterations: 100
+  ac_assets_path: null
+  allow_target_overlap: false
+  bo_n_warmup: 20
+  bo_kappa: 2.576
+  csv_path: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/DATA/Benchmark_v3/datasets/socmob_541/data.csv
+  csv_drop_cols: []
+  csv_target_col: counts_for_sons_current_occupation
+  test_size: 0.2
+  validation_size: 0.25
+  search_space_include: null
+  search_space_exclude: null
+  method_options:
+    model: qwen4-35b-a3b
+    api_base: http://210.40.16.205:36542/v1
+    timeout: 600
+    max_retries: 3
+    profile: cash_crs_kamg_v11
+    profiles_dir: Config/cash_crs/profiles
+    meta_feature_source: auto
+    preprocess_variant: smart_clip
+    clip_factor: 1.5
+    temperature: 0.0
+    max_trial_seconds: 900
+  debug: false
+  config_file_name: cash_crs_kamg_v11_socmob_541
+runtime:
+  model_threads: 1
+method_options:
+  model: qwen4-35b-a3b
+  api_base: http://210.40.16.205:36542/v1
+  timeout: 600
+  max_retries: 3
+  profile: cash_crs_kamg_v11
+  profiles_dir: Config/cash_crs/profiles
+  meta_feature_source: auto
+  preprocess_variant: smart_clip
+  clip_factor: 1.5
+  temperature: 0.0
+  max_trial_seconds: 900
+constructor_options:
+  meta_feature_source: auto
+  temperature: 0.0
+  llm_model: qwen4-35b-a3b
+  prompt_dir: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/temp-method/prototype_results/calib_cash/seed_42/socmob_541/seed_42/attempt_1/prompts
+llm:
+  api_key_set: true
+  api_key_env: ANTHROPIC_AUTH_TOKEN
+  candidates:
+  - ANTHROPIC_AUTH_TOKEN
+  - ANTHROPIC_API_KEY
+  - DEEPSEEK_API_KEY
+cash_crs_profile:
+  experiment:
+    name: CASH Research - CRS Hyperparameter Optimization
+    version: '3.0'
+    description: 网格搜索确定最优(α, β, γ)
+  paths:
+    data_dir: DATA
+    source_datasets_dir: DATA/SourceDatasets
+    storage_dir: DATA/Storage
+    meta_features_dir: MetaFeatures
+    sqlite_db: DATA/Storage/cash_kb.db
+    faiss_index: DATA/Storage/faiss_index/cash_kb.index
+    parquet_store: DATA/Storage/parquet_store
+    meta_cache: DATA/raw_sources/data/Meta_Features_Cache_20260629_024012.json
+    meta_norm_cache: DATA/raw_sources/data/Meta_Features_Norm_Cache_20260629_041033.json
+    raw_sources_data: DATA/raw_sources/data
+    kb_index: DATA/Storage/kb_index.pkl
+    model_weight_coeff: Config/assets/model_weight_coeff.json
+    Experimental_HPO_Results_OutPut: experiences/2.CRSHyperparameterOptimization/EX_Results
+    OutPut_Filename: 20260719第三十一次实验_35多视图_2_50_100_调参_新知识库2
+    EX_Cache: cache
+    test_sets: test_sets.json
+    weight_groups: weight_groups.json
+    pipeline_status: pipeline_status.json
+    phase2_dir: phase2_recommendations
+    phase3_dir: phase3_evaluations
+    phase4_dir: phase4_results
+    log_dir: logs
+    logs_dir: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/temp-method/prototype_results/calib_cash/seed_42/socmob_541/seed_42/attempt_1/logs
+    prompts_dir: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/temp-method/prototype_results/calib_cash/seed_42/socmob_541/seed_42/attempt_1/prompts
+  llm:
+    api_key: '***'
+    api_base: https://api.openai-proxy.org/v1
+    model: gpt-5-mini-2025-08-07
+    max_tokens: 16000
+    temperature: 0.5
+  datasets:
+    difficulty_evaluation:
+      enabled: true
+      EVmodel_config:
+        seed: 42
+        test_size: 0.2
+        parallel_workers: 32
+        XGBoost:
+          n_estimators: 100
+          max_depth: 6
+          learning_rate: 0.1
+          random_state: 42
+        RandomForest:
+          n_estimators: 100
+          max_depth: 10
+          random_state: 42
+    source_dir: DATA/SourceDatasets
+    total_count: 423
+    test_count: 100
+    random_seed: 42
+  processing:
+    n_workers: 24
+  normalization:
+    lower_percentile: 1
+    upper_percentile: 99
+    clip_min: 0.0
+    clip_max: 1.0
+  meta_features:
+    weights:
+    - 0.5147
+    - 0.5068
+    - -0.9821
+    - 1.4397
+    - 1.9147
+    - -0.9397
+    exp_decay_weight: 0.05
+    feature_views:
+      feature_nums: 35
+      landmark_view:
+        feature: elite_nn_p3, linear_discr_p3, naive_bayes_p3, decision_tree_p3, random_node_p2
+      information_theoretic_views:
+        feature: mut_inf_mean, mut_inf_min, mut_inf_median, joint_ent_max, joint_ent_median,
+          target_ent
+      complexity_views:
+        feature: complexity_4, complexity_7, complexity_8, complexity_13, complexity_14
+      model_structure_views:
+        feature: tree_depth_mean, tree_depth_sd, tree_depth_min, tree_depth_max, nodes_mean,
+          nodes_sd
+      simple_statistical_views:
+        feature: nr_attr, log_nr_attr, nr_num, ratio_bin, attr_to_inst
+      statistical_distribution_views:
+        feature: skewness_sd, mean_min, sd_sd, var_min, cor_median, cov_mean, cov_sd,
+          cov_median
+  feature_selection:
+    enabled: false
+  retrieval:
+    top_k_sim: 50
+    top_k_config: 50
+    n_push: 2
+    algorithm_n_push: 15
+    leave_one_out: true
+    similarity_decay: 0.1
+    similarity_mode: multi_view
+    cross_task: true
+    selection_mode: fusion
+    quality_field: nps
+    per_source_limit: null
+    per_source_family_limit: 3
+    dedup_configurations: true
+    fusion_weights:
+      quality: 0.2
+      rank: 0.05
+      similarity: 0.05
+      capacity: 0.7
+    capacity_floor: 3.0
+    capacity_ceiling: 300.0
+    family_prior:
+      random_forest: 1.0
+      extra_trees: 1.0
+      hist_gradient_boosting: 0.9
+      gradient_boosting: 0.85
+      mlp: 0.45
+      k_nearest_neighbors: 0.35
+      ridge: 0.3
+      elastic_net: 0.3
+    algorithm_bonus:
+      gaussian_nb: -0.25
+      bernoulli_nb: -0.25
+      multinomial_nb: -0.25
+      lda: -0.2
+      qda: -0.2
+      linear_model: -0.15
+      libsvm_svc: -0.15
+      liblinear_svc: -0.15
+      adaboost: -0.15
+      passive_aggressive: -0.15
+      sgd: -0.15
+    task_overrides:
+      regression:
+        capacity_floor: 10.0
+        capacity_ceiling: 300.0
+      classification:
+        quality_field: config_quality
+        per_source_limit: 20
+        per_source_family_limit: null
+        algorithm_n_push: null
+        fusion_weights:
+          quality: 0.97
+          rank: 0.02
+          similarity: 0.01
+          capacity: 0.0
+        family_prior: {}
+        algorithm_bonus: {}
+        diversity_slots: 8
+        diversity_per_source: 1
+        diversity_families:
+        - mlp
+        - k_nearest_neighbors
+        - linear_model
+        - ridge
+        - elastic_net
+        - libsvm_svc
+        - liblinear_svc
+        - adaboost
+        - gaussian_nb
+        - bernoulli_nb
+        - multinomial_nb
+        - lda
+        - qda
+        - sgd
+        - passive_aggressive
+        - decision_tree
+  baseline:
+    default_algorithms:
+    - RandomForest
+    - XGBoost
+    - SVM
+    - LogisticRegression
+    - MLP
+    algorithm_configs:
+      XGBoost:
+        n_estimators: 100
+        max_depth: 6
+        learning_rate: 0.1
+        random_state: 42
+      RandomForest:
+        n_estimators: 100
+        max_depth: 10
+        random_state: 42
+      SVM:
+        C: 1.0
+        kernel: rbf
+        random_state: 42
+      LogisticRegression:
+        C: 1.0
+        max_iter: 1000
+        random_state: 42
+      MLP:
+        hidden_layer_sizes:
+        - 100
+        max_iter: 300
+        random_state: 42
+    random_samples: 3
+  evaluation:
+    n_repeats: 3
+    n_jobs: 2
+    seeds:
+    - 42
+    - 7
+    - 15
+    test_size: 0.2
+    timeout_minutes: 25
+    parallel_workers: 32
+    device: cpu
+    max_rows: 10000
+    max_cols: 300
+    random_samples: 3
+  scoring:
+    primary_metric: AvgRealPerf@5
+    metrics:
+    - AvgRealPerf@1
+    - AvgRealPerf@3
+    - AvgRealPerf@5
+    - AvgRealPerf@10
+    - BestRealPerf@1
+    - BestRealPerf@3
+    - BestRealPerf@5
+    - BestRealPerf@10
+    normalization: min_max
+  __config_path__: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Config/cash_crs/profiles/cash_crs_kamg_v11.yaml
+  description: 最终调优配方：回归容量主导 / 分类质量排序 + 探索名额
+  second_stage:
+    n_warm: 30
+    n_rounds: 14
+    n_candidates_per_round: 5
+    candidate_window: 10
+    candidate_step: 5
+    rule_table_path: DATA/Knowledge/kt_cash/v1/rule_table.holdout.json
+    dataset_meta_path: DATA/Knowledge/kamg_cash/dataset_meta.yaml
+    landscape_db_path: DATA/Knowledge/ktg_cash/v1/blocks.holdout.db
+    families_path: DATA/Knowledge/ktg_cash/families.yaml
+    intervals_path: DATA/Knowledge/ktg_cash/intervals.yaml
+    family_prior_path: DATA/Knowledge/ktg_cash/v1/family_prior.json
+    family_dependence_path: DATA/Knowledge/ktg_cash/v1/family_dependence.json
+    max_families: 3
+    max_directions: 8
+    max_sparse_regions: 2
+    shrinkage_lambda: 3.0
+    composite_k: 3
+    compat_v7: false
+    rule_task_filter: true
+    rule_family_filter: true
+    rule_interval_filter: true
+    rule_max_rendered: 18
+    rule_evidence_policy: annotate
+    rule_min_direct: 2
+    family_policy: competitive
+    explore_slots: 1
+    anchor_policy: best_coverable
+    source_policy: expanded
+    source_top_k: 6
+    aggregate_weight: similarity
+    record_cap: 200
+    skip_empty_families: true
+    random_fill: true
+    on_llm_failure: abort
+    repair_attempts: 1
+    require_llm: true
+    temperature: 0.0
+    max_tokens: 8192
+    llm_seed: null
+    save_prompt: true
+    prompt_variant: v9mem
+    repair_variant: full
+    tried_scope: llm
+cash_crs_profile_file: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/Config/cash_crs/profiles/cash_crs_kamg_v11.yaml

@@ -1,0 +1,80 @@
+{
+  "analysis": "Best families: xgboost (loss 0.2252) and lightgbm (0.2300). Terrain says all single-param moves from xgb best are worse; lightgbm terrain suggests colsample_bytree lower and lr raise. Exploring catboost and gradient_boosting as new families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 0.8,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "min_child_weight": 0.5
+      },
+      "why": "History: best xgb config; try lower min_child_weight",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 0.8,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "History: best xgb config; try higher reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 1000,
+        "num_leaves": 100,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.95,
+        "subsample_freq": 1
+      },
+      "why": "Local: terrain says lr raise is better for lgbm",
+      "source": "local"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 1000,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.03
+      },
+      "why": "Explore: catboost 3rd best family; tune lr and reg",
+      "source": "explore"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "n_estimators": 1000,
+        "subsample": 0.9,
+        "max_features": 0.9
+      },
+      "why": "Explore: gradient_boosting never tried; similar to xgb",
+      "source": "explore"
+    }
+  ]
+}

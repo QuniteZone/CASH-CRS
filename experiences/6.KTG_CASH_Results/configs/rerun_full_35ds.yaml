@@ -1,0 +1,100 @@
+# =====================================================================
+# 100% 元特征口径下的 CASH-CRS / KT-CASH 复跑（与 KTG-CASH 对齐）
+# =====================================================================
+# 背景：4.Baseline_Comparison_Results 的 v2 六方法结果里，CASH-CRS 有 28 个
+# 数据集走的是 60% 训练集抽取（audit: metadata_source =
+# extracted_train_split），9 个走全量缓存。KT-CASH 的 35 数据集结果全部是
+# extracted_train_split。既然 KTG-CASH 按 100% 全量抽取（extract_full）跑，
+# 这两个依赖检索/元特征的方法必须用同一口径复跑，否则质量差异里混入
+# “元特征口径”这一混淆项。
+#
+# 口径：
+#   * 数据集：与 ktg_cash_35ds.yaml 完全相同的 35 个（18 分类 / 17 回归）
+#   * 预算：50（与六方法一致）
+#   * 种子：[42]
+#   * method_options.meta_feature_source = extract_full
+#       —— 全量抽取、不复用归一化缓存；审计里 fair_isolation_claim=false，
+#          与 KTG-CASH 一致（监督类元特征会看到测试行，按要求记录）。
+#   * 其余检索参数沿用 default profile（multi_view / top_k_sim=50 /
+#     top_k_config=50 / n_push=2）。
+#
+# 启动（两个方法分开跑，避免 LLM 并发叠加）：
+#   set -a; source Config/.env.local; set +a
+#   nohup python -u experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#     --plan experiences/6.KTG_CASH_Results/configs/rerun_full_35ds.yaml \
+#     --catalog Config/datasets_benchmark_v2.yaml \
+#     --runs-dir experiences/6.KTG_CASH_Results/runs/full_35ds \
+#     --results-dir experiences/6.KTG_CASH_Results/results/full_35ds \
+#     --methods CASH-CRS --workers 12 --llm-workers 1 \
+#     > experiences/6.KTG_CASH_Results/logs/cash_crs_full_35ds.log 2>&1 &
+#
+#   nohup python -u .../run_method_comparison.py ... \
+#     --methods KT-CASH --include-llm --confirm-llm-cost --workers 12 --llm-workers 8 \
+#     > experiences/6.KTG_CASH_Results/logs/kt_cash_full_35ds.log 2>&1 &
+# =====================================================================
+
+experiment: rerun_full_35ds
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    - scene_312
+    - BachChoralHarmony_4552
+    - cpu_act_761
+    - delta_ailerons_803
+    - default-of-credit-card-clients_42477
+    - dota2
+    - 2dplanes-cls
+    - dry-bean
+    - in-vehicle-coupon
+    - support2
+    - qsar-oral
+    - students-dropout
+    - iranian-churn
+    - obesity
+    - ova-breast
+    - raisin
+    - diabetic-retinopathy
+    - online-shoppers
+    - pol_201
+    - elevators_216
+    - houses_537
+    - socmob_541
+    - house_16H_574
+    - delays_zurich_transport_42495
+    - superconduct_43174
+    - airfoil_self_noise_44957
+    - concrete_compressive_strength_44959
+    - gas-turbine
+    - beijing-pm25
+    - seoul-bike
+    - tetouan-power
+    - apartment-rent
+    - wine-reviews
+    - appliances-energy
+    - parkinsons-telemonitoring
+
+llm_methods:
+  - KT-CASH
+
+default_methods:
+  - CASH-CRS
+  - KT-CASH
+
+methods:
+  CASH-CRS:
+    max_iterations: 50
+    timeout_seconds: 14400
+    profile: default
+    overrides:
+      - runtime.model_threads=1
+      - method_options.meta_feature_source=extract_full
+  KT-CASH:
+    max_iterations: 50
+    timeout_seconds: 14400
+    profile: default
+    llm: true
+    overrides:
+      - runtime.model_threads=1
+      - method_options.meta_feature_source=extract_full

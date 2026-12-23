@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "Xgboost dominates (best 6.41). Refining around best config with slight param tweaks; trying lightgbm and mlp as exploration.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.028,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1800,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.8,
+        "subsample": 0.9
+      },
+      "why": "history: fine-tune lr/estimators around best trial 22",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "history: explore lower colsample and subsample",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "history: test lower min_child_weight vs best",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 1500,
+        "num_leaves": 31,
+        "reg_alpha": 0.001,
+        "reg_lambda": 0.5,
+        "subsample": 0.9
+      },
+      "why": "explore: lightgbm only 1 eval; tune around xgb pattern",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 256,
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.001,
+        "max_iter": 500,
+        "num_nodes_per_layer": 128
+      },
+      "why": "explore: untried family; moderate network for 6 features",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Best family is xgboost (266.5). Refining around best config with more estimators and lower LR; exploring lightgbm and mlp.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "history: best config with more estimators",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.15, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 1000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "history: lower LR with best config",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 1000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.4},
+     "why": "history: lower subsample around best",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 1.0, "learning_rate": 0.05, "max_depth": 3, "min_child_samples": 5, "n_estimators": 1000, "num_leaves": 15, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "explore: lightgbm with shallow trees",
+     "source": "explore"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 0.001, "hidden_layer_depth": 2, "learning_rate_init": 0.001, "max_iter": 500, "num_nodes_per_layer": 64},
+     "why": "explore: untried family for diversity",
+     "source": "explore"}
+  ]
+}
+```

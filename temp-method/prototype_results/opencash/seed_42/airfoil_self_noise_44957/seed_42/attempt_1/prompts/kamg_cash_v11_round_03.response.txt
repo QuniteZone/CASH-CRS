@@ -1,0 +1,69 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.1975). Refining around best config: depth 10, lr 0.02, l2 0.5, border 255. Trying nearby variations and one xgboost attempt.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 1500,
+        "l2_leaf_reg": 0.4,
+        "learning_rate": 0.018
+      },
+      "why": "History: refine best config with slight lr/l2 tweak",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 1000,
+        "l2_leaf_reg": 0.6,
+        "learning_rate": 0.022
+      },
+      "why": "History: explore fewer iters + slightly higher lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 1400,
+        "l2_leaf_reg": 0.35,
+        "learning_rate": 0.017
+      },
+      "why": "History: lower l2 and lr near best trial 37",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.1,
+        "learning_rate": 0.02,
+        "max_depth": 8,
+        "min_child_weight": 2,
+        "n_estimators": 1200,
+        "reg_alpha": 0.5,
+        "reg_lambda": 1,
+        "subsample": 0.8
+      },
+      "why": "Explore: xgboost with catboost-like params, best was 3.39",
+      "source": "explore"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 1800,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.015
+      },
+      "why": "History: more iterations at lower lr from best",
+      "source": "history"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "analysis": "Ridge has best accuracy (0.7555) but LDA/SGD have best log_loss. Exploring ridge alpha range, SGD regularization, and untried linear_model/liblinear_svc.",
+  "configs": [
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 0.03, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+      "why": "history: lower alpha than best 0.1 may improve",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 0.3, "fit_intercept": "False", "solver": "auto", "tol": 0.0001},
+      "why": "history: between best 0.676 and 0.1, no intercept",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.005, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.01},
+      "why": "history: higher reg than best 0.001 to reduce overfit",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 1.0, "fit_intercept": "True", "l1_ratio": 0.15, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "explore: untried family, elasticnet for feature selection",
+      "source": "explore"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 0.5, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+      "why": "explore: untried family, moderate C with l2 penalty",
+      "source": "explore"
+    }
+  ]
+}

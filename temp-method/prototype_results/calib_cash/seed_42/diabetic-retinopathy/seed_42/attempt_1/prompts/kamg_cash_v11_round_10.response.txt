@@ -1,0 +1,29 @@
+Looking at the data, I need to reconcile the per-family summary (which uses accuracy-based loss) with the detailed trial log (which shows log_loss). The linear_model family has the best log_loss (0.4868) and ridge is close (0.6084). I'll focus on refining linear_model and ridge, with one exploratory config.
+
+```json
+{
+  "analysis": "linear_model (best log_loss 0.4868) and ridge (0.6084) dominate; refining around their best configs with minor parameter tweaks.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.6, "fit_intercept": "True", "l1_ratio": 0.25, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: interpolate between best C=0.5/l1=0.3 and C=0.7/l1=0.25",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.8, "fit_intercept": "True", "l1_ratio": 0.35, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: explore C=0.8 with l1_ratio near 0.3 sweet spot",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.3, "max_iter": 10000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: best config with more iterations for convergence",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.018, "fit_intercept": "True", "solver": "svd", "tol": 0.0001},
+     "why": "history: near-best alpha=0.02 with svd solver for stability",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.02, "fit_intercept": "False", "solver": "auto", "tol": 0.0001},
+     "why": "history: best alpha=0.02 but without intercept (untested combo)",
+     "source": "history"}
+  ]
+}
+```

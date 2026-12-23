@@ -1,0 +1,77 @@
+```json
+{
+  "analysis": "Catboost is best family (0.4603). Refining around best config with more iterations/lower LR. XGBoost terrain suggests deeper trees. Lightgbm explored once.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 300,
+        "l2_leaf_reg": 4.31,
+        "learning_rate": 0.04
+      },
+      "why": "History: more iters+lower LR improved from 200/0.05",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 200,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.05
+      },
+      "why": "History: best depth=6; try depth=7 with higher reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 250,
+        "l2_leaf_reg": 3.5,
+        "learning_rate": 0.055
+      },
+      "why": "History: interpolate between best configs",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.025,
+        "max_depth": 12,
+        "min_child_weight": 1.0,
+        "n_estimators": 150,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "Local: deeper trees+more estimators+better subsample",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 7,
+        "min_child_samples": 10,
+        "n_estimators": 300,
+        "num_leaves": 40,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: refine lightgbm with lower LR, more trees",
+      "source": "history"
+    }
+  ]
+}
+```

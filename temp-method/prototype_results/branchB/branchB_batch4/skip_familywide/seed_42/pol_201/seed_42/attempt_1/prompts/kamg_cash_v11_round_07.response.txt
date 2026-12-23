@@ -1,0 +1,67 @@
+{
+  "analysis": "Catboost dominates (best MSE 17.82). Refining around depth=10, lr=0.05, l2=7. Exploring lightgbm and ridge.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 1500,
+        "l2_leaf_reg": 7.0,
+        "learning_rate": 0.045
+      },
+      "why": "History: more iters + slightly lower lr around best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 1200,
+        "l2_leaf_reg": 6.0,
+        "learning_rate": 0.05
+      },
+      "why": "History: fine-tune l2 and iters near best config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 1000,
+        "l2_leaf_reg": 8.0,
+        "learning_rate": 0.048
+      },
+      "why": "History: small l2 increase, lr between 0.045-0.05",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.01,
+        "max_depth": 10,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 127,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "History: lower lr + more iters, improving trend",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "fit_intercept": "True"
+      },
+      "why": "Explore: untried linear model, simple baseline",
+      "source": "explore"
+    }
+  ]
+}

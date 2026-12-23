@@ -1,0 +1,91 @@
+```json
+{
+  "analysis": "xgboost dominates (best loss 0.2469-0.2496). Terrain suggests lower subsample, lower max_depth, more estimators. Lightgbm close second. Exploring around best configs.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0,
+        "learning_rate": 0.04,
+        "max_depth": 3,
+        "min_child_weight": 1.6,
+        "n_estimators": 900,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "history: trial 73/77 best; terrain: more estimators help",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0,
+        "learning_rate": 0.035,
+        "max_depth": 3,
+        "min_child_weight": 1.6,
+        "n_estimators": 700,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.65
+      },
+      "why": "history: trial 77 near-best; terrain: lower subsample better",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0,
+        "learning_rate": 0.04,
+        "max_depth": 3,
+        "min_child_weight": 1.8,
+        "n_estimators": 600,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "history: trial 78 close; exploring higher min_child_weight",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_child_samples": 15,
+        "n_estimators": 700,
+        "num_leaves": 12,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 69/89 best; terrain: lower lr better",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 3,
+        "min_child_samples": 15,
+        "n_estimators": 600,
+        "num_leaves": 15,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 89 best; common: num_leaves 14-37 better",
+      "source": "history"
+    }
+  ]
+}
+```

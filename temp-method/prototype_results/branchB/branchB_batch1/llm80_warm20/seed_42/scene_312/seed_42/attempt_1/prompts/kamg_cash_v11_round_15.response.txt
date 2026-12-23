@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "libsvm_svc dominates (best loss 0.0896). Refining around C~4.5, gamma~0.003. Exploring mlp and lightgbm.",
+  "configs": [
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 4.7, "gamma": 0.0032, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+     "why": "history: fine-tune between best trials 87 and 81",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 4.4, "gamma": 0.0034, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+     "why": "history: explore between trials 82 and 77",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 4.6, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.0001},
+     "why": "history: best C/gamma with tighter tol",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 1e-06, "early_stopping": "valid", "hidden_layer_depth": 2, "learning_rate_init": 0.003, "max_iter": 500, "num_nodes_per_layer": 128},
+     "why": "history: mlp best 0.1062; try valid early stop",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "True", "learning_rate": 0.015, "max_depth": -1, "min_child_samples": 4, "n_estimators": 250, "num_leaves": 135, "reg_alpha": 0.008, "reg_lambda": 0.5, "subsample": 0.9},
+     "why": "history: refine lightgbm around best region",
+     "source": "history"}
+  ]
+}
+```

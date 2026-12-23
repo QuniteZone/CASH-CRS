@@ -1,0 +1,67 @@
+```json
+{
+  "analysis": "Best family is xgboost (MSE 265.57). Refining around best config: exploring subsample, n_estimators, reg_lambda, colsample_bytree. One slot for gradient_boosting (untried).",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 900,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "subsample": 0.55
+      },
+      "why": "History: best config with more trees (700→900)",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 700,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "subsample": 0.55
+      },
+      "why": "History: best config, lower colsample_bytree",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 700,
+        "reg_alpha": 0.0,
+        "reg_lambda": 7.0,
+        "subsample": 0.55
+      },
+      "why": "History: best config, higher reg_lambda (5→7)",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "n_estimators": 700,
+        "subsample": 0.55,
+        "loss": "squared_error"
+      },
+      "why": "Explore: untried family, mirroring best xgboost params",
+      "source": "explore"
+    }
+  ]
+}
+```

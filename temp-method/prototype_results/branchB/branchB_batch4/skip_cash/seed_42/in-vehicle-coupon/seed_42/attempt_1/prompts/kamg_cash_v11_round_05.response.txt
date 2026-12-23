@@ -1,0 +1,88 @@
+{
+  "analysis": "Xgboost dominates (best loss 0.2331). Terrain says all single-param moves from best are worse; trying combined tweaks. CatBoost and LightGBM as secondary.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 3.0,
+        "subsample": 0.85,
+        "min_child_weight": 1.5
+      },
+      "why": "history: best config; terrain says single moves worse, try combined",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 3.0,
+        "subsample": 0.85,
+        "gamma": 0.5
+      },
+      "why": "history: best config + gamma regularization untested",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 3.0,
+        "subsample": 0.85,
+        "colsample_bytree": 0.85
+      },
+      "why": "history: best config; lower colsample for more diversity",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 500,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.05,
+        "depth": 8
+      },
+      "why": "history: catboost 2nd best family; try deeper trees",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 600,
+        "num_leaves": 116,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1,
+        "num_leaves": 80
+      },
+      "why": "history: lightgbm best; reduce leaves to avoid overfit",
+      "source": "history"
+    }
+  ]
+}

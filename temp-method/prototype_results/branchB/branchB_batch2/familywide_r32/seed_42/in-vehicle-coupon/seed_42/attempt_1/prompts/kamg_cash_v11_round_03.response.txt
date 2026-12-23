@@ -1,0 +1,83 @@
+{
+  "analysis": "XGBoost dominates (best loss 0.2343). Terrain says all single-param moves from best are worse. Exploring combined changes and lightgbm/catboost refinements.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_weight": 1.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.5,
+        "subsample": 0.85
+      },
+      "why": "History: combined depth/estimators tweak around best",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.0,
+        "learning_rate": 0.04,
+        "max_depth": 7,
+        "min_child_weight": 1.5,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 3.0,
+        "subsample": 0.8
+      },
+      "why": "History: explore lower depth+lr with higher reg",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "History: add reg_alpha to best config for diversity",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 800,
+        "num_leaves": 80,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "Local: lower leaves+child_samples, more reg",
+      "source": "local"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 1000,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.05
+      },
+      "why": "Common: lower l2_reg toward 0.4-2.5 range helps",
+      "source": "common"
+    }
+  ]
+}

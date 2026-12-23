@@ -1,0 +1,93 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MSE 6.4097). Local terrain suggests max_depth 10 may help. Lightgbm is 2nd best. Exploring xgb depth increase, lightgbm tuning, and gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 10,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.95
+      },
+      "why": "local: terrain says max_depth 10 better; history: best config base",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.975
+      },
+      "why": "history: subsample 0.95 best; explore slightly higher",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 1500,
+        "num_leaves": 95,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.95,
+        "subsample_freq": 1
+      },
+      "why": "history: best lightgbm config; tune subsample to 0.95",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 1500,
+        "num_leaves": 95,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.5,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "history: best lightgbm; explore lower reg_alpha",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.03,
+        "loss": "squared_error",
+        "max_depth": 5,
+        "max_features": 0.61,
+        "max_leaf_nodes": 63,
+        "min_impurity_decrease": 0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 1500,
+        "subsample": 0.95
+      },
+      "why": "history: best gradient_boosting config; explore max_leaf_nodes",
+      "source": "history"
+    }
+  ]
+}
+```

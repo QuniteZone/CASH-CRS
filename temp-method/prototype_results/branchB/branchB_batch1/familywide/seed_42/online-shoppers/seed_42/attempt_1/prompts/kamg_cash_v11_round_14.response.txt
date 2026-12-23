@@ -1,0 +1,25 @@
+{
+  "analysis": "Xgboost dominates (best loss 0.2475). Lightgbm close (0.2476). Terrain says max_depth 3->5 slightly better, n_estimators 450 optimal. Exploring untried families.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.95, "gamma": 0, "learning_rate": 0.055, "max_depth": 4, "min_child_weight": 1.4, "n_estimators": 500, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.7},
+     "why": "history: best config; local: depth 3->5 slightly better, trying 4",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.95, "gamma": 0, "learning_rate": 0.055, "max_depth": 3, "min_child_weight": 1.4, "n_estimators": 450, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.7, "gamma": 0.5},
+     "why": "history: best config; exploring small gamma regularization",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.95, "extra_trees": "False", "learning_rate": 0.015, "max_depth": 3, "min_child_samples": 15, "n_estimators": 1200, "num_leaves": 25, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.7, "subsample_freq": 1},
+     "why": "history: best lgbm 0.2476; extending n_estimators further",
+     "source": "history"},
+    {"model": "lda",
+     "hyperparameters": {"shrinkage": "auto"},
+     "why": "explore: untried family, simple linear classifier",
+     "source": "explore"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.1, "penalty": "l2", "solver": "lbfgs", "max_iter": 5000},
+     "why": "explore: untried family, logistic regression with regularization",
+     "source": "explore"}
+  ]
+}

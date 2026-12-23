@@ -1,0 +1,85 @@
+{
+  "analysis": "Lightgbm (0.4890) and xgboost (0.4895) dominate. Refining around best configs with small parameter tweaks.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "n_estimators": 1000,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: lr=0.03 best; try 0.025 with more trees",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 25,
+        "n_estimators": 800,
+        "num_leaves": 50,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: best config with fewer leaves, more subsample",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.5,
+        "learning_rate": 0.04,
+        "max_depth": 10,
+        "min_child_weight": 0.8,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "History: trial60 best xgb; lower lr, more estimators",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.3,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "History: explore lower depth, add reg_alpha",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1500,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.025
+      },
+      "why": "Common: lower l2_reg and lr help; explore depth 5",
+      "source": "common"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.2280). Refining around best config with small param tweaks; trying lightgbm and passive_aggressive as explorations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.85, "gamma": 0.05, "learning_rate": 0.055, "max_depth": 8, "min_child_weight": 0.7, "n_estimators": 300, "reg_alpha": 0.0, "reg_lambda": 1.5, "subsample": 0.85},
+      "why": "History: best config with fewer trees to reduce overfit",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.85, "gamma": 0.05, "learning_rate": 0.055, "max_depth": 8, "min_child_weight": 0.8, "n_estimators": 400, "reg_alpha": 0.0, "reg_lambda": 1.5, "subsample": 0.85},
+      "why": "History: best config with slightly higher min_child_weight",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.85, "gamma": 0.05, "learning_rate": 0.055, "max_depth": 8, "min_child_weight": 0.7, "n_estimators": 400, "reg_alpha": 0.0, "reg_lambda": 1.5, "subsample": 0.8},
+      "why": "History: best config with lower subsample for regularization",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.85, "learning_rate": 0.05, "max_depth": 8, "min_child_samples": 10, "n_estimators": 400, "num_leaves": 63, "reg_alpha": 0.0, "reg_lambda": 1.5, "subsample": 0.85},
+      "why": "Explore: lightgbm mirrors xgboost success with tuned params",
+      "source": "explore"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {"C": 1.0, "average": "False", "fit_intercept": "True", "loss": "hinge", "max_iter": 5000, "tol": 0.0001},
+      "why": "Explore: untested family, linear model for balanced binary task",
+      "source": "explore"
+    }
+  ]
+}
+```

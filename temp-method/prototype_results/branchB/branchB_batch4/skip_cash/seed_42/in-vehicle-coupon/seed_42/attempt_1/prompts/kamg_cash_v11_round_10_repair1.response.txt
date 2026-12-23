@@ -1,0 +1,81 @@
+```json
+{
+  "analysis": "Best families: xgboost (0.2304) and catboost (0.2300). Terrain says all single-param moves from xgboost ref are worse. Exploring catboost depth/iterations and xgboost reg variations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 1000,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.02
+      },
+      "why": "history: lower lr with more iters may improve over best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 1500,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.02
+      },
+      "why": "history: even more iters at lr=0.02 to explore",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.5,
+        "subsample": 0.85
+      },
+      "why": "history: reg_lambda=2.5 between best 2 and 3",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.3,
+        "reg_lambda": 3.0,
+        "subsample": 0.85
+      },
+      "why": "history: lower reg_alpha=0.3 to reduce regularization",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 1200,
+        "num_leaves": 80,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: lower lr=0.03 with more trees for lgbm",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "libsvm_svc is best family (loss 0.242-0.246). Refining around C=6-7, gamma=0.003-0.005. Lightgbm second-best; terrain suggests higher colsample_bytree.",
+  "configs": [
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 8.0, "gamma": 0.004, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.0001},
+      "why": "history: C=7 best; try C=8 with gamma=0.004",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 6.0, "gamma": 0.004, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 1e-05},
+      "why": "history: C=6 best accuracy; tighter tol",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 5.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.0001},
+      "why": "history: C=5 good; gamma=0.003 best loss",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.65, "extra_trees": "True", "learning_rate": 0.01, "max_depth": -1, "min_child_samples": 30, "n_estimators": 1200, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1},
+      "why": "local: colsample 0.65 better; n_est=1200",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.55, "extra_trees": "True", "learning_rate": 0.01, "max_depth": -1, "min_child_samples": 30, "n_estimators": 1000, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1},
+      "why": "local: colsample 0.55 mid-range; lr=0.01",
+      "source": "local"
+    }
+  ]
+}
+```

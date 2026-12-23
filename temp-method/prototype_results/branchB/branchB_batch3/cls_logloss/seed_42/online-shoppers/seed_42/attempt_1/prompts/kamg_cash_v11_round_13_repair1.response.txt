@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.0959). Terrain says max_depth 3→5 slightly better. Exploring depth-5 variants and catboost refinements.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "local: depth 3→5 has +0.006 gain; testing with best lr/subsample",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 600,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.72
+      },
+      "why": "local: depth 5 + more trees; terrain notes depth×n_estimators interaction",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.72
+      },
+      "why": "history: fine-tune subsample around best config (0.68–0.75 range)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 1200,
+        "l2_leaf_reg": 2,
+        "learning_rate": 0.03
+      },
+      "why": "history: catboost best 0.1008; try l2=2 with lr=0.03",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 1500,
+        "l2_leaf_reg": 1.5,
+        "learning_rate": 0.02
+      },
+      "why": "history: explore lower lr with more iterations for catboost",
+      "source": "history"
+    }
+  ]
+}
+```

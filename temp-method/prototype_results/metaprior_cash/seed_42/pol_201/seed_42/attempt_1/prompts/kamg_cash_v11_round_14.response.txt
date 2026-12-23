@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 16.96). Refining around l2_leaf_reg~1.82, lr~0.0298. Trying 2 catboost variants + 1 xgboost + 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 1.82, "learning_rate": 0.0295},
+      "why": "History: fine-tune lr around best trial 94",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 1.84, "learning_rate": 0.0298},
+      "why": "History: fine-tune l2 around best trial 94",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.8, "gamma": 0, "learning_rate": 0.025, "max_depth": 10, "min_child_weight": 2, "n_estimators": 2000, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.8},
+      "why": "History: xgb best 28.4; try lower reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"activation": "relu", "alpha": 0.0001, "batch_size": 256, "early_stopping": "valid", "hidden_layer_depth": 2, "learning_rate_init": 0.001, "max_iter": 500, "num_nodes_per_layer": 128},
+      "why": "Explore: untested MLP for nonlinear regression",
+      "source": "explore"
+    },
+    {
+      "model": "elastic_net",
+      "hyperparameters": {"alpha": 0.5, "fit_intercept": "True", "l1_ratio": 0.5, "max_iter": 5000, "selection": "cyclic", "tol": 0.0001},
+      "why": "Explore: untested elastic net for linear baseline",
+      "source": "explore"
+    }
+  ]
+}
+```

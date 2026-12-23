@@ -1,0 +1,87 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.4883). Fine-tuning around best config with minor parameter variations; exploring lightgbm more.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 290,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.855
+      },
+      "why": "history: n_estimators=290 with subsample=0.855 untested",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 300,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.855
+      },
+      "why": "history: n_estimators=300 with subsample=0.855 untested",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 320,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.855
+      },
+      "why": "history: n_estimators=320 with subsample=0.855 untested",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 310,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.86
+      },
+      "why": "history: subsample=0.86 with n_estimators=310 untested",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 300,
+        "num_leaves": 63,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.85
+      },
+      "why": "explore: lightgbm only 2 evals; try xgboost-like params",
+      "source": "explore"
+    }
+  ]
+}
+```

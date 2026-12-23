@@ -1,0 +1,90 @@
+```json
+{
+  "analysis": "Best family is xgboost (MSE 6.4063). Terrain suggests max_depth 10 may help. Refining around best config with small parameter variations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 10,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.5,
+        "subsample": 0.9
+      },
+      "why": "local: terrain suggests max_depth 10 better; history: best config base",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.8,
+        "subsample": 0.9
+      },
+      "why": "history: fine-tune reg_lambda between 1.5 and 2.06",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.5,
+        "subsample": 0.91
+      },
+      "why": "history: fine-tune subsample between 0.9 and 0.92",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 2000,
+        "num_leaves": 80,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.88,
+        "subsample_freq": 1
+      },
+      "why": "history: lightgbm best 6.4180; fine-tune subsample",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.025,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.5,
+        "subsample": 0.9,
+        "colsample_bylevel": 0.8
+      },
+      "why": "explore: test colsample_bylevel regularization",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates with C~0.24, l2, lbfgs. Refining C and trying l1 penalty; exploring liblinear_svc with log-loss.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.23, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: best C=0.24 with lbfgs; try newton-cholesky",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l1", "solver": "saga"},
+     "why": "explore: l1 penalty untested on this dataset",
+     "source": "explore"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "l1_ratio": 0.5, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "explore: elasticnet with l1_ratio=0.5 untested",
+     "source": "explore"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.24, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: liblinear_svc 2nd best family; tighter tol",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: best config; re-eval for stability check",
+     "source": "history"}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "analysis": "linear_model (0.4857) is best. Exploring C/penalty variations for linear_model, plus liblinear_svc and sgd refinements.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.1, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: best family; try lower C for regularization",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 10, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: best family; try higher C",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 1, "fit_intercept": "True", "max_iter": 5000, "penalty": "elasticnet", "l1_ratio": 0.5, "solver": "saga"},
+      "why": "history: best family; elasticnet may improve",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 0.5, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+      "why": "history: 2nd best family; tune C downward",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.0001, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.01},
+      "why": "history: sgd competitive; try lower alpha",
+      "source": "history"
+    }
+  ]
+}

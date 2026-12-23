@@ -1,0 +1,82 @@
+```json
+{
+  "analysis": "Best families: xgboost (0.0963), extra_trees (0.1049), lightgbm (0.1024). Refining around top configs; exploring random_forest.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.05,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 1.5,
+        "n_estimators": 500,
+        "reg_alpha": 0.05,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "history: refine best xgboost with more trees and slight reg",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.04,
+        "max_depth": 4,
+        "min_child_weight": 2.0,
+        "n_estimators": 600,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "history: blend trial12/22 params, more estimators per CK",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.9,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 7,
+        "n_estimators": 1000
+      },
+      "why": "history: double trees from best extra_trees config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_samples": 12,
+        "n_estimators": 500,
+        "num_leaves": 25,
+        "reg_alpha": 0.05,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "history: refine lightgbm with lower leaves and more trees",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "criterion": "entropy",
+        "max_features": 0.7,
+        "min_samples_leaf": 3,
+        "min_samples_split": 5,
+        "n_estimators": 500
+      },
+      "why": "explore: untried family, entropy criterion like extra_trees",
+      "source": "explore"
+    }
+  ]
+}
+```

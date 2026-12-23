@@ -1,0 +1,83 @@
+{
+  "analysis": "Best: xgboost (trial 2, mae=0.0016) and lightgbm (trial 25, mae=0.0016). Terrain says xgboost lr is optimal. Refining around both best configs.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.77,
+        "gamma": 0.0,
+        "learning_rate": 0.023,
+        "max_depth": 11,
+        "min_child_weight": 14.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.78,
+        "subsample": 0.55
+      },
+      "why": "History: best config; try more estimators",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.77,
+        "gamma": 0.0,
+        "learning_rate": 0.023,
+        "max_depth": 13,
+        "min_child_weight": 14.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.78,
+        "subsample": 0.55
+      },
+      "why": "History: best config; slightly deeper trees",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 8,
+        "min_child_samples": 40,
+        "n_estimators": 800,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "History: best lgbm; lower lr, more trees",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "min_child_samples": 30,
+        "n_estimators": 500,
+        "num_leaves": 80,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "History: best lgbm; more leaves, depth",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 1000,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.03
+      },
+      "why": "Explore: catboost untested; common says low l2",
+      "source": "explore"
+    }
+  ]
+}

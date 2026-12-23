@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 16.74). Refining l2_leaf_reg around 5-7 and exploring slightly lower learning rates. Trying untested families for diversity.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 5.1, "learning_rate": 0.05},
+     "why": "History: l2_leaf_reg 5-7 best; fine-tune near 5.0-5.2",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 6.0, "learning_rate": 0.047},
+     "why": "History: lr 0.05 best; test slightly lower lr with good reg",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 5.5, "learning_rate": 0.048},
+     "why": "History: combine mid-range reg with slightly lower lr",
+     "source": "history"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.0001, "eta0": 0.01, "loss": "squared_error", "penalty": "l2", "learning_rate": "optimal", "max_iter": 1000},
+     "why": "Explore: untested family; linear model may suit sparse data",
+     "source": "explore"},
+    {"model": "k_nearest_neighbors",
+     "hyperparameters": {"n_neighbors": 10, "p": 2, "weights": "distance"},
+     "why": "Explore: untested family; KNN with distance weighting",
+     "source": "explore"}
+  ]
+}
+```

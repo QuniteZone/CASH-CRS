@@ -1,0 +1,71 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.55). Refining around best config with lower LR, higher depth, more iterations. Trying gradient_boosting and extra_trees as secondary.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 233,
+        "depth": 8,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.99,
+        "learning_rate": 0.012
+      },
+      "why": "History: refine best trial 8 with slightly lower LR and more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 220,
+        "depth": 9,
+        "iterations": 1800,
+        "l2_leaf_reg": 0.8,
+        "learning_rate": 0.014
+      },
+      "why": "History: explore depth 9 with moderate LR and reg between best configs",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 240,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 1.2,
+        "learning_rate": 0.015
+      },
+      "why": "History: try depth 7 with higher reg and more iterations",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.03,
+        "loss": "squared_error",
+        "max_depth": 5,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 1500,
+        "subsample": 0.8
+      },
+      "why": "History: lower LR and more estimators from best GB config (trial 35)",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 1.0,
+        "max_leaf_nodes": 18704,
+        "min_samples_leaf": 1,
+        "n_estimators": 500
+      },
+      "why": "History: scale up estimators from best ET config (trial 23)",
+      "source": "history"
+    }
+  ]
+}
+```

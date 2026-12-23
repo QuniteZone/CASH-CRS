@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates (best loss 0.4855, C~0.232-0.24). Refining C and trying elasticnet; exploring liblinear_svc.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.232, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+     "why": "history: best C with newton-cg solver",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.233, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: best C with newton-cholesky",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.232, "fit_intercept": "True", "l1_ratio": 0.1, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: elasticnet unexplored at best C",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.232, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.001},
+     "why": "history: 2nd best family, refine C",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.232, "dual": "False", "fit_intercept": "True", "loss": "hinge", "penalty": "l2", "tol": 0.001},
+     "why": "explore: try hinge loss variant",
+     "source": "explore"}
+  ]
+}

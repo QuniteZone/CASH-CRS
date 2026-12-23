@@ -1,0 +1,85 @@
+{
+  "analysis": "Best families: xgboost (best acc 0.7708) and gradient_boosting (best log_loss 0.4970). Refining both; exploring random_forest.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.01,
+        "learning_rate": 0.11,
+        "max_depth": 9,
+        "min_child_weight": 0.6,
+        "n_estimators": 700,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "History: interpolate lr between best trials 42 and 47",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.01,
+        "learning_rate": 0.09,
+        "max_depth": 9,
+        "min_child_weight": 0.6,
+        "n_estimators": 800,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "History: more estimators at lr=0.09, subsample=0.85",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.03,
+        "loss": "log_loss",
+        "max_depth": 5,
+        "max_features": 1.0,
+        "max_leaf_nodes": 63,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 15,
+        "min_samples_split": 2,
+        "n_estimators": 1500,
+        "subsample": 0.85
+      },
+      "why": "History: trial 70 best log_loss; try more estimators",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.025,
+        "loss": "log_loss",
+        "max_depth": 6,
+        "max_features": 1.0,
+        "max_leaf_nodes": 63,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 15,
+        "min_samples_split": 2,
+        "n_estimators": 1200,
+        "subsample": 0.85
+      },
+      "why": "History: try depth 6 around best gb config (trial 70)",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "criterion": "entropy",
+        "max_depth": 15,
+        "max_features": 0.5,
+        "min_samples_leaf": 5,
+        "n_estimators": 500
+      },
+      "why": "Explore: untested family, strong ensemble for tabular data",
+      "source": "explore"
+    }
+  ]
+}

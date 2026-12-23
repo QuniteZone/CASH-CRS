@@ -1,0 +1,68 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.25). Refining around best config (depth=9, lr=0.018, l2=0.4, border=255). Trying 3 catboost variants + 2 explorations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 9,
+        "iterations": 1800,
+        "l2_leaf_reg": 0.35,
+        "learning_rate": 0.016
+      },
+      "why": "History: refine best config with slightly lower l2 and lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 1200,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.02
+      },
+      "why": "History: depth=10 worked in trial 36; try with moderate l2",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.45,
+        "learning_rate": 0.012
+      },
+      "why": "History: more iterations with lower lr near best config",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "squared_error",
+        "max_depth": 20,
+        "max_features": 0.3,
+        "min_samples_leaf": 3,
+        "n_estimators": 500
+      },
+      "why": "Explore: best extra_trees was 3.33; try deeper trees, more estimators",
+      "source": "explore"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "n_estimators": 1000,
+        "subsample": 0.8
+      },
+      "why": "Explore: untried family; moderate depth and lr for regression",
+      "source": "explore"
+    }
+  ]
+}
+```

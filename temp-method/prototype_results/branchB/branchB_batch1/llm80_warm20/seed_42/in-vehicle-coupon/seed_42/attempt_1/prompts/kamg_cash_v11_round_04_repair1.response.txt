@@ -1,0 +1,83 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.2284). Refining around best trial 26 params. Trying lightgbm and liblinear_svc as unexplored families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.06,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 900,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "History: best config; common: more trees help",
+      "source": "common"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.06,
+        "max_depth": 9,
+        "min_child_weight": 0.7,
+        "n_estimators": 400,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "History: trial 26 best; try deeper max_depth=9",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.06,
+        "max_depth": 8,
+        "min_child_weight": 0.5,
+        "n_estimators": 400,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "History: trial 26 best; lower min_child_weight",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 400,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "Explore: lightgbm underexplored, only 2 trials",
+      "source": "explore"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "dual": "False",
+        "loss": "squared_hinge",
+        "penalty": "l2",
+        "tol": 0.0001
+      },
+      "why": "Explore: liblinear_svc never tried on this dataset",
+      "source": "explore"
+    }
+  ]
+}
+```

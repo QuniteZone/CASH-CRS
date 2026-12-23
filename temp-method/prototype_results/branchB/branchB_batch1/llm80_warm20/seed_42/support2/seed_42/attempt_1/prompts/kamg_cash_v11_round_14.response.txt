@@ -1,0 +1,75 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4590). Refining around l2_leaf_reg~8.5-10, lr~0.055, depth=6. Exploring random_forest and lightgbm.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 9.2,
+        "learning_rate": 0.055
+      },
+      "why": "Fine-tune l2_leaf_reg between best 8.5 and 9.5",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 210,
+        "l2_leaf_reg": 8.8,
+        "learning_rate": 0.056
+      },
+      "why": "Slightly more iters and lr near best region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 9.5,
+        "learning_rate": 0.057
+      },
+      "why": "Explore lr 0.057 with l2_leaf_reg 9.5",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 5,
+        "n_estimators": 500
+      },
+      "why": "Try min_samples_leaf=2 vs best=3",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 6,
+        "min_child_samples": 10,
+        "n_estimators": 350,
+        "num_leaves": 50,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "Combine best lightgbm params with num_leaves=50",
+      "source": "history"
+    }
+  ]
+}
+```

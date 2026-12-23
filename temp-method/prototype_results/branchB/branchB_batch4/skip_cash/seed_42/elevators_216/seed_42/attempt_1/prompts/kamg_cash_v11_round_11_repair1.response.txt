@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (39 evals, best loss). Refining around best config (depth=8, lr~0.04, l2~3, border~145, iters~1300). Exploring lightgbm and gradient_boosting with minor tweaks.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 145, "depth": 8, "iterations": 1300, "l2_leaf_reg": 3.0, "learning_rate": 0.041},
+      "why": "history: micro-refinement of best trial 52 lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 147, "depth": 8, "iterations": 1350, "l2_leaf_reg": 2.9, "learning_rate": 0.040},
+      "why": "history: fine-tune around best region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 143, "depth": 8, "iterations": 1280, "l2_leaf_reg": 3.1, "learning_rate": 0.043},
+      "why": "history: explore nearby border_count/l2",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.022, "max_depth": 8, "min_child_samples": 10, "n_estimators": 1900, "num_leaves": 63, "reg_alpha": 0.01, "reg_lambda": 1.0, "subsample": 0.8, "subsample_freq": 1},
+      "why": "history: refine lightgbm between trials 75/79",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {"criterion": "friedman_mse", "learning_rate": 0.022, "loss": "squared_error", "max_depth": 8, "max_features": 1.0, "max_leaf_nodes": 63, "min_impurity_decrease": 0.0, "min_samples_leaf": 5, "min_samples_split": 2, "n_estimators": 1900, "subsample": 0.8},
+      "why": "history: refine gb between trials 74/80",
+      "source": "history"
+    }
+  ]
+}
+```

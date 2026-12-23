@@ -1,0 +1,66 @@
+{
+  "analysis": "linear_model dominates (best loss 0.2533). Pushing C higher and trying elasticnet variants; 2 slots for other families.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 16384.0,
+        "fit_intercept": "True",
+        "max_iter": 5000,
+        "penalty": "l2",
+        "solver": "lbfgs"
+      },
+      "why": "history: C=8192 best; try next power of 2",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 32768.0,
+        "fit_intercept": "True",
+        "max_iter": 5000,
+        "penalty": "l2",
+        "solver": "lbfgs"
+      },
+      "why": "history: continue C sweep to upper bound",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 32.0,
+        "fit_intercept": "True",
+        "l1_ratio": 0.5,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: best elasticnet C=32; try l1_ratio=0.5",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 512.0,
+        "fit_intercept": "True",
+        "l1_ratio": 0.3,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: explore elasticnet at higher C",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {
+        "alpha": 0.1,
+        "fit_intercept": "True",
+        "solver": "auto",
+        "tol": 0.0001
+      },
+      "why": "explore: ridge best=0.2838; try lower alpha",
+      "source": "explore"
+    }
+  ]
+}

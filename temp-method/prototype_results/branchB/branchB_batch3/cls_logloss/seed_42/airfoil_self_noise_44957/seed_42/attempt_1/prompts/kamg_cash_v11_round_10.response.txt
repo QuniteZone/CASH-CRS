@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.2983). Refining around trial 73's region. Trying lightgbm with higher num_leaves per local terrain.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 193, "depth": 9, "iterations": 1380, "l2_leaf_reg": 1.04, "learning_rate": 0.0184},
+     "why": "Fine-tune around best trial 73 (MSE 2.2983)",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 195, "depth": 9, "iterations": 1360, "l2_leaf_reg": 1.02, "learning_rate": 0.0182},
+     "why": "Explore slightly lower l2_reg near best",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 192, "depth": 9, "iterations": 1390, "l2_leaf_reg": 1.06, "learning_rate": 0.0186},
+     "why": "Explore slightly higher lr near best",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.7, "extra_trees": "False", "learning_rate": 0.015, "max_depth": 9, "min_child_samples": 10, "n_estimators": 1500, "num_leaves": 127, "reg_alpha": 0.01, "reg_lambda": 1, "subsample": 0.8},
+     "why": "Local terrain: raise num_leaves to [97,255]",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.7, "gamma": 0, "learning_rate": 0.015, "max_depth": 7, "min_child_weight": 2, "n_estimators": 1500, "reg_alpha": 0.05, "reg_lambda": 1.5, "subsample": 0.85},
+     "why": "Refine xgboost lr toward 0.015 from best 0.02",
+     "source": "history"}
+  ]
+}
+```

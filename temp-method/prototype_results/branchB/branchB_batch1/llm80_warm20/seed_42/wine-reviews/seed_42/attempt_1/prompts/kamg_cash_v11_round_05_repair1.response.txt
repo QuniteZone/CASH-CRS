@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MSE 6.41). Refining around best config with minor param tweaks; trying lightgbm and mlp as explorations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "History: best family; lower min_child_weight to test",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.9
+      },
+      "why": "History: best family; slightly higher colsample",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.6,
+        "gamma": 0.0003,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 2.0,
+        "subsample": 0.95
+      },
+      "why": "History: best family; higher subsample to test",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "n_estimators": 1500,
+        "num_leaves": 31,
+        "colsample_bytree": 0.6,
+        "min_child_samples": 20,
+        "reg_alpha": 0.001,
+        "reg_lambda": 0.5,
+        "subsample": 0.9
+      },
+      "why": "Explore: lightgbm only 1 eval; tune around xgb best",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "hidden_layer_depth": 2,
+        "num_nodes_per_layer": 128,
+        "learning_rate_init": 0.001,
+        "alpha": 0.0001,
+        "max_iter": 500,
+        "batch_size": 64,
+        "activation": "relu"
+      },
+      "why": "Explore: untried family; moderate MLP config",
+      "source": "explore"
+    }
+  ]
+}
+```

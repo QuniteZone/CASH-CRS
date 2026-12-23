@@ -1,0 +1,92 @@
+{
+  "analysis": "Lightgbm dominates (best loss 0.0959). Xgboost trial 67 has lowest log_loss 0.2500. Refining around best configs.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.038,
+        "max_depth": 4,
+        "min_child_samples": 25,
+        "n_estimators": 550,
+        "num_leaves": 22,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: num_leaves=23 best; try 22 nearby",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.038,
+        "max_depth": 4,
+        "min_child_samples": 25,
+        "n_estimators": 550,
+        "num_leaves": 24,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: num_leaves=23 best; try 24 nearby",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.038,
+        "max_depth": 4,
+        "min_child_samples": 25,
+        "n_estimators": 550,
+        "num_leaves": 23,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "min_child_weight": 30
+      },
+      "why": "History: explore min_child_samples=30",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 2.0,
+        "n_estimators": 800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "subsample": 0.8
+      },
+      "why": "History: trial 67 best log_loss 0.2500; refine",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.025,
+        "max_depth": 4,
+        "min_child_weight": 2.0,
+        "n_estimators": 900,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "subsample": 0.8
+      },
+      "why": "History: lower lr + more trees around trial 67",
+      "source": "history"
+    }
+  ]
+}

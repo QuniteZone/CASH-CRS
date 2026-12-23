@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model elasticnet is best (0.4868-0.4907). Refining C/l1_ratio around trials 35-37; exploring gradient_boosting.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.7, "fit_intercept": "True", "l1_ratio": 0.4, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: interpolate between best trials 35 and 37",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.35, "fit_intercept": "True", "l1_ratio": 0.2, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: lower l1_ratio near best C=0.5 region",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 1.5, "fit_intercept": "True", "l1_ratio": 0.6, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: probe higher C/l1_ratio beyond trial 37",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"learning_rate": 0.05, "max_depth": 3, "n_estimators": 300, "subsample": 0.8, "validation_fraction": 0.15},
+     "why": "explore: unevaluated boosting family with regularization",
+     "source": "explore"},
+    {"model": "multinomial_nb",
+     "hyperparameters": {"alpha": 0.5, "fit_prior": "True"},
+     "why": "explore: unevaluated family, mild smoothing",
+     "source": "explore"}
+  ]
+}

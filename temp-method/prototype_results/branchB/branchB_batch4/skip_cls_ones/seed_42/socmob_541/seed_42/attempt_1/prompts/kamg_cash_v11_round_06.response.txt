@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "XGBoost dominates (best MSE 232.5). Refining around best config: lower subsample, more estimators, slight LR tweak. Exploring 2 new families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.25,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.4
+      },
+      "why": "History: lower subsample+more trees+slightly lower LR around best",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.4
+      },
+      "why": "History: keep best LR 0.28, increase trees, lower subsample",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: best config with more estimators to check convergence",
+      "source": "history"
+    },
+    {
+      "model": "decision_tree",
+      "hyperparameters": {
+        "criterion": "squared_error",
+        "max_depth": 3,
+        "max_features": 0.8,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 2,
+        "min_samples_split": 5
+      },
+      "why": "Explore: shallow tree untested; depth 2 best in xgboost suggests simplicity",
+      "source": "explore"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "learning_rate": 0.1,
+        "loss": "square",
+        "max_depth": 2,
+        "n_estimators": 500
+      },
+      "why": "Explore: untested family; square loss for regression, depth 2",
+      "source": "explore"
+    }
+  ]
+}
+```

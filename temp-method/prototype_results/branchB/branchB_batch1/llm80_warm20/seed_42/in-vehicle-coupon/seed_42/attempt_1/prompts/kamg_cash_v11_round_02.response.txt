@@ -1,0 +1,77 @@
+{
+  "analysis": "Xgboost dominates (best loss 0.2304); refining around trials 21-23. Catboost second best. Lightgbm underperformed.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.06,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 400,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "history: interpolate best xgboost trials 21-22",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.04,
+        "max_depth": 8,
+        "min_child_weight": 0.5,
+        "n_estimators": 500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "why": "common: more trees help; lower LR around trial 21",
+      "source": "common"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.88,
+        "gamma": 0.05,
+        "learning_rate": 0.05,
+        "max_depth": 7,
+        "min_child_weight": 0.8,
+        "n_estimators": 350,
+        "reg_alpha": 0.05,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "history: blend trial 21-22 params with slight reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 6,
+        "iterations": 400,
+        "l2_leaf_reg": 1.5,
+        "learning_rate": 0.04
+      },
+      "why": "history: refine trial 25 with lower LR, more iters",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 7,
+        "n_estimators": 300,
+        "subsample": 0.85,
+        "min_samples_leaf": 5
+      },
+      "why": "explore: untried family, similar to xgboost settings",
+      "source": "explore"
+    }
+  ]
+}

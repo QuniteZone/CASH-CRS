@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.19). Refining around depth=9, border_count=210, lr~0.018, l2~0.85. Exploring lightgbm and extra_trees.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 210, "depth": 9, "iterations": 1800, "l2_leaf_reg": 0.8, "learning_rate": 0.018},
+     "why": "History: best config with slightly lower l2_leaf_reg",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 210, "depth": 9, "iterations": 1800, "l2_leaf_reg": 0.85, "learning_rate": 0.017},
+     "why": "History: best config with slightly lower lr",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 215, "depth": 9, "iterations": 1800, "l2_leaf_reg": 0.85, "learning_rate": 0.018},
+     "why": "History: best config with border_count between 210-220",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.015, "max_depth": 9, "min_child_samples": 10, "n_estimators": 1800, "num_leaves": 63, "reg_alpha": 1e-08, "reg_lambda": 0.5, "subsample": 0.9},
+     "why": "History: lightgbm best 2.84; try num_leaves=63 vs 127",
+     "source": "history"},
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "True", "criterion": "squared_error", "max_depth": 20, "max_features": 0.5, "min_impurity_decrease": 0, "min_samples_leaf": 2, "min_samples_split": 2, "n_estimators": 1500},
+     "why": "Explore: deeper trees, more estimators, lower leaf size",
+     "source": "explore"}
+  ]
+}
+```

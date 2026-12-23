@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates with 18 evals (best loss 0.2358). Refining C around 0.24 and trying elasticnet variants.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "elasticnet", "l1_ratio": 0.1, "solver": "saga"},
+     "why": "history: best C=0.24; elasticnet untested at this C",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "elasticnet", "l1_ratio": 0.3, "solver": "saga"},
+     "why": "history: best C=0.24; explore l1_ratio=0.3",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: best C; newton-cholesky solver untested",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.26, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C between 0.25 and 0.27",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l1", "solver": "saga"},
+     "why": "history: best C with l1 penalty untested at 0.24",
+     "source": "history"}
+  ]
+}

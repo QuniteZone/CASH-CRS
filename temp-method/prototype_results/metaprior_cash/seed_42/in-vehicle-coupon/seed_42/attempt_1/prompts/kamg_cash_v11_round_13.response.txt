@@ -1,0 +1,85 @@
+{
+  "analysis": "Best families: xgboost (trial 78) and lightgbm (trial 84). Refining around both; trying gradient_boosting as exploration.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.07,
+        "max_depth": 8,
+        "min_child_weight": 0.4,
+        "n_estimators": 450,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "History: refine best xgb config with more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.06,
+        "max_depth": 8,
+        "min_child_weight": 0.4,
+        "n_estimators": 350,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.85
+      },
+      "why": "History: try higher reg_lambda on best xgb",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.025,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 80,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "Local: num_leaves 70->80 better; history: refine best lgbm",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": -1,
+        "min_child_samples": 35,
+        "n_estimators": 1200,
+        "num_leaves": 70,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: lower lr + more trees around best lgbm",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "n_estimators": 500,
+        "subsample": 0.85,
+        "min_samples_leaf": 10
+      },
+      "why": "Explore: untested family similar to top performers",
+      "source": "explore"
+    }
+  ]
+}

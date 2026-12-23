@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MSE 16.74). Refining l2_leaf_reg around 5-7 and exploring slightly lower learning rates. Trying 2 unexplored families.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 6.2, "learning_rate": 0.05},
+     "why": "history: fine-tune l2 between best 6.0 and 6.5",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 7.0, "learning_rate": 0.045},
+     "why": "history: best l2=7 with slightly lower lr",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 5.8, "learning_rate": 0.05},
+     "why": "history: fine-tune l2 between 5.5 and 6.0",
+     "source": "history"},
+    {"model": "adaboost",
+     "hyperparameters": {"learning_rate": 0.1, "loss": "square", "max_depth": 3, "n_estimators": 500},
+     "why": "explore: untested family, square loss for regression",
+     "source": "explore"},
+    {"model": "passive_aggressive",
+     "hyperparameters": {"C": 1.0, "loss": "squared_epsilon_insensitive", "max_iter": 5000},
+     "why": "explore: untested linear model for regression",
+     "source": "explore"}
+  ]
+}

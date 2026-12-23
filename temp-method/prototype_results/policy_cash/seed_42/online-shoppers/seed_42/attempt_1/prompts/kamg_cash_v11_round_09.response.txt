@@ -1,0 +1,80 @@
+```json
+{
+  "analysis": "XGBoost dominates (best loss 0.0963). Refining around best config with depth/estimators/lr tweaks; trying 2 untested families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.0,
+        "n_estimators": 200,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 1
+      },
+      "why": "History: trial 69 best loss w/ mcw=1; more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.2,
+        "n_estimators": 150,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 1
+      },
+      "why": "History: interpolate mcw between 1.0 and 1.4",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 250,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 1
+      },
+      "why": "History: trial 67 base; increase n_estimators",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.0,
+        "n_estimators": 100,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.85
+      },
+      "why": "History: trial 69 config with subsample 0.85",
+      "source": "history"
+    },
+    {
+      "model": "lda",
+      "hyperparameters": {
+        "shrinkage": "auto",
+        "tol": 0.0001
+      },
+      "why": "Explore: untested family, may suit small dataset",
+      "source": "explore"
+    }
+  ]
+}
+```

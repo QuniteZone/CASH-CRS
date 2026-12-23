@@ -1,0 +1,78 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 162). Exploring l2_leaf_reg, learning_rate, depth variations around best config; trying lightgbm and hist_gradient_boosting.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.1,
+        "learning_rate": 0.05
+      },
+      "why": "history: best config; common: lower l2 may help further",
+      "source": "common"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.07
+      },
+      "why": "history: best config; common: lr 0.07 in optimal range",
+      "source": "common"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 1,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.05
+      },
+      "why": "history: depth=2 best; testing depth=1 for simplicity",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 4,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.5
+      },
+      "why": "history: lightgbm best 609; more trees, similar to catboost",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "early_stopping": "auto",
+        "l2_regularization": 0.1,
+        "learning_rate": 0.05,
+        "loss": "squared_error",
+        "max_bins": 255,
+        "max_depth": 2,
+        "max_iter": 2000,
+        "max_leaf_nodes": 4,
+        "min_samples_leaf": 5,
+        "n_iter_no_change": 10,
+        "validation_fraction": 0.1
+      },
+      "why": "explore: shallow trees like catboost; previous attempt failed",
+      "source": "explore"
+    }
+  ]
+}
+```

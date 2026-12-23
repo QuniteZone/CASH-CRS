@@ -1,0 +1,73 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.0827). Refining around best: depth=9, lr~0.018, l2~0.68, border~220. Trying slight variations and one lightgbm exploration.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 223,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.68,
+        "learning_rate": 0.018
+      },
+      "why": "history: fine-tune border_count around best 222",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 222,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.69,
+        "learning_rate": 0.018
+      },
+      "why": "history: nudge l2_leaf_reg toward 0.69 from best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 220,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.67,
+        "learning_rate": 0.018
+      },
+      "why": "history: combine best border/l2 with lr=0.018",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 222,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.68,
+        "learning_rate": 0.0175
+      },
+      "why": "history: slightly lower lr near best config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.01,
+        "max_depth": 9,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 127,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "local: raise num_leaves to [97,255] per terrain",
+      "source": "local"
+    }
+  ]
+}
+```

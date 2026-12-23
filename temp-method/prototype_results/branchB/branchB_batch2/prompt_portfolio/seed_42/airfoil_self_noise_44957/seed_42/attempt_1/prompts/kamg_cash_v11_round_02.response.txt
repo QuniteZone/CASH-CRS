@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best=2.55). Refining around trial 8's params. Trying gradient_boosting and mlp as explorations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 233, "depth": 8, "iterations": 1800, "l2_leaf_reg": 0.99, "learning_rate": 0.014},
+      "why": "history: refine best trial 8 with slight lr bump",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 220, "depth": 9, "iterations": 1600, "l2_leaf_reg": 0.7, "learning_rate": 0.015},
+      "why": "history: explore depth 9 with tuned lr/reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 240, "depth": 7, "iterations": 1900, "l2_leaf_reg": 1.2, "learning_rate": 0.013},
+      "why": "history: explore depth 7 with more iterations",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {"criterion": "friedman_mse", "learning_rate": 0.03, "loss": "squared_error", "max_depth": 5, "max_features": 1.0, "min_samples_leaf": 5, "n_estimators": 1500, "subsample": 0.8},
+      "why": "history: lower lr and more trees vs trial 35",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"activation": "relu", "alpha": 0.001, "hidden_layer_depth": 2, "learning_rate_init": 0.005, "max_iter": 500, "num_nodes_per_layer": 128},
+      "why": "explore: untried family, moderate network",
+      "source": "explore"
+    }
+  ]
+}

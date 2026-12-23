@@ -1,0 +1,80 @@
+```json
+{
+  "analysis": "Best families: xgboost (0.2328) and lightgbm (0.2331). Terrain suggests xgboost subsample→[0.8,1]. Lightgbm trial 40 best; explore num_leaves and min_child_samples. Try 2 untested families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 11,
+        "min_child_weight": 0.5,
+        "n_estimators": 800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says subsample 0.75→[0.8,1] is better (+0.140)",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 9,
+        "min_child_weight": 0.5,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "local: combine subsample↑ with depth↓ and n_est↑ per interaction note",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 50,
+        "n_estimators": 500,
+        "num_leaves": 60,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 40 best lgbm; try fewer leaves (60) and higher min_child_samples",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "n_estimators": 800,
+        "subsample": 0.8
+      },
+      "why": "explore: untested family; similar settings to best xgboost config",
+      "source": "explore"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "criterion": "entropy",
+        "max_depth": 15,
+        "max_features": 0.5,
+        "min_samples_leaf": 3,
+        "n_estimators": 500
+      },
+      "why": "explore: untested family; bagging may complement boosting on this data",
+      "source": "explore"
+    }
+  ]
+}
+```

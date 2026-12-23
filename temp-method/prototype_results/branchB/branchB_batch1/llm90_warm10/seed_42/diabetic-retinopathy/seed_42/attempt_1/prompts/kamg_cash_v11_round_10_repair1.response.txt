@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.4855). Refining C around 0.24 and trying ridge with lower alpha. Exploring liblinear_svc and qda.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.235, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best 0.24",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.245, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best 0.24",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.1, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "history: ridge best 0.2445, try lower alpha",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.5, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.001},
+     "why": "history: explore higher C for liblinear_svc",
+     "source": "history"},
+    {"model": "qda",
+     "hyperparameters": {"reg_param": 0.1, "tol": 0.0001},
+     "why": "history: qda loss 0.2751, try regularization",
+     "source": "history"}
+  ]
+}
+```

@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4586). Refining around depth=6, lr=0.05, l2=7, iter=250. Exploring l2 higher and depth=7.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 250, "l2_leaf_reg": 12.0, "learning_rate": 0.05},
+     "why": "history: best l2=7; common: higher l2 may help further",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 250, "l2_leaf_reg": 7.0, "learning_rate": 0.045},
+     "why": "history: depth=6 best but depth=7 untested with l2=7",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 300, "l2_leaf_reg": 7.5, "learning_rate": 0.045},
+     "why": "history: more iters with best l2/lr combo may improve",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.025, "max_depth": 6, "min_child_samples": 10, "n_estimators": 400, "num_leaves": 40, "reg_alpha": 0.01, "reg_lambda": 1.0, "subsample": 0.85, "subsample_freq": 1},
+     "why": "history: best lgbm config; try more trees at low lr",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.55, "gamma": 0, "learning_rate": 0.02, "max_depth": 10, "min_child_weight": 1.15, "n_estimators": 200, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.85},
+     "why": "history: lower lr with more trees to match catboost",
+     "source": "history"}
+  ]
+}
+```

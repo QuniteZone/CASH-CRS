@@ -1,0 +1,78 @@
+```json
+{
+  "analysis": "XGBoost dominates (best MSE 235.8). Fine-tuning reg_alpha near 0.25 and exploring gamma/reg_lambda interactions. Trying 2 untested families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.5,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.27,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "History: fine-tune reg_alpha between 0.25 and 0.3",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.5,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.25,
+        "reg_lambda": 1.5,
+        "subsample": 0.7
+      },
+      "why": "History: best config with slight reg_lambda increase",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.6,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.25,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "History: explore gamma slightly above 0.5",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 10,
+        "epsilon": 0.01,
+        "kernel": "rbf",
+        "gamma": 0.01,
+        "max_iter": 5000
+      },
+      "why": "Explore: untested family, RBF kernel for regression",
+      "source": "explore"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 1,
+        "loss": "squared_epsilon_insensitive",
+        "max_iter": 5000,
+        "tol": 0.0001
+      },
+      "why": "Explore: untested family, squared loss for regression",
+      "source": "explore"
+    }
+  ]
+}
+```

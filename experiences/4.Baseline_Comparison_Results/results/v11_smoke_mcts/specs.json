@@ -1,0 +1,37 @@
+{
+  "specs": [
+    {
+      "method": "CASH-CRS-KAMG-V11",
+      "dataset": "concrete_compressive_strength_44959",
+      "seed": 42,
+      "max_iterations": 12,
+      "profile": "cash_crs_kamg_v11",
+      "overrides": [
+        "runtime.model_threads=1",
+        "method_options.model=qwen4-35b-a3b",
+        "method_options.api_base=http://210.40.16.205:36542/v1",
+        "method_options.timeout=600",
+        "method_options.max_retries=3",
+        "method_options.preprocess_variant=smart_clip",
+        "second_stage.n_warm=2",
+        "second_stage.n_rounds=2",
+        "second_stage.n_candidates_per_round=5",
+        "second_stage.prompt_variant=v9mem",
+        "second_stage.search_variant=kb_mcts",
+        "second_stage.polish_trials=5",
+        "second_stage.repair_variant=full",
+        "second_stage.max_tokens=8192",
+        "second_stage.tried_scope=llm",
+        "second_stage.save_prompt=true",
+        "method_options.temperature=0.0",
+        "second_stage.temperature=0.0"
+      ],
+      "tags": {
+        "display_method": "CASH-CRS-KAMG-v11",
+        "task_type": "regression",
+        "llm": true,
+        "plan_method": "CASH-CRS-KAMG-v11"
+      }
+    }
+  ]
+}

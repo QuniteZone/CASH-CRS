@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MAE 0.0015). Refining around lr 0.025-0.035, depth 6-8, l2 3-4.5. HGB close second.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 2000, "l2_leaf_reg": 4.0, "learning_rate": 0.025},
+     "why": "history: best config (trial 58) with lower lr",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 2000, "l2_leaf_reg": 4.5, "learning_rate": 0.025},
+     "why": "history: interpolate between top trials 58/68",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 8, "iterations": 2000, "l2_leaf_reg": 4.0, "learning_rate": 0.025},
+     "why": "history: depth 8 with best lr/l2 combo",
+     "source": "history"},
+    {"model": "hist_gradient_boosting",
+     "hyperparameters": {"early_stopping": "auto", "l2_regularization": 0.3, "learning_rate": 0.02, "loss": "squared_error", "max_bins": 255, "max_depth": 7, "max_iter": 2000, "max_leaf_nodes": 63, "min_samples_leaf": 5, "n_iter_no_change": 10, "validation_fraction": 0.1},
+     "why": "history: lower lr from best HGB (trial 70)",
+     "source": "history"},
+    {"model": "hist_gradient_boosting",
+     "hyperparameters": {"early_stopping": "auto", "l2_regularization": 0.3, "learning_rate": 0.025, "loss": "squared_error", "max_bins": 255, "max_depth": 8, "max_iter": 2000, "max_leaf_nodes": 127, "min_samples_leaf": 5, "n_iter_no_change": 10, "validation_fraction": 0.1},
+     "why": "history: more leaves + depth 8 exploration",
+     "source": "history"}
+  ]
+}

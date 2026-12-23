@@ -1,0 +1,65 @@
+{
+  "analysis": "Best families: lda (0.2402), linear_model (0.2489), sgd (0.2489). Focusing on lda and linear_model refinements plus sgd exploration.",
+  "configs": [
+    {
+      "model": "lda",
+      "hyperparameters": {
+        "shrinkage": "auto",
+        "tol": 0.0001
+      },
+      "why": "history: lda best family; try auto shrinkage with tight tol",
+      "source": "history"
+    },
+    {
+      "model": "lda",
+      "hyperparameters": {
+        "shrinkage": "manual",
+        "shrinkage_factor": 0.1,
+        "tol": 0.0001
+      },
+      "why": "history: explore manual shrinkage with low factor for lda",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.5,
+        "fit_intercept": "True",
+        "l1_ratio": 0.01,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: best linear_model config; replicate for stability",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 0.5,
+        "fit_intercept": "True",
+        "l1_ratio": 0.002,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: fine-tune l1_ratio near best 0.01 boundary",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0005,
+        "average": "False",
+        "eta0": 0.005,
+        "fit_intercept": "True",
+        "learning_rate": "optimal",
+        "loss": "log_loss",
+        "penalty": "l2",
+        "tol": 0.001
+      },
+      "why": "history: sgd is 2nd best family; refine alpha and eta0",
+      "source": "history"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "xgboost best family (6 trials, best loss 0.1062). Refining around best config (trial 16) with minor tweaks; exploring random_forest and gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "why": "history: extend n_estimators from 800 toward 1000",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 2.0,
+        "n_estimators": 800,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "why": "history: lower min_child_weight to 2 from best",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 800,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2.0,
+        "subsample": 0.75
+      },
+      "why": "history: lower subsample to 0.75 from best",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "criterion": "entropy",
+        "max_depth": 10,
+        "max_features": 0.5,
+        "n_estimators": 500,
+        "min_samples_leaf": 2
+      },
+      "why": "explore: untested RF family, entropy criterion",
+      "source": "explore"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "n_estimators": 500,
+        "subsample": 0.8,
+        "min_samples_leaf": 3
+      },
+      "why": "explore: untested GB family, similar to xgb",
+      "source": "explore"
+    }
+  ]
+}
+```

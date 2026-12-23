@@ -1,0 +1,82 @@
+```json
+{
+  "analysis": "Best family: xgboost (loss 0.2477). Terrain suggests lower max_depth, more estimators, lower subsample. Extra_trees also competitive. Exploring untried families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.04,
+        "max_depth": 3,
+        "min_child_weight": 1.2,
+        "n_estimators": 1000,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "history: trial 43 base; local: more estimators help",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "history: trial 42 base; local: more estimators better",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.2,
+        "n_estimators": 800,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "local: lower max_depth better; history: trial 43 base",
+      "source": "local"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.9,
+        "min_impurity_decrease": 0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 5,
+        "min_weight_fraction_leaf": 0,
+        "n_estimators": 1500
+      },
+      "why": "history: trial 44 best ET; common: more estimators help",
+      "source": "common"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 4,
+        "iterations": 500,
+        "l2_leaf_reg": 3,
+        "learning_rate": 0.05
+      },
+      "why": "history: catboost 2nd best family; explore lower depth/lr",
+      "source": "history"
+    }
+  ]
+}
+```

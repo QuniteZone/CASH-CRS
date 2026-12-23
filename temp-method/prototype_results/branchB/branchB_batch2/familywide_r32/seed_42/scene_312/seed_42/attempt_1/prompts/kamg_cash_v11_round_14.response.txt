@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "libsvm_svc dominates (best loss 0.0833). Refining around C=120-150, gamma=0.003. Lightgbm 2nd best. Exploring libsvm_svc neighborhood.",
+  "configs": [
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 145.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 2000, "shrinking": "True", "tol": 0.001},
+     "why": "history: fine-tune C between 140-150, gamma=0.003 best",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 125.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 2000, "shrinking": "True", "tol": 0.001},
+     "why": "history: fine-tune C between 120-130, gamma=0.003 best",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 150.0, "gamma": 0.0032, "kernel": "rbf", "max_iter": 2000, "shrinking": "True", "tol": 0.001},
+     "why": "history: micro-tune gamma near 0.003 with C=150",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 160.0, "gamma": 0.0028, "kernel": "rbf", "max_iter": 2000, "shrinking": "True", "tol": 0.001},
+     "why": "history: explore C=160 with gamma=0.0028",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5667, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 20, "n_estimators": 300, "num_leaves": 150, "reg_alpha": 1e-08, "reg_lambda": 1, "subsample": 0.8, "subsample_freq": 1},
+     "why": "history: best lightgbm config, 2nd best family",
+     "source": "history"}
+  ]
+}
+```

@@ -1,0 +1,38 @@
+
+```json
+{
+  "analysis": "Catboost dominates (best=2.31). Refining around trial 51: lower l2_reg, tune lr/iterations. One xgboost and one ridge exploration.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 235, "depth": 10, "iterations": 1500, "l2_leaf_reg": 0.08, "learning_rate": 0.013},
+      "why": "History: lower l2_reg improved from 0.1→best; push further",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 235, "depth": 10, "iterations": 1600, "l2_leaf_reg": 0.1, "learning_rate": 0.012},
+      "why": "History: best config with slightly more iters, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 240, "depth": 10, "iterations": 1450, "l2_leaf_reg": 0.05, "learning_rate": 0.014},
+      "why": "History: explore lower l2_reg with higher border_count",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.85, "gamma": 0.005, "learning_rate": 0.015, "max_depth": 7, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.005, "reg_lambda": 2.0, "subsample": 0.9},
+      "why": "Local: all single-param moves worse; try multi-param shift",
+      "source": "local"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 1.0, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+      "why": "Explore: untried family; baseline linear model for comparison",
+      "source": "explore"
+    }
+  ]
+}
+```

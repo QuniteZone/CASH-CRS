@@ -1,0 +1,12 @@
+```json
+{
+  "analysis": "Best families: libsvm_svc (0.2532) and xgboost (0.2699). Exploring libsvm_svc C/gamma variations and xgboost refinements around best configs.",
+  "configs": [
+    {"model": "libsvm_svc", "hyperparameters": {"C": 50.0, "gamma": 0.001, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001}, "why": "history: between best C=100 and C=10, same gamma", "source": "history"},
+    {"model": "libsvm_svc", "hyperparameters": {"C": 100.0, "gamma": 0.002, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001}, "why": "history: best C=100, slightly higher gamma", "source": "history"},
+    {"model": "xgboost", "hyperparameters": {"colsample_bytree": 0.7, "gamma": 0.0, "learning_rate": 0.05, "max_depth": 5, "min_child_weight": 3.0, "n_estimators": 500, "reg_alpha": 0.1, "reg_lambda": 2.0, "subsample": 0.85}, "why": "history: best xgb params with subsample=0.85", "source": "history"},
+    {"model": "xgboost", "hyperparameters": {"colsample_bytree": 0.7, "gamma": 0.0, "learning_rate": 0.05, "max_depth": 5, "min_child_weight": 3.0, "n_estimators": 400, "reg_alpha": 0.1, "reg_lambda": 2.0, "subsample": 0.9}, "why": "history: best xgb with higher subsample", "source": "history"},
+    {"model": "libsvm_svc", "hyperparameters": {"C": 200.0, "gamma": 0.001, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001}, "why": "history: explore higher C beyond best=100", "source": "history"}
+  ]
+}
+```

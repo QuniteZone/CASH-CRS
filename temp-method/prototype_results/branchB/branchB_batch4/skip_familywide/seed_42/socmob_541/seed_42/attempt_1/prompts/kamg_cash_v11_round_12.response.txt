@@ -1,0 +1,25 @@
+{
+  "analysis": "Xgboost dominates (best MSE 250.68). Refining around lr=0.25, depth=2, subsample=0.7. Catboost is 2nd best. Trying unexplored families.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.25, "max_depth": 2, "min_child_weight": 0.5, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.71},
+     "why": "History: best config; fine-tune subsample near 0.7",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.245, "max_depth": 2, "min_child_weight": 0.5, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.72},
+     "why": "History: lr=0.245 gave 281; try with subsample 0.72",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 3, "iterations": 2000, "l2_leaf_reg": 0.5, "learning_rate": 0.013},
+     "why": "History: catboost best 268; lr between 0.012-0.015",
+     "source": "history"},
+    {"model": "adaboost",
+     "hyperparameters": {"learning_rate": 0.1, "loss": "square", "max_depth": 2, "n_estimators": 500},
+     "why": "Explore: untested family; square loss for regression",
+     "source": "explore"},
+    {"model": "decision_tree",
+     "hyperparameters": {"criterion": "squared_error", "max_depth": 5, "max_features": 0.7, "max_leaf_nodes": 31, "min_samples_leaf": 5, "min_samples_split": 10},
+     "why": "Explore: untested family; shallow tree with reg",
+     "source": "explore"}
+  ]
+}

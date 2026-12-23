@@ -1,0 +1,76 @@
+```json
+{
+  "analysis": "Catboost best (0.4586). Local terrain suggests xgboost depth↑, n_est↓. Lightgbm common rules suggest min_child_samples↓.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 8.0,
+        "learning_rate": 0.055
+      },
+      "why": "History: refine best trial 33 with more iters, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 150,
+        "l2_leaf_reg": 6.0,
+        "learning_rate": 0.06
+      },
+      "why": "History: explore depth 7 around best depth 6",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 150,
+        "l2_leaf_reg": 12.0,
+        "learning_rate": 0.06
+      },
+      "why": "History: test higher l2_leaf_reg near best 8.0",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.029,
+        "max_depth": 25,
+        "min_child_weight": 1.15,
+        "n_estimators": 60,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "Local: depth↑ and n_est↓ both positive gain",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "False",
+        "learning_rate": 0.009,
+        "max_depth": 3,
+        "min_child_samples": 40,
+        "n_estimators": 1015,
+        "num_leaves": 184,
+        "reg_alpha": 0.86,
+        "reg_lambda": 0.43,
+        "subsample": 0.97
+      },
+      "why": "Common: min_child_samples↓ is better [reverse]",
+      "source": "common"
+    }
+  ]
+}
+```

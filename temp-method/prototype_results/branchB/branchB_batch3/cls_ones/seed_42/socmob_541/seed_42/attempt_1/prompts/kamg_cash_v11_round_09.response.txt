@@ -1,0 +1,75 @@
+```json
+{
+  "analysis": "Catboost best (171.25, depth=2, lr=0.05, l2=0.2). Exploring catboost depth/lr/reg variations and xgboost refinements.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 1500,
+        "l2_leaf_reg": 0.1,
+        "learning_rate": 0.05
+      },
+      "why": "History: best config but lower l2_leaf_reg untested at depth=2",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.2,
+        "learning_rate": 0.03
+      },
+      "why": "History: best depth=2; try lower lr with more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 1500,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.05
+      },
+      "why": "History: best depth=2; test higher l2_leaf_reg",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 0.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.4
+      },
+      "why": "History: subsample 0.45 best; try 0.4 for trend",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 0.5,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.45
+      },
+      "why": "History: best xgb config; test higher reg_lambda",
+      "source": "history"
+    }
+  ]
+}
+```

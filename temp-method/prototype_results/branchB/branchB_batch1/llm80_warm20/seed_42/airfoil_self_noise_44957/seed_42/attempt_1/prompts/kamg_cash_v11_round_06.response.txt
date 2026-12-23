@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.156). Refining around best config with minor param tweaks; trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 255, "depth": 10, "iterations": 1700, "l2_leaf_reg": 0.18, "learning_rate": 0.015},
+      "why": "History: fine-tune l2_leaf_reg near best 0.2",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 255, "depth": 10, "iterations": 1680, "l2_leaf_reg": 0.21, "learning_rate": 0.0155},
+      "why": "History: micro-refine around best trial 37",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 255, "depth": 10, "iterations": 1720, "l2_leaf_reg": 0.19, "learning_rate": 0.0145},
+      "why": "History: explore lr/l2 neighborhood of best",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"n_estimators": 1500, "max_depth": 20, "max_features": 0.7, "min_samples_leaf": 2, "bootstrap": "True"},
+      "why": "History: best ET=4.1; try deeper, more trees",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {"criterion": "friedman_mse", "learning_rate": 0.015, "loss": "squared_error", "max_depth": 6, "n_estimators": 1500, "subsample": 0.85, "min_samples_leaf": 2},
+      "why": "History: GB best=3.1; tune depth and rate",
+      "source": "history"
+    }
+  ]
+}

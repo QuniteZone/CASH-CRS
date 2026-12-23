@@ -1,0 +1,74 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.2284, 25 evals). Extra_trees close (0.2317). Xgboost has best single loss (0.2312) but only 3 evals. Focusing on catboost refinement, extra_trees tuning, and xgboost exploration.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 150,
+        "l2_leaf_reg": 4.3,
+        "learning_rate": 0.07
+      },
+      "why": "History: best config had lr=0.08, iter=100; try lr=0.07 with fewer iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 3.5,
+        "learning_rate": 0.065
+      },
+      "why": "History: l2=4.3 best but try lower reg with slightly higher lr",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.85,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 28,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 550
+      },
+      "why": "History: best extra_trees had split=30,n_est=500; interpolate between 25-30",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.025,
+        "max_depth": 10,
+        "min_child_weight": 1.2,
+        "n_estimators": 150,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "History: best xgb had lr=0.029,depth=10; try lower lr, more trees, subsample",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 150,
+        "l2_leaf_reg": 4.0,
+        "learning_rate": 0.065
+      },
+      "why": "History: depth=7 tried before at lr=0.05; try with lower lr and fewer iters",
+      "source": "history"
+    }
+  ]
+}
+```

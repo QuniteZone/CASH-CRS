@@ -1,0 +1,82 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.2216). Refining around best config with minor param tweaks; trying lightgbm and ridge as unexplored alternatives.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 270,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.85,
+        "subsample": 0.85
+      },
+      "why": "History: trial 84 best at n=270, reg_lambda=1.85",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 270,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.85,
+        "subsample": 0.85
+      },
+      "why": "History: lower lr=0.05 with best n=270 config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.05,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 270,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.855
+      },
+      "why": "History: fine-tune subsample around 0.85",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 300,
+        "num_leaves": 63,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.85
+      },
+      "why": "Explore: lightgbm only 2 evals, try xgb-like params",
+      "source": "explore"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "fit_intercept": "True",
+        "solver": "auto",
+        "tol": 0.0001
+      },
+      "why": "Explore: ridge never evaluated, baseline check",
+      "source": "explore"
+    }
+  ]
+}
+```

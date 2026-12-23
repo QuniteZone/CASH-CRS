@@ -1,0 +1,90 @@
+```json
+{
+  "analysis": "XGBoost dominates (best 6.4105). Local terrain suggests max_depth 10-23 may help. LightGBM close at 6.4193. Exploring minor xgb tweaks and one new family.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.63,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1200,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.0,
+        "subsample": 0.95
+      },
+      "why": "History: best config; try fewer trees to check overfitting",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.63,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 1500,
+        "reg_alpha": 1.6e-05,
+        "reg_lambda": 1.0,
+        "subsample": 0.95
+      },
+      "why": "History: best config; lower min_child_weight for more splits",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.63,
+        "gamma": 0.0003,
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_weight": 4.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.001,
+        "reg_lambda": 1.0,
+        "subsample": 0.95
+      },
+      "why": "History: best config; increase reg_alpha for regularization",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.45,
+        "extra_trees": "True",
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_samples": 40,
+        "n_estimators": 2000,
+        "num_leaves": 100,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5,
+        "subsample": 0.95
+      },
+      "why": "History: best lgbm config; try extra_trees=True for diversity",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "early_stopping": "True",
+        "l2_regularization": 0.1,
+        "learning_rate": 0.04,
+        "loss": "squared_error",
+        "max_bins": 255,
+        "max_depth": 5,
+        "max_iter": 1500,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 40,
+        "n_iter_no_change": 10,
+        "validation_fraction": 0.1
+      },
+      "why": "Explore: retry with higher leaf nodes and min_samples_leaf",
+      "source": "explore"
+    }
+  ]
+}
+```

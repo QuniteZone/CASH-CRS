@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best MSE 20.75). Exploring depth 10, higher l2, and more iterations around best config. Trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1200, "l2_leaf_reg": 12.0, "learning_rate": 0.04},
+      "why": "History: depth 9>8>7; try depth 10",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 9, "iterations": 1500, "l2_leaf_reg": 15.0, "learning_rate": 0.04},
+      "why": "History: best depth+lr; test higher l2 & iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 9, "iterations": 1800, "l2_leaf_reg": 10.0, "learning_rate": 0.035},
+      "why": "History: explore lower lr, more iters, mid l2",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 5, "n_estimators": 1000, "subsample": 0.8, "loss": "huber"},
+      "why": "Explore: untested family, robust loss for sparse data",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"hidden_layer_depth": 2, "num_nodes_per_layer": 128, "learning_rate_init": 0.001, "max_iter": 500, "alpha": 0.001},
+      "why": "Explore: untested family, deeper net for 48 features",
+      "source": "explore"
+    }
+  ]
+}

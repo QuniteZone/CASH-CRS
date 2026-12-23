@@ -1,0 +1,25 @@
+{
+  "analysis": "Best family is extra_trees (304.99). Exploring variations around best config and trying gradient_boosting as new family.",
+  "configs": [
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.5, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 10},
+     "why": "history: best config with lower max_features",
+     "source": "history"},
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.6, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 20},
+     "why": "history: best config with more estimators",
+     "source": "history"},
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.7, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 15},
+     "why": "history: interpolating between best configs",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"learning_rate": 0.05, "max_depth": 3, "n_estimators": 500, "subsample": 0.8, "loss": "squared_error"},
+     "why": "explore: untested boosting family with regularization",
+     "source": "explore"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 71, "depth": 6, "iterations": 1500, "l2_leaf_reg": 1.0, "learning_rate": 0.02},
+     "why": "history: refining best catboost with lower lr",
+     "source": "history"}
+  ]
+}

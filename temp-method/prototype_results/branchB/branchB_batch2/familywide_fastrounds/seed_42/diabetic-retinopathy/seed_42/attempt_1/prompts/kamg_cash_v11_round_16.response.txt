@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.2489). Ridge also strong. Exploring linear_model variations and ridge refinements.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.01, "max_iter": 5000, "penalty": "l2", "solver": "saga"},
+     "why": "history: best C=0.5, try l2 penalty variant",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.01, "max_iter": 5000, "penalty": "l1", "solver": "saga"},
+     "why": "history: best C=0.5, try l1 penalty variant",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.01, "max_iter": 5000, "penalty": "elasticnet", "solver": "newton-cg"},
+     "why": "history: vary solver for elasticnet",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.05, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "history: ridge best 0.2489, try lower alpha",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.45, "fit_intercept": "True", "l1_ratio": 0.008, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: fine-tune around best C=0.5, l1_ratio=0.01",
+     "source": "history"}
+  ]
+}
+```

@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 153). Refining around depth=2, lr=0.05, l2_leaf_reg=0.02. Exploring lightgbm and hist_gradient_boosting.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.018,
+        "learning_rate": 0.05
+      },
+      "why": "Fine-tune l2_leaf_reg between best 0.02 and 0.015",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.02,
+        "learning_rate": 0.048
+      },
+      "why": "Fine-tune lr between best 0.05 and 0.045",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.025,
+        "learning_rate": 0.047
+      },
+      "why": "Explore slightly higher l2 with lower lr",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 7,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.5,
+        "subsample_freq": 1
+      },
+      "why": "Increase n_estimators from 1500 to 2000",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "early_stopping": "True",
+        "l2_regularization": 0.01,
+        "learning_rate": 0.05,
+        "loss": "squared_error",
+        "max_bins": 255,
+        "max_depth": 2,
+        "max_iter": 2000,
+        "max_leaf_nodes": 3,
+        "min_samples_leaf": 5,
+        "n_iter_no_change": 20,
+        "validation_fraction": 0.1
+      },
+      "why": "Retry with shallow depth and early stopping",
+      "source": "explore"
+    }
+  ]
+}
+```

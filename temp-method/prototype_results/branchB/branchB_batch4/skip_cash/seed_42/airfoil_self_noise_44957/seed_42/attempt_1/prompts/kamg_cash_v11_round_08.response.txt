@@ -1,0 +1,65 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.01). Refining around best config with slight parameter variations; trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 182,
+        "depth": 9,
+        "iterations": 1850,
+        "l2_leaf_reg": 0.14,
+        "learning_rate": 0.022
+      },
+      "why": "history: fine-tune around best trial 56/62",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 178,
+        "depth": 9,
+        "iterations": 1900,
+        "l2_leaf_reg": 0.16,
+        "learning_rate": 0.024
+      },
+      "why": "history: explore slightly higher lr and reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 185,
+        "depth": 9,
+        "iterations": 1750,
+        "l2_leaf_reg": 0.13,
+        "learning_rate": 0.021
+      },
+      "why": "history: lower reg, moderate lr near best",
+      "source": "history"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "loss": "square",
+        "max_depth": 3,
+        "n_estimators": 500
+      },
+      "why": "explore: untested family, square loss for regression",
+      "source": "explore"
+    },
+    {
+      "model": "decision_tree",
+      "hyperparameters": {
+        "criterion": "squared_error",
+        "max_depth": 15,
+        "max_features": 0.7,
+        "max_leaf_nodes": 100,
+        "min_samples_leaf": 3,
+        "min_samples_split": 5
+      },
+      "why": "explore: untested family, moderate depth tree",
+      "source": "explore"
+    }
+  ]
+}

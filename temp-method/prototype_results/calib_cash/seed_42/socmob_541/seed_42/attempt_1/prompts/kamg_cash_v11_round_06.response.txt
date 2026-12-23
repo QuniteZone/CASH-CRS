@@ -1,0 +1,25 @@
+{
+  "analysis": "Extra_trees dominates (best MSE 291.2). Refining around best config with n_estimators~20, max_features~0.6. Trying xgboost and ridge as alternatives.",
+  "configs": [
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.61, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 20},
+     "why": "History: fine-tune max_features near 0.6 best region",
+     "source": "history"},
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.64, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 20},
+     "why": "History: fine-tune max_features near 0.6 best region",
+     "source": "history"},
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.6, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 21},
+     "why": "History: fine-tune n_estimators around best 20",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.9, "gamma": 2.0, "learning_rate": 0.4, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 700, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.55},
+     "why": "History: xgboost 2nd best; tune lr/depth/subsample",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 1.0, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "Explore: untried linear model, simple baseline",
+     "source": "explore"}
+  ]
+}

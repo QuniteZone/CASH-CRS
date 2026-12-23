@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 17.19). Fine-tuning l2_leaf_reg and learning_rate around best config; exploring lightgbm and hist_gradient_boosting.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 4.8,
+        "learning_rate": 0.0314
+      },
+      "why": "History: fine-tune lr between 0.0313 and 0.0315",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 4.9,
+        "learning_rate": 0.0314
+      },
+      "why": "History: explore l2=4.9 with lr near best 0.0315",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 4.7,
+        "learning_rate": 0.0316
+      },
+      "why": "History: explore l2=4.7 with lr near best 0.0315",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 10,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 127,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: best lightgbm config with lr=0.025; try lr=0.02",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "early_stopping": "True",
+        "l2_regularization": 1,
+        "learning_rate": 0.02,
+        "loss": "squared_error",
+        "max_bins": 255,
+        "max_depth": 10,
+        "max_iter": 2000,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 5,
+        "n_iter_no_change": 20,
+        "validation_fraction": 0.1
+      },
+      "why": "Explore: lower lr and higher l2 vs trial 82",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,25 @@
+{
+  "analysis": "Best families: xgboost (0.2477) and lightgbm (0.2469). Refining both with local terrain directions; 1 explore slot.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.95, "gamma": 0.0, "learning_rate": 0.066, "max_depth": 3, "min_child_weight": 1.4, "n_estimators": 350, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.7},
+     "why": "history: fine-tune n_estimators around best 400",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.95, "gamma": 0.0, "learning_rate": 0.066, "max_depth": 3, "min_child_weight": 1.4, "n_estimators": 400, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.78},
+     "why": "local: subsample 0.7-0.8 better; test 0.78",
+     "source": "local"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.9, "extra_trees": "False", "learning_rate": 0.025, "max_depth": 3, "min_child_samples": 35, "n_estimators": 750, "num_leaves": 20, "reg_alpha": 0.01, "reg_lambda": 1.0, "subsample": 0.75, "subsample_freq": 1},
+     "why": "history: best lgbm 0.2469; extend estimators",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.9, "extra_trees": "False", "learning_rate": 0.022, "max_depth": 3, "min_child_samples": 30, "n_estimators": 700, "num_leaves": 20, "reg_alpha": 0.01, "reg_lambda": 1.0, "subsample": 0.75, "subsample_freq": 1},
+     "why": "local: lower lr better; refine around best",
+     "source": "local"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 4, "iterations": 500, "l2_leaf_reg": 3.0, "learning_rate": 0.03},
+     "why": "explore: catboost best 0.1024; try lower lr/depth",
+     "source": "explore"}
+  ]
+}

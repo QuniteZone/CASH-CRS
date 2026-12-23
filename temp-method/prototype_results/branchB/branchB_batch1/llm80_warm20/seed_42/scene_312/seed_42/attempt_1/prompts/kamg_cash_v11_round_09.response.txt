@@ -1,0 +1,35 @@
+{
+  "analysis": "libsvm_svc dominates with best loss 0.0917. Refining around C=3-4, gamma=0.003-0.005. Exploring 2 new families.",
+  "configs": [
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 3.5, "gamma": 0.004, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "History: best C=3.5,g=0.0035; try g=0.004 with C=3.5",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 4.0, "gamma": 0.0035, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "History: C=4 had lowest loss 0.2433; try g=0.0035",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 3.2, "gamma": 0.0038, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "History: fine grid between best C=3-4, g=0.003-0.005",
+      "source": "history"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {"C": 1.0, "loss": "hinge", "max_iter": 5000},
+      "why": "Explore: untried family, linear model for 294 features",
+      "source": "explore"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 1.0, "solver": "auto"},
+      "why": "Explore: untried family, simple baseline for comparison",
+      "source": "explore"
+    }
+  ]
+}

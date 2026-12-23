@@ -1,0 +1,65 @@
+# 论文标准 V9 (qwen4-35b-a3b，新端点 36542) 100-iteration 重跑计划
+# 30 datasets x 3 seeds x max_iterations=100; V9 stage1 queue=50 + 10 rounds x 5 = 100
+# Endpoint: http://210.40.16.205:36542/v1, model=qwen4-35b-a3b, max_model_len=32768, thinking default off
+# LLM temperature = 0.0 (both method_options and second_stage)
+# API key injected via ANTHROPIC_AUTH_TOKEN env at launch; no secret stored in this file.
+experiment: paper_30ds_3seeds_b100_qwen4_v9
+default_preset: all
+seeds:
+- 42
+- 43
+- 44
+datasets:
+  all:
+  - default-of-credit-card-clients_42477
+  - 2dplanes-cls
+  - dry-bean
+  - in-vehicle-coupon
+  - online-shoppers
+  - support2
+  - cpu_act_761
+  - delta_ailerons_803
+  - iranian-churn
+  - scene_312
+  - obesity
+  - ova-breast
+  - diabetic-retinopathy
+  - raisin
+  - apartment-rent
+  - wine-reviews
+  - tetouan-power
+  - beijing-pm25
+  - gas-turbine
+  - delays_zurich_transport_42495
+  - superconduct_43174
+  - houses_537
+  - appliances-energy
+  - elevators_216
+  - pol_201
+  - seoul-bike
+  - parkinsons-telemonitoring
+  - airfoil_self_noise_44957
+  - socmob_541
+  - concrete_compressive_strength_44959
+llm_methods:
+- CASH-CRS-KAMG-V9
+default_methods:
+- CASH-CRS-KAMG-V9
+methods:
+  CASH-CRS-KAMG-V9:
+    max_iterations: 100
+    timeout_seconds: 172800
+    profile: cash_crs_kamg_v9
+    llm: true
+    overrides:
+    - runtime.model_threads=1
+    - method_options.model=qwen4-35b-a3b
+    - method_options.api_base=http://210.40.16.205:36542/v1
+    - method_options.timeout=600
+    - method_options.max_retries=3
+    - second_stage.n_warm=50
+    - second_stage.n_rounds=10
+    - second_stage.n_candidates_per_round=5
+    - second_stage.save_prompt=true
+    - method_options.temperature=0.0
+    - second_stage.temperature=0.0

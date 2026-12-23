@@ -1,0 +1,56 @@
+
+================ v10_screen_C ================
+                            dataset           task   base_val    arm_val   rel_val  base_test   arm_test  rel_test       family
+                       2dplanes-cls classification   0.088340   0.087778  0.636178   0.095452   0.096388 -0.980598     catboost
+           airfoil_self_noise_44957     regression   2.725896   2.741033 -0.555304   1.933686   1.869735  3.307207     catboost
+concrete_compressive_strength_44959     regression  15.625280  16.398397 -4.947860  17.470666  18.069978 -3.430390      xgboost
+               diabetic-retinopathy classification   0.244541   0.244541  0.000000   0.226087   0.226087  0.000000 linear_model
+                  in-vehicle-coupon classification   0.223236   0.229183 -2.663997   0.229580   0.224029  2.417894      xgboost
+                            pol_201     regression 225.335963 224.642830  0.307600 204.985812 206.119891 -0.553248     catboost
+                          scene_312 classification   0.093750   0.093750  0.000000   0.114583   0.110417  3.635792      xgboost
+                         socmob_541     regression 753.762317 803.479014 -6.595806 581.574199 601.387526 -3.406844      xgboost
+                           support2 classification   0.227897   0.221856  2.650759   0.209226   0.203734  2.624913     lightgbm
+[ALL] n=9 | val rel improvement mean=-1.241% median=0.000% | wins/ties/losses=3/2/4 | test rel mean=0.402% median=0.000%
+[cls] n=5 | val rel improvement mean=0.125% median=0.000% | wins/ties/losses=2/2/1 | test rel mean=1.540% median=2.418%
+[reg] n=4 | val rel improvement mean=-2.948% median=-2.752% | wins/ties/losses=1/0/3 | test rel mean=-1.021% median=-1.980%
+audit: actions={'QUEUE': 450, 'LLM': 410, 'LLM_REPAIR': 37, 'RANDOM_FILL': 3} sources={'history': 356, 'explore': 67, 'local': 23, 'common': 1} rounds=90 repair_rounds=29 random_fills=3 distinct_families_mean=14.89
+
+================ v10_screen_A ================
+                            dataset           task   base_val    arm_val   rel_val  base_test   arm_test  rel_test       family
+                       2dplanes-cls classification   0.088340   0.088153  0.211682   0.095452   0.095265  0.195910      xgboost
+           airfoil_self_noise_44957     regression   2.725896   2.725896  0.000000   1.933686   1.933686  0.000000     catboost
+concrete_compressive_strength_44959     regression  15.625280  15.348757  1.769715  17.470666  15.304091 12.401216     catboost
+               diabetic-retinopathy classification   0.244541   0.240175  1.785386   0.226087   0.243478 -7.692172 linear_model
+                  in-vehicle-coupon classification   0.223236   0.228390 -2.308767   0.229580   0.230373 -0.345413      xgboost
+                            pol_201     regression 225.335963 224.964608  0.164801 204.985812 209.216294 -2.063793  extra_trees
+                          scene_312 classification   0.093750   0.087500  6.666667   0.114583   0.112500  1.817896   libsvm_svc
+                         socmob_541     regression 753.762317 750.741766  0.400730 581.574199 543.880291  6.481358      xgboost
+                           support2 classification   0.227897   0.225151  1.204930   0.209226   0.208677  0.262396  extra_trees
+[ALL] n=9 | val rel improvement mean=1.099% median=0.401% | wins/ties/losses=7/1/1 | test rel mean=1.229% median=0.196%
+[cls] n=5 | val rel improvement mean=1.512% median=1.205% | wins/ties/losses=4/0/1 | test rel mean=-1.152% median=0.196%
+[reg] n=4 | val rel improvement mean=0.584% median=0.283% | wins/ties/losses=3/1/0 | test rel mean=4.205% median=3.241%
+audit: actions={'QUEUE': 270, 'LLM': 590, 'LLM_REPAIR': 37, 'RANDOM_FILL': 3} sources={'history': 493, 'local': 30, 'explore': 92, 'common': 12} rounds=126 repair_rounds=36 random_fills=3 distinct_families_mean=15.22
+
+================ v10_screen_B ================
+                            dataset           task   base_val    arm_val   rel_val  base_test   arm_test  rel_test       family
+                       2dplanes-cls classification   0.088340   0.087404  1.059543   0.095452   0.096949 -1.568328          mlp
+           airfoil_self_noise_44957     regression   2.725896   2.681016  1.646431   1.933686   1.731729 10.444147     catboost
+concrete_compressive_strength_44959     regression  15.625280  15.818964 -1.239555  17.470666  16.590318  5.039007      xgboost
+               diabetic-retinopathy classification   0.244541   0.244541  0.000000   0.226087   0.226087  0.000000 linear_model
+                  in-vehicle-coupon classification   0.223236   0.229183 -2.663997   0.229580   0.231166 -0.690827      xgboost
+                         socmob_541     regression 753.762317 790.361128 -4.855484 581.574199 578.001624  0.614294      xgboost
+[ALL] n=6 | val rel improvement mean=-1.009% median=-0.620% | wins/ties/losses=2/1/3 | test rel mean=2.306% median=0.307%
+[cls] n=3 | val rel improvement mean=-0.535% median=0.000% | wins/ties/losses=1/1/1 | test rel mean=-0.753% median=-0.691%
+[reg] n=3 | val rel improvement mean=-1.483% median=-1.240% | wins/ties/losses=1/0/2 | test rel mean=5.366% median=5.039%
+audit: actions={'QUEUE': 180, 'LLM': 386, 'LLM_REPAIR': 33, 'RANDOM_FILL': 1} sources={'history': 259, 'explore': 160} rounds=84 repair_rounds=31 random_fills=1 distinct_families_mean=15.00
+
+================ v10_screen_D ================
+                            dataset           task   base_val    arm_val   rel_val  base_test   arm_test  rel_test                 family
+                       2dplanes-cls classification   0.088340   0.086655  1.907403   0.095452   0.093580  1.961195               adaboost
+concrete_compressive_strength_44959     regression  15.625280  16.142717 -3.311537  17.470666  16.483290  5.651622                xgboost
+               diabetic-retinopathy classification   0.244541   0.248908 -1.785795   0.226087   0.226087  0.000000           linear_model
+                         socmob_541     regression 753.762317 780.641271 -3.565972 581.574199 603.100398 -3.701368 hist_gradient_boosting
+[ALL] n=4 | val rel improvement mean=-1.689% median=-2.549% | wins/ties/losses=1/0/3 | test rel mean=0.978% median=0.981%
+[cls] n=2 | val rel improvement mean=0.061% median=0.061% | wins/ties/losses=1/0/1 | test rel mean=0.981% median=0.981%
+[reg] n=2 | val rel improvement mean=-3.439% median=-3.439% | wins/ties/losses=0/0/2 | test rel mean=0.975% median=0.975%
+audit: actions={'QUEUE': 120, 'LLM': 254, 'LLM_REPAIR': 26} sources={'history': 148, 'explore': 132} rounds=56 repair_rounds=19 random_fills=0 distinct_families_mean=18.00

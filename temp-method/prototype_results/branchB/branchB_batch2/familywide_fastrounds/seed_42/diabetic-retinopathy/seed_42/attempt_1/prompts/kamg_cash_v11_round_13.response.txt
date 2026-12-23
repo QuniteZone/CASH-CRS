@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates with log_loss=0.4866 (elasticnet, C=0.5, low l1_ratio). Refining around best; exploring liblinear_svc and sgd.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.0001, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: push l1_ratio lower toward pure l2",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.01, "max_iter": 5000, "penalty": "l2", "solver": "saga"},
+     "why": "history: try pure l2 penalty at best C",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.01, "max_iter": 5000, "penalty": "elasticnet", "solver": "newton-cholesky"},
+     "why": "history: test alternative solver for convergence",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.5, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: liblinear_svc competitive; try C=0.5",
+     "source": "history"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.0005, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.001},
+     "why": "history: sgd close to best; tighten tol",
+     "source": "history"}
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "analysis": "Best families: extra_trees (305), xgboost (335), catboost (409). Exploring variations around these plus one new family.",
+  "configs": [
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.75,
+        "n_estimators": 10,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_impurity_decrease": 0.0
+      },
+      "why": "History: best config had n_est=10; try max_features=0.6",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.9,
+        "n_estimators": 10,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_impurity_decrease": 0.0
+      },
+      "why": "History: best had max_features=0.75; try 0.9 with n_est=10",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "n_estimators": 500,
+        "subsample": 0.5,
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "min_child_weight": 1.0,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0
+      },
+      "why": "History: best xgb had lr=0.5,depth=2; try lr=0.3",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "depth": 5,
+        "iterations": 1000,
+        "learning_rate": 0.03,
+        "l2_leaf_reg": 1.0,
+        "border_count": 128
+      },
+      "why": "History: best catboost depth=7; try depth=5,lr=0.03",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "max_iter": 500,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 5,
+        "l2_regularization": 0.1,
+        "loss": "squared_error"
+      },
+      "why": "Explore: untested family; shallow trees suit small data",
+      "source": "explore"
+    }
+  ]
+}

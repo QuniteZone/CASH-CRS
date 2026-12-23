@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best 5 configs). Refining around trial 31/33 sweet spot. Exploring gradient_boosting and mlp.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 150, "depth": 7, "iterations": 1500, "l2_leaf_reg": 5.0, "learning_rate": 0.04},
+      "why": "History: extend best trial 31 with more iters, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 180, "depth": 7, "iterations": 1200, "l2_leaf_reg": 7.0, "learning_rate": 0.045},
+      "why": "History: interpolate trials 29/31/33 sweet spots",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 1500, "l2_leaf_reg": 12.0, "learning_rate": 0.055},
+      "why": "History: refine trial 33 with more iters, higher reg",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 7, "n_estimators": 1000, "subsample": 0.8, "loss": "squared_error"},
+      "why": "Explore: untried family, boosted tree params",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"hidden_layer_depth": 3, "num_nodes_per_layer": 128, "learning_rate_init": 0.001, "max_iter": 500, "activation": "relu"},
+      "why": "Explore: untried family, neural net for regression",
+      "source": "explore"
+    }
+  ]
+}
+```

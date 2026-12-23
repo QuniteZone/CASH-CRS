@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 16.63). Fine-tuning l2_leaf_reg and learning_rate around best. Exploring untried families.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 120, "depth": 10, "iterations": 2000, "l2_leaf_reg": 5.7, "learning_rate": 0.095},
+     "why": "history: fine-tune l2 between 5.6 and 5.75",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 120, "depth": 10, "iterations": 2000, "l2_leaf_reg": 5.8, "learning_rate": 0.094},
+     "why": "history: fine-tune l2 and lr near best",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 120, "depth": 10, "iterations": 2000, "l2_leaf_reg": 5.65, "learning_rate": 0.096},
+     "why": "history: explore lr slightly higher",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 1, "epsilon": 0.0001, "loss": "squared_epsilon_insensitive"},
+     "why": "explore: untried linear family for regression",
+     "source": "explore"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 10, "epsilon": 0.1, "kernel": "rbf", "gamma": 0.01},
+     "why": "explore: untried RBF kernel for regression",
+     "source": "explore"}
+  ]
+}
+```

@@ -1,0 +1,75 @@
+{
+  "analysis": "Catboost is best family (best loss 0.4589). Exploring catboost depth/iterations/l2 variations, xgboost depth increase, and lightgbm tuning.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 3.5,
+        "learning_rate": 0.045
+      },
+      "why": "history: refine best catboost with slight lr/l2 tweak",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 300,
+        "l2_leaf_reg": 4.0,
+        "learning_rate": 0.045
+      },
+      "why": "history: more iters with moderate l2 around best config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 250,
+        "l2_leaf_reg": 3.5,
+        "learning_rate": 0.05
+      },
+      "why": "history: depth 5 with more iters, l2 between best values",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.03,
+        "max_depth": 15,
+        "min_child_weight": 1.0,
+        "n_estimators": 70,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.75
+      },
+      "why": "local: terrain says raise depth, lower n_estimators",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 6,
+        "min_child_samples": 12,
+        "n_estimators": 250,
+        "num_leaves": 35,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: refine lightgbm with intermediate lr and leaves",
+      "source": "history"
+    }
+  ]
+}

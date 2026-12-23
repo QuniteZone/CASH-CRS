@@ -46,9 +46,20 @@ class EvaluationIsolationTests(unittest.TestCase):
         x, y, xt, yt = preprocess_train_test(train, pd.Series(['a', 'b', 'c'] * 7),
                                            heldout, pd.Series(['b', 'c']), 'classification')
         self.assertAlmostEqual(xt[0, 0], 9.5)
-        self.assertLess(xt[1, 0], 100)
+        # The shared preprocessing stage is model-agnostic and must not clip.
+        self.assertEqual(xt[1, 0], 10000.0)
         self.assertEqual(xt[0, 1], -1)
         np.testing.assert_array_equal(yt, [1, 2])
+        # Model-adaptive clipping (MFAP) is applied in the model-adaptation
+        # layer using the numeric feature slice recorded by feature_layout.
+        from baselines.core.data import feature_layout
+        from baselines.core.mfap import apply_mfap_clipping
+        layout = feature_layout(train)
+        _, xt_clipped, info = apply_mfap_clipping(
+            x, xt, choice='linear_model', variant='default',
+            numeric_feature_count=layout['numeric_feature_count'])
+        self.assertTrue(info['clipped'])
+        self.assertLess(xt_clipped[1, 0], 100)
 
     def test_legacy_loader_splits_before_fit(self):
         from sklearn.model_selection import train_test_split
@@ -61,7 +72,9 @@ class EvaluationIsolationTests(unittest.TestCase):
             with patch('baselines.core.data._build_preprocessor', wraps=_build_preprocessor) as build:
                 result = load_csv_dataset(str(path), seed=42, fold_index=3, task_type='regression')
             self.assertEqual(set(build.call_args.args[0].index), set(train_ids))
-            self.assertLess(result[2].max(), 300)
+            # Global preprocessing no longer clips; test outliers stay visible
+            # until the model-adaptation layer applies its MFAP policy.
+            self.assertGreaterEqual(result[2].max(), 1e9)
 
     def test_raw_splits_reproducible_and_stratified(self):
         from baselines.core.data import load_csv_raw_dataset

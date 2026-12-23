@@ -1,0 +1,83 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MSE 265.5). Refining around best config: exploring n_estimators, subsample, reg_lambda, and learning_rate variations. Adding gradient_boosting as untested family.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "subsample": 0.55
+      },
+      "why": "history: interpolate between best n_estimators 700 and 900",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 900,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "subsample": 0.52
+      },
+      "why": "history: fine-tune subsample between 0.5 and 0.55",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 900,
+        "reg_alpha": 0.0,
+        "reg_lambda": 4.0,
+        "subsample": 0.55
+      },
+      "why": "history: explore reg_lambda between 3 and 5",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.35,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 900,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "subsample": 0.55
+      },
+      "why": "history: test slightly higher learning rate near 0.3",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "n_estimators": 800,
+        "subsample": 0.55,
+        "loss": "squared_error"
+      },
+      "why": "explore: untested family with similar boosting structure",
+      "source": "explore"
+    }
+  ]
+}
+```

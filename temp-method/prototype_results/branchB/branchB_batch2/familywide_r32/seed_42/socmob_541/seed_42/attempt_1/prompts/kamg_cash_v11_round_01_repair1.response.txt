@@ -1,0 +1,75 @@
+```json
+{
+  "analysis": "Best families: extra_trees (305), xgboost (335), catboost (409). Exploring around best configs with minor parameter tweaks.",
+  "configs": [
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.75,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 50
+      },
+      "why": "history: best config had n=10; trying n=50 for more trees",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.85,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 10
+      },
+      "why": "history: best had max_features=0.75; trying 0.85",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "n_estimators": 500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.5
+      },
+      "why": "history: best xgb had lr=0.5; trying lr=0.3 for stability",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 71,
+        "depth": 7,
+        "iterations": 1071,
+        "l2_leaf_reg": 1.4,
+        "learning_rate": 0.028
+      },
+      "why": "history: best catboost config with minor rounding",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "n_estimators": 200,
+        "subsample": 0.8
+      },
+      "why": "explore: untested family; standard GB params",
+      "source": "explore"
+    }
+  ]
+}
+```

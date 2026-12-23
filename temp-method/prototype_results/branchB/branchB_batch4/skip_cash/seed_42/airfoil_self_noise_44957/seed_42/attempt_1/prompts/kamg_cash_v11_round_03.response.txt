@@ -1,0 +1,70 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.415). Refining around best config: depth 9, lr ~0.016, l2 ~0.3. Trying 3 catboost variants + 2 explorations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 190,
+        "depth": 9,
+        "iterations": 1300,
+        "l2_leaf_reg": 0.2,
+        "learning_rate": 0.014
+      },
+      "why": "History: refine best config with lower l2 and more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 180,
+        "depth": 9,
+        "iterations": 1200,
+        "l2_leaf_reg": 0.25,
+        "learning_rate": 0.018
+      },
+      "why": "History: explore slightly higher lr and lower l2",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 195,
+        "depth": 10,
+        "iterations": 1000,
+        "l2_leaf_reg": 0.35,
+        "learning_rate": 0.015
+      },
+      "why": "History: try depth 10 with moderate l2 and lr",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "learning_rate": 0.015,
+        "max_depth": 9,
+        "min_child_samples": 5,
+        "n_estimators": 1200,
+        "num_leaves": 127,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.85
+      },
+      "why": "Explore: lightgbm with catboost-like params, low lr",
+      "source": "explore"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "squared_error",
+        "max_depth": 20,
+        "max_features": 0.7,
+        "min_samples_leaf": 3,
+        "n_estimators": 500
+      },
+      "why": "Explore: deeper extra_trees with more estimators",
+      "source": "explore"
+    }
+  ]
+}

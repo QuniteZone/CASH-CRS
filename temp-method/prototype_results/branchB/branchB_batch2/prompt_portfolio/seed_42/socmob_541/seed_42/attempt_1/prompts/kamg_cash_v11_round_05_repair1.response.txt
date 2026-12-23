@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Best family is xgboost (MSE 259.7). Exploring n_estimators, subsample, reg_lambda variations around best config. Trying 2 untried families.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 1400, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "history: best config with n_estimators between 1200-1500",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 1200, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.55},
+     "why": "history: best config with subsample between 0.5-0.6",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 1200, "reg_alpha": 0.0, "reg_lambda": 0.5, "subsample": 0.5},
+     "why": "history: best config with lower reg_lambda",
+     "source": "history"},
+    {"model": "elastic_net",
+     "hyperparameters": {"alpha": 0.5, "l1_ratio": 0.3, "max_iter": 5000},
+     "why": "explore: untried linear family for small tabular data",
+     "source": "explore"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.0001, "eta0": 0.01, "loss": "squared_error", "penalty": "l2"},
+     "why": "explore: untried linear family with squared_error loss",
+     "source": "explore"}
+  ]
+}
+```

@@ -1,0 +1,73 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4638). Extra_trees close (0.4598). Exploring catboost depth/iterations/l2 variations and extra_trees refinements.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 300,
+        "l2_leaf_reg": 5.5,
+        "learning_rate": 0.055
+      },
+      "why": "History: best config depth=5,iter=250,lr=0.05; try slightly higher lr and more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 250,
+        "l2_leaf_reg": 7.0,
+        "learning_rate": 0.055
+      },
+      "why": "History: depth=6,l2=7,lr=0.05 was strong; nudge lr up slightly",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 200,
+        "l2_leaf_reg": 5.5,
+        "learning_rate": 0.06
+      },
+      "why": "History: depth=5,l2=5.5 good; try lr=0.06 with fewer iters",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.9,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 8,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 500
+      },
+      "why": "History: best ET had leaf=3,split=10; try split=8 with 500 trees",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.95,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 10,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 500
+      },
+      "why": "History: best ET used max_features=0.9; try 0.95 for more feature diversity",
+      "source": "history"
+    }
+  ]
+}
+```

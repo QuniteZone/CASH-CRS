@@ -1,0 +1,276 @@
+你是 CASH（联合算法选择与超参数优化）的配置生成器。你的唯一任务：为给定数据集写出一条**从未评估过的、可直接运行的**完整算法配置。
+
+你会看到七块信息：任务与预算、数据画像、搜索空间、族排行榜、当前最优、最近实测记录、参考队列。它们是**证据**，不是模板，也不是候选清单。
+
+工作原则：
+
+1. 可执行优先。参数名必须来自搜索空间中该族的清单；数值必须落在区间内；整数参数给整数；类别参数只能取列出的值。不要写族名前缀（写 max_depth，不要写 random_forest__max_depth），不要写以 _mode 结尾的开关——它们由系统自动补齐，你写了反而会被丢弃。
+2. 用本任务的实测证据做决定。族排行榜告诉你哪些族在这个数据集上真的好，这是任何其他数据集都给不了的信息；当前最优告诉你已经走到哪里；最近的实测告诉你哪些方向刚被试过且无效。
+3. 一次同时修改多个相互关联的参数是默认做法，不是例外。学习率与迭代轮数、深度与最小叶样本、正则强度与子采样率、树数与学习率，这些组合单改一个通常不是好答案。但每处改动都要能说出理由。
+4. 不要复述。不要给出与“已评估配置”或“本轮已提出”完全相同的配置；与当前最优相比，至少三个参数不同才算有意义的探索（精修槽可以只改一个，探索槽的硬性要求见第 8 段）。
+5. 参考队列来自其他数据集，它们在这个数据集上未必好。可以用它的结构当起点，但必须用自己的判断改写；不要因为 crs_score 高就原样照抄。
+6. 只输出一个 JSON 对象，不要解释、不要 Markdown 围栏、不要注释。
+
+---
+
+## 1. 任务
+数据集：BachChoralHarmony_4552
+任务类型：classification
+验证指标：accuracy（损失 = 1 - accuracy，越小越好）
+总预算：100，已评估：51，剩余：49
+本次调用：第 37 个生成槽，周期 8 第 2/5 条，槽位类型：switch
+
+## 2. 数据画像（仅训练分区，不含测试集）
+{"data_name": "BachChoralHarmony_4552", "max_class_share": 0.0886, "metric": "accuracy", "minority_share": 0.0003, "missing_ratio": 0.0, "n_categorical": 14, "n_classes": 102, "n_features": 16, "n_numeric": 2, "n_train": 3399, "task_type": "classification"}
+
+## 3. 搜索空间（只能从这里取族与参数）
+可用族（22）：adaboost、bernoulli_nb、catboost、decision_tree、extra_trees、gaussian_nb、gradient_boosting、hist_gradient_boosting、k_nearest_neighbors、lda、liblinear_svc、libsvm_svc、lightgbm、linear_model、mlp、multinomial_nb、passive_aggressive、qda、random_forest、ridge、sgd、xgboost
+
+- adaboost（尚未评估）
+    algorithm: fixed SAMME
+    learning_rate: float [0.01, 100.0] (log) 默认 0.1
+    max_depth: int [1, 10] 默认 1
+    n_estimators: int [10, 500] 默认 50
+- bernoulli_nb（尚未评估）
+    alpha: float [0.0, 100.0] 默认 1
+    binarize: float [0.0, 1.0] 默认 0
+    fit_prior: one of ['True', 'False'] 默认 True
+- catboost（已评估 15 次，最好损失 0.21447，中位 0.21977）
+    border_count: int [32, 255] 默认 128
+    depth: int [1, 10] 默认 6
+    iterations: int [10, 2000] 默认 100
+    l2_leaf_reg: float [0.01, 100.0] (log) 默认 3
+    learning_rate: float [0.001, 1.0] (log) 默认 0.1
+- decision_tree（已评估 1 次，最好损失 0.30627，中位 0.30627）
+    criterion: one of ['gini', 'entropy', 'log_loss'] 默认 gini
+    max_depth: int [1, 50] 默认 10
+    max_features: float [1e-06, 1.0] 默认 1
+    max_leaf_nodes: int [2, 65536] 默认 31
+    min_impurity_decrease: float [0.0, 0.5] 默认 0
+    min_samples_leaf: int [1, 200] 默认 1
+    min_samples_split: int [2, 128] 默认 2
+    min_weight_fraction_leaf: fixed 0
+- extra_trees（已评估 2 次，最好损失 0.24184，中位 0.24184）
+    bootstrap: one of ['True', 'False'] 默认 False
+    criterion: one of ['gini', 'entropy', 'log_loss'] 默认 gini
+    max_depth: int [1, 50] 默认 10
+    max_features: float [1e-06, 1.0] 默认 0.5
+    max_leaf_nodes: int [2, 65536] 默认 31
+    min_impurity_decrease: float [0.0, 0.5] 默认 0
+    min_samples_leaf: int [1, 200] 默认 1
+    min_samples_split: int [2, 128] 默认 2
+    min_weight_fraction_leaf: fixed 0
+    n_estimators: int [10, 2000] 默认 100
+- gaussian_nb（尚未评估）
+    var_smoothing: float [1e-12, 0.01] (log) 默认 1e-09
+- gradient_boosting（已评估 2 次，最好损失 0.91968，中位 0.93027）
+    criterion: one of ['friedman_mse', 'squared_error'] 默认 friedman_mse
+    learning_rate: float [1e-05, 100.0] (log) 默认 0.1
+    loss: one of ['log_loss'] 默认 log_loss
+    max_depth: int [1, 20] 默认 3
+    max_features: float [1e-06, 1.0] 默认 1
+    max_leaf_nodes: int [2, 65536] 默认 31
+    min_impurity_decrease: float [0.0, 0.5] 默认 0
+    min_samples_leaf: int [1, 200] 默认 1
+    min_samples_split: int [2, 100] 默认 2
+    n_estimators: int [10, 2000] 默认 100
+    n_iter_no_change: int [1, 100] 默认 10
+    subsample: float [0.5, 1.0] 默认 1
+    validation_fraction: float [0.05, 0.3] 默认 0.1
+- hist_gradient_boosting（已评估 12 次，最好损失 0.21183，中位 0.21889）
+    early_stopping: one of ['auto', 'True', 'False'] 默认 auto
+    l2_regularization: float [0.0, 10.0] 默认 1e-08
+    learning_rate: float [0.0001, 2.0] (log) 默认 0.1
+    loss: one of ['log_loss'] 默认 log_loss
+    max_bins: int [32, 255] 默认 255
+    max_depth: int [1, 50] 默认 10
+    max_iter: int [10, 2000] 默认 100
+    max_leaf_nodes: int [2, 255] 默认 31
+    min_samples_leaf: int [1, 200] 默认 20
+    n_iter_no_change: int [5, 50] 默认 10
+    validation_fraction: float [0.05, 0.3] 默认 0.1
+- k_nearest_neighbors（已评估 1 次，最好损失 0.27979，中位 0.27979）
+    n_neighbors: int [1, 100] 默认 1
+    p: one of ['1', '2'] 默认 2
+    weights: one of ['uniform', 'distance'] 默认 uniform
+- lda（已评估 1 次，最好损失 0.32833，中位 0.32833）
+    shrinkage: one of ['None', 'auto', 'manual'] 默认 None
+    shrinkage_factor: float [0.0, 1.0] 默认 0.5
+    tol: float [1e-05, 0.1] (log) 默认 0.0001
+- liblinear_svc（已评估 1 次，最好损失 0.27361，中位 0.27361）
+    C: float [0.03125, 32768.0] (log) 默认 1
+    dual: one of ['False', 'True'] 默认 False
+    fit_intercept: one of ['True', 'False'] 默认 True
+    intercept_scaling: fixed 1
+    loss: one of ['hinge', 'squared_hinge'] 默认 squared_hinge
+    multi_class: fixed ovr
+    penalty: one of ['l1', 'l2'] 默认 l2
+    tol: float [1e-05, 0.1] (log) 默认 0.0001
+- libsvm_svc（已评估 2 次，最好损失 0.24095，中位 0.25199）
+    C: float [0.0078125, 32768.0] (log) 默认 1
+    coef0: float [-1.0, 100.0] 默认 0
+    degree: int [2, 5] 默认 3
+    gamma: float [1e-06, 1024.0] (log) 默认 0.1
+    kernel: one of ['rbf', 'poly', 'sigmoid', 'linear'] 默认 rbf
+    max_iter: int [1000, 10000] 默认 2000
+    shrinking: one of ['True', 'False'] 默认 True
+    tol: float [1e-05, 0.1] (log) 默认 0.001
+- lightgbm（已评估 3 次，最好损失 0.21447，中位 0.27802）
+    colsample_bytree: float [0.3, 1.0] 默认 1
+    extra_trees: one of ['True', 'False'] 默认 False
+    learning_rate: float [0.001, 1.0] (log) 默认 0.1
+    max_depth: int [-1, 15] 默认 -1
+    min_child_samples: int [1, 200] 默认 20
+    n_estimators: int [10, 2000] 默认 100
+    num_leaves: int [2, 255] 默认 31
+    reg_alpha: float [0.0, 1.0] 默认 1e-08
+    reg_lambda: float [0.0, 1.0] 默认 1
+    subsample: float [0.5, 1.0] 默认 1
+    subsample_freq: fixed 1
+- linear_model（已评估 1 次，最好损失 0.27979，中位 0.27979）
+    C: float [0.03125, 32768.0] (log) 默认 1
+    fit_intercept: one of ['True', 'False'] 默认 True
+    l1_ratio: float [1e-09, 1.0] (log) 默认 0.15
+    max_iter: int [100, 10000] 默认 1000
+    penalty: one of ['l1', 'l2', 'elasticnet'] 默认 l2
+    solver: one of ['lbfgs', 'sag', 'saga', 'newton-cg', 'newton-cholesky'] 默认 lbfgs
+- mlp（已评估 2 次，最好损失 0.27891，中位 0.2842）
+    activation: one of ['tanh', 'relu'] 默认 relu
+    alpha: float [1e-08, 1.0] (log) 默认 0.0001
+    batch_size: int [4, 1024] 默认 200
+    beta_1: fixed 0.9
+    beta_2: fixed 0.999
+    early_stopping: one of ['valid', 'train'] 默认 valid
+    epsilon: fixed 1e-08
+    hidden_layer_depth: int [1, 5] 默认 1
+    learning_rate_init: float [1e-06, 1.0] (log) 默认 0.001
+    max_iter: int [1, 1000] 默认 200
+    n_iter_no_change: fixed 32
+    num_nodes_per_layer: int [8, 1024] 默认 32
+    shuffle: fixed True
+    solver: fixed adam
+    tol: fixed 0.0001
+    validation_fraction: fixed 0.1
+- multinomial_nb（尚未评估）
+    alpha: float [0.0, 100.0] 默认 1
+    fit_prior: one of ['True', 'False'] 默认 True
+- passive_aggressive（尚未评估）
+    C: float [1e-06, 1000.0] (log) 默认 1
+    average: one of ['False', 'True'] 默认 False
+    fit_intercept: one of ['True', 'False'] 默认 True
+    loss: one of ['hinge', 'squared_hinge'] 默认 hinge
+    max_iter: int [100, 10000] 默认 1000
+    tol: float [1e-05, 0.1] (log) 默认 0.0001
+- qda（尚未评估）
+    reg_param: float [0.0, 1.0] 默认 0
+    tol: float [1e-06, 0.1] (log) 默认 0.0001
+- random_forest（已评估 2 次，最好损失 0.24625，中位 0.24625）
+    bootstrap: one of ['True', 'False'] 默认 True
+    criterion: one of ['gini', 'entropy', 'log_loss'] 默认 gini
+    max_depth: int [1, 50] 默认 10
+    max_features: float [1e-06, 1.0] 默认 0.5
+    max_leaf_nodes: int [2, 65536] 默认 31
+    min_impurity_decrease: float [0.0, 0.5] 默认 0
+    min_samples_leaf: int [1, 200] 默认 1
+    min_samples_split: int [2, 128] 默认 2
+    min_weight_fraction_leaf: fixed 0
+    n_estimators: int [10, 2000] 默认 100
+- ridge（尚未评估）
+    alpha: float [0.01, 100.0] (log) 默认 1
+    fit_intercept: one of ['True', 'False'] 默认 True
+    solver: one of ['auto', 'svd', 'cholesky', 'lsqr', 'sag', 'saga'] 默认 auto
+    tol: float [1e-05, 0.1] (log) 默认 0.0001
+- sgd（已评估 1 次，最好损失 0.29832，中位 0.29832）
+    alpha: float [1e-07, 1.0] (log) 默认 0.0001
+    average: one of ['False', 'True'] 默认 False
+    eta0: float [1e-07, 1.0] (log) 默认 0.01
+    fit_intercept: fixed True
+    l1_ratio: float [1e-09, 1.0] (log) 默认 0.15
+    learning_rate: one of ['optimal', 'invscaling', 'constant', 'adaptive'] 默认 invscaling
+    loss: one of ['hinge', 'log_loss', 'modified_huber', 'squared_hinge', 'perceptron'] 默认 log_loss
+    penalty: one of ['l1', 'l2', 'elasticnet'] 默认 l2
+    power_t: float [1e-05, 1.0] 默认 0.5
+    tol: float [1e-05, 0.1] (log) 默认 0.0001
+- xgboost（已评估 5 次，最好损失 0.2233，中位 0.22595）
+    colsample_bytree: float [0.1, 1.0] 默认 1
+    gamma: float [0.0, 50.0] 默认 0
+    learning_rate: float [1e-05, 100.0] (log) 默认 0.1
+    max_depth: int [1, 50] 默认 6
+    min_child_weight: float [0.0, 100.0] 默认 1
+    n_estimators: int [10, 2000] 默认 100
+    reg_alpha: float [0.0, 100.0] 默认 0
+    reg_lambda: float [0.0, 1024.0] 默认 1
+    subsample: float [0.0, 1.0] 默认 1
+
+未写出的参数取默认值。写一个不属于该族的参数，整条提议会被作废。
+不要写以 _mode 结尾的开关，它们由系统自动设置。
+
+## 4. 族排行榜（本数据集的实测；按收缩后的可信度排序，不是按最好分）
+- 族 | 已评估 n | 成功 n | 最好损失 | 中位损失 | 最近 3 条
+- hist_gradient_boosting | 12 | 12 | 0.21183 | 0.21889 | 0.21183, 0.21977, 0.21536
+- catboost | 15 | 15 | 0.21447 | 0.21977 | 0.2233, 0.21977, 0.22683
+- lightgbm | 3 | 3 | 0.21447 | 0.27802 | 0.27802, 0.29214, 0.21447
+- xgboost | 5 | 5 | 0.2233 | 0.22595 | 0.22418, 0.24713, 0.2233
+- libsvm_svc | 2 | 2 | 0.24095 | 0.25199 | 0.26302, 0.24095
+- extra_trees | 2 | 2 | 0.24184 | 0.24184 | 0.24184, 0.24184
+- random_forest | 2 | 2 | 0.24625 | 0.24625 | 0.24625, 0.24625
+- liblinear_svc | 1 | 1 | 0.27361 | 0.27361 | 0.27361
+- k_nearest_neighbors | 1 | 1 | 0.27979 | 0.27979 | 0.27979
+- linear_model | 1 | 1 | 0.27979 | 0.27979 | 0.27979
+- sgd | 1 | 1 | 0.29832 | 0.29832 | 0.29832
+- decision_tree | 1 | 1 | 0.30627 | 0.30627 | 0.30627
+- （未评估）adaboost, bernoulli_nb, gaussian_nb, multinomial_nb, passive_aggressive, qda, ridge
+
+## 5. 当前最优
+{"family": "hist_gradient_boosting", "hyperparameters": {"early_stopping": "True", "l2_regularization": 4.0, "learning_rate": 0.03, "loss": "log_loss", "max_bins": 255, "max_depth": 10, "max_iter": 2000, "max_leaf_nodes": 63, "min_samples_leaf": 20, "n_iter_no_change": 30, "validation_fraction": 0.2}, "loss": 0.211827, "source": "free#32"}
+
+## 6. 最近实测记录（按时间顺序；损失越小越好）
+- T43 | FREE | hist_gradient_boosting | loss=0.21889 | {"early_stopping": "True", "l2_regularization": 2.0, "learning_rate": 0.025, "loss": "log_loss", "max_bins": 255, "max_depth": 14, "max_iter": 2000, "max_leaf_nodes": 95, "min_samples_leaf": 10, "n_iter_no_change": 50, "validation_fraction": 0.15}
+- T44 | FREE | gradient_boosting | loss=0.94086 | {"criterion": "friedman_mse", "learning_rate": 0.06, "loss": "log_loss", "max_depth": 8, "max_features": 0.45, "max_leaf_nodes": 63, "min_impurity_decrease": 0.0, "min_samples_leaf": 5, "min_samples_split": 8, "n_estimators": 700, "n_iter_no_change": 25, "subsample": 0.75, "validation_fraction": 0.12}
+- T45 | FREE | catboost | loss=0.22683 | {"border_count": 255, "depth": 5, "iterations": 1950, "l2_leaf_reg": 8.0, "learning_rate": 0.025}
+- T46 | FREE | hist_gradient_boosting | loss=0.21183 | {"early_stopping": "True", "l2_regularization": 4.0, "learning_rate": 0.03, "loss": "log_loss", "max_bins": 255, "max_depth": 10, "max_iter": 2000, "max_leaf_nodes": 63, "min_samples_leaf": 20, "n_iter_no_change": 30, "validation_fraction": 0.2}
+- T47 | FREE | hist_gradient_boosting | loss=0.21977 | {"early_stopping": "True", "l2_regularization": 8.0, "learning_rate": 0.03, "loss": "log_loss", "max_bins": 255, "max_depth": 10, "max_iter": 2000, "max_leaf_nodes": 63, "min_samples_leaf": 20, "n_iter_no_change": 30, "validation_fraction": 0.2}
+- T48 | FREE | lightgbm | loss=0.21447 | {"colsample_bytree": 0.5, "extra_trees": "False", "learning_rate": 0.05, "max_depth": -1, "min_child_samples": 8, "n_estimators": 700, "num_leaves": 48, "reg_alpha": 0.05, "reg_lambda": 1.0, "subsample": 0.8, "subsample_freq": 1}
+- T49 | FREE | mlp | loss=0.2895 | {"activation": "relu", "alpha": 0.0005, "batch_size": 64, "beta_1": 0.9, "beta_2": 0.999, "early_stopping": "valid", "epsilon": 1e-08, "hidden_layer_depth": 2, "learning_rate_init": 0.002, "max_iter": 600, "n_iter_no_change": 32, "num_nodes_per_layer": 256, "shuffle": "True", "solver": "adam", "tol": 0.0001, "validation_fraction": 0.1}
+- T50 | FREE | hist_gradient_boosting | loss=0.21536 | {"early_stopping": "True", "l2_regularization": 4.0, "learning_rate": 0.02, "loss": "log_loss", "max_bins": 255, "max_depth": 10, "max_iter": 2000, "max_leaf_nodes": 63, "min_samples_leaf": 30, "n_iter_no_change": 40, "validation_fraction": 0.2}
+
+## 7. 参考队列（CASH-CRS 从历史数据集中检索所得；按推荐顺序；**本数据集尚未评估**）
+- queue_index=13 | catboost | 来源 volcanoes-b6_1536 | crs_score=0.643 | {"border_count": 128, "depth": 5, "iterations": 100, "l2_leaf_reg": 4.299190822458588, "learning_rate": 0.037054953070982596}
+- queue_index=14 | catboost | 来源 volcanoes-b6_1536 | crs_score=0.64 | {"border_count": 128, "depth": 6, "iterations": 100, "l2_leaf_reg": 4.003376982513727, "learning_rate": 0.08990836970523537}
+- queue_index=17 | xgboost | 来源 covertype_1596 | crs_score=0.511 | {"colsample_bytree": 0.922117480776512, "gamma": 0.0, "learning_rate": 0.09278141584600721, "max_depth": 10, "min_child_weight": 1.3428548878354571, "n_estimators": 100, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 1.0}
+- queue_index=18 | xgboost | 来源 covertype_1596 | crs_score=0.51 | {"colsample_bytree": 0.9908198402020345, "gamma": 0.0, "learning_rate": 0.09257773702810602, "max_depth": 9, "min_child_weight": 0.5456596419889784, "n_estimators": 100, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 1.0}
+- queue_index=19 | lightgbm | 来源 connect-4_40668 | crs_score=0.502 | {"colsample_bytree": 0.9088902282081909, "extra_trees": "False", "learning_rate": 0.08251171454677236, "max_depth": -1, "min_child_samples": 34, "n_estimators": 100, "num_leaves": 116, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- queue_index=20 | lightgbm | 来源 connect-4_40668 | crs_score=0.502 | {"colsample_bytree": 0.9439332995327073, "extra_trees": "True", "learning_rate": 0.05081931446141268, "max_depth": -1, "min_child_samples": 33, "n_estimators": 100, "num_leaves": 164, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- queue_index=21 | gradient_boosting | 来源 thyroid-allhypo_40476 | crs_score=0.464 | {"criterion": "friedman_mse", "learning_rate": 0.1, "loss": "log_loss", "max_depth": 3, "max_features": 0.75, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 500, "subsample": 1.0}
+- queue_index=22 | gradient_boosting | 来源 thyroid-allhypo_40476 | crs_score=0.464 | {"criterion": "friedman_mse", "learning_rate": 0.5, "loss": "log_loss", "max_depth": 3, "max_features": 0.75, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 500, "subsample": 1.0}
+- queue_index=23 | linear_model | 来源 Moneyball_41021 | crs_score=0.387 | {"C": 161.39338693320775, "fit_intercept": "True", "max_iter": 1000, "penalty": "l2", "solver": "lbfgs"}
+- queue_index=24 | xgboost | 来源 thyroid-allhyper_40475 | crs_score=0.344 | {"colsample_bytree": 1.0, "gamma": 0.5, "learning_rate": 1.0, "max_depth": 20, "min_child_weight": 1.0, "n_estimators": 100, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.8}
+- queue_index=25 | xgboost | 来源 thyroid-allhyper_40475 | crs_score=0.344 | {"colsample_bytree": 1.0, "gamma": 0.5, "learning_rate": 1.0, "max_depth": 50, "min_child_weight": 1.0, "n_estimators": 100, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.8}
+- queue_index=26 | xgboost | 来源 kropt_184 | crs_score=0.326 | {"colsample_bytree": 0.9679160401083943, "gamma": 0.0, "learning_rate": 0.07231523643035528, "max_depth": 9, "min_child_weight": 0.7115338977263024, "n_estimators": 100, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 1.0}
+- queue_index=27 | xgboost | 来源 kropt_184 | crs_score=0.326 | {"colsample_bytree": 0.9531771136837737, "gamma": 0.0, "learning_rate": 0.0711342832991347, "max_depth": 8, "min_child_weight": 0.7380435236385136, "n_estimators": 100, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 1.0}
+- queue_index=28 | catboost | 来源 led24_40677 | crs_score=0.306 | {"border_count": 128, "depth": 4, "iterations": 100, "l2_leaf_reg": 2.0584781187588925, "learning_rate": 0.02803863431710781}
+- queue_index=29 | catboost | 来源 led24_40677 | crs_score=0.306 | {"border_count": 128, "depth": 4, "iterations": 100, "l2_leaf_reg": 1.6990880166437599, "learning_rate": 0.016041533833318244}
+- queue_index=30 | linear_model | 来源 texture_40499 | crs_score=0.308 | {"C": 976.4618190668945, "fit_intercept": "True", "max_iter": 1000, "penalty": "l2", "solver": "lbfgs"}
+- queue_index=31 | linear_model | 来源 texture_40499 | crs_score=0.308 | {"C": 921.165494476176, "fit_intercept": "True", "max_iter": 1000, "penalty": "l2", "solver": "lbfgs"}
+- queue_index=32 | xgboost | 来源 kr-vs-k_1481 | crs_score=0.252 | {"colsample_bytree": 0.8581636020592828, "gamma": 0.0, "learning_rate": 0.01105075343012725, "max_depth": 10, "min_child_weight": 1.086512934810083, "n_estimators": 100, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 1.0}
+- queue_index=33 | xgboost | 来源 kr-vs-k_1481 | crs_score=0.252 | {"colsample_bytree": 0.8569635973496375, "gamma": 0.0, "learning_rate": 0.04551555978504112, "max_depth": 9, "min_child_weight": 1.0308601305358718, "n_estimators": 100, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 1.0}
+- queue_index=34 | lightgbm | 来源 robert_41165 | crs_score=0.254 | {"colsample_bytree": 0.4341088458599442, "extra_trees": "True", "learning_rate": 0.04034449862560467, "max_depth": -1, "min_child_samples": 33, "n_estimators": 100, "num_leaves": 16, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- queue_index=35 | lightgbm | 来源 robert_41165 | crs_score=0.251 | {"colsample_bytree": 0.43613528297756193, "extra_trees": "True", "learning_rate": 0.03685135839677242, "max_depth": -1, "min_child_samples": 57, "n_estimators": 100, "num_leaves": 27, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- queue_index=36 | lightgbm | 来源 mnist_784_554 | crs_score=0.24 | {"colsample_bytree": 0.4498674955783615, "extra_trees": "True", "learning_rate": 0.011489210406388107, "max_depth": -1, "min_child_samples": 42, "n_estimators": 100, "num_leaves": 27, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- queue_index=37 | lightgbm | 来源 mnist_784_554 | crs_score=0.24 | {"colsample_bytree": 0.4692905782832489, "extra_trees": "True", "learning_rate": 0.03188830048019173, "max_depth": -1, "min_child_samples": 27, "n_estimators": 100, "num_leaves": 37, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- queue_index=38 | lightgbm | 来源 dilbert_41163 | crs_score=0.227 | {"colsample_bytree": 0.5636931414546802, "extra_trees": "True", "learning_rate": 0.01518660230385841, "max_depth": -1, "min_child_samples": 48, "n_estimators": 100, "num_leaves": 16, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- queue_index=39 | lightgbm | 来源 dilbert_41163 | crs_score=0.226 | {"colsample_bytree": 0.7920526966681822, "extra_trees": "True", "learning_rate": 0.044051767425465606, "max_depth": -1, "min_child_samples": 47, "n_estimators": 100, "num_leaves": 22, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+
+## 8. 本轮要求
+- 从以下族中选一个：adaboost、bernoulli_nb、catboost、decision_tree、extra_trees、gaussian_nb、gradient_boosting、k_nearest_neighbors、lda、liblinear_svc、libsvm_svc、lightgbm、linear_model、mlp、multinomial_nb、passive_aggressive、qda、random_forest、ridge、sgd、xgboost
+  （排行榜中有记录但不是最优的族，加上尚未评估的族。）
+- 写 1 条该族的完整配置。不要沿用当前最优所在族的参数习惯。
+- 如果选的是尚未评估的族，优先给出该族一个“接近教科书默认但适配本数据规模”的配置，而不是极端取值。
+
+## 9. 输出
+只输出一个 JSON 对象：
+{"family": "<族名>",
+ "hyperparameters": {"<参数名>": <值>, ...},
+ "base": "queue_index=<n> | current_best | free",
+ "changes": ["一句话：改了什么，为什么"],
+ "expectation": "expected_better | similar | expected_worse"}

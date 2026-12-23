@@ -1,0 +1,76 @@
+```json
+{
+  "analysis": "Catboost dominates (28 evals, best loss). Refining around best config (depth=7, lr~0.038, l2~7). Trying lightgbm and mlp as explorations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 140,
+        "depth": 7,
+        "iterations": 1900,
+        "l2_leaf_reg": 9.0,
+        "learning_rate": 0.037
+      },
+      "why": "History: best family; slightly higher l2_reg to explore regularization",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 145,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 7.5,
+        "learning_rate": 0.032
+      },
+      "why": "History: best family; lower lr with more iterations for finer fit",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 150,
+        "depth": 8,
+        "iterations": 1800,
+        "l2_leaf_reg": 6.0,
+        "learning_rate": 0.04
+      },
+      "why": "History: best family; depth=8 with moderate lr and l2",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.015,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 60,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: lightgbm competitive; lower lr, more leaves, tuned regularization",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 256,
+        "hidden_layer_depth": 3,
+        "learning_rate_init": 0.001,
+        "max_iter": 500,
+        "num_nodes_per_layer": 128,
+        "early_stopping": "valid"
+      },
+      "why": "Explore: untried family; deeper network for nonlinear regression",
+      "source": "explore"
+    }
+  ]
+}
+```

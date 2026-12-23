@@ -1,0 +1,84 @@
+{
+  "analysis": "xgboost best (loss 0.2496, trial 12); extra_trees close (0.2471). Refining xgboost around best, exploring extra_trees and lightgbm.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_weight": 1.2,
+        "n_estimators": 150,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.95
+      },
+      "why": "History: refine around best trial 12 with slight tweaks",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_child_weight": 1.5,
+        "n_estimators": 800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "Common: more n_estimators helps; lower lr with more trees",
+      "source": "common"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.02,
+        "learning_rate": 0.055,
+        "max_depth": 4,
+        "min_child_weight": 1.8,
+        "n_estimators": 500,
+        "reg_alpha": 0.02,
+        "reg_lambda": 1.5,
+        "subsample": 0.9
+      },
+      "why": "History: blend trial 12 and 27 settings with mild reg",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.85,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 5,
+        "n_estimators": 1500
+      },
+      "why": "History: best ET config; try lower leaf/split and more trees",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 5,
+        "min_child_samples": 10,
+        "n_estimators": 500,
+        "num_leaves": 25,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "History: refine lightgbm trial 24 with lower leaves and lr",
+      "source": "history"
+    }
+  ]
+}

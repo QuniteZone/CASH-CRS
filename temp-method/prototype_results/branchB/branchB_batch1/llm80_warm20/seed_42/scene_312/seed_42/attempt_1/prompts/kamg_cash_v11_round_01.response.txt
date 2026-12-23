@@ -1,0 +1,83 @@
+```json
+{
+  "analysis": "LightGBM is best family (4 evals, best loss 0.1146). MLP has single best loss 0.1062. Exploring hist_gradient_boosting and extra_trees as new families.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "True",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 5,
+        "n_estimators": 200,
+        "num_leaves": 140,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "history: refine best lightgbm with more trees, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "True",
+        "learning_rate": 0.04,
+        "max_depth": -1,
+        "min_child_samples": 4,
+        "n_estimators": 150,
+        "num_leaves": 130,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.9
+      },
+      "why": "history: explore regularization and subsample for lightgbm",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "True",
+        "learning_rate": 0.06,
+        "max_depth": -1,
+        "min_child_samples": 6,
+        "n_estimators": 300,
+        "num_leaves": 100,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "history: fewer leaves, more estimators for lightgbm",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "max_iter": 300,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 10,
+        "l2_regularization": 0.1,
+        "n_iter_no_change": 20
+      },
+      "why": "explore: untested family, strong gradient boosting variant",
+      "source": "explore"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "n_estimators": 500,
+        "max_features": 0.3,
+        "min_samples_leaf": 2,
+        "criterion": "entropy"
+      },
+      "why": "explore: untested family, randomization may help imbalanced data",
+      "source": "explore"
+    }
+  ]
+}
+```

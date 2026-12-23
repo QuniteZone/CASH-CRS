@@ -1,0 +1,74 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best 6.4146). Refining reg_alpha/reg_lambda around best; trying xgboost depth increase per terrain; exploring mlp.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 80,
+        "reg_alpha": 0.044,
+        "reg_lambda": 0.62,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: best reg_alpha~0.043-0.045, lambda 0.62 untested with 0.044",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 80,
+        "reg_alpha": 0.046,
+        "reg_lambda": 0.63,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: best reg_alpha~0.043-0.045, testing 0.046 with best lambda",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0003,
+        "learning_rate": 0.06,
+        "max_depth": 7,
+        "min_child_weight": 4,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 2,
+        "subsample": 0.85
+      },
+      "why": "Local: terrain says max_depth 5->10 is better; trying 7",
+      "source": "local"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 200,
+        "early_stopping": "valid",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.001,
+        "max_iter": 500,
+        "num_nodes_per_layer": 64
+      },
+      "why": "Explore: untried family; moderate depth/width for 6-feature data",
+      "source": "explore"
+    }
+  ]
+}
+```

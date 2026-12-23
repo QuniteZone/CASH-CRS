@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.4883). Terrain says all single-param moves from best are worse. Exploring reg_lambda, gamma, and colsample variations around the best config.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.75,
+        "subsample": 0.85
+      },
+      "why": "history: fine-tune reg_lambda between 2.5 and 3.0",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.3,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.5,
+        "subsample": 0.85
+      },
+      "why": "history: try lower gamma (0.3 vs 0.5) with best reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.4,
+        "reg_lambda": 2.5,
+        "subsample": 0.85
+      },
+      "why": "history: explore reg_alpha 0.4 near best 0.5",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 900,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.028
+      },
+      "why": "history: interpolate between best catboost configs",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 1000,
+        "num_leaves": 64,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: try num_leaves=64 with lr=0.04, 1000 trees",
+      "source": "history"
+    }
+  ]
+}
+```

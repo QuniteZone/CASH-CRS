@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "LDA (0.2576) and SGD (0.2620) are best families. Exploring linear_model and ridge (untried), plus LDA/SGD refinements.",
+  "configs": [
+    {"model": "lda",
+     "hyperparameters": {"shrinkage": "auto", "tol": 0.0001},
+     "why": "history: best family; tighter tol may improve",
+     "source": "history"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.0003, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.01},
+     "why": "history: best family; lower alpha to explore",
+     "source": "history"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.001, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.001},
+     "why": "history: best family; tighter tol variant",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 1, "fit_intercept": "True", "l1_ratio": 0.15, "max_iter": 1000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "explore: untried linear family, similar to LDA",
+     "source": "explore"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 1, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "explore: untried linear family for diversity",
+     "source": "explore"}
+  ]
+}
+```

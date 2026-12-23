@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MSE 16.74). Refining l2_leaf_reg around 7 and learning_rate around 0.05. Trying 2 unexplored families.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 8.0, "learning_rate": 0.05},
+     "why": "History: l2=7 best; probing 8 nearby",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 7.0, "learning_rate": 0.055},
+     "why": "History: lr=0.05 best; fine-tune upward",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 6.5, "learning_rate": 0.05},
+     "why": "History: l2=6 and 7 both strong; try 6.5",
+     "source": "history"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.0001, "eta0": 0.01, "loss": "squared_error", "penalty": "l2", "learning_rate": "optimal"},
+     "why": "Explore: untried family, linear baseline",
+     "source": "explore"},
+    {"model": "elastic_net",
+     "hyperparameters": {"alpha": 1, "l1_ratio": 0.5, "max_iter": 10000},
+     "why": "Explore: untried family, linear baseline",
+     "source": "explore"}
+  ]
+}

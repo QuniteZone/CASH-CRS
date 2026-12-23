@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "MLP best family (loss 0.0979). Lightgbm terrain suggests raising colsample_bytree and lowering lr. Exploring passive_aggressive.",
+  "configs": [
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.005,
+        "max_iter": 500,
+        "num_nodes_per_layer": 208
+      },
+      "why": "history: best config; exploring nodes 208 near 192",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.0055,
+        "max_iter": 500,
+        "num_nodes_per_layer": 192
+      },
+      "why": "history: best config; fine-tuning lr near 0.005",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "local: raise colsample, lower lr; more trees",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.008,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 1200,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "local: lower lr further; more estimators",
+      "source": "local"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 1.0,
+        "loss": "hinge",
+        "max_iter": 5000
+      },
+      "why": "explore: untested family; linear model for 294 features",
+      "source": "explore"
+    }
+  ]
+}
+```

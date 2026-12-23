@@ -1,0 +1,87 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.0938). Exploring around best config with minor tweaks; trying xgboost and adaboost as alternatives.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 200,
+        "num_leaves": 160,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: num_leaves=160 untested between 128 and 180",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 200,
+        "num_leaves": 211,
+        "reg_alpha": 0.001,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: small reg_alpha=0.001 untested between 1e-8 and 0.01",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 200,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.8,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: reg_lambda=0.8 untested between 0.5 and 1.0",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.1,
+        "learning_rate": 0.04,
+        "max_depth": 6,
+        "min_child_weight": 3.0,
+        "n_estimators": 1200,
+        "reg_alpha": 0.05,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "common: more trees help; reg_lambda=1.0 within range",
+      "source": "common"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "learning_rate": 0.5,
+        "max_depth": 5,
+        "n_estimators": 400
+      },
+      "why": "history: lower lr=0.5 vs best 0.86 may improve log_loss",
+      "source": "history"
+    }
+  ]
+}
+```

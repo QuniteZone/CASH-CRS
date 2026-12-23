@@ -1,0 +1,81 @@
+```json
+{
+  "analysis": "MLP best loss (0.1021) and lightgbm (0.1062) lead. Focus on refining both; explore one new family.",
+  "configs": [
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.003,
+        "max_iter": 500,
+        "num_nodes_per_layer": 192
+      },
+      "why": "history: best trial 59 had lr=0.004; try slightly lower lr",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.005,
+        "max_iter": 500,
+        "num_nodes_per_layer": 192
+      },
+      "why": "history: best trial 59 had lr=0.004; try slightly higher lr",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.004,
+        "max_iter": 700,
+        "num_nodes_per_layer": 192
+      },
+      "why": "history: best trial 59; increase max_iter for more training",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.02,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 500,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "history: best lightgbm at lr=0.03; try lr=0.02 with more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "min_child_weight": 5,
+        "n_estimators": 500,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "subsample": 0.8
+      },
+      "why": "explore: xgboost best 0.1292; try regularization and lower lr",
+      "source": "explore"
+    }
+  ]
+}
+```

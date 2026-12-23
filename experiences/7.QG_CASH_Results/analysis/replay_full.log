@@ -1,0 +1,240 @@
+[replay] experiment=qg_full_35ds_b100 datasets=18 rules=['loss_first', 'logloss_first', 'one_se'] dry_run=False
+
+[1/18] 2dplanes-cls
+  history trials=100 n_val=5343 old_family=adaboost attempt=attempt_1
+  refit logloss_first: hist_gradient_boosting (val_score=0.093955)
+2026-11-09 10:59:58 [INFO] Training hist_gradient_boosting    | dataset=2dplanes-cls | X_train=(21371, 10) | n_classes=2 | min_class=10676 | seed=42 | task=classification
+  refit one_se: catboost (val_score=0.089650)
+2026-11-09 10:59:59 [INFO] Training catboost                  | dataset=2dplanes-cls | X_train=(21371, 10) | n_classes=2 | min_class=10676 | seed=42 | task=classification
+
+[2/18] BachChoralHarmony_4552
+2026-11-09 11:00:00 [WARNING] outer split: /home/qinguozhong/acmis_qgz/PythonProjects/2.研究方向及CASH问题/2.CASH问题研究工作/DATA/Benchmark_v2/datasets/BachChoralHarmony_4552/data.csv: 8 个单样本类别全部划入训练集；其余 5657 条按分层切分（test=0.2003, 目标测试行数=1133）
+2026-11-09 11:00:00 [WARNING] replay inner validation split: 8 个单样本类别全部划入训练集；其余 4524 条按分层切分（test=0.2504, 目标测试行数=1133）
+  history trials=99 n_val=1133 old_family=hist_gradient_boosting attempt=attempt_1
+  refit logloss_first: catboost (val_score=0.222418)
+2026-11-09 11:00:01 [INFO] Training catboost                  | dataset=BachChoralHarmony_4552 | X_train=(4532, 16) | n_classes=102 | min_class=1 | seed=42 | task=classification
+  refit one_se: catboost (val_score=0.218888)
+2026-11-09 11:02:21 [INFO] Training catboost                  | dataset=BachChoralHarmony_4552 | X_train=(4532, 16) | n_classes=102 | min_class=1 | seed=42 | task=classification
+
+[3/18] cpu_act_761
+  history trials=100 n_val=1639 old_family=catboost attempt=attempt_1
+  refit logloss_first: catboost (val_score=0.057352)
+2026-11-09 11:05:13 [INFO] Training catboost                  | dataset=cpu_act_761 | X_train=(6553, 21) | n_classes=2 | min_class=1981 | seed=42 | task=classification
+
+[4/18] default-of-credit-card-clients_42477
+  history trials=100 n_val=6000 old_family=hist_gradient_boosting attempt=attempt_1
+  refit logloss_first: random_forest (val_score=0.180500)
+2026-11-09 11:05:15 [INFO] Training random_forest             | dataset=default-of-credit-card-clients_42477 | X_train=(24000, 23) | n_classes=2 | min_class=5309 | seed=42 | task=classification
+
+[5/18] delta_ailerons_803
+  history trials=100 n_val=1426 old_family=xgboost attempt=attempt_1
+  refit logloss_first: gradient_boosting (val_score=0.053997)
+2026-11-09 11:05:47 [INFO] Training gradient_boosting         | dataset=delta_ailerons_803 | X_train=(5703, 5) | n_classes=2 | min_class=2677 | seed=42 | task=classification
+
+[6/18] diabetic-retinopathy
+  history trials=100 n_val=229 old_family=linear_model attempt=attempt_1
+
+[7/18] dota2
+  history trials=100 n_val=20589 old_family=linear_model attempt=attempt_1
+  refit logloss_first: xgboost (val_score=0.401671)
+2026-11-09 11:05:53 [INFO] Training xgboost                   | dataset=dota2 | X_train=(82355, 115) | n_classes=2 | min_class=38928 | seed=42 | task=classification
+
+[8/18] dry-bean
+  history trials=100 n_val=2709 old_family=mlp attempt=attempt_1
+  refit logloss_first: mlp (val_score=0.060908)
+2026-11-09 11:06:16 [INFO] Training mlp                       | dataset=dry-bean | X_train=(10834, 16) | n_classes=7 | min_class=418 | seed=42 | task=classification
+
+[9/18] in-vehicle-coupon
+  history trials=100 n_val=2522 old_family=catboost attempt=attempt_1
+  refit logloss_first: xgboost (val_score=0.233545)
+2026-11-09 11:07:13 [INFO] Training xgboost                   | dataset=in-vehicle-coupon | X_train=(10088, 25) | n_classes=2 | min_class=4362 | seed=42 | task=classification
+
+[10/18] iranian-churn
+  history trials=100 n_val=570 old_family=extra_trees attempt=attempt_1
+  refit logloss_first: catboost (val_score=0.045614)
+2026-11-09 11:07:16 [INFO] Training catboost                  | dataset=iranian-churn | X_train=(2280, 13) | n_classes=2 | min_class=357 | seed=42 | task=classification
+  refit one_se: random_forest (val_score=0.038596)
+2026-11-09 11:07:17 [INFO] Training random_forest             | dataset=iranian-churn | X_train=(2280, 13) | n_classes=2 | min_class=357 | seed=42 | task=classification
+
+[11/18] obesity
+  history trials=100 n_val=418 old_family=adaboost attempt=attempt_1
+  refit logloss_first: lightgbm (val_score=0.043062)
+2026-11-09 11:07:23 [INFO] Training lightgbm                  | dataset=obesity | X_train=(1669, 16) | n_classes=7 | min_class=214 | seed=42 | task=classification
+  refit one_se: lightgbm (val_score=0.033493)
+2026-11-09 11:07:25 [INFO] Training lightgbm                  | dataset=obesity | X_train=(1669, 16) | n_classes=7 | min_class=214 | seed=42 | task=classification
+
+[12/18] online-shoppers
+  history trials=100 n_val=2441 old_family=catboost attempt=attempt_1
+  refit logloss_first: xgboost (val_score=0.151168)
+2026-11-09 11:07:27 [INFO] Training xgboost                   | dataset=online-shoppers | X_train=(9764, 17) | n_classes=2 | min_class=1526 | seed=42 | task=classification
+
+[13/18] ova-breast
+  history trials=99 n_val=309 old_family=lightgbm attempt=attempt_1
+  refit logloss_first: xgboost (val_score=0.012945)
+2026-11-09 11:07:35 [INFO] Training xgboost                   | dataset=ova-breast | X_train=(1236, 10935) | n_classes=2 | min_class=275 | seed=42 | task=classification
+
+[14/18] qsar-oral
+  history trials=100 n_val=1703 old_family=lightgbm attempt=attempt_1
+  refit logloss_first: catboost (val_score=0.067528)
+2026-11-09 11:09:19 [INFO] Training catboost                  | dataset=qsar-oral | X_train=(6812, 1024) | n_classes=2 | min_class=575 | seed=42 | task=classification
+  refit one_se: hist_gradient_boosting (val_score=0.062243)
+2026-11-09 11:12:18 [INFO] Training hist_gradient_boosting    | dataset=qsar-oral | X_train=(6812, 1024) | n_classes=2 | min_class=575 | seed=42 | task=classification
+
+[15/18] raisin
+  history trials=100 n_val=180 old_family=qda attempt=attempt_1
+  refit logloss_first: mlp (val_score=0.116667)
+2026-11-09 11:12:39 [INFO] Training mlp                       | dataset=raisin | X_train=(720, 7) | n_classes=2 | min_class=360 | seed=42 | task=classification
+
+[16/18] scene_312
+  history trials=99 n_val=482 old_family=libsvm_svc attempt=attempt_1
+  refit logloss_first: libsvm_svc (val_score=0.080913)
+2026-11-09 11:12:41 [INFO] Training libsvm_svc                | dataset=scene_312 | X_train=(1925, 294) | n_classes=2 | min_class=345 | seed=42 | task=classification
+
+[17/18] students-dropout
+  history trials=100 n_val=885 old_family=extra_trees attempt=attempt_1
+  refit logloss_first: catboost (val_score=0.229379)
+2026-11-09 11:12:43 [INFO] Training catboost                  | dataset=students-dropout | X_train=(3539, 36) | n_classes=3 | min_class=635 | seed=42 | task=classification
+
+[18/18] support2
+  history trials=100 n_val=1821 old_family=xgboost attempt=attempt_1
+  refit logloss_first: random_forest (val_score=0.232839)
+2026-11-09 11:12:47 [INFO] Training random_forest             | dataset=support2 | X_train=(7284, 42) | n_classes=2 | min_class=2323 | seed=42 | task=classification
+
+[replay] done. rows=18 warnings=0
+{
+  "experiment": "qg_full_35ds_b100",
+  "rules": [
+    "loss_first",
+    "logloss_first",
+    "one_se"
+  ],
+  "dry_run": false,
+  "n_datasets": 18,
+  "datasets": [
+    "2dplanes-cls",
+    "BachChoralHarmony_4552",
+    "cpu_act_761",
+    "default-of-credit-card-clients_42477",
+    "delta_ailerons_803",
+    "diabetic-retinopathy",
+    "dota2",
+    "dry-bean",
+    "in-vehicle-coupon",
+    "iranian-churn",
+    "obesity",
+    "online-shoppers",
+    "ova-breast",
+    "qsar-oral",
+    "raisin",
+    "scene_312",
+    "students-dropout",
+    "support2"
+  ],
+  "warnings": [],
+  "loss_first_mismatches": [],
+  "loss_first": {
+    "n_changed": 0,
+    "changed_datasets": [],
+    "n_improved": 0,
+    "n_worse": 0,
+    "n_tied": 0,
+    "mean_delta_test_loss_changed": 0.0,
+    "median_delta_test_loss_changed": 0.0,
+    "n_refit": 0,
+    "rank6_old_strict_first": 4,
+    "rank6_new_strict_first": 4,
+    "rank6_gained_first": [],
+    "rank6_lost_first": [],
+    "rank7_old_strict_first": 2,
+    "rank7_new_strict_first": 2,
+    "rank7_gained_first": [],
+    "rank7_lost_first": []
+  },
+  "logloss_first": {
+    "n_changed": 17,
+    "changed_datasets": [
+      "2dplanes-cls",
+      "BachChoralHarmony_4552",
+      "cpu_act_761",
+      "default-of-credit-card-clients_42477",
+      "delta_ailerons_803",
+      "dota2",
+      "dry-bean",
+      "in-vehicle-coupon",
+      "iranian-churn",
+      "obesity",
+      "online-shoppers",
+      "ova-breast",
+      "qsar-oral",
+      "raisin",
+      "scene_312",
+      "students-dropout",
+      "support2"
+    ],
+    "n_improved": 9,
+    "n_worse": 4,
+    "n_tied": 4,
+    "mean_delta_test_loss_changed": -0.0008561176470588257,
+    "median_delta_test_loss_changed": -0.0005490000000000217,
+    "n_refit": 17,
+    "rank6_old_strict_first": 4,
+    "rank6_new_strict_first": 3,
+    "rank6_gained_first": [
+      "online-shoppers"
+    ],
+    "rank6_lost_first": [
+      "default-of-credit-card-clients_42477",
+      "ova-breast"
+    ],
+    "rank7_old_strict_first": 2,
+    "rank7_new_strict_first": 1,
+    "rank7_gained_first": [],
+    "rank7_lost_first": [
+      "ova-breast"
+    ]
+  },
+  "one_se": {
+    "n_changed": 16,
+    "changed_datasets": [
+      "2dplanes-cls",
+      "BachChoralHarmony_4552",
+      "cpu_act_761",
+      "default-of-credit-card-clients_42477",
+      "delta_ailerons_803",
+      "dota2",
+      "in-vehicle-coupon",
+      "iranian-churn",
+      "obesity",
+      "online-shoppers",
+      "ova-breast",
+      "qsar-oral",
+      "raisin",
+      "scene_312",
+      "students-dropout",
+      "support2"
+    ],
+    "n_improved": 7,
+    "n_worse": 4,
+    "n_tied": 5,
+    "mean_delta_test_loss_changed": -0.0008277500000000045,
+    "median_delta_test_loss_changed": 0.0,
+    "n_refit": 16,
+    "rank6_old_strict_first": 4,
+    "rank6_new_strict_first": 2,
+    "rank6_gained_first": [
+      "online-shoppers"
+    ],
+    "rank6_lost_first": [
+      "default-of-credit-card-clients_42477",
+      "iranian-churn",
+      "ova-breast"
+    ],
+    "rank7_old_strict_first": 2,
+    "rank7_new_strict_first": 0,
+    "rank7_gained_first": [],
+    "rank7_lost_first": [
+      "iranian-churn",
+      "ova-breast"
+    ]
+  }
+}

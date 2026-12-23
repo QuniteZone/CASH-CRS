@@ -1,0 +1,89 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best 6.4146). Fine-tuning reg_alpha/reg_lambda around best. XGBoost terrain suggests max_depth 10-23. Catboost unexplored with lower reg.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 80,
+        "reg_alpha": 0.042,
+        "reg_lambda": 0.63,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: best trial 81 had reg_alpha=0.043, reg_lambda=0.63; try slightly lower reg_alpha",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 80,
+        "reg_alpha": 0.043,
+        "reg_lambda": 0.64,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: best trial 81 reg_alpha=0.043; try reg_lambda=0.64 (between 0.63 and 0.65)",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 80,
+        "reg_alpha": 0.044,
+        "reg_lambda": 0.63,
+        "subsample": 0.75,
+        "subsample_freq": 1
+      },
+      "why": "History: trial 83 had reg_alpha=0.044, reg_lambda=0.63; explore reg_alpha slightly higher",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0003,
+        "learning_rate": 0.06,
+        "max_depth": 15,
+        "min_child_weight": 4,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 2,
+        "subsample": 0.85
+      },
+      "why": "Local: terrain says max_depth 5->10-23 is better (+0.162); try depth=15",
+      "source": "local"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1000,
+        "l2_leaf_reg": 1.5,
+        "learning_rate": 0.05
+      },
+      "why": "Common: l2_leaf_reg 0.06-0.4->0.4-2.5 is better; explore lower reg with depth=5",
+      "source": "common"
+    }
+  ]
+}
+```

@@ -1,0 +1,65 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.156). Refining around best config with slight parameter variations; trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 1700,
+        "l2_leaf_reg": 0.21,
+        "learning_rate": 0.014
+      },
+      "why": "Fine-tune around best: lr slightly lower, reg slightly higher",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 1680,
+        "l2_leaf_reg": 0.19,
+        "learning_rate": 0.016
+      },
+      "why": "Explore lr=0.016 with reg=0.19 near best region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 1750,
+        "l2_leaf_reg": 0.2,
+        "learning_rate": 0.015
+      },
+      "why": "More iterations at best lr/reg combo",
+      "source": "history"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "loss": "square",
+        "max_depth": 3,
+        "n_estimators": 500
+      },
+      "why": "Unexplored family; square loss for regression",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0001,
+        "eta0": 0.01,
+        "loss": "squared_error",
+        "penalty": "l2"
+      },
+      "why": "Unexplored family; linear model with squared loss",
+      "source": "explore"
+    }
+  ]
+}
+```

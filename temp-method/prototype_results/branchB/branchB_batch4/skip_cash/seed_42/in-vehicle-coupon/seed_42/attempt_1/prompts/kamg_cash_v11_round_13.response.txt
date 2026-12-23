@@ -1,0 +1,163 @@
+```json
+{
+  "analysis": "XGBoost best (0.4870-0.4883). Terrain says all single-param moves worse. Trying fine reg_lambda/reg_alpha tweaks and catboost depth/iterations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.4,
+        "reg_lambda": 2.5,
+        "subsample": 0.85
+      },
+      "why": "history: fine-tune reg_alpha between 0.3 and 0.5",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.75,
+        "subsample": 0.85
+      },
+      "why": "history: fine-tune reg_lambda between 2.5 and 3.0",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.5,
+        "subsample": 0.85,
+        "colsample_bylevel": 0.9
+      },
+      "why": "history: add colsample_bylevel regularization",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 900,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.028
+      },
+      "why": "history: interpolate between best catboost trials",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 800,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.03,
+        "border_count": 200
+      },
+      "why": "explore: higher border_count for finer splits",
+      "source": "explore"
+    }
+  ]
+}
+```
+
+Wait, I made errors - I included `colsample_bylevel` which isn't in the xgboost search space, and I duplicated `border_count` in the last config. Let me fix this.
+
+```json
+{
+  "analysis": "XGBoost best (0.4870-0.4883). Terrain says all single-param moves worse. Trying fine reg tweaks and catboost interpolation.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.4,
+        "reg_lambda": 2.5,
+        "subsample": 0.85
+      },
+      "why": "history: fine-tune reg_alpha between 0.3 and 0.5",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.5,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.75,
+        "subsample": 0.85
+      },
+      "why": "history: fine-tune reg_lambda between 2.5 and 3.0",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.3,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.5,
+        "reg_lambda": 2.5,
+        "subsample": 0.85
+      },
+      "why": "history: try gamma=0.3 between 0 and 0.5",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 900,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.028
+      },
+      "why": "history: interpolate between best catboost trials",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 8,
+        "iterations": 800,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.03
+      },
+      "why": "explore: higher border_count for finer splits",
+      "source": "explore"
+    }
+  ]
+}
+```

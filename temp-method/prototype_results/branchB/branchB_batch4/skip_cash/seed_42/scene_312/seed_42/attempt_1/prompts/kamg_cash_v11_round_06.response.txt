@@ -1,0 +1,80 @@
+```json
+{
+  "analysis": "Best families: mlp (0.1042) and lightgbm (0.1062). Terrain suggests raising colsample_bytree and lowering lr for lightgbm. MLP best at depth=2, 128 nodes, lr=0.006.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.01,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 1000,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "local: raise colsample to 0.65, lower lr to 0.01, more trees",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "True",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 800,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "local: raise colsample to 0.65, keep lr=0.03, more trees",
+      "source": "local"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.006,
+        "max_iter": 700,
+        "num_nodes_per_layer": 128
+      },
+      "why": "history: best mlp config with more iterations",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 1e-06,
+        "early_stopping": "train",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.004,
+        "max_iter": 500,
+        "num_nodes_per_layer": 192
+      },
+      "why": "history: explore wider layer with slightly lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "depth": 6,
+        "iterations": 500,
+        "learning_rate": 0.03,
+        "l2_leaf_reg": 3
+      },
+      "why": "history: catboost best=0.1271, try lower lr + more iters",
+      "source": "history"
+    }
+  ]
+}
+```

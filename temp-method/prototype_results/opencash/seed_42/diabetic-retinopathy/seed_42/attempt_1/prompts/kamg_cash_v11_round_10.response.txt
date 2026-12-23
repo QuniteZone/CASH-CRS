@@ -1,0 +1,35 @@
+{
+  "analysis": "linear_model dominates (best loss 0.2533). Pushing C higher and exploring elasticnet; trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 4096.0, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: C=2048 best loss; try next C doubling",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 8192.0, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: continue C sweep upward",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 512.0, "fit_intercept": "True", "l1_ratio": 0.7, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: best elasticnet at C=32; try higher C",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 2048.0, "fit_intercept": "True", "l1_ratio": 0.9, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: l1_ratio=0.9 good; pair with high C",
+      "source": "history"
+    },
+    {
+      "model": "multinomial_nb",
+      "hyperparameters": {"alpha": 1.0, "fit_prior": "True"},
+      "why": "explore: only unevaluated family remaining",
+      "source": "explore"
+    }
+  ]
+}

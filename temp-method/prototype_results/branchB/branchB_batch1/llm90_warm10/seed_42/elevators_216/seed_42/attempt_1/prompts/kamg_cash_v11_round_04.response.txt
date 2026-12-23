@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "XGBoost dominates history (best MAE=0.0016). Refining around best trial 17 params; trying catboost and lightgbm variants.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.77,
+        "gamma": 0.0,
+        "learning_rate": 0.018,
+        "max_depth": 11,
+        "min_child_weight": 16,
+        "n_estimators": 1200,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.85,
+        "subsample": 0.54
+      },
+      "why": "History: interpolate between best trials 17 and 21",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.76,
+        "gamma": 0.0,
+        "learning_rate": 0.017,
+        "max_depth": 12,
+        "min_child_weight": 15,
+        "n_estimators": 1300,
+        "reg_alpha": 0.003,
+        "reg_lambda": 2.0,
+        "subsample": 0.54
+      },
+      "why": "History: explore depth=12 with mid-range params",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.025,
+        "max_depth": 10,
+        "min_child_weight": 13,
+        "n_estimators": 1000,
+        "reg_alpha": 0.001,
+        "reg_lambda": 1.7,
+        "subsample": 0.51
+      },
+      "why": "History: slightly higher LR near trial 22 region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 1200,
+        "l2_leaf_reg": 0.8,
+        "learning_rate": 0.012
+      },
+      "why": "History: more iters + lower reg than trial 24",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "True",
+        "learning_rate": 0.03,
+        "max_depth": 11,
+        "min_child_samples": 60,
+        "n_estimators": 800,
+        "num_leaves": 50,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.7,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: lower LR, more leaves/estimators vs trial 20",
+      "source": "history"
+    }
+  ]
+}
+```

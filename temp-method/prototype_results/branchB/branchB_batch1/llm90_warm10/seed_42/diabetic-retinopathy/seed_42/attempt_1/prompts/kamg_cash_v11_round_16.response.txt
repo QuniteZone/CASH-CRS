@@ -1,0 +1,35 @@
+{
+  "analysis": "linear_model dominates with log_loss~0.4855 at C~0.24. Refining C and trying untested solvers; exploring libsvm_svc.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.232, "fit_intercept": "True", "max_iter": 10000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: best C=0.232, more iterations for convergence",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+      "why": "history: C=0.24 best with lbfgs, try newton-cholesky",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.232, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "sag"},
+      "why": "history: best C with untested solver sag",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 0.24, "gamma": 0.01, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "explore: rbf kernel with tuned C from best family",
+      "source": "explore"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "saga"},
+      "why": "history: C=0.24 with saga solver for comparison",
+      "source": "history"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 156.2). Refining l2_leaf_reg and learning_rate around best; trying 2 untested families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.09,
+        "learning_rate": 0.048
+      },
+      "why": "History: best region l2~0.12, lr~0.048; fine-tune",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.14,
+        "learning_rate": 0.047
+      },
+      "why": "History: interpolate between best trials 62/56",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 2,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.11,
+        "learning_rate": 0.044
+      },
+      "why": "History: lower lr near best l2; trial 64 hint",
+      "source": "history"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 0.01,
+        "loss": "squared_epsilon_insensitive",
+        "max_iter": 5000
+      },
+      "why": "Explore: untested family; low C for regularization",
+      "source": "explore"
+    },
+    {
+      "model": "k_nearest_neighbors",
+      "hyperparameters": {
+        "n_neighbors": 10,
+        "p": "2",
+        "weights": "distance"
+      },
+      "why": "Explore: untested family; distance-weighted KNN",
+      "source": "explore"
+    }
+  ]
+}
+```

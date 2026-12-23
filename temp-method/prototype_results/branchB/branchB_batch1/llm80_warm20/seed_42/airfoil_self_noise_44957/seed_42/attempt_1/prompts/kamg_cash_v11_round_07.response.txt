@@ -1,0 +1,75 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.156). Refining around best config with slight parameter variations; trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 1700,
+        "l2_leaf_reg": 0.19,
+        "learning_rate": 0.0155
+      },
+      "why": "Fine-tune around best trial 37 (mse=2.1562)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 1680,
+        "l2_leaf_reg": 0.2,
+        "learning_rate": 0.016
+      },
+      "why": "Explore lr=0.016 with l2=0.2, between trials 37/42",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 1750,
+        "l2_leaf_reg": 0.2,
+        "learning_rate": 0.015
+      },
+      "why": "Slightly more iters at best lr/l2 combo",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "True",
+        "learning_rate": 0.012,
+        "max_depth": 10,
+        "min_child_samples": 5,
+        "n_estimators": 1500,
+        "num_leaves": 64,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.5,
+        "subsample": 0.85
+      },
+      "why": "Lightgbm with extra_trees=True, fewer leaves",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 1e-05,
+        "average": "False",
+        "eta0": 0.001,
+        "fit_intercept": "True",
+        "l1_ratio": 0.15,
+        "learning_rate": "optimal",
+        "loss": "squared_error",
+        "penalty": "l2",
+        "power_t": 0.5,
+        "tol": 1e-04
+      },
+      "why": "Unexplored family; SGD with optimal lr schedule",
+      "source": "explore"
+    }
+  ]
+}

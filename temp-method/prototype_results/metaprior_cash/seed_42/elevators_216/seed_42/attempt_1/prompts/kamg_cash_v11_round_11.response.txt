@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MAE 0.0015). Exploring lower LR, higher depth, and higher border_count; 2 slots for hist_gb.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 2000, "l2_leaf_reg": 4.0, "learning_rate": 0.015},
+     "why": "history: best depth/l2 combo, lower LR untested",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 9, "iterations": 2000, "l2_leaf_reg": 4.0, "learning_rate": 0.03},
+     "why": "history: depth 7-8 strong; try depth 9",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 200, "depth": 7, "iterations": 2000, "l2_leaf_reg": 4.0, "learning_rate": 0.03},
+     "why": "explore: higher border_count for finer splits",
+     "source": "explore"},
+    {"model": "hist_gradient_boosting",
+     "hyperparameters": {"early_stopping": "auto", "l2_regularization": 0.3, "learning_rate": 0.02, "loss": "squared_error", "max_bins": 255, "max_depth": 8, "max_iter": 2000, "max_leaf_nodes": 127, "min_samples_leaf": 3, "n_iter_no_change": 10, "validation_fraction": 0.1},
+     "why": "history: combine best HGB params (depth8+leaf3)",
+     "source": "history"},
+    {"model": "hist_gradient_boosting",
+     "hyperparameters": {"early_stopping": "auto", "l2_regularization": 0.1, "learning_rate": 0.02, "loss": "squared_error", "max_bins": 255, "max_depth": 7, "max_iter": 2000, "max_leaf_nodes": 127, "min_samples_leaf": 5, "n_iter_no_change": 10, "validation_fraction": 0.1},
+     "why": "history: lower l2 reg, wider leaves untested",
+     "source": "history"}
+  ]
+}

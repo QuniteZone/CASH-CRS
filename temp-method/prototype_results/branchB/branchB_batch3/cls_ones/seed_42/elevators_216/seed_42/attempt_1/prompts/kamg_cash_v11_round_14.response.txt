@@ -1,0 +1,66 @@
+{
+  "analysis": "Catboost dominates (best loss 0.0000, mae 0.0015). Refining around best config; 2 exploratory slots for untried families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 150,
+        "depth": 8,
+        "iterations": 2000,
+        "l2_leaf_reg": 6.0,
+        "learning_rate": 0.041
+      },
+      "why": "History: fine-tune lr below 0.042 near best config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 150,
+        "depth": 8,
+        "iterations": 2000,
+        "l2_leaf_reg": 6.1,
+        "learning_rate": 0.044
+      },
+      "why": "History: micro-tune l2_reg between 6.0 and 6.2",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 148,
+        "depth": 8,
+        "iterations": 2000,
+        "l2_leaf_reg": 6.0,
+        "learning_rate": 0.044
+      },
+      "why": "History: explore border_count 148 with best params",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "n_estimators": 1500,
+        "subsample": 0.8,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 5
+      },
+      "why": "Explore: untried family, boosted trees similar to best",
+      "source": "explore"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "n_estimators": 1000,
+        "max_depth": 20,
+        "max_features": 0.7,
+        "min_samples_leaf": 3,
+        "max_leaf_nodes": 65536
+      },
+      "why": "Explore: untried RF config with deeper trees",
+      "source": "explore"
+    }
+  ]
+}

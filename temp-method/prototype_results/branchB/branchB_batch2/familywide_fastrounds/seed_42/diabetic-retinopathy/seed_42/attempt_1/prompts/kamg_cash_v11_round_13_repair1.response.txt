@@ -1,0 +1,31 @@
+```json
+{
+  "analysis": "Best family is linear_model (elasticnet, C=0.5, low l1_ratio). Refining around best config; exploring liblinear_svc and sgd.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.0001, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: push l1_ratio lower from best 0.0005",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.55, "fit_intercept": "True", "l1_ratio": 0.005, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: slight C increase near best 0.5",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.01, "max_iter": 5000, "penalty": "elasticnet", "solver": "newton-cg"},
+      "why": "explore: try newton-cg solver vs saga",
+      "source": "explore"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 0.5, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+      "why": "explore: liblinear_svc with lower C",
+      "source": "explore"
+    }
+  ]
+}
+```

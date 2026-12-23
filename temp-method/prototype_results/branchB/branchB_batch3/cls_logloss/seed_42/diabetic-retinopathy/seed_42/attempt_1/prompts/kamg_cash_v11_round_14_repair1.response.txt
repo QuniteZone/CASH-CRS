@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.4855, C~0.24). Refining C around optimum and trying elasticnet with different l1_ratio. Exploring liblinear_svc and ridge.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.244, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+     "why": "history: best C=0.244 with newton-cg solver untested",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.244, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: best C=0.244 with newton-cholesky untested",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "l1_ratio": 0.1, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: elasticnet with low l1_ratio untested",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.244, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: best C from linear_model applied here",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.05, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "history: lower alpha untested, ridge close to linear_model",
+     "source": "history"}
+  ]
+}
+```

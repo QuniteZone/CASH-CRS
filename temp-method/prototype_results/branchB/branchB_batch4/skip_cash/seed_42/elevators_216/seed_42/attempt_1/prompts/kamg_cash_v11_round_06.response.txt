@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MAE 0.0015). Refining around depth 8, lr~0.04, l2~3; plus 2 exploratory families.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 145, "depth": 8, "iterations": 1500, "l2_leaf_reg": 3.0, "learning_rate": 0.038},
+     "why": "history: refine best trial 52 with more iters",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 155, "depth": 8, "iterations": 1600, "l2_leaf_reg": 2.8, "learning_rate": 0.035},
+     "why": "history: lower lr with more iters near best",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 135, "depth": 9, "iterations": 1400, "l2_leaf_reg": 3.2, "learning_rate": 0.042},
+     "why": "history: depth 9 variant near best region",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.85, "extra_trees": "False", "learning_rate": 0.03, "max_depth": 9, "min_child_samples": 15, "n_estimators": 1600, "num_leaves": 95, "reg_alpha": 0.02, "reg_lambda": 1.5, "subsample": 0.85},
+     "why": "history: lightgbm close 2nd; more leaves/iters",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"criterion": "friedman_mse", "learning_rate": 0.03, "max_depth": 8, "n_estimators": 1200, "subsample": 0.85, "validation_fraction": 0.1},
+     "why": "explore: untried boosting family, similar regime",
+     "source": "explore"}
+  ]
+}

@@ -1,0 +1,84 @@
+# ===================================================================
+# KRG-CASH 默认配置（自包含）
+# ===================================================================
+# 第一阶段：历史配置检索队列（multi-view retrieval + queue warm-up）
+# 第二阶段：KT/KTG 知识引导的 LLM 邻域搜索
+# 方法内部预处理：MFAP（模型族自适应预处理模块）
+# 本配置只依赖共享 baselines.core 框架与 KRG-CASH 自有模块。
+# ===================================================================
+extends:
+  - common.yaml
+  - ../llm.yaml
+
+dataset: iris_61
+max_iterations: 100
+config_file_name: "krg_cash_{dataset}"
+
+paths:
+  prompts_dir: "Methods/_results/prompts"
+
+method_options:
+  profile: krg_cash
+  profiles_dir: "Config/cash_crs/profiles"
+  meta_feature_source: "auto"
+  preprocess_variant: "mfap"
+  clip_factor: 1.5
+  model: "deepseek-flash"
+  max_trial_seconds: 900
+
+second_stage:
+  # ── 预算形状：30 条队列热启动 + 14 轮 × 5 条 LLM = 100 ──
+  n_warm: 30
+  n_rounds: 14
+  n_candidates_per_round: 5
+  candidate_window: 10
+  candidate_step: 5
+
+  # ── 知识来源 ──
+  rule_table_path: "DATA/Knowledge/kt_cash/v1/rule_table.holdout.json"
+  dataset_meta_path: "DATA/Knowledge/kamg_cash/dataset_meta.yaml"
+  landscape_db_path: "DATA/Knowledge/ktg_cash/v1/blocks.holdout.db"
+  families_path: "DATA/Knowledge/ktg_cash/families.yaml"
+  intervals_path: "DATA/Knowledge/ktg_cash/intervals.yaml"
+  family_prior_path: "DATA/Knowledge/ktg_cash/v1/family_prior.json"
+  family_dependence_path: "DATA/Knowledge/ktg_cash/v1/family_dependence.json"
+
+  # ── 地形渲染上限 ──
+  max_families: 3
+  max_directions: 8
+  max_sparse_regions: 2
+  shrinkage_lambda: 3.0
+  composite_k: 3
+
+  # 规则：任务过滤 + 竞争族 + 当前区间/相邻区间；证据默认只标注不删除。
+  rule_task_filter: true
+  rule_family_filter: true
+  rule_interval_filter: true
+  rule_max_rendered: 18
+  rule_evidence_policy: "annotate"
+  rule_min_direct: 2
+
+  # 地形：竞争力分槽 + 1 个探索槽
+  family_policy: "competitive"
+  explore_slots: 1
+  anchor_policy: "best_coverable"
+  source_policy: "expanded"
+  source_top_k: 6
+
+  # 聚合
+  aggregate_weight: "similarity"
+  record_cap: 200
+  skip_empty_families: true
+
+  # ── 生成与失败处理（标准 qwen4 协议）──
+  random_fill: true
+  on_llm_failure: "abort"
+  repair_attempts: 1
+  require_llm: true
+  prompt_variant: "full_memory"
+  repair_variant: "full"
+  tried_scope: "llm"
+  temperature: 0.0
+  max_tokens: 8192
+  llm_seed: null
+  save_prompt: true

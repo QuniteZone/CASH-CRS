@@ -1,0 +1,69 @@
+{
+  "analysis": "Catboost dominates (best loss 0.4571). Refining around best: l2~11.5, lr~0.055, depth=6, iter~180. Exploring xgboost per terrain.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 180,
+        "l2_leaf_reg": 11.5,
+        "learning_rate": 0.054
+      },
+      "why": "History: fine-tune lr around best 0.055",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 170,
+        "l2_leaf_reg": 12.0,
+        "learning_rate": 0.055
+      },
+      "why": "History: explore iter=170 with l2=12",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 190,
+        "l2_leaf_reg": 11.0,
+        "learning_rate": 0.056
+      },
+      "why": "History: explore iter=190, l2=11, lr=0.056",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0,
+        "learning_rate": 0.029,
+        "max_depth": 30,
+        "min_child_weight": 1,
+        "n_estimators": 70,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "Local: terrain says higher depth & fewer trees",
+      "source": "local"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 10.5,
+        "learning_rate": 0.056
+      },
+      "why": "History: explore l2=10.5 with lr=0.056",
+      "source": "history"
+    }
+  ]
+}

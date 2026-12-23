@@ -1,0 +1,82 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MSE 239.88). Refining around best config: subsample~0.45, lr~0.3, depth=2, min_child_weight~0.75-1. Trying slight variations and one unexplored family.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 0.75,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.48
+      },
+      "why": "History: best config neighborhood, subsample 0.48 between 0.45 and 0.5",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.28,
+        "max_depth": 2,
+        "min_child_weight": 0.75,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: combine best min_child_weight=0.75 with lr=0.28 (tried at mcw=1)",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 0.75,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.5,
+        "subsample": 0.45
+      },
+      "why": "History: best config with reg_lambda=1.5 between 1.0 and 2.0",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.3,
+        "max_depth": 2,
+        "min_child_weight": 0.75,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.45
+      },
+      "why": "History: best config with colsample_bytree=0.9 (unexplored)",
+      "source": "history"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "learning_rate": 0.1,
+        "loss": "square",
+        "max_depth": 2,
+        "n_estimators": 500
+      },
+      "why": "Explore: untested family, square loss for regression, depth=2 matches best xgb",
+      "source": "explore"
+    }
+  ]
+}
+```

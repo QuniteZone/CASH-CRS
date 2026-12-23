@@ -1,0 +1,10 @@
+{
+  "analysis": "Best families: extra_trees (305), xgboost (335), catboost (409). Exploring variations around top configs and trying gradient_boosting.",
+  "configs": [
+    {"model": "extra_trees", "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.75, "n_estimators": 20, "min_samples_leaf": 1, "min_samples_split": 2}, "why": "history: best config had n=10; try n=20 nearby", "source": "history"},
+    {"model": "extra_trees", "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.6, "n_estimators": 10, "min_samples_leaf": 1, "min_samples_split": 2}, "why": "history: best had max_features=0.75; try 0.6", "source": "history"},
+    {"model": "xgboost", "hyperparameters": {"learning_rate": 0.5, "max_depth": 2, "n_estimators": 800, "subsample": 0.5, "colsample_bytree": 1.0}, "why": "history: best xgb had lr=0.5,depth=2; more trees", "source": "history"},
+    {"model": "catboost", "hyperparameters": {"depth": 7, "iterations": 1500, "learning_rate": 0.02, "l2_leaf_reg": 1.0, "border_count": 128}, "why": "history: best catboost depth=7,lr~0.028; tune", "source": "history"},
+    {"model": "gradient_boosting", "hyperparameters": {"learning_rate": 0.05, "max_depth": 3, "n_estimators": 500, "subsample": 0.8, "loss": "squared_error"}, "why": "explore: untested family; moderate depth, many trees", "source": "explore"}
+  ]
+}

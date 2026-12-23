@@ -1,0 +1,82 @@
+```json
+{
+  "analysis": "Best families: extra_trees (12 evals, best MAE 0.0018) and xgboost (3 evals, best MAE 0.0016). Terrain says current xgboost LR and extra_trees min_samples_leaf are optimal. Proposing 3 extra_trees, 1 xgboost, 1 lightgbm.",
+  "configs": [
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.85,
+        "n_estimators": 500,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_impurity_decrease": 0.0
+      },
+      "why": "history: best config had max_features=0.75; try higher",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.75,
+        "n_estimators": 1000,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_impurity_decrease": 0.0
+      },
+      "why": "history: double n_estimators from best config (500)",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.75,
+        "n_estimators": 200,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_impurity_decrease": 0.0,
+        "max_depth": 20
+      },
+      "why": "history: add max_depth=20 to best config to allow deeper trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.77,
+        "gamma": 0.0,
+        "learning_rate": 0.023,
+        "max_depth": 11,
+        "min_child_weight": 14.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.78,
+        "subsample": 0.55
+      },
+      "why": "history: increase n_estimators from 1000 to 1500",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "n_estimators": 500,
+        "num_leaves": 63,
+        "min_child_samples": 40,
+        "colsample_bytree": 0.8,
+        "subsample": 0.8,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0
+      },
+      "why": "explore: lightgbm unexplored; common knowledge favors lower LR and more leaves",
+      "source": "explore"
+    }
+  ]
+}
+```

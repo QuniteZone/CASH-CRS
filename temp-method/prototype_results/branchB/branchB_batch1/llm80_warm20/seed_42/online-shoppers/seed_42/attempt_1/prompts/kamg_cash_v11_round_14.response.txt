@@ -1,0 +1,83 @@
+{
+  "analysis": "XGBoost dominates (best loss 0.2496). Refining around top configs with slight variations; trying catboost and lightgbm as secondary.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.96,
+        "gamma": 0,
+        "learning_rate": 0.062,
+        "max_depth": 5,
+        "min_child_weight": 1.38,
+        "n_estimators": 150,
+        "reg_alpha": 0.001,
+        "reg_lambda": 1.0,
+        "subsample": 0.96
+      },
+      "why": "History: fine-tune around best trial 12/83 region",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.93,
+        "gamma": 0,
+        "learning_rate": 0.057,
+        "max_depth": 5,
+        "min_child_weight": 1.42,
+        "n_estimators": 220,
+        "reg_alpha": 0.004,
+        "reg_lambda": 1.05,
+        "subsample": 0.92
+      },
+      "why": "History: interpolate between trials 57 and 72",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.058,
+        "max_depth": 4,
+        "min_child_weight": 1.5,
+        "n_estimators": 320,
+        "reg_alpha": 0.006,
+        "reg_lambda": 1.1,
+        "subsample": 0.91
+      },
+      "why": "History: explore depth=4 with moderate regularization",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 4,
+        "iterations": 600,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.04
+      },
+      "why": "History: catboost competitive; try lower l2_reg",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.87,
+        "extra_trees": "False",
+        "learning_rate": 0.042,
+        "max_depth": 4,
+        "min_child_samples": 10,
+        "n_estimators": 550,
+        "num_leaves": 20,
+        "reg_alpha": 0.008,
+        "reg_lambda": 1.0,
+        "subsample": 0.87,
+        "subsample_freq": 1
+      },
+      "why": "History: refine lightgbm with lower min_child_samples",
+      "source": "history"
+    }
+  ]
+}

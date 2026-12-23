@@ -1,0 +1,75 @@
+{
+  "analysis": "Catboost dominates (best MSE 17.76). Fine-tuning l2_leaf_reg and learning_rate around best. Exploring xgboost and lightgbm with improved settings.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 64,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.95,
+        "learning_rate": 0.0276
+      },
+      "why": "History: fine-tune l2_reg between 8.9 and 9.0",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 64,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.82,
+        "learning_rate": 0.0278
+      },
+      "why": "History: fine-tune l2_reg between 8.8 and 8.85",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 64,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.9,
+        "learning_rate": 0.0273
+      },
+      "why": "History: explore lr slightly below best 0.0276",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0,
+        "learning_rate": 0.015,
+        "max_depth": 10,
+        "min_child_weight": 5,
+        "n_estimators": 2000,
+        "reg_alpha": 5,
+        "reg_lambda": 10,
+        "subsample": 0.9
+      },
+      "why": "History: lower lr from 0.02 to 0.015 for xgb",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.012,
+        "max_depth": 10,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 100,
+        "reg_alpha": 0.05,
+        "reg_lambda": 0.5,
+        "subsample": 0.9,
+        "subsample_freq": 1
+      },
+      "why": "History: lr between 0.01 and 0.015 for lgbm",
+      "source": "history"
+    }
+  ]
+}

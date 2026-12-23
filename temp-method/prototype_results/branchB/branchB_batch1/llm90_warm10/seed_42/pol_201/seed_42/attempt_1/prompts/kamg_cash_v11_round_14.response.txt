@@ -1,0 +1,64 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 17.80). Fine-tuning l2_leaf_reg and learning_rate around best; trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 64,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.8,
+        "learning_rate": 0.0276
+      },
+      "why": "History: fine-tune lr between best 0.0278-0.028",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 64,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.75,
+        "learning_rate": 0.028
+      },
+      "why": "History: micro-tune l2_reg near best 8.8",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 64,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.9,
+        "learning_rate": 0.0276
+      },
+      "why": "History: explore lr 0.0276 with l2_reg 8.9",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 1,
+        "epsilon": 0.0001,
+        "loss": "squared_epsilon_insensitive"
+      },
+      "why": "Explore: untested linear model for regression",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0001,
+        "eta0": 0.01,
+        "loss": "squared_error",
+        "penalty": "l2"
+      },
+      "why": "Explore: untested SGD with squared_error loss",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,67 @@
+{
+  "analysis": "Catboost dominates (best loss 0.2246). Refining around depth=6, lr~0.05, l2~2.8-3.5. Exploring random_forest and gradient_boosting.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 2.9,
+        "learning_rate": 0.05
+      },
+      "why": "History: fine-tune l2_leaf_reg near best 2.8-3.0",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 210,
+        "l2_leaf_reg": 2.75,
+        "learning_rate": 0.051
+      },
+      "why": "History: trial 63/66 suggest lr~0.051, l2~2.75",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 230,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.048
+      },
+      "why": "History: explore slightly more iters, lr 0.048",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_depth": 20,
+        "max_features": 0.4,
+        "min_samples_leaf": 3,
+        "min_samples_split": 8,
+        "n_estimators": 800
+      },
+      "why": "Common: lower min_samples_leaf, more trees help",
+      "source": "common"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "n_estimators": 300,
+        "subsample": 0.8,
+        "min_samples_leaf": 5
+      },
+      "why": "Explore: untested family, moderate depth and lr",
+      "source": "explore"
+    }
+  ]
+}

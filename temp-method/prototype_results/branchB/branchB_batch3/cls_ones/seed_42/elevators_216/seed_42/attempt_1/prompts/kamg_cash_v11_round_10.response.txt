@@ -1,0 +1,77 @@
+```json
+{
+  "analysis": "Catboost dominates (best MAE=0.0015). Refining around best config (depth=8, lr~0.044, l2~6, iter=2000). Lightgbm close second.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 150,
+        "depth": 8,
+        "iterations": 2000,
+        "l2_leaf_reg": 6.5,
+        "learning_rate": 0.044
+      },
+      "why": "History: best config with slight l2 increase to 6.5",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 148,
+        "depth": 8,
+        "iterations": 2000,
+        "l2_leaf_reg": 6.0,
+        "learning_rate": 0.042
+      },
+      "why": "History: explore lower lr with best l2/border",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 155,
+        "depth": 8,
+        "iterations": 2000,
+        "l2_leaf_reg": 5.5,
+        "learning_rate": 0.040
+      },
+      "why": "History: lower lr and l2 around best region",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 2000,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: lower lr from best lightgbm (0.025)",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.0,
+        "learning_rate": 0.012,
+        "max_depth": 10,
+        "min_child_weight": 12.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.001,
+        "reg_lambda": 2.0,
+        "subsample": 0.6
+      },
+      "why": "History: lower lr from best xgboost (0.015)",
+      "source": "history"
+    }
+  ]
+}
+```

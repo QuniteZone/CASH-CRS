@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 18.02). Refining around l2_leaf_reg~20.5, lr~0.026. Trying 2 unexplored families.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 100, "depth": 10, "iterations": 2000, "l2_leaf_reg": 20.5, "learning_rate": 0.0255},
+     "why": "history: fine-tune lr around best trial 89",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 100, "depth": 10, "iterations": 2000, "l2_leaf_reg": 20.0, "learning_rate": 0.025},
+     "why": "history: explore l2=20 lr=0.025 corner",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 100, "depth": 10, "iterations": 2000, "l2_leaf_reg": 21.0, "learning_rate": 0.0255},
+     "why": "history: interpolate between best configs",
+     "source": "history"},
+    {"model": "decision_tree",
+     "hyperparameters": {"criterion": "squared_error", "max_depth": 20, "max_features": 0.5, "max_leaf_nodes": 1000, "min_samples_leaf": 5, "min_samples_split": 10},
+     "why": "explore: untested family, moderate depth",
+     "source": "explore"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.0001, "eta0": 0.01, "learning_rate": "optimal", "loss": "squared_error", "penalty": "l2", "max_iter": 1000},
+     "why": "explore: untested linear model family",
+     "source": "explore"}
+  ]
+}
+```

@@ -1,0 +1,29 @@
+Looking at the history, linear_model dominates with best loss 0.2358 (C=0.25, l2, lbfgs). I'll refine around this sweet spot and explore two other families.
+
+```json
+{
+  "analysis": "linear_model best (0.2358, C=0.25). Refining C around 0.25 and trying elasticnet; exploring liblinear_svc and mlp.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.22, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best 0.25",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.28, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best 0.25",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.25, "fit_intercept": "True", "l1_ratio": 0.3, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: elasticnet untested at best C",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.25, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: tune C near linear_model best",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"hidden_layer_depth": 2, "num_nodes_per_layer": 64, "learning_rate_init": 0.001, "alpha": 0.001, "max_iter": 500},
+     "why": "explore: deeper MLP with regularization",
+     "source": "explore"}
+  ]
+}
+```

@@ -1,0 +1,73 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.18). Refining around best config (depth=9, lr=0.016, l2=0.35). Trying 3 catboost variants + 2 others.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 9,
+        "iterations": 1800,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.014
+      },
+      "why": "Fine-tune around best: lower l2, slightly lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 1500,
+        "l2_leaf_reg": 0.35,
+        "learning_rate": 0.016
+      },
+      "why": "Try depth=10 with best lr/l2 combo from trial 43",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.25,
+        "learning_rate": 0.016
+      },
+      "why": "More iterations + lower l2 reg around best config",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.015,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 1500,
+        "num_leaves": 128,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.5,
+        "subsample": 0.8
+      },
+      "why": "Local terrain: raising num_leaves to [97,255] is better",
+      "source": "local"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.015,
+        "loss": "squared_error",
+        "max_depth": 5,
+        "n_estimators": 1500,
+        "subsample": 0.85
+      },
+      "why": "Explore untried family with catboost-inspired params",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost (best MSE 24.51) and extra_trees (best MSE 26.38) dominate. Refining catboost params and exploring gradient_boosting.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 7, "iterations": 1500, "l2_leaf_reg": 5.0, "learning_rate": 0.03},
+      "why": "History: lower LR + more iters may improve best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 8, "iterations": 1000, "l2_leaf_reg": 3.0, "learning_rate": 0.05},
+      "why": "History: explore deeper tree, lower reg near best",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 1.0, "max_leaf_nodes": 18704, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 1000},
+      "why": "History: double estimators from best ET config",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 5, "n_estimators": 500, "subsample": 0.8, "loss": "squared_error"},
+      "why": "Explore: untried GB family with tuned params",
+      "source": "explore"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 7, "iterations": 1200, "l2_leaf_reg": 4.0, "learning_rate": 0.04},
+      "why": "History: fine-tune LR and reg around best config",
+      "source": "history"
+    }
+  ]
+}

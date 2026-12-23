@@ -1,0 +1,35 @@
+{
+  "analysis": "Best family is xgboost (252.3). Gamma increase from 0→0.5→1.0 improved loss. Exploring gamma>1 and other xgboost tweaks around best config.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.8, "gamma": 2.0, "learning_rate": 0.3, "max_depth": 3, "min_child_weight": 1.0, "n_estimators": 1850, "reg_alpha": 0.0, "reg_lambda": 5.0, "subsample": 0.55},
+      "why": "History: gamma 0→0.5→1 improved; try gamma=2",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.8, "gamma": 1.5, "learning_rate": 0.3, "max_depth": 3, "min_child_weight": 1.0, "n_estimators": 1850, "reg_alpha": 0.0, "reg_lambda": 5.0, "subsample": 0.55},
+      "why": "History: gamma trend improving; try 1.5",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.8, "gamma": 1.0, "learning_rate": 0.3, "max_depth": 3, "min_child_weight": 1.0, "n_estimators": 1850, "reg_alpha": 0.0, "reg_lambda": 5.0, "subsample": 0.55, "reg_alpha": 0.5},
+      "why": "History: best config + reg_alpha=0.5 explore",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.8, "gamma": 1.0, "learning_rate": 0.3, "max_depth": 3, "min_child_weight": 1.0, "n_estimators": 1850, "reg_alpha": 0.0, "reg_lambda": 5.0, "subsample": 0.55, "max_depth": 2},
+      "why": "History: best config with depth=2 explore",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 5, "iterations": 1500, "l2_leaf_reg": 0.2, "learning_rate": 0.01},
+      "why": "Common: lower l2_leaf_reg better; explore",
+      "source": "common"
+    }
+  ]
+}

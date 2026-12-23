@@ -1,0 +1,77 @@
+{
+  "analysis": "Catboost dominates (best 10 all catboost). Refining around depth=7, lr~0.025, l2~0.7. Lightgbm close 2nd.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.7,
+        "learning_rate": 0.028
+      },
+      "why": "History: fine-tune lr slightly above best 0.027",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.65,
+        "learning_rate": 0.026
+      },
+      "why": "History: combine l2=0.65 with lr=0.026",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.72,
+        "learning_rate": 0.024
+      },
+      "why": "History: combine l2=0.72 with lr=0.024",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "False",
+        "learning_rate": 0.018,
+        "max_depth": 10,
+        "min_child_samples": 22,
+        "n_estimators": 2000,
+        "num_leaves": 85,
+        "reg_alpha": 0.005,
+        "reg_lambda": 0.8,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: refine lgbm with lr=0.018, leaves=85",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "False",
+        "learning_rate": 0.019,
+        "max_depth": 10,
+        "min_child_samples": 20,
+        "n_estimators": 2000,
+        "num_leaves": 90,
+        "reg_alpha": 0.005,
+        "reg_lambda": 0.8,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: explore lgbm leaves=90, mcs=20",
+      "source": "history"
+    }
+  ]
+}

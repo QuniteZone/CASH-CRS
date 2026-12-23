@@ -1,0 +1,66 @@
+{
+  "analysis": "Catboost dominates (best loss 0.4590). Refining around l2_leaf_reg~8.5, lr~0.055, depth 6. Exploring random_forest and untried families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 8.5,
+        "learning_rate": 0.054
+      },
+      "why": "Fine-tune lr around best trial 60 config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 220,
+        "l2_leaf_reg": 9.0,
+        "learning_rate": 0.055
+      },
+      "why": "Combine best l2~9 with trial 77 iter bump",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 8.0,
+        "learning_rate": 0.055
+      },
+      "why": "Explore slightly lower l2 near best region",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "entropy",
+        "max_features": 0.5,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 5,
+        "n_estimators": 1000
+      },
+      "why": "More trees based on trial 75 improvement trend",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 10,
+        "dual": "False",
+        "loss": "squared_hinge",
+        "penalty": "l2"
+      },
+      "why": "Untried family; moderate C for linear boundary",
+      "source": "explore"
+    }
+  ]
+}

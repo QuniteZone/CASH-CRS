@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (49 evals, best loss). Refining around best config (depth=7, lr~0.028, l2~1.9, iter=2000). Trying depth=8 and lower l2 variants.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 185, "depth": 7, "iterations": 2000, "l2_leaf_reg": 1.6, "learning_rate": 0.028},
+      "why": "History: best config with slightly lower l2_leaf_reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 185, "depth": 8, "iterations": 2000, "l2_leaf_reg": 1.9, "learning_rate": 0.025},
+      "why": "History: explore depth=8 with best l2/lr range",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 190, "depth": 7, "iterations": 2000, "l2_leaf_reg": 1.7, "learning_rate": 0.026},
+      "why": "History: fine-tune l2 and lr near best region",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.013, "max_depth": 7, "min_child_samples": 10, "n_estimators": 2000, "num_leaves": 70, "reg_alpha": 0.01, "reg_lambda": 1.0, "subsample": 0.7},
+      "why": "History: lightgbm competitive; try num_leaves=70",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.8, "gamma": 0.0, "learning_rate": 0.012, "max_depth": 7, "min_child_weight": 10.0, "n_estimators": 2000, "reg_alpha": 0.01, "reg_lambda": 2.0, "subsample": 0.6},
+      "why": "History: xgboost competitive; lower lr to match catboost",
+      "source": "history"
+    }
+  ]
+}

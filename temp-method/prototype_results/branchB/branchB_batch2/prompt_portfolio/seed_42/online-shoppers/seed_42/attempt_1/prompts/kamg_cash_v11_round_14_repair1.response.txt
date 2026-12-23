@@ -1,0 +1,75 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.2469). Terrain suggests lower subsample and max_depth. Lightgbm close behind. Exploring untried families (lda, qda) for diversity.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0,
+        "learning_rate": 0.04,
+        "max_depth": 3,
+        "min_child_weight": 1.6,
+        "n_estimators": 550,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "history: fine-tune around best config (trials 63,73,77)",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0,
+        "learning_rate": 0.04,
+        "max_depth": 3,
+        "min_child_weight": 2.0,
+        "n_estimators": 600,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "history: trial 93 showed min_child_weight=1.8 helps; try 2.0",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_child_samples": 15,
+        "n_estimators": 600,
+        "num_leaves": 12,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "history: close to best lightgbm (trials 69,89); test num_leaves=12",
+      "source": "history"
+    },
+    {
+      "model": "lda",
+      "hyperparameters": {
+        "shrinkage": "auto",
+        "tol": 0.0001
+      },
+      "why": "explore: untried family; lda is fast and often competitive",
+      "source": "explore"
+    },
+    {
+      "model": "qda",
+      "hyperparameters": {
+        "reg_param": 0.1,
+        "tol": 0.0001
+      },
+      "why": "explore: untried family; qda with regularization for stability",
+      "source": "explore"
+    }
+  ]
+}
+```

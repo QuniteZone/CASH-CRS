@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MSE 162). Exploring lower l2_leaf_reg, lower learning_rate, and more iterations around best config.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.2, "learning_rate": 0.05},
+     "why": "history: l2=0.5 best; common: lower l2 may help further",
+     "source": "common"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.5, "learning_rate": 0.04},
+     "why": "history: lr=0.05 best; trying slightly lower lr",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.3, "learning_rate": 0.045},
+     "why": "history: interpolating between best l2 and lr values",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.1, "learning_rate": 0.05},
+     "why": "common: reverse rule suggests lower l2 may improve",
+     "source": "common"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.5, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.35},
+     "why": "history: gamma=0.5 helped; more estimators may help",
+     "source": "history"}
+  ]
+}

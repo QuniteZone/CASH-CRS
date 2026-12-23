@@ -1,0 +1,29 @@
+Looking at the history, ridge dominates with log_loss=0.6084 (alpha~0.02, fit_intercept=True), and linear_model is a close second at 0.4873. I'll focus 3 proposals on ridge refinements and 2 on linear_model variations, plus one exploration of a new family.
+
+```json
+{
+  "analysis": "Ridge (best: 0.6084) and linear_model (0.4873) lead. Refining both; exploring liblinear_svc as new family.",
+  "configs": [
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.015, "fit_intercept": "True", "solver": "cholesky", "tol": 0.0001},
+     "why": "history: alpha~0.02 best; try cholesky solver",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.025, "fit_intercept": "True", "solver": "auto", "tol": 1e-05},
+     "why": "history: refine alpha neighborhood with tighter tol",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.02, "fit_intercept": "True", "solver": "lsqr", "tol": 0.001},
+     "why": "history: best alpha with lsqr solver variant",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.55, "fit_intercept": "True", "l1_ratio": 0.3, "max_iter": 10000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: C=0.55 best; try l1_ratio=0.3, more iters",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 1, "dual": "False", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "explore: untested liblinear_svc with defaults",
+     "source": "explore"}
+  ]
+}
+```

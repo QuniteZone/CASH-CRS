@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates (best loss 0.4855). Refining C around 0.3 with different solvers; exploring liblinear_svc and qda.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.25, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: C=0.3 best; try 0.25 with newton-cholesky",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.35, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: C=0.3 best; try 0.35 with newton-cholesky",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.3, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "saga"},
+     "why": "history: C=0.3 best; try saga solver",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.3, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: liblinear_svc competitive; C=0.3",
+     "source": "history"},
+    {"model": "qda",
+     "hyperparameters": {"reg_param": 0.1, "tol": 0.0001},
+     "why": "explore: qda untested with regularization",
+     "source": "explore"}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best loss 0.4582-0.4589). Refining around depth=6, l2_leaf_reg~5.5, lr~0.055-0.06. Exploring gradient_boosting.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 150, "l2_leaf_reg": 5.5, "learning_rate": 0.057},
+     "why": "history: fine-tune lr between 0.055 and 0.06",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 180, "l2_leaf_reg": 5.0, "learning_rate": 0.055},
+     "why": "history: best trial 53 with slightly lower l2",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 200, "l2_leaf_reg": 5.5, "learning_rate": 0.052},
+     "why": "history: more iters with slightly lower lr",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"learning_rate": 0.05, "max_depth": 6, "n_estimators": 200, "subsample": 0.8, "min_samples_leaf": 10},
+     "why": "explore: untested boosting family, similar params",
+     "source": "explore"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 130, "l2_leaf_reg": 6.0, "learning_rate": 0.06},
+     "why": "history: trial 42 had best loss 0.4582",
+     "source": "history"}
+  ]
+}

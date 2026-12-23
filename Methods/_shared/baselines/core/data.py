@@ -311,7 +311,31 @@ def _detect_categorical_columns(df: pd.DataFrame) -> list[str]:
     return cat_cols
 
 
+def feature_layout(X: pd.DataFrame) -> dict[str, object]:
+    """Return the train-fitted feature layout used by the global preprocessor.
+
+    ``preprocess_train_test`` writes numeric columns first (in original column
+    order), followed by ordinal-encoded categorical columns.  The returned
+    ``numeric_feature_count`` is therefore the exact leading slice on which
+    model-adaptive preprocessing (MFAP) may apply IQR clipping.
+    """
+    cat_cols = _detect_categorical_columns(X)
+    num_cols = [c for c in X.columns if c not in cat_cols]
+    return {
+        "n_features": len(X.columns),
+        "numeric_feature_count": len(num_cols),
+        "numeric_columns": list(num_cols),
+        "categorical_columns": list(cat_cols),
+    }
+
+
 def _build_preprocessor(X: pd.DataFrame):
+    """Model-agnostic global preprocessing: imputation + ordinal encoding.
+
+    IQR outlier clipping is intentionally **not** performed here.  It is a
+    model-family-dependent operation and is applied in the model-adaptation
+    stage (see ``baselines.core.mfap`` and ``trainer.train_model``).
+    """
     from sklearn.compose import ColumnTransformer
     from sklearn.impute import SimpleImputer
     from sklearn.preprocessing import OrdinalEncoder
@@ -323,7 +347,6 @@ def _build_preprocessor(X: pd.DataFrame):
     if num_cols:
         transformers.append(("num", Pipeline([
             ("imputer", SimpleImputer(strategy="mean")),
-            ("clipper", _OutlierClipper(factor=1.5)),
         ]), num_cols))
     if cat_cols:
         transformers.append(("cat", Pipeline([
@@ -352,7 +375,14 @@ def preprocess_train_test(
     X_train: pd.DataFrame, y_train: pd.Series,
     X_test: pd.DataFrame, y_test: pd.Series, task_type: str,
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Fit preprocessing on training rows only, then transform held-out rows."""
+    """Fit model-agnostic preprocessing on training rows, then transform held-out rows.
+
+    Shared stage only: missing-value imputation + ordinal encoding.  Model-family
+    dependent IQR clipping is deliberately deferred to the model-adaptation
+    layer (MFAP, ``baselines.core.mfap`` / ``trainer.train_model``), where the
+    candidate model family is known.  ``feature_layout`` records the numeric
+    feature boundary in the resulting array.
+    """
     preprocessor = _build_preprocessor(X_train)
     if preprocessor is None:
         train_x, test_x = X_train.values, X_test.values

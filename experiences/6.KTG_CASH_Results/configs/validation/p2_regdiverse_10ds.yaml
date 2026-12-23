@@ -1,0 +1,54 @@
+# =====================================================================
+# P2 初步验证：回归队列补跨家族名额（profile: reg_diverse），50 次评估
+# =====================================================================
+# 变量：只换检索档（default → reg_diverse）。reg_diverse 在 default 基础上
+# 只给 regression 加了 8 个跨家族名额（mlp / hgb / gb / decision_tree / knn /
+# linear_model / ridge / elastic_net），其余参数不变。
+#
+# 针对的证据：15/15 个回归数据集的 50 条队列 100% 是 5 个 GBDT 族；
+# 分类侧有 11–16 族（因为分类在 task_overrides 里开了 diversity_slots=8）。
+#
+# 注意：50 次预算下队列占 42/50，所以本臂对回归的杠杆比 P1 大得多。
+#
+# 启动：
+#   python experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/6.KTG_CASH_Results/configs/validation/p2_regdiverse_10ds.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/6.KTG_CASH_Results/runs \
+#       --results-dir experiences/6.KTG_CASH_Results/results/ktg_p2_regdiverse_10ds \
+#       --methods KTG-CASH --workers 10
+# =====================================================================
+
+experiment: ktg_p2_regdiverse_10ds
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    - 2dplanes-cls
+    - cpu_act_761
+    - qsar-oral
+    - raisin
+    - obesity
+    - house_16H_574
+    - concrete_compressive_strength_44959
+    - seoul-bike
+    - beijing-pm25
+    - appliances-energy
+
+default_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 50
+    timeout_seconds: 3600
+    profile: default
+    overrides:
+      - runtime.model_threads=1
+      - method_options.profile=reg_diverse
+      # 与 v4.3@50 相同的第二阶段设置
+      - second_stage.exploit_families=1
+      - second_stage.enable_joint=true
+      - second_stage.joint_after_scale=true
+      - second_stage.joint_order=DEPTH,REG,CAPACITY

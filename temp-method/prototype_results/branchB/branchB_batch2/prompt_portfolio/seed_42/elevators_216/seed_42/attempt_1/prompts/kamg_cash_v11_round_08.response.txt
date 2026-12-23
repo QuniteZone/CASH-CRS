@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best MAE 0.0015). Refining around depth=7, lr~0.028, l2~2.0. Exploring lightgbm and extra_trees.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 190, "depth": 7, "iterations": 2000, "l2_leaf_reg": 2.0, "learning_rate": 0.027},
+     "why": "History: best region; more iters at lr=0.027",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 195, "depth": 7, "iterations": 1850, "l2_leaf_reg": 1.9, "learning_rate": 0.029},
+     "why": "History: fine-tune around best trial 56",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 185, "depth": 7, "iterations": 1950, "l2_leaf_reg": 2.1, "learning_rate": 0.026},
+     "why": "History: explore higher iters, lower lr",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.02, "max_depth": 7, "min_child_samples": 10, "n_estimators": 1800, "num_leaves": 63, "reg_alpha": 0.01, "reg_lambda": 1.0, "subsample": 0.7},
+     "why": "History: trial 64 matched MAE; more iters",
+     "source": "history"},
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "True", "criterion": "squared_error", "max_depth": 20, "max_features": 0.5, "max_leaf_nodes": 200, "min_samples_leaf": 3, "n_estimators": 1000},
+     "why": "Explore: untuned extra_trees with high capacity",
+     "source": "explore"}
+  ]
+}
+```

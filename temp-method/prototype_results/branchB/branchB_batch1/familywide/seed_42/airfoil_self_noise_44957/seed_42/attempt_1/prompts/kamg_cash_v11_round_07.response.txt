@@ -1,0 +1,12 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.2178). Refining around depth=9, border_count=210, l2=0.9, lr=0.018. Trying lightgbm with more leaves.",
+  "configs": [
+    {"model": "catboost", "hyperparameters": {"border_count": 210, "depth": 9, "iterations": 1800, "l2_leaf_reg": 0.9, "learning_rate": 0.019}, "why": "History: best config, nudge lr up slightly", "source": "history"},
+    {"model": "catboost", "hyperparameters": {"border_count": 210, "depth": 9, "iterations": 1800, "l2_leaf_reg": 0.85, "learning_rate": 0.018}, "why": "History: best config, lower l2 reg", "source": "history"},
+    {"model": "catboost", "hyperparameters": {"border_count": 200, "depth": 9, "iterations": 1800, "l2_leaf_reg": 0.9, "learning_rate": 0.018}, "why": "History: best config, lower border_count", "source": "history"},
+    {"model": "lightgbm", "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.015, "max_depth": 9, "min_child_samples": 10, "n_estimators": 1800, "num_leaves": 127, "reg_alpha": 1e-08, "reg_lambda": 0.5, "subsample": 0.9}, "why": "Common: more leaves help; explore capacity", "source": "common"},
+    {"model": "catboost", "hyperparameters": {"border_count": 210, "depth": 10, "iterations": 1800, "l2_leaf_reg": 0.9, "learning_rate": 0.018}, "why": "History: best config, try deeper tree", "source": "history"}
+  ]
+}
+```

@@ -1,0 +1,96 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.0959). Exploring n_estimators, num_leaves, and learning_rate variations around best config.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.038,
+        "max_depth": 4,
+        "min_child_samples": 25,
+        "n_estimators": 300,
+        "num_leaves": 23,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: lower n_estimators improved loss (trial 92)",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.038,
+        "max_depth": 4,
+        "min_child_samples": 25,
+        "n_estimators": 550,
+        "num_leaves": 20,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: num_leaves 20-23 competitive; try 20",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.038,
+        "max_depth": 4,
+        "min_child_samples": 25,
+        "n_estimators": 550,
+        "num_leaves": 23,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "min_child_weight": 3
+      },
+      "why": "Explore: slightly higher min_child_weight for regularization",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.05,
+        "learning_rate": 0.025,
+        "max_depth": 4,
+        "min_child_weight": 2.0,
+        "n_estimators": 700,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "subsample": 0.8
+      },
+      "why": "History: xgboost close second; tune n_estimators",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 1.0,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 4,
+        "min_child_samples": 25,
+        "n_estimators": 500,
+        "num_leaves": 23,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: lr 0.035 worked well; combine with n_est 500",
+      "source": "history"
+    }
+  ]
+}
+```

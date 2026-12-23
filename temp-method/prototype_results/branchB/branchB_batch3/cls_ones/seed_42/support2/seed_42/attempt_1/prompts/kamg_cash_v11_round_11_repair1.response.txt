@@ -1,0 +1,75 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4588). Refining around lr~0.078-0.082, l2~4.0-4.5, iters~78-95. Trying xgboost with terrain-guided depth/n_estimators changes.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 78,
+        "l2_leaf_reg": 4.0,
+        "learning_rate": 0.083
+      },
+      "why": "Fine-tune around best trial 78 (loss 0.4588)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 82,
+        "l2_leaf_reg": 4.2,
+        "learning_rate": 0.081
+      },
+      "why": "Explore between trials 58 and 78",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 75,
+        "l2_leaf_reg": 4.0,
+        "learning_rate": 0.084
+      },
+      "why": "Slightly fewer iters, higher lr near best",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0,
+        "learning_rate": 0.02,
+        "max_depth": 25,
+        "min_child_weight": 1.15,
+        "n_estimators": 100,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "Terrain: raise depth to [23,50], lower n_est",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0,
+        "learning_rate": 0.02,
+        "max_depth": 25,
+        "min_child_weight": 1.15,
+        "n_estimators": 60,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "Terrain: depth up + n_est to [29,83) together",
+      "source": "local"
+    }
+  ]
+}
+```

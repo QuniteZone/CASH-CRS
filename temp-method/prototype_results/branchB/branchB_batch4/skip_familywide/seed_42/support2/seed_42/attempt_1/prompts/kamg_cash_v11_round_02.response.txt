@@ -1,0 +1,70 @@
+{
+  "analysis": "Catboost is best family (loss 0.4603). Refining around best config; xgboost terrain suggests depth/n_est moves; exploring hist_gradient_boosting.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 300,
+        "l2_leaf_reg": 4.31,
+        "learning_rate": 0.04
+      },
+      "why": "History: more iters + lower LR improved loss",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 200,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.05
+      },
+      "why": "History: depth 6 best; try depth 7 nearby",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 250,
+        "l2_leaf_reg": 3.5,
+        "learning_rate": 0.055
+      },
+      "why": "History: l2~4.3 best; try 3.5 with more iters",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.025,
+        "max_depth": 12,
+        "min_child_weight": 1.15,
+        "n_estimators": 150,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "Local: deeper trees + more estimers better",
+      "source": "local"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 10,
+        "l2_regularization": 0.1
+      },
+      "why": "Explore: untested family, similar to best configs",
+      "source": "explore"
+    }
+  ]
+}

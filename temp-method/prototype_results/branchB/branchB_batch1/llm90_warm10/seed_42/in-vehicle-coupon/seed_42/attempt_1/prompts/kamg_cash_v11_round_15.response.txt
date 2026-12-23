@@ -1,0 +1,89 @@
+{
+  "analysis": "Best families: gradient_boosting (0.2268) and xgboost (0.2312). Lightgbm close (0.2335). Exploring refinements around best configs.",
+  "configs": [
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.02,
+        "loss": "log_loss",
+        "max_depth": 8,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 12,
+        "min_samples_split": 2,
+        "n_estimators": 900,
+        "subsample": 0.85
+      },
+      "why": "History: best config with slightly fewer estimators",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.022,
+        "loss": "log_loss",
+        "max_depth": 8,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 14,
+        "min_samples_split": 2,
+        "n_estimators": 1000,
+        "subsample": 0.85
+      },
+      "why": "History: blend of best lr and leaf params",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.0,
+        "learning_rate": 0.015,
+        "max_depth": 6,
+        "min_child_weight": 1.5,
+        "n_estimators": 1600,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "History: refine around best xgb config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.0,
+        "learning_rate": 0.015,
+        "max_depth": 7,
+        "min_child_weight": 1.5,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "History: try deeper trees with best xgb params",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.015,
+        "max_depth": 7,
+        "min_child_samples": 20,
+        "n_estimators": 1800,
+        "num_leaves": 40,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: more estimators with best lgbm config",
+      "source": "history"
+    }
+  ]
+}

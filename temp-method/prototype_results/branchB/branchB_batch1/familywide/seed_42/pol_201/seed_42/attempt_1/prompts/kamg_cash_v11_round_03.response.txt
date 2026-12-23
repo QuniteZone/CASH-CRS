@@ -1,0 +1,70 @@
+{
+  "analysis": "Catboost dominates (best MSE 23.45). Refining around depth=9, l2=12, lr=0.06. Common knowledge warns l2>15.85 hurts. Trying 3 catboost variants, 1 extra_trees, 1 lightgbm.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 100,
+        "depth": 9,
+        "iterations": 700,
+        "l2_leaf_reg": 12.0,
+        "learning_rate": 0.05
+      },
+      "why": "History: best config with more iters, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 100,
+        "depth": 10,
+        "iterations": 500,
+        "l2_leaf_reg": 14.0,
+        "learning_rate": 0.06
+      },
+      "why": "History: push depth higher, l2 still <15.85",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 100,
+        "depth": 9,
+        "iterations": 600,
+        "l2_leaf_reg": 10.0,
+        "learning_rate": 0.055
+      },
+      "why": "History: explore lower l2 with best depth/lr",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 1.0,
+        "max_leaf_nodes": 18704,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 2000
+      },
+      "why": "History: best ET config, more trees to test",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 9,
+        "n_estimators": 500,
+        "num_leaves": 63,
+        "min_child_samples": 10,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "why": "Common: lower lr, more leaves, fewer child samples",
+      "source": "common"
+    }
+  ]
+}

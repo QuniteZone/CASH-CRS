@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Lightgbm best (6.4175). Fine-tune reg_alpha, colsample, min_child_samples. Try xgboost depth increase per terrain. Explore mlp.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.55, "extra_trees": "False", "learning_rate": 0.06, "max_depth": 5, "min_child_samples": 30, "n_estimators": 1000, "num_leaves": 80, "reg_alpha": 0.045, "reg_lambda": 0.65, "subsample": 0.75, "subsample_freq": 1},
+      "why": "History: best config, fine-tune reg_alpha down",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.55, "extra_trees": "False", "learning_rate": 0.06, "max_depth": 5, "min_child_samples": 30, "n_estimators": 1000, "num_leaves": 80, "reg_alpha": 0.055, "reg_lambda": 0.65, "subsample": 0.75, "subsample_freq": 1},
+      "why": "History: best config, fine-tune reg_alpha up",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.55, "extra_trees": "False", "learning_rate": 0.06, "max_depth": 5, "min_child_samples": 28, "n_estimators": 1000, "num_leaves": 80, "reg_alpha": 0.05, "reg_lambda": 0.65, "subsample": 0.75, "subsample_freq": 1},
+      "why": "History: best config, try min_child_samples=28",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.55, "gamma": 0.0003, "learning_rate": 0.06, "max_depth": 10, "min_child_weight": 4.0, "n_estimators": 1000, "reg_alpha": 0.0001, "reg_lambda": 2.0, "subsample": 0.85},
+      "why": "Local: terrain says max_depth 5->10 is better",
+      "source": "local"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"activation": "relu", "alpha": 0.0001, "batch_size": 200, "hidden_layer_depth": 2, "learning_rate_init": 0.001, "max_iter": 500, "num_nodes_per_layer": 64},
+      "why": "Explore: untried family, moderate NN config",
+      "source": "explore"
+    }
+  ]
+}
+```

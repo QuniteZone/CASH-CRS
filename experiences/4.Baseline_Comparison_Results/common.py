@@ -165,6 +165,24 @@ METHOD_REGISTRY: Dict[str, Dict[str, Any]] = {
     },
     # LB-MCTS：树结构 + 每算法 GP + LLM 提案/反思（NeurIPS 2026）。
     # 无 key 时会自动退化为纯 BO/随机，但仍按 LLM 方法计费口径需要显式确认。
+    "CASH-CRS-KAMG-V10": {
+        "display": "CASH-CRS-KAMG-v10",
+        "run_py": PROJECT_ROOT / "Methods" / "CASH-CRS-KAMG-v10" / "run.py",
+        "kind": "llm",
+        "task_types": {"classification", "regression"},
+    },
+    "CASH-CRS-KAMG-V11": {
+        "display": "CASH-CRS-KAMG-v11",
+        "run_py": PROJECT_ROOT / "Methods" / "CASH-CRS-KAMG-v11" / "run.py",
+        "kind": "llm",
+        "task_types": {"classification", "regression"},
+    },
+    "KRG-CASH": {
+        "display": "KRG-CASH",
+        "run_py": PROJECT_ROOT / "Methods" / "KRG-CASH" / "run.py",
+        "kind": "llm",
+        "task_types": {"classification", "regression"},
+    },
     "LB-MCTS": {
         "display": "LB-MCTS",
         "run_py": PROJECT_ROOT / "Methods" / "LB-MCTS" / "run.py",
@@ -733,10 +751,12 @@ def build_argv(
     # 目录，无法按 attempt 审计（2026-11-09 阶段 2 消融前补上）。
     if method_name in {"CASH-CRS", "KT-CASH", "KTG-CASH", "QG-CASH",
                        "QG-CASH-V2", "KAMG-CASH", "KAMG-CASH-V8",
-                       "CASH-CRS-KAMG-V9"}:
+                       "CASH-CRS-KAMG-V9", "CASH-CRS-KAMG-V10", "CASH-CRS-KAMG-V11",
+                       "KRG-CASH"}:
         argv.extend(["--profile", spec.profile or "default"])
     if method_name in {"KT-CASH", "KTG-CASH", "QG-CASH", "QG-CASH-V2",
-                       "KAMG-CASH", "KAMG-CASH-V8", "CASH-CRS-KAMG-V9"}:
+                       "KAMG-CASH", "KAMG-CASH-V8", "CASH-CRS-KAMG-V9",
+                       "CASH-CRS-KAMG-V10", "CASH-CRS-KAMG-V11", "KRG-CASH"}:
         # 每个 attempt 独立保存提示词，便于事后审计 LLM 输入。
         argv.extend(["--set", f"paths.prompts_dir={attempt_dir / 'prompts'}"])
 

@@ -1,0 +1,72 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 19.71). Trend: depth=10, high l2_leaf_reg, low lr, many iters. Pushing further in that direction.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 100,
+        "depth": 10,
+        "iterations": 1200,
+        "l2_leaf_reg": 18.0,
+        "learning_rate": 0.035
+      },
+      "why": "History: extend best config with more iters, higher reg, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 100,
+        "depth": 10,
+        "iterations": 1500,
+        "l2_leaf_reg": 20.0,
+        "learning_rate": 0.03
+      },
+      "why": "History: continue trend of lower lr + higher reg + more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 100,
+        "depth": 10,
+        "iterations": 1000,
+        "l2_leaf_reg": 25.0,
+        "learning_rate": 0.04
+      },
+      "why": "History: best config but push l2_leaf_reg higher per trend",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.03,
+        "max_depth": 10,
+        "min_child_samples": 5,
+        "n_estimators": 1500,
+        "num_leaves": 100,
+        "reg_alpha": 0.001,
+        "reg_lambda": 0.5,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "History: lightgbm improving; try more iters, lower min_child_samples",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "fit_intercept": "True",
+        "solver": "auto",
+        "tol": 0.0001
+      },
+      "why": "Explore: untried linear model as baseline for this regression task",
+      "source": "explore"
+    }
+  ]
+}
+```

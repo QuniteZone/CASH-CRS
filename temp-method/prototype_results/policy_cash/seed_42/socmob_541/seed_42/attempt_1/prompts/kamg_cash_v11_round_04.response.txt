@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "xgboost best (253.7). Refining around lr=0.3, depth=2, n=1500, subsample=0.5. Trying 2 xgboost variants + 3 new families.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "History: more trees improved (1000→1500); push to 2000",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.25, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "History: lr=0.3 best; try 0.25 between 0.2 and 0.3",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"learning_rate": 0.3, "max_depth": 2, "n_estimators": 1500, "subsample": 0.5, "loss": "squared_error"},
+     "why": "Explore: untried family; mirror best xgboost config",
+     "source": "explore"},
+    {"model": "mlp",
+     "hyperparameters": {"hidden_layer_depth": 2, "num_nodes_per_layer": 64, "learning_rate_init": 0.001, "max_iter": 500, "alpha": 0.001},
+     "why": "Explore: untried family; moderate net for 5 features",
+     "source": "explore"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 1.0},
+     "why": "Explore: untried linear baseline on small dataset",
+     "source": "explore"}
+  ]
+}
+```

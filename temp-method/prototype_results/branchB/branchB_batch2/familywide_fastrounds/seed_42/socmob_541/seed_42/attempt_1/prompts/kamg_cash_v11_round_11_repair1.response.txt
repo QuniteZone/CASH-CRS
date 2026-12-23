@@ -1,0 +1,31 @@
+```json
+{
+  "analysis": "Xgboost dominates (best MSE 263.76). Refining around best config: exploring n_estimators, reg_lambda, colsample_bytree, and learning_rate variations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.8, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 3, "min_child_weight": 1.0, "n_estimators": 1800, "reg_alpha": 0.0, "reg_lambda": 5.0, "subsample": 0.55},
+      "why": "History: more trees improved; try 1800 estimators",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.8, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 3, "min_child_weight": 1.0, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 4.5, "subsample": 0.55},
+      "why": "History: reg_lambda=5 best; try 4.5 nearby",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.8, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 3, "min_child_weight": 1.0, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 5.0, "subsample": 0.53},
+      "why": "History: subsample 0.55 best; try 0.53",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.8, "gamma": 0.0, "learning_rate": 0.32, "max_depth": 3, "min_child_weight": 1.0, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 5.0, "subsample": 0.55},
+      "why": "History: lr=0.3 best; try 0.32 slightly higher",
+      "source": "history"
+    }
+  ]
+}
+```

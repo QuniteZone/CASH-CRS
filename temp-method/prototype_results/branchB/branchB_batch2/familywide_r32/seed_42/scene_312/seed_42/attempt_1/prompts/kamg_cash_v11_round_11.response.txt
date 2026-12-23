@@ -1,0 +1,72 @@
+{
+  "analysis": "libsvm_svc dominates (best loss 0.2432). Focusing 3 configs on libsvm_svc refinement, 1 on lightgbm, 1 exploring passive_aggressive.",
+  "configs": [
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 150.0,
+        "gamma": 0.004,
+        "kernel": "rbf",
+        "max_iter": 2000,
+        "shrinking": "True",
+        "tol": 0.001
+      },
+      "why": "history: fine-tune gamma between best 0.003 and 0.005",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 120.0,
+        "gamma": 0.003,
+        "kernel": "rbf",
+        "max_iter": 2000,
+        "shrinking": "True",
+        "tol": 0.001
+      },
+      "why": "history: explore C between 100 and 150 at best gamma",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 150.0,
+        "gamma": 0.0025,
+        "kernel": "rbf",
+        "max_iter": 2000,
+        "shrinking": "True",
+        "tol": 0.001
+      },
+      "why": "history: probe lower gamma near best C=150",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5667,
+        "extra_trees": "True",
+        "learning_rate": 0.073,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 500,
+        "num_leaves": 150,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: more estimators with best lightgbm config",
+      "source": "history"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 1.0,
+        "loss": "hinge",
+        "max_iter": 5000
+      },
+      "why": "explore: untested family, linear model for 294 features",
+      "source": "explore"
+    }
+  ]
+}

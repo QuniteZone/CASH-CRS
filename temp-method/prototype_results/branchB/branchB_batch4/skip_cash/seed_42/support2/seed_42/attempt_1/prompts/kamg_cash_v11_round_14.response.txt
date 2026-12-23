@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4586). Exploring higher l2_leaf_reg, lower lr, and more iterations. Trying lightgbm and xgboost as alternatives.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 100, "l2_leaf_reg": 30.0, "learning_rate": 0.075},
+      "why": "History: l2=20 best; probing higher regularization",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 100, "l2_leaf_reg": 15.0, "learning_rate": 0.065},
+      "why": "History: lr=0.075 best; testing slightly lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 150, "l2_leaf_reg": 20.0, "learning_rate": 0.075},
+      "why": "History: combining best l2=20 with more iters",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.05, "max_depth": 6, "min_child_samples": 15, "n_estimators": 300, "num_leaves": 40, "reg_alpha": 0.01, "reg_lambda": 0.5, "subsample": 0.8},
+      "why": "Explore: lightgbm competitive; tuning lr up from 0.03",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.546, "gamma": 0, "learning_rate": 0.029, "max_depth": 15, "min_child_weight": 1.15, "n_estimators": 60, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.7},
+      "why": "Local: terrain says lower n_est and higher depth help",
+      "source": "local"
+    }
+  ]
+}
+```

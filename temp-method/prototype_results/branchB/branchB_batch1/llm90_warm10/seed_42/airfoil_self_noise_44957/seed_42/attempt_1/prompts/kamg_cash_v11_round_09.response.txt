@@ -1,0 +1,73 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.02). Refining l2_leaf_reg ~0.28 and lr ~0.019. Trying 2 catboost variants + 1 lightgbm + 2 new families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 233,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.0185
+      },
+      "why": "History: fine-tune around best l2=0.28, lr=0.019",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 233,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.26,
+        "learning_rate": 0.0195
+      },
+      "why": "History: explore between best l2=0.25 and 0.28",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "False",
+        "learning_rate": 0.01,
+        "max_depth": 9,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: lower lr from 0.02; common: lr 0.004-0.016 better",
+      "source": "common"
+    },
+    {
+      "model": "elastic_net",
+      "hyperparameters": {
+        "alpha": 0.5,
+        "fit_intercept": "True",
+        "l1_ratio": 0.5,
+        "max_iter": 5000,
+        "selection": "cyclic",
+        "tol": 0.0001
+      },
+      "why": "Explore: untested family, linear model for regression",
+      "source": "explore"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 1.0,
+        "average": "False",
+        "fit_intercept": "True",
+        "loss": "squared_epsilon_insensitive",
+        "max_iter": 5000,
+        "tol": 0.0001
+      },
+      "why": "Explore: untested family, online regression approach",
+      "source": "explore"
+    }
+  ]
+}

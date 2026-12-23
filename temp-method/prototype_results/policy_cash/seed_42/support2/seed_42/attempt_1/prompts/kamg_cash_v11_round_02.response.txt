@@ -1,0 +1,74 @@
+{
+  "analysis": "Catboost best (0.4586). Local terrain suggests xgboost depth up, fewer estimators. Exploring gradient_boosting.",
+  "source": "history",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 150,
+        "l2_leaf_reg": 12.0,
+        "learning_rate": 0.055
+      },
+      "why": "History: best catboost; push l2_reg up, lr down",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 200,
+        "l2_leaf_reg": 6.0,
+        "learning_rate": 0.045
+      },
+      "why": "History: explore depth 7 with lower lr, more iters",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.025,
+        "max_depth": 25,
+        "min_child_weight": 1.0,
+        "n_estimators": 60,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "Local: depth up, n_est down, subsample down",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.03,
+        "max_depth": 12,
+        "min_child_weight": 1.2,
+        "n_estimators": 70,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.7
+      },
+      "why": "Local: moderate depth up, fewer trees, subsample",
+      "source": "local"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "n_estimators": 200,
+        "subsample": 0.8,
+        "max_features": 0.5
+      },
+      "why": "Explore: untested family, boosting with subsample",
+      "source": "explore"
+    }
+  ]
+}

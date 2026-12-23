@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost best (0.5008), gradient_boosting close (0.4998). Refining both; exploring liblinear_svc.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 1100, "l2_leaf_reg": 0.25, "learning_rate": 0.048},
+     "why": "history: fine-tune around best catboost config",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 1400, "l2_leaf_reg": 0.15, "learning_rate": 0.042},
+     "why": "history: explore lower l2_reg with more iters",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"criterion": "friedman_mse", "learning_rate": 0.025, "loss": "log_loss", "max_depth": 6, "max_features": 1.0, "max_leaf_nodes": 31, "min_impurity_decrease": 0.0, "min_samples_leaf": 5, "min_samples_split": 2, "n_estimators": 1800, "subsample": 0.9},
+     "why": "history: best GB loss; try lower lr + more trees",
+     "source": "history"},
+    {"model": "gradient_boosting",
+     "hyperparameters": {"criterion": "friedman_mse", "learning_rate": 0.035, "loss": "log_loss", "max_depth": 7, "max_features": 1.0, "max_leaf_nodes": 31, "min_impurity_decrease": 0.0, "min_samples_leaf": 3, "min_samples_split": 2, "n_estimators": 1500, "subsample": 0.85},
+     "why": "history: explore deeper GB with smaller leaf",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.5, "dual": "False", "loss": "squared_hinge", "penalty": "l2"},
+     "why": "explore: untested linear family for diversity",
+     "source": "explore"}
+  ]
+}

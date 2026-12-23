@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MSE 159). Exploring lower l2_leaf_reg, slightly higher lr, and depth=3. Trying 2 unexplored families.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.05, "learning_rate": 0.05},
+     "why": "History: best at l2=0.1; try lower reg",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.1, "learning_rate": 0.06},
+     "why": "History: best lr=0.05; nudge slightly up",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 3, "iterations": 2000, "l2_leaf_reg": 0.1, "learning_rate": 0.05},
+     "why": "History: depth=2 best but try depth=3",
+     "source": "history"},
+    {"model": "adaboost",
+     "hyperparameters": {"learning_rate": 0.1, "loss": "square", "max_depth": 2, "n_estimators": 500},
+     "why": "Explore: untested family, square loss for regression",
+     "source": "explore"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 1, "epsilon": 0.001, "loss": "squared_epsilon_insensitive"},
+     "why": "Explore: untested linear SVR family",
+     "source": "explore"}
+  ]
+}

@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "Xgboost dominates (best loss 0.2284). Refining around best configs with common-knowledge n_estimators increase. Exploring lightgbm and random_forest.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.87,
+        "gamma": 0.03,
+        "learning_rate": 0.055,
+        "max_depth": 8,
+        "min_child_weight": 0.6,
+        "n_estimators": 800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.82
+      },
+      "why": "common: higher n_estimators helps; refine best region",
+      "source": "common"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.88,
+        "gamma": 0.02,
+        "learning_rate": 0.045,
+        "max_depth": 8,
+        "min_child_weight": 0.6,
+        "n_estimators": 700,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.83
+      },
+      "why": "history: interpolate trials 21/26/28 with more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.86,
+        "gamma": 0.04,
+        "learning_rate": 0.05,
+        "max_depth": 7,
+        "min_child_weight": 0.9,
+        "n_estimators": 600,
+        "reg_alpha": 0.02,
+        "reg_lambda": 1.5,
+        "subsample": 0.87
+      },
+      "why": "history: blend trial 22/28 params with more estimators",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 500,
+        "num_leaves": 63,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "explore: lightgbm underexplored; tune near xgb best",
+      "source": "explore"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "criterion": "entropy",
+        "max_depth": 15,
+        "max_features": 0.4,
+        "min_samples_leaf": 3,
+        "min_samples_split": 5,
+        "n_estimators": 500
+      },
+      "why": "explore: random_forest never tried; bagging diversity",
+      "source": "explore"
+    }
+  ]
+}
+```

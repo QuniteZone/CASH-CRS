@@ -1,0 +1,25 @@
+{
+  "analysis": "Ridge and linear_model dominate. Refining around best ridge (alpha~0.02) and linear_model (C~0.5-0.8, l1_ratio~0.25-0.35).",
+  "configs": [
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.019, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "history: fine-tune around best alpha=0.02",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.021, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "history: fine-tune around best alpha=0.02",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.55, "fit_intercept": "True", "l1_ratio": 0.28, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: refine between best C=0.5 and C=0.6",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.65, "fit_intercept": "True", "l1_ratio": 0.32, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: explore between C=0.6 and C=0.8",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.22, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: try lower l1_ratio near best C=0.5",
+     "source": "history"}
+  ]
+}

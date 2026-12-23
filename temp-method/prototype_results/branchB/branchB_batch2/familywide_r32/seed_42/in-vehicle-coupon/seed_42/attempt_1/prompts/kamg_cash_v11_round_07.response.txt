@@ -1,0 +1,75 @@
+```json
+{
+  "analysis": "Catboost has best loss (0.2347) and xgboost best accuracy. Focus on catboost tuning with lower l2_leaf_reg and lr, plus xgboost refinements.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 1500,
+        "l2_leaf_reg": 0.1,
+        "learning_rate": 0.04
+      },
+      "why": "history: lower l2_leaf_reg from best 0.3; common: supports lower reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1800,
+        "l2_leaf_reg": 0.2,
+        "learning_rate": 0.035
+      },
+      "why": "history: explore depth 5 with more iters, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.025
+      },
+      "why": "history: lower lr with more iterations for better convergence",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.045,
+        "max_depth": 10,
+        "min_child_weight": 1.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.5,
+        "subsample": 0.85
+      },
+      "why": "history: refine around best xgboost with slightly lower lr",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.88,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 11,
+        "min_child_weight": 1.0,
+        "n_estimators": 2000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "subsample": 0.88
+      },
+      "why": "history: explore colsample 0.88 and subsample 0.88",
+      "source": "history"
+    }
+  ]
+}
+```

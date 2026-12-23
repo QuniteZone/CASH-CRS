@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 17.13). Fine-tuning l2_leaf_reg and learning_rate around best. Exploring untried families.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.1, "learning_rate": 0.028},
+     "why": "history: fine-tune around best trial 73 (l2=3.1, lr=0.029)",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.05, "learning_rate": 0.027},
+     "why": "history: interpolate between best trials 73 and 81",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.15, "learning_rate": 0.028},
+     "why": "history: explore l2 slightly above best, lr near optimum",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.8, "learning_rate": 0.028},
+     "why": "history: explore lower l2 with lr near best",
+     "source": "history"},
+    {"model": "elastic_net",
+     "hyperparameters": {"alpha": 0.5, "l1_ratio": 0.3, "max_iter": 5000},
+     "why": "explore: untried linear family, moderate regularization",
+     "source": "explore"}
+  ]
+}
+```

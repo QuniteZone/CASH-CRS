@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "linear_model is best family (loss 0.2402). Refining C and trying l1 penalty. Exploring gradient_boosting and passive_aggressive.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.05, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: C=0.1 best; try lower C for more regularization",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.2, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: C=0.1 and 0.5 both good; try midpoint 0.2",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.1, "fit_intercept": "True", "max_iter": 5000, "penalty": "l1", "solver": "saga"},
+      "why": "history: l2 best; try l1 penalty for feature selection",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 3, "n_estimators": 200, "subsample": 0.8},
+      "why": "explore: untested family; moderate depth and subsample",
+      "source": "explore"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {"C": 0.1, "loss": "hinge", "max_iter": 5000},
+      "why": "explore: untested family; low C similar to best linear_model",
+      "source": "explore"
+    }
+  ]
+}
+```

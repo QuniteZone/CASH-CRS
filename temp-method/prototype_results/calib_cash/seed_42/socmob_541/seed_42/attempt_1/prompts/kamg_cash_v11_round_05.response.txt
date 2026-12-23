@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Extra_trees dominates (best MSE 291.2). Refining around max_features~0.6, n_estimators~20. Trying 2 other families.",
+  "configs": [
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.58, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 20},
+     "why": "History: best at mf=0.6,n=20; try mf=0.58",
+     "source": "history"},
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.6, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 22},
+     "why": "History: best at mf=0.6,n=20; try n=22",
+     "source": "history"},
+    {"model": "extra_trees",
+     "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.63, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 20},
+     "why": "History: best at mf=0.62; try mf=0.63",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 0.001, "hidden_layer_depth": 2, "learning_rate_init": 0.005, "max_iter": 500, "num_nodes_per_layer": 64},
+     "why": "Explore: untried family, moderate net for 5 features",
+     "source": "explore"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.5, "fit_intercept": "True", "solver": "auto"},
+     "why": "Explore: untried linear model, low alpha",
+     "source": "explore"}
+  ]
+}
+```

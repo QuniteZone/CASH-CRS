@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model (elasticnet, C=0.5, low l1_ratio) and lda are best families. Refining around best configs; exploring libsvm_svc.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.003, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: fine-tune l1_ratio near best 0.001-0.01",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.01, "max_iter": 5000, "penalty": "elasticnet", "solver": "lbfgs"},
+     "why": "history: try lbfgs solver vs saga for same params",
+     "source": "history"},
+    {"model": "lda",
+     "hyperparameters": {"shrinkage": "auto", "tol": 0.0001},
+     "why": "history: auto shrinkage untested with tight tol",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 1, "kernel": "rbf", "gamma": 0.01, "max_iter": 5000},
+     "why": "explore: rbf kernel with tuned gamma untested",
+     "source": "explore"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.5, "fit_intercept": "True", "l1_ratio": 0.01, "max_iter": 5000, "penalty": "elasticnet", "solver": "newton-cholesky"},
+     "why": "history: try newton-cholesky solver variant",
+     "source": "history"}
+  ]
+}

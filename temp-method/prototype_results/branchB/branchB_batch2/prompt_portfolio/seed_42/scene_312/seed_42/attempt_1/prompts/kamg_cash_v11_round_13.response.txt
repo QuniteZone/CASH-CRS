@@ -1,0 +1,81 @@
+{
+  "analysis": "XGBoost dominates history (best loss 0.0958). Refining around best config (lr=0.015, depth=3, colsample=0.55, reg_alpha=0.05).",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.015,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.05,
+        "reg_lambda": 1.0,
+        "subsample": 0.6
+      },
+      "why": "History: best config with subsample 0.6 tweak",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.015,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.03,
+        "reg_lambda": 1.0,
+        "subsample": 0.65
+      },
+      "why": "History: lower reg_alpha from best config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.012,
+        "max_depth": 3,
+        "min_child_weight": 1.0,
+        "n_estimators": 1000,
+        "reg_alpha": 0.05,
+        "reg_lambda": 1.0,
+        "subsample": 0.65
+      },
+      "why": "History: slightly lower lr around best config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0.0,
+        "learning_rate": 0.015,
+        "max_depth": 3,
+        "min_child_weight": 1.2,
+        "n_estimators": 1000,
+        "reg_alpha": 0.05,
+        "reg_lambda": 1.0,
+        "subsample": 0.65
+      },
+      "why": "History: min_child_weight 1.2 between 1.0 and 1.5",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 3,
+        "iterations": 1000,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.015
+      },
+      "why": "History: catboost best at depth=3; tune lr",
+      "source": "history"
+    }
+  ]
+}

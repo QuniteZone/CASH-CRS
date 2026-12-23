@@ -1,0 +1,88 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.2518). Refining around trial 68: lower LR, more estimators, subsample tuning. Exploring xgboost and extra_trees.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.02,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 800,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.7,
+        "subsample_freq": 1
+      },
+      "why": "History: lower LR from best trial 68, more estimators",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 800,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.6,
+        "subsample_freq": 1
+      },
+      "why": "History: best config with lower subsample for diversity",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.5,
+        "extra_trees": "True",
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 600,
+        "num_leaves": 211,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.7,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.4
+      },
+      "why": "History: best config with lower colsample_bytree",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "learning_rate": 0.03,
+        "max_depth": 6,
+        "n_estimators": 600,
+        "colsample_bytree": 0.5,
+        "subsample": 0.7,
+        "min_child_weight": 3,
+        "reg_lambda": 1.0
+      },
+      "why": "Explore: xgboost with params mirroring best lightgbm",
+      "source": "explore"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "n_estimators": 500,
+        "max_depth": -1,
+        "max_features": 0.5,
+        "min_samples_leaf": 5,
+        "bootstrap": "True"
+      },
+      "why": "Explore: extra_trees with high leaf count, untested depth",
+      "source": "explore"
+    }
+  ]
+}
+```

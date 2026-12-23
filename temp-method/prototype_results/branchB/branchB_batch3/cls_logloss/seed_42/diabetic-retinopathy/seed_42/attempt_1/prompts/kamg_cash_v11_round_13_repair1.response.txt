@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.4855). Refining C around 0.244 and trying newton-cholesky solver; exploring liblinear_svc and ridge.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.243, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C between 0.242 and 0.244",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.246, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C above best 0.244",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.244, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: best C with untested newton-cholesky",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.22, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: explore C below tested range for liblinear",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.1, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "history: explore lower alpha for ridge",
+     "source": "history"}
+  ]
+}
+```

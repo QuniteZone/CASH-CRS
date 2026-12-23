@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Best families: sgd (loss 0.5418) and lda (loss 0.5703). Refining sgd around best config; exploring linear_model and liblinear_svc.",
+  "configs": [
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.0005, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.01},
+      "why": "history: refine alpha lower from best sgd config",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.001, "average": "False", "eta0": 0.005, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.01},
+      "why": "history: try lower eta0 around best sgd config",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.001, "average": "False", "eta0": 0.02, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.01},
+      "why": "history: try higher eta0 around best sgd config",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 1, "fit_intercept": "True", "l1_ratio": 0.15, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "explore: untested linear model with elasticnet",
+      "source": "explore"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 1, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+      "why": "explore: untested liblinear_svc family",
+      "source": "explore"
+    }
+  ]
+}
+```

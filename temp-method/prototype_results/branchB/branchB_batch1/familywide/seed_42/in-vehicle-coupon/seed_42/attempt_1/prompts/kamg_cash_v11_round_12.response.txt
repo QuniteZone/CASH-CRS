@@ -1,0 +1,86 @@
+{
+  "analysis": "Lightgbm (trial 68) and xgboost (trial 79) dominate. Terrain says all single-param moves from best are worse. Exploring nearby multi-param combos and untested families.",
+  "configs": [
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 400,
+        "num_leaves": 90,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.7,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: refine best lgbm, num_leaves 90 untested at lr=0.06",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 350,
+        "num_leaves": 100,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.6,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "History: lower reg_lambda from 0.7, fewer trees to reduce overfit",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_weight": 0.5,
+        "n_estimators": 1100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.85
+      },
+      "why": "History: more trees (1100) since 900>800>500 trend; untested",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 400,
+        "num_leaves": 100,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.7,
+        "subsample": 0.85,
+        "subsample_freq": 1,
+        "min_child_samples": 40
+      },
+      "why": "History: exact best config but with extra_trees True untested here",
+      "source": "history"
+    },
+    {
+      "model": "bernoulli_nb",
+      "hyperparameters": {
+        "alpha": 1,
+        "binarize": 0,
+        "fit_prior": "True"
+      },
+      "why": "Explore: bernoulli_nb never tested; simple baseline for 25 features",
+      "source": "explore"
+    }
+  ]
+}

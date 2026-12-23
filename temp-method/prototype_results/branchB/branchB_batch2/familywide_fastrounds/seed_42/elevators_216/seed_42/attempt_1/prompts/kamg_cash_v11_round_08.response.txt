@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (26 evals, best MAE 0.0015). Refining around best configs; 2 exploratory slots for untried families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 160, "depth": 7, "iterations": 1700, "l2_leaf_reg": 3.7, "learning_rate": 0.033},
+      "why": "History: refine best trial 53 with more iters, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 155, "depth": 7, "iterations": 1650, "l2_leaf_reg": 3.4, "learning_rate": 0.032},
+      "why": "History: refine trial 55/57 region, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 170, "depth": 7, "iterations": 1800, "l2_leaf_reg": 4.0, "learning_rate": 0.030},
+      "why": "History: explore higher iters near best depth=7",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"n_estimators": 1000, "max_depth": 20, "max_features": 0.5, "min_samples_leaf": 3, "bootstrap": "True"},
+      "why": "Explore: extra_trees tied best loss, untested config",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"hidden_layer_depth": 3, "num_nodes_per_layer": 256, "learning_rate_init": 0.001, "max_iter": 500, "activation": "relu", "alpha": 0.0001},
+      "why": "Explore: untried family, deep net for tabular regression",
+      "source": "explore"
+    }
+  ]
+}

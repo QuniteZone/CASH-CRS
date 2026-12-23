@@ -1,0 +1,81 @@
+```json
+{
+  "analysis": "xgboost dominates (best loss 0.0963). extra_trees close. Refining xgboost around best trial 12/31, plus 2 exploratory families.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.065,
+        "max_depth": 5,
+        "min_child_weight": 1.3,
+        "n_estimators": 200,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.95
+      },
+      "why": "history: refine best trial 12/31 with more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "gamma": 0.0,
+        "learning_rate": 0.055,
+        "max_depth": 4,
+        "min_child_weight": 1.5,
+        "n_estimators": 300,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.2,
+        "subsample": 0.9
+      },
+      "why": "history: explore depth 4 with moderate regularization",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.07,
+        "max_depth": 5,
+        "min_child_weight": 1.0,
+        "n_estimators": 150,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.8,
+        "subsample": 0.9
+      },
+      "why": "history: lower min_child_weight, slightly higher lr",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "entropy",
+        "max_features": 0.8,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 5,
+        "n_estimators": 2000
+      },
+      "why": "history: refine best extra_trees with more trees",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "n_estimators": 500,
+        "subsample": 0.9,
+        "validation_fraction": 0.15
+      },
+      "why": "explore: untested family, similar setup to xgboost",
+      "source": "explore"
+    }
+  ]
+}
+```

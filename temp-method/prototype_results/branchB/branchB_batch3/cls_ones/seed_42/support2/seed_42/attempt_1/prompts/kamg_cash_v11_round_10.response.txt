@@ -1,0 +1,77 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4589-0.4601). Refining around best region: depth=6, lr~0.075-0.08, l2~4-5, iter~75-95. Trying xgboost with terrain-guided depth increase.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 85,
+        "l2_leaf_reg": 4.5,
+        "learning_rate": 0.077
+      },
+      "why": "history: fine-tune around best lr=0.078, l2=4.0-4.5 region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 90,
+        "l2_leaf_reg": 4.3,
+        "learning_rate": 0.079
+      },
+      "why": "history: interpolate between trials 68 and 58",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 80,
+        "l2_leaf_reg": 4.0,
+        "learning_rate": 0.082
+      },
+      "why": "history: explore l2=4.0 with slightly higher lr",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.55,
+        "gamma": 0,
+        "learning_rate": 0.02,
+        "max_depth": 25,
+        "min_child_weight": 1.15,
+        "n_estimators": 150,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.7
+      },
+      "why": "local: terrain says raise depth to [23,50] is better",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "extra_trees": "True",
+        "learning_rate": 0.04,
+        "max_depth": 6,
+        "min_child_samples": 15,
+        "n_estimators": 300,
+        "num_leaves": 50,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: explore more leaves and trees for lightgbm",
+      "source": "history"
+    }
+  ]
+}
+```

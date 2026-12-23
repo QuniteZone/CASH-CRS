@@ -1,0 +1,71 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 17.17). Refining around lr=0.035-0.04, l2=2.5-3, depth=10, iter=1500-2000. Trying 2 catboost variants and 1 xgboost exploration.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 1600,
+        "l2_leaf_reg": 2.8,
+        "learning_rate": 0.038
+      },
+      "why": "Fine-tune around best: lr=0.038, l2=2.8, iter=1600",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 1800,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.035
+      },
+      "why": "Explore lr=0.035 with l2=3, iter=1800",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.035
+      },
+      "why": "Try lower l2=2 with lr=0.035, iter=2000",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 1700,
+        "l2_leaf_reg": 2.5,
+        "learning_rate": 0.042
+      },
+      "why": "Slightly higher lr=0.042, l2=2.5, iter=1700",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.1,
+        "learning_rate": 0.03,
+        "max_depth": 8,
+        "min_child_weight": 3,
+        "n_estimators": 1500,
+        "reg_alpha": 0.1,
+        "reg_lambda": 2,
+        "subsample": 0.8
+      },
+      "why": "Explore xgboost with tuned regularization",
+      "source": "explore"
+    }
+  ]
+}
+```

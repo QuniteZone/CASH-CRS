@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "libsvm_svc is best family (loss 0.246). Exploring C/gamma neighborhood. Lightgbm terrain suggests higher min_child_samples.",
+  "configs": [
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 150.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 2000, "shrinking": "True", "tol": 0.001},
+     "why": "history: interpolate between best C=100/g=0.005 and C=200/g=0.002",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 100.0, "gamma": 0.008, "kernel": "rbf", "max_iter": 2000, "shrinking": "True", "tol": 0.001},
+     "why": "history: best C=100, explore higher gamma beyond 0.005",
+     "source": "history"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 50.0, "gamma": 0.005, "kernel": "rbf", "max_iter": 2000, "shrinking": "True", "tol": 0.001},
+     "why": "history: explore lower C with best gamma=0.005",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.5667, "extra_trees": "True", "learning_rate": 0.073, "max_depth": -1, "min_child_samples": 30, "n_estimators": 300, "num_leaves": 150, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.8, "subsample_freq": 1},
+     "why": "local: terrain says raise min_child_samples to [24,69)",
+     "source": "local"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 200.0, "gamma": 0.005, "kernel": "rbf", "max_iter": 2000, "shrinking": "True", "tol": 0.001},
+     "why": "history: combine C=200 (trial72) with best gamma=0.005",
+     "source": "history"}
+  ]
+}
+```

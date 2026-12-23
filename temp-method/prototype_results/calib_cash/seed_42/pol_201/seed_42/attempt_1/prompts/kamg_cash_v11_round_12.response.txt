@@ -1,0 +1,74 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 16.74). Fine-tune l2_leaf_reg and learning_rate around best; explore lightgbm and hist_gradient_boosting.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 7.0,
+        "learning_rate": 0.047
+      },
+      "why": "History: best l2=7, lr=0.05; try lr=0.047",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 6.0,
+        "learning_rate": 0.048
+      },
+      "why": "History: l2=6,lr=0.05 gave 16.89; try lr=0.048",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 7.5,
+        "learning_rate": 0.048
+      },
+      "why": "History: l2=7.5,lr=0.051 gave 17.08; try lr=0.048",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "n_estimators": 2000,
+        "num_leaves": 63,
+        "min_child_samples": 10,
+        "colsample_bytree": 0.8,
+        "subsample": 0.8,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0
+      },
+      "why": "Explore: lightgbm underexplored; tune for regression",
+      "source": "explore"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 10,
+        "max_iter": 2000,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 5,
+        "l2_regularization": 1.0,
+        "max_bins": 255,
+        "n_iter_no_change": 20
+      },
+      "why": "Explore: hgb only 1 eval; tune with regularization",
+      "source": "explore"
+    }
+  ]
+}
+```

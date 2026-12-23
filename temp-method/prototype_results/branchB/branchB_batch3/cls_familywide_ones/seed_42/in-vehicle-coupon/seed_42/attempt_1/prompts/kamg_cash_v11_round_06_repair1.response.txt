@@ -1,0 +1,81 @@
+```json
+{
+  "analysis": "Xgboost best (loss 0.2312). Terrain suggests raising max_depth to [10,23). CatBoost has low loss. Exploring xgboost depth increase, catboost variations, and lightgbm tweaks.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.08,
+        "max_depth": 10,
+        "min_child_weight": 0.6,
+        "n_estimators": 800,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says raise max_depth to [10,23) is better",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.08,
+        "max_depth": 11,
+        "min_child_weight": 0.6,
+        "n_estimators": 800,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.9
+      },
+      "why": "local: terrain says raise max_depth to [10,23) is better",
+      "source": "local"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1000,
+        "l2_leaf_reg": 1,
+        "learning_rate": 0.05
+      },
+      "why": "history: catboost loss 0.5030; try intermediate iterations",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 1000,
+        "l2_leaf_reg": 1,
+        "learning_rate": 0.05
+      },
+      "why": "history: catboost depth 6 had loss 0.5030; try more iters",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.0825,
+        "max_depth": -1,
+        "min_child_samples": 34,
+        "n_estimators": 800,
+        "num_leaves": 116,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1,
+        "subsample": 1,
+        "subsample_freq": 1
+      },
+      "why": "history: lightgbm best loss 0.5730; try 800 estimators",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 16.74). Fine-tuning l2_leaf_reg and learning_rate around best config; exploring extra_trees and lightgbm.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 7.0, "learning_rate": 0.049},
+      "why": "History: best l2=7, lr=0.05; try lr=0.049",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 6.8, "learning_rate": 0.05},
+      "why": "History: fine-tune l2 between 6.5 and 7.0",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 7.2, "learning_rate": 0.049},
+      "why": "History: explore l2 slightly above 7 with lr=0.049",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.75, "max_leaf_nodes": 18704, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 2000},
+      "why": "History: 2nd best family; try more trees",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 10, "n_estimators": 2000, "num_leaves": 63, "subsample": 0.8, "colsample_bytree": 0.8},
+      "why": "Explore: lightgbm underperformed but untuned",
+      "source": "explore"
+    }
+  ]
+}
+```

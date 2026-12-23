@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "linear_model dominates (best loss 0.4856, C~0.21-0.25). Refining C around optimum and trying newton-cg solver variants.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+     "why": "history: C=0.24 best with newton-cholesky; try newton-cg",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.26, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+     "why": "history: C=0.26 near optimum; test with newton-cg",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.22, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "sag"},
+     "why": "history: C=0.22 optimal; explore sag solver",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.23, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+     "why": "history: C=0.23 tied best; try newton-cg solver",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.25, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky", "l1_ratio": 0.05},
+     "why": "explore: small l1_ratio with elasticnet near best C",
+     "source": "explore"}
+  ]
+}
+```

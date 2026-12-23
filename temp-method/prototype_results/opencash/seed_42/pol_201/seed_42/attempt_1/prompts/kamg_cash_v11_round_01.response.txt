@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost (26.21) and random_forest (31.43) lead. Exploring catboost variants and RF improvements; trying hist_gradient_boosting.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 7, "iterations": 1000, "l2_leaf_reg": 8.45, "learning_rate": 0.05},
+      "why": "history: best config; lower lr + more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 5, "iterations": 800, "l2_leaf_reg": 5.0, "learning_rate": 0.06},
+      "why": "history: explore lower depth/reg around best",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {"bootstrap": "True", "criterion": "squared_error", "max_features": 0.5, "n_estimators": 500, "min_samples_leaf": 1, "min_samples_split": 2},
+      "why": "history: best RF config with more trees",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {"bootstrap": "True", "criterion": "squared_error", "max_features": 0.3, "n_estimators": 200, "min_samples_leaf": 1, "min_samples_split": 5},
+      "why": "history: explore lower max_features, deeper splits",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.05, "max_iter": 500, "max_depth": 5, "max_leaf_nodes": 31, "min_samples_leaf": 20, "l2_regularization": 1.0},
+      "why": "explore: untested family, boosting may help",
+      "source": "explore"
+    }
+  ]
+}

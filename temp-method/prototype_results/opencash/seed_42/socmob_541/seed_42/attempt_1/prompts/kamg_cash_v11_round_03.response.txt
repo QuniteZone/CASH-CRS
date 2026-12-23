@@ -1,0 +1,25 @@
+{
+  "analysis": "Xgboost dominates (best MSE 266). Refining around lr=0.4, depth=2, subsample=0.5. Trying lightgbm and mlp as new families.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.35, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 1200, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "History: lr=0.4 best; fine-tune lr and n_estimators",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.4, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.55},
+     "why": "History: best config with slight subsample bump",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.4, "max_depth": 2, "min_child_weight": 0.5, "n_estimators": 1000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "History: explore lower min_child_weight",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 1.0, "learning_rate": 0.05, "max_depth": 2, "min_child_samples": 5, "n_estimators": 1000, "num_leaves": 8, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "Explore: shallow trees mirroring xgboost success",
+     "source": "explore"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 0.001, "hidden_layer_depth": 2, "learning_rate_init": 0.005, "max_iter": 500, "num_nodes_per_layer": 64},
+     "why": "Explore: untried family, moderate network",
+     "source": "explore"}
+  ]
+}

@@ -1,0 +1,76 @@
+```json
+{
+  "analysis": "Catboost (best MSE 26.21) and extra_trees (best MSE 26.38) dominate. Refining around best configs; exploring lightgbm with tuned params.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 7,
+        "iterations": 800,
+        "l2_leaf_reg": 8.45,
+        "learning_rate": 0.06
+      },
+      "why": "History: interpolate between best trials 6 and 36",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 8,
+        "iterations": 750,
+        "l2_leaf_reg": 7.0,
+        "learning_rate": 0.055
+      },
+      "why": "History: explore depth 8 with lower reg near best",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 1.0,
+        "max_leaf_nodes": 18704,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 750
+      },
+      "why": "History: try n_estimators between 500 and 1000",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 1.0,
+        "max_leaf_nodes": 18704,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "n_estimators": 500
+      },
+      "why": "History: test min_samples_leaf=2 for regularization",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 7,
+        "n_estimators": 800,
+        "num_leaves": 63,
+        "colsample_bytree": 0.8,
+        "subsample": 0.8,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0
+      },
+      "why": "Explore: lightgbm underperformed with defaults; try tuned",
+      "source": "explore"
+    }
+  ]
+}
+```

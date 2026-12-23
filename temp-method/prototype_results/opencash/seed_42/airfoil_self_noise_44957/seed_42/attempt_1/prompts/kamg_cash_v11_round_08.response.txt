@@ -1,0 +1,69 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.17). Refining around lr=0.015, l2=0.5, depth=10, high iters. Trying 2 catboost variants + 1 lightgbm + 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 1900,
+        "l2_leaf_reg": 0.48,
+        "learning_rate": 0.014
+      },
+      "why": "History: refine best region lr~0.014, l2~0.48",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 1850,
+        "l2_leaf_reg": 0.52,
+        "learning_rate": 0.013
+      },
+      "why": "History: slightly lower lr with more iters",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.01,
+        "max_depth": 10,
+        "min_child_samples": 5,
+        "n_estimators": 1800,
+        "num_leaves": 80,
+        "reg_alpha": 0.01,
+        "reg_lambda": 0.5,
+        "subsample": 0.9
+      },
+      "why": "History: lightgbm best 3.56; tune toward catboost style",
+      "source": "history"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "loss": "square",
+        "max_depth": 3,
+        "n_estimators": 500
+      },
+      "why": "Explore: untested family, square loss for regression",
+      "source": "explore"
+    },
+    {
+      "model": "elastic_net",
+      "hyperparameters": {
+        "alpha": 0.5,
+        "fit_intercept": "True",
+        "l1_ratio": 0.3,
+        "max_iter": 5000,
+        "selection": "cyclic"
+      },
+      "why": "Explore: untested linear family, moderate regularization",
+      "source": "explore"
+    }
+  ]
+}

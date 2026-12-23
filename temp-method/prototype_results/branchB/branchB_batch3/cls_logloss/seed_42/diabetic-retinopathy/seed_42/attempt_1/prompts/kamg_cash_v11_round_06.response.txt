@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "linear_model dominates history (best loss 0.2358). Refining C around 0.22-0.25 with l2/lbfgs; exploring catboost and extra_trees.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.23, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C between best 0.22 and 0.25",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best region 0.22-0.25",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.25, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+     "why": "history: best C=0.25 with alt solver newton-cg",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"depth": 4, "iterations": 500, "learning_rate": 0.03, "l2_leaf_reg": 5},
+     "why": "history: 2nd best family; tune depth/lr/iter",
+     "source": "history"},
+    {"model": "extra_trees",
+     "hyperparameters": {"n_estimators": 500, "max_depth": 15, "max_features": 0.3, "min_samples_leaf": 5},
+     "why": "history: 3rd best family; deeper trees, more estimators",
+     "source": "history"}
+  ]
+}
+```

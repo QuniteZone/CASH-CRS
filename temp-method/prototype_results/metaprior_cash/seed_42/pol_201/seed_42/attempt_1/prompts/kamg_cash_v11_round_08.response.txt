@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MSE 17.19). Refining around best config: lr~0.027-0.03, l2_reg~2-3, depth=10. Exploring xgboost and mlp.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.8, "learning_rate": 0.027},
+     "why": "history: fine-tune lr and l2_reg around best trial 53",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.5, "learning_rate": 0.028},
+     "why": "history: explore l2_reg slightly above best, lr near 0.03",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.0, "learning_rate": 0.028},
+     "why": "history: l2_reg=2.0 was close, try lr=0.028",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.8, "gamma": 0, "learning_rate": 0.025, "max_depth": 10, "min_child_weight": 2, "n_estimators": 2000, "reg_alpha": 0, "reg_lambda": 3, "subsample": 0.8},
+     "why": "history: xgboost best=28.8; try lower lr to close gap",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 0.001, "hidden_layer_depth": 3, "learning_rate_init": 0.001, "max_iter": 500, "num_nodes_per_layer": 128},
+     "why": "explore: untried family, moderate MLP for tabular regression",
+     "source": "explore"}
+  ]
+}

@@ -1,0 +1,75 @@
+```json
+{
+  "analysis": "Catboost (best loss 0.2284) and xgboost (0.2312) dominate. Exploring catboost refinements around trial 64 and xgboost variations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 1500,
+        "l2_leaf_reg": 0.2,
+        "learning_rate": 0.04
+      },
+      "why": "history: extend best catboost with more iters, lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 1000,
+        "l2_leaf_reg": 0.15,
+        "learning_rate": 0.05
+      },
+      "why": "history: try deeper tree and lower reg around best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 1200,
+        "l2_leaf_reg": 0.3,
+        "learning_rate": 0.045
+      },
+      "why": "history: fine-tune lr and reg near best config",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0,
+        "learning_rate": 0.07,
+        "max_depth": 9,
+        "min_child_weight": 0.6,
+        "n_estimators": 1000,
+        "reg_alpha": 0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "history: lower lr with more trees from best xgb",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.93,
+        "gamma": 0,
+        "learning_rate": 0.08,
+        "max_depth": 8,
+        "min_child_weight": 0.5,
+        "n_estimators": 900,
+        "reg_alpha": 0,
+        "reg_lambda": 1.0,
+        "subsample": 0.88
+      },
+      "why": "history: explore slightly different depth/subsample",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best MSE 19.56). Exploring depth 10, lower l2_reg, and lower lr around best config. Trying 2 new families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1000, "l2_leaf_reg": 3.0, "learning_rate": 0.05},
+      "why": "History: depth 9>8>7; try depth 10",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 9, "iterations": 1500, "l2_leaf_reg": 2.0, "learning_rate": 0.04},
+      "why": "History: l2=2 helped at depth 8; try at 9",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 9, "iterations": 2000, "l2_leaf_reg": 3.0, "learning_rate": 0.03},
+      "why": "History: lower lr+more iters helped; try at depth 9",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {"n_estimators": 1000, "max_depth": 20, "max_features": 0.5, "min_samples_leaf": 1},
+      "why": "Explore: RF best 30.8; try deeper trees",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"hidden_layer_depth": 3, "num_nodes_per_layer": 128, "learning_rate_init": 0.001, "max_iter": 500, "alpha": 0.001},
+      "why": "Explore: MLP untried; 48 numeric features",
+      "source": "explore"
+    }
+  ]
+}

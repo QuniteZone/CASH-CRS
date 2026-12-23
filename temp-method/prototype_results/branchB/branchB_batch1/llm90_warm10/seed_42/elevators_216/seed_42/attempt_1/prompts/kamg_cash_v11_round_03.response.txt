@@ -1,0 +1,78 @@
+{
+  "analysis": "XGBoost dominates (best MAE 0.0016). Refining around best trial 17. CatBoost trial 19 also strong. Exploring hist_gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.76,
+        "gamma": 0.0,
+        "learning_rate": 0.016,
+        "max_depth": 11,
+        "min_child_weight": 14,
+        "n_estimators": 1200,
+        "reg_alpha": 0.003,
+        "reg_lambda": 1.8,
+        "subsample": 0.53
+      },
+      "why": "History: fine-tune around best trial 17 params",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.79,
+        "gamma": 0.0,
+        "learning_rate": 0.022,
+        "max_depth": 10,
+        "min_child_weight": 13,
+        "n_estimators": 1050,
+        "reg_alpha": 0.001,
+        "reg_lambda": 1.6,
+        "subsample": 0.50
+      },
+      "why": "History: explore between trials 13 and 17",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.74,
+        "gamma": 0.0,
+        "learning_rate": 0.014,
+        "max_depth": 12,
+        "min_child_weight": 17,
+        "n_estimators": 1350,
+        "reg_alpha": 0.004,
+        "reg_lambda": 2.1,
+        "subsample": 0.56
+      },
+      "why": "History: interpolate trials 16 and 18",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 8,
+        "iterations": 1000,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.015
+      },
+      "why": "History: extend best catboost trial 19 deeper",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.02,
+        "max_depth": 10,
+        "max_iter": 1000,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0
+      },
+      "why": "Explore: untried family, boosting approach",
+      "source": "explore"
+    }
+  ]
+}

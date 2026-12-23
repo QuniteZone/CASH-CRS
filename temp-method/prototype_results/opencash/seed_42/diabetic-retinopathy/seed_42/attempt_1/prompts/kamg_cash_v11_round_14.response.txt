@@ -1,0 +1,35 @@
+{
+  "analysis": "linear_model dominates (best loss 0.2533). 3 configs refine elasticnet/l2 around best; 2 explore untested families.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 32.0, "fit_intercept": "True", "l1_ratio": 0.55, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: refine l1_ratio between 0.5 and 0.6 around best",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 16.0, "fit_intercept": "True", "l1_ratio": 0.65, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: explore lower C with best l1_ratio=0.65",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 64.0, "fit_intercept": "True", "l1_ratio": 0.6, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: explore higher C with l1_ratio=0.6",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"bootstrap": "True", "criterion": "entropy", "max_depth": 15, "max_features": 0.3, "min_samples_leaf": 5, "n_estimators": 500},
+      "why": "explore: deeper extra_trees with entropy, untested combo",
+      "source": "explore"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {"criterion": "entropy", "max_depth": 20, "max_features": 0.3, "min_samples_leaf": 3, "n_estimators": 500},
+      "why": "explore: deeper RF with entropy, untested combo",
+      "source": "explore"
+    }
+  ]
+}

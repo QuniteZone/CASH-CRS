@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Lightgbm dominates (best loss 0.0959). Exploring n_estimators, num_leaves, and learning_rate variations around best config. Xgboost and catboost as secondary families.",
+  "configs": [
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 1.0, "extra_trees": "False", "learning_rate": 0.038, "max_depth": 4, "min_child_samples": 25, "n_estimators": 300, "num_leaves": 23, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.8, "subsample_freq": 1},
+     "why": "history: fewer trees may improve loss on imbalanced data",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 1.0, "extra_trees": "False", "learning_rate": 0.038, "max_depth": 4, "min_child_samples": 25, "n_estimators": 550, "num_leaves": 20, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.8, "subsample_freq": 1},
+     "why": "history: num_leaves=20 tested well earlier; try with best config",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 1.0, "extra_trees": "False", "learning_rate": 0.035, "max_depth": 4, "min_child_samples": 25, "n_estimators": 550, "num_leaves": 23, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.8, "subsample_freq": 1},
+     "why": "history: lr=0.035 close to best; fine-tune around 0.038",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.8, "gamma": 0.05, "learning_rate": 0.03, "max_depth": 4, "min_child_weight": 2.0, "n_estimators": 700, "reg_alpha": 0.0, "reg_lambda": 5.0, "subsample": 0.8},
+     "why": "history: xgboost second best family; tune n_estimators",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 200, "depth": 5, "iterations": 700, "l2_leaf_reg": 1.0, "learning_rate": 0.01},
+     "why": "history: catboost competitive; lower lr may help",
+     "source": "history"}
+  ]
+}
+```

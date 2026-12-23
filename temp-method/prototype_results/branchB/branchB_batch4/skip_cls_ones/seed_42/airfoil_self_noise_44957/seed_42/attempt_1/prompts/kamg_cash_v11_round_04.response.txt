@@ -1,0 +1,61 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.26). Refining around best config with depth/iterations/l2 tweaks; trying 2 new families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 230,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.6,
+        "learning_rate": 0.015
+      },
+      "why": "History: best config with lower l2_leaf_reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 235,
+        "depth": 9,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.9,
+        "learning_rate": 0.014
+      },
+      "why": "History: fine-tune lr and l2 around best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 225,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.7,
+        "learning_rate": 0.013
+      },
+      "why": "History: depth 10 with max iterations",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "n_estimators": 1000,
+        "max_depth": 20,
+        "max_features": 0.5,
+        "min_samples_leaf": 2
+      },
+      "why": "Explore: RF best 5.17, try deeper trees",
+      "source": "explore"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "fit_intercept": true
+      },
+      "why": "Explore: linear baseline on 5-feature data",
+      "source": "explore"
+    }
+  ]
+}

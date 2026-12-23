@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MSE 156). Refining around best config: lower l2_leaf_reg, fine-tune lr. Exploring untried families.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.1, "learning_rate": 0.05},
+     "why": "History: best at l2=0.15; try lower l2_leaf_reg",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.12, "learning_rate": 0.048},
+     "why": "History: fine-tune lr slightly lower near best",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.08, "learning_rate": 0.052},
+     "why": "History: explore lower l2 with slightly higher lr",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.15, "learning_rate": 0.045},
+     "why": "History: keep best l2=0.15, lower lr to 0.045",
+     "source": "history"},
+    {"model": "decision_tree",
+     "hyperparameters": {"criterion": "squared_error", "max_depth": 3, "max_features": 1, "max_leaf_nodes": 15, "min_samples_leaf": 5, "min_samples_split": 2},
+     "why": "Explore: untried family, shallow tree for small data",
+     "source": "explore"}
+  ]
+}

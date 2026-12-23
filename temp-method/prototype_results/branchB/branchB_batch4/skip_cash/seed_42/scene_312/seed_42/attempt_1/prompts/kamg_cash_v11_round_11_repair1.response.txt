@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "MLP best (0.0979); lightgbm 2nd (0.1021). Terrain: raise colsample_bytree, lower lr for lightgbm. Explore MLP lr and libsvm_svc.",
+  "configs": [
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 1e-06, "early_stopping": "train", "hidden_layer_depth": 2, "learning_rate_init": 0.005, "max_iter": 800, "num_nodes_per_layer": 192},
+     "why": "History: best config; try longer training",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 1e-06, "early_stopping": "train", "hidden_layer_depth": 2, "learning_rate_init": 0.005, "max_iter": 500, "num_nodes_per_layer": 176},
+     "why": "History: best config; try intermediate width",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.65, "extra_trees": "True", "learning_rate": 0.005, "max_depth": -1, "min_child_samples": 30, "n_estimators": 1000, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0},
+     "why": "Local: raise colsample, lower lr; more trees",
+     "source": "local"},
+    {"model": "libsvm_svc",
+     "hyperparameters": {"C": 10.0, "gamma": 0.0005, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.0001},
+     "why": "History: best libsvm; tune gamma and tol",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.65, "extra_trees": "True", "learning_rate": 0.015, "max_depth": -1, "min_child_samples": 30, "n_estimators": 800, "num_leaves": 211, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0},
+     "why": "Local: raise colsample; lr between tested vals",
+     "source": "local"}
+  ]
+}
+```

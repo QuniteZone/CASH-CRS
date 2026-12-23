@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates (best loss 0.4855 at C~0.24). Refining C around optimum; exploring liblinear_svc and ridge as alternatives.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.237, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best 0.24",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.241, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best 0.24",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cholesky"},
+     "why": "history: try newton-cholesky at best C",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.5, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: explore liblinear_svc with tuned C",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.5, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "explore: ridge with lower alpha for regularization",
+     "source": "explore"}
+  ]
+}

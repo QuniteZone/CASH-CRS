@@ -115,6 +115,10 @@ class RunJob:
     seed: int
     exp_config: ExperimentConfig
     task_type: str = "classification"
+    # Number of leading transformed columns derived from numeric input columns
+    # (see baselines.core.data.feature_layout). MFAP uses it to clip only the
+    # numeric feature block; None means "unknown / legacy caller".
+    numeric_feature_count: Optional[int] = None
 
     def __post_init__(self):
         assert self.X_train.shape[0] == self.y_train.shape[0]

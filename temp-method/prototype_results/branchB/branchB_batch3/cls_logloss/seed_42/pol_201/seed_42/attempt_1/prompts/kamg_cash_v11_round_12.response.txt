@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 17.17). Refining around lr=0.03-0.04, l2=2.5-3, depth=10, iter=1500-2000. Trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1500, "l2_leaf_reg": 3.0, "learning_rate": 0.035},
+      "why": "History: best iter/l2 combo with lr between 0.03-0.04",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1800, "l2_leaf_reg": 3.0, "learning_rate": 0.032},
+      "why": "History: interpolating between best lr/iter/l2 values",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1600, "l2_leaf_reg": 2.5, "learning_rate": 0.035},
+      "why": "History: l2=2.5 with mid-range lr and iter",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.0, "learning_rate": 0.028},
+      "why": "History: exploring lr slightly below 0.03 with high iters",
+      "source": "history"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {"C": 0.01, "loss": "squared_epsilon_insensitive", "max_iter": 5000},
+      "why": "Explore: untried family, regression loss, small C",
+      "source": "explore"
+    }
+  ]
+}
+```

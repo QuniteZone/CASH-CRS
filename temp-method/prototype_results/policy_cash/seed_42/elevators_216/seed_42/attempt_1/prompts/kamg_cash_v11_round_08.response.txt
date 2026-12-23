@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best loss 0.0000, depth=7, lr~0.03, l2~2). Refining around best; trying lightgbm and mlp.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 200, "depth": 7, "iterations": 2000, "l2_leaf_reg": 1.5, "learning_rate": 0.025},
+      "why": "History: refine best with lower l2 and lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 220, "depth": 7, "iterations": 2000, "l2_leaf_reg": 2.0, "learning_rate": 0.022},
+      "why": "History: explore lower lr with higher border_count",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 200, "depth": 8, "iterations": 2000, "l2_leaf_reg": 1.8, "learning_rate": 0.025},
+      "why": "History: try depth=8 with best lr/l2 region",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.75, "extra_trees": "False", "learning_rate": 0.012, "max_depth": 8, "min_child_samples": 10, "n_estimators": 2000, "num_leaves": 90, "reg_alpha": 0.005, "reg_lambda": 0.4, "subsample": 0.95, "subsample_freq": 1},
+      "why": "History: lower lr and more leaves from best lgbm",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {"activation": "relu", "alpha": 0.0001, "batch_size": 128, "hidden_layer_depth": 2, "learning_rate_init": 0.001, "max_iter": 500, "num_nodes_per_layer": 128},
+      "why": "Explore: untried family, moderate MLP config",
+      "source": "explore"
+    }
+  ]
+}

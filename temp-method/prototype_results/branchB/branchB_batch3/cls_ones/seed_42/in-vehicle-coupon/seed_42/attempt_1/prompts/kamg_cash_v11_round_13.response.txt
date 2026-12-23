@@ -1,0 +1,84 @@
+{
+  "analysis": "Best family is xgboost (42 evals). Terrain suggests raising subsample to [0.8,1]. Lightgbm terrain favors higher num_leaves. Catboost and gradient_boosting show promise with low loss.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "gamma": 0,
+        "learning_rate": 0.08,
+        "max_depth": 10,
+        "min_child_weight": 0.6,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1.4,
+        "subsample": 0.85
+      },
+      "why": "local: terrain says raise subsample to [0.8,1] is better",
+      "source": "local"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "gamma": 0,
+        "learning_rate": 0.08,
+        "max_depth": 10,
+        "min_child_weight": 0.6,
+        "n_estimators": 600,
+        "reg_alpha": 0,
+        "reg_lambda": 1.4,
+        "subsample": 0.9
+      },
+      "why": "local: combine higher subsample with more trees per terrain interaction note",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.88,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 800,
+        "num_leaves": 130,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "local: terrain says raise num_leaves to [97,255] is better",
+      "source": "local"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1500,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.04
+      },
+      "why": "history: catboost trial 84 had loss 0.5012; try lower l2 reg",
+      "source": "history"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.04,
+        "loss": "log_loss",
+        "max_depth": 5,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 1000,
+        "subsample": 0.8
+      },
+      "why": "history: trial 90 had loss 0.4983; try lower lr and more trees",
+      "source": "history"
+    }
+  ]
+}

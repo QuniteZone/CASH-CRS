@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best=17.19). Refining l2_leaf_reg~2.5-3, lr~0.03. Trying 2 untried families.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.7, "learning_rate": 0.031},
+     "why": "history: fine-tune around best l2=2.5-3, lr=0.03",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.4, "learning_rate": 0.03},
+     "why": "history: l2=2.4 near best; lr=0.03 is optimal",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.0, "learning_rate": 0.031},
+     "why": "history: l2=3 best; lr slightly above 0.03",
+     "source": "history"},
+    {"model": "adaboost",
+     "hyperparameters": {"learning_rate": 0.05, "loss": "square", "max_depth": 3, "n_estimators": 500},
+     "why": "explore: untried family; square loss for regression",
+     "source": "explore"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.0001, "eta0": 0.01, "loss": "squared_error", "penalty": "l2", "learning_rate": "optimal", "max_iter": 5000},
+     "why": "explore: untried family; optimal lr schedule",
+     "source": "explore"}
+  ]
+}

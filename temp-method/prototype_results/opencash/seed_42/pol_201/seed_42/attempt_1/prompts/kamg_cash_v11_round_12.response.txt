@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 16.74). Refining l2_leaf_reg around 5-7 and learning_rate around 0.05. Trying 2 untested families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 6.2, "learning_rate": 0.05},
+      "why": "History: fine-tune l2 between best 5.0 and 6.5",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 7.0, "learning_rate": 0.047},
+      "why": "History: best l2=7.0, slightly lower lr than 0.048",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 5.8, "learning_rate": 0.05},
+      "why": "History: interpolate between best l2=5 and 6.5",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 1, "epsilon": 0.0001, "loss": "squared_epsilon_insensitive", "tol": 0.0001},
+      "why": "Explore: untested family, squared loss for regression",
+      "source": "explore"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {"C": 1, "loss": "squared_epsilon_insensitive", "max_iter": 5000, "tol": 0.0001},
+      "why": "Explore: untested family, squared loss for regression",
+      "source": "explore"
+    }
+  ]
+}
+```

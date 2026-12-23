@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "libsvm_svc dominates (best loss 0.0833). Refining around C=100, gamma=0.003 with small variations; 2 exploratory slots.",
+  "configs": [
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 105.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "history: fine-tune C between 100 and 110",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 100.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.0002},
+      "why": "history: explore tol between 0.0001 and 0.0005",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 100.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 8000, "shrinking": "True", "tol": 0.001},
+      "why": "history: more iterations may improve convergence",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 100.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001, "coef0": 1.0},
+      "why": "explore: coef0 may shift decision boundary",
+      "source": "explore"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 100.0, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001, "degree": 2},
+      "why": "explore: degree=2 with rbf is unused",
+      "source": "explore"
+    }
+  ]
+}
+```

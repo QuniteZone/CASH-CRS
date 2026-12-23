@@ -1,0 +1,83 @@
+{
+  "analysis": "XGBoost dominates (best loss 0.2328). Terrain says current position is near-optimal; exploring nearby combined changes. LightGBM second best.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.01,
+        "learning_rate": 0.09,
+        "max_depth": 9,
+        "min_child_weight": 0.6,
+        "n_estimators": 700,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.75
+      },
+      "why": "history: refine best trial 33 with more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.01,
+        "learning_rate": 0.09,
+        "max_depth": 8,
+        "min_child_weight": 0.6,
+        "n_estimators": 500,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.75
+      },
+      "why": "history: slightly lower depth from best trial 33",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "gamma": 0.01,
+        "learning_rate": 0.09,
+        "max_depth": 9,
+        "min_child_weight": 0.6,
+        "n_estimators": 500,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.7
+      },
+      "why": "history: lower subsample from best trial 33",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.08,
+        "max_depth": -1,
+        "min_child_samples": 40,
+        "n_estimators": 500,
+        "num_leaves": 80,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: reduce num_leaves from best lgbm",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 500,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.05
+      },
+      "why": "explore: catboost best 0.2581, try lower l2",
+      "source": "explore"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "XGBoost dominates (best loss 0.2320). LightGBM close (0.2331). CatBoost has lowest raw log_loss (0.5020). Focusing on xgboost refinements, lightgbm tuning, and catboost exploration.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "gamma": 0,
+        "learning_rate": 0.08,
+        "max_depth": 10,
+        "min_child_weight": 0.6,
+        "n_estimators": 700,
+        "reg_alpha": 0,
+        "reg_lambda": 1.5,
+        "subsample": 0.75
+      },
+      "why": "history: best config with more trees per common knowledge n_estimators rule",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "gamma": 0,
+        "learning_rate": 0.075,
+        "max_depth": 10,
+        "min_child_weight": 0.6,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 1.5,
+        "subsample": 0.75
+      },
+      "why": "history: trial 61/66 neighborhood, lower lr with best depth/weight",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "gamma": 0,
+        "learning_rate": 0.08,
+        "max_depth": 10,
+        "min_child_weight": 0.6,
+        "n_estimators": 500,
+        "reg_alpha": 0,
+        "reg_lambda": 2.0,
+        "subsample": 0.75
+      },
+      "why": "history: trial 70 showed reg_lambda 1.8 competitive; try 2.0",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.88,
+        "extra_trees": "False",
+        "learning_rate": 0.055,
+        "max_depth": -1,
+        "min_child_samples": 30,
+        "n_estimators": 900,
+        "num_leaves": 90,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 1.0,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 69 best lightgbm; lower lr + more estimators",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 1500,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.035
+      },
+      "why": "history: catboost lowest log_loss 0.5020; try lower lr with more iters",
+      "source": "history"
+    }
+  ]
+}
+```

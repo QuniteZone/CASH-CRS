@@ -1,0 +1,25 @@
+{
+  "analysis": "XGBoost dominates (best loss 0.2482-0.2496). Terrain suggests lower subsample, max_depth 2-5, more estimators. Exploring lightgbm further.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.9, "gamma": 0, "learning_rate": 0.05, "max_depth": 3, "min_child_weight": 1.4, "n_estimators": 500, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.7},
+     "why": "history: best trial had colsample 0.976+sub 0.75; try colsample 0.9 with sub 0.7",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.976, "gamma": 0, "learning_rate": 0.05, "max_depth": 3, "min_child_weight": 1.4, "n_estimators": 500, "reg_alpha": 0, "reg_lambda": 0.5, "subsample": 0.75},
+     "why": "history: reg_lambda 2 hurt; try lower 0.5 for less regularization",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.976, "gamma": 0, "learning_rate": 0.05, "max_depth": 3, "min_child_weight": 1.0, "n_estimators": 500, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.75},
+     "why": "history: min_child_weight 1.4 best but 1.0 untested at lr=0.05 sub=0.75",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.97, "extra_trees": "False", "learning_rate": 0.03, "max_depth": 3, "min_child_samples": 30, "n_estimators": 500, "num_leaves": 31, "reg_alpha": 1e-08, "reg_lambda": 1, "subsample": 0.75},
+     "why": "local: terrain says lower lr to [0.016,0.063) is better for lightgbm",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.976, "gamma": 0, "learning_rate": 0.05, "max_depth": 3, "min_child_weight": 1.4, "n_estimators": 1000, "reg_alpha": 0, "reg_lambda": 1, "subsample": 0.75},
+     "why": "common: n_estimators 693-2000 better; terrain confirms more trees help",
+     "source": "common"}
+  ]
+}

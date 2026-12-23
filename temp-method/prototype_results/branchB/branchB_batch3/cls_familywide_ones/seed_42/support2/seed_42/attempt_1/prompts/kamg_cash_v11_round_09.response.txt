@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.4581). l2_leaf_reg=16 best so far; exploring higher reg, lower lr, and more iterations. 2 slots for other families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 400, "l2_leaf_reg": 24.0, "learning_rate": 0.03},
+      "why": "history: l2_leaf_reg 16>12>8>4; try higher reg",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 500, "l2_leaf_reg": 16.0, "learning_rate": 0.025},
+      "why": "history: best reg=16; try more iters at lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 600, "l2_leaf_reg": 20.0, "learning_rate": 0.02},
+      "why": "history: combine high reg with more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 400, "l2_leaf_reg": 32.0, "learning_rate": 0.03},
+      "why": "history: explore even higher l2_leaf_reg",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.6, "gamma": 0.5, "learning_rate": 0.02, "max_depth": 8, "min_child_weight": 2.0, "n_estimators": 400, "reg_alpha": 0.1, "reg_lambda": 2.0, "subsample": 0.75},
+      "why": "explore: xgboost with stronger reg and more iters",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,35 @@
+{
+  "analysis": "linear_model dominates with C~0.24, l2, lbfgs. Refining C around best and trying 2 unexplored families (catboost, liblinear_svc).",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.21, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: fine-tune C near best 0.24",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.235, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: micro-refine around best C=0.24",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.24, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "newton-cg"},
+      "why": "history: newton-cg matched best loss",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"depth": 4, "iterations": 500, "learning_rate": 0.03, "l2_leaf_reg": 5},
+      "why": "explore: catboost 2nd best family, tune deeper",
+      "source": "explore"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 0.15, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+      "why": "history: liblinear_svc 3rd best, try lower C",
+      "source": "history"
+    }
+  ]
+}

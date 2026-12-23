@@ -1,0 +1,39 @@
+# V10 lean/free prompt (no KB, no family quota) + full repair; budget shape 30+14x5
+experiment: v10_screen_B
+default_preset: all
+seeds:
+- 42
+datasets:
+  all:
+  - 2dplanes-cls
+  - diabetic-retinopathy
+  - in-vehicle-coupon
+  - concrete_compressive_strength_44959
+  - socmob_541
+  - airfoil_self_noise_44957
+llm_methods:
+- CASH-CRS-KAMG-V10
+default_methods:
+- CASH-CRS-KAMG-V10
+methods:
+  CASH-CRS-KAMG-V10:
+    max_iterations: 100
+    timeout_seconds: 172800
+    profile: cash_crs_kamg_v10
+    llm: true
+    overrides:
+    - runtime.model_threads=1
+    - method_options.model=qwen4-35b-a3b
+    - method_options.api_base=http://210.40.16.205:36542/v1
+    - method_options.timeout=600
+    - method_options.max_retries=3
+    - second_stage.n_warm=30
+    - second_stage.n_rounds=14
+    - second_stage.n_candidates_per_round=5
+    - second_stage.prompt_variant=lean
+    - second_stage.repair_variant=full
+    - second_stage.max_tokens=8192
+    - second_stage.tried_scope=llm
+    - second_stage.save_prompt=true
+    - method_options.temperature=0.0
+    - second_stage.temperature=0.0

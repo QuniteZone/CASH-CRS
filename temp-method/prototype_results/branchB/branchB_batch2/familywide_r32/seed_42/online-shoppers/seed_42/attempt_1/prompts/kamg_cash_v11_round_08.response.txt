@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "XGBoost dominates (best loss 0.0963). Refining around best config (depth=5, lr=0.066, n=100, reg_alpha=0.5). Exploring catboost and gradient_boosting.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 150,
+        "reg_alpha": 0.5,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "History: best config with slightly more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 100,
+        "reg_alpha": 0.5,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "why": "History: best config with subsample=0.9",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.976,
+        "gamma": 0.0,
+        "learning_rate": 0.066,
+        "max_depth": 5,
+        "min_child_weight": 1.0,
+        "n_estimators": 100,
+        "reg_alpha": 0.5,
+        "reg_lambda": 1.0,
+        "subsample": 1.0
+      },
+      "why": "History: best config with lower min_child_weight",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 5,
+        "iterations": 500,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.05
+      },
+      "why": "Common: lower l2_leaf_reg better; explore catboost",
+      "source": "common"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {
+        "criterion": "friedman_mse",
+        "learning_rate": 0.05,
+        "loss": "log_loss",
+        "max_depth": 5,
+        "max_features": 1.0,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "n_estimators": 300,
+        "subsample": 0.8
+      },
+      "why": "History: trial 64 good; try depth=5 like xgb",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 17.19). Refining around l2_leaf_reg~2.5-3, lr~0.025-0.03. Trying 2 new families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.3, "learning_rate": 0.029},
+      "why": "Fine-tune between best trials 58 and 66",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.8, "learning_rate": 0.028},
+      "why": "Explore l2=2.8 with lr=0.028 near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 3.0, "learning_rate": 0.026},
+      "why": "Try l2=3.0 with slightly lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.0, "learning_rate": 0.024},
+      "why": "Explore lower l2 with lower lr",
+      "source": "history"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {"C": 0.01, "loss": "squared_epsilon_insensitive", "max_iter": 5000},
+      "why": "Untested family; online learner for regression",
+      "source": "explore"
+    }
+  ]
+}
+```

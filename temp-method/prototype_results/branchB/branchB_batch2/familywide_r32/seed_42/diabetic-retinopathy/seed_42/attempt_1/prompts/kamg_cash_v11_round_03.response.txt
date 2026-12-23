@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "linear_model is best family (loss 0.2402). Refining C around 0.1-0.5 with l2/lbfgs; exploring 2 untried families.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.05, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: best C=0.1; probing lower C for more regularization",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.2, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: interpolating between best C=0.1 and C=0.5",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.1, "fit_intercept": "True", "l1_ratio": 0.1, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "history: elasticnet tried at l1_ratio=0.3; testing lower",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 5, "max_iter": 300, "min_samples_leaf": 10, "n_iter_no_change": 10},
+      "why": "explore: untried family; boosting may capture nonlinearity",
+      "source": "explore"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {"C": 0.1, "loss": "hinge", "max_iter": 5000},
+      "why": "explore: untried linear family; low C matches linear_model success",
+      "source": "explore"
+    }
+  ]
+}
+```

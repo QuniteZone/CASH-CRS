@@ -1,0 +1,83 @@
+{
+  "analysis": "Xgboost dominates (best loss 0.0963). Refining around top configs; exploring catboost and lightgbm further.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "gamma": 0.0,
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 200,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.93
+      },
+      "why": "History: refine around best trial 12/71 region",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.93,
+        "gamma": 0.0,
+        "learning_rate": 0.055,
+        "max_depth": 4,
+        "min_child_weight": 1.5,
+        "n_estimators": 350,
+        "reg_alpha": 0.005,
+        "reg_lambda": 1.1,
+        "subsample": 0.91
+      },
+      "why": "History: blend trial 37/75 params for depth-4",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.95,
+        "gamma": 0.0,
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_weight": 1.35,
+        "n_estimators": 300,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.92
+      },
+      "why": "History: interpolate between trials 56 and 72",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 4,
+        "iterations": 500,
+        "l2_leaf_reg": 2.5,
+        "learning_rate": 0.045
+      },
+      "why": "History: explore depth-4 catboost near best trial 70",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.88,
+        "extra_trees": "False",
+        "learning_rate": 0.04,
+        "max_depth": 4,
+        "min_child_samples": 12,
+        "n_estimators": 500,
+        "num_leaves": 22,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.0,
+        "subsample": 0.88,
+        "subsample_freq": 1
+      },
+      "why": "History: refine lightgbm around trial 50/59 region",
+      "source": "history"
+    }
+  ]
+}

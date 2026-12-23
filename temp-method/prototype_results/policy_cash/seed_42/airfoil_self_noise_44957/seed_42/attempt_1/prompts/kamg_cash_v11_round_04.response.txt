@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.356). Exploring depth=10 neighborhood with variations in lr, reg, and iterations. Trying MLP as untested family.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 235, "depth": 10, "iterations": 1800, "l2_leaf_reg": 0.8, "learning_rate": 0.015},
+     "why": "History: best config neighborhood, lower l2_reg",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 228, "depth": 10, "iterations": 1900, "l2_leaf_reg": 1.2, "learning_rate": 0.013},
+     "why": "History: best config neighborhood, more iters",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 240, "depth": 10, "iterations": 1600, "l2_leaf_reg": 1.0, "learning_rate": 0.016},
+     "why": "History: best config, higher lr and border",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 230, "depth": 10, "iterations": 2000, "l2_leaf_reg": 0.9, "learning_rate": 0.012},
+     "why": "History: best config, more iters lower lr",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"activation": "relu", "alpha": 0.001, "hidden_layer_depth": 2, "learning_rate_init": 0.005, "max_iter": 500, "num_nodes_per_layer": 128},
+     "why": "Explore: untested family, moderate capacity NN",
+     "source": "explore"}
+  ]
+}

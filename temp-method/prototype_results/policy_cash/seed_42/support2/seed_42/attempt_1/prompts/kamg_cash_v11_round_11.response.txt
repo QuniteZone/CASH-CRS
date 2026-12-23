@@ -1,0 +1,35 @@
+{
+  "analysis": "Catboost dominates (best loss 0.4570). Exploring l2_leaf_reg/iterations/lr neighborhood. Trying 2 untested families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 200, "l2_leaf_reg": 9.0, "learning_rate": 0.055},
+      "why": "History: best loss 0.4570 at l2=10,lr=0.055; refine l2",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 220, "l2_leaf_reg": 10.0, "learning_rate": 0.055},
+      "why": "History: trial72 close at 0.4575; try l2=10 here",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 180, "l2_leaf_reg": 10.0, "learning_rate": 0.06},
+      "why": "History: trial64 at 0.4572; try l2=10 with lr=0.06",
+      "source": "history"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {"C": 1.0, "loss": "squared_hinge", "max_iter": 5000},
+      "why": "Explore: untested family; squared_hinge for log_loss",
+      "source": "explore"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 1.0, "loss": "squared_hinge", "penalty": "l2"},
+      "why": "Explore: untested family; linear SVC with defaults",
+      "source": "explore"
+    }
+  ]
+}

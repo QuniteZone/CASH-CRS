@@ -1,0 +1,72 @@
+{
+  "analysis": "Catboost dominates (best 2.355). Refining around best config with local variations; trying lightgbm and mlp as explorations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 220,
+        "depth": 8,
+        "iterations": 1800,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.018
+      },
+      "why": "History: slight l2 reduction from best (1.2->1.0)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 220,
+        "depth": 8,
+        "iterations": 2000,
+        "l2_leaf_reg": 1.2,
+        "learning_rate": 0.015
+      },
+      "why": "History: more iters + lower lr around best config",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 9,
+        "iterations": 1500,
+        "l2_leaf_reg": 1.8,
+        "learning_rate": 0.018
+      },
+      "why": "History: blend of trials 32/37/38 with higher l2",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "extra_trees": "True",
+        "learning_rate": 0.02,
+        "max_depth": 8,
+        "min_child_samples": 10,
+        "n_estimators": 1500,
+        "num_leaves": 63,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.5,
+        "subsample": 0.9
+      },
+      "why": "Explore: extra_trees=True may improve lgbm",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 64,
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.001,
+        "max_iter": 500,
+        "num_nodes_per_layer": 128
+      },
+      "why": "Explore: untried family, 2-layer MLP for regression",
+      "source": "explore"
+    }
+  ]
+}

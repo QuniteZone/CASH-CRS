@@ -1,0 +1,385 @@
+You are an AutoML assistant for tabular data. Your goal is to find the configuration with the lowest validation loss within a limited budget, not to list common models.
+
+Each round you receive the search space, training-set profile, evaluated configurations, per-family statistics, common knowledge, and local knowledge.
+
+[Evidence priority]
+This dataset's history > local knowledge > common knowledge. If any knowledge conflicts with history, follow history.
+Local knowledge comes from similar datasets and is valid only for parameters that appear in the blocks; when the terrain says "no usable direction", do not invent a direction from it.
+Common knowledge below is already filtered to the current task, the active families, and the intervals at or next to the current value. A rule marked [this task: ... conflicts with history] has direct tests on this dataset that did not improve; follow history and treat that rule as unreliable. A rule with [local] is directly applicable; [reverse] means the useful move is the opposite of the printed direction; [spans current interval] is a local curve, not a one-step move.
+Common knowledge is the average direction across datasets. Use it only to judge the direction of a move when historical evidence is insufficient; do not use it to override history.
+
+[Selection policy]
+1. Look at history first: the currently best family is usually worth further investment. Most proposals should make evidence-based local changes around the family of the current best configuration; only a minority should switch families or explore uncovered regions. Do not sacrifice quality to cover more families.
+2. The terrain reports the effect of changing exactly one parameter by one bucket; it is not the effect of changing two parameters at once. If a terrain line says a move spans more than one bucket, it is a coarse direction, not a one-step move. When a terrain conclusion recommends trying a pair, follow it.
+3. The terrain reference point is chosen in this order: the best evaluated configuration of that family in the whole history if the terrain nodes cover it; otherwise the best coverable configuration; otherwise a measured one-parameter, one-bucket neighbour. The block states which case applies. If the reference is not the global best, follow the global best when they conflict.
+4. Reliability: rule support is the number of datasets; terrain "records" are scan density, not the number of datasets. Read "datasets / effective datasets" for cross-dataset reliability, not raw record counts.
+5. The 5 proposals in one round must be distinct from each other and from all previously evaluated configurations.
+
+[Hard constraints]
+Use only the models, parameters, and values listed in the search space; do not prefix parameter names with the model name; only include active parameters; omitted parameters take their default values; do not write switches ending in `_mode`. Any out-of-range item will be discarded entirely.
+
+[Output]
+Return exactly the JSON structure given in the User message. Do not output explanations, prefixes/suffixes, or Markdown code fences.
+Each `why` must state whether the evidence comes from history, common knowledge, or local knowledge; `source` must be one of `history`, `common`, `local`, `explore`, consistent with `why`. If evidence is insufficient, make a small exploratory step within the search space; do not fabricate intervals, parameters, conclusions, or historical results.
+
+---
+
+I have a classification problem using dataset in-vehicle-coupon. Recommend 5 models and their hyperparameters.
+At least 3 of the 5 should be used to improve the family with the best historical performance; at most 2 may try other families. Do not sacrifice quality just to cover more families.
+
+1. Actual experimental search space
+
+Available families (22): adaboost, decision_tree, extra_trees, gradient_boosting, k_nearest_neighbors, liblinear_svc, libsvm_svc, mlp, random_forest, ridge, sgd, bernoulli_nb, gaussian_nb, lda, multinomial_nb, qda, xgboost, lightgbm, catboost, hist_gradient_boosting, linear_model, passive_aggressive
+
+- adaboost
+    algorithm: fixed SAMME
+    learning_rate: float [0.01, 100] (log) default 0.1
+    max_depth: int [1, 10] default 1
+    n_estimators: int [10, 500] default 50
+- decision_tree
+    criterion: one of ['gini', 'entropy', 'log_loss'] default gini
+    max_depth: int [1, 50] default 10
+    max_features: float [1e-06, 1] default 1
+    max_leaf_nodes: int [2, 65536] default 31
+    min_impurity_decrease: float [0, 0.5] default 0
+    min_samples_leaf: int [1, 200] default 1
+    min_samples_split: int [2, 128] default 2
+    min_weight_fraction_leaf: fixed 0
+- extra_trees
+    bootstrap: one of ['True', 'False'] default False
+    criterion: one of ['gini', 'entropy', 'log_loss'] default gini
+    max_depth: int [1, 50] default 10
+    max_features: float [1e-06, 1] default 0.5
+    max_leaf_nodes: int [2, 65536] default 31
+    min_impurity_decrease: float [0, 0.5] default 0
+    min_samples_leaf: int [1, 200] default 1
+    min_samples_split: int [2, 128] default 2
+    min_weight_fraction_leaf: fixed 0
+    n_estimators: int [10, 2000] default 100
+- gradient_boosting
+    criterion: one of ['friedman_mse', 'squared_error'] default friedman_mse
+    learning_rate: float [1e-05, 100] (log) default 0.1
+    loss: one of ['log_loss'] default log_loss
+    max_depth: int [1, 20] default 3
+    max_features: float [1e-06, 1] default 1
+    max_leaf_nodes: int [2, 65536] default 31
+    min_impurity_decrease: float [0, 0.5] default 0
+    min_samples_leaf: int [1, 200] default 1
+    min_samples_split: int [2, 100] default 2
+    n_estimators: int [10, 2000] default 100
+    n_iter_no_change: int [1, 100] default 10
+    subsample: float [0.5, 1] default 1
+    validation_fraction: float [0.05, 0.3] default 0.1
+- k_nearest_neighbors
+    n_neighbors: int [1, 100] default 1
+    p: one of ['1', '2'] default 2
+    weights: one of ['uniform', 'distance'] default uniform
+- liblinear_svc
+    C: float [0.03125, 32768] (log) default 1
+    dual: one of ['False', 'True'] default False
+    fit_intercept: one of ['True', 'False'] default True
+    intercept_scaling: fixed 1
+    loss: one of ['hinge', 'squared_hinge'] default squared_hinge
+    multi_class: fixed ovr
+    penalty: one of ['l1', 'l2'] default l2
+    tol: float [1e-05, 0.1] (log) default 0.0001
+- libsvm_svc
+    C: float [0.0078125, 32768] (log) default 1
+    coef0: float [-1, 100] default 0
+    degree: int [2, 5] default 3
+    gamma: float [1e-06, 1024] (log) default 0.1
+    kernel: one of ['rbf', 'poly', 'sigmoid', 'linear'] default rbf
+    max_iter: int [1000, 10000] default 2000
+    shrinking: one of ['True', 'False'] default True
+    tol: float [1e-05, 0.1] (log) default 0.001
+- mlp
+    activation: one of ['tanh', 'relu'] default relu
+    alpha: float [1e-08, 1] (log) default 0.0001
+    batch_size: int [4, 1024] default 200
+    beta_1: fixed 0.9
+    beta_2: fixed 0.999
+    early_stopping: one of ['valid', 'train'] default valid
+    epsilon: fixed 1e-08
+    hidden_layer_depth: int [1, 5] default 1
+    learning_rate_init: float [1e-06, 1] (log) default 0.001
+    max_iter: int [1, 1000] default 200
+    n_iter_no_change: fixed 32
+    num_nodes_per_layer: int [8, 1024] default 32
+    shuffle: fixed True
+    solver: fixed adam
+    tol: fixed 0.0001
+    validation_fraction: fixed 0.1
+- random_forest
+    bootstrap: one of ['True', 'False'] default True
+    criterion: one of ['gini', 'entropy', 'log_loss'] default gini
+    max_depth: int [1, 50] default 10
+    max_features: float [1e-06, 1] default 0.5
+    max_leaf_nodes: int [2, 65536] default 31
+    min_impurity_decrease: float [0, 0.5] default 0
+    min_samples_leaf: int [1, 200] default 1
+    min_samples_split: int [2, 128] default 2
+    min_weight_fraction_leaf: fixed 0
+    n_estimators: int [10, 2000] default 100
+- ridge
+    alpha: float [0.01, 100] (log) default 1
+    fit_intercept: one of ['True', 'False'] default True
+    solver: one of ['auto', 'svd', 'cholesky', 'lsqr', 'sag', 'saga'] default auto
+    tol: float [1e-05, 0.1] (log) default 0.0001
+- sgd
+    alpha: float [1e-07, 1] (log) default 0.0001
+    average: one of ['False', 'True'] default False
+    eta0: float [1e-07, 1] (log) default 0.01
+    fit_intercept: fixed True
+    l1_ratio: float [1e-09, 1] (log) default 0.15
+    learning_rate: one of ['optimal', 'invscaling', 'constant', 'adaptive'] default invscaling
+    loss: one of ['hinge', 'log_loss', 'modified_huber', 'squared_hinge', 'perceptron'] default log_loss
+    penalty: one of ['l1', 'l2', 'elasticnet'] default l2
+    power_t: float [1e-05, 1] default 0.5
+    tol: float [1e-05, 0.1] (log) default 0.0001
+- bernoulli_nb
+    alpha: float [0, 100] default 1
+    binarize: float [0, 1] default 0
+    fit_prior: one of ['True', 'False'] default True
+- gaussian_nb
+    var_smoothing: float [1e-12, 0.01] (log) default 1e-09
+- lda
+    shrinkage: one of ['None', 'auto', 'manual'] default None
+    shrinkage_factor: float [0, 1] default 0.5
+    tol: float [1e-05, 0.1] (log) default 0.0001
+- multinomial_nb
+    alpha: float [0, 100] default 1
+    fit_prior: one of ['True', 'False'] default True
+- qda
+    reg_param: float [0, 1] default 0
+    tol: float [1e-06, 0.1] (log) default 0.0001
+- xgboost
+    colsample_bytree: float [0.1, 1] default 1
+    gamma: float [0, 50] default 0
+    learning_rate: float [1e-05, 100] (log) default 0.1
+    max_depth: int [1, 50] default 6
+    min_child_weight: float [0, 100] default 1
+    n_estimators: int [10, 2000] default 100
+    reg_alpha: float [0, 100] default 0
+    reg_lambda: float [0, 1024] default 1
+    subsample: float [0, 1] default 1
+- lightgbm
+    colsample_bytree: float [0.3, 1] default 1
+    extra_trees: one of ['True', 'False'] default False
+    learning_rate: float [0.001, 1] (log) default 0.1
+    max_depth: int [-1, 15] default -1
+    min_child_samples: int [1, 200] default 20
+    n_estimators: int [10, 2000] default 100
+    num_leaves: int [2, 255] default 31
+    reg_alpha: float [0, 1] default 1e-08
+    reg_lambda: float [0, 1] default 1
+    subsample: float [0.5, 1] default 1
+    subsample_freq: fixed 1
+- catboost
+    border_count: int [32, 255] default 128
+    depth: int [1, 10] default 6
+    iterations: int [10, 2000] default 100
+    l2_leaf_reg: float [0.01, 100] (log) default 3
+    learning_rate: float [0.001, 1] (log) default 0.1
+- hist_gradient_boosting
+    early_stopping: one of ['auto', 'True', 'False'] default auto
+    l2_regularization: float [0, 10] default 1e-08
+    learning_rate: float [0.0001, 2] (log) default 0.1
+    loss: one of ['log_loss'] default log_loss
+    max_bins: int [32, 255] default 255
+    max_depth: int [1, 50] default 10
+    max_iter: int [10, 2000] default 100
+    max_leaf_nodes: int [2, 255] default 31
+    min_samples_leaf: int [1, 200] default 20
+    n_iter_no_change: int [5, 50] default 10
+    validation_fraction: float [0.05, 0.3] default 0.1
+- linear_model
+    C: float [0.03125, 32768] (log) default 1
+    fit_intercept: one of ['True', 'False'] default True
+    l1_ratio: float [1e-09, 1] (log) default 0.15
+    max_iter: int [100, 10000] default 1000
+    penalty: one of ['l1', 'l2', 'elasticnet'] default l2
+    solver: one of ['lbfgs', 'sag', 'saga', 'newton-cg', 'newton-cholesky'] default lbfgs
+- passive_aggressive
+    C: float [1e-06, 1000] (log) default 1
+    average: one of ['False', 'True'] default False
+    fit_intercept: one of ['True', 'False'] default True
+    loss: one of ['hinge', 'squared_hinge'] default hinge
+    max_iter: int [100, 10000] default 1000
+    tol: float [1e-05, 0.1] (log) default 0.0001
+
+Parameters not written take their default values. A proposal that contains a parameter not belonging to its family is discarded entirely.
+Do not write switches ending in `_mode`; the system sets them automatically.
+
+Stay within the search space:
+1. Use only the models, parameters, and values listed above;
+2. Parameter names in `hyperparameters` must not carry the model prefix (write `max_depth`, not `xgboost__max_depth`);
+3. Only give currently active parameters;
+4. Omitted active parameters take their default values;
+5. Respect all conditions and forbidden combinations.
+
+2. Training-set profile
+
+This is a tabular classification task. The full dataset row count is not recorded; this run uses the training partition of 7566 rows (the full data is split 60/20/20 into train, validation, and test). There are 25 features, 7 numeric and 18 categorical, with a missing rate of 0.00%; the target has 2 classes, with the largest class at 0.5677 and the smallest class at 0.4323; the class distribution is balanced. The data is not sparse.
+
+3. Evaluated configurations
+
+There are 70 evaluations. The best 10 by loss are listed first (the first line is the current best), followed by the 10 most recent.
+Best 10 by loss (lowest first; the first line is the current best):
+- trial 66: model=lightgbm, accuracy=0.7692, log_loss=0.5055, hyperparameters={"colsample_bytree": 0.91, "extra_trees": "False", "learning_rate": 0.0825, "max_depth": -1, "min_child_samples": 34, "n_estimators": 475, "num_leaves": 50, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- trial 49: model=lightgbm, accuracy=0.7680, log_loss=0.5072, hyperparameters={"colsample_bytree": 0.91, "extra_trees": "False", "learning_rate": 0.0825, "max_depth": -1, "min_child_samples": 34, "n_estimators": 500, "num_leaves": 50, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- trial 60: model=lightgbm, accuracy=0.7676, log_loss=0.5035, hyperparameters={"colsample_bytree": 0.91, "extra_trees": "False", "learning_rate": 0.0825, "max_depth": -1, "min_child_samples": 34, "n_estimators": 450, "num_leaves": 50, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- trial 43: model=lightgbm, accuracy=0.7672, log_loss=0.5153, hyperparameters={"colsample_bytree": 0.91, "extra_trees": "False", "learning_rate": 0.0825, "max_depth": -1, "min_child_samples": 34, "n_estimators": 500, "num_leaves": 60, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- trial 33: model=xgboost, accuracy=0.7672, log_loss=0.5850, hyperparameters={"colsample_bytree": 0.9, "gamma": 0.0, "learning_rate": 0.05, "max_depth": 11, "min_child_weight": 0.5, "n_estimators": 800, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.75}
+- trial 40: model=lightgbm, accuracy=0.7669, log_loss=0.5300, hyperparameters={"colsample_bytree": 0.91, "extra_trees": "False", "learning_rate": 0.0825, "max_depth": -1, "min_child_samples": 34, "n_estimators": 500, "num_leaves": 80, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- trial 61: model=lightgbm, accuracy=0.7665, log_loss=0.5037, hyperparameters={"colsample_bytree": 0.91, "extra_trees": "False", "learning_rate": 0.0825, "max_depth": -1, "min_child_samples": 34, "n_estimators": 450, "num_leaves": 55, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- trial 52: model=lightgbm, accuracy=0.7665, log_loss=0.5157, hyperparameters={"colsample_bytree": 0.91, "extra_trees": "False", "learning_rate": 0.0825, "max_depth": -1, "min_child_samples": 34, "n_estimators": 600, "num_leaves": 50, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- trial 67: model=lightgbm, accuracy=0.7661, log_loss=0.5000, hyperparameters={"colsample_bytree": 0.91, "extra_trees": "False", "learning_rate": 0.07, "max_depth": -1, "min_child_samples": 34, "n_estimators": 500, "num_leaves": 50, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- trial 50: model=lightgbm, accuracy=0.7661, log_loss=0.5058, hyperparameters={"colsample_bytree": 0.91, "extra_trees": "False", "learning_rate": 0.0825, "max_depth": -1, "min_child_samples": 34, "n_estimators": 400, "num_leaves": 60, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+
+Most recent 10 (chronological):
+- trial 61: model=lightgbm, accuracy=0.7665, log_loss=0.5037, hyperparameters={"colsample_bytree": 0.91, "extra_trees": "False", "learning_rate": 0.0825, "max_depth": -1, "min_child_samples": 34, "n_estimators": 450, "num_leaves": 55, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- trial 62: model=lightgbm, accuracy=0.7649, log_loss=0.4989, hyperparameters={"colsample_bytree": 0.91, "extra_trees": "False", "learning_rate": 0.06, "max_depth": -1, "min_child_samples": 34, "n_estimators": 500, "num_leaves": 50, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- trial 63: model=lightgbm, accuracy=0.7645, log_loss=0.5049, hyperparameters={"colsample_bytree": 0.85, "extra_trees": "False", "learning_rate": 0.0825, "max_depth": -1, "min_child_samples": 34, "n_estimators": 500, "num_leaves": 50, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- trial 64: model=catboost, accuracy=0.7458, log_loss=0.5160, hyperparameters={"border_count": 128, "depth": 5, "iterations": 500, "l2_leaf_reg": 3.0, "learning_rate": 0.05}
+- trial 65: model=lightgbm, accuracy=0.7633, log_loss=0.5010, hyperparameters={"colsample_bytree": 0.91, "extra_trees": "False", "learning_rate": 0.0825, "max_depth": -1, "min_child_samples": 34, "n_estimators": 450, "num_leaves": 45, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- trial 66: model=lightgbm, accuracy=0.7692, log_loss=0.5055, hyperparameters={"colsample_bytree": 0.91, "extra_trees": "False", "learning_rate": 0.0825, "max_depth": -1, "min_child_samples": 34, "n_estimators": 475, "num_leaves": 50, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- trial 67: model=lightgbm, accuracy=0.7661, log_loss=0.5000, hyperparameters={"colsample_bytree": 0.91, "extra_trees": "False", "learning_rate": 0.07, "max_depth": -1, "min_child_samples": 34, "n_estimators": 500, "num_leaves": 50, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 1.0, "subsample_freq": 1}
+- trial 68: model=lightgbm, accuracy=0.7613, log_loss=0.5020, hyperparameters={"colsample_bytree": 0.91, "extra_trees": "False", "learning_rate": 0.0825, "max_depth": -1, "min_child_samples": 34, "n_estimators": 450, "num_leaves": 50, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.9, "subsample_freq": 1}
+- trial 69: model=xgboost, accuracy=0.7637, log_loss=0.5980, hyperparameters={"colsample_bytree": 0.9, "gamma": 0.0, "learning_rate": 0.05, "max_depth": 11, "min_child_weight": 0.5, "n_estimators": 800, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.8}
+- trial 70: model=linear_model, accuracy=0.6261, log_loss=0.6519, hyperparameters={"C": 1.0, "fit_intercept": "True", "l1_ratio": 0.15, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"}
+
+Your previous LLM proposals. Do not repeat any of these exact configurations; small refinements/neighbouring values around them (especially around the best result) are allowed and encouraged:
+- trial 31: xgboost {"colsample_bytree":0.95,"gamma":0,"learning_rate":0.072,"max_depth":12,"min_child_weight":1,"n_estimators":1000,"reg_alpha":0,"reg_lambda":3,"subsample":0.7}
+- trial 32: xgboost {"colsample_bytree":0.95,"gamma":0,"learning_rate":0.072,"max_depth":6,"min_child_weight":0.8,"n_estimators":1500,"reg_alpha":0,"reg_lambda":2,"subsample":0.7}
+- trial 33: xgboost {"colsample_bytree":0.9,"gamma":0,"learning_rate":0.05,"max_depth":11,"min_child_weight":0.5,"n_estimators":800,"reg_alpha":0,"reg_lambda":1,"subsample":0.75}
+- trial 34: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":500,"num_leaves":116,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 35: hist_gradient_boosting {"early_stopping":"True","l2_regularization":0.1,"learning_rate":0.05,"loss":"log_loss","max_bins":255,"max_depth":6,"max_iter":500,"max_leaf_nodes":63,"min_samples_leaf":20,"n_iter_no_change":10,"validation_fraction":0.1}
+- trial 36: xgboost {"colsample_bytree":0.9,"gamma":0,"learning_rate":0.05,"max_depth":11,"min_child_weight":0.5,"n_estimators":800,"reg_alpha":0,"reg_lambda":1,"subsample":0.85}
+- trial 37: xgboost {"colsample_bytree":0.9,"gamma":0,"learning_rate":0.05,"max_depth":11,"min_child_weight":0.5,"n_estimators":1200,"reg_alpha":0,"reg_lambda":1,"subsample":0.85}
+- trial 38: xgboost {"colsample_bytree":0.9,"gamma":0,"learning_rate":0.05,"max_depth":8,"min_child_weight":0.5,"n_estimators":1000,"reg_alpha":0,"reg_lambda":1,"subsample":0.85}
+- trial 39: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":800,"num_leaves":116,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 40: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":500,"num_leaves":80,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 41: xgboost {"colsample_bytree":0.9,"gamma":0,"learning_rate":0.05,"max_depth":10,"min_child_weight":0.5,"n_estimators":900,"reg_alpha":0,"reg_lambda":1,"subsample":0.9}
+- trial 42: xgboost {"colsample_bytree":0.9,"gamma":0,"learning_rate":0.04,"max_depth":11,"min_child_weight":0.5,"n_estimators":1000,"reg_alpha":0,"reg_lambda":1,"subsample":0.85}
+- trial 43: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":500,"num_leaves":60,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 44: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":600,"num_leaves":80,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 45: xgboost {"colsample_bytree":0.9,"gamma":0,"learning_rate":0.05,"max_depth":11,"min_child_weight":0.5,"n_estimators":800,"reg_alpha":0,"reg_lambda":1,"subsample":0.9}
+- trial 46: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":500,"num_leaves":40,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 47: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":400,"num_leaves":50,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 48: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":500,"num_leaves":60,"reg_alpha":1e-08,"reg_lambda":1,"subsample":0.85,"subsample_freq":1}
+- trial 49: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":500,"num_leaves":50,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 50: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":400,"num_leaves":60,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 51: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":400,"num_leaves":40,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 52: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":600,"num_leaves":50,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 53: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":500,"num_leaves":50,"reg_alpha":1e-08,"reg_lambda":0.5,"subsample":1,"subsample_freq":1}
+- trial 54: random_forest {"bootstrap":"True","criterion":"entropy","max_depth":15,"max_features":0.5,"min_impurity_decrease":0,"min_samples_leaf":5,"min_samples_split":2,"min_weight_fraction_leaf":0,"n_estimators":500}
+- trial 55: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":300,"num_leaves":50,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 56: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":300,"num_leaves":40,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 57: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":350,"num_leaves":45,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 58: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":20,"n_estimators":400,"num_leaves":40,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 59: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":500,"num_leaves":55,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 60: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":450,"num_leaves":50,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 61: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":450,"num_leaves":55,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 62: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.06,"max_depth":-1,"min_child_samples":34,"n_estimators":500,"num_leaves":50,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 63: lightgbm {"colsample_bytree":0.85,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":500,"num_leaves":50,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 64: catboost {"border_count":128,"depth":5,"iterations":500,"l2_leaf_reg":3,"learning_rate":0.05}
+- trial 65: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":450,"num_leaves":45,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 66: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":475,"num_leaves":50,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 67: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.07,"max_depth":-1,"min_child_samples":34,"n_estimators":500,"num_leaves":50,"reg_alpha":1e-08,"reg_lambda":1,"subsample":1,"subsample_freq":1}
+- trial 68: lightgbm {"colsample_bytree":0.91,"extra_trees":"False","learning_rate":0.0825,"max_depth":-1,"min_child_samples":34,"n_estimators":450,"num_leaves":50,"reg_alpha":1e-08,"reg_lambda":1,"subsample":0.9,"subsample_freq":1}
+- trial 69: xgboost {"colsample_bytree":0.9,"gamma":0,"learning_rate":0.05,"max_depth":11,"min_child_weight":0.5,"n_estimators":800,"reg_alpha":0,"reg_lambda":1,"subsample":0.8}
+- trial 70: linear_model {"C":1,"fit_intercept":"True","l1_ratio":0.15,"max_iter":5000,"penalty":"elasticnet","solver":"saga"}
+
+4. Per-family evaluation summary
+
+This table is measured on the current dataset; it is sorted by shrunk reliability, not by best loss.
+- family | evaluated n | successful n | best loss | median loss | last 3
+- lightgbm | 30 | 30 | 0.2308 | 0.2361 | 0.2308, 0.2339, 0.2387
+- xgboost | 15 | 15 | 0.2328 | 0.2363 | 0.2343, 0.2355, 0.2363
+- catboost | 11 | 11 | 0.2542 | 0.2752 | 0.2752, 0.2661, 0.2542
+- adaboost | 2 | 2 | 0.3097 | 0.3245 | 0.3097, 0.3394
+- qda | 2 | 2 | 0.3910 | 0.3939 | 0.3910, 0.3969
+- random_forest | 1 | 1 | 0.2557 | 0.2557 | 0.2557
+- extra_trees | 1 | 1 | 0.2692 | 0.2692 | 0.2692
+- decision_tree | 1 | 1 | 0.3065 | 0.3065 | 0.3065
+- mlp | 1 | 1 | 0.3640 | 0.3640 | 0.3640
+- k_nearest_neighbors | 1 | 1 | 0.3731 | 0.3731 | 0.3731
+- lda | 1 | 1 | 0.3731 | 0.3731 | 0.3731
+- linear_model | 1 | 1 | 0.3739 | 0.3739 | 0.3739
+- sgd | 1 | 1 | 0.3810 | 0.3810 | 0.3810
+- gaussian_nb | 1 | 1 | 0.3866 | 0.3866 | 0.3866
+- hist_gradient_boosting | 1 | 0 | — | — | FAILED
+- (not evaluated) bernoulli_nb, gradient_boosting, liblinear_svc, libsvm_svc, multinomial_nb, passive_aggressive, ridge
+
+Reliability note: the rule table's support counts datasets; the terrain's record counts are scan density within a dataset, not the number of datasets. The terrain header reports both "datasets" and "effective datasets".
+
+5. Common knowledge (cross-dataset rules; filtered to the current task, active families, and current intervals; positive = better)
+
+[How to read]
+- The rules below are a relevance-filtered subset of the 51 confirmed, unconditional KT rules; rules for other tasks, inactive families, and far-away intervals are omitted.
+- Each rule describes how configuration quality changes when one parameter of a family moves from one interval to another. A positive dz means moving to the right interval is better; a negative dz means it is worse. Values are average changes in block standard-deviation units.
+- Support is the number of datasets validating the rule; agreement is the same-sign fraction. Higher values are more reliable.
+- [local] marks a rule at or next to the current value of that parameter; [reverse] means the current value is already at the rule's target interval and the opposite move is shown; [spans] means the current value lies between the two intervals, so read the two sides as a local curve rather than as one direct move.
+- [this task: ...] is evidence measured on the current dataset. "direct" counts configurations that changed only this parameter across the rule's two buckets; "confounded" counts multi-parameter changes. A conflict annotation means the direct tests on this task did not improve; it does not delete the rule unless the run is explicitly configured to filter.
+- The direction is averaged over 329 datasets and does not necessarily hold for the current dataset; when it conflicts with history, follow history.
+
+Below are 12 of 50 rules relevant to this round (active families and current intervals).
+
+lightgbm
+  min_child_samples [24,69) -> [69,200]  dz=-2.007  support=41  agreement=0.951  [local]
+  learning_rate [0.0631,0.2512) -> [0.2512,1]  dz=-1.643  support=21  agreement=0.857  [local]
+
+catboost
+  l2_leaf_reg [2.512,15.85) -> [15.85,100]  dz=-1.362  support=28  agreement=0.893  [local]
+
+decision_tree
+  min_impurity_decrease [0,0.1) -> [0.1,0.2)  dz=-0.418  support=26  agreement=0.808  [local]
+
+xgboost
+  n_estimators [693,2000] -> [240,693)  dz=-0.155  support=21  agreement=0.857  [reverse]
+
+catboost
+  learning_rate [0.001,0.003981) -> [0.003981,0.01585)  dz=+1.916  support=18  agreement=0.778  [adjacent]
+
+lightgbm
+  num_leaves [5,14) -> [14,37)  dz=+1.595  support=8  agreement=0.875  [adjacent]
+
+catboost
+  learning_rate [0.0631,0.2512) -> [0.2512,1]  dz=-1.502  support=47  agreement=0.809  [adjacent]
+  l2_leaf_reg [0.0631,0.3981) -> [0.3981,2.512)  dz=+1.288  support=35  agreement=0.800  [adjacent]
+
+xgboost
+  learning_rate [0.1585,3.981) -> [3.981,100]  dz=-0.994  support=45  agreement=0.867  [adjacent]
+  learning_rate [1e-05,0.0002512) -> [0.0002512,0.00631)  dz=+0.230  support=5  agreement=1.000  [adjacent]
+  subsample [0.2,0.4) -> [0.4,0.6)  dz=+0.111  support=110  agreement=0.718  [adjacent]
+
+6. Local knowledge (single-parameter measurements on similar datasets; reference = best coverable configuration; gain positive = better)
+
+No queue configurations have been evaluated for this round's window; no terrain is available.
+
+7. Output requirements
+
+Example (format only; the values are not recommendations):
+{
+  "analysis": "...",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"n_estimators": 900, "learning_rate": 0.05, "max_depth": 6},
+     "why": "common: more trees help; local: depth is already near its peak",
+     "source": "common"}
+  ]
+}
+
+Models already recommended: adaboost, catboost, decision_tree, extra_trees, gaussian_nb, hist_gradient_boosting, k_nearest_neighbors, lda, lightgbm, linear_model, mlp, qda, random_forest, sgd, xgboost
+If there are model families not yet tried, consider them.
+
+Return JSON only:
+{
+  "analysis": "what reference information this round uses and what it plans to verify (<=120 characters)",
+  "configs": [
+    {"model": "model name",
+     "hyperparameters": {"parameter name": value},
+     "why": "<=40 characters",
+     "source": "history|common|local|explore"}
+  ]
+}

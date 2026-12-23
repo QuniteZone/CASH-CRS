@@ -1,0 +1,25 @@
+{
+  "analysis": "Catboost is best family (loss 0.5006). Exploring lower l2_leaf_reg and learning_rate around best config; lightgbm num_leaves increase per terrain.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 2000, "l2_leaf_reg": 0.1, "learning_rate": 0.025},
+     "why": "history: best config with lower l2_leaf_reg",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 2000, "l2_leaf_reg": 0.2, "learning_rate": 0.015},
+     "why": "history: best config with lower learning_rate",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 5, "iterations": 2000, "l2_leaf_reg": 0.15, "learning_rate": 0.02},
+     "why": "history: explore depth 5 with tuned reg/lr",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.9, "extra_trees": "False", "learning_rate": 0.04, "max_depth": -1, "min_child_samples": 30, "n_estimators": 1500, "num_leaves": 120, "reg_alpha": 0.001, "reg_lambda": 0.8, "subsample": 0.85, "subsample_freq": 1},
+     "why": "local: terrain says raise num_leaves helps",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.9, "gamma": 0, "learning_rate": 0.05, "max_depth": 12, "min_child_weight": 1, "n_estimators": 2000, "reg_alpha": 0, "reg_lambda": 2, "subsample": 0.9},
+     "why": "history: best xgb config with higher subsample",
+     "source": "history"}
+  ]
+}

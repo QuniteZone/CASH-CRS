@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.2279). Refining around depth=6, lr~0.06, l2~7.5. Exploring extra_trees and lightgbm.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 200, "l2_leaf_reg": 8.5, "learning_rate": 0.055},
+      "why": "History: l2~7.5 best; try slightly higher l2 with lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 150, "l2_leaf_reg": 7.0, "learning_rate": 0.065},
+      "why": "History: fewer iters with higher lr near best region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 6, "iterations": 250, "l2_leaf_reg": 8.0, "learning_rate": 0.05},
+      "why": "History: more iters with higher l2 and lower lr",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"bootstrap": "True", "criterion": "entropy", "max_features": 0.85, "min_impurity_decrease": 0.0, "min_samples_leaf": 5, "min_samples_split": 10, "min_weight_fraction_leaf": 0.0, "n_estimators": 1500},
+      "why": "History: entropy criterion competitive; try lower max_features",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.04, "max_depth": 6, "min_child_samples": 10, "n_estimators": 350, "num_leaves": 63, "reg_alpha": 0.01, "reg_lambda": 1, "subsample": 0.9, "subsample_freq": 1},
+      "why": "History: lightgbm close to catboost; tune lr and iters",
+      "source": "history"
+    }
+  ]
+}
+```

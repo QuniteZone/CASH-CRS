@@ -1,0 +1,68 @@
+{
+  "analysis": "linear_model dominates history (best loss 0.2533). Pushing C higher and exploring elasticnet l1_ratio; trying 2 other families.",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 256.0,
+        "fit_intercept": "True",
+        "max_iter": 5000,
+        "penalty": "l2",
+        "solver": "lbfgs"
+      },
+      "why": "history: C=128 best l2; try higher C",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 64.0,
+        "fit_intercept": "True",
+        "l1_ratio": 0.7,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: elasticnet l1=0.7 best; try C=64",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 128.0,
+        "fit_intercept": "True",
+        "l1_ratio": 0.7,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: combine best C with best l1_ratio",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {
+        "C": 32.0,
+        "fit_intercept": "True",
+        "l1_ratio": 0.9,
+        "max_iter": 5000,
+        "penalty": "elasticnet",
+        "solver": "saga"
+      },
+      "why": "history: l1_ratio 0.7 best; try 0.9",
+      "source": "history"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "hidden_layer_depth": 2,
+        "num_nodes_per_layer": 64,
+        "learning_rate_init": 0.001,
+        "alpha": 0.001,
+        "max_iter": 500
+      },
+      "why": "explore: mlp only tried once; try deeper net",
+      "source": "explore"
+    }
+  ]
+}

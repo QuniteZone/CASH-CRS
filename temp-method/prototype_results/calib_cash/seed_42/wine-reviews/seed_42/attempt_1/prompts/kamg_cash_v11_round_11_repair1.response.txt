@@ -1,0 +1,83 @@
+```json
+{
+  "analysis": "Best family is xgboost (MSE 6.4124). Refining around best config with minor param tweaks; trying lightgbm and mlp as exploration.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "min_child_weight": 2.8,
+        "n_estimators": 2000,
+        "reg_alpha": 1e-05,
+        "reg_lambda": 2.5,
+        "subsample": 0.9
+      },
+      "why": "history: fine-tune min_child_weight between 2.5 and 3.0",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1e-05,
+        "reg_lambda": 2.3,
+        "subsample": 0.9
+      },
+      "why": "history: explore reg_lambda between 2.0 and 2.5",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.61,
+        "gamma": 0.0003,
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "min_child_weight": 3.0,
+        "n_estimators": 2000,
+        "reg_alpha": 1e-05,
+        "reg_lambda": 2.5,
+        "subsample": 0.89
+      },
+      "why": "history: fine-tune subsample near 0.9",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "n_estimators": 2000,
+        "num_leaves": 31,
+        "min_child_samples": 5,
+        "colsample_bytree": 0.61,
+        "subsample": 0.9,
+        "reg_lambda": 0.5
+      },
+      "why": "explore: lightgbm with xgboost-like params, best loss 6.4786",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "hidden_layer_depth": 2,
+        "num_nodes_per_layer": 128,
+        "learning_rate_init": 0.001,
+        "alpha": 0.0001,
+        "max_iter": 500,
+        "activation": "relu"
+      },
+      "why": "explore: mlp never tried, could capture nonlinearity",
+      "source": "explore"
+    }
+  ]
+}
+```

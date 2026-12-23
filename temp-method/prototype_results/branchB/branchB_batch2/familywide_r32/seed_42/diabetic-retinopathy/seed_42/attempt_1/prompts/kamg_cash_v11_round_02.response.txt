@@ -1,0 +1,35 @@
+{
+  "analysis": "linear_model (trial 35, loss 0.4856) is best; exploring C variations and untried families (ridge, liblinear_svc, hist_gradient_boosting).",
+  "configs": [
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.1, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: best family; lower C may regularize better",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 2.0, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+      "why": "history: best family; higher C to probe both sides",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 0.5, "fit_intercept": "True", "max_iter": 5000, "penalty": "elasticnet", "l1_ratio": 0.3, "solver": "saga"},
+      "why": "history: elasticnet may improve on l2 penalty",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {"alpha": 1.0, "fit_intercept": "True", "solver": "auto"},
+      "why": "explore: untried family, similar to linear_model",
+      "source": "explore"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 0.5, "dual": "False", "loss": "squared_hinge", "penalty": "l2"},
+      "why": "explore: untried linear family, moderate C",
+      "source": "explore"
+    }
+  ]
+}

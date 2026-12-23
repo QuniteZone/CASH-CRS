@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MAE=0.0015). Refining around best trial 53 params; trying lightgbm as unexplored alternative.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 155, "depth": 7, "iterations": 1550, "l2_leaf_reg": 3.6, "learning_rate": 0.036},
+      "why": "Fine-tune around best trial 53 (border 160→155, iter 1500→1550)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 165, "depth": 7, "iterations": 1450, "l2_leaf_reg": 3.9, "learning_rate": 0.038},
+      "why": "Explore slightly higher l2_reg and lr near best region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 150, "depth": 7, "iterations": 1600, "l2_leaf_reg": 3.5, "learning_rate": 0.034},
+      "why": "More iterations with lower lr, border 150 near best",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"learning_rate": 0.03, "max_depth": 7, "n_estimators": 1500, "num_leaves": 63, "min_child_samples": 15, "colsample_bytree": 0.8, "subsample": 0.8, "reg_alpha": 0.01, "reg_lambda": 1.0},
+      "why": "Explore lightgbm with tuned params; only 5 evals so far",
+      "source": "explore"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 180, "depth": 7, "iterations": 1500, "l2_leaf_reg": 4.0, "learning_rate": 0.035},
+      "why": "Combine best depth=7, lr~0.035, moderate l2 and border",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 158.5). Refining around best config: lower l2_leaf_reg, fine-tune lr/iterations. 2 exploratory slots for untried families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.15, "learning_rate": 0.05},
+      "why": "History: lower l2_leaf_reg trend; best had 0.25",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.2, "learning_rate": 0.048},
+      "why": "History: interpolate between best configs 53 and 51",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 2, "iterations": 2000, "l2_leaf_reg": 0.25, "learning_rate": 0.047},
+      "why": "History: slightly lower lr from best trial 53",
+      "source": "history"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {"C": 10, "epsilon": 0.001, "loss": "squared_epsilon_insensitive", "tol": 0.0001},
+      "why": "Explore: untried family, linear model for small data",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.0001, "eta0": 0.01, "learning_rate": "constant", "loss": "squared_error", "penalty": "l2"},
+      "why": "Explore: untried family, simple linear baseline",
+      "source": "explore"
+    }
+  ]
+}
+```

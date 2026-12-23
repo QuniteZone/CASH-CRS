@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "LDA (0.2576) and SGD (0.2620) are best families. Exploring SGD variants and untested linear_model/gradient_boosting.",
+  "configs": [
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.0003, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.01},
+      "why": "history: lower alpha may improve on best SGD 0.2620",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.001, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l2", "tol": 0.001},
+      "why": "history: tighter tol on best SGD config",
+      "source": "history"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {"alpha": 0.001, "average": "False", "eta0": 0.01, "fit_intercept": "True", "learning_rate": "optimal", "loss": "log_loss", "penalty": "l1", "tol": 0.01},
+      "why": "history: try l1 penalty on best SGD config",
+      "source": "history"
+    },
+    {
+      "model": "linear_model",
+      "hyperparameters": {"C": 1, "fit_intercept": "True", "l1_ratio": 0.15, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+      "why": "explore: untested family, elasticnet regularization",
+      "source": "explore"
+    },
+    {
+      "model": "gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.05, "max_depth": 3, "n_estimators": 200, "subsample": 0.8},
+      "why": "explore: untested boosting family with tuned params",
+      "source": "explore"
+    }
+  ]
+}
+```

@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 16.73). Refining l2_leaf_reg~6.5 and lr~0.047; exploring lightgbm and extra_trees.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 6.5, "learning_rate": 0.046},
+      "why": "History: best l2_reg=6.5 with slightly lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 6.3, "learning_rate": 0.047},
+      "why": "History: fine-tune l2_reg between 6.0 and 6.5",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 6.7, "learning_rate": 0.047},
+      "why": "History: fine-tune l2_reg between 6.5 and 7.0",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"learning_rate": 0.05, "n_estimators": 2000, "num_leaves": 63, "max_depth": 10, "min_child_samples": 10, "colsample_bytree": 0.8, "subsample": 0.8, "reg_lambda": 0.5},
+      "why": "Explore: lightgbm underexplored, tuned for tabular",
+      "source": "explore"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 0.5, "max_leaf_nodes": 18704, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 2000},
+      "why": "History: 2nd best family, explore lower max_features",
+      "source": "history"
+    }
+  ]
+}
+```

@@ -1,0 +1,68 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 17.20). Fine-tune l2_leaf_reg and learning_rate around best; try 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.0305
+      },
+      "why": "History: fine-tune lr between 0.030 and 0.031",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 4.75,
+        "learning_rate": 0.032
+      },
+      "why": "History: l2 between 4.5 and 5.0 at best lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 5.25,
+        "learning_rate": 0.0315
+      },
+      "why": "History: explore l2/lr near best region",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "fit_intercept": "True",
+        "solver": "auto"
+      },
+      "why": "Explore: untried linear model for baseline",
+      "source": "explore"
+    },
+    {
+      "model": "mlp",
+      "hyperparameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 256,
+        "early_stopping": "valid",
+        "hidden_layer_depth": 2,
+        "learning_rate_init": 0.001,
+        "max_iter": 500,
+        "num_nodes_per_layer": 128
+      },
+      "why": "Explore: untried MLP with 2 hidden layers",
+      "source": "explore"
+    }
+  ]
+}
+```

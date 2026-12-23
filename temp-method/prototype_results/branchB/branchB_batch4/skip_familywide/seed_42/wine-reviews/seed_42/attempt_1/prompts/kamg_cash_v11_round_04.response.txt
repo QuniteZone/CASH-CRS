@@ -1,0 +1,12 @@
+```json
+{
+  "analysis": "Best: xgboost(6.4138), lightgbm(6.4342), catboost(6.4575). Local terrain suggests xgboost max_depth 10 may help. Exploring gradient_boosting.",
+  "configs": [
+    {"model": "xgboost", "hyperparameters": {"colsample_bytree": 0.6, "gamma": 0.0003, "learning_rate": 0.04, "max_depth": 10, "min_child_weight": 4.0, "n_estimators": 1500, "reg_alpha": 1.6e-05, "reg_lambda": 2.06, "subsample": 0.9}, "why": "local: max_depth 10 better; best lr/n_est", "source": "local"},
+    {"model": "xgboost", "hyperparameters": {"colsample_bytree": 0.6, "gamma": 0.0003, "learning_rate": 0.03, "max_depth": 5, "min_child_weight": 4.0, "n_estimators": 2000, "reg_alpha": 1.6e-05, "reg_lambda": 2.06, "subsample": 0.9}, "why": "history: lower lr + more trees refinement", "source": "history"},
+    {"model": "lightgbm", "hyperparameters": {"colsample_bytree": 0.45, "extra_trees": "False", "learning_rate": 0.05, "max_depth": 5, "min_child_samples": 40, "n_estimators": 1200, "num_leaves": 100, "reg_alpha": 0.1, "reg_lambda": 0.5, "subsample": 0.7}, "why": "history: lower lr + more trees from best", "source": "history"},
+    {"model": "catboost", "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 2000, "l2_leaf_reg": 8.0, "learning_rate": 0.035}, "why": "history: lower lr + more iters from best", "source": "history"},
+    {"model": "gradient_boosting", "hyperparameters": {"learning_rate": 0.04, "max_depth": 5, "n_estimators": 1500, "subsample": 0.9}, "why": "explore: untried family, similar to xgb best", "source": "explore"}
+  ]
+}
+```

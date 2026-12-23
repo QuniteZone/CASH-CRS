@@ -1,0 +1,75 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.0000). Refining around best trial 46 with minor parameter tweaks; 2 exploratory configs in other families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 175,
+        "depth": 7,
+        "iterations": 1750,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.039
+      },
+      "why": "Fine-tune around best trial 46 with slight iteration and lr adjustment",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 180,
+        "depth": 7,
+        "iterations": 1650,
+        "l2_leaf_reg": 3.5,
+        "learning_rate": 0.041
+      },
+      "why": "Explore slightly higher border_count and l2_reg near best region",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 170,
+        "depth": 7,
+        "iterations": 1800,
+        "l2_leaf_reg": 2.8,
+        "learning_rate": 0.043
+      },
+      "why": "More iterations with lower l2_reg to test regularization trade-off",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 7,
+        "n_estimators": 1500,
+        "num_leaves": 63,
+        "min_child_samples": 30,
+        "colsample_bytree": 0.8,
+        "subsample": 0.8,
+        "reg_alpha": 0.1,
+        "reg_lambda": 0.5
+      },
+      "why": "Explore lightgbm with moderate depth and regularization",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.7,
+        "gamma": 0.0,
+        "learning_rate": 0.01,
+        "max_depth": 7,
+        "min_child_weight": 6,
+        "n_estimators": 1800,
+        "reg_alpha": 0.005,
+        "reg_lambda": 0.8,
+        "subsample": 0.55
+      },
+      "why": "Refine xgboost with lower depth and reg_lambda within valid range",
+      "source": "history"
+    }
+  ]
+}
+```

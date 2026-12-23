@@ -1,0 +1,70 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 16.67). Fine-tuning l2_leaf_reg ~8.8 and lr ~0.048. Trying 3 catboost refinements + 2 explorations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.7,
+        "learning_rate": 0.048
+      },
+      "why": "History: fine-tune l2 between 8.6 and 8.8",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.8,
+        "learning_rate": 0.0475
+      },
+      "why": "History: best l2=8.8, slightly lower lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 105,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 8.8,
+        "learning_rate": 0.0485
+      },
+      "why": "History: best l2=8.8, slightly higher lr",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.048,
+        "max_depth": 10,
+        "max_iter": 2000,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 5,
+        "l2_regularization": 0.1,
+        "early_stopping": "True",
+        "n_iter_no_change": 20
+      },
+      "why": "Explore: mirror catboost params in HGB",
+      "source": "explore"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "n_estimators": 1000,
+        "max_depth": 30,
+        "max_features": 0.3,
+        "min_samples_leaf": 2,
+        "min_samples_split": 5
+      },
+      "why": "Explore: deeper RF with more trees",
+      "source": "explore"
+    }
+  ]
+}
+```

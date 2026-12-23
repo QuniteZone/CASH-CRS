@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost (215.09) and xgboost (222.43) dominate. Refining around best configs; exploring lightgbm with tuned params.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 3, "iterations": 1500, "l2_leaf_reg": 1.0, "learning_rate": 0.04},
+      "why": "History: lr=0.05 best; try 0.04 nearby",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 3, "iterations": 1800, "l2_leaf_reg": 1.0, "learning_rate": 0.05},
+      "why": "History: best config; more iters may help",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.43},
+      "why": "History: subsample 0.435 best; try 0.43",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 2, "min_child_weight": 1.0, "n_estimators": 2000, "reg_alpha": 0.0, "reg_lambda": 2.0, "subsample": 0.435},
+      "why": "History: reg_lambda=1 best; try 2.0",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 1.0, "extra_trees": "False", "learning_rate": 0.05, "max_depth": 2, "min_child_samples": 5, "n_estimators": 2000, "num_leaves": 7, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.45},
+      "why": "History: best lgbm config; more iters",
+      "source": "history"
+    }
+  ]
+}
+```

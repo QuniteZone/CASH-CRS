@@ -1,0 +1,25 @@
+{
+  "analysis": "Lightgbm best (0.2367), xgboost close (0.2383). Terrain: raise xgb subsample; keep lgbm lr. Exploring random_forest.",
+  "configs": [
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.91, "extra_trees": "False", "learning_rate": 0.0825, "max_depth": -1, "min_child_samples": 34, "n_estimators": 1000, "num_leaves": 116, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.8, "subsample_freq": 1},
+     "why": "history: best family; more trees than trial 35",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.85, "extra_trees": "False", "learning_rate": 0.0825, "max_depth": -1, "min_child_samples": 34, "n_estimators": 500, "num_leaves": 80, "reg_alpha": 1e-08, "reg_lambda": 1.0, "subsample": 0.8, "subsample_freq": 1},
+     "why": "history: explore fewer leaves + lower colsample",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.95, "gamma": 0.0, "learning_rate": 0.072, "max_depth": 12, "min_child_weight": 1.0, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 3.2, "subsample": 0.85},
+     "why": "local: raise subsample from 0.7 to 0.85",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.95, "gamma": 0.0, "learning_rate": 0.072, "max_depth": 4, "min_child_weight": 1.0, "n_estimators": 1000, "reg_alpha": 0.0, "reg_lambda": 3.2, "subsample": 0.85},
+     "why": "local: raise subsample on depth-4 config",
+     "source": "local"},
+    {"model": "random_forest",
+     "hyperparameters": {"criterion": "entropy", "max_depth": 15, "max_features": 0.3, "min_samples_leaf": 5, "n_estimators": 500},
+     "why": "explore: untested family, moderate depth forest",
+     "source": "explore"}
+  ]
+}

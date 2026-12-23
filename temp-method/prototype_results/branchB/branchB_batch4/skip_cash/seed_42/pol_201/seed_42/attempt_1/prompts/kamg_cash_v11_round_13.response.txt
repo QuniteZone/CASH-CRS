@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 17.19). Refining around l2_leaf_reg~2.5, lr~0.03, depth=10. Trying 2 catboost variants + 1 lightgbm + 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.5, "learning_rate": 0.032},
+      "why": "Fine-tune lr around best 0.03 with l2=2.5",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.3, "learning_rate": 0.032},
+      "why": "Slightly lower l2 with lr near best 0.03",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.9, "extra_trees": "False", "learning_rate": 0.025, "max_depth": 10, "min_child_samples": 5, "n_estimators": 2000, "num_leaves": 128, "reg_alpha": 0.01, "reg_lambda": 0.5, "subsample": 0.9, "subsample_freq": 1},
+      "why": "Lightgbm best config with lr=0.025",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {"bootstrap": "True", "criterion": "squared_error", "max_depth": 20, "max_features": 0.5, "min_samples_leaf": 2, "min_samples_split": 5, "n_estimators": 1000},
+      "why": "Explore RF with deeper trees and more estimators",
+      "source": "explore"
+    },
+    {
+      "model": "decision_tree",
+      "hyperparameters": {"criterion": "squared_error", "max_depth": 20, "max_features": 0.7, "max_leaf_nodes": 1000, "min_samples_leaf": 2, "min_samples_split": 5},
+      "why": "Explore single deep tree as baseline",
+      "source": "explore"
+    }
+  ]
+}
+```

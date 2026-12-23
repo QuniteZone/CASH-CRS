@@ -1,0 +1,70 @@
+{
+  "analysis": "Catboost dominates (best MAE=0.0015). Refining around best config with slight variations; lightgbm as secondary.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 210,
+        "depth": 7,
+        "iterations": 1500,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.035
+      },
+      "why": "History: refine best trial 43 with more iters",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 7,
+        "iterations": 1800,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.032
+      },
+      "why": "History: lower l2_reg, more iters near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 190,
+        "depth": 7,
+        "iterations": 1400,
+        "l2_leaf_reg": 3.5,
+        "learning_rate": 0.037
+      },
+      "why": "History: interpolate between trials 43/47",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "False",
+        "learning_rate": 0.02,
+        "max_depth": 8,
+        "min_child_samples": 12,
+        "n_estimators": 1800,
+        "num_leaves": 70,
+        "reg_alpha": 0.005,
+        "reg_lambda": 0.4,
+        "subsample": 0.95
+      },
+      "why": "History: refine trial 50 with lower lr, more trees",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 8,
+        "iterations": 1500,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.035
+      },
+      "why": "History: depth 8 with best lr/l2 from trial 43",
+      "source": "history"
+    }
+  ]
+}

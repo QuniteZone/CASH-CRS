@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 20.09). History shows depth 8-9 with l2_leaf_reg=5 and lr=0.05 works best. Exploring depth 10, higher iterations, and lower l2_leaf_reg around the best config.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1000, "l2_leaf_reg": 5.0, "learning_rate": 0.05},
+      "why": "History: depth 9 best so far; try depth 10",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 9, "iterations": 1500, "l2_leaf_reg": 5.0, "learning_rate": 0.05},
+      "why": "History: best config with more iterations",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 9, "iterations": 1000, "l2_leaf_reg": 3.0, "learning_rate": 0.05},
+      "why": "History: lower l2_reg at depth 9; trial 43 showed 3.0 viable",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 9, "iterations": 1000, "l2_leaf_reg": 5.0, "learning_rate": 0.03},
+      "why": "History: best config with lower lr for stability",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {"bootstrap": "False", "criterion": "squared_error", "max_features": 1.0, "max_leaf_nodes": 18704, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "n_estimators": 2000},
+      "why": "History: extra_trees best at 26.53; try more trees",
+      "source": "history"
+    }
+  ]
+}
+```

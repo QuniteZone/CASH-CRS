@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "XGBoost dominates (mae=0.0016). Terrain says keep current position. Refining around best trials 12/13 with minor tweaks.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "gamma": 0.0,
+        "learning_rate": 0.012,
+        "max_depth": 12,
+        "min_child_weight": 16.0,
+        "n_estimators": 1400,
+        "reg_alpha": 0.003,
+        "reg_lambda": 2.0,
+        "subsample": 0.55
+      },
+      "why": "history: refine best trial 12 with lower lr, more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.78,
+        "gamma": 0.0,
+        "learning_rate": 0.02,
+        "max_depth": 11,
+        "min_child_weight": 15.0,
+        "n_estimators": 1100,
+        "reg_alpha": 0.002,
+        "reg_lambda": 1.9,
+        "subsample": 0.52
+      },
+      "why": "history: interpolate between trials 11 and 12",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.72,
+        "gamma": 0.0,
+        "learning_rate": 0.018,
+        "max_depth": 13,
+        "min_child_weight": 20.0,
+        "n_estimators": 1300,
+        "reg_alpha": 0.004,
+        "reg_lambda": 2.2,
+        "subsample": 0.58
+      },
+      "why": "history: explore deeper tree, higher regularization",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 7,
+        "iterations": 800,
+        "l2_leaf_reg": 1.0,
+        "learning_rate": 0.02
+      },
+      "why": "common: lower l2_reg and lr improve catboost",
+      "source": "common"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.75,
+        "extra_trees": "True",
+        "learning_rate": 0.05,
+        "max_depth": 12,
+        "min_child_samples": 80,
+        "n_estimators": 600,
+        "num_leaves": 40,
+        "reg_alpha": 0.15,
+        "reg_lambda": 0.8,
+        "subsample": 0.85,
+        "subsample_freq": 1
+      },
+      "why": "history: refine lightgbm with lower lr, more leaves",
+      "source": "history"
+    }
+  ]
+}
+```

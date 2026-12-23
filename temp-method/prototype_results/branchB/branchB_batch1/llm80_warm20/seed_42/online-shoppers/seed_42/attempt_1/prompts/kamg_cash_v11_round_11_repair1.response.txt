@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "XGBoost dominates (best loss 0.0963). Refining around top configs with slight parameter variations; exploring catboost and lightgbm.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "gamma": 0.0,
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_weight": 1.4,
+        "n_estimators": 280,
+        "reg_alpha": 0.003,
+        "reg_lambda": 1.05,
+        "subsample": 0.91
+      },
+      "why": "Fine-tune around best trial 12/37 with slight adjustments",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.94,
+        "gamma": 0.0,
+        "learning_rate": 0.058,
+        "max_depth": 4,
+        "min_child_weight": 1.55,
+        "n_estimators": 350,
+        "reg_alpha": 0.008,
+        "reg_lambda": 1.15,
+        "subsample": 0.89
+      },
+      "why": "Explore depth-4 variant with moderate regularization",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.96,
+        "gamma": 0.0,
+        "learning_rate": 0.062,
+        "max_depth": 5,
+        "min_child_weight": 1.25,
+        "n_estimators": 220,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.95,
+        "subsample": 0.94
+      },
+      "why": "Higher colsample, lower min_child_weight for diversity",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 4,
+        "iterations": 600,
+        "l2_leaf_reg": 2.5,
+        "learning_rate": 0.045
+      },
+      "why": "Try depth-4 with more iterations; trial 70 used depth-5",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "extra_trees": "False",
+        "learning_rate": 0.048,
+        "max_depth": 4,
+        "min_child_samples": 16,
+        "n_estimators": 550,
+        "num_leaves": 28,
+        "reg_alpha": 0.005,
+        "reg_lambda": 1.0,
+        "subsample": 0.92,
+        "subsample_freq": 1
+      },
+      "why": "Adjust leaves and depth; explore around trial 54",
+      "source": "history"
+    }
+  ]
+}
+```

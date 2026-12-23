@@ -1,0 +1,35 @@
+{
+  "specs": [
+    {
+      "method": "QG-CASH",
+      "dataset": "obesity",
+      "seed": 42,
+      "max_iterations": 25,
+      "profile": null,
+      "overrides": [
+        "runtime.model_threads=1",
+        "second_stage.policy=queue_ladder",
+        "second_stage.require_llm=true",
+        "method_options.model=deepseek-flash",
+        "second_stage.free_temperature=0.8",
+        "second_stage.max_tokens=8192",
+        "second_stage.engine=qgen",
+        "second_stage.n_initial=15",
+        "second_stage.n_free=85",
+        "second_stage.n_candidates_per_round=1",
+        "second_stage.recent_window=8",
+        "second_stage.queue_reference=25",
+        "second_stage.family_top=12",
+        "second_stage.explore_novelty=3",
+        "second_stage.on_llm_failure=abort",
+        "second_stage.repair_attempts=1"
+      ],
+      "tags": {
+        "display_method": "QG-CASH",
+        "task_type": "classification",
+        "llm": true,
+        "plan_method": "QG-CASH"
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 17.92). Refining around best config: lower l2_leaf_reg, tune lr/iterations. 2 exploratory slots.",
+  "configs": [
+    {"model": "catboost", "hyperparameters": {"border_count": 64, "depth": 10, "iterations": 2000, "l2_leaf_reg": 8.0, "learning_rate": 0.028}, "why": "History: best config with lower l2_leaf_reg", "source": "history"},
+    {"model": "catboost", "hyperparameters": {"border_count": 64, "depth": 10, "iterations": 2000, "l2_leaf_reg": 10.0, "learning_rate": 0.022}, "why": "History: best config with lower lr", "source": "history"},
+    {"model": "catboost", "hyperparameters": {"border_count": 64, "depth": 10, "iterations": 2000, "l2_leaf_reg": 7.0, "learning_rate": 0.025}, "why": "History: explore lower l2+lr combo", "source": "history"},
+    {"model": "lightgbm", "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.01, "max_depth": 10, "min_child_samples": 10, "n_estimators": 2000, "num_leaves": 80, "reg_alpha": 0.1, "reg_lambda": 1.0, "subsample": 0.9}, "why": "Common: lower lr helps; explore lgbm", "source": "common"},
+    {"model": "ridge", "hyperparameters": {"alpha": 1.0, "fit_intercept": "True", "solver": "auto", "tol": 0.0001}, "why": "Explore: untried linear baseline", "source": "explore"}
+  ]
+}
+```

@@ -1,0 +1,39 @@
+# =====================================================================
+# P0 冒烟：把第二阶段切回 policy=terrain（LLM 生成 + 地形块上下文）
+# =====================================================================
+# 目的：确认 LLM 路径在当前代码上能跑通（v1 之后没再跑过 terrain 策略）。
+# 只跑 1 个数据集、50 次预算、1 个 worker。
+#
+#   set -a; source Config/.env.local; set +a
+#   python experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
+#       --plan experiences/6.KTG_CASH_Results/configs/validation/p0_llm_smoke.yaml \
+#       --catalog Config/datasets_benchmark_v2.yaml \
+#       --runs-dir experiences/6.KTG_CASH_Results/runs \
+#       --results-dir experiences/6.KTG_CASH_Results/results/ktg_p0_llm_smoke \
+#       --methods KTG-CASH --workers 1 --include-llm --confirm-llm-cost
+# =====================================================================
+
+experiment: ktg_p0_llm_smoke
+default_preset: all
+seeds: [42]
+
+datasets:
+  all:
+    - 2dplanes-cls
+
+default_methods:
+  - KTG-CASH
+
+llm_methods:
+  - KTG-CASH
+
+methods:
+  KTG-CASH:
+    max_iterations: 50
+    timeout_seconds: 3600
+    profile: default
+    overrides:
+      - runtime.model_threads=1
+      # 真正的 KTG：LLM 生成完整候选 + 地形块上下文
+      - second_stage.policy=terrain
+      - second_stage.require_llm=true

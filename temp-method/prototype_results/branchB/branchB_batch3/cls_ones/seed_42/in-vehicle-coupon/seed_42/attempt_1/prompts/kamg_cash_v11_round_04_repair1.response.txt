@@ -1,0 +1,79 @@
+```json
+{
+  "analysis": "XGBoost dominates (best loss 0.2320). CatBoost close (0.2375). Terrain says all single-param moves from best xgb ref are worse. Exploring nearby combos and catboost variations.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.91,
+        "gamma": 0.0,
+        "learning_rate": 0.075,
+        "max_depth": 11,
+        "min_child_weight": 0.55,
+        "n_estimators": 600,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.78
+      },
+      "why": "history: interpolate between best trials 33 and 37",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.94,
+        "gamma": 0.0,
+        "learning_rate": 0.065,
+        "max_depth": 9,
+        "min_child_weight": 0.65,
+        "n_estimators": 900,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.3,
+        "subsample": 0.82
+      },
+      "why": "history: blend trials 31/42/45 toward best region",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.93,
+        "gamma": 0.0,
+        "learning_rate": 0.09,
+        "max_depth": 10,
+        "min_child_weight": 0.5,
+        "n_estimators": 450,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.6,
+        "subsample": 0.72
+      },
+      "why": "history: slightly higher lr, lower depth vs trial 33",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 1000,
+        "l2_leaf_reg": 3.0,
+        "learning_rate": 0.04
+      },
+      "why": "history: explore deeper tree, lower l2 vs trial 44",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 200,
+        "depth": 4,
+        "iterations": 1200,
+        "l2_leaf_reg": 8.0,
+        "learning_rate": 0.03
+      },
+      "why": "explore: shallower tree, higher reg, more iters",
+      "source": "explore"
+    }
+  ]
+}
+```

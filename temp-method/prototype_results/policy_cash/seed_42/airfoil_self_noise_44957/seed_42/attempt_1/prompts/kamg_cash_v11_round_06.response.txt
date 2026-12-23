@@ -1,0 +1,73 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.19). Refining around best config: depth=10, lr~0.015, l2~0.6, high iterations. Trying xgboost and random_forest as alternatives.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 230,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.5,
+        "learning_rate": 0.015
+      },
+      "why": "History: best config with lower l2_leaf_reg to test",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 235,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.6,
+        "learning_rate": 0.013
+      },
+      "why": "History: slight lr reduction from best, keep l2=0.6",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 225,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.65,
+        "learning_rate": 0.016
+      },
+      "why": "History: explore slightly higher lr near best",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.8,
+        "gamma": 0.01,
+        "learning_rate": 0.015,
+        "max_depth": 7,
+        "min_child_weight": 2,
+        "n_estimators": 1800,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1.5,
+        "subsample": 0.85
+      },
+      "why": "Explore: xgboost best was 3.39; tune toward catboost-like settings",
+      "source": "explore"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {
+        "bootstrap": "True",
+        "criterion": "squared_error",
+        "max_depth": 20,
+        "max_features": 0.5,
+        "min_samples_leaf": 2,
+        "min_samples_split": 5,
+        "n_estimators": 1500
+      },
+      "why": "Explore: RF best 5.17; deeper trees, more estimators",
+      "source": "explore"
+    }
+  ]
+}
+```

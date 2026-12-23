@@ -1,0 +1,72 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.0985). Refining around best: depth=10, lr~0.02, l2_leaf_reg~0.01, high border_count. Trying 3 catboost variants + 2 explorations.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.008,
+        "learning_rate": 0.022
+      },
+      "why": "History: best configs cluster at depth=10, lr~0.02, l2~0.01; push slightly further",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 253,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.01,
+        "learning_rate": 0.018
+      },
+      "why": "History: trial 73 (lr=0.018) had best MAE 0.913; refine near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 250,
+        "depth": 10,
+        "iterations": 2000,
+        "l2_leaf_reg": 0.005,
+        "learning_rate": 0.025
+      },
+      "why": "History: lower l2 and slightly higher lr trend improves; explore edge",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.85,
+        "extra_trees": "False",
+        "learning_rate": 0.005,
+        "max_depth": 10,
+        "min_child_samples": 5,
+        "n_estimators": 2000,
+        "num_leaves": 127,
+        "reg_alpha": 0.005,
+        "reg_lambda": 0.3,
+        "subsample": 0.9
+      },
+      "why": "Common: lower lr better for lightgbm; best lightgbm was 2.83, try lr=0.005",
+      "source": "common"
+    },
+    {
+      "model": "elastic_net",
+      "hyperparameters": {
+        "alpha": 0.5,
+        "fit_intercept": "True",
+        "l1_ratio": 0.3,
+        "max_iter": 5000,
+        "selection": "cyclic"
+      },
+      "why": "Explore: elastic_net never tried; linear model may capture signal cheaply",
+      "source": "explore"
+    }
+  ]
+}
+```

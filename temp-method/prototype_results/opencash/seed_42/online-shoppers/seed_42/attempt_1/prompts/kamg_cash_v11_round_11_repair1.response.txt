@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "Best family is xgboost (34 evals, best loss 0.0963). Terrain suggests lower subsample, lower max_depth, more estimators. Lightgbm and catboost are secondary. Planning 3 xgboost refinements, 1 lightgbm, 1 catboost.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.4,
+        "n_estimators": 350,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "history: close to best trial 31/51; local: lower subsample better",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 4,
+        "min_child_weight": 1.4,
+        "n_estimators": 300,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.75
+      },
+      "why": "history: trial 68 variant; local: lower subsample, more trees",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.97,
+        "gamma": 0,
+        "learning_rate": 0.066,
+        "max_depth": 3,
+        "min_child_weight": 1.2,
+        "n_estimators": 450,
+        "reg_alpha": 0,
+        "reg_lambda": 1,
+        "subsample": 0.72
+      },
+      "why": "history: explore lower min_child_weight; local: more estimators",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.9,
+        "extra_trees": "False",
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_samples": 20,
+        "n_estimators": 450,
+        "num_leaves": 15,
+        "reg_alpha": 0.01,
+        "reg_lambda": 1,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "why": "history: trial 64 variant; common: num_leaves 15 good",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 4,
+        "iterations": 550,
+        "l2_leaf_reg": 2,
+        "learning_rate": 0.045
+      },
+      "why": "history: trial 75/80 blend; common: lower l2_leaf_reg better",
+      "source": "history"
+    }
+  ]
+}
+```

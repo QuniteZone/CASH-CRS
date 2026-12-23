@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 17.02). Exploring higher iterations, lower LR, and higher l2_reg around best config; trying untested mlp.",
+  "configs": [
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 5.0, "learning_rate": 0.05},
+     "why": "History: best config with more iterations at lr=0.05",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1500, "l2_leaf_reg": 5.0, "learning_rate": 0.04},
+     "why": "History: slightly lower LR may improve over 0.05",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 8.0, "learning_rate": 0.04},
+     "why": "History: higher l2_reg=8 was tested earlier; combine with best depth/iters",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 1500, "l2_leaf_reg": 5.0, "learning_rate": 0.035},
+     "why": "History: lr=0.03 helped at 2000 iters; try at 1500",
+     "source": "history"},
+    {"model": "mlp",
+     "hyperparameters": {"hidden_layer_depth": 3, "num_nodes_per_layer": 256, "learning_rate_init": 0.001, "max_iter": 500, "alpha": 0.0001, "activation": "relu"},
+     "why": "Explore: untested family; 3-layer net for 48 numeric features",
+     "source": "explore"}
+  ]
+}
+```

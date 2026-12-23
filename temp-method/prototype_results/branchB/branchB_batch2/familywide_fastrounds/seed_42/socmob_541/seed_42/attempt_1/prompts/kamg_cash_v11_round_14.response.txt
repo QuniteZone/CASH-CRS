@@ -1,0 +1,25 @@
+{
+  "analysis": "XGBoost dominates (best MSE 261.95). Refining around best config with minor param tweaks; trying 2 unexplored families.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.8, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 3, "min_child_weight": 1.0, "n_estimators": 1950, "reg_alpha": 0.0, "reg_lambda": 5.0, "subsample": 0.55},
+     "why": "History: best at 1900 trees; try 1950 nearby",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.8, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 3, "min_child_weight": 1.0, "n_estimators": 1900, "reg_alpha": 0.0, "reg_lambda": 4.5, "subsample": 0.55},
+     "why": "History: reg_lambda 5 best; try 4.5 nearby",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.8, "gamma": 0.0, "learning_rate": 0.3, "max_depth": 3, "min_child_weight": 1.0, "n_estimators": 1900, "reg_alpha": 0.0, "reg_lambda": 5.0, "subsample": 0.54},
+     "why": "History: subsample 0.55 best; try 0.54",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"learning_rate": 0.05, "max_depth": 3, "n_estimators": 1500, "num_leaves": 15, "reg_lambda": 5, "subsample": 0.55, "colsample_bytree": 0.8},
+     "why": "Explore: lightgbm underexplored; mirror xgb params",
+     "source": "explore"},
+    {"model": "sgd",
+     "hyperparameters": {"alpha": 0.0001, "eta0": 0.01, "learning_rate": "optimal", "loss": "squared_error", "penalty": "l2"},
+     "why": "Explore: untested family; simple linear baseline",
+     "source": "explore"}
+  ]
+}

@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "libsvm_svc dominates (best loss 0.2424). Refining C/gamma around best region; 2 exploratory configs in other families.",
+  "configs": [
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 4.7, "gamma": 0.0033, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "history: fine-tune gamma around best C=4.7",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 4.9, "gamma": 0.0032, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.001},
+      "why": "history: explore slightly higher C near best",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 4.6, "gamma": 0.0032, "kernel": "rbf", "max_iter": 8000, "shrinking": "True", "tol": 0.0001},
+      "why": "history: combine best C/gamma with more iters",
+      "source": "history"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {"C": 4.7, "gamma": 0.003, "kernel": "rbf", "max_iter": 5000, "shrinking": "True", "tol": 0.0001},
+      "why": "history: best C with lower gamma and tol",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 5, "iterations": 600, "l2_leaf_reg": 3, "learning_rate": 0.02},
+      "why": "explore: catboost promising, tune lr/depth",
+      "source": "explore"
+    }
+  ]
+}
+```

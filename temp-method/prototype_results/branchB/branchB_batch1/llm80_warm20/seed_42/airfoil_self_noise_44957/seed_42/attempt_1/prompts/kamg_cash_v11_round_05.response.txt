@@ -1,0 +1,63 @@
+{
+  "analysis": "Catboost dominates (best MSE 2.156). Refining around best config with slight parameter variations; trying 2 unexplored families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 1750,
+        "l2_leaf_reg": 0.18,
+        "learning_rate": 0.014
+      },
+      "why": "Fine-tune around best trial 37 (lr=0.015, reg=0.2)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 1650,
+        "l2_leaf_reg": 0.22,
+        "learning_rate": 0.016
+      },
+      "why": "Explore slightly higher lr and reg near best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 255,
+        "depth": 10,
+        "iterations": 1800,
+        "l2_leaf_reg": 0.15,
+        "learning_rate": 0.013
+      },
+      "why": "More iters + lower lr, between trials 36/37",
+      "source": "history"
+    },
+    {
+      "model": "ridge",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "fit_intercept": true,
+        "solver": "auto"
+      },
+      "why": "Unexplored linear baseline for 5-feature dataset",
+      "source": "explore"
+    },
+    {
+      "model": "liblinear_svc",
+      "hyperparameters": {
+        "C": 1.0,
+        "epsilon": 0.0001,
+        "fit_intercept": true,
+        "loss": "squared_epsilon_insensitive",
+        "tol": 0.0001
+      },
+      "why": "Unexplored linear SVR with squared loss",
+      "source": "explore"
+    }
+  ]
+}

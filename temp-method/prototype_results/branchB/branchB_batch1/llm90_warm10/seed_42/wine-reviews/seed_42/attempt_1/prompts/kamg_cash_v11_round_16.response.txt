@@ -1,0 +1,81 @@
+{
+  "analysis": "XGBoost dominates (best MSE 6.4086). 3 xgboost refinements around best, 1 lightgbm, 1 untried family (passive_aggressive).",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1500,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "History: fewer trees (1600→1500) may improve further",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1600,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.91
+      },
+      "why": "History: subsample 0.92 best; try 0.91 with n=1600",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1600,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.93
+      },
+      "why": "History: explore subsample 0.93 with best n_estimators",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_samples": 5,
+        "n_estimators": 1600,
+        "num_leaves": 63,
+        "reg_alpha": 0.001,
+        "reg_lambda": 0.4,
+        "subsample": 0.92,
+        "subsample_freq": 1
+      },
+      "why": "History: lightgbm close to xgb; try fewer estimators",
+      "source": "history"
+    },
+    {
+      "model": "passive_aggressive",
+      "hyperparameters": {
+        "C": 1,
+        "loss": "squared_epsilon_insensitive",
+        "max_iter": 5000
+      },
+      "why": "Explore: untried family; squared_epsilon_insensitive for regression",
+      "source": "explore"
+    }
+  ]
+}

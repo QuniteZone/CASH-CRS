@@ -1,0 +1,84 @@
+```json
+{
+  "analysis": "XGBoost dominates (best MSE 6.4118). LightGBM close at 6.4263. Exploring untried families (adaboost, libsvm_svc) and fine-tuning top performers.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "history: best config; trying n_estimators=1750 as untested neighbor",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "gamma": 0.0005,
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_weight": 5.0,
+        "n_estimators": 1800,
+        "reg_alpha": 0.0001,
+        "reg_lambda": 3.0,
+        "subsample": 0.92
+      },
+      "why": "history: best config; trying n_estimators=1850 as untested neighbor",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.65,
+        "extra_trees": "False",
+        "learning_rate": 0.035,
+        "max_depth": 5,
+        "min_child_samples": 5,
+        "n_estimators": 1800,
+        "num_leaves": 63,
+        "reg_alpha": 0.001,
+        "reg_lambda": 0.45,
+        "subsample": 0.92,
+        "subsample_freq": 1
+      },
+      "why": "history: best lightgbm at 6.4263; fine-tuning reg_lambda between 0.4 and 0.5",
+      "source": "history"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "loss": "square",
+        "max_depth": 3,
+        "n_estimators": 500
+      },
+      "why": "explore: untried family; square loss for regression, moderate depth",
+      "source": "explore"
+    },
+    {
+      "model": "libsvm_svc",
+      "hyperparameters": {
+        "C": 10,
+        "coef0": 0,
+        "degree": 3,
+        "epsilon": 0.1,
+        "gamma": 0.01,
+        "kernel": "rbf",
+        "max_iter": 5000,
+        "shrinking": "True",
+        "tol": 0.0001
+      },
+      "why": "explore: untried family; RBF kernel with moderate regularization",
+      "source": "explore"
+    }
+  ]
+}
+```

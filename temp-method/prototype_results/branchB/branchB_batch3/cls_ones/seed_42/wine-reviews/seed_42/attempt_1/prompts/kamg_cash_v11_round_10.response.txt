@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "XGBoost dominates (best=6.4097). Local terrain suggests max_depth 10-23 may help. LightGBM close at 6.4144. Exploring depth increase and LightGBM tuning.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.61, "gamma": 0.0003, "learning_rate": 0.03, "max_depth": 10, "min_child_weight": 4.0, "n_estimators": 1500, "reg_alpha": 1.6e-05, "reg_lambda": 2.0, "subsample": 0.95},
+     "why": "local: terrain says max_depth 10-23 gain=+0.162",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.61, "gamma": 0.0003, "learning_rate": 0.03, "max_depth": 15, "min_child_weight": 4.0, "n_estimators": 1500, "reg_alpha": 1.6e-05, "reg_lambda": 2.0, "subsample": 0.95},
+     "why": "local: terrain suggests higher depth; testing 15",
+     "source": "local"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 0.55, "gamma": 0.0003, "learning_rate": 0.03, "max_depth": 10, "min_child_weight": 4.0, "n_estimators": 1500, "reg_alpha": 1.6e-05, "reg_lambda": 2.0, "subsample": 0.95},
+     "why": "history: colsample 0.55 tied best; local: depth up",
+     "source": "history"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.6, "extra_trees": "False", "learning_rate": 0.03, "max_depth": 5, "min_child_samples": 30, "n_estimators": 1500, "num_leaves": 127, "reg_alpha": 0.1, "reg_lambda": 0.5, "subsample": 0.9, "subsample_freq": 1},
+     "why": "common: num_leaves 14-37 better; try 127 for more capacity",
+     "source": "common"},
+    {"model": "lightgbm",
+     "hyperparameters": {"colsample_bytree": 0.6, "extra_trees": "False", "learning_rate": 0.03, "max_depth": 7, "min_child_samples": 30, "n_estimators": 1500, "num_leaves": 63, "reg_alpha": 0.1, "reg_lambda": 0.5, "subsample": 0.9, "subsample_freq": 1},
+     "why": "history: lightgbm close to xgb; try deeper trees",
+     "source": "history"}
+  ]
+}
+```

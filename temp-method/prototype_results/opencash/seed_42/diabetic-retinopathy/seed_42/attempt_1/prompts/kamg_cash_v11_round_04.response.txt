@@ -1,0 +1,27 @@
+```json
+{
+  "analysis": "linear_model is best family (loss 0.5562). Exploring C values around 2.0 and alternative solvers/penalties. Catboost explored further.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 4.0, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: C=2 best; try higher C to explore trend",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 8.0, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: C=2 best; test if even higher C helps",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 2.0, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "saga"},
+     "why": "history: best C=2 with lbfgs; try saga solver",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 2.0, "fit_intercept": "True", "l1_ratio": 0.5, "max_iter": 5000, "penalty": "elasticnet", "solver": "saga"},
+     "why": "history: elasticnet promising; vary l1_ratio",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 5, "iterations": 150, "l2_leaf_reg": 3.0, "learning_rate": 0.08},
+     "why": "common: l2_leaf_reg 0.4-2.5 better; explore mid-range",
+     "source": "common"}
+  ]
+}
+```

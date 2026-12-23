@@ -1,0 +1,25 @@
+{
+  "analysis": "linear_model dominates (best loss 0.4856). Refining C around 0.2-0.3 with l2/lbfgs; exploring liblinear_svc and ridge.",
+  "configs": [
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.25, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: C=0.2 and 0.3 tied best; try midpoint",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.18, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best 0.2",
+     "source": "history"},
+    {"model": "linear_model",
+     "hyperparameters": {"C": 0.22, "fit_intercept": "True", "max_iter": 5000, "penalty": "l2", "solver": "lbfgs"},
+     "why": "history: fine-tune C near best 0.2",
+     "source": "history"},
+    {"model": "liblinear_svc",
+     "hyperparameters": {"C": 0.1, "dual": "False", "fit_intercept": "True", "loss": "squared_hinge", "penalty": "l2", "tol": 0.0001},
+     "why": "history: liblinear_svc competitive; try lower C",
+     "source": "history"},
+    {"model": "ridge",
+     "hyperparameters": {"alpha": 0.5, "fit_intercept": "True", "solver": "auto", "tol": 0.0001},
+     "why": "history: ridge unexplored; linear models strong here",
+     "source": "history"}
+  ]
+}

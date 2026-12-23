@@ -1,0 +1,25 @@
+{
+  "analysis": "Xgboost dominates (best MSE 256.6). Refining around best config with minor param tweaks; trying 2 untested families.",
+  "configs": [
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.35, "max_depth": 2, "min_child_weight": 0.6, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "History: min_child_weight 0.8 tied best; try 0.6",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.35, "max_depth": 2, "min_child_weight": 0.8, "n_estimators": 1500, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.55},
+     "why": "History: best config + subsample 0.55 (trial 68)",
+     "source": "history"},
+    {"model": "xgboost",
+     "hyperparameters": {"colsample_bytree": 1.0, "gamma": 0.0, "learning_rate": 0.35, "max_depth": 2, "min_child_weight": 0.8, "n_estimators": 1700, "reg_alpha": 0.0, "reg_lambda": 1.0, "subsample": 0.5},
+     "why": "History: best config with more estimators",
+     "source": "history"},
+    {"model": "catboost",
+     "hyperparameters": {"border_count": 128, "depth": 5, "iterations": 1500, "l2_leaf_reg": 1.0, "learning_rate": 0.008},
+     "why": "Common: higher l2_reg helps; lower LR helps",
+     "source": "common"},
+    {"model": "passive_aggressive",
+     "hyperparameters": {"C": 0.01, "loss": "squared_epsilon_insensitive", "max_iter": 5000},
+     "why": "Explore: untested family, low C for regularization",
+     "source": "explore"}
+  ]
+}

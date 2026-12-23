@@ -1,0 +1,73 @@
+{
+  "analysis": "Extra_trees dominates (best MSE 291.2). Exploring n_estimators and max_depth variations; trying decision_tree and sgd as new families.",
+  "configs": [
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.6,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 19
+      },
+      "why": "History: best config with n_estimators=19",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.6,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 20,
+        "max_depth": 15
+      },
+      "why": "History: best config with deeper trees",
+      "source": "history"
+    },
+    {
+      "model": "extra_trees",
+      "hyperparameters": {
+        "bootstrap": "False",
+        "criterion": "squared_error",
+        "max_features": 0.6,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 20,
+        "max_depth": 5
+      },
+      "why": "History: best config with shallower trees",
+      "source": "history"
+    },
+    {
+      "model": "decision_tree",
+      "hyperparameters": {
+        "criterion": "squared_error",
+        "max_depth": 10,
+        "max_features": 0.6,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2
+      },
+      "why": "Explore: untested family, similar to best ET",
+      "source": "explore"
+    },
+    {
+      "model": "sgd",
+      "hyperparameters": {
+        "alpha": 0.0001,
+        "eta0": 0.01,
+        "loss": "squared_error",
+        "penalty": "l2",
+        "learning_rate": "invscaling"
+      },
+      "why": "Explore: untested linear family for regression",
+      "source": "explore"
+    }
+  ]
+}

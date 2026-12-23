@@ -1,0 +1,65 @@
+```json
+{
+  "analysis": "Catboost dominates (best loss 0.2273). Refining around depth=6, lr~0.042-0.046, l2~4-5. Exploring untested families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 200,
+        "l2_leaf_reg": 5.0,
+        "learning_rate": 0.047
+      },
+      "why": "History: trial 90 best loss at lr=0.046; fine-tune lr",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 250,
+        "l2_leaf_reg": 4.5,
+        "learning_rate": 0.045
+      },
+      "why": "History: trial 87 best accuracy; explore lr=0.045",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 220,
+        "l2_leaf_reg": 4.5,
+        "learning_rate": 0.046
+      },
+      "why": "History: combine best lr and l2 ranges from top trials",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 280,
+        "l2_leaf_reg": 4.0,
+        "learning_rate": 0.043
+      },
+      "why": "History: trial 87 best acc at 250 iters; try 280",
+      "source": "history"
+    },
+    {
+      "model": "bernoulli_nb",
+      "hyperparameters": {
+        "alpha": 0.5,
+        "binarize": 0,
+        "fit_prior": "True"
+      },
+      "why": "Explore: untested family; low alpha for less smoothing",
+      "source": "explore"
+    }
+  ]
+}
+```

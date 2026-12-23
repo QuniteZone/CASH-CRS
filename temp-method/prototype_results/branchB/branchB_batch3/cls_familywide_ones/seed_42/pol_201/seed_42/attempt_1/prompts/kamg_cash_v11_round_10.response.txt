@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 16.89). Refining around best config (depth=10, iter=2000, l2=2.5, lr=0.045). Exploring xgboost and adaboost.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.5, "learning_rate": 0.043},
+      "why": "Fine-tune lr between 0.042 and 0.045 around best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.35, "learning_rate": 0.045},
+      "why": "Fine-tune l2 between 2.2 and 2.5 around best",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 105, "depth": 10, "iterations": 2000, "l2_leaf_reg": 2.7, "learning_rate": 0.044},
+      "why": "Explore l2=2.7 with lr=0.044 near best region",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"n_estimators": 2000, "learning_rate": 0.045, "max_depth": 10, "subsample": 0.8, "colsample_bytree": 0.8, "reg_lambda": 2.5, "min_child_weight": 2},
+      "why": "Explore xgboost with catboost-inspired params",
+      "source": "explore"
+    },
+    {
+      "model": "adaboost",
+      "hyperparameters": {"n_estimators": 500, "learning_rate": 0.05, "max_depth": 3, "loss": "square"},
+      "why": "Try untested adaboost with square loss for regression",
+      "source": "explore"
+    }
+  ]
+}
+```

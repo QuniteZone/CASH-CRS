@@ -1,0 +1,77 @@
+```json
+{
+  "analysis": "Catboost dominates (best 10 all catboost). Refining around depth=7, l2=0.7, lr=0.025. Lightgbm close 2nd.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 2000, "l2_leaf_reg": 0.7, "learning_rate": 0.026},
+      "why": "Fine-tune lr slightly above best (0.025)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 2000, "l2_leaf_reg": 0.68, "l2_leaf_reg": 0.68, "learning_rate": 0.025},
+      "why": "Fine-tune l2_leaf_reg near best 0.7",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 2000, "l2_leaf_reg": 0.72, "learning_rate": 0.025},
+      "why": "Fine-tune l2_leaf_reg slightly above 0.7",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.75, "extra_trees": "False", "learning_rate": 0.019, "max_depth": 10, "min_child_samples": 25, "n_estimators": 2000, "num_leaves": 85, "reg_alpha": 0.005, "reg_lambda": 0.8, "subsample": 0.85},
+      "why": "Explore num_leaves=85 between 80 and 90",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.75, "extra_trees": "False", "learning_rate": 0.02, "max_depth": 10, "min_child_samples": 22, "n_estimators": 2000, "num_leaves": 80, "reg_alpha": 0.005, "reg_lambda": 0.8, "subsample": 0.85},
+      "why": "Explore min_child_samples=22 between 20-25",
+      "source": "history"
+    }
+  ]
+}
+```
+
+Wait, I have a duplicate key in config 2. Let me fix that.
+
+```json
+{
+  "analysis": "Catboost dominates (best 10 all catboost). Refining around depth=7, l2=0.7, lr=0.025. Lightgbm close 2nd.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 2000, "l2_leaf_reg": 0.7, "learning_rate": 0.026},
+      "why": "Fine-tune lr slightly above best (0.025)",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 2000, "l2_leaf_reg": 0.68, "learning_rate": 0.025},
+      "why": "Fine-tune l2_leaf_reg near best 0.7",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 128, "depth": 7, "iterations": 2000, "l2_leaf_reg": 0.72, "learning_rate": 0.025},
+      "why": "Fine-tune l2_leaf_reg slightly above 0.7",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.75, "extra_trees": "False", "learning_rate": 0.019, "max_depth": 10, "min_child_samples": 25, "n_estimators": 2000, "num_leaves": 85, "reg_alpha": 0.005, "reg_lambda": 0.8, "subsample": 0.85},
+      "why": "Explore num_leaves=85 between 80 and 90",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.75, "extra_trees": "False", "learning_rate": 0.02, "max_depth": 10, "min_child_samples": 22, "n_estimators": 2000, "num_leaves": 80, "reg_alpha": 0.005, "reg_lambda": 0.8, "subsample": 0.85},
+      "why": "Explore min_child_samples=22 between 20-25",
+      "source": "history"
+    }
+  ]
+}
+```

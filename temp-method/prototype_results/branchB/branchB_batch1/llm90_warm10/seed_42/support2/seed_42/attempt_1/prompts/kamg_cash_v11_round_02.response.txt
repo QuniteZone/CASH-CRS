@@ -1,0 +1,35 @@
+{
+  "analysis": "Random forest dominates (best loss 0.4618). Exploring entropy criterion, more estimators, and untested gradient boosting families.",
+  "configs": [
+    {
+      "model": "random_forest",
+      "hyperparameters": {"criterion": "entropy", "max_features": 0.5, "max_leaf_nodes": 16100, "min_samples_leaf": 5, "n_estimators": 300},
+      "why": "History: entropy+min_leaf=5 best; more trees",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {"criterion": "entropy", "max_features": 0.3, "max_leaf_nodes": 16100, "min_samples_leaf": 5, "n_estimators": 200},
+      "why": "History: entropy best; try lower max_features",
+      "source": "history"
+    },
+    {
+      "model": "random_forest",
+      "hyperparameters": {"criterion": "entropy", "max_features": 0.5, "max_leaf_nodes": 16100, "min_samples_leaf": 3, "n_estimators": 150},
+      "why": "History: best config; try smaller min_leaf",
+      "source": "history"
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "hyperparameters": {"learning_rate": 0.05, "max_iter": 300, "max_leaf_nodes": 31, "min_samples_leaf": 10, "max_depth": 5},
+      "why": "Explore: untested boosting family, similar to lgbm",
+      "source": "explore"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"learning_rate": 0.05, "n_estimators": 300, "max_depth": 5, "subsample": 0.8, "colsample_bytree": 0.8, "min_child_weight": 5},
+      "why": "Explore: untested boosting family, tune params",
+      "source": "explore"
+    }
+  ]
+}

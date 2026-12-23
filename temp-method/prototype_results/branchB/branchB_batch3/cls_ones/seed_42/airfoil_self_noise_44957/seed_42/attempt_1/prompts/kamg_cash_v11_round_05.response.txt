@@ -1,0 +1,37 @@
+```json
+{
+  "analysis": "Catboost dominates (best MSE 2.35). Refining around best config: lower l2_leaf_reg, tune lr/iterations/border_count. Trying 2 other families.",
+  "configs": [
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 235, "depth": 10, "iterations": 1450, "l2_leaf_reg": 0.1, "learning_rate": 0.013},
+      "why": "History: best config; push l2_leaf_reg lower toward 0.1",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 245, "depth": 10, "iterations": 1550, "l2_leaf_reg": 0.12, "learning_rate": 0.011},
+      "why": "History: trial 47 close second; slightly lower lr, higher border",
+      "source": "history"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {"border_count": 228, "depth": 10, "iterations": 1350, "l2_leaf_reg": 0.18, "learning_rate": 0.014},
+      "why": "History: refine between trials 43 and 46",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {"colsample_bytree": 0.8, "gamma": 0.005, "learning_rate": 0.01, "max_depth": 6, "min_child_weight": 2.0, "n_estimators": 1500, "reg_alpha": 0.01, "reg_lambda": 2.0, "subsample": 0.85},
+      "why": "Local: all single-param moves worse; try lower lr + depth 6",
+      "source": "local"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {"colsample_bytree": 0.8, "extra_trees": "False", "learning_rate": 0.012, "max_depth": 8, "min_child_samples": 15, "n_estimators": 1500, "num_leaves": 31, "reg_alpha": 0.01, "reg_lambda": 0.5, "subsample": 0.85},
+      "why": "Common: num_leaves 31 better; lower depth and min_child_samples",
+      "source": "common"
+    }
+  ]
+}
+```

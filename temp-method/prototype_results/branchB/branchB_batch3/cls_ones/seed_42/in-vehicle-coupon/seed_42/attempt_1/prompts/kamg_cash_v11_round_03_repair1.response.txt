@@ -1,0 +1,85 @@
+```json
+{
+  "analysis": "XGBoost dominates (best loss 0.2320). Terrain says all single-param moves from ref are worse; try combined moves. LightGBM ref is rank-1; explore nearby. CatBoost is 2nd-best family, unexplored recently.",
+  "configs": [
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.92,
+        "gamma": 0.0,
+        "learning_rate": 0.06,
+        "max_depth": 8,
+        "min_child_weight": 0.7,
+        "n_estimators": 1000,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.2,
+        "subsample": 0.75
+      },
+      "why": "history: combined move toward top-ranked node",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.93,
+        "gamma": 0.0,
+        "learning_rate": 0.07,
+        "max_depth": 7,
+        "min_child_weight": 0.7,
+        "n_estimators": 1200,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.70
+      },
+      "why": "history: interpolate between trials 31 and 33",
+      "source": "history"
+    },
+    {
+      "model": "xgboost",
+      "hyperparameters": {
+        "colsample_bytree": 0.90,
+        "gamma": 0.0,
+        "learning_rate": 0.06,
+        "max_depth": 9,
+        "min_child_weight": 0.5,
+        "n_estimators": 800,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.8,
+        "subsample": 0.80
+      },
+      "why": "history: explore mid-depth with higher reg_lambda",
+      "source": "history"
+    },
+    {
+      "model": "lightgbm",
+      "hyperparameters": {
+        "colsample_bytree": 0.90,
+        "extra_trees": "False",
+        "learning_rate": 0.06,
+        "max_depth": -1,
+        "min_child_samples": 28,
+        "n_estimators": 600,
+        "num_leaves": 80,
+        "reg_alpha": 1e-08,
+        "reg_lambda": 0.8,
+        "subsample": 0.80,
+        "subsample_freq": 1
+      },
+      "why": "local: ref rank-1; explore fewer leaves, lower lr",
+      "source": "local"
+    },
+    {
+      "model": "catboost",
+      "hyperparameters": {
+        "border_count": 128,
+        "depth": 6,
+        "iterations": 600,
+        "l2_leaf_reg": 2.0,
+        "learning_rate": 0.05
+      },
+      "why": "history: 2nd-best family; explore with lower lr",
+      "source": "history"
+    }
+  ]
+}
+```
