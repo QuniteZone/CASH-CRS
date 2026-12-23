@@ -22,7 +22,7 @@ class Hyperband(HPO):
     使用连续减半算法管理不同配置间的预算分配。需要 ``smac`` 包。
     """
 
-    # 以下参数均可由 Config/methods/hb.yaml 的 method_options 覆盖。
+    # 以下参数均可由实验配置 methods.HB 的 method_options 覆盖。
     n_trials: int = 1
     deterministic: bool = True
     min_budget: int = 10

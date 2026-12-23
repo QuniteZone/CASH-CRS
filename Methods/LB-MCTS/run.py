@@ -1,7 +1,7 @@
 """
 运行 LB-MCTS 基线（NeurIPS 2026, arXiv:2601.12355）。
 
-所有设置来自 Config/methods/lb_mcts.yaml（继承 common.yaml 与 llm.yaml）。
+所有设置来自 Config/experiments/main_7methods_30ds_b100_qwen4.yaml（继承 common.yaml 与 llm.yaml）。
 LLM 只从环境变量取密钥；没有密钥时自动退化为 BO/随机提案，仍可跑通。
 
 常用命令::

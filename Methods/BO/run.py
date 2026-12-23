@@ -1,7 +1,7 @@
 """
 运行贝叶斯优化（BO）基线。
 
-所有设置来自 Config/methods/bo.yaml（继承 common.yaml），包括 n_warmup、
+所有设置来自 Config/experiments/main_7methods_30ds_b100_qwen4.yaml（继承 common.yaml），包括 n_warmup、
 kappa、候选采样数、GP 核参数等。常用覆盖方式::
 
     cd Methods

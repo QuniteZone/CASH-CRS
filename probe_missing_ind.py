@@ -10,7 +10,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import OrdinalEncoder,StandardScaler
 from sklearn.metrics import accuracy_score,mean_squared_error,r2_score
-cat=yaml.safe_load(open('Config/datasets_benchmark_v3.yaml'))['datasets']
+cat=yaml.safe_load(open('Config/datasets.yaml'))['datasets']
 
 def build(ds,seed,mode):
     meta=cat[ds]

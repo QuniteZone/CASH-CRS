@@ -39,7 +39,7 @@ INTERVALS_PATH = OUT_DIR / "intervals.yaml"
 FAMILIES_PATH = OUT_DIR / "families.yaml"
 V1_DIR = OUT_DIR / "v1"
 INTERMEDIATE_DIR = OUT_DIR / "intermediate"
-BENCHMARK_CATALOG = ROOT / "Config" / "datasets_benchmark_v2.yaml"
+BENCHMARK_CATALOG = ROOT / "Config" / "datasets.yaml"
 NORM_STATS = ROOT / "DATA" / "raw_sources" / "data" / "Normalization_Stats_iqr.json"
 
 # 指标 → 任务类型。知识库记录没有 task_type 字段，只能从评估指标反推；

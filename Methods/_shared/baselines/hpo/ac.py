@@ -244,7 +244,7 @@ class GAConfig:
 class AutoCASH(HPO):
     raw_training_data: Optional[tuple] = None
     selected_algorithm: Optional[str] = None
-    # 来自 Config/methods/ac.yaml 的 method_options。
+    # 来自实验配置 methods.AC 的 method_options。
     ga: Optional[dict] = None
     priority_theta_ratio: float = 0.3
     rf_n_estimators: int = 100

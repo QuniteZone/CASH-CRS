@@ -1,30 +1,17 @@
 # ===================================================================
-# 统一 LLM 接入配置（AMG / LLM-CASH 共用）
+# 统一 LLM 凭据配置（所有实验共用）
 # ===================================================================
-# 本文件固定模型、服务地址、超时与重试次数，不保存任何密钥。
-# 密钥只从环境变量读取，变量名见下方 llm.api_key_env。
+# 仅保存密钥环境变量名与读取顺序；模型、服务地址、超时与生成参数在
+# Config/experiments/<experiment>.yaml 的对应方法配置中显式给出。
+# 源码与 YAML 中不保存任何密钥。
 #
-# 本地运行前先加载密钥文件（已被 .gitignore 忽略，权限应为 600）：
+# 本地运行前先加载密钥文件（应被 git 忽略，权限 600）：
 #   set -a; source Config/.env.local; set +a
-#
-# 修改模型或服务地址只需改这里；两个 LLM 方法通过 extends 自动继承。
-# 若某个方法需要临时使用不同值，可在该方法 YAML 的 method_options 中写
-# 同名字段覆盖（深度合并时方法文件优先）。
 # ===================================================================
 
 llm:
-  provider: deepseek
-  # 按顺序取第一个非空环境变量作为 API key；不要在 YAML 中写密钥。
-  # 优先使用自建中转站的 ANTHROPIC_AUTH_TOKEN，保留 DEEPSEEK_API_KEY 兜底。
+  provider: openai_compatible
   api_key_env:
     - ANTHROPIC_AUTH_TOKEN
     - ANTHROPIC_API_KEY
     - DEEPSEEK_API_KEY
-
-method_options:
-  model: "deepseek-flash"
-  # 自建中转站（OpenAI 兼容接口）；原 DeepSeek 官方地址为
-  # https://api.deepseek.com，恢复后可改回。
-  api_base: "http://162.14.108.122:2503/v1"
-  timeout: 300
-  max_retries: 3

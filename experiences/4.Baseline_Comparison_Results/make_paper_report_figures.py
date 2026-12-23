@@ -44,7 +44,7 @@ EXPERIENCE = ROOT / "experiences" / "4.Baseline_Comparison_Results"
 EXPERIMENT = "paper_30ds_3seeds_b300_v3"
 RUNS_ROOT = EXPERIENCE / "runs" / EXPERIMENT
 RESULTS_DIR = EXPERIENCE / "results" / EXPERIMENT
-CATALOG = ROOT / "Config" / "datasets_benchmark_v3.yaml"
+CATALOG = ROOT / "Config" / "datasets.yaml"
 PLAN = EXPERIENCE / "configs" / "paper_30ds_3seeds_b300.yaml"
 
 # Display label -> (manifest method key / run directory name)

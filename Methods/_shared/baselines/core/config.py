@@ -3,9 +3,9 @@
 
 职责
 ----
-1. 读取 ``Config/methods/*.yaml``，支持 ``extends`` 继承与深度合并。
+1. 读取实验级 YAML（``Config/experiments/*.yaml``），支持 ``extends`` 继承与深度合并。
 2. 读取 ``Config/datasets.yaml``，把数据集名称解析为 CSV 路径/目标列/指标。
-3. 组合检索配置档（``Config/cash_crs/profiles/*.yaml``）。
+3. 从实验级 YAML 读取各方法配置，并组合检索配置档（``Config/profiles/*.yaml``）。
 4. 把配置转换成 :class:`ExperimentConfig` 与各方法构造函数参数。
 5. 提供一个统一的 ``run_method_cli``：所有 ``Methods/*/run.py`` 只保留一行调用。
 
@@ -34,10 +34,12 @@ import yaml
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 CONFIG_DIR = PROJECT_ROOT / "Config"
-METHOD_CONFIG_DIR = CONFIG_DIR / "methods"
 DATASET_CATALOG_PATH = CONFIG_DIR / "datasets.yaml"
-DEFAULT_METHOD_CONFIG_DIR = METHOD_CONFIG_DIR
-DEFAULT_PROFILES_DIR = CONFIG_DIR / "cash_crs" / "profiles"
+EXPERIMENT_CONFIG_DIR = CONFIG_DIR / "experiments"
+DEFAULT_EXPERIMENT_CONFIG = (
+    EXPERIMENT_CONFIG_DIR / "main_7methods_30ds_b100_qwen4.yaml"
+)
+DEFAULT_PROFILES_DIR = CONFIG_DIR / "profiles"
 
 _ENV_RE = re.compile(r"\$\{(\w+)\}")
 
@@ -62,12 +64,11 @@ _CONFIG_SLUGS = {
     "LB-MCTS": "lb_mcts",
 }
 
-# 需要“检索配置档”（Config/cash_crs/profiles/*.yaml）的方法。
+# 需要“检索配置档”（Config/profiles/*.yaml）的方法。
 PROFILE_METHODS = frozenset({"KRG-CASH"})
 
-
 # 检索方法的 --set 前缀：这些配置属于检索/YAML 层，而不是方法参数层。
-CASH_CRS_CONFIG_ROOTS = frozenset({
+RETRIEVAL_CONFIG_ROOTS = frozenset({
     "retrieval", "meta_features", "feature_selection", "normalization", "paths",
 })
 
@@ -170,24 +171,83 @@ def load_config_file(path: str | os.PathLike, _stack: Optional[tuple] = None) ->
     return _resolve_env(merged)
 
 
+def _extract_method_config(
+    loaded: Mapping[str, Any],
+    path: Path,
+    method: str,
+) -> tuple[Dict[str, Any], Path]:
+    """从实验级 YAML 的 ``method_defaults + methods[method]`` 提取单方法配置。"""
+    methods = loaded.get("methods")
+    if not isinstance(methods, Mapping) or not methods:
+        raise ValueError(f"实验配置缺少 methods 段: {path}")
+    normalized: Dict[str, Any] = {}
+    for raw_name, block in methods.items():
+        if isinstance(block, Mapping):
+            normalized[canonical_method_name(str(raw_name))] = block
+    method_name = canonical_method_name(method)
+    if method_name not in normalized:
+        available = ", ".join(sorted(normalized))
+        raise KeyError(
+            f"实验配置 {path} 中没有方法 {method_name!r}；可用: {available}"
+        )
+    defaults = loaded.get("method_defaults") or {}
+    if not isinstance(defaults, Mapping):
+        raise ValueError(f"method_defaults 必须是映射: {path}")
+    config = copy.deepcopy(dict(defaults))
+    top_llm = loaded.get("llm")
+    if isinstance(top_llm, Mapping):
+        config["llm"] = deep_merge(config.get("llm") or {}, top_llm)
+    config = deep_merge(config, normalized[method_name])
+    config["__config_path__"] = str(path)
+    return config, path
+
+
 def load_method_config(
     method_or_path: str,
     config_dir: str | os.PathLike | None = None,
+    *,
+    method: str | None = None,
 ) -> tuple[Dict[str, Any], Path]:
-    """按方法名或显式路径加载配置。
+    """按方法名或显式路径加载方法配置。
+
+    支持三种形式：
+    1. 实验级 YAML（顶层含 ``methods``）——按 ``method`` 提取 ``method_defaults``
+       与该方法的完整配置；
+    2. 旧式扁平方法 YAML；
+    3. 方法名——从默认实验配置 ``Config/experiments/main_*.yaml`` 中提取。
 
     返回 ``(配置字典, 实际文件路径)``；``__config_path__`` 已写入字典。
     """
     candidate = Path(str(method_or_path)).expanduser()
     if candidate.suffix.lower() in {".yaml", ".yml"} or candidate.is_file():
         path = _resolve_input_path(candidate)
-    else:
-        directory = Path(config_dir) if config_dir else DEFAULT_METHOD_CONFIG_DIR
+        loaded = load_config_file(path)
+        if isinstance(loaded.get("methods"), Mapping):
+            if method is None:
+                raise ValueError(
+                    f"{path} 是实验级配置，加载单个方法时必须指定 method 参数"
+                )
+            return _extract_method_config(loaded, path, method)
+        return loaded, path
+
+    method_name = canonical_method_name(method or str(method_or_path))
+    directory = Path(str(config_dir)) if config_dir else None
+    if directory is not None:
         if not directory.is_absolute():
             directory = PROJECT_ROOT / directory
-        path = directory / f"{method_config_slug(method_or_path)}.yaml"
-    config = load_config_file(path)
-    return config, path
+        legacy_candidate = directory / f"{method_config_slug(method_name)}.yaml"
+        if legacy_candidate.is_file():
+            return load_config_file(legacy_candidate), legacy_candidate
+    path = DEFAULT_EXPERIMENT_CONFIG
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"默认实验配置不存在: {path}；请检查 Config/experiments/"
+        )
+    loaded = load_config_file(path)
+    if isinstance(loaded.get("methods"), Mapping):
+        return _extract_method_config(loaded, path, method_name)
+    raise ValueError(f"默认实验配置缺少 methods 段: {path}")
+
 
 
 def _set_nested(config: Dict[str, Any], dotted_key: str, value: Any) -> None:
@@ -287,7 +347,7 @@ def resolve_paths_section(config: Dict[str, Any]) -> Dict[str, Any]:
 
 
 # ══════════════════════════════════════════════════════════════════════════
-#  检索配置档（profile，目录名 cash_crs 沿用历史）
+#  检索配置档（profile，Config/profiles/*.yaml）
 # ══════════════════════════════════════════════════════════════════════════
 
 def _profiles_directory(config: Mapping[str, Any]) -> Path:
@@ -296,7 +356,7 @@ def _profiles_directory(config: Mapping[str, Any]) -> Path:
     return path
 
 
-def list_cash_crs_profiles(config: Mapping[str, Any]) -> list[dict]:
+def list_retrieval_profiles(config: Mapping[str, Any]) -> list[dict]:
     directory = _profiles_directory(config)
     if not directory.is_dir():
         return []
@@ -317,7 +377,7 @@ def list_cash_crs_profiles(config: Mapping[str, Any]) -> list[dict]:
     return rows
 
 
-def load_cash_crs_profile(
+def load_retrieval_profile(
     config: Mapping[str, Any],
     profile: Optional[str] = None,
 ) -> tuple[Dict[str, Any], Optional[Path]]:
@@ -329,7 +389,7 @@ def load_cash_crs_profile(
     else:
         path = _profiles_directory(config) / f"{name}.yaml"
     if not path.is_file():
-        available = ", ".join(row["name"] for row in list_cash_crs_profiles(config))
+        available = ", ".join(row["name"] for row in list_retrieval_profiles(config))
         raise FileNotFoundError(
             f"检索 profile 不存在: {path}"
             + (f"；可用: {available}" if available else "")
@@ -363,7 +423,7 @@ def build_experiment_config(
     """把 YAML 配置转换为 ``ExperimentConfig``。
 
     ``dataset_catalog_path`` 允许使用默认目录之外的数据集清单，
-    例如基准实验生成的 ``Config/datasets_benchmark.yaml``。
+    默认使用 ``Config/datasets.yaml``（30 数据集基准目录）。
     返回 ``(ExperimentConfig, dataset_entry, method_options)``。
     """
     from baselines.core.types import ExperimentConfig
@@ -718,7 +778,7 @@ def build_effective_payload(
     method_options_payload = dict(config.get("method_options") or {})
     constructor_payload = dict(constructor_options)
     if profile is not None:
-        # 组合后的 profile 单独放在 cash_crs_profile 中，避免在快照里重复三份。
+        # 组合后的 profile 单独放在 retrieval_profile 中，避免在快照里重复三份。
         experiment_payload.get("method_options", {}).pop("config", None)
         method_options_payload.pop("config", None)
         constructor_payload.pop("config", None)
@@ -739,8 +799,8 @@ def build_effective_payload(
         "llm": _redact(dict(llm_diagnostics or {})),
     }
     if profile is not None:
-        payload["cash_crs_profile"] = _redact(dict(profile))
-        payload["cash_crs_profile_file"] = str(profile_path) if profile_path else None
+        payload["retrieval_profile"] = _redact(dict(profile))
+        payload["retrieval_profile_file"] = str(profile_path) if profile_path else None
     return _yaml_safe(payload)
 
 
@@ -762,15 +822,14 @@ def write_effective_config(payload: Mapping[str, Any], output_dir: str | os.Path
 def build_parser(method: str) -> argparse.ArgumentParser:
     method_name = canonical_method_name(method)
     parser = argparse.ArgumentParser(
-        description=f"运行 {method_name}（配置来自 Config/methods/）",
+        description=f"运行 {method_name}（配置来自 Config/experiments/）",
     )
     parser.add_argument("--config", default=None,
-                        help="方法配置文件；默认 Config/methods/<method>.yaml")
+                        help="实验配置或方法配置文件；默认从 Config/experiments/main_*.yaml 读取")
     parser.add_argument("--dataset", default=None,
                         help="数据集目录中的数据集名称")
     parser.add_argument("--dataset-catalog", default=None,
-                        help="数据集目录 YAML；默认 Config/datasets.yaml，"
-                             "基准实验可指向 Config/datasets_benchmark.yaml")
+                        help="数据集目录 YAML；默认 Config/datasets.yaml")
     parser.add_argument("--max-iterations", type=int, default=None)
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--fold", type=int, default=None, dest="fold_index")
@@ -784,7 +843,7 @@ def build_parser(method: str) -> argparse.ArgumentParser:
                         help="打印合并后的有效配置并退出，不执行实验")
     if method_name in PROFILE_METHODS:
         parser.add_argument("--profile", default=None,
-                            help="检索配置档名称（Config/cash_crs/profiles/），"
+                            help="检索配置档名称（Config/profiles/），"
                                  "适用于 KRG-CASH")
         parser.add_argument("--list-profiles", action="store_true",
                             help="列出可用检索配置档并退出")
@@ -812,7 +871,8 @@ def prepare_run(
     method_name = canonical_method_name(method)
     args = build_parser(method_name).parse_args(argv)
 
-    config, config_path = load_method_config(args.config or method_name)
+    config, config_path = load_method_config(
+        args.config or method_name, method=method_name)
 
     if method_name in PROFILE_METHODS and args.profile:
         options = config.get("method_options")
@@ -829,7 +889,7 @@ def prepare_run(
     for assignment in args.set:
         key = assignment.split("=", 1)[0].strip()
         root = key.split(".", 1)[0]
-        if method_name in PROFILE_METHODS and root in CASH_CRS_CONFIG_ROOTS:
+        if method_name in PROFILE_METHODS and root in RETRIEVAL_CONFIG_ROOTS:
             profile_overrides.append(assignment)
             if root == "paths":
                 method_overrides.append(assignment)
@@ -838,7 +898,7 @@ def prepare_run(
     config = apply_overrides(config, method_overrides)
 
     if method_name in PROFILE_METHODS and getattr(args, "list_profiles", False):
-        return {"list_profiles": list_cash_crs_profiles(config), "args": args}
+        return {"list_profiles": list_retrieval_profiles(config), "args": args}
 
     exp_config, dataset_entry, method_options = build_experiment_config(
         method_name, config,
@@ -849,10 +909,10 @@ def prepare_run(
     profile_config = None
     profile_path = None
     if method_name in PROFILE_METHODS:
-        profile_config, profile_path = load_cash_crs_profile(config)
+        profile_config, profile_path = load_retrieval_profile(config)
         profile_config = apply_overrides(profile_config, profile_overrides)
         if method_name == "KRG-CASH":
-            # 第二阶段设置写在 Config/methods/<slug>.yaml 的 second_stage 段，
+            # 第二阶段设置写在实验 YAML 的 methods.<method>.second_stage 段，
             # 不属于检索 profile；这里合并进运行时配置字典。
             profile_config = dict(profile_config)
             profile_config["second_stage"] = dict(config.get("second_stage") or {})

@@ -46,10 +46,10 @@ def test_format_yaml_scalar_preserves_long_unicode_path():
     assert yaml.safe_load(text) == path
 
 
-def test_benchmark_catalog_has_35_datasets():
+def test_benchmark_catalog_has_30_datasets():
     catalog = common.load_catalog()
-    assert len(catalog) == 35
-    assert catalog["ionosphere_59"]["task_type"] == "classification"
+    assert len(catalog) == 30
+    assert catalog["scene_312"]["task_type"] == "classification"
     assert catalog["pol_201"]["task_type"] == "regression"
 
 
@@ -57,7 +57,7 @@ def test_select_datasets_rejects_unknown_names():
     catalog = common.load_catalog()
     with pytest.raises(KeyError, match="不存在"):
         common.select_datasets(catalog, ["not_a_dataset"])
-    assert common.select_datasets(catalog, ["ionosphere_59"]) == ["ionosphere_59"]
+    assert common.select_datasets(catalog, ["scene_312"]) == ["scene_312"]
 
 
 # ══════════════════════════════════════════════════════════════════════════

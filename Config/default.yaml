@@ -11,8 +11,8 @@
 # Config/ 目录分工：
 #   default.yaml            项目级流水线（知识库、元特征、检索、数据集划分）
 #   datasets.yaml           Methods 使用的数据集目录
-#   methods/*.yaml          各方法的实验/参数配置（继承 methods/common.yaml）
-#   cash_crs/profiles/*.yaml  KRG-CASH 检索配置档（继承本文件）
+#   experiments/*.yaml      按实验组织的完整方法配置（主实验 / 消融）
+#   profiles/*.yaml  KRG-CASH 检索配置档（继承本文件）
 #   assets/                 模型权重系数等只读资产
 # ===================================================================
 
@@ -124,7 +124,7 @@ feature_selection:
   enabled: false
 
 # ── CRS 检索配置 ──
-# 方法运行时的默认检索参数；KRG-CASH 可通过 Config/cash_crs/profiles/*.yaml 覆盖。
+# 方法运行时的默认检索参数；KRG-CASH 可通过 Config/profiles/*.yaml 覆盖。
 retrieval:
   top_k_sim: 50          # Phase 1: 按相似度检索最相似的多少个数据集
   top_k_config: 50       # 目标可执行推荐数；适配失败会从后续排名回填

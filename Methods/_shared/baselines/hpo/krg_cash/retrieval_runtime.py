@@ -571,7 +571,7 @@ def select_candidates(dataset_sim_list, records_by_ds, algo_types_list, task_typ
     ``n_push`` 在**排序后立刻**限制单个源数据集入选数，``top_k_config`` 也在
     **适配前**截断。它不感知适配失败，因此不能用来保证队列长度。
 
-    运行时队列使用 :func:`build_candidate_pool` + :meth:`CASHCRS._ensure_ready`
+    运行时队列使用 :func:`build_candidate_pool` + :meth:`KRGRetrievalRuntime._ensure_ready`
     中的适配后上限与回填逻辑；``algorithm_n_push`` 也在那里按 canonical
     算法家族计数。此函数不提供 ``algorithm_n_push``，以免两套语义混淆。
     """
@@ -624,7 +624,7 @@ def build_candidate_pool(dataset_sim_list, records_by_ds, algo_types_list, task_
     * 每个源数据集最多取 ``per_source_limit`` 条正质量记录，而不是最终
       ``n_push`` 条；多出来的名次用于在适配失败时回填。
     * 不在这里施加 ``top_k_config``、``n_push`` 或 ``algorithm_n_push``。
-      这些上限由 :meth:`CASHCRS._ensure_ready` 在**适配成功之后**施加，
+      这些上限由 :meth:`KRGRetrievalRuntime._ensure_ready` 在**适配成功之后**施加，
       因此失败记录不会占用来源/算法家族名额。
     * 返回的池按第一阶段质量（``quality_field``）全局降序；同一质量时
       保持知识库顺序。
@@ -735,7 +735,7 @@ def _apply_diversity_quota(candidates, details, families, slots, per_source=1):
     名额按融合分排序的前提下，为这些家族预留固定名额：按融合分从高到低
     挑选，同一来源最多 ``per_source`` 条，避免探索名额被单个源占满。
 
-    适配失败的候选在 :meth:`CASHCRS._fusion_rank` 中已被剔除，因此这里
+    适配失败的候选在 :meth:`KRGRetrievalRuntime._fusion_rank` 中已被剔除，因此这里
     只处理可执行配置；若之后在队列构建阶段仍被跳过，名额会自然回填给其余
     候选（只统计成功入队的配置）。
     """
@@ -1976,7 +1976,7 @@ class KRGRetrievalRuntime(HPO):
     def _stage2_settings(self):
         """把构造参数与 YAML ``second_stage`` 段合并成运行时设置。
 
-        优先级：构造参数（``Config/methods/krg_cash.yaml`` 的 ``method_options``
+        优先级：构造参数（``Config/experiments/*.yaml`` 中 ``methods.KRG-CASH.method_options``
         经工厂传入）> YAML ``second_stage`` > 方法默认值。消融模式会改写
         规则/跳转名额：``no_knowledge`` 全部退化为随机与队列配置，
         ``family_only`` 只保留跨族跳转与探索，``no_llm`` 用贪心替代 LLM。

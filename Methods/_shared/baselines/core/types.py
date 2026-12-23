@@ -84,7 +84,7 @@ class ExperimentConfig:
     search_space_include: Optional[list[str]] = None
     search_space_exclude: Optional[list[str]] = None
 
-    # ── 方法级参数（来自 Config/methods/*.yaml 的 method_options）──
+    # ── 方法级参数（来自实验配置 methods.<method>.method_options）──
     # 各 HPO 方法按自己的 schema 读取；未知键由工厂忽略。
     method_options: Dict[str, Any] = dataclasses.field(default_factory=dict)
 

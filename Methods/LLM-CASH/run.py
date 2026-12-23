@@ -8,7 +8,7 @@ Selection" (arXiv:2510.26510)。
 从 DATA/SourceDatasets 对入选任务现场提取元信息。历史 CQ 仅作参考，当前
 任务仍按验证 loss 选优；API 失败或没有可用推荐时明确报错，不退化为随机搜索。
 
-所有设置来自 Config/methods/llm_cash.yaml（模式、每轮配置数、模型、温度、
+所有设置来自 Config/experiments/main_7methods_30ds_b100_qwen4.yaml（模式、每轮配置数、模型、温度、
 历史池上限、提示词目录等）。调用前设置 API key::
 
     export LLM_CASH_API_KEY=sk-...   # 或 DEEPSEEK_API_KEY / OPENAI_API_KEY

@@ -647,7 +647,7 @@ xgboost
  3. **单元格与名次**：3 个随机种子（42/43/44）的均值 ± 样本标准差（ddof=1）；`**粗体**` 为该数据集可用方法中的最优，<u>下划线</u>为次优，`†` 表示不足 3 个随机种子，`—` 表示无可用结果；名次按 4 位小数显示值计算、并列同名次；基础配置组与本文方法组分别独立计算名次，分类每组为 7 个方法（含 AC，仅在其 13 个分类数据集上参与），回归每组为 6 个方法（无 AC）；某方法在某数据集缺失不参与该数据集名次，其平均名次在自身可用数据集上取平均。
  4. **配对显著性**：逐数据集配对 Wilcoxon 符号秩检验 \[18\]（差值为 0 的数据集按标准做法剔除）；统一按 30 个数据集口径比较本文方法与六个基线，在六个基线的比较族内进行 Holm 逐步法校正 \[19\]；AMG 缺 2 个回归数据集（28 个共同数据集）、AC 仅分类（13 个共同数据集），其余四个基线覆盖 30 个数据集。表 3-1 与表 3-2 的平均名次、图 2、图 3 与图 5 的排名统计均使用各自独立对比组的排名口径。
  5. **基线与预处理口径**：AMG/LLM-CASH/LB-MCTS 本文实验使用 qwen4-35b-a3b、temperature=0、thinking off、100 iterations 实跑；RS/BO/AC 复用既有 100 轮结果（数据文件 SHA-256 已核对）；六基线统一采用 `preprocess_variant=default`（共享阶段仅插补与编码，模型适配阶段对数值特征列执行 IQR 裁剪；与历史标准预处理数值等价），基线之间不存在逐方法预处理差异；基础配置 `KRG-CASH-Base` 亦采用该标准语义。KRG-CASH 完整方法在内部流水线中启用 MFAP（实现名 `mfap`）；主表按第 2.4 节与第 3.7 节声明该协议边界。
- 6. **标准协议**：`n_warm=30`、`n_rounds=14`、`n_candidates_per_round=5`（总预算 100）；`prompt_variant=v9mem`、`tried_scope=llm`、`repair_variant=full`；`temperature=0.0`、thinking off、`max_tokens=8192`；MFAP（实现名 `mfap`，`clip_factor=1.5`）；`max_trial_seconds=900`；LLM `timeout=600`、`max_retries=3`。`Config/methods/krg_cash.yaml` 与最新主实验计划 `experiences/4.Baseline_Comparison_Results/configs/krg_cash/main_7methods_30ds_b100_qwen4.yaml` 已按上述标准协议设置（`n_warm=30`、`n_rounds=14`、`temperature=0.0` 等）；正式复现仍以全量计划文件为准。
+ 6. **标准协议**：`n_warm=30`、`n_rounds=14`、`n_candidates_per_round=5`（总预算 100）；`prompt_variant=v9mem`、`tried_scope=llm`、`repair_variant=full`；`temperature=0.0`、thinking off、`max_tokens=8192`；MFAP（实现名 `mfap`，`clip_factor=1.5`）；`max_trial_seconds=900`；LLM `timeout=600`、`max_retries=3`。`Config/experiments/main_7methods_30ds_b100_qwen4.yaml`（`methods.KRG-CASH`）已按上述标准协议设置（`n_warm=30`、`n_rounds=14`、`temperature=0.0` 等）；正式复现仍以全量计划文件为准。
  7. **产物与复现脚本**：
     - 本文方法聚合：`experiences/4.Baseline_Comparison_Results/results/paper_30ds_3seeds_b100_qwen4_v11/aggregate/`
     - 基础配置聚合：`experiences/4.Baseline_Comparison_Results/results/paper_30ds_3seeds_b100_qwen4_v9/aggregate/`
@@ -656,7 +656,7 @@ xgboost
     - 汇总 CSV：`v11_vs_v9_baselines_per_dataset.csv`、`v11_vs_v9_baselines_method_summary.csv`、`v11_vs_v9_baselines_paired.csv`、`v11_vs_v9_direct_paired.csv`
     - 图：`文档资料/图/KRG-CASH_框架图_v10_v9改_加第二阶段标题.png`（图 1）、`文档资料/图/KRG-CASH_实验对比/fig_main_total_rank_7methods.png`（图 2）、`candidate_D_rank_vs_top1.png`（图 3）、`fig1_primary_metric_bars.png`（图 4）、`fig2_average_rank_bars.png`（图 5）、`candidate_C_combined_3panel_with_V8.png`（图 6）、`fig3_delta_vs_baselines.png`（图 7）
  8. **平台与环境**：LLM 为 `qwen4-35b-a3b`，thinking off，API key 仅由环境变量注入；`runtime.model_threads=1`、`CASH_MODEL_THREADS=1`；`CUDA_VISIBLE_DEVICES` 不设置（避免 XGBoost CUDA 探测造成单 trial 极慢）。
- 9. **第一阶段检索模块复现口径**：实际 profile 为 `Config/cash_crs/profiles/krg_cash.yaml`（冻结的检索配方，源自 35 个开发数据集的调优结果，存在 tuning-on-benchmark 偏差）；六视图权重取 `Config/default.yaml` 的 `meta_features.weights`（带符号，和约为 2.4541），`exp_decay_weight` 不生效，实际衰减由 `similarity_decay=0.1` 控制。目标元特征在 `meta_feature_source=auto` 下实际来源逐 run 写入 `diagnostics.metadata_source`、`train_only_metadata` 与 `fair_isolation_claim`：正式 90 次运行 中 66 个为 `extracted_train_split`（训练分区实时抽取，168 个原始特征），24 个为 `normalized_full_dataset_cache`（8 个数据集 × 3 个随机种子命中全数据集缓存；其中 `pol_201` 因缓存 `task_type` 标记与回归任务不一致而被拒绝并回退训练集抽取）。复现严格训练集元特征须显式设置 `meta_feature_source=extract` 或清理缓存中的 benchmark 条目，并重跑受影响 run。
+ 9. **第一阶段检索模块复现口径**：实际 profile 为 `Config/profiles/krg_cash.yaml`（冻结的检索配方，源自 35 个开发数据集的调优结果，存在 tuning-on-benchmark 偏差）；六视图权重取 `Config/default.yaml` 的 `meta_features.weights`（带符号，和约为 2.4541），`exp_decay_weight` 不生效，实际衰减由 `similarity_decay=0.1` 控制。目标元特征在 `meta_feature_source=auto` 下实际来源逐 run 写入 `diagnostics.metadata_source`、`train_only_metadata` 与 `fair_isolation_claim`：正式 90 次运行 中 66 个为 `extracted_train_split`（训练分区实时抽取，168 个原始特征），24 个为 `normalized_full_dataset_cache`（8 个数据集 × 3 个随机种子命中全数据集缓存；其中 `pol_201` 因缓存 `task_type` 标记与回归任务不一致而被拒绝并回退训练集抽取）。复现严格训练集元特征须显式设置 `meta_feature_source=extract` 或清理缓存中的 benchmark 条目，并重跑受影响 run。
 10. **第一阶段队列与运行审计**：正式 90 次运行中，候选池规模为 829–1025 条（均值约 950）；90/90 次运行的队列均填满 50 条（`queued_count=50`、`queue_filled=true`）。42 次分类正式运行的 50 条队列覆盖 11–16 个算法家族，且每个队列均包含 8 条位于 `queue_index=0–7` 的多样性探索槽；48 次回归正式运行的 50 条队列均只包含 5 个树家族（`extra_trees`、`random_forest`、`xgboost`、`lightgbm`、`catboost`）。全部 90 次正式运行均满足 `QUEUE=30`、`queue_warmup=30`、`served=100`、`llm_rounds=14`。队列条目记录 `config_id`、`dataset_name`、`s_sim`、`s_config_quality`、`s_rank`、`rank`、`queue_index` 与 `selection` 分项；`crs_score` 保存的是 `selection_quality`，真正用于排序的融合分在 `selection.selection_score`。
 
 ---
@@ -672,8 +672,8 @@ xgboost
 | 方法运行时 | `Methods/_shared/baselines/hpo/krg_cash/`（`optimizer.py`、`retrieval_runtime.py`、`rules.py`、`rule_evidence.py`、`terrain.py`、`prompt.py`、`generate.py`、`landscape.py`、`space.py`、`profile.py` 等）；共享适配入口 `Methods/_shared/baselines/hpo/KRG-CASH.py`；入口 `Methods/KRG-CASH/run.py`（与其他方法一致，调用共享 `run_method_cli`） |
 | 历史知识库构建 | `DATA/raw_sources/pipelines/1.VerifyDocumentConsistency.py`、`1.2.CheckDatasetTaskType.py`、`1.3.FilterRecords.py`、`2.0.PrecomputeDatasetScores.py`、`2.1.ProcessRecordData.py`、`2.5.Extract_Data_FE.py`、`2.6.FeatureJsonNormalize.py`、`9_01_data_balancing.py`、`9_02_RunResult_exchange.py`、`3.Build_CASH_KB.py`（共享归一化与评分逻辑见 `_pipeline_common.py`）；产物为 `DATA/Storage/cash_kb.db`、`DATA/Storage/kb_index.pkl` 与 `DATA/raw_sources/data/Meta_Features_Norm_Cache_20260629_041033.json` |
 | 第一阶段检索模块 | `Methods/_shared/baselines/hpo/krg_cash/retrieval_runtime.py`（六视图相似度、候选池、融合排序、适配与队列构建）；`DATA/Storage/cash_kb.db` 与 `DATA/Storage/kb_index.pkl`（历史配置库）；`MetaFeatures/extractor.py`（目标元特征抽取）；`Methods/_shared/baselines/core/historical_config.py`（历史配置适配层）；`Config/default.yaml`（元特征视图与权重） |
-| 方法入口与配置 | `Methods/KRG-CASH/run.py`；`Config/methods/krg_cash.yaml`（方法默认配置）；`Config/cash_crs/profiles/krg_cash.yaml`（检索 profile）；`Config/default.yaml`（元特征基座） |
-| 标准全量实验计划 | `experiences/4.Baseline_Comparison_Results/configs/krg_cash/main_7methods_30ds_b100_qwen4.yaml`（7 方法统一计划；MFAP 三臂消融见同目录 `ablation_*.yaml`） |
+| 方法入口与配置 | `Methods/KRG-CASH/run.py`；`Config/experiments/main_7methods_30ds_b100_qwen4.yaml`（实验级配置，`methods.KRG-CASH`）；`Config/profiles/krg_cash.yaml`（检索 profile）；`Config/default.yaml`（元特征基座） |
+| 标准全量实验计划 | `Config/experiments/main_7methods_30ds_b100_qwen4.yaml`（7 方法统一实验配置；MFAP 三臂消融见 `Config/experiments/ablation_mfap_*.yaml`） |
 | MFAP 实现 | `Methods/_shared/baselines/core/mfap.py`（`TREE_MODEL_FAMILIES`、`normalize_variant`、`resolve_clip_policy`、`apply_mfap_clipping`：模型适配阶段按 `default/no_clip/mfap` 决定是否裁剪数值特征列）；`Methods/_shared/baselines/core/data.py`（共享阶段仅 `SimpleImputer + OrdinalEncoder`，`feature_layout` 记录数值列边界；`_OutlierClipper` 作为 MFAP 工具保留）；`Methods/_shared/baselines/core/trainer.py`（`train_model` / `predict_with_config` 调用 MFAP）；`Methods/_shared/baselines/evaluation/runner.py`（把 `feature_layout` 的 `numeric_feature_count` 传给 `RunJob`，记录 policy 与数值特征数） |
 | 知识库资产 | `DATA/Knowledge/kt_cash/v1/rule_table.holdout.json`（652 条规则）；`DATA/Knowledge/ktg_cash/v1/blocks.holdout.db`（3,138 个块） |
 | 基础配置对照 | `KRG-CASH-Base` 全量实验与聚合产物独立保存，作为未启用 MFAP（`mfap`）的对照 |
@@ -702,7 +702,7 @@ xgboost
 | 选择准则 | 分类 $(1-\mathrm{Accuracy},\mathrm{LogLoss})$；回归 $(\mathrm{MSE},\mathrm{MAE})$ |
 | 全量完成情况 | 本文方法：90/90 成功，0 失败，0 超时；三 LLM 基线在本文实验中 270/270 完成，成功 255 / 失败 3 / 超时 12（复制 RS/BO/AC 后共 471 个成功运行） |
 
-> **方法默认 YAML 与标准全量协议的关系**：`Config/methods/krg_cash.yaml` 已采用上表标准协议（`n_warm=30`、`n_rounds=14`、`prompt_variant=full_memory`、`repair_variant=full`、`temperature=0.0`、`max_tokens=8192`、MFAP 实现名 `mfap`、`max_trial_seconds=900`）。正式复现仍建议使用全量实验计划文件，以确保 30 数据集 × 3 随机种子及所有方法级 override 完全一致。
+> **方法默认 YAML 与标准全量协议的关系**：`Config/experiments/main_7methods_30ds_b100_qwen4.yaml` 的 `methods.KRG-CASH` 已采用上表标准协议（`n_warm=30`、`n_rounds=14`、`prompt_variant=full_memory`、`repair_variant=full`、`temperature=0.0`、`max_tokens=8192`、MFAP 实现名 `mfap`、`max_trial_seconds=900`）。正式复现仍建议使用全量实验计划文件，以确保 30 数据集 × 3 随机种子及所有方法级 override 完全一致。
 
 ### C.2.1 第一阶段检索与融合排序补充参数
 
@@ -762,14 +762,14 @@ cd <PROJECT_ROOT>
 # 1) 标准全量实验（30 个数据集 × 随机种子 42/43/44 × 100 iterations）
 python experiences/4.Baseline_Comparison_Results/run_method_comparison.py \
   --plan experiences/4.Baseline_Comparison_Results/configs/paper_30ds_3seeds_b100_qwen4_v11.yaml \
-  --catalog Config/datasets_benchmark_v3.yaml \
+  --catalog Config/datasets.yaml \
   --preset all --include-llm --confirm-llm-cost --workers 30 --llm-workers 30
 
 # 2) 聚合结果
 python experiences/4.Baseline_Comparison_Results/aggregate_results.py \
   --kind method \
   --experiment paper_30ds_3seeds_b100_qwen4_v11 \
-  --catalog Config/datasets_benchmark_v3.yaml --no-figures
+  --catalog Config/datasets.yaml --no-figures
 
 # 3) 重建本文全部对比表、配对检验与基线对比图
 python experiences/4.Baseline_Comparison_Results/analysis/make_v11_vs_v9_baseline_comparison.py

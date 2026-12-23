@@ -1,7 +1,7 @@
 """
 运行 AutoCASH（AC）基线（仅分类）。
 
-所有设置来自 Config/methods/ac.yaml（继承 common.yaml），包括资产目录、
+所有设置来自 Config/experiments/main_7methods_30ds_b100_qwen4.yaml（继承 common.yaml），包括资产目录、
 GA 参数、历史优先级阈值与随机森林规模。常用覆盖方式::
 
     cd Methods

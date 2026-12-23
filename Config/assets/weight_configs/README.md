@@ -2,7 +2,7 @@
 
 本目录由 [`decompose_weight_configs.py`](../../../experiences/4.Baseline_Comparison_Results/decompose_weight_configs.py)
 自动生成：把包含多个模型结果/多个配置的原始 JSON 拆成“一个文件一个配置”，
-供 CASH-CRS 的 `weighted_linear_diff` 相似度逐项测试。
+供检索 `weighted_linear_diff` 相似度配置使用（当前主实验使用 multi_view，不加载本目录）。
 
 ## 生成
 
@@ -26,7 +26,7 @@ python experiences/4.Baseline_Comparison_Results/decompose_weight_configs.py \
 
 | 配置 | r | intercept | 非零/总数 | 系数范围 | 来源 |
 |---|---:|---:|---:|---|---|
-| `first_OLS_All_Features` | 0.4773 | -0.122808 | 161/168 | [-7.4094, 8.2230] | `model_weight_coeff.first_OLS_All_Features.json` |
+| `first_OLS_All_Features` | 0.4773 | -0.122808 | 161/168 | [-7.4094, 8.2230] | `similarity_coeff.ols_all_features.json` |
 | `black_box_optimized_real_eval_2` | 0.0120 | 0.031492 | 168/168 | [-4.5731, 8.3012] | `model_weight_coeff.json` |
 | `first_Ridge_1` | -0.0600 | 0.031492 | 161/168 | [-5.2316, 6.0188] | `model_weight_coeff.json` |
 | `first_Stacking_Feature` | -0.2125 | 0.046253 | 160/168 | [-0.4176, 0.3256] | `model_weight_coeff.json` |
@@ -40,19 +40,19 @@ python experiences/4.Baseline_Comparison_Results/decompose_weight_configs.py \
 
 ## 版本说明
 
-- `model_weight_coeff.first_OLS_All_Features.json` 头部 `r=0.477291` 来自
+- `similarity_coeff.ols_all_features.json` 头部 `r=0.477291` 来自
   第 18 次实验，但 `intercept` 与系数范围对应的是第 20 次拟合。真正第 18 次
   的 OLS 系数单独保存为 `first_OLS_All_Features_18th`；两者都在上表中。
 - 历史好结果（`AvgRealPerf@5≈0.6127`）使用的是 `multi_view` 相似度，而不是
   这些线性差分系数。复现该结果请看
-  [`experiences/4.Baseline_Comparison_Results/configs/cash_crs_similarity_candidates.yaml`](../../../experiences/4.Baseline_Comparison_Results/configs/cash_crs_similarity_candidates.yaml)
+  `Config/profiles/krg_cash.yaml`
   中的 `multi_view_*` 对照组。
 - 缺失特征在运行时按旧版语义以 `0.0` 计算；`task_type`（0.5=分类，
   0.0=回归）不在 KB 索引中，由归一化元特征缓存补齐。
 
 ## 使用
 
-在 CASH-CRS 计划中引用：
+在检索配置中引用：
 
 ```yaml
 retrieval:
@@ -63,7 +63,7 @@ retrieval:
 也可以直接传给统一 CLI：
 
 ```bash
-python Methods/CASH-CRS/run.py \
+python Methods/KRG-CASH/run.py \
   --set retrieval.similarity_mode=weighted_linear_diff \
   --set retrieval.similarity_coeff_path=Config/assets/weight_configs/first_Ridge_1_18th.json
 ```
@@ -92,7 +92,7 @@ s_sim     = -composite          # 降序排序，s_sim 越大越靠前
 | `first_OLS_All_Features_18th` | **-0.3009** |
 | `first_Stacking_Feature_18th` | -0.2104 |
 | `first_Ridge_Struct_38_18th` | -0.1261 |
-| `first_Ridge_1`（实验中最优 CASH-CRS 候选） | +0.0358 |
+| `first_Ridge_1`（调优候选） | +0.0358 |
 | `first_OLS_All_Features` | +0.0146 |
 | `black_box_optimized_real_eval` | -0.0507 |
 

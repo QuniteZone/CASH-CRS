@@ -3,7 +3,7 @@
 
 背景
 ----
-`Config/assets/model_weight_coeff.first_OLS_All_Features.json` 与
+`Config/assets/similarity_coeff.ols_all_features.json` 与
 `Config/assets/model_weight_coeff.json` 是历史实验留下的聚合文件：前者只有
 一个配置，后者包含 4 个配置。CASH-CRS 的新加权线性差分相似度一次只应加载
 一个配置，否则“第一个 key”这种隐式选择会让实验无法复现。
@@ -21,7 +21,7 @@
 
 重要说明
 --------
-`model_weight_coeff.first_OLS_All_Features.json` 存在来源不一致：
+`similarity_coeff.ols_all_features.json` 存在来源不一致：
 
 - 文件中的 ``r`` 是第十八次实验的 0.477291；
 - 文件中的 ``intercept`` 与系数范围（约 ±8.2）却对应第二十次实验的拟合
@@ -69,7 +69,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "Config" / "assets" / "weight_configs"
 
 DEFAULT_SOURCES: Tuple[Path, ...] = (
-    PROJECT_ROOT / "Config" / "assets" / "model_weight_coeff.first_OLS_All_Features.json",
+    PROJECT_ROOT / "Config" / "assets" / "similarity_coeff.ols_all_features.json",
     PROJECT_ROOT / "Config" / "assets" / "model_weight_coeff.json",
 )
 

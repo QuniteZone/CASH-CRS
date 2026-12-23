@@ -7,7 +7,7 @@ from baselines.core.search_space import build_search_space
 from baselines.core.trainer import train_model
 from baselines.core.types import ExperimentConfig, RunJob
 
-cat = yaml.safe_load(open('Config/datasets_benchmark_v3.yaml'))['datasets']
+cat = yaml.safe_load(open('Config/datasets.yaml'))['datasets']
 
 def eval_cfg(ds, seed, cfg):
     meta=cat[ds]

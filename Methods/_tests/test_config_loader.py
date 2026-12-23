@@ -74,7 +74,8 @@ def test_apply_overrides_parses_types_and_nested_keys():
 
 def test_dataset_catalog_entries_point_to_existing_files():
     catalog = load_dataset_catalog()
-    assert {"iris", "wine", "diabetes", "california_housing", "iris_61"} <= set(catalog)
+    assert len(catalog) == 30
+    assert {"scene_312", "pol_201", "concrete_compressive_strength_44959"} <= set(catalog)
     for name, entry in catalog.items():
         path = Path(entry["path"])
         assert path.is_file(), f"{name}: {path} 不存在"
@@ -84,14 +85,14 @@ def test_dataset_catalog_entries_point_to_existing_files():
 
 def test_cli_dataset_catalog_switches_catalog(tmp_path):
     """--dataset-catalog 应能切换到默认目录之外的基准数据集清单。"""
-    iris = load_dataset_catalog()["iris"]
+    scene = load_dataset_catalog()["scene_312"]
     catalog_path = tmp_path / "benchmark.yaml"
     catalog_path.write_text(
         yaml.safe_dump({
             "datasets": {
-                "bench_iris": {
-                    "path": iris["path"],
-                    "target": iris["target"],
+                "bench_scene": {
+                    "path": scene["path"],
+                    "target": scene["target"],
                     "metric": "accuracy",
                     "task_type": "classification",
                 },
@@ -102,11 +103,11 @@ def test_cli_dataset_catalog_switches_catalog(tmp_path):
 
     prepared = prepare_run(
         "RS",
-        ["--dataset", "bench_iris", "--dataset-catalog", str(catalog_path),
+        ["--dataset", "bench_scene", "--dataset-catalog", str(catalog_path),
          "--print-config"],
     )
-    assert prepared["experiment"].dataset == "bench_iris"
-    assert Path(prepared["experiment"].csv_path) == Path(iris["path"])
+    assert prepared["experiment"].dataset == "bench_scene"
+    assert Path(prepared["experiment"].csv_path) == Path(scene["path"])
     assert prepared["experiment"].metric == "accuracy"
     assert prepared["experiment"].task_type == "classification"
 
@@ -143,20 +144,20 @@ def test_method_configs_build_valid_experiment(method):
 
 def test_method_config_inherits_common_and_method_overrides():
     config, path = load_method_config("BO")
-    assert path.name == "bo.yaml"
-    assert config["experiment"]["seed"] == 42          # common.yaml
-    assert config["method_options"]["kappa"] == 2.576  # bo.yaml
+    assert path.name == "main_7methods_30ds_b100_qwen4.yaml"
+    assert config["experiment"]["seed"] == 42
+    assert config["method_options"]["kappa"] == 2.576
 
 
 def test_cli_overrides_take_precedence():
     prepared = prepare_run(
         "RS",
-        ["--dataset", "iris", "--max-iterations", "3", "--seed", "7",
+        ["--dataset", "scene_312", "--max-iterations", "3", "--seed", "7",
          "--test-size", "0.3", "--validation-size", "0.5",
          "--set", "experiment.search_space.include=[random_forest]"],
     )
     exp = prepared["experiment"]
-    assert exp.dataset == "iris"
+    assert exp.dataset == "scene_312"
     assert exp.max_iterations == 3
     assert exp.random_state == 7
     assert exp.test_size == 0.3

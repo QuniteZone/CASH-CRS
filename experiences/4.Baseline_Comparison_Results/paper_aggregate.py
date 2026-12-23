@@ -14,7 +14,7 @@ Usage::
 
     PYTHONNOUSERSITE=1 .../python paper_aggregate.py \
       --plan configs/paper_30ds_3seeds_b300.yaml \
-      --catalog Config/datasets_benchmark_v3.yaml \
+      --catalog Config/datasets.yaml \
       --experiment paper_30ds_3seeds_b300_v3 \
       --policy worst_rank
 

@@ -63,7 +63,7 @@ from common import (
     write_json,
 )
 
-DEFAULT_PLAN_PATH = EXPERIENCE_ROOT / "configs" / "comparison_plan.yaml"
+DEFAULT_PLAN_PATH = PROJECT_ROOT / "Config" / "experiments" / "main_7methods_30ds_b100_qwen4.yaml"
 LLM_DEFAULT_BUDGET = 25
 LOCAL_DEFAULT_BUDGET = 50
 
@@ -73,9 +73,9 @@ def build_parser() -> argparse.ArgumentParser:
         description="一键运行多方法基线对比（每个 run 独立子进程）",
     )
     parser.add_argument("--plan", default=str(DEFAULT_PLAN_PATH),
-                        help="对比计划 YAML；默认 configs/comparison_plan.yaml")
+                        help="实验配置 YAML；默认 Config/experiments/main_7methods_30ds_b100_qwen4.yaml")
     parser.add_argument("--catalog", default=str(DEFAULT_CATALOG_PATH),
-                        help="数据集目录；默认 Config/datasets_benchmark.yaml")
+                        help="数据集目录；默认 Config/datasets.yaml")
     parser.add_argument("--preset", choices=["pilot", "all", "custom"], default=None,
                         help="数据集预设；custom 需配合 --datasets")
     parser.add_argument("--datasets", default=None,
@@ -262,7 +262,7 @@ def _ac_overrides(config: Mapping[str, Any]) -> List[str]:
 
 def _validate_retrieval_profile(config: Mapping[str, Any]) -> str:
     profile = str(config.get("profile") or "krg_cash")
-    path = PROJECT_ROOT / "Config" / "cash_crs" / "profiles" / f"{profile}.yaml"
+    path = PROJECT_ROOT / "Config" / "profiles" / f"{profile}.yaml"
     if not path.is_file():
         raise FileNotFoundError(f"检索 profile 不存在: {path}")
     return profile
@@ -304,6 +304,7 @@ def _build_specs(
     datasets: Sequence[str],
     seeds: Sequence[int],
     args: argparse.Namespace,
+    config_path: Optional[Path] = None,
 ) -> tuple[List[RunSpec], List[Dict[str, str]]]:
     """生成运行规格，并记录因任务类型不兼容而跳过的方法-数据集组合。"""
     llm_set = set(llm_methods)
@@ -351,6 +352,7 @@ def _build_specs(
                     max_iterations=budget,
                     label="",
                     profile=profile,
+                    config_path=str(config_path) if config_path else None,
                     overrides=list(overrides),
                     timeout=timeout,
                     tags={
@@ -454,6 +456,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         datasets=datasets,
         seeds=seeds,
         args=args,
+        config_path=plan_path,
     )
 
     print("=" * 72)

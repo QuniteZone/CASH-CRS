@@ -1,7 +1,7 @@
 """
 运行 Hyperband（HB）基线。
 
-所有设置来自 Config/methods/hb.yaml（继承 common.yaml），包括 SMAC 预算、
+所有设置来自 Config/experiments/main_7methods_30ds_b100_qwen4.yaml（继承 common.yaml），包括 SMAC 预算、
 随机设计配置数与输出目录。常用覆盖方式::
 
     cd Methods

@@ -170,9 +170,9 @@ def _build_experiment(
     records: List[Dict[str, Any]] = []
 
     datasets = [
-        ("ionosphere_59", "classification"),
+        ("scene_312", "classification"),
         ("pol_201", "regression"),
-        ("seattlecrime6_42496", "regression"),
+        ("concrete_compressive_strength_44959", "regression"),
     ]
     if cash_mode:
         entities = [("CASH-CRS", "base", 0.02), ("CASH-CRS", "fast", 0.05)]
@@ -195,7 +195,7 @@ def _build_experiment(
     if not cash_mode:
         # 1) 一个始终没有成功的失败运行。
         records.append(_make_failed(
-            runs, experiment, "RS", "ionosphere_59", seed=99, attempt=1,
+            runs, experiment, "RS", "scene_312", seed=99, attempt=1,
         ))
         # 2) 一个先失败、后成功的运行；汇总时不应把旧失败当成当前失败。
         records.append(_make_failed(
@@ -231,6 +231,7 @@ def _run_aggregate(
         "--results-dir", str(results),
         "--output-dir", str(output),
         "--no-figures",
+        "--dedup-threshold", "0.003",
         "--min-pairs", "1",
     ])
     assert code == 0
@@ -269,16 +270,17 @@ def test_aggregate_method_experiment(tmp_path: Path):
 
     failures = pd.read_csv(output / "failures.csv")
     assert len(failures) == 1
-    assert failures.iloc[0]["dataset"] == "ionosphere_59"
+    assert failures.iloc[0]["dataset"] == "scene_312"
     skipped = pd.read_csv(output / "skipped.csv")
     assert skipped.iloc[0]["method"] == "AC"
 
     dedup = pd.read_csv(output / "summary_excluding_high_duplicates.csv")
-    # seattlecrime6 重复率 > 5%，排除后回归任务每个方法只剩 pol_201。
+    # scene_312 与 concrete_compressive_strength_44959 重复率 > 0.3%，
+    # 排除后回归任务每个方法只剩 pol_201。
     regression = dedup[dedup["task_type"] == "regression"]
     assert set(regression["n_datasets"]) == {1}
 
-    assert "重复率 > 5%" in (output / "summary.md").read_text(encoding="utf-8")
+    assert "重复率 >" in (output / "summary.md").read_text(encoding="utf-8")
 
 
 def test_aggregate_cash_crs_config_experiment(tmp_path: Path):

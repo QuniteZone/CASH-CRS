@@ -2,7 +2,7 @@
 """Build per-dataset tables for paper_30ds_3seeds_b300_v3.
 
 Reads ``aggregate/per_dataset.csv`` (success-only per-dataset means across
-available seeds) and ``Config/datasets_benchmark_v3.yaml``; writes wide CSV
+available seeds) and ``Config/datasets.yaml``; writes wide CSV
 and Markdown tables under ``results/paper_30ds_3seeds_b300_v3/tables/``.
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ EXPERIENCE = ROOT / "experiences" / "4.Baseline_Comparison_Results"
 EXPERIMENT = "paper_30ds_3seeds_b300_v3"
 RESULTS_DIR = EXPERIENCE / "results" / EXPERIMENT
 OUT_DIR = RESULTS_DIR / "tables"
-CATALOG = ROOT / "Config" / "datasets_benchmark_v3.yaml"
+CATALOG = ROOT / "Config" / "datasets.yaml"
 PLAN = EXPERIENCE / "configs" / "paper_30ds_3seeds_b300.yaml"
 
 ALIASES = {"CASH-CRS-KAMG-v9": "CASH-CRS-KAMG-V9"}

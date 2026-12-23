@@ -2044,7 +2044,7 @@ class LLMCASH(HPO):
     history_dataset_dir: Optional[str] = None
     require_llm_candidates: bool = False
     # 不足配额时，允许用“已用配置”约束提示词重查的次数；默认 0 保持旧的
-    # 非严格补齐行为，论文模式在 Config/methods/llm_cash.yaml 显式设 2。
+    # 非严格补齐行为，论文模式在实验配置 methods.LLM-CASH 中显式设 2。
     duplicate_retry: int = 0
     # 是否允许随机补齐。默认 True 保持旧行为；论文模式显式设 false。
     random_fill: bool = True

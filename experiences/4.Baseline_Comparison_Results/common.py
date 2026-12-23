@@ -56,7 +56,7 @@ from baselines.core.config import (  # noqa: E402
     load_method_config,
 )
 
-DEFAULT_CATALOG_PATH = PROJECT_ROOT / "Config" / "datasets_benchmark.yaml"
+DEFAULT_CATALOG_PATH = PROJECT_ROOT / "Config" / "datasets.yaml"
 DEFAULT_RUNS_DIR = EXPERIENCE_ROOT / "runs"
 DEFAULT_RESULTS_DIR = EXPERIENCE_ROOT / "results"
 DEFAULT_TIMEOUT_SECONDS = 7200
@@ -208,15 +208,14 @@ def format_yaml_scalar(value: Any) -> str:
 # ══════════════════════════════════════════════════════════════════════════
 
 def load_catalog(path: str | os.PathLike | None = None) -> Dict[str, Dict[str, Any]]:
-    """加载数据集目录；默认使用基准目录 ``Config/datasets_benchmark.yaml``。"""
+    """加载数据集目录；默认使用唯一基准目录 ``Config/datasets.yaml``。"""
     catalog_path = Path(path).expanduser() if path else DEFAULT_CATALOG_PATH
     if not catalog_path.is_absolute():
         catalog_path = (PROJECT_ROOT / catalog_path).resolve()
     if not catalog_path.is_file():
         raise FileNotFoundError(
             f"找不到数据集目录: {catalog_path}\n"
-            "请先运行 experiences/4.Baseline_Comparison_Results/"
-            "build_benchmark_catalog.py 生成 Config/datasets_benchmark.yaml"
+            "请检查 Config/datasets.yaml（30 数据集基准目录）"
         )
     return load_dataset_catalog(catalog_path)
 
@@ -527,6 +526,7 @@ class RunSpec:
     max_iterations: int = 50
     label: str = ""                   # 方法内部变体名（可选）
     profile: Optional[str] = None     # 仅 KRG-CASH 检索 profile
+    config_path: Optional[str] = None # 实验级 YAML 路径（传递给子进程 --config）
     overrides: List[str] = field(default_factory=list)
     timeout: int = DEFAULT_TIMEOUT_SECONDS
     tags: Dict[str, Any] = field(default_factory=dict)
@@ -656,6 +656,10 @@ def build_argv(
     log_dir = attempt_dir / "logs"
     argv = [
         sys.executable, "-u", str(run_py),
+    ]
+    if spec.config_path:
+        argv.extend(["--config", str(spec.config_path)])
+    argv.extend([
         "--dataset", spec.dataset,
         "--dataset-catalog", str(catalog_path),
         "--seed", str(int(spec.seed)),
@@ -663,7 +667,7 @@ def build_argv(
         "--output-dir", str(result_dir),
         # 统一 CLI 的 paths.* 以项目根目录为基准；这里传绝对路径。
         "--set", f"paths.logs_dir={log_dir}",
-    ]
+    ])
 
     if method_name == "HB":
         argv.extend(["--set", f"paths.smac_dir={attempt_dir / 'smac3'}"])

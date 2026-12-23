@@ -51,7 +51,7 @@ import kt_common
 ROOT = kt_common.ROOT
 DEFAULT_DB = ROOT / "DATA" / "Storage" / "cash_kb.db"
 DEFAULT_OUT = ROOT / "DATA" / "Knowledge" / "kt_cash" / "v1"
-BENCHMARK_CATALOG = ROOT / "Config" / "datasets_benchmark.yaml"
+BENCHMARK_CATALOG = ROOT / "Config" / "datasets.yaml"
 NORM_STATS = ROOT / "DATA" / "raw_sources" / "data" / "Normalization_Stats_iqr.json"
 
 # 知识库里的历史参数名 → 共享搜索空间参数名。只做**重命名**，不做语义猜测：
@@ -121,13 +121,12 @@ def benchmark_identifiers(path: Path = BENCHMARK_CATALOG,
     """返回 ``{"keys": 归一化名字集合, "labels": 原始标签列表}``。
 
     除目录清单外，还把 ``DATA/Benchmark*/datasets/`` 下的目录名并入排除集：
-    基准数据集有两套（v1 目录清单、v2 重新筛选），任一套都应视为留出集，
+    基准数据集目录下的全部数据集都应视为留出集，
     避免规则表里混入评估目标的成绩。
     """
     catalog = kt_common.load_yaml(path).get("datasets") or {}
     directories = directories or (
         ROOT / "DATA" / "Benchmark" / "datasets",
-        ROOT / "DATA" / "Benchmark_v2" / "datasets",
     )
     keys: set[str] = set()
     labels: list[str] = []

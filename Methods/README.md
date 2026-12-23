@@ -41,7 +41,7 @@ python AMG/run.py
 python LLM-CASH/run.py
 python LB-MCTS/run.py
 
-# 五基线批量运行（计划见 Config/methods/run_all.yaml）
+# 批量运行六基线（默认实验配置：Config/experiments/main_7methods_30ds_b100_qwen4.yaml）
 python _shared/tools/run_all_baselines.py
 ```
 
@@ -54,9 +54,9 @@ bash experiences/4.Baseline_Comparison_Results/run_krg_cash_mfap_ablation.sh
 
 所有设置都来自 `Config/`：
 
-- 数据集：`Config/datasets.yaml` 或 `Config/datasets_benchmark_v3.yaml`，用 `--dataset <name>` 选择
-- 方法参数：`Config/methods/<method>.yaml`，继承 `common.yaml`
-- KRG-CASH 检索 profile：`Config/cash_crs/profiles/krg_cash.yaml`，用 `--profile krg_cash` 切换
+- 数据集：`Config/datasets.yaml` 或 `Config/datasets.yaml`，用 `--dataset <name>` 选择
+- 方法参数：实验级 `Config/experiments/<experiment>.yaml` 的 `method_defaults` + `methods[<method>]`
+- KRG-CASH 检索 profile：`Config/profiles/krg_cash.yaml`，用 `--profile krg_cash` 切换
 - 完整说明：`Config/README.md`
 
 常用覆盖：

@@ -15,8 +15,8 @@ Methods/_shared/baselines/hpo/
     └── ...                # rules / terrain / prompt / generate 等模块
 ```
 
-- 方法配置：`Config/methods/krg_cash.yaml`
-- 检索 profile：`Config/cash_crs/profiles/krg_cash.yaml`
+- 实验级配置：`Config/experiments/main_7methods_30ds_b100_qwen4.yaml`（`methods.KRG-CASH`）；MFAP 消融见 `Config/experiments/ablation_mfap_*.yaml`
+- 检索 profile：`Config/profiles/krg_cash.yaml`
 - 预处理模块：共享 `Methods/_shared/baselines/core/mfap.py`
   （MFAP：树族不裁剪，非树族保留 IQR 裁剪）
 - 共享评估：`Methods/_shared/baselines/core/config.py`、
@@ -29,7 +29,7 @@ Methods/_shared/baselines/hpo/
 ```bash
 cd <PROJECT_ROOT>
 PYTHONNOUSERSITE=1 /path/to/python Methods/KRG-CASH/run.py \
-  --dataset support2 --dataset-catalog Config/datasets_benchmark_v3.yaml \
+  --dataset support2 --dataset-catalog Config/datasets.yaml \
   --max-iterations 100 --output-dir /tmp/krg_cash_run \
   --set runtime.model_threads=1
 ```

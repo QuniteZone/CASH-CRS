@@ -1,7 +1,7 @@
 """
 运行 AutoMHS-GPT（AMG）基线。
 
-模型、服务地址、温度、超时与重试均来自 Config/methods/amg.yaml。
+模型、服务地址、温度、超时与重试均来自 Config/experiments/main_7methods_30ds_b100_qwen4.yaml。
 AMG 会实时调用 LLM，需先设置 API key（源码与 YAML 中都不保存密钥）::
 
     export AMG_API_KEY=sk-...        # 或 DEEPSEEK_API_KEY / OPENAI_API_KEY

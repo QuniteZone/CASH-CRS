@@ -1,0 +1,13 @@
+# 实验配置
+
+本目录按**实验**组织完整配置：每个 YAML 是一个可独立启动的实验，`methods` 块中包含该方法全部运行参数，`method_defaults` 为所有方法共享的数据划分、线程、路径与文件名默认值。
+
+- `main_7methods_30ds_b100_qwen4.yaml`：
+  - 7 个方法：`RS / BO / AC / AMG / LLM-CASH / LB-MCTS / KRG-CASH`
+  - 30 个基准数据集（`Config/datasets.yaml`）× 3 seeds（42/43/44）× 100 次评估
+  - 六基线使用 `preprocess_variant: default`；KRG-CASH 使用 `preprocess_variant: mfap`
+- `ablation_mfap_default_30ds_b100_qwen4.yaml`：MFAP 消融 - `default` 臂
+- `ablation_mfap_no_clip_30ds_b100_qwen4.yaml`：MFAP 消融 - `no_clip` 臂
+- `ablation_mfap_mfap_30ds_b100_qwen4.yaml`：MFAP 消融 - `mfap` 臂
+
+全局 LLM 凭据由 `extends: ../llm.yaml` 提供；数据集统一使用 `Config/datasets.yaml`（30 个基准数据集）。

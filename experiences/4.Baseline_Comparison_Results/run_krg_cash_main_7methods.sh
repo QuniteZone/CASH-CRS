@@ -3,8 +3,8 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 PY="${PYTHON_BIN:-python3}"
-PLAN="$ROOT/experiences/4.Baseline_Comparison_Results/configs/krg_cash/main_7methods_30ds_b100_qwen4.yaml"
-CATALOG="$ROOT/Config/datasets_benchmark_v3.yaml"
+PLAN="$ROOT/Config/experiments/main_7methods_30ds_b100_qwen4.yaml"
+CATALOG="$ROOT/Config/datasets.yaml"
 if [[ -z "${ANTHROPIC_AUTH_TOKEN:-}${ANTHROPIC_API_KEY:-}" ]]; then
   echo "WARN: ANTHROPIC_AUTH_TOKEN / ANTHROPIC_API_KEY is not set; LLM methods will fail preflight." >&2
 fi

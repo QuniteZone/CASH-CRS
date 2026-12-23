@@ -10,7 +10,7 @@ from baselines.core.data import load_csv_raw_dataset, split_train_test, _detect_
 from baselines.core.trainer import preprocess_for_model, build_model_from_config, _extract_model_params, _class_count_stats
 from baselines.core.utils import enable_numpy_reproduce
 from sklearn.metrics import accuracy_score, mean_squared_error, r2_score
-cat=yaml.safe_load(open('Config/datasets_benchmark_v3.yaml'))['datasets']
+cat=yaml.safe_load(open('Config/datasets.yaml'))['datasets']
 
 def preprocess_variant(X_train,y_train,X_test,y_test,task_type,mode='noclip'):
     cat_cols=_detect_categorical_columns(X_train); num_cols=[c for c in X_train.columns if c not in cat_cols]

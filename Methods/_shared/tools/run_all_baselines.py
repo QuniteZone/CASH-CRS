@@ -1,15 +1,15 @@
 """
-批量运行多个方法，运行计划来自 Config/methods/run_all.yaml。
+批量运行多个方法，默认使用 Config/experiments/main_7methods_30ds_b100_qwen4.yaml。
 
-各方法的参数仍由各自的 ``Config/methods/<method>.yaml`` 决定；本脚本只负责
-按顺序调用统一 CLI，并汇总成功/失败结果。常用命令::
+各方法参数从实验级 YAML 的 methods 块读取；本脚本只负责按顺序调用统一 CLI，
+并汇总成功/失败结果。常用命令::
 
     cd Methods
     python _shared/tools/run_all_baselines.py
     python _shared/tools/run_all_baselines.py --dataset wine
     python _shared/tools/run_all_baselines.py --methods RS,BO --max-iterations 20
     python _shared/tools/run_all_baselines.py --dry-run      # 只打印各方法有效配置
-    python _shared/tools/run_all_baselines.py --config Config/methods/run_all.yaml
+    python _shared/tools/run_all_baselines.py --config Config/experiments/main_7methods_30ds_b100_qwen4.yaml
 """
 
 from __future__ import annotations
@@ -33,15 +33,16 @@ from baselines.core.utils import get_logger  # noqa: E402
 
 log = get_logger()
 
-DEFAULT_PLAN_PATH = project_root() / "Config" / "methods" / "run_all.yaml"
+DEFAULT_PLAN_PATH = (project_root() / "Config" / "experiments" /
+                     "main_7methods_30ds_b100_qwen4.yaml")
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="按 Config/methods/run_all.yaml 批量运行多个方法",
+        description="按实验级 YAML 批量运行多个方法",
     )
     parser.add_argument("--config", default=None,
-                        help="运行计划文件；默认 Config/methods/run_all.yaml")
+                        help="实验配置文件；默认 Config/experiments/main_7methods_30ds_b100_qwen4.yaml")
     parser.add_argument("--methods", default=None,
                         help="逗号分隔的方法名，覆盖计划中的 methods")
     parser.add_argument("--dataset", default=None,
@@ -114,6 +115,9 @@ def _build_method_argv(
         profile = args.profile if args.profile is not None else plan.get("profile")
         if profile:
             argv.extend(["--profile", str(profile)])
+    # 允许指定实验级配置作为子进程配置来源
+    if plan.get("__config_path__"):
+        argv.extend(["--config", str(plan["__config_path__"])])
 
     overrides = list(plan.get("overrides") or []) + list(args.set or [])
     per_method = (plan.get("method_overrides") or {}).get(method) or []
@@ -131,7 +135,10 @@ def main(argv: list[str] | None = None) -> int:
     plan_path = args.config or DEFAULT_PLAN_PATH
     plan = load_config_file(plan_path)
 
-    methods = _methods_from(args.methods) or _methods_from(plan.get("methods"))
+    plan_methods = plan.get("methods")
+    if isinstance(plan_methods, Mapping) and plan.get("default_methods"):
+        plan_methods = plan.get("default_methods")
+    methods = _methods_from(args.methods) or _methods_from(plan_methods)
     if not methods:
         raise ValueError(f"{plan_path} 未配置任何 methods")
 

@@ -1,7 +1,7 @@
 """
 运行随机搜索（RS）基线。
 
-所有设置来自 Config/methods/rs.yaml（继承 common.yaml）；数据集名称在
+所有设置来自 Config/experiments/main_7methods_30ds_b100_qwen4.yaml（继承 common.yaml）；数据集名称在
 Config/datasets.yaml 中定义。常用覆盖方式::
 
     cd Methods

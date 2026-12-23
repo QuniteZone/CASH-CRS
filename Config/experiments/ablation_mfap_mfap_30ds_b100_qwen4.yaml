@@ -1,0 +1,102 @@
+# ===================================================================
+# 实验配置：krg_cash_mfap_ablation_mfap_30ds_b100_qwen4
+# 一个实验一个 YAML；methods 块内含各方法的完整配置。
+# 全局 LLM 凭据由 extends ../llm.yaml 提供；默认数据集目录为 Config/datasets.yaml。
+# ===================================================================
+extends: ../llm.yaml
+experiment: krg_cash_mfap_ablation_mfap_30ds_b100_qwen4
+default_preset: all
+seeds:
+- 42
+- 43
+- 44
+datasets:
+  all: []
+  pilot:
+  - scene_312
+  - pol_201
+  - socmob_541
+llm_methods:
+- KRG-CASH
+default_methods:
+- KRG-CASH
+method_defaults:
+  dataset: scene_312
+  experiment:
+    seed: 42
+    fold_index: 0
+    test_size: 0.2
+    validation_size: 0.25
+    metric: null
+    task_type: null
+    search_space:
+      include: []
+      exclude: []
+  runtime:
+    model_threads: 1
+  paths:
+    results_dir: Methods/_results/outputs
+    logs_dir: Methods/_results/logs
+    prompts_dir: Methods/_results/prompts
+    smac_dir: Methods/_results/outputs/smac3
+  config_file_name: '{method}_{dataset}'
+methods:
+  KRG-CASH:
+    max_iterations: 100
+    timeout_seconds: 172800
+    profile: krg_cash
+    method_options:
+      model: qwen4-35b-a3b
+      api_base: http://210.40.16.205:36542/v1
+      timeout: 600
+      max_retries: 3
+      profile: krg_cash
+      profiles_dir: Config/profiles
+      meta_feature_source: auto
+      preprocess_variant: mfap
+      clip_factor: 1.5
+      temperature: 0.0
+      max_trial_seconds: 900
+    second_stage:
+      n_warm: 30
+      n_rounds: 14
+      n_candidates_per_round: 5
+      candidate_window: 10
+      candidate_step: 5
+      rule_table_path: DATA/Knowledge/kt_cash/v1/rule_table.holdout.json
+      dataset_meta_path: DATA/Knowledge/kamg_cash/dataset_meta.yaml
+      landscape_db_path: DATA/Knowledge/ktg_cash/v1/blocks.holdout.db
+      families_path: DATA/Knowledge/ktg_cash/families.yaml
+      intervals_path: DATA/Knowledge/ktg_cash/intervals.yaml
+      family_prior_path: DATA/Knowledge/ktg_cash/v1/family_prior.json
+      family_dependence_path: DATA/Knowledge/ktg_cash/v1/family_dependence.json
+      max_families: 3
+      max_directions: 8
+      max_sparse_regions: 2
+      shrinkage_lambda: 3.0
+      composite_k: 3
+      rule_task_filter: true
+      rule_family_filter: true
+      rule_interval_filter: true
+      rule_max_rendered: 18
+      rule_evidence_policy: annotate
+      rule_min_direct: 2
+      family_policy: competitive
+      explore_slots: 1
+      anchor_policy: best_coverable
+      source_policy: expanded
+      source_top_k: 6
+      aggregate_weight: similarity
+      record_cap: 200
+      skip_empty_families: true
+      random_fill: true
+      on_llm_failure: abort
+      repair_attempts: 1
+      require_llm: true
+      prompt_variant: full_memory
+      repair_variant: full
+      tried_scope: llm
+      temperature: 0.0
+      max_tokens: 8192
+      llm_seed: null
+      save_prompt: true

@@ -239,7 +239,7 @@ def _english_family_error(name: Any, available: list[str]) -> str:
 class KRGCASH(KRGRetrievalRuntime):
     """KRG-CASH: retrieval queue + knowledge-guided LLM search (self-contained)."""
 
-    _STAGE1 = "cash_crs"
+    _STAGE1 = "krg_cash_stage1"
     _STAGE2 = "krg_cash_stage2"
 
     # ── paths (None = defaults under DATA/Knowledge) ──

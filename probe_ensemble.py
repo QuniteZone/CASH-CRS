@@ -8,7 +8,7 @@ from baselines.core.trainer import preprocess_for_model, build_model_from_config
 from baselines.core.utils import enable_numpy_reproduce
 from sklearn.metrics import accuracy_score, log_loss, mean_squared_error, r2_score
 
-cat=yaml.safe_load(open('Config/datasets_benchmark_v3.yaml'))['datasets']
+cat=yaml.safe_load(open('Config/datasets.yaml'))['datasets']
 
 def fit_predict(ds, seed, cfg, X_full, y_full, X_test, y_test):
     enable_numpy_reproduce(seed)

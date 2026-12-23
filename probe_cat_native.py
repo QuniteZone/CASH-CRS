@@ -4,7 +4,7 @@ sys.path.insert(0,'Methods/_shared')
 import numpy as np, pandas as pd, yaml
 from baselines.core.data import load_csv_raw_dataset, split_train_test, _detect_categorical_columns
 from sklearn.metrics import accuracy_score, mean_squared_error, r2_score
-cat=yaml.safe_load(open('Config/datasets_benchmark_v3.yaml'))['datasets']
+cat=yaml.safe_load(open('Config/datasets.yaml'))['datasets']
 
 def prep(ds, seed=42):
     meta=cat[ds]

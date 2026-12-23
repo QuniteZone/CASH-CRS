@@ -22,8 +22,8 @@ Methods/_shared/baselines/hpo/
     └── ...                     # 其他自有辅助模块
 ```
 
-- 方法名：`KRG-CASH`；方法配置：`Config/methods/krg_cash.yaml`；
-- 检索 profile：`Config/cash_crs/profiles/krg_cash.yaml`；
+- 方法名：`KRG-CASH`；实验配置：`Config/experiments/main_7methods_30ds_b100_qwen4.yaml`（`methods.KRG-CASH`），MFAP 消融见 `Config/experiments/ablation_mfap_{default,no_clip,mfap}_30ds_b100_qwen4.yaml`；
+- 检索 profile：`Config/profiles/krg_cash.yaml`；
 - KRG-CASH 实现放在共享 `Methods/_shared/baselines/hpo/` 下，由共享 HPO 工厂加载；数据划分、输出、训练、最终 refit 与 test 评估全部走与六基线相同的共享代码；
 - `KRG-CASH` 不导入其他注册方法的实现包，也不继承 V8/V9/V10/V11 等旧类；
 - 旧版生成式方法（KT-CASH / KTG-CASH / QG-CASH / QG-CASH-V2 / CASH-CRS）及其共享实现已移除；
@@ -33,12 +33,12 @@ Methods/_shared/baselines/hpo/
 
 | 方法 | 入口 | 配置 | 实现 |
 |---|---|---|---|
-| RS | `Methods/RS/run.py` | `Config/methods/rs.yaml` | 共享框架内有 `baselines.hpo.rs` |
-| BO | `Methods/BO/run.py` | `Config/methods/bo.yaml` | `baselines.hpo.bo` |
-| AC | `Methods/AC/run.py` | `Config/methods/ac.yaml` | `baselines.hpo.ac` + assets |
-| AMG | `Methods/AMG/run.py` | `Config/methods/amg.yaml` | `baselines.hpo.amg` |
-| LLM-CASH | `Methods/LLM-CASH/run.py` | `Config/methods/llm_cash.yaml` | `baselines.hpo.llm_cash` |
-| LB-MCTS | `Methods/LB-MCTS/run.py` | `Config/methods/lb_mcts.yaml` | `baselines.hpo.LB-MCTS` |
+| RS | `Methods/RS/run.py` | `Config/experiments/main_7methods_30ds_b100_qwen4.yaml` | 共享框架内有 `baselines.hpo.rs` |
+| BO | `Methods/BO/run.py` | `Config/experiments/main_7methods_30ds_b100_qwen4.yaml` | `baselines.hpo.bo` |
+| AC | `Methods/AC/run.py` | `Config/experiments/main_7methods_30ds_b100_qwen4.yaml` | `baselines.hpo.ac` + assets |
+| AMG | `Methods/AMG/run.py` | `Config/experiments/main_7methods_30ds_b100_qwen4.yaml` | `baselines.hpo.amg` |
+| LLM-CASH | `Methods/LLM-CASH/run.py` | `Config/experiments/main_7methods_30ds_b100_qwen4.yaml` | `baselines.hpo.llm_cash` |
+| LB-MCTS | `Methods/LB-MCTS/run.py` | `Config/experiments/main_7methods_30ds_b100_qwen4.yaml` | `baselines.hpo.LB-MCTS` |
 
 六个基线的入口只调用共享 `run_method_cli`；各方法的超参数/搜索逻辑彼此独立，只通过共享数据协议和共享运行框架发生关系，不互相导入方法实现。
 
@@ -46,17 +46,17 @@ Methods/_shared/baselines/hpo/
 
 ```text
 experiences/4.Baseline_Comparison_Results/run_method_comparison.py
-  │ 读计划 YAML（configs/krg_cash/main_7methods_30ds_b100_qwen4.yaml）
+  │ 读实验配置（Config/experiments/main_7methods_30ds_b100_qwen4.yaml）
   │ common.py: 生成 (method, dataset, seed) RunSpec
   │ 为每个单元启动子进程:
   ▼
 Methods/<Method>/run.py  --->  baselines.core.config.run_method_cli(method)
   │
   ├─ prepare_run(method, argv)
-  │    ├─ load_method_config method -> Config/methods/<slug>.yaml + extends(common.yaml, llm.yaml)
+  │    ├─ load_method_config method -> Config/experiments/<experiment>.yaml 的 methods[method] + extends(llm.yaml)
   │    ├─ build_experiment_config: 数据集目录解析 + overrides -> ExperimentConfig
   │    ├─ 若 method in PROFILE_METHODS（含 KRG-CASH）:
-  │    │    load_cash_crs_profile -> Config/cash_crs/profiles/<profile>.yaml
+  │    │    load_retrieval_profile -> Config/profiles/<profile>.yaml
   │    │    合并 second_stage -> method_options["config"]
   │    ├─ build_constructor_options: method_options -> 构造参数
   │    └─ configure_llm_module: 从环境变量设置 LLM transport（不落盘）
@@ -125,7 +125,7 @@ Methods/<Method>/run.py  --->  baselines.core.config.run_method_cli(method)
   - `CASH_MODEL_THREADS=1`；
   - `CUDA_VISIBLE_DEVICES` **建议不要设置**（XGBoost CUDA 版本在空字符串下会报 `cudaErrorNoDevice`）。
 - 共享前置数据/知识资产（本地大文件，不随 Git 源码包分发）：
-  - `DATA/Benchmark_v3/datasets/`（约 181 MB）；
+  - `DATA/Benchmark/datasets/`（约 181 MB）；
   - `DATA/Storage/cash_kb.db`（约 23 GB）与 `DATA/Storage/kb_index.pkl`；
   - `DATA/Knowledge/kt_cash/v1/rule_table.holdout.json`；
   - `DATA/Knowledge/ktg_cash/v1/blocks.holdout.db` 及同目录 `families.yaml`、`intervals.yaml`、`family_prior.json`、`family_dependence.json`；
@@ -133,8 +133,8 @@ Methods/<Method>/run.py  --->  baselines.core.config.run_method_cli(method)
 - 迁移时最小代码集合：
   - `Methods/KRG-CASH/`、`Methods/RS/`、`Methods/BO/`、`Methods/AC/`、`Methods/AMG/`、`Methods/LLM-CASH/`、`Methods/LB-MCTS/`；
   - `Methods/_shared/`；
-  - `Config/default.yaml`、`Config/llm.yaml`、`Config/datasets_benchmark_v3.yaml`、`Config/methods/{common,krg_cash,rs,bo,ac,amg,llm_cash,lb_mcts}.yaml`、`Config/cash_crs/profiles/krg_cash.yaml`；
-  - `experiences/4.Baseline_Comparison_Results/{run_method_comparison.py,common.py,aggregate_results.py,configs/krg_cash/,run_krg_cash_main_7methods.sh,run_krg_cash_mfap_ablation.sh}`；
+  - `Config/default.yaml`、`Config/llm.yaml`、`Config/datasets.yaml`、`Config/experiments/`、`Config/profiles/krg_cash.yaml`；
+  - `experiences/4.Baseline_Comparison_Results/{run_method_comparison.py,common.py,aggregate_results.py,run_krg_cash_main_7methods.sh,run_krg_cash_mfap_ablation.sh}`；
   - `MetaFeatures/*.py` 与上节列出的知识/数据资产。
 
 ## 4. 一键复现命令
